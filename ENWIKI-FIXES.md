@@ -5927,3 +5927,7 @@ Status: proposed, not yet edited.
 - The article says in one place that the Mètre des Archives was about 1/75,000 (0.013 mm) short, and in another that the legal metre is about 0.2 mm short of its intended length. Only the second follows from the modern length of the quarter meridian (10,001,966 m, i.e. 0.197 mm per metre). The first figure refers to a different comparison and should say which.
 - Venezuela is listed among the 1875 signatories while the membership table dates its participation from 1879; a note should explain the difference between signature and accession.
 - Status: proposed, not yet edited.
+
+## 1409. De Sitter universe
+- No errors found.
+- Status: proposed, not yet edited.

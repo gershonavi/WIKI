@@ -63823,6 +63823,23 @@ def _l2317():
     plt.tight_layout()
     save('L2317-1-metre-convention')
 
+@fig('L1143-1-universe')
+def _l1143():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); Om, OL, tH = 0.315, 0.685, 14.507
+    a = ax[0]; t = np.linspace(0.01, 45, 600); k = 1.5 * np.sqrt(OL) / tH; s = (Om / OL) ** (1 / 3) * np.sinh(k * t) ** (2 / 3); dS = (Om / OL) ** (1 / 3) * (np.exp(k * t) / 2) ** (2 / 3); m = (Om / OL) ** (1 / 3) * (k * t) ** (2 / 3)
+    a.semilogy(t, s, color='k', lw=2.4, label='our universe (matter + Lambda)'); a.semilogy(t, dS, color=BLUE, ls='--', lw=1.8, label='de Sitter limit'); a.semilogy(t, m, color=RED, ls=':', lw=2, label='matter only')
+    a.plot(13.80, 1, 'o', color=GREEN, ms=9, zorder=5); a.text(14.8, 0.78, 'today, 13.8', color=GREEN, fontsize=10); a.set_ylim(0.05, 12); a.set_xlabel('time (billion years)'); a.set_ylabel('scale factor'); a.set_title('From matter to pure expansion'); a.legend(fontsize=9)
+    b = ax[1]; R = 17.5; t = np.linspace(0, 60, 500)
+    for D, c in [(5, BLUE), (10, BLUE), (15, BLUE), (17, BLUE), (18, RED), (20, RED)]:
+        y = R + (D - R) * np.exp(t / R); q = y >= 0; b.plot(t[q], y[q], color=c, lw=2)
+    b.axhline(R, color='k', ls='--', lw=1.3); b.text(58, R - 1.9, 'horizon c/H = 17.5', ha='right', fontsize=9); b.plot(14.83, 0, 'ko', ms=6); b.text(15.6, 0.7, '14.8', fontsize=9); b.set_ylim(0, 40); b.set_xlabel('time since emission (billion years)'); b.set_ylabel('distance of the light from us (billion ly)'); b.set_title('Light aimed at us')
+    c = ax[2]; z = np.linspace(0, 1.5, 200); from scipy.integrate import quad
+    L = [(1 + u) * quad(lambda w: 1 / np.sqrt(Om * (1 + w) ** 3 + OL), 0, u)[0] for u in z]
+    c.plot(z, z * (1 + z), color=BLUE, ls='--', lw=2, label='de Sitter'); c.plot(z, L, color='k', lw=2.4, label='31.5% matter + Lambda'); c.plot(z, 2 * (1 + z) * (1 - 1 / np.sqrt(1 + z)), color=RED, ls=':', lw=2.2, label='matter only')
+    c.set_xlabel('redshift z'); c.set_ylabel('luminosity distance (units of c/H0)'); c.set_title('Three expansion histories'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L1143-1-universe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
