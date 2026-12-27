@@ -5649,3 +5649,7 @@ Status: proposed, not yet edited.
 - The duration of the quark-gluon-plasma epoch is given inconsistently: about 20 microseconds after the Big Bang in the lead, but 10^-10 to 10^-6 seconds in a later section.
 - A transverse momentum threshold is given in "GeV/s"; the unit should be GeV/c.
 - Status: proposed, not yet edited.
+
+## 1342. Theoretical physics
+- The history section credits Lagrange, Euler and Hamilton together with the nineteenth century; Euler (1707-1783) worked entirely in the eighteenth century and Lagrange's "Mécanique analytique" is from 1788, only Hamilton's work is from the 1830s.
+- Status: proposed, not yet edited.

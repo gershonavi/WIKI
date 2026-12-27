@@ -62001,6 +62001,36 @@ def _h2005():
     plt.tight_layout()
     save('H2005-1-quark-gluon-plasma')
 
+@fig('H3003-1-theoretical-physics')
+def _h3003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    td = np.linspace(0.01, 150, 300); t = np.radians(td)
+    x, y = np.ones_like(t), np.cos(t / 2)
+    for _ in range(40): x, y = (x + y) / 2, np.sqrt(x * y)
+    a.plot(td, 1 / x, color=BLUE, lw=2.4, label='exact')
+    a.plot(td, 1 + t ** 2 / 16, '--', color=GREEN, lw=2, label='first correction, 1 + theta^2/16')
+    a.axhline(1, color=RED, lw=2, ls=':', label='small-angle formula')
+    a.set_xlabel('release angle (deg)'); a.set_ylabel('period / (2 pi sqrt(L/g))'); a.set_ylim(.95, 1.8)
+    a.set_title('Approximation: the pendulum'); a.legend(fontsize=9)
+    b = ax[1]
+    be = np.linspace(0, .97, 400)
+    b.plot(be, 1 / np.sqrt(1 - be ** 2) - 1, color=BLUE, lw=2.4, label='relativity: (gamma - 1) m c^2')
+    b.plot(be, be ** 2 / 2, '--', color=RED, lw=2, label='Newton: m v^2 / 2')
+    b.plot(be, be ** 2 / 2 * (1 + .75 * be ** 2), ':', color=GREEN, lw=2, label='Newton + first correction')
+    b.set_ylim(0, 2); b.set_xlabel('v / c'); b.set_ylabel('kinetic energy / (m c^2)')
+    b.set_title('Correspondence: new contains old'); b.legend(fontsize=9)
+    d = ax[2]
+    pts = [('Mercury (Clemence 1947)', 43.11 / 42.98, .45 / 42.98), ('Light, Principe 1919', 1.61 / 1.75, .30 / 1.75), ('Light, Sobral 1919', 1.98 / 1.75, .12 / 1.75)]
+    for i, (n, v, s) in enumerate(pts):
+        d.errorbar(v, 3 - i, xerr=s, fmt='o', color=BLUE, capsize=5, lw=2); d.text(.02, 3.17 - i, n, fontsize=10)
+    d.axvline(1, color=GREEN, lw=2); d.text(1.01, .25, 'general relativity', color=GREEN, rotation=90, fontsize=9, va='bottom')
+    d.plot([0, .5, .5], [3, 2, 1], 's', color=RED, ms=9); d.text(.06, 2.78, 'Newton: 0', color=RED, fontsize=9); d.text(.53, 1.47, 'Newton: 1/2', color=RED, fontsize=9)
+    d.set_xlim(-.05, 1.35); d.set_ylim(.2, 3.6); d.set_yticks([])
+    d.set_xlabel('measured / predicted by general relativity'); d.set_title('Test: predictions that could fail')
+    plt.tight_layout()
+    save('H3003-1-theoretical-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
