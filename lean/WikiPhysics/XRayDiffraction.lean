@@ -38,12 +38,8 @@ theorem laue_bragg (lam d θ n : ℝ) (hl : lam ≠ 0) (hd : d ≠ 0) :
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
   constructor
   · intro h
-    have key : (2 * Real.pi) * (n * lam - 2 * d * Real.sin θ) = 0 := by
-      field_simp at h
-      linarith
-    rcases mul_eq_zero.mp key with h1 | h1
-    · exact absurd h1 (by positivity)
-    · linarith
+    field_simp at h
+    linarith
   · intro h
     have hn : n = 2 * d * Real.sin θ / lam := by rw [eq_div_iff hl]; linarith
     rw [hn]
@@ -62,7 +58,7 @@ theorem si111 : 0.2456 < (1.5406 : ℝ) / (2 * (5.431 / Real.sqrt 3)) ∧
   have e : (1.5406 : ℝ) / (2 * (5.431 / Real.sqrt 3)) = 1.5406 * Real.sqrt 3 / 10.862 := by
     first | (field_simp; ring) | field_simp | ring
   rw [e]
-  constructor <;> linarith
+  constructor <;> norm_num <;> linarith
 
 theorem cu_ratio : ((1.5406 : ℝ) / (2 * 3.615)) ^ 2 * (2 ^ 2 + 0 + 0)
     = 4 / 3 * (((1.5406 : ℝ) / (2 * 3.615)) ^ 2 * (1 + 1 + 1)) := by ring
