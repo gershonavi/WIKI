@@ -1508,3 +1508,4 @@ import WikiPhysics.AbsorptionEdge
 import WikiPhysics.AtomicForceMicroscope
 import WikiPhysics.PowerArticle
 import WikiPhysics.RegularizationPhysics
+import WikiPhysics.MagnesiumDiboride
