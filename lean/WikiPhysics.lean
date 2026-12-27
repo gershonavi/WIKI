@@ -1220,3 +1220,4 @@ import WikiPhysics.CrystalDefect
 import WikiPhysics.Compressibility
 import WikiPhysics.EventHorizonTelescope
 import WikiPhysics.KerrEffect
+import WikiPhysics.PMNSMatrix
