@@ -60762,6 +60762,35 @@ def _l5416():
     plt.tight_layout()
     save('L5416-1-specific-energy')
 
+@fig('L3430-1-von-klitzing-constant')
+def _l3430():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    B = np.linspace(1.5, 15, 3000); nu = 3e15 * 6.62607015e-34 / 1.602176634e-19 / B
+    k = np.arange(0, 12)
+    s = sum(1 / (1 + np.exp(-(nu - j - 0.5) / 0.035)) for j in k)
+    s = np.maximum(s, 0.62)
+    m = nu > 0.8
+    a.plot(B, 25.8128 / nu, color='0.6', ls='--', lw=1.3, label='classical: B / (n e)')
+    a.plot(B[m], 25.8128 / s[m], color=BLUE, lw=2, label='quantum Hall plateaus')
+    for j in (1, 2, 3, 4): a.axhline(25.8128 / j, color='0.85', lw=0.8, zorder=0); a.text(1.6, 25.8128 / j + 0.35, 'R_K / %d' % j if j > 1 else 'R_K', fontsize=9)
+    a.set_xlabel('magnetic field (T)'); a.set_ylabel('Hall resistance (kilo-ohm)'); a.set_title('Plateaus (schematic, n = 3e15 per m^2)'); a.legend(fontsize=8, loc='lower right')
+    b = ax[1]
+    E = np.linspace(0, 4, 1200)
+    for j in range(4):
+        d = np.exp(-(E - j - 0.5) ** 2 / (2 * 0.13 ** 2)); b.fill_betweenx(E, 0, d, color='0.85')
+        c = np.exp(-(E - j - 0.5) ** 2 / (2 * 0.03 ** 2)); b.fill_betweenx(E, 0, c, color=BLUE, alpha=0.8)
+        b.text(1.08, j + 0.5, 'level %d' % (j + 1), va='center', fontsize=9)
+    b.axhline(2.0, color=RED, lw=1.8); b.text(0.42, 2.07, 'Fermi level: 2 filled levels', color=RED, fontsize=9)
+    b.set_xlim(0, 1.5); b.set_ylim(0, 4); b.set_xlabel('density of states (arbitrary)'); b.set_ylabel('energy / cyclotron energy'); b.set_title('Extended (blue) and localized (grey) states')
+    c = ax[2]
+    c.errorbar([0, 1], [6453.22, 6453.17], yerr=[0.10, 0.02], fmt='o', color=BLUE, capsize=5, ms=7)
+    c.axhline(6453.2018648, color=RED, lw=1.5); c.text(1.45, 6453.208, 'exact h / 4e^2\n6453.2019', color=RED, fontsize=9, ha='right')
+    c.set_xticks([0, 1]); c.set_xticklabels(['mean of all\nsamples', 'against a\nstandard resistor']); c.set_xlim(-0.5, 1.5)
+    c.set_ylabel('resistance (ohm)'); c.ticklabel_format(axis='y', useOffset=False); c.set_title('von Klitzing, Dorda, Pepper (1980)')
+    plt.tight_layout()
+    save('L3430-1-von-klitzing-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
