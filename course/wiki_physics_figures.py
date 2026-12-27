@@ -61140,6 +61140,46 @@ def _l1126():
     plt.tight_layout()
     save('L1126-1-porous')
 
+@fig('L1127-1-lisa')
+def _l1127():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]; au = 1.495978707e11; Ls = 2.5e9; Msun = 1.32712440018e20 / 299792458.0 ** 3
+    t = np.linspace(0, 1, 721); ec = Ls / (2 * np.sqrt(3) * au); inc = np.sqrt(3) * ec
+    def orb(k):
+        s = 2 * np.pi * k / 3; M = 2 * np.pi * t - s; E = M.copy()
+        for _ in range(8): E = M + ec * np.sin(E)
+        x, y = au * (np.cos(E) - ec), au * np.sqrt(1 - ec ** 2) * np.sin(E)
+        X, Y, Z = x * np.cos(inc), y, x * np.sin(inc)
+        return np.array([X * np.cos(s) - Y * np.sin(s), X * np.sin(s) + Y * np.cos(s), Z])
+    P = [orb(k) for k in range(3)]
+    for (i, j), col in zip(((0, 1), (1, 2), (2, 0)), (BLUE, RED, GREEN)):
+        a.plot(t * 12, np.linalg.norm(P[i] - P[j], axis=0) / 1e9, color=col, lw=2, label=f'arm {i + 1}-{j + 1}')
+    a.axhline(2.5, color='0.6', ls=':', lw=1); a.set_xlabel('time (months)'); a.set_ylabel('arm length (million km)')
+    a.set_title('Kepler orbits alone: sides constant to 0.3 %'); a.legend(fontsize=8)
+    b = ax[1]; f = np.logspace(-5, 0, 600); c0 = 299792458.0
+    Poms = (15e-12) ** 2 * (1 + (2e-3 / f) ** 4); Pacc = (3e-15) ** 2 * (1 + (0.4e-3 / f) ** 2) * (1 + (f / 8e-3) ** 4)
+    fs = c0 / (2 * np.pi * Ls)
+    Sn = 10 / (3 * Ls ** 2) * (Poms + 2 * (1 + np.cos(f / fs) ** 2) * Pacc / (2 * np.pi * f) ** 4) * (1 + 0.6 * (f / fs) ** 2)
+    b.loglog(f, np.sqrt(f * Sn), color='k', lw=2, label='LISA noise (analytic model)')
+    def track(m, D, z, col, lab):
+        Mc = m * 2 ** -0.2 * (1 + z) * Msun; fi = 1 / (6 ** 1.5 * np.pi * 2 * m * (1 + z) * Msun)
+        g = np.logspace(-5, np.log10(fi), 200)
+        hc = np.sqrt(2 / 3) * np.pi ** (-2 / 3) * Mc ** (5 / 6) * g ** (-1 / 6) * c0 / (D * 3.0857e22)
+        b.loglog(g, hc, color=col, lw=2, label=lab)
+    track(1e6, 6800, 1, RED, '10^6 + 10^6 solar masses, z = 1'); track(1e4, 6800, 1, BLUE, '10^4 + 10^4 solar masses, z = 1')
+    b.plot([4.82e-3], [9.9e-23 * np.sqrt(4.82e-3 * 4 * 3.156e7)], '*', color=GREEN, ms=13, label='ZTF J1539+5027, 4 years')
+    b.set_ylim(1e-22, 1e-15); b.set_xlabel('frequency (Hz)'); b.set_ylabel('characteristic strain'); b.set_title('Signals against noise'); b.legend(fontsize=8, loc='upper right')
+    c_ = ax[2]
+    rows = [('pulsar timing', 1e-9, 1e-7, GREEN), ('LISA', 1e-4, 1e-1, RED), ('ground detectors', 10, 5e3, BLUE)]
+    for i, (n, lo, hi, col) in enumerate(rows):
+        c_.fill_betweenx([i - 0.3, i + 0.3], lo, hi, color=col, alpha=0.6); c_.text(np.sqrt(lo * hi), i + 0.36, n, ha='center')
+    c_.set_xscale('log'); c_.set_xlim(1e-10, 1e5); c_.set_ylim(-0.6, 2.9); c_.set_yticks([])
+    for i, s in enumerate(('billion-solar-mass\nbinaries', 'million-solar-mass mergers,\ncompact binaries', 'stellar black holes,\nneutron stars')):
+        lo, hi = rows[i][1:3]; c_.text(np.sqrt(lo * hi), i, s, ha='center', va='center', fontsize=7.5)
+    c_.set_xlabel('gravitational-wave frequency (Hz)'); c_.set_title('Three complementary bands')
+    plt.tight_layout()
+    save('L1127-1-lisa')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

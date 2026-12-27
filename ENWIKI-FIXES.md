@@ -5536,3 +5536,7 @@ Status: proposed, not yet edited.
 - One sentence in the discussion of flow says that the fundamental function of the medium is to expend energy and to create fluid via the wellbore; it describes a petroleum reservoir, not porous media in general, and does not parse. It needs a rewrite or removal.
 - The section on pore structure models lists "trimodal" as a third class of model beside networks of capillaries and arrays of solid particles, without any explanation; a trimodal pore-size distribution is not a structural model.
 - Status: proposed, not yet edited.
+
+## 1317. Laser Interferometer Space Antenna
+- The orbital planes are said to be inclined by about 0.33 degrees to the ecliptic. For an equilateral triangle of side L = 2.5 million km, first-order geometry gives i = L/(2a) = 0.48 degrees (and e = L/(2√3 a) = 0.0048, which agrees with the published trajectory design, arXiv:2101.03040), so the value looks inconsistent with the stated arm length. Check the cited source before editing.
+- Status: proposed, not yet edited.
