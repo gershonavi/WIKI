@@ -1399,3 +1399,4 @@ import WikiPhysics.ExcitonBasics
 import WikiPhysics.ChernNumber
 import WikiPhysics.PhotonicCrystal
 import WikiPhysics.SolidStatePhysicsBasics
+import WikiPhysics.RationalFunction
