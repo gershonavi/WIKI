@@ -61464,6 +61464,36 @@ def _l4422():
     plt.tight_layout()
     save('L4422-1-creation-annihilation')
 
+@fig('L3434-1-jacobi-identity')
+def _l3434():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = np.array([[0, -1, -2], [-1, 1, 2], [1, 0, 0]], float)
+    e1 = np.array([1, 0, 0.0]); e2 = np.array([0, 1, 2.0]) / np.sqrt(5)
+    p = np.zeros(2)
+    for w, col, lab in zip(v, (BLUE, RED, GREEN), ('a x (b x c) = (0, -1, -2)', 'b x (c x a) = (-1, 1, 2)', 'c x (a x b) = (1, 0, 0)')):
+        q = p + np.array([w @ e1, w @ e2]); a.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='-|>', color=col, lw=2.5)); a.plot([], [], color=col, lw=2.5, label=lab); p = q
+    a.set_xlim(-1.5, 0.7); a.set_ylim(-2.6, 0.9); a.legend(fontsize=9, loc='upper left'); a.set_title('Three double products close a triangle'); a.set_xlabel('along (1, 0, 0)'); a.set_ylabel('along (0, 1, 2)')
+    b = ax[1]
+    T = np.array([[0, 0], [5, 0], [1.6, 3.8]], float)
+    b.fill(T[:, 0], T[:, 1], color=BLUE, alpha=0.12); b.plot(*np.vstack([T, T[:1]]).T, color=BLUE, lw=2)
+    for i, col in enumerate((RED, GREEN, '0.4')):
+        P, Q, R = T[i], T[(i + 1) % 3], T[(i + 2) % 3]; d = R - Q; f = Q + d * ((P - Q) @ d) / (d @ d); b.plot([P[0], f[0]], [P[1], f[1]], color=col, lw=1.8)
+    h = np.array([1.6, 1.6 * 3.4 / 3.8]); b.plot(*h, 'o', color='k', ms=7); b.text(1.75, 1.25, 'common point', fontsize=9)
+    b.set_aspect('equal'); b.axis('off'); b.set_title('The altitudes of a triangle meet')
+    c = ax[2]
+    rng = np.random.default_rng(3); r = []
+    for _ in range(4000):
+        M = rng.normal(size=(3, 3)); M /= np.linalg.norm(M)
+        f = np.zeros((3, 3, 3))
+        for k, (i, j) in enumerate([(1, 2), (2, 0), (0, 1)]): f[i, j] = M[k]; f[j, i] = -M[k]
+        br = lambda x, y: np.einsum('i,j,ijk', x, y, f); E = np.eye(3)
+        r.append(np.linalg.norm(br(E[0], br(E[1], E[2])) + br(E[1], br(E[2], E[0])) + br(E[2], br(E[0], E[1]))))
+    c.hist(r, bins=40, color='0.65', label='random antisymmetric brackets'); c.axvline(0, color=BLUE, lw=3, label='cross product'); c.set_xlim(-0.03, None)
+    c.set_xlabel('size of the Jacobi sum'); c.set_ylabel('number of algebras (of 4000)'); c.set_title('The identity is a real restriction'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L3434-1-jacobi-identity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

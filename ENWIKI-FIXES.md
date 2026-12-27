@@ -5576,3 +5576,7 @@ Status: proposed, not yet edited.
 - The Srednicki reference has a malformed ISBN ("978-0521-8644-97").
 - The Feynman citation for the quantum-mechanical treatment points to "Statistical Mechanics: A Set of Lectures", which should be checked against the claim it supports.
 - Status: proposed, not yet edited.
+
+## 1326. Jacobi identity
+- No errors found.
+- Status: proposed, not yet edited.
