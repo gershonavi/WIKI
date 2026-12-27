@@ -61521,6 +61521,47 @@ def _l3435():
     plt.tight_layout()
     save('L3435-1-tensile-strength')
 
+@fig('H2002-1-divergence-theorem')
+def _h2002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    n = 3
+    for i in range(n + 1):
+        a.plot([i, i], [0, n], color=BLUE if i in (0, n) else '0.75', lw=3 if i in (0, n) else 1.2)
+        a.plot([0, n], [i, i], color=BLUE if i in (0, n) else '0.75', lw=3 if i in (0, n) else 1.2)
+    ar = dict(arrowstyle='->', lw=1.6)
+    for j in range(n):
+        y = j + .5
+        for i in range(1, n):
+            a.annotate('', xy=(i + .28, y + .1), xytext=(i, y + .1), arrowprops=dict(color='0.55', **ar))
+            a.annotate('', xy=(i - .28, y - .1), xytext=(i, y - .1), arrowprops=dict(color='0.55', **ar))
+            a.annotate('', xy=(y + .1, i + .28), xytext=(y + .1, i), arrowprops=dict(color='0.55', **ar))
+            a.annotate('', xy=(y - .1, i - .28), xytext=(y - .1, i), arrowprops=dict(color='0.55', **ar))
+        for xy, xt in [((n + .45, y), (n, y)), ((-.45, y), (0, y)), ((y, n + .45), (y, n)), ((y, -.45), (y, 0))]:
+            a.annotate('', xy=xy, xytext=xt, arrowprops=dict(color=RED, arrowstyle='->', lw=2.2))
+    a.set_xlim(-.8, 3.8); a.set_ylim(-.8, 3.8); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Inner normals cancel in pairs; the outer ones remain')
+    b = ax[1]
+    h = np.linspace(.02, 2, 200)
+    b.plot(h, 9 + .75 * h ** 2, color=BLUE, lw=2, label='flux / volume, cube of side h at (1,1,1)')
+    b.axhline(9, color=RED, ls='--', lw=1.5, label='div F = 3(x^2+y^2+z^2) = 9')
+    b.plot([.5, 1, 2], [9.1875, 9.75, 12], 'o', color='k')
+    for q, v in [(.5, '9.1875'), (1, '9.75')]:
+        b.text(q + .05, 9 + .75 * q * q - .22, v, fontsize=9)
+    b.text(1.72, 11.9, '12', fontsize=9)
+    b.set_xlabel('side of the cube h'); b.set_ylabel('flux / volume'); b.set_title('F = (x^3, y^3, z^3): divergence as a limit'); b.legend(fontsize=9, loc='upper left')
+    c = ax[2]
+    R = np.linspace(0.02, 1.4, 200)
+    c.plot(R, 12 * np.pi / 5 * R ** 5, color=BLUE, lw=2, label='F = (x^3,y^3,z^3): 12 pi R^5 / 5')
+    Rs = np.array([.4, .7, 1.0, 1.25]); u = np.linspace(-1, 1, 4001)
+    fl = [3 * 2 * np.pi * r ** 5 * np.trapezoid(u ** 4, u) for r in Rs]
+    c.plot(Rs, fl, 'o', color='k', label='surface integral, computed numerically')
+    c.axhline(4 * np.pi, color=RED, lw=2, label='point charge r / r^3: always 4 pi')
+    c.set_ylim(0, 30); c.set_xlabel('radius of the sphere R'); c.set_ylabel('outward flux'); c.legend(fontsize=9, loc='upper left')
+    c.set_title('Volume integral = surface integral')
+    plt.tight_layout()
+    save('H2002-1-divergence-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

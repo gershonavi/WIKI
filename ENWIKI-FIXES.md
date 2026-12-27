@@ -5584,3 +5584,7 @@ Status: proposed, not yet edited.
 ## 1327. Ultimate tensile strength
 - The table of typical strengths lists the density of graphene as 1.0 g/cm3; the quoted strength of 130 GPa is computed with a layer thickness of 0.335 nm, for which the areal mass of 0.76 mg/m2 corresponds to about 2.27 g/cm3 (the density of graphite).
 - Status: proposed, not yet edited.
+
+## 1328. Divergence theorem
+- The history section says that Lagrange "discovered" the theorem in 1762, while the accompanying footnote says that he treated only a special case; the wording should say that he used a special case.
+- Status: proposed, not yet edited.

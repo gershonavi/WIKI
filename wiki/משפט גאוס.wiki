@@ -1,0 +1,144 @@
+ב[[חשבון וקטורי]], '''משפט גאוס''', הנקרא גם '''משפט הדיברגנץ''' (באנגלית: '''Divergence theorem''') או '''משפט גאוס–אוסטרוגרדסקי''', קובע שה[[שטף]] של [[שדה וקטורי]] החוצה דרך משטח סגור שווה לאינטגרל של ה[[דיברגנץ]] על הנפח שהמשטח סוגר:
+:<math>\iiint_V(\nabla\cdot\mathbf F)\,dV=\oiint_{\partial V}\mathbf F\cdot\hat{\mathbf n}\,dS .</math>
+במילים: מה שיוצא נטו דרך הדופן שווה למה שנוצר בפנים. אם בחדר סגור פועלים ברזים וכיורים, כמות המים שיוצאת מהחדר בשנייה היא מה שהברזים מספקים פחות מה שהכיורים בולעים. הדיברגנץ מודד את עוצמת הברז בכל נקודה, והמשפט מסכם אותה.
+
+המשפט הופך אינטגרל על נפח לאינטגרל על משטח ולהפך. הוא הגשר בין הצורה המקומית (משוואה בכל נקודה) לצורה הכוללת (מאזן על אזור) של [[חוק שימור|חוקי השימור]], [[חוק גאוס]], [[משוואות מקסוול]] ו[[משוואת הרציפות]]. אין לבלבל בינו לבין חוק גאוס, שהוא חוק פיזיקלי: המשפט הוא מתמטיקה טהורה, והוא נכון לכל שדה חלק. גם [[משפט גאוס-בונה]] הוא משפט אחר.
+
+[[קובץ:H2002-1-divergence-theorem.svg|ממוזער|900px|משמאל: למה המשפט נכון. כשמחלקים אזור לתאים, השטף דרך כל דופן פנימית נספר פעמיים בסימנים הפוכים ומתבטל, ונשארות רק הדפנות החיצוניות. באמצע: השטף מתוך קובייה שמרכזה בנקודה, חלקי נפחה, שואף לדיברגנץ כשהקובייה קטנה (לשדה שרכיביו הם החזקות השלישיות של הקואורדינטות, סביב הנקודה (1,1,1), הגבול הוא 9). מימין: שני צדי המשפט לשדה הזה בכדור ברדיוס R, ולשדה של מטען נקודתי, שהשטף שלו אינו תלוי ברדיוס.]]
+
+== מושגים: שטף ודיברגנץ ==
+'''שטף.''' יהי <math>\mathbf F</math> שדה מהירות של נוזל. דרך משטח קטן ששטחו <math>dS</math> והנורמל שלו <math>\hat{\mathbf n}</math> עובר בשנייה נפח נוזל <math>\mathbf F\cdot\hat{\mathbf n}\,dS</math>: רק הרכיב הניצב למשטח מעביר נוזל. במשטח סגור בוחרים את <math>\hat{\mathbf n}</math> '''החוצה''', והשטף הכולל חיובי כשיוצא יותר משנכנס.
+
+'''דיברגנץ.''' בקואורדינטות קרטזיות
+:<math>\nabla\cdot\mathbf F=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z}.</math>
+המשמעות: השטף היוצא מקופסה זעירה, חלקי נפחה. נראה זאת. לקופסה בגודל <math>\Delta x,\Delta y,\Delta z</math>, דרך הפאה הימנית יוצא <math>F_x(x+\Delta x)\Delta y\Delta z</math> ודרך השמאלית נכנס <math>F_x(x)\Delta y\Delta z</math>. ההפרש הוא בקירוב <math>\frac{\partial F_x}{\partial x}\Delta x\Delta y\Delta z</math>. כך גם בשני הזוגות האחרים של פאות, והסכום הוא <math>(\nabla\cdot\mathbf F)\,\Delta V</math>.
+
+== ניסוח מדויק ==
+יהי <math>V\subset\mathbb R^3</math> [[קבוצה קומפקטית|קבוצה סגורה וחסומה]] ששפתה <math>\partial V</math> משטח חלק למקוטעין, ויהי <math>\mathbf F</math> שדה וקטורי בעל נגזרות חלקיות רציפות בסביבה של <math>V</math>. אז השוויון שלמעלה מתקיים, כאשר <math>\hat{\mathbf n}</math> הוא וקטור היחידה הניצב לשפה ופונה החוצה.
+
+שלושת התנאים חשובים:
+* '''משטח סגור:''' לכיפה של חצי כדור צריך להוסיף את הבסיס העגול.
+* '''כיוון החוצה:''' אם יש בגוף חלל פנימי, על דופן החלל "החוצה" פירושו לתוך החלל.
+* '''השדה חלק בכל הנפח:''' אם יש נקודה שבה השדה אינסופי המשפט נכשל, כפי שנראה בשדה של מטען נקודתי.
+
+== הוכחה ==
+=== שלב 1: תיבה ===
+תהי <math>V=[a_1,b_1]\times[a_2,b_2]\times[a_3,b_3]</math>. נטפל ברכיב <math>F_z</math>. לפי משפט פוביני אפשר לעשות תחילה את האינטגרל לפי <math>z</math>, ולפי [[המשפט היסודי של החשבון האינפיניטסימלי]]
+:<math>\iiint_V\frac{\partial F_z}{\partial z}\,dV=\iint\bigl[F_z(x,y,b_3)-F_z(x,y,a_3)\bigr]dx\,dy .</math>
+על הפאה העליונה <math>\hat{\mathbf n}=(0,0,1)</math> ולכן <math>\mathbf F\cdot\hat{\mathbf n}=F_z</math>. על התחתונה <math>\hat{\mathbf n}=(0,0,-1)</math> ולכן <math>\mathbf F\cdot\hat{\mathbf n}=-F_z</math>. על הפאות הצדדיות <math>F_z</math> אינו תורם. לכן אגף ימין הוא בדיוק השטף של <math>(0,0,F_z)</math> דרך השפה. כך גם ל-<math>F_x</math> ול-<math>F_y</math>, ומחברים.
+
+=== שלב 2: גוף בין שני גרפים ===
+יהי <math>V=\{(x,y,z):(x,y)\in D,\ g(x,y)\le z\le h(x,y)\}</math>. שוב
+:<math>\iiint_V\frac{\partial F_z}{\partial z}\,dV=\iint_D\bigl[F_z(x,y,h)-F_z(x,y,g)\bigr]dx\,dy .</math>
+צריך להראות שזה השטף. על המשטח העליון <math>z=h(x,y)</math>, וקטור ניצב כלפי מעלה הוא <math>(-h_x,-h_y,1)</math>, ואלמנט השטח הוא <math>dS=\sqrt{1+h_x^2+h_y^2}\,dx\,dy</math>. לכן
+:<math>\hat{\mathbf n}\,dS=(-h_x,-h_y,1)\,dx\,dy,\qquad (0,0,F_z)\cdot\hat{\mathbf n}\,dS=F_z\,dx\,dy .</math>
+השורש הצטמצם. במשטח התחתון הנורמל החיצוני פונה מטה והסימן מתהפך, ועל דפנות אנכיות <math>\hat n_z=0</math>. לכן השוויון נכון לרכיב <math>F_z</math>. לגוף שהוא "בין שני גרפים" בכל אחד משלושת הכיוונים (למשל כל גוף [[קבוצה קמורה|קמור]]) מחברים את שלושת הרכיבים.
+
+=== שלב 3: גוף כללי ===
+מחלקים את הגוף לחלקים פשוטים. בכל דופן פנימית משותפת הנורמלים של שני החלקים הפוכים, ולכן התרומות שלה מתבטלות. נשאר השטף דרך השפה החיצונית, ובצד השני הנפחים מתחברים. (בהוכחה מודרנית מחליפים את החיתוך בחלוקת יחידה: כותבים את <math>\mathbf F</math> כסכום של שדות, כל אחד מהם שונה מאפס רק בסביבה קטנה, ומיישרים את השפה באותה סביבה.) <math>\blacksquare</math>
+
+== דוגמאות מחושבות ==
+=== קובייה: שני הצדדים ===
+ניקח <math>\mathbf F=(xy,\;yz,\;zx)</math> בקובייה <math>[0,1]^3</math>.
+
+'''צד הנפח.''' <math>\nabla\cdot\mathbf F=y+z+x</math>. הממוצע של כל קואורדינטה הוא <math>1/2</math>, ולכן האינטגרל הוא <math>\frac12+\frac12+\frac12=\frac32</math>.
+
+'''צד המשטח.''' שש פאות:
+* <math>x=1</math>: <math>F_x=y</math>, והאינטגרל <math>\frac12</math>. <math>x=0</math>: <math>F_x=0</math>.
+* <math>y=1</math>: <math>F_y=z</math>, והאינטגרל <math>\frac12</math>. <math>y=0</math>: אפס.
+* <math>z=1</math>: <math>F_z=x</math>, והאינטגרל <math>\frac12</math>. <math>z=0</math>: אפס.
+הסכום <math>\frac32</math>. שני הצדדים שווים.
+
+=== כדור ===
+ניקח <math>\mathbf F=(x^3,y^3,z^3)</math> בכדור ברדיוס <math>R</math>.
+
+'''צד הנפח.''' <math>\nabla\cdot\mathbf F=3(x^2+y^2+z^2)=3r^2</math>. נחלק את הכדור לקליפות ששטחן <math>4\pi r^2</math>:
+:<math>\int_0^R3r^2\cdot4\pi r^2\,dr=\frac{12\pi}5R^5 .</math>
+'''צד המשטח.''' <math>\hat{\mathbf n}=(x,y,z)/R</math>, ולכן <math>\mathbf F\cdot\hat{\mathbf n}=(x^4+y^4+z^4)/R</math>. משיקולי סימטריה שלושת האיברים שווים, ו-<math>z=R\cos\theta</math>:
+:<math>\frac3R\int_0^{2\pi}\!\!\int_0^\pi R^4\cos^4\theta\,R^2\sin\theta\,d\theta\,d\varphi=3R^5\cdot2\pi\int_{-1}^1u^4\,du=3R^5\cdot2\pi\cdot\frac25=\frac{12\pi}5R^5 .</math>
+אותה תוצאה. לרדיוס 1 זה <math>7.54</math>.
+
+=== נפח מתוך שפה ===
+אם <math>\mathbf F=\frac13(x,y,z)</math> אז <math>\nabla\cdot\mathbf F=1</math>, ולכן
+:<math>\operatorname{Vol}(V)=\frac13\oiint_{\partial V}\mathbf r\cdot\hat{\mathbf n}\,dS .</math>
+לכדור <math>\mathbf r\cdot\hat{\mathbf n}=R</math>, ומתקבל <math>V=\frac13R\cdot S</math>: עם <math>S=4\pi R^2</math> זה <math>\frac43\pi R^3</math>. לכל [[פאון]] הנוסחה אומרת שהנפח הוא סכום של פירמידות שקודקודן בראשית. כך תוכנות תלת-ממד מחשבות נפח של גוף מתוך רשימת המשולשים של פניו: כל משולש <math>(\mathbf a,\mathbf b,\mathbf c)</math> תורם <math>\frac16\mathbf a\cdot(\mathbf b\times\mathbf c)</math>. לטטרהדר עם קודקודים בראשית ובשלושת וקטורי היחידה, רק פאה אחת אינה עוברת בראשית, והנפח הוא <math>\frac16\cdot1=\frac16</math>.
+
+=== המקרה שבו המשפט "נכשל" ===
+השדה של מטען נקודתי הוא <math>\mathbf F=\mathbf r/r^3</math>. נחשב את הדיברגנץ מחוץ לראשית. מכיוון ש-<math>\partial_xr=x/r</math>,
+:<math>\frac{\partial}{\partial x}\frac x{r^3}=\frac1{r^3}-\frac{3x^2}{r^5},\qquad \nabla\cdot\mathbf F=\frac3{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}=0 .</math>
+אבל השטף דרך ספרה ברדיוס <math>R</math> הוא <math>\frac1{R^2}\cdot4\pi R^2=4\pi</math>, ולא אפס. אין סתירה: השדה אינסופי בראשית, והתנאי של המשפט אינו מתקיים. שני דברים חשובים נלמדים מכאן:
+# '''השטף אינו תלוי בצורת המשטח.''' בין שני משטחים שמקיפים את הראשית השדה חלק והדיברגנץ אפס, ולכן השטף דרך שניהם שווה: תמיד <math>4\pi</math>, גם לקובייה.
+# '''כל המקור מרוכז בנקודה.''' כותבים <math>\nabla\cdot(\mathbf r/r^3)=4\pi\,\delta^3(\mathbf r)</math>, עם [[פונקציית דלתא של דיראק]], ואז המשפט חוזר להיות נכון. מכאן מגיעים ל[[משוואת פואסון]] ול[[פונקציית גרין]].
+
+== מסקנות ונוסחאות נגזרות ==
+מציבים במשפט שדות מיוחדים:
+* '''משפט הגרדיאנט.''' עבור <math>\mathbf F=f\mathbf c</math> עם <math>\mathbf c</math> קבוע, <math>\nabla\cdot\mathbf F=\mathbf c\cdot\nabla f</math>. מכיוון ש-<math>\mathbf c</math> שרירותי: <math>\iiint_V\nabla f\,dV=\oiint f\hat{\mathbf n}\,dS</math>. בפרט, עבור <math>f=1</math>, <math>\oiint\hat{\mathbf n}\,dS=0</math> לכל משטח סגור.
+* '''משפט הרוטור.''' עבור <math>\mathbf F\times\mathbf c</math> מקבלים <math>\iiint_V\nabla\times\mathbf F\,dV=\oiint\hat{\mathbf n}\times\mathbf F\,dS</math>.
+* '''אינטגרציה בחלקים.''' מהזהות <math>\nabla\cdot(f\mathbf F)=f\nabla\cdot\mathbf F+\mathbf F\cdot\nabla f</math>:
+*:<math>\iiint_Vf\,\nabla\cdot\mathbf F\,dV=\oiint f\mathbf F\cdot\hat{\mathbf n}\,dS-\iiint_V\mathbf F\cdot\nabla f\,dV .</math>
+* '''[[זהויות גרין]].''' עבור <math>\mathbf F=f\nabla g</math>: <math>\iiint_V(f\nabla^2g+\nabla f\cdot\nabla g)\,dV=\oiint f\,\frac{\partial g}{\partial n}\,dS</math>. אם מחליפים בין <math>f</math> ל-<math>g</math> ומחסרים מקבלים <math>\iiint_V(f\nabla^2g-g\nabla^2f)\,dV=\oiint\left(f\frac{\partial g}{\partial n}-g\frac{\partial f}{\partial n}\right)dS</math>.
+
+'''שימוש: יחידות הפתרון של [[משוואת לפלס]].''' נניח <math>\nabla^2f=0</math> ב-<math>V</math> ו-<math>f=0</math> על השפה. נציב <math>g=f</math> בזהות הראשונה: <math>\iiint|\nabla f|^2dV=0</math>. לכן <math>\nabla f=0</math>, ו-<math>f</math> קבועה ושווה אפס. מכאן ששני פתרונות עם אותם ערכי שפה זהים. זה הבסיס המתמטי לשיטת [[מטען דמות|מטעני הדמות]] ולסיכוך של [[כלוב פאראדיי]].
+
+== שימושים בפיזיקה ==
+=== חוק שימור: מצורה כוללת לצורה מקומית ===
+תהי <math>\rho</math> צפיפות של גודל נשמר (מסה, מטען, הסתברות) ו-<math>\mathbf J</math> צפיפות הזרם שלו. מאזן על נפח קבוע:
+:<math>\frac{d}{dt}\iiint_V\rho\,dV=-\oiint_{\partial V}\mathbf J\cdot\hat{\mathbf n}\,dS .</math>
+לפי משפט גאוס אגף ימין הוא <math>-\iiint_V\nabla\cdot\mathbf J\,dV</math>, ולכן <math>\iiint_V\left(\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J\right)dV=0</math> לכל נפח. אילו הביטוי בסוגריים היה חיובי בנקודה כלשהי, הוא היה חיובי בסביבה קטנה שלה, והאינטגרל על אותה סביבה לא היה מתאפס. לכן
+:<math>\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0 .</math>
+כך מקבלים את [[משוואת הרציפות]], ואם מציבים <math>\mathbf J=-k\nabla T</math> ([[חוק פורייה]]) גם את [[משוואת החום]].
+
+=== חוק גאוס בחשמל ובכבידה ===
+המשפט מחבר בין <math>\oiint\mathbf E\cdot\hat{\mathbf n}\,dS=Q/\varepsilon_0</math> לבין <math>\nabla\cdot\mathbf E=\rho/\varepsilon_0</math>.
+
+'''דוגמה: כדור טעון אחיד.''' מטען כולל <math>Q=1</math> ננו-קולון מפוזר אחיד בכדור ברדיוס <math>R=10</math> ס"מ. בתוך הכדור, משטח ברדיוס <math>r</math> סוגר מטען <math>Q(r/R)^3</math>, ולכן <math>E\cdot4\pi r^2=Q(r/R)^3/\varepsilon_0</math> ו
+:<math>E=\frac{Q\,r}{4\pi\varepsilon_0R^3}\ (r\le R),\qquad E=\frac{Q}{4\pi\varepsilon_0r^2}\ (r\ge R).</math>
+על פני הכדור <math>E=8.988\times10^9\times10^{-9}/0.01=899</math> וולט למטר, במרחק 5 ס"מ מהמרכז 449, ובמרחק 20 ס"מ 225. בדיקה מקומית: בפנים <math>\mathbf E</math> פרופורציונלי ל-<math>\mathbf r</math>, ו-<math>\nabla\cdot\mathbf r=3</math>, ולכן <math>\nabla\cdot\mathbf E=\frac{3Q}{4\pi\varepsilon_0R^3}=\rho/\varepsilon_0</math>.
+
+באותו אופן <math>\nabla\cdot\mathbf g=-4\pi G\rho</math> ב[[חוק הכבידה העולמי|כבידה]], ו-<math>\nabla\cdot\mathbf B=0</math> ב[[שדה מגנטי]]: אין מטענים מגנטיים, והשטף המגנטי דרך כל משטח סגור הוא אפס.
+
+=== חוק ארכימדס ===
+[[חוק ארכימדס|כוח העילוי]] הוא מסקנה של שורה אחת. לחץ הנוזל בעומק <math>-z</math> הוא <math>p=p_0-\rho gz</math>, והכוח על גוף שקוע הוא <math>-\oiint p\hat{\mathbf n}\,dS</math>. לפי משפט הגרדיאנט
+:<math>\mathbf F=-\iiint_V\nabla p\,dV=\rho gV\,\hat{\mathbf z} .</math>
+הכוח פונה למעלה ושווה למשקל הנוזל שנדחק, בלי תלות בצורת הגוף. לגוף בנפח ליטר אחד במים: <math>1000\times9.81\times0.001=9.81</math> ניוטון.
+
+=== מכניקת הרצף ===
+אם <math>\sigma</math> הוא [[טנזור מאמץ|טנזור המאמצים]], הכוח על נפח חומר הוא <math>\oiint\sigma\hat{\mathbf n}\,dS=\iiint\nabla\cdot\sigma\,dV</math>. מכאן [[משוואת התנע של קושי]] ו[[משוואות נאוויה-סטוקס]]. בשיטת הנפחים הסופיים בחישוב נומרי של זרימות עובדים ישירות עם השטפים דרך דפנות התאים, ואז השימור מתקיים בדיוק גם ברשת גסה.
+
+== ממדים אחרים והכללות ==
+* '''מימד 1:''' "נפח" הוא קטע <math>[a,b]</math>, "שפה" היא שתי נקודות עם נורמלים <math>-1</math> ו-<math>+1</math>, והמשפט הוא <math>\int_a^bF'\,dx=F(b)-F(a)</math>.
+* '''מימד 2:''' <math>\iint_D\nabla\cdot\mathbf F\,dA=\oint_{\partial D}\mathbf F\cdot\hat{\mathbf n}\,ds</math>. זה [[משפט גרין]], אחרי סיבוב השדה ב-90 מעלות. לדוגמה, <math>\mathbf F=(x,y)</math> בעיגול היחידה: <math>2\cdot\pi=1\cdot2\pi</math>.
+* '''מימד <math>n</math>:''' אותו ניסוח. בפרט, לכדור <math>n</math>-ממדי מתקיים <math>S=nV/R</math>.
+* '''יריעות:''' על [[יריעה רימנית]] הדיברגנץ הוא <math>\frac1{\sqrt{|g|}}\partial_i(\sqrt{|g|}F^i)</math>, והמשפט זהה.
+* '''[[משפט סטוקס]] המוכלל:''' <math>\int_Md\omega=\int_{\partial M}\omega</math> לכל [[תבנית דיפרנציאלית]]. משפט גאוס הוא המקרה שבו <math>\omega</math> היא תבנית השטף <math>F_x\,dy\wedge dz+F_y\,dz\wedge dx+F_z\,dx\wedge dy</math>, שהנגזרת החיצונית שלה היא <math>(\nabla\cdot\mathbf F)\,dx\wedge dy\wedge dz</math>.
+
+== היסטוריה ==
+[[ז'וזף-לואי לגראנז']] השתמש במקרה מיוחד של המשפט כבר ב-1762, בעבודה על התפשטות קול. [[קרל פרידריך גאוס]] הוכיח מקרים מיוחדים ב-1813, בעבודה על משיכה של [[אליפסואיד]]ים, ושב לנושא ב-1833 וב-1839. את ההוכחה הכללית הראשונה נתן מיכאיל אוסטרוגרדסקי, שהציג אותה בפריז ב-1826 ופרסם אותה בסנקט פטרבורג ב-1831. גם [[סימאון דני פואסון]] ו[[ג'ורג' גרין]] הגיעו למקרים מיוחדים באותן שנים. לכן ברוסית נהוג השם "משפט אוסטרוגרדסקי–גאוס".
+
+== טעויות נפוצות ==
+* '''שטף אפס אינו אומר שהשדה אפס.''' שדה אחיד נכנס מצד אחד ויוצא מהשני, והשטף הכולל אפס.
+* '''דיברגנץ חיובי אינו אומר שהחיצים "מתרחקים".''' השדה <math>\mathbf r/r^3</math> נראה מתפזר, והדיברגנץ שלו אפס בכל נקודה מחוץ לראשית: הגידול בשטח מתקזז בדיוק עם ההיחלשות.
+* '''משטח פתוח.''' לשטף דרך משטח פתוח משתמשים בחישוב ישיר, או סוגרים אותו במכסה ומחסרים את תרומת המכסה.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/DivergenceTheoremExamples.lean DivergenceTheoremExamples.lean]. בקובץ מוכחים: המקרה החד-ממדי; שני צדי המשפט בדוגמת הקובייה (<math>3/2</math>) ובדוגמת הכדור (<math>12\pi R^5/5</math>, כאינטגרלים ממשיים); שהשטף ליחידת נפח מקובייה בגודל <math>h</math> סביב <math>(1,1,1)</math> הוא <math>9+3h^2/4</math>, ולכן שואף לדיברגנץ; שהדיברגנץ של <math>\mathbf r/r^3</math> מתאפס מחוץ לראשית והשטף שלו <math>4\pi</math>; ואת המספרים של נפח הכדור, הטטרהדר, הכדור הטעון וחוק ארכימדס. המשפט הכללי אינו מוכח בקובץ; גרסה לתיבות נמצאת בספריית Mathlib. אין אקסיומה ניסיונית, כי הטענה מתמטית.
+
+== ראו גם ==
+* [[משפט סטוקס]]
+* [[משפט גרין]]
+* [[דיברגנץ]]
+* [[חוק גאוס]]
+* [[משוואת הרציפות]]
+* [[זהויות גרין]]
+* [[חשבון וקטורי]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* V. J. Katz, ''The history of Stokes' theorem'', Mathematics Magazine '''52''' (1979), 146–156
+* E. Kreyszig, ''Advanced Engineering Mathematics'', Wiley
+* E. M. Purcell, D. J. Morin, ''Electricity and Magnetism'', Cambridge University Press
+</div>
+
+[[קטגוריה:חשבון וקטורי]]
+[[קטגוריה:אנליזה וקטורית]]
+[[קטגוריה:אלקטרוסטטיקה]]
