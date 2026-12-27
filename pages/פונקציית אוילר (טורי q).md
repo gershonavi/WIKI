@@ -60,7 +60,7 @@
 \ln\phi(q) = \sum_{n=1}^\infty b_n q^n,\qquad b_n=-\sum_{d\mid n}\frac{1}{d},
 ```
 
- כלומר $`-b_n`$ הם $`\tfrac11,\tfrac32,\tfrac43,\tfrac74,\tfrac65,\tfrac{12}6,\tfrac87,\tfrac{15}8,\tfrac{13}9,\tfrac{18}{10},\dots`$. בגלל הזהות $`\sigma(n) = \sum_{d\mid n} d = \sum_{d\mid n} \tfrac{n}{d}`$, כאשר $`\sigma(n)`$ היא [פונקציית סכום המחלקים](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA_%D7%9E%D7%97%D7%9C%D7%A7%D7%99%D7%9D), אפשר לכתוב גם
+ כלומר $`-b_n`$ הם $`\tfrac11,\tfrac32,\tfrac43,\tfrac74,\tfrac65,\tfrac{12}6,\tfrac87,\tfrac{15}8,\tfrac{13}9,\tfrac{18}{10},\dots`$. בגלל הזהות $`\sigma(n) = \sum_{d\mid n} d = \sum_{d\mid n} \tfrac{n}{d}`$, כאשר $`\sigma(n)`$ היא [פונקציית סכום המחלקים](%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%9E%D7%97%D7%9C%D7%A7%D7%99%D7%9D.md), אפשר לכתוב גם
 
 
 
