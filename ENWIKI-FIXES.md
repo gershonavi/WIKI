@@ -4749,3 +4749,11 @@ Status: proposed, not yet edited.
 - The infobox accuracy range (30–500 cm) does not match the body, which gives about 2 cm for high-end survey receivers and about 5 m for legacy civil receivers.
 - The OCX section is internally inconsistent: it says the program was canceled in April 2026, but also that Blocks I and II were accepted on July 1, 2025 and that the system "will enter service in December 2025".
 - Status: proposed, not yet edited.
+
+## 1150. Diamond anvil cell
+- The lead gives a maximum pressure of 770 GPa, while the body says the attainable range "today" extends to 640 GPa and the record list ends at 550 GPa (1987); the figures should be reconciled and dated.
+- The text says laser heating was introduced "only 8 years after" the first cell of 1957–58 (i.e. about 1966), but the first laser-heating system it cites is Ming and Bassett, 1974.
+- The anvil mass "1/8 to 1/3 carat (25 to 70 mg)": 1/3 carat is about 67 mg (1 carat = 200 mg), not 70 mg.
+- The reference for ice X is dated "July 1986" while its volume and year (273, 1996) belong to 1996.
+- The gas-loading media table contains stray text ("Daphne 7474"), and one citation has a malformed page range ("434–442–230").
+- Status: proposed, not yet edited.

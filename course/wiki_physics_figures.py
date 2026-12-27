@@ -53801,6 +53801,54 @@ def _l3200():
     plt.tight_layout()
     save('L3200-1-gps')
 
+@fig('L3201-1-diamond-anvil-cell')
+def _l3201():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    # upper diamond (brilliant cut, inverted): table on top, culet at bottom
+    up = np.array([[-3, 4.2], [3, 4.2], [3.6, 3.4], [0.6, 0.35], [-0.6, 0.35], [-3.6, 3.4]])
+    lo = up.copy(); lo[:, 1] = -lo[:, 1]
+    a.fill(up[:, 0], up[:, 1], color='#cfe8ff', ec=BLUE, lw=1.5)
+    a.fill(lo[:, 0], lo[:, 1], color='#cfe8ff', ec=BLUE, lw=1.5)
+    a.fill([-4.5, -0.25, -0.25, -4.5], [-0.35, -0.35, 0.35, 0.35], color='#999999')
+    a.fill([0.25, 4.5, 4.5, 0.25], [-0.35, -0.35, 0.35, 0.35], color='#999999')
+    a.fill([-0.25, 0.25, 0.25, -0.25], [-0.35, -0.35, 0.35, 0.35], color='#ffd27f', ec='k', lw=0.6)
+    a.plot([0.12], [0.05], 'o', color=RED, ms=4)
+    a.annotate('', xy=(0, 4.25), xytext=(0, 5.6), arrowprops=dict(arrowstyle='-|>', color='k', lw=2))
+    a.annotate('', xy=(0, -4.25), xytext=(0, -5.6), arrowprops=dict(arrowstyle='-|>', color='k', lw=2))
+    a.text(0.3, 5.0, 'force F', fontsize=9)
+    a.text(-4.4, 0.6, 'metal gasket', fontsize=8)
+    a.text(1.0, -1.25, 'sample chamber + medium', fontsize=8)
+    a.annotate('', xy=(0.15, -0.1), xytext=(1.0, -1.0), arrowprops=dict(arrowstyle='-', lw=0.8))
+    a.text(0.9, 0.9, 'ruby chip', fontsize=8, color=RED)
+    a.text(-2.0, 2.4, 'diamond', fontsize=9, color=BLUE); a.text(-2.0, -2.6, 'diamond', fontsize=9, color=BLUE)
+    a.text(-4.9, -5.3, 'culet: flat tip,\n20-500 um', fontsize=8)
+    a.annotate('', xy=(5.4, 4.6), xytext=(5.4, -4.6), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    a.text(5.55, -0.3, 'light, X-rays', fontsize=8, color=GREEN, rotation=90)
+    a.set_xlim(-5, 6.4); a.set_ylim(-6, 6); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Opposed-anvil geometry (not to scale)')
+    b = ax[1]
+    d = np.logspace(np.log10(10e-6), np.log10(1e-3), 300)
+    for F, cl in [(100, GREEN), (1000, BLUE), (10000, RED)]:
+        b.loglog(d * 1e6, F / (np.pi * (d / 2) ** 2) / 1e9, color=cl, lw=2, label='F = %g N' % F)
+    b.axhline(360, color='k', ls='--', lw=1); b.text(12, 400, "Earth's centre ~360 GPa", fontsize=8)
+    b.axhline(100, color='gray', ls=':', lw=1); b.text(12, 110, '100 GPa = 1 Mbar', fontsize=8)
+    b.plot(300, 14.15, 'ko'); b.text(25, 3.0, '1000 N on 300 um: 14 GPa', fontsize=8)
+    b.set_xlabel('culet diameter (um)'); b.set_ylabel('mean pressure F/A (GPa)')
+    b.set_title('P = F / A'); b.legend(fontsize=8, loc='lower left'); b.set_ylim(0.1, 3e4)
+    c = ax[2]
+    P = np.linspace(0, 150, 300)
+    A_, B_, l0 = 1904.0, 7.665, 694.24
+    lam = l0 * (1 + B_ * P / A_) ** (1 / B_)
+    c.plot(P, lam, color=RED, lw=2, label='Mao 1986: P = (A/B)[(l/l0)^B - 1]')
+    c.plot(P, l0 * (1 + P / A_), color='k', ls='--', lw=1.4, label='linear: 0.365 nm/GPa')
+    Pw = A_ / B_ * ((700 / l0) ** B_ - 1)
+    c.plot(Pw, 700, 'o', color=BLUE); c.text(Pw + 4, 699, 'l = 700.00 nm -> 16.24 GPa', fontsize=8, color=BLUE)
+    c.set_xlabel('pressure (GPa)'); c.set_ylabel('ruby R1 wavelength l (nm)')
+    c.set_title('Ruby fluorescence pressure gauge'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3201-1-diamond-anvil-cell')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
