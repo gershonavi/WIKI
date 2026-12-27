@@ -65158,6 +65158,18 @@ def _l2324():
     plt.tight_layout()
     save('L2324-1-tests-of-gr')
 
+@fig('H1019-1-tau')
+def _h1019():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; m = [.511, 105.66, 1776.9]; a.bar(['electron', 'muon', 'tau'], m, color=[GREY, ORANGE, BLUE], width=.55); a.set_yscale('log'); a.set_ylim(.1, 1e4)
+    for i, v in enumerate(m): a.text(i, v * 1.25, f'{v:g} MeV', ha='center')
+    a.axhline(938.3, color=RED, ls=':'); a.text(-.4, 1050, 'proton', color=RED, fontsize=9); a.set_ylabel('mass (MeV)'); a.set_title('Three charged leptons')
+    b = ax[1]; B = np.linspace(17.4, 18.2, 50); b.plot(B, 2.1969811 * 7.43453e-1 * B / 100 * 10, color=BLUE, lw=2.5, label='prediction from the muon'); b.axhspan(2.898, 2.908, color=RED, alpha=.35, label='measured lifetime'); b.axvspan(17.78, 17.86, color=GREEN, alpha=.25, label='measured branching ratio')
+    b.set_xlabel('branching ratio to an electron (%)'); b.set_ylabel('tau lifetime (0.1 ps)'); b.set_ylim(2.83, 2.98); b.legend(fontsize=9, loc='upper left'); b.set_title('Lepton universality')
+    c_ = ax[2]; v = [25.5, 10.8, 9.3, 9.0, 10.2, 17.4, 17.8]; n = ['2 pions', '1 pion', '1 charged + 2 neutral pions', '3 charged pions', 'other hadrons', 'muon', 'electron']
+    c_.pie(v, labels=[f'{q}\n{w} %' for q, w in zip(n, v)], colors=['#1f6feb', '#5b93ef', '#86aff3', '#b1caf7', '#d6e3fb', '#e16f24', '#9a9a9a'], startangle=90, textprops=dict(fontsize=9), wedgeprops=dict(edgecolor='w')); c_.set_title('What the tau decays to')
+    plt.tight_layout()
+    save('H1019-1-tau')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
