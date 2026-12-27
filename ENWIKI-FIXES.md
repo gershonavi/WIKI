@@ -5336,3 +5336,7 @@ Status: proposed, not yet edited.
 ## 1271. Ferromagnetic resonance
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1272. Riemann curvature tensor
+- No errors found.
+- Status: proposed, not yet edited.

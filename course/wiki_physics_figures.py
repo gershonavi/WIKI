@@ -59688,6 +59688,62 @@ def _l3418():
     plt.tight_layout()
     save('L3418-1-ferromagnetic-resonance')
 
+@fig('L1115-1-riemann')
+def _l1115():
+    f = plt.figure(figsize=(16, 5))
+    a = f.add_subplot(1, 3, 1, projection='3d')
+    u, v = np.mgrid[0:2 * np.pi:49j, 0:np.pi:25j]
+    a.plot_wireframe(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color='0.86', lw=0.5)
+    s = np.linspace(0, np.pi / 2, 60)
+    # pole -> equator (lon 0), equator lon 0->90, back to pole
+    a.plot(np.sin(s), 0 * s, np.cos(s), color='k', lw=2)
+    a.plot(np.cos(s), np.sin(s), 0 * s, color='k', lw=2)
+    a.plot(0 * s, np.sin(s), np.cos(s), color='k', lw=2)
+    L = 0.34
+    def q(p, d, col, lw=1.8):
+        a.quiver(*p, *(L * np.array(d)), color=col, lw=lw, arrow_length_ratio=0.35)
+    for t in (np.pi / 6, np.pi / 3):
+        q((np.sin(t), 0, np.cos(t)), (np.cos(t), 0, -np.sin(t)), GREEN)
+    for t in (0, np.pi / 6, np.pi / 3, np.pi / 2):
+        q((np.cos(t), np.sin(t), 0), (0, 0, -1), GREEN)
+    for t in (np.pi / 3, np.pi / 6):
+        q((0, np.sin(t), np.cos(t)), (0, np.cos(t), -np.sin(t)), GREEN)
+    q((0, 0, 1), (1.25, 0, 0), BLUE, 3); q((0, 0, 1), (0, 1.25, 0), RED, 3)
+    a.text(0.75, -0.1, 1.22, 'start', color=BLUE); a.text(0, 0.62, 1.2, 'end', color=RED)
+    a.view_init(28, 42); a.set_box_aspect((1, 1, 1)); a.set_axis_off()
+    a.set_xlim(-0.8, 0.8); a.set_ylim(-0.8, 0.8); a.set_zlim(-0.8, 0.8)
+    a.set_title('Parallel transport round an octant:\nrotation = K x area = 90 degrees')
+    b = f.add_subplot(1, 3, 2)
+    t = np.linspace(0, 2 * np.pi, 25)[:-1]
+    x, y = np.cos(t), np.sin(t)
+    tt = np.linspace(0, 2 * np.pi, 200)
+    b.plot(np.cos(tt), np.sin(tt), color='0.6', lw=1)
+    k = 0.28
+    b.plot((1 - k) * np.cos(tt), (1 + 2 * k) * np.sin(tt), color=RED, lw=1.4, ls='--', label='shape a little later')
+    b.quiver(x, y, -k * x, 2 * k * y, color=BLUE, angles='xy', scale_units='xy', scale=1, width=0.006)
+    b.plot(x, y, 'o', color='k', ms=4, label='freely falling particles')
+    b.annotate('', (0, -2.15), (0, -1.7), arrowprops=dict(arrowstyle='-|>', color='k'))
+    b.text(0.1, -2.08, 'to the mass', fontsize=10)
+    b.text(-2.3, 1.45, 'stretch\n+2GM/r^3', fontsize=10, color=BLUE)
+    b.text(1.15, 0.35, 'squeeze\n-GM/r^3', fontsize=10, color=BLUE)
+    b.set_aspect('equal'); b.set_xlim(-2.4, 2.4); b.set_ylim(-2.3, 2.3)
+    b.set_xlabel('transverse separation'); b.set_ylabel('radial separation')
+    b.set_title('Tidal field of a spherical mass'); b.legend(fontsize=8, loc='upper right')
+    c_ = f.add_subplot(1, 3, 3)
+    n = np.arange(1, 7)
+    rie = n ** 2 * (n ** 2 - 1) // 12
+    ric = np.array([0, 1, 6, 10, 15, 21])
+    wey = np.where(n >= 4, rie - n * (n + 1) // 2, 0)
+    w = 0.27
+    for dx, dat, col, lab in ((-w, rie, BLUE, 'Riemann'), (0, ric, GREEN, 'Ricci'), (w, wey, RED, 'Weyl')):
+        c_.bar(n + dx, dat, w, color=col, label=lab)
+        for xi, d in zip(n, dat):
+            c_.text(xi + dx, d + 1, str(d), ha='center', fontsize=8)
+    c_.set_xlabel('dimension n'); c_.set_ylabel('independent components')
+    c_.set_title('Independent components at a point'); c_.legend()
+    plt.tight_layout()
+    save('L1115-1-riemann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
