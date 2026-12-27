@@ -6171,3 +6171,7 @@ Status: proposed, not yet edited.
 ## 1466. Singlet state
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1467. Self-energy
+- The article says that the self-energy operator is generally complex and that the inverse of its imaginary part gives the lifetime. The factor should be stated: with Σ = Re Σ − iΓ/2 the lifetime is ħ/Γ, i.e. the inverse of twice the imaginary part, not of the imaginary part itself.
+- Status: proposed, not yet edited.

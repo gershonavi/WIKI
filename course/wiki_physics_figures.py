@@ -65219,6 +65219,35 @@ def _l4436():
     plt.tight_layout()
     save('L4436-1-singlet-state')
 
+@fig('L2323-1-self-energy')
+def _l2323():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    for a, b in [(-2, 1.93), (2.07, 5)]:
+        E = np.linspace(a, b, 300); ax[0].plot(E, 1 / (E - 2), color=RED, lw=2.3, label='self-energy 1/(E - 2)' if a < 0 else None)
+    E = np.linspace(-2, 5, 10); ax[0].plot(E, E, color=BLUE, lw=2, label='E')
+    for e0 in (1 - np.sqrt(2), 1 + np.sqrt(2)):
+        ax[0].plot(e0, e0, 'ko', ms=7); ax[0].text(e0 + 0.15, e0 - 0.55, '%.3f' % e0, fontsize=11)
+    ax[0].axvline(2, color='gray', ls=':', lw=1); ax[0].axhline(0, color='gray', lw=0.6)
+    ax[0].set_ylim(-4, 5); ax[0].set_xlim(-2, 5); ax[0].set_xlabel('E'); ax[0].set_title('Two coupled levels (0 and 2, V = 1)'); ax[0].legend(fontsize=10, loc='upper left')
+    w = np.linspace(-3, 4, 2000)
+    # level at 0 coupled to a smooth band centred at 1.5: self-energy from a Lorentzian bath
+    g, b0, gam = 1.05, 1.3, 1.1
+    S = g ** 2 / (w - b0 + 1j * gam)
+    A = -np.imag(1 / (w - S + 1e-9j)) / np.pi
+    ax[1].plot(w, A, color=BLUE, lw=2.5, label='with self-energy'); ax[1].fill_between(w, 0, A, color=BLUE, alpha=0.15)
+    ax[1].annotate('', (0, 1.7), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); ax[1].plot([], [], color=RED, lw=2.5, label='bare particle (infinitely sharp)')
+    ip = np.argmax(A); ax[1].annotate('', (w[ip], 1.35), (0, 1.35), arrowprops=dict(arrowstyle='<->')); ax[1].text(w[ip] / 2, 1.4, 'shift', ha='center', fontsize=10)
+    ax[1].annotate('weight moved to\nthe background', (1.4, 0.16), (1.7, 0.6), arrowprops=dict(arrowstyle='->'), fontsize=10)
+    ax[1].set_ylim(0, 1.9); ax[1].set_xlabel('energy'); ax[1].set_ylabel('spectral function'); ax[1].set_title('A dressed particle'); ax[1].legend(fontsize=9, loc='upper right')
+    L = np.logspace(0, 22.4, 300); al = 1 / 137.036
+    ax[2].loglog(L * 0.511e-3, al / 2 * L * 100, color=RED, lw=2.3, label='classical sphere')
+    ax[2].loglog(L[5:] * 0.511e-3, 3 * al / (2 * np.pi) * np.log(L[5:]) * 100, color=BLUE, lw=2.5, label='quantum electrodynamics')
+    ax[2].axhline(100, color='gray', ls=':'); ax[2].text(1e12, 130, 'as large as the mass itself', fontsize=9, color='gray', ha='center')
+    ax[2].plot(1.22e19, 18, 'ko', ms=7); ax[2].text(4e18, 6, 'Planck energy: 18%', ha='right', fontsize=10)
+    ax[2].set_ylim(0.05, 1e4); ax[2].set_xlabel('cutoff energy (GeV)'); ax[2].set_ylabel('self-energy / electron mass (%)'); ax[2].set_title('Electron mass correction'); ax[2].legend(fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('L2323-1-self-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
