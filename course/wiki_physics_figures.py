@@ -63411,6 +63411,39 @@ def _l5427():
     plt.tight_layout()
     save('L5427-1-semiclassical')
 
+@fig('L4426-1-spin-polarization')
+def _l4426():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.logspace(-3, 2.6, 400); kB = 1.380649e-23
+    a.loglog(T, np.tanh(9.2847647e-24 / (kB * T)), color=BLUE, lw=2, label='electrons')
+    a.loglog(T, np.tanh(1.41060680e-26 / (kB * T)), color=RED, lw=2, label='protons')
+    a.axvline(300, color='gray', ls=':'); a.text(45, 1.6, '300 K', fontsize=9)
+    a.set_xlabel('temperature (K)'); a.set_ylabel('equilibrium polarization')
+    a.set_ylim(1e-6, 3)
+    a.set_title('Polarization in a field of 1 T: P = tanh(mu B / kT)')
+    a.legend(fontsize=9, loc='lower left')
+    b = ax[1]
+    names = ['NiFe', 'Co', 'Fe', 'Ni', 'NiMnSb', 'LSMO', 'CrO2']
+    v = [37, 42, 45, 46.5, 58, 78, 90]; e = [5, 2, 2, 1, 2.3, 4, 3.6]
+    b.bar(range(7), v, yerr=e, color=BLUE, alpha=0.75, capsize=4)
+    b.axhline(100, color='gray', ls=':'); b.text(-0.4, 101.5, 'half-metal (100 %)', fontsize=8)
+    b.plot([1.6, 2.4], [27.5, 27.5], color=RED, lw=3)
+    b.text(2, 22.5, '27.5', fontsize=9, color='white', ha='center')
+    b.set_xticks(range(7)); b.set_xticklabels(names, fontsize=9)
+    b.set_ylim(0, 112); b.set_ylabel('current polarization (%)')
+    b.set_title('Point-contact measurement (Soulen et al. 1998)')
+    c = ax[2]
+    lab = ['D +1\nT +1/2', 'D 0\nT +1/2', 'D +1\nT -1/2', 'unpolarized\naverage']
+    c.bar(range(4), [1, 2/3, 1/3, 2/3], color=[GREEN, BLUE, RED, '#999999'])
+    for i, s in enumerate(['1', '2/3', '1/3', '2/3']):
+        c.text(i, [1, 2/3, 1/3, 2/3][i] + 0.02, s, ha='center', fontsize=12)
+    c.set_xticks(range(4)); c.set_xticklabels(lab, fontsize=9)
+    c.set_ylim(0, 1.15); c.set_ylabel('probability of total spin 3/2')
+    c.set_title('D-T fusion: parallel spins gain a factor 3/2')
+    plt.tight_layout()
+    save('L4426-1-spin-polarization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
