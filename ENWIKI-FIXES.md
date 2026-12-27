@@ -6275,3 +6275,7 @@ Status: proposed, not yet edited.
 ## 1491. Absolute zero
 - History section, 1883: the temperature given for the first measurable quantity of liquid oxygen (about -218 °C) is close to the freezing point of oxygen; the normal boiling point, at which it liquefies, is -183 °C. The source should be checked.
 - Status: proposed, not yet edited.
+
+## 1492. Dilution refrigerator
+- No errors found.
+- Status: proposed, not yet edited.

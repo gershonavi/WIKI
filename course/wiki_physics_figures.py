@@ -65813,6 +65813,31 @@ def _h3024():
     plt.tight_layout()
     save('H3024-1-absolute-zero')
 
+@fig('L3454-1-dilution')
+def _l3454():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(0, 0.867, 200); u = T / 0.867
+    xl = 0.066 + 0.55 * T ** 2 + (0.675 - 0.066 - 0.55 * 0.867 ** 2) * u ** 6; xr = 1 - 0.325 * np.where(u > 0, np.exp(-1.5 * (1 / np.maximum(u, 1e-3) - 1)), 0) * u
+    a.fill_betweenx(T, xl, xr, color='#ffd54f', alpha=0.5); a.plot(xl, T, color=BLUE, lw=2.5); a.plot(xr, T, color=RED, lw=2.5)
+    a.plot([0, 0.675], [2.17, 0.867], color=GREEN, lw=2.5); a.plot(0.066, 0, 'o', color='k', clip_on=False); a.text(0.09, 0.03, '6.6%', fontsize=10)
+    a.text(0.5, 0.35, 'two phases', ha='center'); a.text(0.12, 0.75, 'superfluid\nmixture', ha='center', fontsize=9); a.text(0.65, 1.5, 'normal liquid', ha='center', fontsize=10)
+    a.set_xlim(0, 1); a.set_ylim(0, 2.3); a.set_xlabel('fraction of helium-3'); a.set_ylabel('temperature (K)'); a.set_title('Phase diagram (sketch)')
+    b = ax[1]
+    T = np.logspace(-2.5, 0.3, 300); n = 1e-4
+    b.loglog(T, 84 * n * T ** 2, color=BLUE, lw=2.5, label='dilution, 100 umol/s')
+    b.loglog(T, 2e-1 * np.exp(-2.5 / T) * 20, color=RED, lw=2.5, label='pumped helium-3 (scaled)'); b.loglog(T, 2e-1 * np.exp(-7.2 / T) * 200, color=GREEN, lw=2.5, label='pumped helium-4 (scaled)')
+    b.plot([0.1, 0.01], [84e-6, 0.84e-6], 'o', color='k'); b.text(0.03, 1.5e-4, '84 uW', fontsize=9); b.text(0.0035, 2.2e-6, '0.84 uW', fontsize=9)
+    b.set_ylim(1e-8, 1e1); b.set_xlabel('temperature (K)'); b.set_ylabel('cooling power (W)'); b.legend(fontsize=9, loc='upper left'); b.set_title('A power law beats an exponential')
+    c = ax[2]
+    def box(x, y, w, h, t, col): c.add_patch(plt.Rectangle((x, y), w, h, fc=col, ec='k', alpha=0.35)); c.text(x + w + 0.15, y + h / 2, t, va='center', fontsize=9)
+    box(1, 8.6, 2.4, 0.8, 'condenser, 1.3 K', RED); box(1, 6.4, 2.4, 1.1, 'still, 0.7 K\n(about 1% helium-3)', GREEN); box(1, 3.7, 2.4, 1.5, 'heat exchangers', '0.6'); box(1, 1.8, 2.4, 0.8, 'concentrated phase', RED); box(1, 0.8, 2.4, 1.0, 'dilute phase, 10 mK', BLUE)
+    c.annotate('', xy=(1.5, 2.3), xytext=(1.5, 10.4), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); c.annotate('', xy=(2.9, 7.2), xytext=(2.9, 1.3), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.5)); c.annotate('', xy=(3.2, 10.4), xytext=(3.2, 7.2), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.5))
+    c.text(1.5, 10.55, 'gas in', ha='center', fontsize=9, color=RED); c.text(3.2, 10.55, 'to pump', ha='center', fontsize=9, color=GREEN)
+    c.set_xlim(0.5, 7); c.set_ylim(0.4, 11.2); c.axis('off'); c.set_title('The helium-3 circuit')
+    plt.tight_layout()
+    save('L3454-1-dilution')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
