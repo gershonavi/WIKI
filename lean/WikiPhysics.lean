@@ -1270,3 +1270,4 @@ import WikiPhysics.QuantumTriviality
 import WikiPhysics.AcousticMetamaterial
 import WikiPhysics.NeutronDiffraction
 import WikiPhysics.KelvinHelmholtzInstability
+import WikiPhysics.EinsteinHilbertAction
