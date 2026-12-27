@@ -1181,3 +1181,4 @@ import WikiPhysics.ChemicalVaporDeposition
 import WikiPhysics.PathIntegral
 import WikiPhysics.MassEnergyEquivalence
 import WikiPhysics.QuantumFoundations
+import WikiPhysics.AcousticAttenuation
