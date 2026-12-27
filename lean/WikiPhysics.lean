@@ -1515,3 +1515,4 @@ import WikiPhysics.DilutionRefrigerator
 import WikiPhysics.OpticalLattice
 import WikiPhysics.ContactResistance
 import WikiPhysics.EvanescentWave
+import WikiPhysics.RotationsFourDimensions
