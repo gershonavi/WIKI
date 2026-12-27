@@ -57169,6 +57169,46 @@ def _l3402():
     plt.tight_layout()
     save('L3402-1-second-sound')
 
+@fig('L3404-1-diffusion-coefficient')
+def _l3404():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    items = [('H2 in air', 0.41, BLUE), ('O2 in air', 0.21, BLUE), ('CO2 in air', 0.16, BLUE),
+             ('He in water', 6.28e-5, GREEN), ('CO2 in water', 1.92e-5, GREEN), ('ethanol in water', 0.84e-5, GREEN),
+             ('H in Fe, 100 C', 1.24e-7, RED), ('H in Fe, 10 C', 1.66e-9, RED), ('Al in Cu, 20 C', 1.3e-30, RED)]
+    y = np.arange(len(items))[::-1]
+    for yi, (lab, v, col) in zip(y, items):
+        a.barh(yi, np.log10(v) + 32, left=-32, color=col, alpha=0.8)
+        a.text(np.log10(v) + 0.4, yi, '%.2g' % v, va='center', fontsize=8)
+    a.set_yticks(y); a.set_yticklabels([i[0] for i in items], fontsize=9)
+    a.set_xlabel('log10 D  (D in cm^2/s)'); a.set_xlim(-32, 3)
+    a.set_title('Diffusion coefficients: gases, liquids, solids')
+    b = ax[1]
+    T1, T2 = 283.15, 373.15; D1, D2 = 1.66e-9, 1.24e-7
+    E = 8.314462618 * np.log(D2 / D1) / (1 / T1 - 1 / T2)
+    invT = np.linspace(1 / 400, 1 / 270, 100)
+    D0 = D1 * np.exp(E / (8.314462618 * T1))
+    b.semilogy(1000 * invT, D0 * np.exp(-E * invT / 8.314462618), color=RED, lw=2,
+               label='Arrhenius line, E = %.0f kJ/mol' % (E / 1000))
+    b.semilogy([1000 / T1, 1000 / T2], [D1, D2], 'ko', label='table values (H in Fe)')
+    b.set_xlabel('1000 / T  (1/K)'); b.set_ylabel('D (cm^2/s)')
+    b.set_title('Arrhenius plot: slope = -E/R')
+    b.legend(fontsize=9)
+    c = ax[2]
+    names = ['O2-air', 'CO2-air', 'H2O-air']
+    tab = [0.210, 0.160, 0.260]; ce = [0.2048, 0.1545, 0.2139]
+    xx = np.arange(3)
+    c.bar(xx - 0.18, tab, 0.36, color=BLUE, label='table (25 C, 1 atm)')
+    c.bar(xx + 0.18, ce, 0.36, color=GREEN, label='Chapman-Enskog, LJ potential')
+    for i in range(3):
+        c.text(xx[i] + 0.18, ce[i] + 0.005, '%+.0f%%' % (100 * (ce[i] / tab[i] - 1)), ha='center', fontsize=9)
+    c.set_xticks(xx); c.set_xticklabels(names)
+    c.set_ylabel('D (cm^2/s)'); c.set_ylim(0, 0.32)
+    c.set_title('Kinetic theory vs measurement')
+    c.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L3404-1-diffusion-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
