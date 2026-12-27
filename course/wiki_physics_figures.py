@@ -60036,6 +60036,38 @@ def _l1122():
     plt.tight_layout()
     save('L1122-1-proton-radius')
 
+@fig('L1121-1-seesaw')
+def _l1121():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    M = np.logspace(-1.5, 3, 300); rt = np.sqrt(M ** 2 + 4)
+    a.loglog(M, (rt + M) / 2, color=RED, lw=2.2, label='heavy state')
+    a.loglog(M, 2 / (rt + M), color=BLUE, lw=2.2, label='light state')
+    a.axhline(1, color='0.6', lw=1, ls=':'); a.text(0.035, 1.15, 'geometric mean = D', fontsize=9)
+    a.loglog(M[M > 3], 1 / M[M > 3], color='k', lw=1, ls='--', label='D^2 / M')
+    a.set_xlabel('Majorana mass M / D'); a.set_ylabel('|eigenvalue| / D'); a.set_title('One side goes up, the other down'); a.legend(fontsize=9)
+    b = ax[1]
+    D = np.logspace(-4, 2.6, 200)
+    for m, col in ((0.05, BLUE), (0.009, GREEN)):
+        b.loglog(D, D ** 2 / (m * 1e-9), color=col, lw=2, label=f'light mass {m} eV')
+    for d, n in ((0.000511, 'electron'), (0.10566, 'muon'), (1.777, 'tau'), (172.6, 'top')):
+        y = d ** 2 / 0.05e-9; b.plot(d, y, 'o', color=RED); b.text(d * 1.3, y * 0.12, n, fontsize=9, color=RED)
+    b.axhspan(1e2, 1e4, color='0.85', alpha=0.7); b.text(1.3e-4, 1.5e2, 'collider energies', fontsize=9)
+    b.axhline(2e16, color='0.5', ls='--', lw=1); b.text(1.3e-4, 3e16, 'typical grand-unification scale', fontsize=9)
+    b.set_ylim(1e1, 1e19); b.set_xlabel('Dirac mass D (GeV)'); b.set_ylabel('required Majorana mass M (GeV)')
+    b.set_title('M = D^2 / m'); b.legend(fontsize=9, loc='lower right')
+    c_ = ax[2]
+    rows = [('charged leptons', [0.511e6, 105.66e6, 1.777e9], RED), ('down-type quarks', [4.7e6, 93.5e6, 4.18e9], GREEN),
+            ('up-type quarks', [2.16e6, 1.273e9, 172.6e9], BLUE)]
+    for i, (n, ms, col) in enumerate(rows):
+        c_.semilogx(ms, [i + 1] * 3, 'o', color=col, ms=8)
+    c_.semilogx([0.0087, 0.05], [0, 0], 'o', color='k', ms=8); c_.annotate('', (1e-4, 0), (0.0087, 0), arrowprops=dict(arrowstyle='-|>', color='k'))
+    c_.set_yticks(range(4)); c_.set_yticklabels(['neutrinos\n(minimal)'] + [r[0] for r in rows]); c_.set_ylim(-0.6, 3.6); c_.set_xlim(5e-5, 1e12)
+    c_.annotate('', (0.4e6, 0.4), (0.07, 0.4), arrowprops=dict(arrowstyle='<->', color='0.4')); c_.text(2, 0.5, 'gap of 10^7', fontsize=9)
+    c_.set_xlabel('mass (eV)'); c_.set_title('Neutrinos are far lighter'); c_.grid(axis='x', alpha=0.3)
+    plt.tight_layout()
+    save('L1121-1-seesaw')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

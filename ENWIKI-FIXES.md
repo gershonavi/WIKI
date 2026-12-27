@@ -5378,3 +5378,7 @@ Status: proposed, not yet edited.
 ## 1281. Proton radius puzzle
 - The pre-2010 electron-scattering value appears as 0.8775(5) fm; the CODATA 2010 value is 0.8775(51) fm (PDG listing, MOHR 2012), so the uncertainty seems to have lost a digit. Check against the current wikitext before editing.
 - Status: proposed, not yet edited.
+
+## 1282. Seesaw mechanism
+- No errors found.
+- Status: proposed, not yet edited.
