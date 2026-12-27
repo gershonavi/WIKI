@@ -58390,6 +58390,61 @@ def _l1111():
     plt.tight_layout()
     save('L1111-1-susskind')
 
+@fig('L4411-1-acoustic-metamaterial')
+def _l4411():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f0 = 500.0
+    f = np.linspace(50, 1000, 4000)
+    meff = 1 + f0 ** 2 / (f0 ** 2 - f ** 2)
+    a = ax[0]
+    a.plot(f, meff, color=BLUE)
+    a.axhline(0, color='gray', lw=0.6)
+    a.axvspan(500, 500 * np.sqrt(2), color=RED, alpha=0.15, label='negative effective mass')
+    a.set_ylim(-10, 10)
+    a.set_xlabel('frequency (Hz)'); a.set_ylabel('effective mass (kg)')
+    a.set_title('Mass-in-mass unit: m1 = m2 = 1 kg, f0 = 500 Hz')
+    a.legend(fontsize=8)
+    b = ax[1]
+    # transfer matrix: chain of N cells, spring K between outer masses, each outer mass has m_eff
+    K = 4 * np.pi ** 2 * (3000.0) ** 2 * 1.0  # stiff coupling spring
+    N = 20
+    T = []
+    for fi in f:
+        w = 2 * np.pi * fi
+        m = 1 + f0 ** 2 / (f0 ** 2 - fi ** 2 + 1e-9 + 1j * 2.0 * fi)
+        # cell: mass then spring; state (u, F)
+        Mm = np.array([[1, 0], [-m * w ** 2, 1]], dtype=complex)
+        Ms = np.array([[1, 1 / K], [0, 1]], dtype=complex)
+        Mc = Ms @ Mm
+        Mt = np.linalg.matrix_power(Mc, N)
+        # attach semi-infinite uniform chains with impedance Z (use lumped-free reference mass 2 kg)
+        mr = 2.0
+        q = np.arccos(np.clip(1 - mr * w ** 2 / (2 * K), -1, 1) + 0j)
+        Z = 1j * K * np.sin(q) if np.abs(np.sin(q)) > 1e-9 else 1e-9
+        A, B, C, D = Mt[0, 0], Mt[0, 1], Mt[1, 0], Mt[1, 1]
+        t = 2 / (A + B * Z + C / Z + D)
+        T.append(abs(t) ** 2)
+    T = np.array(T)
+    b.plot(f, 10 * np.log10(np.clip(T, 1e-12, None)), color=BLUE)
+    b.axvspan(500, 500 * np.sqrt(2), color=RED, alpha=0.15)
+    b.set_ylim(-120, 5)
+    b.set_xlabel('frequency (Hz)'); b.set_ylabel('transmission (dB)')
+    b.set_title('20 cells: band gap where the mass is negative')
+    c = ax[2]
+    fh = 118.0
+    F = 0.3
+    ff = np.linspace(60, 200, 3000)
+    r = 1 - F * fh ** 2 / (ff ** 2 - fh ** 2)
+    c.plot(ff, r, color=BLUE, label='K0 / K_eff')
+    c.axhline(0, color='gray', lw=0.6)
+    c.axvspan(fh, fh * np.sqrt(1 + F), color=RED, alpha=0.15, label='negative modulus: 118-135 Hz')
+    c.set_ylim(-5, 5)
+    c.set_xlabel('frequency (Hz)'); c.set_ylabel('K0 / K_eff')
+    c.set_title('Helmholtz-resonator array, F = 0.3')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L4411-1-acoustic-metamaterial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

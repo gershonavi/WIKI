@@ -5193,3 +5193,9 @@ Status: proposed, not yet edited.
 ## 1243. Leonard Susskind
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1244. Acoustic metamaterial
+- The speed of a wave in the matrix is written c = sqrt(rho)/mu; it should be c = sqrt(mu/rho) (modulus over density).
+- The resonance frequency is written as sqrt(1)/(LC); it should be 1/sqrt(LC).
+- The refractive index is given as n^2 = rho/beta in one place and as n^2 = u*epsilon in another, with the symbols undefined.
+- Status: proposed, not yet edited.
