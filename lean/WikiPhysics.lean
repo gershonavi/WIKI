@@ -1493,3 +1493,4 @@ import WikiPhysics.CompositeParticle
 import WikiPhysics.EgyptianFraction
 import WikiPhysics.AxialPrecession
 import WikiPhysics.CosmologicalConstantProblem
+import WikiPhysics.NewtonianFluid
