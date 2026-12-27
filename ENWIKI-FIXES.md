@@ -5497,3 +5497,8 @@ Status: proposed, not yet edited.
 ## 1308. Thomas precession
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1309. Orr–Sommerfeld equation
+- In the reference list the title of Sommerfeld's 1908 paper appears with "hydrodynamische" instead of "hydrodynamischen" ("Ein Beitrag zur hydrodynamischen Erklärung der turbulenten Flüssigkeitsbewegungen").
+- The sentence that the nonlinear theory "has gained immense popularity" has no source and is not neutral in tone.
+- Status: proposed, not yet edited.

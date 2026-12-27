@@ -60900,6 +60900,38 @@ def _l3426():
     plt.tight_layout()
     save('L3426-1-thomas-precession')
 
+@fig('L5417-1-orr-sommerfeld')
+def _l5417():
+    def cheb(N):
+        x = np.cos(np.pi*np.arange(N+1)/N); c_ = np.r_[2, np.ones(N-1), 2]*(-1.0)**np.arange(N+1)
+        X = np.tile(x, (N+1, 1)).T; D = np.outer(c_, 1/c_)/(X-X.T+np.eye(N+1)); return D-np.diag(D.sum(1)), x
+    def setup(N):
+        D, x = cheb(N); D2 = D@D
+        S = np.diag(np.r_[0, 1/(1-x[1:-1]**2), 0])
+        D4 = ((np.diag(1-x**2)@D2@D2-8*np.diag(x)@D2@D-12*D2)@S)[1:-1, 1:-1]
+        return x[1:-1], D2[1:-1, 1:-1], D4
+    def spec(y, D2, D4, Re, al):
+        I = np.eye(len(y)); B = D2-al**2*I
+        L = np.diag(1-y**2)@B+2*I-(D4-2*al**2*D2+al**4*I)/(1j*al*Re)
+        w = np.linalg.eigvals(np.linalg.solve(B, L)); return w[np.argsort(-w.imag)]
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; w = spec(*setup(90), 10000, 1.0); w = w[w.imag > -1.02]
+    a.plot(w.real, w.imag, 'o', color=BLUE, ms=5); a.plot(w[0].real, w[0].imag, 'o', color=RED, ms=9); a.axhline(0, color=GREY, lw=1)
+    a.annotate('unstable: 0.2375 + 0.0037 i', (w[0].real, w[0].imag), xytext=(0.32, 0.12), fontsize=9, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    a.set_ylim(-1, 0.2); a.set_xlim(0, 1.05); a.set_xlabel('real part of c'); a.set_ylabel('imaginary part of c'); a.set_title('Plane Poiseuille flow, Re = 10000, alpha = 1')
+    a = ax[1]; s = setup(56); Rs = np.logspace(np.log10(4500), np.log10(60000), 26); als = np.linspace(0.55, 1.15, 25)
+    G = np.array([[spec(*s, R, al)[0].imag*al for R in Rs] for al in als])
+    a.contourf(Rs, als, G, levels=[0, 1], colors=['#ffd8d3']); a.contour(Rs, als, G, levels=[0], colors=[RED], linewidths=2)
+    a.set_xscale('log'); a.plot(5772.22, 1.0206, 'o', color=INK); a.text(5900, 1.05, 'Re = 5772, alpha = 1.02', fontsize=9); a.text(17000, 0.87, 'growing waves', fontsize=10, color=RED); a.text(5000, 0.65, 'all waves decay', fontsize=10)
+    a.set_xticks([5000, 10000, 20000, 50000]); a.set_xticklabels(['5000', '10000', '20000', '50000']); a.xaxis.set_minor_formatter(plt.NullFormatter())
+    a.set_xlabel('Reynolds number'); a.set_ylabel('wavenumber alpha'); a.set_title('Neutral curve')
+    a = ax[2]; t = np.linspace(0, 6, 300)
+    for R, col in [(100, GREEN), (300, BLUE), (1000, RED)]:
+        a.plot(t, R*(np.exp(-t)-np.exp(-2*t)), color=col, lw=2, label='R = %d, peak %d' % (R, R//4))
+    a.set_xlabel('t / R'); a.set_ylabel('u / v(0)'); a.legend(fontsize=9); a.set_title('Transient growth, both modes decay')
+    plt.tight_layout()
+    save('L5417-1-orr-sommerfeld')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
