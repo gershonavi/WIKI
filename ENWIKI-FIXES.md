@@ -5395,3 +5395,7 @@ Status: proposed, not yet edited.
 - Racah's theorem is stated as "the dimension of the center of its universal enveloping algebra is equal to its rank". As a vector space the center is infinite-dimensional; the correct statement is that the number of algebraically independent generators of the center equals the rank.
 - In the SO(3) example the article says that two irreducible representations of "a Lie algebra" are equivalent if and only if their Casimir elements have the same eigenvalue. This holds for so(3), but not in general: the 3 and the conjugate 3 of su(3) have the same quadratic Casimir (4/3) and are inequivalent; all independent Casimir elements are needed.
 - Status: proposed, not yet edited.
+
+## 1286. Integrable system
+- In the list of examples, "Geodesic motion on ellipsoids" links to the article "Anosov flow"; geodesic flow on a triaxial ellipsoid is Jacobi's classical integrable system, the opposite of an Anosov (hyperbolic, chaotic) flow, so the link target is wrong.
+- Status: proposed, not yet edited.

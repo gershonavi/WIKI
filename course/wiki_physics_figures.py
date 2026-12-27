@@ -60144,6 +60144,38 @@ def _l5415():
     plt.tight_layout()
     save('L5415-1-casimir-operator')
 
+@fig('L3419-1-integrable-system')
+def _l3419():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    q = np.linspace(-np.pi, np.pi, 400); p = np.linspace(-3, 3, 400)
+    Q, P = np.meshgrid(q, p)
+    Hm = P ** 2 / 2 - np.cos(Q)
+    a.contour(Q, P, Hm, levels=[-0.9, -0.6, -0.3, 0.0, 0.5, 1.2, 2.0], colors=[BLUE] * 7, linewidths=1.2, linestyles='solid')
+    a.contour(Q, P, Hm, levels=[1.0], colors=[RED], linewidths=2)
+    a.text(-0.6, 0.15, 'librations:\nclosed tori', fontsize=8, color=BLUE)
+    a.text(-2.9, 2.55, 'rotations', fontsize=8, color=BLUE); a.text(1.3, 1.35, 'separatrix', fontsize=8, color=RED)
+    a.set_xlabel('angle q'); a.set_ylabel('momentum p'); a.set_title('Pendulum: every orbit lies on a level set of H')
+    b = ax[1]
+    t = np.linspace(0, 60, 6000)
+    b.plot(np.cos(t), np.sin(2 * t) * 0.9 - 0.0, color=GREEN, lw=1.2, label='w2/w1 = 2: closed (resonant torus)')
+    r = (1 + np.sqrt(5)) / 2
+    b.plot(np.cos(t) + 2.6, np.sin(r * t) * 0.9, color=BLUE, lw=0.5, label='w2/w1 = golden ratio: fills the torus')
+    b.set_aspect('equal'); b.set_xlim(-1.3, 3.9); b.set_ylim(-1.6, 1.6)
+    b.set_xlabel('q1'); b.set_ylabel('q2'); b.legend(fontsize=8, loc='lower center')
+    b.set_title('Two oscillators: motion on a 2-torus')
+    c = ax[2]
+    x = np.linspace(-10, 25, 1000)
+    for cc, col in [(1.0, BLUE), (4.0, RED)]:
+        for tt, ls in [(0, '-'), (3, '--')]:
+            u = -(cc / 2) / np.cosh(np.sqrt(cc) / 2 * (x - cc * tt)) ** 2
+            c.plot(x, u, color=col, ls=ls, lw=1.8, label='c = %g, t = %g' % (cc, tt))
+    c.set_xlabel('x'); c.set_ylabel('u(x, t)')
+    c.set_title('KdV solitons: taller ones move faster'); c.legend(fontsize=8, loc='lower right')
+    c.set_ylim(-2.4, 0.3)
+    plt.tight_layout()
+    save('L3419-1-integrable-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
