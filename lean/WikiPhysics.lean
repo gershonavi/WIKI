@@ -1467,3 +1467,4 @@ import WikiPhysics.WorldLineBasics
 import WikiPhysics.Mechanics
 import WikiPhysics.CobaltSixty
 import WikiPhysics.ValenceBandBasics
+import WikiPhysics.PlasmonBasics
