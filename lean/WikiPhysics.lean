@@ -1274,3 +1274,4 @@ import WikiPhysics.EinsteinHilbertAction
 import WikiPhysics.NumericalRelativity
 import WikiPhysics.ElectromagneticWaveEquation
 import WikiPhysics.HundsRules
+import WikiPhysics.RareEarthElements
