@@ -60483,6 +60483,40 @@ def _l1125():
     plt.tight_layout()
     save('L1125-1-macroscopic-quantum')
 
+@fig('L1130-1-susy-qm')
+def _l1130():
+    from scipy.linalg import eigh_tridiagonal
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; x = np.linspace(0.02, np.pi - 0.02, 400)
+    a.plot([0, 0], [-1, 20], color=BLUE, lw=3); a.plot([np.pi] * 2, [-1, 20], color=BLUE, lw=3); a.plot([0, np.pi], [-1, -1], color=BLUE, lw=3)
+    sh = 4.6
+    V2 = 2 / np.sin(x) ** 2 - 1; m = V2 < 20
+    a.plot(x[m] + sh, V2[m], color=RED, lw=3)
+    for n in range(1, 5):
+        E = n * n - 1; a.plot([0, np.pi], [E, E], color=BLUE, lw=1.3); a.text(-0.15, E, str(E), ha='right', va='center', fontsize=9)
+        if n > 1:
+            xx = np.arcsin(np.sqrt(min(1, 2 / (E + 1)))); a.plot([xx + sh, np.pi - xx + sh], [E, E], color=RED, lw=1.3)
+            a.annotate('', (xx + sh - 0.05, E), (np.pi + 0.08, E), arrowprops=dict(arrowstyle='<->', color='0.5', lw=1))
+    a.text(np.pi / 2, 18, 'square well', ha='center', color=BLUE); a.text(np.pi / 2 + sh, 18, '2 / sin^2 x - 1', ha='center', color=RED)
+    a.text(np.pi / 2, 0.6, 'no partner', ha='center', fontsize=9); a.set_xticks([]); a.set_ylabel('energy'); a.set_ylim(-1.8, 20); a.set_title('Two potentials, one spectrum')
+    b = ax[1]; y = np.linspace(-3.5, 3.5, 400)
+    for i, (n, col) in enumerate(((3, BLUE), (2, GREEN), (1, RED), (0, 'k'))):
+        o = 8 * i; b.plot(y + o, -n * (n + 1) / np.cosh(y) ** 2, color=col, lw=2)
+        for j in range(1, n + 1):
+            w = np.arccosh(np.sqrt(n * (n + 1) / j ** 2)); b.plot([o - w, o + w], [-j * j] * 2, color=col, lw=1.3)
+        b.text(o, 0.8, f'a = {n}', ha='center', color=col)
+    b.set_xticks([]); b.set_ylim(-13, 2.2); b.set_ylabel('energy'); b.set_title('-a(a+1) sech^2 x: remove one level at a time')
+    c_ = ax[2]; z = np.linspace(-6, 6, 3001); d = z[1] - z[0]
+    def lev(V, k): return eigh_tridiagonal(2 / d ** 2 + V, -np.ones(len(z) - 1) / d ** 2, select='i', select_range=(0, k))[0]
+    for i, (W, dW, nm) in enumerate(((z, 1 + 0 * z, 'W = x\n(unbroken)'), (z ** 2, 2 * z, 'W = x^2\n(broken)'))):
+        for s, off, col in ((-1, 0, BLUE), (1, 1, RED)):
+            for E in lev(W ** 2 + s * dW, 3): c_.plot([3 * i + off - 0.38, 3 * i + off + 0.38], [E, E], color=col, lw=2.5)
+        c_.text(3 * i + 0.5, 12.2, nm, ha='center')
+        c_.text(3 * i, -1.1, 'H1', ha='center', color=BLUE); c_.text(3 * i + 1, -1.1, 'H2', ha='center', color=RED)
+    c_.axhline(0, color='0.6', ls=':', lw=1); c_.set_ylim(-1.6, 14.5); c_.set_xticks([]); c_.set_ylabel('energy'); c_.set_title('Zero-energy state: present or absent')
+    plt.tight_layout()
+    save('L1130-1-susy-qm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

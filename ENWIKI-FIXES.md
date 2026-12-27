@@ -5441,3 +5441,7 @@ Status: proposed, not yet edited.
 ## 1295. Macroscopic quantum phenomena
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1296. Supersymmetric quantum mechanics
+- No errors found.
+- Status: proposed, not yet edited.
