@@ -5433,3 +5433,7 @@ Status: proposed, not yet edited.
 - The defining formula of the lattice (R = n1 a1 + n2 a2 + n3 a3) is not stated explicitly in the introduction, although the text refers to integer combinations of primitive vectors.
 - The history section cites only Bravais's 1850 memoir; Frankenheim's earlier count of fifteen lattices (1842), which Bravais corrected in 1848, is not mentioned.
 - Status: proposed, not yet edited.
+
+## 1294. Pound–Rebka experiment
+- No errors found.
+- Status: proposed, not yet edited.

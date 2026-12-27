@@ -60421,6 +60421,35 @@ def _l4420():
     plt.tight_layout()
     save('L4420-1-bravais-lattice')
 
+@fig('L1124-1-pound-rebka')
+def _l1124():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    v = np.linspace(-0.6, 0.6, 500); w = 0.17; D = 0.3
+    L_ = lambda x: 1 - D / (1 + (x / w) ** 2)
+    a.plot(v, L_(v), color=BLUE, lw=2.2, label='source at rest in the same potential')
+    s = 0.03
+    a.plot(v, L_(v - s), color=RED, lw=1.8, ls='--', label='line shifted (x 40 for visibility)')
+    for x in (-0.1, 0.1):
+        a.plot([x, x], [L_(x), L_(x - s)], color='k', lw=2.5); a.axvline(x, color='0.75', lw=0.8, ls=':')
+    a.text(0.105, 0.70, '+v', fontsize=10); a.text(-0.145, 0.70, '-v', fontsize=10)
+    a.set_xlabel('speed of the source (mm/s)'); a.set_ylabel('relative count rate behind the absorber')
+    a.set_title('Counting on the two slopes'); a.set_ylim(0.67, 1.1); a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    b.errorbar([0, 1], [-19.7, -15.5], yerr=[0.8, 0.8], fmt='o', color=BLUE, capsize=4, label='first runs')
+    m = -17.6; g = 2.455
+    b.plot([-0.25, 0.25], [m - g] * 2, color=RED, lw=2, label='mean -/+ g h / c^2'); b.plot([0.75, 1.25], [m + g] * 2, color=RED, lw=2)
+    b.axhline(m, color='0.6', ls=':', lw=1); b.text(0.32, m + 0.12, 'instrumental offset', fontsize=9)
+    b.set_xticks([0, 1]); b.set_xticklabels(['source at the bottom\n(photons climb)', 'source at the top\n(photons fall)']); b.set_xlim(-0.6, 1.6)
+    b.set_ylabel('fractional shift (10^-15)'); b.set_title('Reversing the direction removes the offset'); b.legend(fontsize=9, loc='upper left')
+    c_ = ax[2]
+    T = [(1960, 0.47, 'Harwell'), (1960.3, 0.10, 'Pound-Rebka'), (1965, 0.0076, 'Pound-Snider'), (1980, 7e-5, 'Gravity Probe A'), (2018, 2.5e-5, 'Galileo satellites')]
+    for y, p, n in T:
+        c_.semilogy(y, p, 'o', color=RED if 'Pound' in n else BLUE, ms=8); c_.text(y + 1.5 if y < 2000 else y - 25, p * (1.0 if y < 2000 else 0.45), n, fontsize=9)
+    c_.set_xlim(1955, 2028); c_.set_ylim(6e-6, 1.5); c_.set_xlabel('year'); c_.set_ylabel('relative uncertainty'); c_.set_title('Tests of the gravitational redshift')
+    plt.tight_layout()
+    save('L1124-1-pound-rebka')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
