@@ -52418,6 +52418,32 @@ def _l1019():
     plt.tight_layout()
     save('L1019-1-dielectric')
 
+@fig('L5024-1-cosmic-distance-ladder')
+def _l5024():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    rungs = [('radar', 1e-11, 1e-4), ('parallax (Gaia)', 1e-6, 1e-2), ('RR Lyrae', 1e-3, 1), ('Cepheids', 1e-3, 40),
+             ('TRGB', 1e-2, 30), ('Tully-Fisher', 1, 200), ('SN Ia', 5, 1e4), ('Hubble law', 30, 1e4)]
+    for i, (n, lo, hi) in enumerate(rungs):
+        a.semilogx([lo, hi], [i, i], lw=8, color=[GREY, BLUE, GREEN, RED, ORANGE, BLUE, RED, INK][i], solid_capstyle='butt')
+        a.text(hi*1.5, i, n, va='center', fontsize=8)
+    a.set_yticks([]); a.set_xlim(1e-12, 1e7); a.set_xlabel('distance (Mpc, approximate ranges)'); a.set_title('Rungs of the ladder')
+    a = ax[1]
+    lp = np.linspace(0, 2, 100)
+    a.plot(10**lp, -2.43*(lp - 1) - 4.05, color=BLUE, lw=2, label='M_V = -2.43 (log P - 1) - 4.05')
+    a.plot([10], [-4.05], 'o', color=RED, label='P = 10 d: M_V = -4.05')
+    a.set_xscale('log'); a.invert_yaxis(); a.set_xlabel('period (days)'); a.set_ylabel('absolute magnitude M_V')
+    a.set_title('Leavitt law (approximate calibration)'); a.legend(fontsize=8)
+    a = ax[2]
+    d = np.logspace(0, 10, 300)
+    a.semilogx(d, 5*np.log10(d/10), color=GREEN, lw=2, label='mu = 5 log10(d / 10 pc)')
+    for dd, lab in [(1.301, 'Proxima'), (6.46e6, 'Cepheid example'), (1e7, 'mu = 30'), (4.57e9, 'SN Ia example')]:
+        a.plot([dd], [5*np.log10(dd/10)], 'o', color=RED)
+        a.annotate(lab, (dd, 5*np.log10(dd/10)), textcoords='offset points', xytext=(5, -10), fontsize=8)
+    a.set_xlabel('distance (pc)'); a.set_ylabel('distance modulus m - M'); a.set_title('Distance modulus'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5024-1-cosmic-distance-ladder')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

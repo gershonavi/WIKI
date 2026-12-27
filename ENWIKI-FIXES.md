@@ -4615,3 +4615,7 @@ Status: proposed, not yet edited.
 - Dipolar polarization is said to lose its response near 10^11 Hz, labelled "microwave", while the list later in the article places the microwave region near 10^10 Hz; the two statements should be made consistent (for water the Debye relaxation is at about 2×10^10 Hz).
 - The attribution of the word "dielectric" to William Whewell carries a "dubious" tag.
 - Status: proposed, not yet edited.
+
+## 1120. Cosmic distance ladder
+- No errors found.
+- Status: proposed, not yet edited.
