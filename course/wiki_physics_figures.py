@@ -59589,6 +59589,68 @@ def _l5410():
     plt.tight_layout()
     save('L5410-1-yukawa-coupling')
 
+@fig('L4417-1-mott-insulator')
+def _l4417():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.linspace(-6, 6, 800)
+    W = 2.0
+    def sc(E0, W, w=1.0):
+        x = (E - E0) / (W / 2)
+        return np.where(np.abs(x) < 1, w * np.sqrt(np.clip(1 - x ** 2, 0, None)), 0)
+    band = sc(0, 2 * W)
+    a.fill_betweenx(E, 0, band, where=E <= 0, color=BLUE, alpha=0.5)
+    a.plot(band, E, color=BLUE)
+    U = 5.0
+    lhb = sc(-U / 2, W, 1.0)
+    uhb = sc(U / 2, W, 1.0)
+    a.fill_betweenx(E, 2.5, 2.5 + lhb, color=RED, alpha=0.5)
+    a.plot(2.5 + lhb + uhb, E, color=RED)
+    a.axhline(0, color='k', ls='--', lw=0.8)
+    a.text(0.05, 0.2, 'E_F', fontsize=9)
+    a.text(0.1, -5.6, 'U = 0: half-filled band\n(metal)', fontsize=8, color=BLUE)
+    a.text(2.6, -5.6, 'U = 5 > W = 2:\nHubbard bands (insulator)', fontsize=8, color=RED)
+    a.annotate('', xy=(3.7, 1.5), xytext=(3.7, -1.5), arrowprops=dict(arrowstyle='<->', color='k'))
+    a.text(3.8, -0.3, 'gap U - W = 3', fontsize=8)
+    a.text(2.6, -3.7, 'lower Hubbard band', fontsize=7)
+    a.text(2.6, 3.9, 'upper Hubbard band', fontsize=7)
+    a.set_xlim(0, 5); a.set_ylim(-6, 6)
+    a.set_xticks([]); a.set_xlabel('density of states (arb.)')
+    a.set_ylabel('energy (units of t, schematic)')
+    a.set_title('Band metal vs Mott-Hubbard insulator')
+    b = ax[1]
+    d = np.linspace(0, 10, 200)
+    b.plot(d, d, color='k', lw=1)
+    b.fill_between(d, d, 10, color=GREEN, alpha=0.2)
+    b.fill_between(d, 0, d, color=BLUE, alpha=0.2)
+    b.fill_between([0, 10], [0, 0], [1.5, 1.5], color='gray', alpha=0.35)
+    b.fill_betweenx([0, 10], [0, 0], [1.5, 1.5], color='gray', alpha=0.35)
+    b.text(5.5, 8.6, 'charge-transfer insulator\ngap ~ Delta - W', fontsize=9, color=GREEN)
+    b.text(5.2, 2.2, 'Mott-Hubbard insulator\ngap ~ U - W', fontsize=9, color=BLUE)
+    b.text(0.2, 0.4, 'metal', fontsize=9)
+    b.text(7.0, 6.2, 'U = Delta', rotation=40, fontsize=8)
+    b.set_xlim(0, 10); b.set_ylim(0, 10)
+    b.set_xlabel('charge-transfer energy Delta (units of W)')
+    b.set_ylabel('Hubbard U (units of W)')
+    b.set_title('Zaanen-Sawatzky-Allen scheme (schematic)')
+    c = ax[2]
+    s = np.linspace(4, 20, 400)
+    ka = 2 * np.pi * 5.31 / 852
+    UJ = ka / np.sqrt(2) * np.exp(2 * np.sqrt(s))
+    c.semilogy(s, UJ, color=BLUE, label='U/J, deep-lattice estimate, Rb-87')
+    crit = 6 * (3 + 2 * np.sqrt(2))
+    c.axhline(crit, color=RED, ls='--', label='mean-field critical value 6(3 + 2 sqrt 2) = 35.0')
+    c.axvspan(12, 14, color=GREEN, alpha=0.2, label='observed transition (about 13 Er)')
+    c.plot([12.75], [crit], 'o', color=RED)
+    c.text(4.5, 50, 'superfluid', fontsize=9)
+    c.text(15, 12, 'Mott insulator', fontsize=9)
+    c.set_xlabel('lattice depth s (recoil energies)')
+    c.set_ylabel('U / J')
+    c.set_title('Bosons in an optical lattice')
+    c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L4417-1-mott-insulator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

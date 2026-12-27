@@ -5325,3 +5325,10 @@ Status: proposed, not yet edited.
 ## 1269. Yukawa interaction
 - The section on the classical potential explains the factor e^(-mu r) by saying that the exchanged mesons are unstable, have a finite lifetime and disappear by radioactive decay. This is wrong: the factor follows from the mass of the exchanged particle, (nabla^2 - mu^2) phi = source, and is present for a perfectly stable massive mediator; the lifetime of the pion (2.6e-8 s for charged pions, 7.8 m of flight) plays no role at 1.4 fm.
 - Status: proposed, not yet edited.
+
+## 1270. Mott insulator
+- The introduction describes the Mott transition as going from metal to insulator, while the later "Simply put" sentence describes it as going from insulator to metal; the direction should be stated consistently (or as reversible).
+- The sentence saying that localization leads to a band gap "e.g. by pressure" is confusing: pressure usually closes a Mott gap rather than causing localization.
+- The Mott criterion is given without its formula and variables in the rendered text, while four different values of the constant (2.0, 2.78, 4.0, 4.2) are listed.
+- One reference spells the author's name "Tojura" while the text cites "Tokura".
+- Status: proposed, not yet edited.
