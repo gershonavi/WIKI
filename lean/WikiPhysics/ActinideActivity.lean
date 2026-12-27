@@ -12,6 +12,9 @@ import Mathlib
 * `oklo_direction`: the U-235 share falls with time because its half-life is the shorter one (numbers of half-lives).
 
 Half-lives are tabulated values; powers 2^(−t/T) were computed numerically and are not checked here.
+* `transmutation`: charge and mass-number bookkeeping of Pu-239 + α → Cm-242 + n.
+* `secular_equilibrium`: equal activities give N₂/N₁ = T₂/T₁; `radium_per_tonne`: about 0.34 g of Ra-226 per tonne of uranium.
+* `diffusion_factor`: √(352/349) is between 1.0042 and 1.0044; `enrichment_ratio`; `dose`: the added worked examples.
 -/
 
 namespace WikiPhysics.ActinideActivity
@@ -52,6 +55,33 @@ theorem fission_energy :
 
 theorem oklo_direction : (6.4 : ℝ) < 4.54 / 0.704 ∧ (4.54 : ℝ) / 0.704 < 6.5 ∧ (1.01 : ℝ) < 4.54 / 4.468 ∧
     (4.54 : ℝ) / 4.468 < 1.02 := by norm_num
+
+theorem transmutation : 94 + 2 = 96 + 0 ∧ 239 + 4 = 242 + 1 := by norm_num
+
+theorem secular_equilibrium (N₁ N₂ T₁ T₂ k : ℝ) (hk : k ≠ 0) (h1 : T₁ ≠ 0) (h2 : T₂ ≠ 0) (hN : N₁ ≠ 0)
+    (h : k / T₁ * N₁ = k / T₂ * N₂) : N₂ / N₁ = T₂ / T₁ := by
+  have h3 : N₁ * T₂ = N₂ * T₁ := by
+    have h4 : k / T₁ * N₁ * (T₁ * T₂) = k / T₂ * N₂ * (T₁ * T₂) := by rw [h]
+    have h5 : k / T₁ * N₁ * (T₁ * T₂) = k * (N₁ * T₂) := by
+      first | (field_simp; done) | (field_simp; ring)
+    have h6 : k / T₂ * N₂ * (T₁ * T₂) = k * (N₂ * T₁) := by
+      first | (field_simp; done) | (field_simp; ring)
+    rw [h5, h6] at h4
+    exact mul_left_cancel₀ hk h4
+  rw [div_eq_div_iff hN h1]
+  linarith
+
+theorem radium_per_tonne : (0.33 : ℝ) < 1e6 * (1600 / 4.468e9) * (226 / 238) ∧
+    (1e6 : ℝ) * (1600 / 4.468e9) * (226 / 238) < 0.35 := by constructor <;> norm_num
+
+theorem diffusion_factor : (1.0042 : ℝ) ^ 2 < 352 / 349 ∧ (352 : ℝ) / 349 < 1.0044 ^ 2 := by
+  constructor <;> norm_num
+
+theorem enrichment_ratio : (4.9 : ℝ) < (0.035 / 0.965) / (0.0072 / 0.9928) ∧
+    ((0.035 : ℝ) / 0.965) / (0.0072 / 0.9928) < 5.1 := by constructor <;> norm_num
+
+theorem dose : (0.16 : ℝ) < 2300 * 5.15 * 1.602e-13 / 1e-3 * 86400 ∧
+    (2300 : ℝ) * 5.15 * 1.602e-13 / 1e-3 * 86400 < 0.17 := by constructor <;> norm_num
 
 end
 
