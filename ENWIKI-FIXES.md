@@ -5386,3 +5386,7 @@ Status: proposed, not yet edited.
 ## 1283. Critical phenomena
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1284. Shapiro time delay
+- The section on calculating the delay presents the effect as a special case of gravitational time dilation, while the later explanation of the factor of two says that time dilation gives only half of the delay and the stretching of space the other half; the first statement should be corrected to agree with the second.
+- Status: proposed, not yet edited.

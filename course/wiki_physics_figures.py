@@ -60101,6 +60101,26 @@ def _l1123():
         c_.set_xticks([]); c_.set_yticks([]); c_.set_title(lab, fontsize=10)
     save('L1123-1-critical')
 
+@fig('L5414-1-shapiro-delay')
+def _l5414():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = 4.925; AU = 1.496e11; Rs = 6.957e8
+    a = ax[0]; d = np.linspace(-30, 30, 1201); b = np.maximum(np.abs(d)*1.1e9, Rs)
+    y = 4*T*np.log(4*AU*0.7233*AU/b**2)
+    a.plot(d, y, color=BLUE, lw=2); a.plot(0, y.max(), 'o', color=RED); a.text(1.5, y.max()-2, 'grazing the Sun: 233 us', fontsize=9, color=RED)
+    a.set_xlabel('days from superior conjunction'); a.set_ylabel('round-trip delay (microseconds)'); a.set_title('Radar echo from Venus'); a.set_ylim(80, 245)
+    a = ax[1]; p = np.linspace(0, 1, 2001); r = 4.925*1.249
+    for s, col in [(0.9997, RED), (0.9, BLUE), (0.5, GREEN)]:
+        a.plot(p, -2*r*np.log(1-s*np.sin(2*np.pi*p)), color=col, lw=2, label='sin i = %g' % s)
+    a.set_xlabel('orbital phase'); a.set_ylabel('delay (microseconds)'); a.legend(fontsize=9); a.set_title('Pulsar with a 1.25 solar-mass companion')
+    a = ax[2]; yr = [1968, 1971, 1979, 2003]; er = [0.2, 0.05, 0.002, 2.3e-5]
+    a.semilogy(yr, er, 'o-', color=INK, ms=8, mfc=ORANGE)
+    for x, e_, n, dx, ha in zip(yr, er, ['Mercury radar', 'Venus and Mercury radar', 'Viking landers', 'Cassini'], [1.2, 1.2, 1.2, -1], ['left', 'left', 'left', 'right']):
+        a.text(x+dx, e_*1.15, n, fontsize=9, ha=ha)
+    a.set_ylim(5e-6, 1); a.set_xlim(1965, 2008); a.set_xlabel('year'); a.set_ylabel('uncertainty of gamma'); a.set_title('Precision of the measurements')
+    plt.tight_layout()
+    save('L5414-1-shapiro-delay')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
