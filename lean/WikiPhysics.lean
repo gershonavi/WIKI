@@ -1282,3 +1282,4 @@ import WikiPhysics.LorentzianManifold
 import WikiPhysics.GravityProbeB
 import WikiPhysics.SecondHarmonicGeneration
 import WikiPhysics.RadiationShielding
+import WikiPhysics.Sonoluminescence
