@@ -1442,3 +1442,4 @@ import WikiPhysics.SU3Group
 import WikiPhysics.PairProductionBasics
 import WikiPhysics.AdditiveCombinatorics
 import WikiPhysics.Ionosonde
+import WikiPhysics.ParaffinWaxPhysics
