@@ -57045,6 +57045,40 @@ def _l2207():
     plt.tight_layout()
     save('L2207-1-lagrangian-field')
 
+@fig('L3403-1-owens-illinois-timeline')
+def _l3403():
+    fig_, ax = plt.subplots(figsize=(16, 4.8))
+    ev = [(1903, 'Owens Bottle Machine Co.\nfounded (Owens, Libbey)', 1),
+          (1929, 'merger with Illinois Glass\n-> Owens-Illinois', -1),
+          (1935, 'partnership with Corning', 1),
+          (1938, 'Owens-Corning\nFiberglas', -1.6),
+          (1948, 'KAYLO asbestos\ninsulation 1948-1958', 1.6),
+          (1957, 'original S&P 500\nmember', -1),
+          (1959, 'Dow Jones Industrial\nAverage 1959-1987', 0.9),
+          (1971, 'Digivue plasma\ndisplay', -1.5),
+          (1987, 'KKR buyout\n(public again 1991)', 1.5),
+          (2004, 'BSN Glasspack\nacquired', -1),
+          (2006, 'HQ to Perrysburg, Ohio', 0.75),
+          (2007, 'plastics sold\nto Rexam', 1.7),
+          (2010, 'Venezuela unit\nexpropriated', -1.7),
+          (2015, 'Vitro food & beverage\ncontainers, $2.15B', 1.05),
+          (2020, 'Paddock Enterprises\nbankruptcy (asbestos)', -1.1)]
+    ax.axhline(0, color='k', lw=1.5)
+    for y, t, h in ev:
+        col = RED if y in (1948, 2010, 2020) else BLUE
+        ax.plot([y, y], [0, h * 0.85], color=col, lw=1)
+        ax.plot(y, 0, 'o', color=col)
+        ax.text(y, h * 0.9, '%d\n%s' % (y, t) if h > 0 else '%s\n%d' % (t, y),
+                ha='center', va='bottom' if h > 0 else 'top', fontsize=8, color=col)
+    ax.axvspan(1959, 1987, ymin=0.47, ymax=0.53, color=GREEN, alpha=0.4)
+    ax.set_xlim(1895, 2030); ax.set_ylim(-2.6, 2.7)
+    ax.set_yticks([]); ax.set_xlabel('year')
+    for s in ('left', 'right', 'top'):
+        ax.spines[s].set_visible(False)
+    ax.set_title('Owens-Illinois (O-I Glass): timeline (green band: Dow Jones component)')
+    plt.tight_layout()
+    save('L3403-1-owens-illinois-timeline')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
