@@ -1316,3 +1316,4 @@ import WikiPhysics.SeesawMechanism
 import WikiPhysics.CriticalPhenomena
 import WikiPhysics.BravaisLattice
 import WikiPhysics.PoundRebka
+import WikiPhysics.TightBinding
