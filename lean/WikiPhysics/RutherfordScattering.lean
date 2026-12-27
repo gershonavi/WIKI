@@ -59,10 +59,8 @@ theorem db_dtheta (d θ : ℝ) (hs : Real.sin (θ / 2) ≠ 0) :
     HasDerivAt (fun t => d / 2 * (Real.cos (t / 2) / Real.sin (t / 2)))
       (-(d / 4) / Real.sin (θ / 2) ^ 2) θ := by
   have h2 : HasDerivAt (fun t : ℝ => t / 2) (1 / 2) θ := (hasDerivAt_id θ).div_const 2
-  have hc : HasDerivAt (fun t => Real.cos (t / 2)) (-Real.sin (θ / 2) * (1 / 2)) θ :=
-    (Real.hasDerivAt_cos (θ / 2)).comp θ h2
-  have hsn : HasDerivAt (fun t => Real.sin (t / 2)) (Real.cos (θ / 2) * (1 / 2)) θ :=
-    (Real.hasDerivAt_sin (θ / 2)).comp θ h2
+  have hc : HasDerivAt (fun t => Real.cos (t / 2)) (-Real.sin (θ / 2) * (1 / 2)) θ := h2.cos
+  have hsn : HasDerivAt (fun t => Real.sin (t / 2)) (Real.cos (θ / 2) * (1 / 2)) θ := h2.sin
   have hq := (hc.div hsn hs).const_mul (d / 2)
   convert hq using 1
   have hss := Real.sin_sq_add_cos_sq (θ / 2)
