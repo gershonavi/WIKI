@@ -4850,3 +4850,8 @@ Status: proposed, not yet edited.
 ## 1170. Instanton
 - The article states without qualification that the condensation of instantons explains the noise-induced chaotic phase known as self-organized criticality; this is a claim of one research programme (the supersymmetric theory of stochastic dynamics) and is presented as established fact, without attribution.
 - Status: proposed, not yet edited.
+
+## 1171. Percy Williams Bridgman
+- The claim that he studied the compressibility, conductivity, tensile strength and viscosity of "more than 100 compounds" carries a "citation needed" tag.
+- The infobox lists a "Genre: Philosophy of science" field, which is a field for works, not for people; "Fields" would be appropriate.
+- Status: proposed, not yet edited.

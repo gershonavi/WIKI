@@ -54690,6 +54690,52 @@ def _l5203():
     plt.tight_layout()
     save('L5203-1-instanton')
 
+@fig('L3209-1-bridgman')
+def _l3209():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1882, 'born in Cambridge, Massachusetts'), (1904, 'A.B., Harvard'), (1908, 'Ph.D., Harvard'),
+          (1912, 'married Olive Ware'), (1917, 'Rumford Prize'), (1919, 'full professor'),
+          (1926, 'Hollis Chair (to 1950)'), (1927, 'The Logic of Modern Physics'),
+          (1946, 'Nobel Prize in Physics'), (1955, 'Russell-Einstein Manifesto'), (1961, 'dies in Randolph, NH')]
+    for i, (y, t) in enumerate(ev):
+        a.plot(y, -i, 'o', color=BLUE if i % 2 == 0 else RED, ms=7)
+        a.text(y + 2.5, -i, '%d  %s' % (y, t), va='center', fontsize=8)
+    a.plot([1882, 1961], [0, -10], color='lightgray', lw=1, zorder=0)
+    a.set_xlim(1878, 2010); a.set_ylim(-10.8, 0.8); a.axis('off')
+    a.set_title('Percy W. Bridgman (1882-1961)')
+    b = ax[1]
+    names = ['earlier apparatus\n(~3,000 kgf/cm2)', 'Bridgman seal\n(>100,000 kgf/cm2)', "Earth's centre", 'diamond anvil\nrecord 1987']
+    vals = [0.29, 9.8, 360, 550]
+    cols = ['gray', BLUE, GREEN, RED]
+    b.barh(range(4), vals, color=cols)
+    b.set_xscale('log'); b.set_yticks(range(4)); b.set_yticklabels(names, fontsize=8)
+    for i, v in enumerate(vals):
+        b.text(v * 1.15, i, '%g GPa' % v, va='center', fontsize=8)
+    b.set_xlim(0.1, 5000); b.set_xlabel('pressure (GPa, log scale)')
+    b.set_title('Pressure scale of Bridgman\'s work')
+    c = ax[2]
+    c.fill([0, 4, 4, 0], [0, 0, 1, 1], color='#dddddd', ec='k')
+    c.text(2, 0.5, 'fluid at pressure P', ha='center', va='center', fontsize=9)
+    c.fill([0.0, 4, 4, 0.0], [1, 1, 1.4, 1.4], color='#aaccee', ec='k')
+    c.text(2, 1.2, 'mushroom head (area A)', ha='center', va='center', fontsize=8)
+    c.fill([0.0, 1.6, 1.6, 0.0], [1.4, 1.4, 2.0, 2.0], color='#ffd27f', ec='k')
+    c.fill([2.4, 4.0, 4.0, 2.4], [1.4, 1.4, 2.0, 2.0], color='#ffd27f', ec='k')
+    c.text(0.8, 1.7, 'packing', ha='center', va='center', fontsize=8)
+    c.text(3.2, 1.7, 'area A - a', ha='center', va='center', fontsize=8)
+    c.fill([1.6, 2.4, 2.4, 1.6], [1.4, 1.4, 3.0, 3.0], color='#bbbbbb', ec='k')
+    c.fill([0.0, 1.6, 1.6, 0.0], [2.0, 2.0, 2.4, 2.4], color='#777777', ec='k')
+    c.fill([2.4, 4.0, 4.0, 2.4], [2.0, 2.0, 2.4, 2.4], color='#777777', ec='k')
+    c.text(3.2, 2.2, 'fixed support', ha='center', va='center', fontsize=8, color='w')
+    c.text(2.5, 2.7, 'stem (area a): not supported', fontsize=8)
+    c.annotate('', xy=(3.4, 1.02), xytext=(3.4, 0.3), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    c.text(3.5, 0.15, 'force P A', fontsize=8, color=RED)
+    c.text(0.05, -0.6, 'packing pressure = P A / (A - a) > P\nA = 1.25 (A - a)  ->  packing at 1.25 P: self-sealing', fontsize=8)
+    c.set_xlim(-0.2, 4.6); c.set_ylim(-0.9, 3.2); c.set_aspect('equal'); c.axis('off')
+    c.set_title('Unsupported-area (Bridgman) seal, schematic')
+    plt.tight_layout()
+    save('L3209-1-bridgman')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
