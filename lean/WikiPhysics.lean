@@ -1335,3 +1335,4 @@ import WikiPhysics.TemperatureInversion
 import WikiPhysics.PureState
 import WikiPhysics.ThomasPrecession
 import WikiPhysics.Pyroelectricity
+import WikiPhysics.VonKlitzingConstant
