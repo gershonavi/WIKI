@@ -61422,6 +61422,48 @@ def _h3001():
     plt.tight_layout()
     save('H3001-1-muon')
 
+@fig('L4422-1-creation-annihilation')
+def _l4422():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-4.5, 4.5, 500)
+    a.plot(x, 0.5 * x ** 2, color='k', lw=1)
+    for n in range(5):
+        E = n + 0.5
+        half = np.sqrt(2 * E)
+        a.plot([-half, half], [E, E], color=BLUE, lw=1.5)
+        a.text(half + 0.15, E - 0.08, '|%d>, E = %.1f' % (n, E), fontsize=8)
+    for n in range(4):
+        a.annotate('', xy=(-1.0, n + 1.5), xytext=(-1.0, n + 0.5), arrowprops=dict(arrowstyle='->', color=RED))
+        a.annotate('', xy=(1.0, n + 0.5), xytext=(1.0, n + 1.5), arrowprops=dict(arrowstyle='->', color=GREEN))
+    a.text(-2.9, 4.9, 'a-dagger: up', color=RED, fontsize=9)
+    a.text(1.2, 4.9, 'a: down', color=GREEN, fontsize=9)
+    a.set_ylim(0, 5.5); a.set_xlim(-4.5, 4.5)
+    a.set_xlabel('dimensionless position')
+    a.set_ylabel('energy (units of hbar omega)')
+    a.set_title('Ladder of oscillator states')
+    b = ax[1]
+    n = np.arange(0, 7)
+    b.bar(n - 0.2, np.sqrt(n + 1), width=0.4, color=RED, label='a-dagger |n> = sqrt(n+1) |n+1>')
+    b.bar(n + 0.2, np.sqrt(n), width=0.4, color=GREEN, label='a |n> = sqrt(n) |n-1>')
+    b.plot(n, np.ones_like(n), 'ko--', ms=4, label='(n+1) - n = 1  (commutator)')
+    b.set_xlabel('occupation number n')
+    b.set_ylabel('matrix element')
+    b.set_title('Matrix elements of the ladder operators')
+    b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    k = np.arange(0, 16)
+    for mu, col in [(1, BLUE), (4, RED), (9, GREEN)]:
+        P = np.array([np.exp(-mu) * mu ** int(j) / factorial(int(j)) for j in k])
+        c.plot(k, P, 'o-', color=col, ms=4, label='coherent state, <n> = %d' % mu)
+    c.set_xlabel('photon number n')
+    c.set_ylabel('probability P(n)')
+    c.set_title('Coherent states (eigenstates of a): Poisson statistics')
+    c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4422-1-creation-annihilation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

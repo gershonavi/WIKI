@@ -5569,3 +5569,10 @@ Status: proposed, not yet edited.
 - The muonic-helium passage describes the muon as part of the nucleus together with two protons and two neutrons; the muon orbits the nucleus in a small atomic orbital, and only screens one unit of nuclear charge.
 - The g-2 section gives an achieved precision that predates the final June 2025 Fermilab result (127 ppb), which appears only in a reference title.
 - Status: proposed, not yet edited.
+
+## 1325. Creation and annihilation operators
+- The text speaks of "the photons of the quantum harmonic oscillator", conflating the quanta of a mechanical oscillator with photons; "quanta" would be accurate.
+- In the abstract-algebra section the CAR algebra is said to become "a algebra" after completion; the qualifier (C*-algebra) is missing.
+- The Srednicki reference has a malformed ISBN ("978-0521-8644-97").
+- The Feynman citation for the quantum-mechanical treatment points to "Statistical Mechanics: A Set of Lectures", which should be checked against the claim it supports.
+- Status: proposed, not yet edited.

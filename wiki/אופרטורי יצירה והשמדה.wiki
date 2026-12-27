@@ -1,0 +1,73 @@
+'''אופרטורי יצירה והשמדה''' (באנגלית: creation and annihilation operators) הם [[אופרטור (מכניקת הקוונטים)|אופרטורים]] ב[[מכניקת הקוונטים]] שמוסיפים או מורידים קוונט אחד ממערכת: '''אופרטור היצירה''' <math>a^\dagger</math> מעלה את מספר החלקיקים (או הקוונטים) באחד, ו'''אופרטור ההשמדה''' <math>a</math> מוריד אותו באחד. הם הופיעו לראשונה כ"אופרטורי סולם" של [[מתנד הרמוני קוונטי|המתנד ההרמוני הקוונטי]], שמעבירים את המתנד בין רמות אנרגיה שכנות, ו[[פול דיראק]] השתמש בהם ב-1927 כדי לתאר את השדה האלקטרומגנטי כאוסף של [[פוטון|פוטונים]]. הניסוח של מערכות רבות-חלקיקים בעזרתם, במקום [[פונקציית גל|פונקציות גל]] של מספר קבוע של חלקיקים, נקרא '''[[קוונטיזציה שנייה]]'''. הם הכלי הבסיסי של [[תורת השדות הקוונטית]], של [[פיזיקה של מצב מוצק]] (שבה הם יוצרים ומשמידים [[פונון|פונונים]], [[מגנון|מגנונים]] ואלקטרונים), של [[אופטיקה קוונטית]] ושל [[כימיה קוונטית]].
+
+ההבדל המרכזי הוא בין [[בוזון|בוזונים]] ל[[פרמיון|פרמיונים]]. אופרטורים של בוזונים מקיימים [[קומוטטור|יחסי חילוף]], <math>[a, a^\dagger] = 1</math>, ואילו אופרטורים של פרמיונים מקיימים יחסי '''אנטי-חילוף''', <math>\{c, c^\dagger\} = 1</math>, ומכאן נובע ישירות [[עקרון האיסור של פאולי]].
+
+[[קובץ:L4422-1-creation-annihilation.svg|ממוזער|900px|משמאל: סולם הרמות של המתנד ההרמוני, <math>E_n = (n + \tfrac12)\hbar\omega</math>, בתוך הפוטנציאל הפרבולי. אופרטור היצירה (חיצים אדומים) מעלה שלב אחד, ואופרטור ההשמדה (ירוקים) מוריד שלב אחד; מהמצב היסודי <math>|0\rangle</math> אי אפשר לרדת. באמצע: האלמנטים המטריציים <math>\sqrt{n+1}</math> של אופרטור היצירה ו-<math>\sqrt n</math> של אופרטור ההשמדה. ההפרש בין ריבועיהם, <math>(n+1) - n</math>, הוא 1 לכל <math>n</math> (קו מקווקו): זה יחס החילוף. מימין: התפלגות מספר הפוטונים במצבים קוהרנטיים, המצבים העצמיים של אופרטור ההשמדה, עם ממוצעים 1, 4 ו-9. ההתפלגות היא [[התפלגות פואסון|פואסונית]], והשונות שלה שווה לממוצע.]]
+
+== המתנד ההרמוני ==
+=== הגדרת האופרטורים ===
+ההמילטוניאן של מתנד הרמוני במסה <math>m</math> ובתדירות <math>\omega</math> הוא <math>H = \frac{p^2}{2m} + \frac12m\omega^2x^2</math>, עם [[יחס החילוף הקנוני]] <math>[x, p] = i\hbar</math>. מגדירים
+:<math>a = \sqrt{\frac{m\omega}{2\hbar}}\left(x + \frac{i}{m\omega}p\right), \qquad a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(x - \frac{i}{m\omega}p\right).</math>
+הרעיון הוא "לפרק לגורמים" את הסכום <math>p^2 + m^2\omega^2x^2</math>, כמו <math>u^2 + v^2 = (u + iv)(u - iv)</math>. בגלל שהאופרטורים אינם מתחלפים, נשאר איבר תיקון.
+
+'''צעד 1: יחס החילוף.''' מחשבים:
+:<math>[a, a^\dagger] = \frac{m\omega}{2\hbar}\left[x + \tfrac{i}{m\omega}p,\ x - \tfrac{i}{m\omega}p\right] = \frac{m\omega}{2\hbar}\left(-\frac{i}{m\omega}[x, p] + \frac{i}{m\omega}[p, x]\right) = \frac{m\omega}{2\hbar}\cdot\frac{-2i\cdot i\hbar}{m\omega} = 1.</math>
+'''צעד 2: ההמילטוניאן.''' מפתחים את <math>a^\dagger a = \frac{m\omega}{2\hbar}\left(x^2 + \frac{p^2}{m^2\omega^2} + \frac{i}{m\omega}[x, p]\right) = \frac{H}{\hbar\omega} - \frac12</math>, ולכן
+:<math>H = \hbar\omega\left(a^\dagger a + \tfrac12\right) = \hbar\omega\left(N + \tfrac12\right),</math>
+כאשר <math>N = a^\dagger a</math> נקרא '''אופרטור המספר'''.
+
+'''צעד 3: אופרטורי סולם.''' מיחס החילוף נובעים
+:<math>[N, a] = a^\dagger aa - aa^\dagger a = [a^\dagger, a]a = -a, \qquad [N, a^\dagger] = a^\dagger.</math>
+אם <math>N|n\rangle = n|n\rangle</math>, אז <math>N(a|n\rangle) = (aN - a)|n\rangle = (n - 1)a|n\rangle</math>: המצב <math>a|n\rangle</math> הוא מצב עצמי עם ערך עצמי קטן באחד. באותו אופן <math>a^\dagger|n\rangle</math> הוא מצב עצמי עם ערך גדול באחד. זה מקור השמות: <math>a^\dagger</math> "יוצר" קוונט אנרגיה <math>\hbar\omega</math>, ו-<math>a</math> "משמיד" קוונט.
+
+'''צעד 4: הרצפה.''' הערכים העצמיים של <math>N</math> אינם שליליים, משום ש-<math>n = \langle n|a^\dagger a|n\rangle = \|a|n\rangle\|^2 \ge 0</math>. כדי שהירידה בסולם לא תימשך לנצח, חייב להיות מצב <math>|0\rangle</math> שמקיים <math>a|0\rangle = 0</math>. לכן הערכים העצמיים הם <math>n = 0, 1, 2, \dots</math> והאנרגיות <math>E_n = (n + \tfrac12)\hbar\omega</math>. ההפרש בין רמות שכנות הוא בדיוק <math>\hbar\omega</math>, ולמצב היסוד יש [[אנרגיית נקודת האפס]] <math>\tfrac12\hbar\omega</math>.
+
+'''צעד 5: הנרמול.''' מהחישוב בצעד 4, <math>\|a|n\rangle\|^2 = n</math>, ובאותו אופן <math>\|a^\dagger|n\rangle\|^2 = \langle n|aa^\dagger|n\rangle = \langle n|(N + 1)|n\rangle = n + 1</math>. לכן
+:<math>a|n\rangle = \sqrt n\,|n-1\rangle, \qquad a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad |n\rangle = \frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle.</math>
+
+=== דוגמה מחושבת: הצגה מטריצית ===
+בבסיס <math>|0\rangle, |1\rangle, |2\rangle, \dots</math> המטריצות הן
+:<math>a = \begin{pmatrix}0 & 1 & 0 & 0 & \cdots\\ 0 & 0 & \sqrt2 & 0 & \cdots\\ 0 & 0 & 0 & \sqrt3 & \cdots\\ \vdots & & & & \ddots\end{pmatrix}, \qquad a^\dagger = a^T.</math>
+נבדוק את יחס החילוף על המצב <math>|1\rangle</math>: <math>aa^\dagger|1\rangle = a\sqrt2|2\rangle = \sqrt2\cdot\sqrt2|1\rangle = 2|1\rangle</math>, ו-<math>a^\dagger a|1\rangle = a^\dagger|0\rangle = |1\rangle</math>. ההפרש: <math>(2 - 1)|1\rangle = |1\rangle</math>. על המצב <math>|n\rangle</math> הכללי: <math>\sqrt{n+1}\sqrt{n+1} - \sqrt n\sqrt n = (n + 1) - n = 1</math>. שימו לב שבמטריצה '''סופית''' יחס החילוף אינו יכול להתקיים, משום שהעקבה של קומוטטור היא תמיד אפס ואילו העקבה של מטריצת היחידה אינה אפס; לכן המרחב חייב להיות אינסופי-ממדי. אם קוטעים את המטריצה ב-<math>N</math> רמות, יחס החילוף נכון בכל האלכסון פרט לאיבר האחרון, שהוא <math>-(N-1)</math>, כך שהעקבה מתאפסת.
+
+=== דוגמה מחושבת: תנודות נקודת האפס ===
+המקום נכתב בעזרת האופרטורים כ-<math>x = \sqrt{\hbar/2m\omega}\,(a + a^\dagger)</math>. האיבר האלכסוני של <math>(a + a^\dagger)^2 = a^2 + aa^\dagger + a^\dagger a + (a^\dagger)^2</math> במצב <math>|n\rangle</math> מקבל תרומה רק משני האיברים האמצעיים (האחרים משנים את <math>n</math> בשניים): <math>\langle n|aa^\dagger|n\rangle + \langle n|a^\dagger a|n\rangle = (n + 1) + n = 2n + 1</math>. לכן
+:<math>\langle x^2\rangle_n = \frac{\hbar}{2m\omega}(2n + 1).</math>
+גם במצב היסוד (<math>n = 0</math>) המיקום אינו מוגדר: <math>\langle x^2\rangle_0 = \hbar/2m\omega</math>. אלה תנודות נקודת האפס, שמתאימות בדיוק לאנרגיה <math>\tfrac12\hbar\omega</math>. '''דוגמה מספרית''': לאופן תנודה בתדירות 10 טרה-הרץ (<math>\omega = 2\pi\times10^{13}</math> לשנייה), כמו תנודות של אטומים בגביש או של מולקולה, אנרגיית נקודת האפס היא <math>\tfrac12\hbar\omega = \tfrac12 h\nu = \tfrac12\times6.626\times10^{-34}\times10^{13} = 3.31\times10^{-21}</math> ג'אול, כ-0.021 אלקטרון-וולט, קרוב לאנרגיה התרמית <math>k_BT \approx 0.026</math> אלקטרון-וולט בטמפרטורת החדר.
+
+== מצבים קוהרנטיים ==
+המצבים העצמיים של אופרטור ההשמדה, <math>a|\alpha\rangle = \alpha|\alpha\rangle</math>, נקראים [[מצב קוהרנטי|מצבים קוהרנטיים]]. מפתחים לפי מצבי המספר: מהדרישה <math>a|\alpha\rangle = \alpha|\alpha\rangle</math> והנוסחה <math>a|n\rangle = \sqrt n|n-1\rangle</math> מקבלים יחס נסיגה למקדמים, <math>c_n\sqrt n = \alpha c_{n-1}</math>, ולכן <math>c_n = \alpha^n c_0/\sqrt{n!}</math>. מנרמול:
+:<math>|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty\frac{\alpha^n}{\sqrt{n!}}|n\rangle, \qquad P(n) = e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}.</math>
+התפלגות מספר הקוונטים היא התפלגות פואסון עם ממוצע <math>\langle n\rangle = |\alpha|^2</math>. '''דוגמה מחושבת: השונות.''' <math>\langle n^2\rangle = \langle\alpha|a^\dagger aa^\dagger a|\alpha\rangle = \langle\alpha|a^\dagger(a^\dagger a + 1)a|\alpha\rangle = |\alpha|^4 + |\alpha|^2</math>, ולכן <math>\Delta n^2 = |\alpha|^4 + |\alpha|^2 - |\alpha|^4 = |\alpha|^2</math>: השונות שווה לממוצע. לממוצע של 4 פוטונים, הסיכוי לא למצוא אף פוטון הוא <math>e^{-4} \approx 0.018</math>, והסיכויים הגבוהים ביותר, כ-0.195 כל אחד, הם ל-3 ול-4 פוטונים (<math>e^{-4}4^3/3! = e^{-4}4^4/4!</math>). האור של [[לייזר]] שפועל הרבה מעל הסף מתואר היטב במצב קוהרנטי, והתנודות הפואסוניות בו הן מקור [[רעש יריות|רעש היריות]] במדידות אופטיות.
+
+== מערכות של חלקיקים רבים ==
+=== בוזונים ===
+לכל מצב חד-חלקיקי <math>i</math> (למשל מצב תנע של פוטון או פונון) יש זוג אופרטורים <math>a_i, a_i^\dagger</math>, שמקיימים
+:<math>[a_i, a_j^\dagger] = \delta_{ij}, \qquad [a_i, a_j] = [a_i^\dagger, a_j^\dagger] = 0.</math>
+מצב של המערכת נקבע בידי מספרי האכלוס <math>|n_1, n_2, \dots\rangle</math> ב[[מרחב פוק]], ומצב הריק <math>|0\rangle</math> מקיים <math>a_i|0\rangle = 0</math> לכל <math>i</math>. העובדה שהאופרטורים מתחלפים פירושה ש-<math>a_i^\dagger a_j^\dagger|0\rangle = a_j^\dagger a_i^\dagger|0\rangle</math>: המצב סימטרי בהחלפת החלקיקים, כפי שנדרש מבוזונים. ההמילטוניאן של שדה חופשי הוא סכום של מתנדים, <math>H = \sum_i\hbar\omega_i(a_i^\dagger a_i + \tfrac12)</math>, וכל אופן תנודה של השדה הוא מתנד הרמוני שהקוונטים שלו הם החלקיקים.
+
+=== פרמיונים ===
+לפרמיונים מחליפים את הקומוטטורים באנטי-קומוטטורים:
+:<math>\{c_i, c_j^\dagger\} = c_ic_j^\dagger + c_j^\dagger c_i = \delta_{ij}, \qquad \{c_i, c_j\} = \{c_i^\dagger, c_j^\dagger\} = 0.</math>
+'''עקרון פאולי.''' מ-<math>\{c_i^\dagger, c_i^\dagger\} = 2(c_i^\dagger)^2 = 0</math> נובע <math>(c_i^\dagger)^2 = 0</math>: אי אפשר ליצור שני פרמיונים באותו מצב. ומ-<math>c_i^\dagger c_j^\dagger = -c_j^\dagger c_i^\dagger</math> נובע שמצב של שני פרמיונים אנטי-סימטרי בהחלפתם.
+'''דוגמה מחושבת: אופן אחד.''' לאופן פרמיוני יחיד יש רק שני מצבים, ריק <math>|0\rangle</math> ותפוס <math>|1\rangle</math>. בבסיס הזה
+:<math>c = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}, \qquad c^\dagger = \begin{pmatrix}0 & 0\\ 1 & 0\end{pmatrix}, \qquad cc^\dagger = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}, \qquad c^\dagger c = \begin{pmatrix}0 & 0\\ 0 & 1\end{pmatrix}.</math>
+הסכום <math>cc^\dagger + c^\dagger c</math> הוא מטריצת היחידה, ו-<math>c^2 = 0</math>. אופרטור המספר <math>c^\dagger c</math> הוא diag(0, 1): מספר האכלוס יכול להיות רק 0 או 1. בניגוד לבוזונים, כאן המרחב סופי-ממדי, משום שהאנטי-חילוף מתיישב עם עקבה: <math>\operatorname{tr}(cc^\dagger + c^\dagger c) = 2 = \operatorname{tr}\mathbb 1</math>. ל-<math>M</math> אופנים פרמיוניים מרחב פוק הוא בממד <math>2^M</math>; לעשרה אופנים, 1024. זו הסיבה לגודל העצום של החישובים ב[[כימיה קוונטית]], ולכך ש[[מחשב קוונטי]] בן <math>M</math> קיוביטים יכול לייצג מערכת פרמיונית בת <math>M</math> אופנים, למשל בעזרת [[טרנספורמציית ז'ורדן–ויגנר]].
+
+=== אופרטורים של שדה ===
+מאופרטורים של מצבים מסוימים בונים אופרטורי שדה. למשל, אופרטור שמשמיד חלקיק בנקודה <math>\mathbf r</math> הוא <math>\hat\psi(\mathbf r) = \sum_i\phi_i(\mathbf r)a_i</math>, כאשר <math>\phi_i</math> הן פונקציות הגל של המצבים. בעזרתו כל אופרטור חד-חלקיקי <math>h</math> הופך ל-<math>\int\hat\psi^\dagger h\hat\psi\,d^3r = \sum_{ij}h_{ij}a_i^\dagger a_j</math>, ואינטראקציה דו-חלקיקית ל-<math>\tfrac12\sum V_{ijkl}a_i^\dagger a_j^\dagger a_la_k</math>. בניסוח הזה מספר החלקיקים אינו קבוע מראש, ולכן הוא טבעי לתהליכים שבהם חלקיקים נוצרים ונעלמים, כמו פליטה ובליעה של פוטונים או יצירת זוגות. המילטוניאנים שנכתבים כך מקיימים אוטומטית את עקרון פירוק האשכולות: מערכות רחוקות זו מזו אינן משפיעות זו על זו.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CreationAnnihilation.lean CreationAnnihilation.lean]. מוכחים בו: ש-<math>\sqrt{n+1}\sqrt{n+1} - \sqrt n\sqrt n = 1</math> לכל <math>n \ge 0</math>, כלומר יחס החילוף מתקיים על כל מצב מספר; שבכל חוג שבו <math>ab - ba = 1</math> מתקיימים <math>[N, a] = -a</math> ו-<math>[N, a^\dagger] = a^\dagger</math> עם <math>N = a^\dagger a</math>; שההפרש בין רמות שכנות הוא <math>\hbar\omega</math>; שהאיבר האלכסוני של <math>(a + a^\dagger)^2</math> הוא <math>2n + 1</math>; שאנרגיית נקודת האפס של אופן בתדירות 10 טרה-הרץ היא בין <math>3.31\times10^{-21}</math> ל-<math>3.32\times10^{-21}</math> ג'אול, כלומר בין 0.0206 ל-0.0207 אלקטרון-וולט; שהמטריצות של אופן פרמיוני יחיד מקיימות <math>cc^\dagger + c^\dagger c = 1</math> ו-<math>c^2 = 0</math>; שהשונות של התפלגות פואסון שווה לממוצע; ושממד מרחב פוק של עשרה אופנים פרמיוניים הוא 1024. אין בקובץ אקסיומה ניסיונית: הערך עוסק בפורמליזם, והדוגמה המספרית היא חישוב ישיר עם קבועי SI מדויקים ולא השוואה למדידה. קיום ויחידות של הצגת פוק, ההכללה לתורת השדות וטרנספורמציית ז'ורדן–ויגנר אינם נבדקים בקובץ.
+
+== ראו גם ==
+* [[מתנד הרמוני קוונטי]]
+* [[קוונטיזציה שנייה]]
+* [[מרחב פוק]]
+* [[מצב קוהרנטי]]
+* [[יחס החילוף הקנוני]]
+* [[פונון]]
+* [[טרנספורמציית בוגוליובוב]]
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:תורת השדות הקוונטית]]
