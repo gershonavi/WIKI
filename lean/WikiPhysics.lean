@@ -1252,3 +1252,4 @@ import WikiPhysics.SingleCrystal
 import WikiPhysics.KelvinEquation
 import WikiPhysics.StabilityTheory
 import WikiPhysics.ScatteringLength
+import WikiPhysics.BipolarTransistor
