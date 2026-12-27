@@ -54911,6 +54911,38 @@ def _l4206():
     plt.tight_layout()
     save('L4206-1-prandtl-number')
 
+@fig('L2105-1-capacitance')
+def _l2105():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.logspace(np.log10(1.01), 2, 300)
+    a.loglog(r - 1, r / (r - 1), color=BLUE, lw=2, label='concentric spheres: ab / (b - a)')
+    a.loglog(r - 1, 1 / (r - 1), color=RED, ls='--', lw=2, label='parallel-plate limit: a / d')
+    a.axhline(1, color=GREEN, ls=':', lw=2, label='isolated sphere: C = 4 pi eps0 a')
+    a.set_xlabel('gap d / a = b/a - 1'); a.set_ylabel('C / (4 pi eps0 a)')
+    a.set_title('Concentric spheres: two limits'); a.legend(fontsize=8)
+    a = ax[1]
+    t = np.linspace(0, 5, 300)
+    a.plot(t, 1 - np.exp(-t), color=BLUE, lw=2, label='V_C / V0 = 1 - exp(-t/RC)')
+    a.plot(t, (1 - np.exp(-t)) ** 2, color=GREEN, lw=2, label='stored energy / (C V0^2 / 2)')
+    supplied = 2 * (1 - np.exp(-t))
+    a.plot(t, supplied - (1 - np.exp(-t)) ** 2, color=RED, lw=2, ls='--', label='dissipated in R / (C V0^2 / 2)')
+    a.axhline(1, color='gray', lw=0.5)
+    a.set_xlabel('t / RC'); a.set_ylabel('normalised value')
+    a.set_title('Charging through a resistor: half the energy is lost'); a.legend(fontsize=8, loc='lower right')
+    a = ax[2]
+    ba = np.linspace(1.2, 6, 300); er = 2.25; eps0 = 8.8541878e-12
+    CL = 2 * np.pi * er * eps0 / np.log(ba) * 1e12
+    a.plot(ba, CL, color=BLUE, lw=2, label='C per length (pF/m), eps_r = 2.25')
+    a.set_xlabel('outer / inner radius b/a'); a.set_ylabel('C / L (pF/m)', color=BLUE)
+    ax2 = a.twinx()
+    ax2.plot(ba, 60 / np.sqrt(er) * np.log(ba), color=RED, lw=2, ls='--')
+    ax2.set_ylabel('characteristic impedance Z0 (ohm)', color=RED)
+    a.axvline(1.47 / 0.45, color='gray', ls=':'); a.text(3.35, 300, 'b/a = 3.27:\n106 pF/m, 47 ohm', fontsize=9)
+    a.set_title('Coaxial cable'); a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L2105-1-capacitance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

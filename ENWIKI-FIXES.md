@@ -4870,3 +4870,7 @@ Status: proposed, not yet edited.
 ## 1175. Prandtl number
 - Table of typical values: mercury at 300 K is listed with Pr ≈ 0.00018, while the boundary-layer section gives about 0.015 for mercury. Standard property tables (c_p ≈ 139 J/(kg K), μ ≈ 1.52 × 10⁻³ Pa s, k ≈ 8.5 W/(m K) at 300 K) give Pr ≈ 0.025, so the table entry appears to be wrong by two orders of magnitude and the two statements are inconsistent. (Values from standard tables, quoted from memory.)
 - Status: proposed, not yet edited.
+
+## 1176. Capacitance
+- Section "Stray capacitance" (Miller's theorem): the equivalent impedances are printed as "Z/1 − K" and "KZ/K − 1", which read as Z − K and KZ − 1; they should be Z/(1 − K) and KZ/(K − 1).
+- Status: proposed, not yet edited.
