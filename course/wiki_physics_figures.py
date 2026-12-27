@@ -64294,6 +64294,21 @@ def _h2028():
     plt.tight_layout()
     save('H2028-1-troposphere')
 
+@fig('H1015-1-optical-cavity')
+def _h1015():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; x = np.linspace(-.5, 2.5, 4000)
+    for R, col in ((.5, GREY), (.8, ORANGE), (.97, BLUE)): a.plot(x, 1 / (1 + 4 * R / (1 - R) ** 2 * np.sin(np.pi * x) ** 2), color=col, lw=2.2, label=f'R = {R}, finesse {np.pi * np.sqrt(R) / (1 - R):.1f}')
+    a.set_ylim(0, 1.35); a.legend(fontsize=9, loc='upper center'); a.set_xlabel('frequency (units of c/2L)'); a.set_ylabel('transmission'); a.set_title('Resonances')
+    b = ax[1]; g = np.linspace(-3, 3, 601); X, Y = np.meshgrid(g, g); b.contourf(X, Y, ((X * Y >= 0) & (X * Y <= 1)).astype(float), levels=[.5, 1.5], colors=[BLUE], alpha=.25)
+    b.axhline(0, color='k', lw=.8); b.axvline(0, color='k', lw=.8)
+    for p, n, d in (((1, 1), 'plane-parallel', (.1, .15)), ((0, 0), 'confocal', (.12, -.35)), ((-1, -1), 'concentric', (-1.55, -.35)), ((1, 0), 'hemispherical', (.1, -.35)), ((1, 1 / 3), 'He-Ne example', (.2, .1))): b.plot(*p, 'o', color=RED if n[0] == 'H' else INK, ms=8); b.text(p[0] + d[0], p[1] + d[1], n, fontsize=9.5, color=RED if n[0] == 'H' else INK)
+    b.text(2, 2, 'unstable', ha='center'); b.text(-2, 1.5, 'unstable', ha='center'); b.set_xlim(-3, 3); b.set_ylim(-3, 3); b.set_aspect('equal'); b.set_xlabel('g1 = 1 - L/R1'); b.set_ylabel('g2 = 1 - L/R2'); b.set_title('Stability: 0 < g1 g2 < 1')
+    c_ = ax[2]; z = np.linspace(0, 30, 200); w = .2067 * np.sqrt(1 + (z / 21.21) ** 2); c_.fill_between(z, -w, w, color=RED, alpha=.3); c_.plot(z, w, color=RED); c_.plot(z, -w, color=RED); y = np.linspace(-.6, .6, 50)
+    c_.plot(0 * y, y, color=INK, lw=5); c_.plot(30 - 2.2 * (y / .6) ** 2, y, color=INK, lw=5); c_.text(.8, .5, 'flat mirror'); c_.text(17.5, .5, 'mirror, R = 45 cm'); c_.annotate('0.21 mm', (0, .207), (2, .33), color=RED); c_.annotate('0.36 mm', (30, .358), (23, .4), color=RED)
+    c_.set_xlim(-1.5, 32); c_.set_ylim(-.7, .7); c_.set_xlabel('position (cm)'); c_.set_ylabel('beam radius (mm)'); c_.set_title('Gaussian beam in the cavity (not to scale)')
+    plt.tight_layout()
+    save('H1015-1-optical-cavity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
