@@ -60239,6 +60239,30 @@ def _l1129():
     plt.tight_layout()
     save('L1129-1-gerlach')
 
+@fig('L5421-1-libbey-owens-ford')
+def _l5421():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 7.4), gridspec_kw=dict(height_ratios=[1, 1.05]))
+    a = ax[0]
+    ev = [(1899, 'Edward Ford Plate\nGlass Co.', 1), (1912, 'Colburn patents\nbought: $15,000', -1), (1916, 'Libbey-Owens\nSheet Glass', 1), (1928, 'laminated glass for\nthe Ford Model A', -1), (1930, 'merger:\nLibbey-Owens-Ford', 1), (1946, 'Thermopane\nfactory', -1), (1959, 'sales peak\n$307 million', 1), (1968, 'Aeroquip\nbought', -1), (1984, 'Vickers\nbought', 1), (1986, 'glass sold to\nPilkington', -1), (2006, 'NSG buys Pilkington,\nLOF name dropped', 1)]
+    a.axhline(0, color=INK, lw=2)
+    for y, t, s in ev:
+        col = BLUE if s > 0 else RED
+        a.plot([y, y], [0, 0.5*s], color=col, lw=1.4); a.plot(y, 0, 'o', color=col, ms=8)
+        a.text(y, 0.58*s, '%d\n%s' % (y, t) if s > 0 else '%d\n%s' % (y, t), ha='center', va='bottom' if s > 0 else 'top', fontsize=10)
+    a.set_xlim(1893, 2012); a.set_ylim(-1.45, 1.45); a.axis('off'); a.set_title('Timeline of the company')
+    a = ax[1]
+    def box(x, y, t, col, w=2.5):
+        a.add_patch(Rectangle((x-w/2, y-0.36), w, 0.72, fc=col, ec=INK, alpha=0.9)); a.text(x, y, t, ha='center', va='center', fontsize=10)
+    L, M, D = '#cfe3ff', '#ffd9b8', '#d8f0dc'
+    box(1.4, 3, 'Libbey-Owens Sheet Glass\n1916', L); box(1.4, 1, 'Edward Ford Plate Glass\n1899', L); box(5.0, 2, 'Libbey-Owens-Ford\n1930', M)
+    box(8.6, 3, 'Pilkington (LOF brand)\n1986', L); box(12.2, 3, 'Nippon Sheet Glass\n2006', L)
+    box(8.6, 1, 'TRINOVA (hydraulics)\n1986', D); box(12.2, 1, 'Aeroquip-Vickers, Eaton\n1999', D)
+    for p, q in [((2.7, 3), (3.7, 2.2)), ((2.7, 1), (3.7, 1.8)), ((6.3, 2.2), (7.3, 3)), ((6.3, 1.8), (7.3, 1)), ((9.9, 3), (10.9, 3)), ((9.9, 1), (10.9, 1))]: arrow(a, p, q)
+    a.text(6.35, 3.05, 'glass', fontsize=10); a.text(6.1, 0.95, 'everything else', fontsize=10, ha='center')
+    a.set_xlim(0, 13.6); a.set_ylim(0.3, 3.7); a.axis('off'); a.set_title('Mergers and splits')
+    plt.tight_layout()
+    save('L5421-1-libbey-owens-ford')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

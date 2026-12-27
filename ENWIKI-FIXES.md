@@ -5409,3 +5409,8 @@ Status: proposed, not yet edited.
 ## 1288. Walther Gerlach
 - The article says the 1922 experiment demonstrated spin quantization in a magnetic field; what it demonstrated at the time was space quantization (the electron spin was proposed only in 1925, and the result was connected with spin later). The wording could be made more precise.
 - Status: proposed, not yet edited.
+
+## 1289. Libbey-Owens-Ford
+- The article says that in 1986 the company sold "its name" to Pilkington, and later that the business, as part of Pilkington, retained the LOF name until 2006; the first sentence should make clear that the glass business kept trading as Libbey-Owens-Ford while the seller took the name TRINOVA.
+- The move of the New England Glass Company from Massachusetts to Toledo is given without a date; it took place in 1888.
+- Status: proposed, not yet edited.
