@@ -64777,6 +64777,28 @@ def _h1018():
     plt.tight_layout()
     save('H1018-1-mechanics')
 
+@fig('H2033-1-plasmon')
+def _h2033():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(plt.Rectangle((0, 0), 5, 3, fc=RED, alpha=.22, ec=RED)); a.add_patch(plt.Rectangle((.6, 0), 5, 3, fc=BLUE, alpha=.22, ec=BLUE))
+    for y in np.linspace(.3, 2.7, 6): a.text(.3, y, '+', color=RED, fontsize=17, ha='center', va='center'); a.text(5.3, y, '-', color=BLUE, fontsize=20, ha='center', va='center')
+    for y in (.8, 2.2): a.annotate('', xy=(4.6, y), xytext=(1.0, y), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a.text(2.8, 1.5, 'field E = n e x / eps0\npulls the electrons back', ha='center', va='center', color=GREEN, fontsize=11); a.annotate('', xy=(.6, 3.35), xytext=(0, 3.35), arrowprops=dict(arrowstyle='<->')); a.text(.3, 3.5, 'x', ha='center', fontsize=12); a.text(0, -.45, 'red: fixed ions', color=RED, fontsize=10); a.text(5.6, -.45, 'blue: electron cloud', color=BLUE, fontsize=10, ha='right')
+    a.set_xlim(-.4, 6); a.set_ylim(-.8, 4); a.axis('off'); a.set_title('Push the electron gas and let go')
+    b = ax[1]
+    k = np.linspace(0, 2.2, 300); b.plot(k, np.sqrt(1 + k ** 2), color=BLUE, lw=2.3, label='light inside the metal'); b.plot(k, k, color='goldenrod', ls='--', lw=1.6, label='light in air')
+    k = np.linspace(0, 2.2, 400); w2 = .5 + k ** 2 - np.sqrt(k ** 4 + .25); b.plot(k, np.sqrt(np.clip(w2, 0, None)), color=RED, lw=2.3, label='surface plasmon')
+    b.axhline(1, color='0.5', ls=':'); b.axhline(2 ** -.5, color='0.5', ls=':'); b.text(2.18, 1.03, 'omega_p: bulk plasmon', ha='right', fontsize=10); b.text(2.18, .6, 'omega_p / sqrt(2)', ha='right', fontsize=10); b.axhspan(0, 1, color='0.5', alpha=.07)
+    b.set_ylim(0, 2); b.set_xlim(0, 2.2); b.set_xlabel('c k / omega_p'); b.set_ylabel('omega / omega_p'); b.legend(fontsize=9.5, loc='upper left'); b.set_title('Below omega_p the metal is a mirror')
+    c = ax[2]
+    d = [('Al', 15.8, 15.0), ('Mg', 10.9, 10.6), ('Na', 6.05, 5.7), ('K', 4.3, 3.7), ('Li', 8.0, 7.1), ('Be', 18.4, 18.9), ('Si', 16.6, 16.7)]
+    c.plot([2, 20], [2, 20], color='0.6', ls='--')
+    for s, th, ex in d: c.plot(th, ex, 'o', color=RED, ms=7); c.text(th + .35, ex - .75, s, fontsize=11)
+    c.set_xlim(2, 20.5); c.set_ylim(2, 20.5); c.set_xlabel('free-electron formula (eV)'); c.set_ylabel('measured energy loss (eV)'); c.set_title('A formula with no adjustable parameter')
+    plt.tight_layout()
+    save('H2033-1-plasmon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

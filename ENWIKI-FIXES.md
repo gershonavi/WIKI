@@ -6093,3 +6093,7 @@ Status: proposed, not yet edited.
 - "Classical versus quantum": the text places the origin of quantum mechanics in the nineteenth century while citing Planck's postulate (1900) and Einstein's explanation of the photoelectric effect (1905) as its starting points; quantum mechanics itself dates from the 1920s. The century should be corrected.
 - "Relativistic versus Newtonian mechanics" contains a visible unfinished placeholder in square brackets ("A sentence illustrating the computational complication…") that should be removed or filled in.
 - Status: proposed, not yet edited.
+
+## 1449. Plasmon
+- No errors found.
+- Status: proposed, not yet edited.
