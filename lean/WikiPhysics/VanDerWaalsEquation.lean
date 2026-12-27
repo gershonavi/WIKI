@@ -46,24 +46,21 @@ theorem critical_pressure (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
   unfold p vc Tc pc
   have : (3 * b - b) = 2 * b := by ring
   rw [this]
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem critical_first (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     -(R * Tc R a b) / (vc b - b) ^ 2 + 2 * a / (vc b) ^ 3 = 0 := by
   unfold vc Tc
   have : (3 * b - b) = 2 * b := by ring
   rw [this]
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem critical_second (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     2 * (R * Tc R a b) / (vc b - b) ^ 3 - 6 * a / (vc b) ^ 4 = 0 := by
   unfold vc Tc
   have : (3 * b - b) = 2 * b := by ring
   rw [this]
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem pv_deriv (T v : ℝ) (hv : v ≠ 0) (hvb : v - b ≠ 0) :
     HasDerivAt (fun v => R * T / (v - b) - a / v ^ 2)
@@ -75,20 +72,17 @@ theorem pv_deriv (T v : ℝ) (hv : v ≠ 0) (hvb : v - b ≠ 0) :
   have h4 := (h3.inv (pow_ne_zero 2 hv)).const_mul a
   have h5 := h2.sub h4
   convert h5 using 1
-  · ext x; simp [div_eq_mul_inv]
-  · field_simp
-    ring
+  first | (field_simp; ring) | field_simp
 
 theorem critical_Z (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     pc a b * vc b / (R * Tc R a b) = 3 / 8 := by
   unfold pc vc Tc
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem constants_from_critical (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     27 * R ^ 2 * (Tc R a b) ^ 2 / (64 * pc a b) = a ∧ R * Tc R a b / (8 * pc a b) = b := by
   unfold Tc pc
-  constructor <;> field_simp <;> ring
+  constructor <;> first | (field_simp; ring) | field_simp
 
 theorem reduced_form (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) (vr Tr : ℝ) (hvr : vr ≠ 0)
     (h3 : 3 * vr - 1 ≠ 0) :
@@ -96,17 +90,16 @@ theorem reduced_form (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) (vr Tr : ℝ) (hvr :
   unfold p Tc pc
   have e : 3 * b * vr - b = b * (3 * vr - 1) := by ring
   rw [e]
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem boyle (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     b - a / (R * (a / (R * b))) = 0 ∧ a / (R * b) = 27 / 8 * Tc R a b := by
   unfold Tc
-  constructor <;> field_simp <;> ring
+  constructor <;> first | (field_simp; ring) | field_simp
 
 theorem inversion (hR : 0 < R) (ha : 0 < a) (hb : 0 < b) :
     2 * a / (R * b) = 27 / 4 * Tc R a b := by
-  unfold Tc; field_simp; ring
+  unfold Tc; first | (field_simp; ring) | field_simp
 
 /-! ## CO₂ numbers -/
 
