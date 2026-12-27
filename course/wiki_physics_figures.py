@@ -53427,6 +53427,47 @@ def _l5104():
     plt.tight_layout()
     save('L5104-1-quantum-foundations')
 
+@fig('L4103-1-mass-energy')
+def _l4103():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = np.linspace(0, 0.97, 400)
+    g = 1 / np.sqrt(1 - b**2)
+    ax[0].plot(b, g - 1, color=RED, lw=2, label='relativistic: (gamma - 1) m c^2')
+    ax[0].plot(b, 0.5 * b**2, color=BLUE, lw=2, ls='--', label='Newtonian: m v^2 / 2')
+    ax[0].plot(b, 0.5 * b**2 + 3 / 8 * b**4, color=GREEN, lw=1.5, ls=':', label='with next term 3 m v^4 / (8 c^2)')
+    ax[0].set_ylim(0, 3); ax[0].set_xlabel('v / c'); ax[0].set_ylabel('kinetic energy / (m c^2)')
+    ax[0].set_title('Kinetic energy K = E - m c^2', fontsize=10); ax[0].legend(fontsize=8, loc='upper left')
+    # binding energy per nucleon, semi-empirical mass formula, most stable Z for each A
+    A = np.arange(10, 241)
+    aV, aS, aC, aA, aP = 15.75, 17.8, 0.711, 23.7, 11.18
+    best = []
+    for a in A:
+        Zs = np.arange(1, a)
+        B = aV * a - aS * a**(2 / 3) - aC * Zs * (Zs - 1) / a**(1 / 3) - aA * (a - 2 * Zs)**2 / a
+        best.append(B.max() / a)
+    ax[1].plot(A, best, color=BLUE, lw=2, label='semi-empirical mass formula')
+    pts = {'He-4': (4, 7.07), 'C-12': (12, 7.68), 'O-16': (16, 7.98), 'Fe-56': (56, 8.79), 'U-235': (235, 7.59)}
+    for k, (a, be) in pts.items():
+        ax[1].plot(a, be, 'o', color=RED); ax[1].text(a + 4, be - 0.45 if k != 'O-16' else be + 0.15, k, fontsize=8)
+    ax[1].plot(2, 1.11, 'o', color=RED); ax[1].text(5, 1.0, 'H-2', fontsize=8)
+    ax[1].annotate('', xy=(45, 6.6), xytext=(8, 4.0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[1].text(30, 4.4, 'fusion releases energy', color=GREEN, fontsize=9)
+    ax[1].annotate('', xy=(120, 7.3), xytext=(225, 6.9), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[1].text(120, 6.3, 'fission releases energy', color=GREEN, fontsize=9)
+    ax[1].set_ylim(0, 9.5); ax[1].set_xlabel('mass number A'); ax[1].set_ylabel('binding energy per nucleon (MeV)')
+    ax[1].set_title('Binding energy = mass defect x c^2', fontsize=10); ax[1].legend(fontsize=8, loc='lower right')
+    # fraction of rest mass released
+    names = ['hydrogen\nburning\n(chemical)', 'U-235\nfission', 'D-T\nfusion', 'H to He\n(Sun)', 'annihilation']
+    vals = [1.77e-10, 9.1e-4, 3.75e-3, 7.12e-3, 1.0]
+    ax[2].bar(range(5), vals, color=[GREEN, BLUE, BLUE, RED, '0.4'])
+    ax[2].set_yscale('log'); ax[2].set_xticks(range(5)); ax[2].set_xticklabels(names, fontsize=8)
+    for i, v in enumerate(vals):
+        ax[2].text(i, v * 1.6, '%.2g' % v, ha='center', fontsize=8)
+    ax[2].set_ylim(1e-11, 10); ax[2].set_ylabel('fraction of rest mass released')
+    ax[2].set_title('Mass converted per unit mass of fuel', fontsize=10)
+    plt.tight_layout()
+    save('L4103-1-mass-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4710,3 +4710,7 @@ Status: proposed, not yet edited.
 - References: the Mermin (1993) citation ("Hidden variables and the two theorems of John Bell", Rev. Mod. Phys. 65, 803) carries the arXiv identifier 1802.10119, a 2018 identifier, which does not match a 1993 paper and should be checked.
 - Section "Generalized probabilistic theories": the formula stating the purification axiom is rendered with missing symbols, so the definition is not readable as written.
 - Status: proposed, not yet edited.
+
+## 1142. Mass–energy equivalence
+- Section "Practical examples": "The rotational energy of the Earth is greater than 10^24 joules, which is over 10^7 kg." The statement is true but understates the quantity by five orders of magnitude: with Earth's moment of inertia I ≈ 8.0 × 10^37 kg m² and ω = 7.29 × 10^−5 rad/s, E = Iω²/2 ≈ 2.1 × 10^29 J, equivalent to about 2.4 × 10^12 kg. The actual figures should be given.
+- Status: proposed, not yet edited.
