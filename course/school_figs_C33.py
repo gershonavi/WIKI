@@ -24,5 +24,5 @@ def _():
 def _():
     ax = cx_ax(7.6, 3.1, (-.2, 15.2), (-.5, 5.2)); R = [(12.6, 'גאומטריה של טנזורים', '24.11', GIVEN), (7.5, 'אלכסון מפוזר', '13.12', AUX), (2.4, 'סכום אוניברסלי', '22.12', KEY)]
     cx_box(ax, 7.5, 4.4, 8.4, 1.0, 'הנחה: מעגל זול שמזיז מידע', c=INK, fs=11, a=.08)
-    for x, t, d, c in R: cx_arr(ax, (7.5 + (x - 7.5) * .55, 3.85), (x, 3.0), c=c, lw=1.7); cx_box(ax, x, 2.4, 4.4, 1.05, t, c=c, fs=10.5); ax.text(x, 1.42, d, fontsize=10, ha='center', color=c); cx_arr(ax, (x, 1.35), (7.5 + (x - 7.5) * .45, .55), c=c, lw=1.7)
+    for x, t, d, c in R: cx_arr(ax, (7.5 + (x - 7.5) * .55, 3.85), (x, 3.0), c=c, lw=1.7); cx_box(ax, x, 2.4, 4.4, 1.05, t, c=c, fs=10.5); ax.text(x, 1.42, d, fontsize=10, ha='center', color=c); cx_arr(ax, (x, 1.12), (7.5 + (x - 7.5) * .45, .55), c=c, lw=1.7)
     ax.text(7.5, .1, 'סתירה', fontsize=13, ha='center', va='center', color=GOAL)

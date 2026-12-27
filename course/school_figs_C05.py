@@ -23,7 +23,7 @@ def _():
 def _():
     ax = cx_ax(6.8, 3.0, (-.6, 10.2), (-.5, 4.1))
     for y, t in ((3.4, 'x'), (2.0, 'y'), (.4, 'z')): ax.text(-.2, y, t, fontsize=14, ha='center', va='center')
-    def g(x, y, t, n): cx_box(ax, x, y, 1.3, .9, t, c=GIVEN, fs=11); ax.text(x + (.85 if n != r'$g_3$' else .55), y + (.32 if n != r'$g_3$' else -.62), n, fontsize=12.5, color=GOAL)
+    def g(x, y, t, n): cx_box(ax, x, y, 1.3, .9, t, c=GIVEN, fs=11); ax.text(x + (.85 if n != r'$g_3$' else .35), y + (.32 if n != r'$g_3$' else -.95), n, fontsize=12.5, color=GOAL)
     g(3, 2.9, 'OR', r'$g_1$'); g(3, .7, 'AND', r'$g_2$'); g(5.6, .7, 'NOT', r'$g_3$'); g(8.2, 1.9, 'AND', r'$g_4$')
     for a, b in [((0, 3.4), (2.3, 3.1)), ((0, 2.0), (2.3, 2.7)), ((0, 3.3), (2.3, .95)), ((0, .4), (2.3, .55)), ((3.7, .7), (4.9, .7)), ((6.3, .7), (7.5, 1.7)), ((3.7, 2.9), (7.5, 2.1)), ((8.9, 1.9), (10.1, 1.9))]:
         cx_arr(ax, a, b, lw=1.4)
