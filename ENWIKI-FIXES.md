@@ -5132,3 +5132,8 @@ Status: proposed, not yet edited.
 - Section "Dissipation in systems with detailed balance" (Lorentz objection): the text first presents Lorentz's 1887 claim that detailed balance fails for polyatomic collisions as if it were accepted, and only later says (Cercignani and Lampis, 1981) that Lorentz was wrong; the paragraph should state clearly that the objection was refuted.
 - Section "Reversibility and detailed balance for Markov chains": two "[clarification needed]" tags remain unresolved (macroscopic detailed balance with shared microscopic events; splitting discrete states into degenerate substates).
 - Status: proposed, not yet edited.
+
+## 1232. Fermi liquid theory
+- The article dates Landau's theory to 1956 in the text but cites the 1957 journal paper as its reference, without explaining the difference (the Russian original appeared in 1956, the English translation in 1957).
+- The citation of Kwon, Ceperley and Martin is dated 2013 with an arXiv number from 2013, while the journal details given (Phys. Rev. B 50) belong to a 1994 paper; date and identifiers conflict.
+- Status: proposed, not yet edited.

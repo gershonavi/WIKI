@@ -57805,6 +57805,48 @@ def _l2300():
     plt.tight_layout()
     save('L2300-1-detailed-balance')
 
+@fig('L1108-1-fermi-liquid')
+def _l1108():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    k = np.linspace(0, 2, 600)
+    a.plot(k, np.where(k < 1, 1.0, 0.0), color='gray', lw=1.5, ls='--', label='free Fermi gas (step)')
+    Z = 0.7
+    below = 1 - (1 - Z) / 2 * 0.6 - 0.12 * k ** 2
+    above = (1 - Z) / 2 * 0.6 * np.exp(-2.2 * (k - 1)) + 0.0
+    nk = np.where(k < 1, below, above)
+    a.plot(k, nk, color=BLUE, lw=2, label='Fermi liquid (schematic)')
+    nb = 1 - (1 - Z) / 2 * 0.6 - 0.12; na = (1 - Z) / 2 * 0.6
+    a.annotate('', xy=(1.0, na), xytext=(1.0, nb), arrowprops=dict(arrowstyle='<->', color=RED))
+    a.text(1.04, (na + nb) / 2, 'jump = Z', color=RED, fontsize=9)
+    a.set_xlabel('k / k_F'); a.set_ylabel('occupation n_k at T = 0')
+    a.set_title('Momentum distribution: a jump of size Z'); a.legend(fontsize=8, loc='upper right')
+    a.set_ylim(-0.05, 1.15)
+    b = ax[1]
+    eps = np.linspace(0, 1, 300)  # in units of E_F
+    b.plot(eps, eps, color='gray', ls='--', lw=1.2, label='quasiparticle energy eps')
+    for T, col in [(0, BLUE), (0.1, GREEN), (0.2, RED)]:
+        b.plot(eps, eps ** 2 + (np.pi * T) ** 2, color=col, lw=2, label=f'decay width (eps^2 + (pi kT)^2)/E_F, kT = {T} E_F')
+    b.fill_between(eps, 0, eps, where=eps < 0.3, color=BLUE, alpha=0.07)
+    b.text(0.32, 0.03, 'shaded: well-defined quasiparticles (width << eps)', fontsize=8)
+    b.set_xlim(0, 1); b.set_ylim(0, 1)
+    b.set_xlabel('energy above Fermi level, eps / E_F'); b.set_ylabel('energy / E_F (order of magnitude)')
+    b.set_title('Lifetime: width grows like eps^2'); b.legend(fontsize=7, loc='upper left')
+    c = ax[2]
+    ms, F0s, F0a = 2.76, 9.15, -0.695
+    names = ['m*/m\n(gamma/gamma0)', 'chi/chi0', 'kappa/kappa0', 'Wilson ratio']
+    vals = [ms, ms / (1 + F0a), ms / (1 + F0s), 1 / (1 + F0a)]
+    cols = [BLUE, RED, GREEN, RED]
+    bars = c.bar(range(len(vals)), vals, color=cols, alpha=0.8)
+    for i, v in enumerate(vals):
+        c.text(i, v + 0.15, f'{v:.2f}', ha='center', fontsize=9)
+    c.axhline(1, color='k', lw=1, ls='--'); c.text(3.45, 1.1, 'free gas = 1', fontsize=8, ha='right')
+    c.set_xticks(range(len(vals))); c.set_xticklabels(names, fontsize=8)
+    c.set_ylabel('ratio to free Fermi gas at same density')
+    c.set_title('Liquid helium-3 at low pressure'); c.set_ylim(0, 10.5)
+    plt.tight_layout()
+    save('L1108-1-fermi-liquid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
