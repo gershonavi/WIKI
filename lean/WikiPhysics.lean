@@ -1392,3 +1392,4 @@ import WikiPhysics.EnthalpyBasics
 import WikiPhysics.GFactor
 import WikiPhysics.MajoranaSpinor
 import WikiPhysics.QuasiparticleArticle
+import WikiPhysics.MagnetohydrodynamicsBasics
