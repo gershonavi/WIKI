@@ -5120,3 +5120,9 @@ Status: proposed, not yet edited.
 - Fermi's estimate of the self-sustaining D-T temperature is given as "about 50 million" degrees Celsius in one place and 50000000 K in another; the units should be made consistent.
 - A reference cited for Spitzer's work on Bohm diffusion gives the impossible page range "659–651".
 - Status: proposed, not yet edited.
+
+## 1230. Walther Ritz
+- In the biography section the subject's name is spelled "Walter Ritz's father Raphael Ritz", while the title and infobox use "Walther"; the spelling should be made consistent.
+- The sentence "The family tomb was lifted on 15 November 1999" is unclear ("lifted" presumably means that the grave was cleared or exhumed).
+- The sentence "This theory, however, is considered to be refuted." (on the emission theory) is unsourced; a reference such as de Sitter (1913) or a modern review of tests of the second postulate should be added.
+- Status: proposed, not yet edited.

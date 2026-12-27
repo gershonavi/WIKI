@@ -57719,6 +57719,50 @@ def _l3407():
     plt.tight_layout()
     save('L3407-1-stellarator')
 
+@fig('L5402-1-walther-ritz')
+def _l5402():
+    import numpy.polynomial.polynomial as P
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.5, 1]})
+    a = ax[0]
+    events = [(1878.15, 'born in Sion, Valais'), (1897, 'enters Zurich polytechnic (engineering, then physics)'),
+              (1900, 'contracts tuberculosis'), (1901, 'Goettingen: Voigt, Hilbert; doctorate on spectral lines'),
+              (1903.3, 'Leiden (Lorentz), Bonn (Kayser), Paris (ENS)'), (1904.5, 'illness worsens, returns to Zurich'),
+              (1907.7, 'moves to Tuebingen'), (1908, 'Privatdozent in Goettingen; combination principle; critique of electrodynamics'),
+              (1909, 'Ritz method; Leconte Prize'), (1909.52, 'dies in Goettingen, aged 31')]
+    a.axvspan(1904.5, 1906, color=RED, alpha=0.12)
+    a.text(1905.25, -10.3, 'no publications (illness)', ha='center', fontsize=8, color=RED)
+    for i, (t, s_) in enumerate(events):
+        red = i in (2, 5, 9)
+        a.plot([1877, t], [-i, -i], color=GREY, lw=0.5, ls=':')
+        a.plot([t], [-i], 'o', color=RED if red else BLUE, ms=7)
+        a.text(t - 0.3, -i, '%d: %s' % (int(t), s_), fontsize=8.5, va='center', ha='right')
+    a.set_xlim(1858, 1911); a.set_ylim(-10.8, 0.8); a.set_yticks([])
+    a.set_xticks(range(1875, 1911, 5))
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    a.set_xlabel('year'); a.set_title('Walther Ritz (1878-1909): timeline')
+    a = ax[1]
+    x = np.linspace(0, 1, 4001)
+    res = []
+    for N in range(1, 7):
+        ph = [x ** i * (1 - x) for i in range(1, N + 1)]
+        dph = [i * x ** (i - 1) * (1 - x) - x ** i for i in range(1, N + 1)]
+        K = np.array([[np.trapezoid(dph[i] * dph[j], x) for j in range(N)] for i in range(N)])
+        M = np.array([[np.trapezoid(ph[i] * ph[j], x) for j in range(N)] for i in range(N)])
+        ev = np.linalg.eigvals(np.linalg.solve(M, K)).real
+        res.append(ev.min())
+    res = np.array(res)
+    a.semilogy(range(1, 7), np.maximum(res - np.pi ** 2, 1e-12), 'o-', color=BLUE, lw=2,
+               label='Ritz estimate minus pi^2')
+    a.annotate('N = 1: estimate 10 (error 1.3%)', (1, 10 - np.pi ** 2), xytext=(2.2, 0.01), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlabel('number of trial functions N  (x^i (1-x), i = 1..N)')
+    a.set_ylabel('error of lowest eigenvalue')
+    a.set_title('Ritz method for a string: -u\'\' = lambda u')
+    a.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L5402-1-walther-ritz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
