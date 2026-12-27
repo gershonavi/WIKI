@@ -1207,3 +1207,4 @@ import WikiPhysics.FermiConstant
 import WikiPhysics.ExponentialMapLie
 import WikiPhysics.Instanton
 import WikiPhysics.WignerTheorem
+import WikiPhysics.NumberDensity
