@@ -1348,3 +1348,4 @@ import WikiPhysics.Etendue
 import WikiPhysics.AnalyticContinuation
 import WikiPhysics.ReducedMassTwoBody
 import WikiPhysics.MuonArticle
+import WikiPhysics.JacobiIdentity
