@@ -60539,6 +60539,29 @@ def _l3427():
     plt.tight_layout()
     save('L3427-1-fokker')
 
+@fig('L3428-1-drude')
+def _l3428():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw=dict(width_ratios=[1.3, 1, 1]))
+    a = ax[0]
+    ev = [(1863, 'born in Braunschweig'), (1887, 'PhD with Voigt, Goettingen'), (1894, 'Leipzig; the symbol c'), (1900, 'electron theory of metals;\ntextbook; edits Annalen der Physik'), (1901, 'professor in Giessen'), (1905, 'director, Berlin'), (1906, 'Prussian Academy; dies at 42')]
+    a.plot([0, 0], [0, len(ev) - 1], color='0.6', lw=2)
+    for i, (y, s) in enumerate(ev[::-1]):
+        a.plot(0, i, 'o', color=BLUE, ms=8); a.text(-0.06, i, str(y), ha='right', va='center', fontsize=10, color=BLUE); a.text(0.06, i, s, ha='left', va='center', fontsize=10)
+    a.set_xlim(-0.35, 1.5); a.set_ylim(-0.6, len(ev) - 0.4); a.axis('off'); a.set_title('Life of Paul Drude')
+    b = ax[1]
+    f = np.logspace(10, 15, 400); wt = 2 * np.pi * f * 2.5e-14
+    b.semilogx(f, 1 / (1 + wt ** 2), color=BLUE, lw=2, label='real part'); b.semilogx(f, wt / (1 + wt ** 2), color=RED, lw=2, label='imaginary part')
+    b.axvline(6.37e12, color='0.5', ls=':', lw=1); b.text(8e12, 0.9, '6.4 THz', fontsize=9)
+    b.set_xlabel('frequency (Hz)'); b.set_ylabel('conductivity / dc value'); b.set_title('Drude conductivity of copper'); b.legend(fontsize=9, loc='center left')
+    c = ax[2]
+    v = [1.11, 2.22, 2.44, 2.3]
+    c.bar(range(4), v, color=['0.6', RED, BLUE, GREEN], width=0.6)
+    for i, y in enumerate(v): c.text(i, y + 0.04, '%.2f' % y if i < 3 else '~2.3', ha='center', fontsize=9)
+    c.set_xticks(range(4)); c.set_xticklabels(['classical,\ncorrect', 'Drude\n1900', 'Sommerfeld\n1927', 'typical\nmetal'], fontsize=9)
+    c.set_ylabel('Lorenz number (1e-8 W Ohm / K^2)'); c.set_ylim(0, 2.9); c.set_title('Wiedemann-Franz law')
+    plt.tight_layout()
+    save('L3428-1-drude')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

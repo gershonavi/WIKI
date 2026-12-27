@@ -5450,3 +5450,7 @@ Status: proposed, not yet edited.
 - The article says Lise Meitner was helped to escape "from Nazi-occupied Austria" in 1938; she was living and working in Berlin, Germany, when she fled to the Netherlands in July 1938 (the annexation of Austria had voided the protection of her Austrian passport).
 - The article says that Fokker derived the Fokker–Planck equation in his 1913 thesis together with Max Planck; Planck's contribution is a separate, later paper (1917), and Fokker's journal paper is from 1914.
 - Status: proposed, not yet edited.
+
+## 1298. Paul Drude
+- No errors found.
+- Status: proposed, not yet edited.
