@@ -55945,6 +55945,45 @@ def _l3303():
     plt.tight_layout()
     save('L3303-1-field-emission')
 
+@fig('L4302-1-coherent-state')
+def _l4302():
+    from math import factorial, lgamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: photon-number statistics: Poisson (coherent) vs thermal with the same mean
+    n = np.arange(0, 31)
+    for m, col in [(1.0, GREEN), (4.0, BLUE), (16.0, RED)]:
+        P = np.exp(-m + n * np.log(m) - np.array([lgamma(k + 1) for k in n]))
+        ax[0].plot(n, P, 'o-', color=col, ms=4, lw=1.5, label='coherent, <n> = %g' % m)
+    Pth = (1 / (1 + 4.0)) * (4.0 / 5.0)**n
+    ax[0].plot(n, Pth, 's--', color='0.45', ms=3, lw=1, label='thermal, <n> = 4')
+    ax[0].set_xlabel('photon number n'); ax[0].set_ylabel('probability P(n)')
+    ax[0].set_title('Photon statistics: Poisson, variance = mean\n<n> = 4: P(3) = P(4) = 0.195, P(0) = 0.018', fontsize=10)
+    ax[0].legend(fontsize=8); ax[0].set_xlim(-0.5, 30.5)
+    # 2: |psi(x,t)|^2 of a coherent state of the oscillator (units hbar = m = omega = 1)
+    x = np.linspace(-5, 5, 400); t = np.linspace(0, 4 * np.pi, 400)
+    X, T = np.meshgrid(x, t)
+    alpha = 2.0
+    x0 = np.sqrt(2) * alpha * np.cos(T)
+    rho = np.exp(-(X - x0)**2) / np.sqrt(np.pi)
+    ax[1].pcolormesh(X, T / (2 * np.pi), rho, cmap='Blues', shading='auto')
+    ax[1].plot(np.sqrt(2) * alpha * np.cos(t), t / (2 * np.pi), color=RED, lw=1.2, ls='--', label='classical x(t)')
+    ax[1].set_xlabel('position x / sqrt(hbar / m omega)'); ax[1].set_ylabel('time t / period')
+    ax[1].set_title('|psi(x,t)|^2 for alpha = 2: the packet swings\nwith amplitude 2 sqrt(2) and never spreads', fontsize=10)
+    ax[1].legend(fontsize=8, loc='upper right')
+    # 3: Husimi Q functions of |alpha = 2> and of the Fock state |4>
+    g = np.linspace(-4, 4, 300)
+    BR, BI = np.meshgrid(g, g)
+    b2 = BR**2 + BI**2
+    Qf = np.exp(-b2) * b2**4 / factorial(4) / np.pi
+    Qc = np.exp(-((BR - 2.0)**2 + BI**2)) / np.pi
+    ax[2].contourf(BR, BI, Qf, levels=12, cmap='Blues')
+    ax[2].contour(BR, BI, Qc, levels=[0.05, 0.15, 0.25], colors=RED, linewidths=1.5)
+    ax[2].add_patch(plt.Circle((0, 0), 2.0, fill=False, ls=':', color='k'))
+    ax[2].set_aspect('equal'); ax[2].set_xlabel('Re beta'); ax[2].set_ylabel('Im beta')
+    ax[2].set_title('Husimi Q(beta): Fock state |4> (blue ring, no phase)\nvs coherent |alpha = 2> (red disc, 1/e radius 1)', fontsize=10)
+    plt.tight_layout()
+    save('L4302-1-coherent-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

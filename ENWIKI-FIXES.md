@@ -4962,3 +4962,8 @@ Status: proposed, not yet edited.
 - In the history section the name Lauritsen is misspelled once as "Laurtisen".
 - The sphere-on-orthogonal-cone model is attributed to "Dyke, Trolan. Dolan and Barnes in 1953"; the full stop after "Trolan" should be a comma (the four authors are Dyke, Trolan, Dolan and Barnes).
 - Status: proposed, not yet edited.
+
+## 1196. Coherent state
+- Hanbury Brown–Twiss paragraph: the interferometer baselines are given as "hundreds or thousands of miles"; the HBT radio intensity interferometer used baselines of the order of kilometres and the Narrabri optical one up to about 188 m. Suggest dropping the distance or giving the actual baselines.
+- Applications: the quantum Hall effect is listed as a coherent-state effect "in low-temperature superconducting semiconductors"; the quantum Hall effect is not a superconducting phenomenon (two-dimensional electron gases in semiconductor heterostructures are not superconducting).
+- Status: proposed, not yet edited.

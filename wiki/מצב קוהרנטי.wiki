@@ -1,0 +1,133 @@
+ב[[מכניקת הקוונטים]], '''מצב קוהרנטי''' (באנגלית: coherent state) הוא מצב קוונטי מיוחד של [[מתנד הרמוני קוונטי|המתנד ההרמוני]], ובאופן כללי יותר של כל מערכת שמתוארת על ידי [[אופרטורי יצירה והשמדה]] בוזוניים, שמתנהג "כמה שיותר דומה למתנד קלאסי". המצב הקוהרנטי <math>|\alpha\rangle</math> מוגדר כ[[וקטור עצמי]] של [[אופרטורי יצירה והשמדה|אופרטור ההשמדה]] <math>\hat a</math>, עם [[ערך עצמי]] מרוכב <math>\alpha</math>:
+:<math>\hat a|\alpha\rangle = \alpha|\alpha\rangle.</math>
+המספר המרוכב <math>\alpha</math> מקודד את האמפליטודה ואת הפאזה של התנודה. במצב כזה [[עקרון אי-הוודאות]] מתקיים בשוויון ([[מנה גלית|חבילת הגל]] היא [[פונקציה גאוסית|גאוסיאן]] בעל אי-ודאות מינימלית), חבילת הגל מתנדנדת במסלול הקלאסי בלי להתפזר, ומספר הקוונטים (למשל מספר ה[[פוטון]]ים) מתפלג לפי [[התפלגות פואסון]].
+
+[[ארווין שרדינגר]] מצא את המצבים האלה כבר בשנת 1926, כשחיפש פתרונות של משוואתו שמקיימים את [[עקרון ההתאמה]]. [[רוי גלאובר]] נתן להם בשנת 1963 את שמם ואת מקומם המרכזי ב[[אופטיקה קוונטית|אופטיקה הקוונטית]], כשבנה את התאוריה הקוונטית של [[קוהרנטיות (פיזיקה)|הקוהרנטיות]] של האור בעקבות [[ניסוי הנברי בראון–טוויס]]. באותה שנה פרסם [[ג'ורג' סודרשן]] את הייצוג שנקרא היום על שם שניהם, ו[[ג'ון קלאודר]] חקר את המצבים כמשפחה מתמטית "על-שלמה". גלאובר קיבל על עבודתו את [[פרס נובל לפיזיקה]] לשנת 2005. אור של [[לייזר]] שפועל הרבה מעל סף הלזירה מתואר היטב כמצב קוהרנטי, ובכך הוא נבדל מאור תרמי של נורה ומ[[מצב פוק|מצבי פוק]] של מספר פוטונים מוגדר.
+
+[[קובץ:L4302-1-coherent-state.svg|ממוזער|900px|משמאל: התפלגות מספר הפוטונים במצב קוהרנטי היא התפלגות פואסון, שבה השונות שווה לממוצע. עבור <math>\langle n\rangle = |\alpha|^2 = 4</math> ההסתברויות של 3 ושל 4 פוטונים שוות, 0.195 כל אחת, וההסתברות לאפס פוטונים היא <math>e^{-4} \approx 0.018</math>. לשם השוואה מוצגת (באפור) התפלגות של אור תרמי עם אותו ממוצע, שהיא רחבה בהרבה. באמצע: צפיפות ההסתברות <math>|\psi(x,t)|^2</math> של מצב קוהרנטי עם <math>\alpha = 2</math> של מתנד הרמוני, לאורך שני מחזורים. חבילת הגל הגאוסית מתנדנדת באמפליטודה <math>2\sqrt2</math> (ביחידות של <math>\sqrt{\hbar/m\omega}</math>) לאורך המסלול הקלאסי (קו אדום מקווקו), ורוחבה אינו משתנה. מימין: פונקציית הוסימי <math>Q(\beta)</math> במישור הפאזה. מצב פוק <math>|4\rangle</math> (כחול) הוא טבעת: האמפליטודה שלו מוגדרת אבל הפאזה אקראית לגמרי. המצב הקוהרנטי <math>|\alpha = 2\rangle</math> (אדום), עם אותו מספר פוטונים ממוצע, הוא כתם עגול סביב הנקודה <math>\beta = 2</math>: גם האמפליטודה וגם הפאזה מוגדרות, עד כדי אי-הוודאות המינימלית.]]
+
+== רקע: המתנד ההרמוני ואופרטורי הסולם ==
+ההמילטוניאן של מתנד הרמוני חד-ממדי במסה <math>m</math> ובתדירות <math>\omega</math> הוא <math>\hat H = \frac{\hat p^2}{2m} + \frac12m\omega^2\hat x^2</math>. מגדירים את אופרטור ההשמדה ואת אופרטור היצירה
+:<math>\hat a = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x + \frac{i\hat p}{m\omega}\right),\qquad \hat a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x - \frac{i\hat p}{m\omega}\right).</math>
+מ[[יחס החילוף הקנוני]] <math>[\hat x,\hat p] = i\hbar</math> נובע <math>[\hat a,\hat a^\dagger] = 1</math>, וההמילטוניאן מקבל את הצורה <math>\hat H = \hbar\omega\left(\hat a^\dagger\hat a + \tfrac12\right)</math>. המצבים העצמיים הם מצבי פוק <math>|n\rangle</math>, עם <math>\hat a^\dagger\hat a|n\rangle = n|n\rangle</math>, ואופרטורי הסולם פועלים עליהם לפי
+:<math>\hat a|n\rangle = \sqrt n\,|n-1\rangle,\qquad \hat a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle.</math>
+מצב פוק הוא מצב שבו [[מספר חלקיקים|מספר הקוונטים]] מוגדר היטב. אבל דווקא בו הערך הממוצע של המקום מתאפס בכל רגע, <math>\langle n|\hat x|n\rangle = 0</math>, ולכן הוא אינו דומה כלל למתנד קלאסי שמתנדנד הלוך ושוב. המצב הקוהרנטי הוא התשובה לשאלה איזה צירוף של מצבי פוק כן מתנהג כך.
+
+== פיתוח במצבי פוק ==
+'''צעד 1, רקורסיה.''' נכתוב <math>|\alpha\rangle = \sum_n c_n|n\rangle</math> ונציב בהגדרה:
+:<math>\hat a|\alpha\rangle = \sum_{n\ge1}c_n\sqrt n\,|n-1\rangle = \sum_{n\ge0}c_{n+1}\sqrt{n+1}\,|n\rangle.</math>
+השוואה ל-<math>\alpha|\alpha\rangle = \sum_n\alpha c_n|n\rangle</math> נותנת <math>c_{n+1} = \frac{\alpha}{\sqrt{n+1}}c_n</math>.
+
+'''צעד 2, פתרון.''' הפעלה חוזרת נותנת <math>c_n = \frac{\alpha^n}{\sqrt{n!}}c_0</math>.
+
+'''צעד 3, נרמול.''' <math>\langle\alpha|\alpha\rangle = |c_0|^2\sum_n\frac{|\alpha|^{2n}}{n!} = |c_0|^2e^{|\alpha|^2} = 1</math>, ולכן (בבחירת פאזה ממשית) <math>c_0 = e^{-|\alpha|^2/2}</math>:
+:<math>|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty\frac{\alpha^n}{\sqrt{n!}}|n\rangle.</math>
+המצב <math>|\alpha = 0\rangle</math> הוא [[מצב יסוד|מצב היסוד]] <math>|0\rangle</math>, כלומר מצב היסוד הוא עצמו מצב קוהרנטי. נשים לב שלאופרטור היצירה <math>\hat a^\dagger</math> אין וקטורים עצמיים מנורמלים כלל, ולאופרטור ההשמדה, שאינו [[אופרטור הרמיטי|הרמיטי]], יש ערך עצמי לכל מספר מרוכב.
+
+== סטטיסטיקה של מספר הקוונטים ==
+ההסתברות למצוא <math>n</math> קוונטים היא
+:<math>P(n) = |\langle n|\alpha\rangle|^2 = e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!},</math>
+כלומר התפלגות פואסון עם ממוצע <math>\bar n = |\alpha|^2</math>. את הממוצע ואת השונות אפשר לחשב ישירות מההגדרה, בלי סכומים:
+* <math>\langle\hat n\rangle = \langle\alpha|\hat a^\dagger\hat a|\alpha\rangle = (\hat a|\alpha\rangle)^\dagger(\hat a|\alpha\rangle) = \alpha^*\alpha = |\alpha|^2</math>.
+* <math>\langle\hat n^2\rangle = \langle\hat a^\dagger\hat a\hat a^\dagger\hat a\rangle = \langle\hat a^\dagger(\hat a^\dagger\hat a + 1)\hat a\rangle = \langle\hat a^{\dagger2}\hat a^2\rangle + \langle\hat a^\dagger\hat a\rangle = |\alpha|^4 + |\alpha|^2</math>, כאשר השתמשנו ב-<math>\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1</math>.
+* לכן <math>(\Delta n)^2 = \langle\hat n^2\rangle - \langle\hat n\rangle^2 = |\alpha|^2 = \bar n</math>: השונות שווה לממוצע, כמו בכל התפלגות פואסון, והתנודה היחסית היא <math>\Delta n/\bar n = 1/\sqrt{\bar n}</math>.
+
+'''דוגמה מספרית, <math>|\alpha|^2 = 4</math>.''' היחס בין הסתברויות עוקבות הוא <math>P(n+1)/P(n) = |\alpha|^2/(n+1)</math>, ולכן ההסתברויות עולות כל עוד <math>n + 1 < 4</math> ויורדות אחר כך:
+{| class="wikitable" style="text-align:center"
+! n !! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 8
+|-
+| <math>4^n/n!</math> || 1 || 4 || 8 || 10.667 || 10.667 || 8.533 || 5.689 || 1.625
+|-
+| <math>P(n) = e^{-4}\cdot 4^n/n!</math> || 0.0183 || 0.0733 || 0.1465 || 0.1954 || 0.1954 || 0.1563 || 0.1042 || 0.0298
+|}
+ההסתברויות של 3 ושל 4 שוות, כי <math>4^3/3! = 64/6 = 256/24 = 4^4/4!</math>. הממוצע 4 והסטיית התקן 2. לעומת זאת, באור תרמי עם אותו ממוצע ההתפלגות היא גאומטרית, <math>P(n) = \bar n^n/(1+\bar n)^{n+1}</math>, והשונות היא <math>\bar n + \bar n^2 = 20</math> (האיור, משמאל).
+
+'''דוגמה מספרית, אלומת לייזר.''' אלומת לייזר הליום-ניאון בהספק של מיליוואט אחד, באורך גל של 633 ננומטר, מעבירה בכל מיקרו-שנייה אנרגיה של <math>10^{-9}</math> ג'אול. אנרגיית פוטון היא <math>hc/\lambda = 6.626\times10^{-34}\times2.998\times10^8/633\times10^{-9} \approx 3.14\times10^{-19}</math> ג'אול, ולכן מספר הפוטונים הממוצע בפרק הזמן הזה הוא <math>\bar n \approx 3.19\times10^9</math>. אם האור במצב קוהרנטי, התנודה היחסית במספר הפוטונים היא <math>1/\sqrt{\bar n}\approx 1.8\times10^{-5}</math>. זהו [[רעש יריות|רעש היריות]] (shot noise), הגבול הקוונטי הסטנדרטי לרגישות של מדידות אופטיות. ככל שהאלומה עוצמתית יותר, התנודות היחסיות קטנות, וזו הדרך שבה הגבול הקלאסי מתקבל.
+
+== אופרטור ההזזה ==
+המצב הקוהרנטי מתקבל מהזזה של מצב היסוד במרחב הפאזה. '''אופרטור ההזזה''' הוא
+:<math>\hat D(\alpha) = \exp\left(\alpha\hat a^\dagger - \alpha^*\hat a\right),\qquad |\alpha\rangle = \hat D(\alpha)|0\rangle.</math>
+מכיוון שהמעריך <math>\alpha\hat a^\dagger - \alpha^*\hat a</math> הוא אנטי-הרמיטי, <math>\hat D(\alpha)</math> [[אופרטור אוניטרי|אוניטרי]].
+
+'''גזירה.''' האופרטורים <math>A = \alpha\hat a^\dagger</math> ו-<math>B = -\alpha^*\hat a</math> אינם מתחלפים, אבל הקומוטטור שלהם הוא מספר: <math>[A,B] = -|\alpha|^2[\hat a^\dagger,\hat a] = |\alpha|^2</math>. מספר מתחלף עם כל אופרטור, ולכן [[נוסחת בייקר–קמפבל–האוסדורף]] נקטעת אחרי האיבר הראשון: <math>e^{A+B} = e^Ae^Be^{-[A,B]/2}</math>. לכן
+:<math>\hat D(\alpha) = e^{-|\alpha|^2/2}\,e^{\alpha\hat a^\dagger}\,e^{-\alpha^*\hat a}.</math>
+כשמפעילים על <math>|0\rangle</math>: <math>\hat a|0\rangle = 0</math>, ולכן <math>e^{-\alpha^*\hat a}|0\rangle = |0\rangle</math>. אחר כך <math>e^{\alpha\hat a^\dagger}|0\rangle = \sum_n\frac{\alpha^n\hat a^{\dagger n}}{n!}|0\rangle = \sum_n\frac{\alpha^n\sqrt{n!}}{n!}|n\rangle = \sum_n\frac{\alpha^n}{\sqrt{n!}}|n\rangle</math>, כי <math>\hat a^{\dagger n}|0\rangle = \sqrt{n!}|n\rangle</math>. עם הגורם <math>e^{-|\alpha|^2/2}</math> מתקבל בדיוק הפיתוח של הסעיף הקודם.
+
+אופרטור ההזזה מזיז את אופרטור ההשמדה במספר: <math>\hat D^\dagger(\alpha)\,\hat a\,\hat D(\alpha) = \hat a + \alpha</math>. מכאן ש-<math>\hat a\hat D(\alpha)|0\rangle = \hat D(\alpha)(\hat a + \alpha)|0\rangle = \alpha\hat D(\alpha)|0\rangle</math>, וזו הוכחה נוספת לכך ש-<math>\hat D(\alpha)|0\rangle</math> הוא מצב עצמי של <math>\hat a</math>. פיזיקלית, מצב קוהרנטי של שדה אלקטרומגנטי נוצר על ידי [[זרם חשמלי|זרם]] קלאסי שמקרין, למשל אנטנה: ההמילטוניאן של צימוד ליניארי לזרם יוצר בדיוק אופרטור הזזה.
+
+== אי-ודאות מינימלית ==
+נגדיר את ה'''קוודרטורות''' חסרות הממד <math>\hat X = (\hat a + \hat a^\dagger)/\sqrt2</math> ו-<math>\hat P = (\hat a - \hat a^\dagger)/(i\sqrt2)</math>, שהן המקום והתנע ביחידות של <math>\sqrt{\hbar/m\omega}</math> ושל <math>\sqrt{\hbar m\omega}</math>, ומקיימות <math>[\hat X,\hat P] = i</math>.
+
+'''צעד 1, ממוצעים.''' נכתוב <math>\alpha = u + iv</math>. מההגדרה, <math>\langle\hat a\rangle = \alpha</math> ו-<math>\langle\hat a^\dagger\rangle = \alpha^*</math>, ולכן <math>\langle\hat X\rangle = \sqrt2\,u</math> ו-<math>\langle\hat P\rangle = \sqrt2\,v</math>.
+
+'''צעד 2, ריבועים.''' <math>(\hat a + \hat a^\dagger)^2 = \hat a^2 + \hat a^{\dagger2} + \hat a\hat a^\dagger + \hat a^\dagger\hat a = \hat a^2 + \hat a^{\dagger2} + 2\hat a^\dagger\hat a + 1</math>. במצב קוהרנטי, כשמסדרים כל מכפלה כך ש-<math>\hat a^\dagger</math> משמאל (סדר נורמלי), כל <math>\hat a</math> מוחלף ב-<math>\alpha</math> וכל <math>\hat a^\dagger</math> ב-<math>\alpha^*</math>. לכן
+:<math>\langle(\hat a + \hat a^\dagger)^2\rangle = \alpha^2 + \alpha^{*2} + 2|\alpha|^2 + 1 = 2(u^2 - v^2) + 2(u^2 + v^2) + 1 = 4u^2 + 1.</math>
+
+'''צעד 3, שונות.''' <math>\langle(\hat a + \hat a^\dagger)^2\rangle - \langle\hat a + \hat a^\dagger\rangle^2 = 4u^2 + 1 - (2u)^2 = 1</math>, ולכן <math>(\Delta X)^2 = 1/2</math>. חישוב זהה נותן <math>(\Delta P)^2 = 1/2</math>, ומכאן
+:<math>\Delta X\,\Delta P = \frac12,</math>
+שוויון ב[[עקרון אי-הוודאות של הייזנברג]]. השונות אינה תלויה ב-<math>\alpha</math>: כל המצבים הקוהרנטיים הם העתקים מוזזים של מצב היסוד, עם אותו "כתם" אי-ודאות עגול במרחב הפאזה. במשתנים פיזיקליים <math>\Delta x = \sqrt{\hbar/2m\omega}</math> ו-<math>\Delta p = \sqrt{\hbar m\omega/2}</math>, ו-<math>\Delta x\,\Delta p = \hbar/2</math>.
+
+== פונקציית הגל ==
+במיצג המקום, <math>\hat a = \sqrt{m\omega/2\hbar}\left(x + \frac{\hbar}{m\omega}\frac{d}{dx}\right)</math>, ומשוואת הערך העצמי <math>\hat a\psi_\alpha = \alpha\psi_\alpha</math> היא משוואה דיפרנציאלית מסדר ראשון:
+:<math>\frac{d\psi_\alpha}{dx} = -\frac{m\omega}{\hbar}\left(x - \sqrt{\frac{2\hbar}{m\omega}}\,\alpha\right)\psi_\alpha.</math>
+נסמן <math>x_0 = \sqrt{2\hbar/m\omega}\,\operatorname{Re}\alpha</math> ו-<math>p_0 = \sqrt{2\hbar m\omega}\,\operatorname{Im}\alpha</math>. האינטגרציה נותנת, עד כדי פאזה קבועה,
+:<math>\psi_\alpha(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\exp\left[-\frac{m\omega}{2\hbar}(x - x_0)^2 + \frac{ip_0x}{\hbar}\right].</math>
+זו פונקציית הגל של מצב היסוד, מוזזת למקום <math>x_0</math> ומוכפלת בגל מישורי שנותן לה תנע ממוצע <math>p_0</math>.
+
+== התפתחות בזמן ==
+'''צעד 1.''' כל מצב פוק צובר פאזה <math>e^{-iE_nt/\hbar} = e^{-i\omega t/2}e^{-in\omega t}</math>.
+
+'''צעד 2.''' בפיתוח של <math>|\alpha\rangle</math> הגורם <math>e^{-in\omega t}</math> מצטרף ל-<math>\alpha^n</math>:
+:<math>e^{-i\hat Ht/\hbar}|\alpha\rangle = e^{-i\omega t/2}e^{-|\alpha|^2/2}\sum_n\frac{(\alpha e^{-i\omega t})^n}{\sqrt{n!}}|n\rangle = e^{-i\omega t/2}\,|\alpha e^{-i\omega t}\rangle.</math>
+מצב קוהרנטי נשאר מצב קוהרנטי בכל רגע, והפרמטר שלו מסתובב במישור המרוכב בתדירות <math>\omega</math>: <math>\alpha(t) = \alpha e^{-i\omega t}</math>. זה בדיוק התיאור של מתנד קלאסי באמצעות "אמפליטודה מרוכבת". לכן <math>\langle\hat x\rangle(t) = \sqrt{2\hbar/m\omega}\,|\alpha|\cos(\omega t - \varphi)</math>, כאשר <math>\varphi = \arg\alpha</math>, והרוחב <math>\Delta x</math> נשאר קבוע. חבילת הגל אינה מתפזרת, שלא כמו חבילת גל של חלקיק חופשי. זה מה ששרדינגר הראה בשנת 1926.
+
+'''דוגמה מספרית.''' עבור <math>\alpha = 2</math> (ממשי), ביחידות שבהן <math>\hbar = m = \omega = 1</math>: המרכז נמצא ב-<math>x_0 = \sqrt2\times2 = 2\sqrt2 \approx 2.83</math> ברגע <math>t = 0</math>, ב-<math>0</math> אחרי רבע מחזור, וב-<math>-2.83</math> אחרי חצי מחזור, ורוחבו <math>\Delta x = 1/\sqrt2 \approx 0.71</math> לאורך כל הזמן (האיור, באמצע). האנרגיה הממוצעת היא <math>\hbar\omega(|\alpha|^2 + \tfrac12) = 4.5\,\hbar\omega</math>, שזה <math>\tfrac12m\omega^2x_0^2 = 4</math> של המתנד הקלאסי ועוד אנרגיית האפס <math>\tfrac12\hbar\omega</math>.
+
+== אי-אורתוגונליות ועל-שלמות ==
+שני מצבים קוהרנטיים שונים אינם אורתוגונליים:
+:<math>\langle\beta|\alpha\rangle = e^{-|\alpha|^2/2 - |\beta|^2/2 + \beta^*\alpha},\qquad |\langle\beta|\alpha\rangle|^2 = e^{-|\alpha - \beta|^2}.</math>
+'''גזירה:''' <math>\langle\beta|\alpha\rangle = e^{-(|\alpha|^2 + |\beta|^2)/2}\sum_n\frac{(\beta^*\alpha)^n}{n!}</math>, כי <math>\langle m|n\rangle = \delta_{mn}</math>, והסכום הוא <math>e^{\beta^*\alpha}</math>. בגודל בריבוע, המעריך הוא <math>-|\alpha|^2 - |\beta|^2 + 2\operatorname{Re}(\beta^*\alpha) = -|\alpha - \beta|^2</math>.
+
+'''דוגמה:''' עבור <math>\alpha = 1</math> ו-<math>\beta = -1</math> (אותה אמפליטודה, פאזות הפוכות), החפיפה היא <math>e^{-4}\approx0.018</math>. עבור <math>\alpha = 3</math> ו-<math>\beta = -3</math> היא <math>e^{-36}\approx2\times10^{-16}</math>: מצבים קוהרנטיים רחוקים זה מזה במרחב הפאזה כמעט אורתוגונליים, כמו שני מצבים קלאסיים שונים.
+
+'''יחס השלמות.''' המצבים הקוהרנטיים מקיימים
+:<math>\frac1\pi\int|\alpha\rangle\langle\alpha|\,d^2\alpha = \hat 1.</math>
+'''גזירה:''' מציבים את הפיתוח ועוברים לקואורדינטות קוטביות <math>\alpha = re^{i\theta}</math>. האינטגרל על <math>\theta</math> של <math>e^{i(n-m)\theta}</math> הוא <math>2\pi\delta_{nm}</math>, ולכן נשארים רק איברים אלכסוניים: <math>\frac1\pi\sum_n\frac{|n\rangle\langle n|}{n!}\cdot2\pi\int_0^\infty r^{2n+1}e^{-r^2}dr</math>. האינטגרל הוא <math>n!/2</math> (בהצבה <math>s = r^2</math> הוא הופך ל-<math>\tfrac12\int_0^\infty s^ne^{-s}ds = \tfrac12\,n!</math>), והכול מצטמצם ל-<math>\sum_n|n\rangle\langle n| = \hat1</math>. מכיוון שהמצבים אינם אורתוגונליים, הם "על-שלמים": יש יותר מהנדרש לפריסת המרחב, וכל מצב אפשר לכתוב כצירוף שלהם ביותר מדרך אחת.
+
+== קוהרנטיות לפי גלאובר ==
+גלאובר הגדיר קוהרנטיות של אור באמצעות [[פונקציית קורלציה|פונקציות קורלציה]] של השדה. פונקציית הקורלציה מסדר שני בזמן אפס,
+:<math>g^{(2)}(0) = \frac{\langle\hat a^{\dagger2}\hat a^2\rangle}{\langle\hat a^\dagger\hat a\rangle^2},</math>
+מודדת את ההסתברות לגלות שני פוטונים בו-זמנית, ביחס להסתברות שהייתה מתקבלת אילו הפוטונים הגיעו באופן בלתי תלוי. במצב קוהרנטי <math>\langle\hat a^{\dagger2}\hat a^2\rangle = |\alpha|^4</math>, ולכן <math>g^{(2)}(0) = 1</math>: הפוטונים מגיעים באקראי ובלי קורלציה, ובאופן דומה כל פונקציות הקורלציה המנורמלות מכל סדר שוות ל-1. זו "קוהרנטיות מלאה" במובן של גלאובר. לשם השוואה:
+* '''אור תרמי:''' <math>g^{(2)}(0) = 2</math>. הפוטונים מגיעים ב"צרורות" (bunching), וזו התופעה שהנברי בראון וטוויס גילו.
+* '''מצב פוק''' <math>|n\rangle</math>: <math>\langle\hat a^{\dagger2}\hat a^2\rangle = n(n-1)</math>, ולכן <math>g^{(2)}(0) = n(n-1)/n^2 = 1 - 1/n < 1</math>. זו '''אנטי-צרירה''' (antibunching), סימן מובהק של אור לא-קלאסי. עבור פוטון בודד, <math>g^{(2)}(0) = 0</math>.
+
+== ייצוגים במרחב הפאזה ==
+* '''פונקציית הוסימי''' <math>Q(\beta) = \frac1\pi\langle\beta|\hat\rho|\beta\rangle</math>. עבור מצב קוהרנטי <math>Q(\beta) = \frac1\pi e^{-|\beta - \alpha|^2}</math>, גאוסיאן שמרכזו ב-<math>\alpha</math>. עבור מצב פוק <math>|n\rangle</math>, <math>Q(\beta) = \frac{1}{\pi}e^{-|\beta|^2}\frac{|\beta|^{2n}}{n!}</math>, טבעת ברדיוס <math>\sqrt n</math> (האיור, מימין).
+* '''ייצוג גלאובר–סודרשן P''': כל [[מטריצת צפיפות]] אפשר לכתוב כ-<math>\hat\rho = \int P(\alpha)|\alpha\rangle\langle\alpha|\,d^2\alpha</math>. אם <math>P</math> היא פונקציית התפלגות חיובית, האור הוא "קלאסי" במובן שאפשר לתאר אותו כתערובת סטטיסטית של גלים קלאסיים. אור עם אנטי-צרירה, או [[מצב סחוט]], דורש <math>P</math> שאינה חיובית או שאינה פונקציה רגילה, וזו ההגדרה המקובלת של אור לא-קלאסי.
+* [[פונקציית ויגנר]] של מצב קוהרנטי היא גאוסיאן חיובי שרוחבו כרוחב מצב היסוד.
+
+== פאזה ומספר פוטונים ==
+במצב קוהרנטי עם <math>|\alpha|\gg1</math>, אי-הוודאות בפאזה היא בקירוב <math>\Delta\varphi\approx\Delta X_\perp/|\langle\hat a\rangle|\sqrt2 = 1/(2|\alpha|)</math>, ואי-הוודאות במספר היא <math>\Delta n = |\alpha|</math>. לכן <math>\Delta n\,\Delta\varphi\approx\tfrac12</math>. זה יחס היוריסטי, לא יחס אי-ודאות פורמלי, כי אין אופרטור פאזה הרמיטי מוגדר היטב. מצבים שבהם אי-הוודאות באחת הקוודרטורות קטנה מ-<math>1/\sqrt2</math> על חשבון השנייה הם [[מצב סחוט|מצבים סחוטים]], שמשמשים להקטנת רעש מתחת לגבול רעש היריות, למשל ב[[LIGO|גלאי גלי הכבידה]].
+
+== הכללות ושימושים ==
+* '''אופטיקה קוונטית ולייזרים.''' אור לייזר יציב מתואר כמצב קוהרנטי (או כתערובת של מצבים קוהרנטיים עם פאזה אקראית, כשהפאזה המוחלטת אינה ידועה). מצב קוהרנטי שעובר [[מפצל קרן]] מתפצל לשני מצבים קוהרנטיים בלתי תלויים, <math>|\alpha\rangle\to|t\alpha\rangle|r\alpha\rangle</math>, ובליעה חלקית משאירה מצב קוהרנטי מוחלש. לכן מצבים קוהרנטיים עמידים בפני הפסדים.
+* '''[[מצב חתול של שרדינגר|מצבי "חתול"]]''': סופרפוזיציה <math>|\alpha\rangle + |-\alpha\rangle</math> של שני מצבים קוהרנטיים כמעט אורתוגונליים היא מודל לסופרפוזיציה מקרוסקופית ולחקר [[דה-קוהרנטיות]].
+* '''[[עיבוי בוז–איינשטיין]] ו[[על-מוליכות]].''' תיאור שדה המעבה כמצב קוהרנטי של השדה האטומי נותן משמעות לפאזה מקרוסקופית ולפרמטר סדר מרוכב.
+* '''מצבים קוהרנטיים מוכללים.''' לכל [[חבורת לי]] אפשר להגדיר מצבים קוהרנטיים כמסלול של מצב ייחוס תחת פעולת החבורה (פרלומוב, גילמור). דוגמה חשובה היא '''מצבי ספין קוהרנטיים''', שבהם הספין מצביע בכיוון מוגדר על הכדור, עם אי-ודאות מינימלית בשאר הכיוונים.
+* '''[[תורת השדות הקוונטית]]''': מצבים קוהרנטיים של השדה משמשים לתיאור שדות קלאסיים, כמו גל אלקטרומגנטי של אנטנה, ובבניית [[אינטגרל מסלול|אינטגרלי מסלול]] במשתנים מרוכבים.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CoherentState.lean CoherentState.lean]. בקובץ אין אקסיומה ניסיונית: המספרים בערך נובעים מהגדרת המצב הקוהרנטי ומקבועי SI המדויקים. מוכחים בו: הרקורסיה <math>P(n+1)(n+1) = |\alpha|^2P(n)</math> של התפלגות פואסון והשוויון <math>4^3/3! = 4^4/4!</math>; החסמים <math>0.018315 < e^{-4} < 0.018316</math> ו-<math>0.1953 < P(3) < 0.1954</math> עבור <math>|\alpha|^2 = 4</math>; ששונות הקוודרטורה, <math>4u^2 + 1 - (2u)^2</math>, שווה ל-1; זהות המעריך <math>-|\alpha|^2 - |\beta|^2 + 2\operatorname{Re}(\beta^*\alpha) = -|\alpha-\beta|^2</math> של החפיפה; <math>g^{(2)}(0) = 1 - 1/n</math> למצב פוק; ושאלומה של מיליוואט באורך גל של 633 ננומטר נושאת במיקרו-שנייה בין <math>3.18\times10^9</math> ל-<math>3.19\times10^9</math> פוטונים, עם תנודה יחסית <math>1/\sqrt{\bar n}</math> בין <math>1.77\times10^{-5}</math> ל-<math>1.78\times10^{-5}</math>. יחס השלמות, פירוק BCH של אופרטור ההזזה, פונקציית הגל הגאוסית והאיור אינם מנוסחים בקובץ.
+
+== ראו גם ==
+* [[אופרטורי יצירה והשמדה]]
+* [[מתנד הרמוני קוונטי]]
+* [[מצב פוק]]
+* [[מספר חלקיקים]]
+* [[נוסחת בייקר–קמפבל–האוסדורף]]
+* [[מצב סחוט]]
+* [[רעש יריות]]
+* [[אופטיקה קוונטית]]
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:אופטיקה קוונטית]]
