@@ -59878,6 +59878,37 @@ def _l5411():
     plt.tight_layout()
     save('L5411-1-helicity')
 
+@fig('L1119-1-jerk')
+def _l1119():
+    from scipy.integrate import solve_ivp
+    f_ = plt.figure(figsize=(16, 5.2))
+    gs = f_.add_gridspec(4, 3, hspace=0.25, wspace=0.28)
+    # seven-segment lift profile: j = a = 1, v = 2.5, h = 30
+    t = np.linspace(0, 15.5, 3000); J = np.zeros_like(t)
+    for lo, hi, s in ((0, 1, 1), (2.5, 3.5, -1), (12, 13, -1), (14.5, 15.5, 1)):
+        J[(t >= lo) & (t < hi)] = s
+    dt = t[1] - t[0]; A = np.cumsum(J) * dt; V = np.cumsum(A) * dt; X = np.cumsum(V) * dt
+    for i, (d, lab, col) in enumerate(((J, 'jerk\n(m/s3)', RED), (A, 'accel.\n(m/s2)', GREEN), (V, 'speed\n(m/s)', BLUE), (X, 'height\n(m)', 'k'))):
+        a = f_.add_subplot(gs[i, 0]); a.plot(t, d, color=col, lw=2); a.set_ylabel(lab, fontsize=9)
+        a.grid(alpha=0.3); a.margins(y=0.12)
+        if i < 3: a.set_xticklabels([])
+        if i == 0: a.set_title('Lift: 30 m in 15.5 s with limited jerk')
+    a.set_xlabel('time (s)')
+    b = f_.add_subplot(gs[:, 1])
+    r = np.linspace(1e-6, 4, 800)
+    b.plot(r, np.abs(np.sinc(r)), color=BLUE, lw=2.2, label='|sin(pi r) / (pi r)|')
+    b.plot([1, 2, 3], [0, 0, 0], 'o', color=RED); b.text(1.05, 0.05, 'no residual vibration', color=RED, fontsize=9)
+    b.text(0.12, 0.98, 'sudden force', fontsize=9)
+    b.set_xlabel('rise time of the force / natural period'); b.set_ylabel('residual amplitude / static deflection')
+    b.set_title('A slower rise excites less vibration'); b.legend(fontsize=9); b.set_ylim(-0.03, 1.08)
+    c_ = f_.add_subplot(gs[:, 2])
+    s = solve_ivp(lambda t, y: [y[1], y[2], -2.017 * y[2] + y[1] ** 2 - y[0]], [0, 500], [-0.9, 0.0, 0.5],
+                  max_step=0.02, rtol=1e-8)
+    k = s.t > 150
+    c_.plot(s.y[0][k], s.y[1][k], color=BLUE, lw=0.6)
+    c_.set_xlabel('x'); c_.set_ylabel('dx/dt'); c_.set_title("Chaos from x''' = -2.017 x'' + x'^2 - x")
+    save('L1119-1-jerk')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

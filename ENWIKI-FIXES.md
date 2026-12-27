@@ -5357,3 +5357,7 @@ Status: proposed, not yet edited.
 ## 1276. Helicity (particle physics)
 - The sentence that the chirality eigenstates of a massive particle contain both helicities "in ratios proportional to the mass" does not say whether amplitudes or probabilities are meant: the wrong-helicity amplitude is proportional to m/(2E) and the probability is (1 - v/c)/2, i.e. about (m/2E)^2 for m << E.
 - Status: proposed, not yet edited.
+
+## 1277. Jerk (physics)
+- No errors found.
+- Status: proposed, not yet edited.
