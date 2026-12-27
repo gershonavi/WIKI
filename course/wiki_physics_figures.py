@@ -58601,6 +58601,46 @@ def _l4413():
     plt.tight_layout()
     save('L4413-1-simon-stevin')
 
+@fig('L2302-1-kelvin-helmholtz')
+def _l2302():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r1, r2, g, gam = 1000.0, 1.2, 9.81, 0.073
+    dr = r1 - r2
+    lam = np.logspace(-3, -0.5, 600); k = 2 * np.pi / lam
+    for dU, col in [(5, GREEN), (6.68, 'gray'), (8, BLUE), (10, RED)]:
+        s2 = r1 * r2 * dU ** 2 / (r1 + r2) ** 2 - (g * dr / k + gam * k) / (r1 + r2)
+        sig = k * np.sqrt(np.maximum(s2, 0))
+        ax[0].semilogx(lam * 100, sig, color=col, lw=2, label='wind %.2g m/s' % dU)
+    ax[0].set_xlabel('wavelength (cm)'); ax[0].set_ylabel('growth rate sigma (1/s)')
+    ax[0].set_title('Air over water: growth rate'); ax[0].legend(fontsize=8)
+    Uc = np.sqrt((r1 + r2) / (r1 * r2) * (g * dr / k + gam * k))
+    Ug = np.sqrt((r1 + r2) / (r1 * r2) * (g * dr / k))
+    ax[1].loglog(lam * 100, Uc, color=BLUE, lw=2, label='gravity + surface tension')
+    ax[1].loglog(lam * 100, Ug, color=RED, lw=1.5, ls='--', label='gravity only')
+    ks = np.sqrt(g * dr / gam); Umin = np.sqrt(2 * (r1 + r2) / (r1 * r2) * np.sqrt(g * gam * dr))
+    ax[1].plot([2 * np.pi / ks * 100], [Umin], 'ko')
+    ax[1].annotate('minimum %.2f m/s at %.2f cm' % (Umin, 2 * np.pi / ks * 100), (2 * np.pi / ks * 100, Umin),
+                   xytext=(0.15, 20), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax[1].fill_between(lam * 100, Uc, 100, color=BLUE, alpha=0.08)
+    ax[1].text(5, 40, 'unstable', fontsize=9); ax[1].text(5, 2.2, 'stable', fontsize=9)
+    ax[1].set_ylim(1, 100)
+    ax[1].set_xlabel('wavelength (cm)'); ax[1].set_ylabel('critical velocity difference (m/s)')
+    ax[1].set_title('Neutral stability curve'); ax[1].legend(fontsize=8, loc='upper right')
+    a = np.linspace(0.001, 1.0, 800)
+    f = (1 - 2 * a) ** 2 - np.exp(-4 * a)
+    sig = np.sqrt(np.maximum(-f, 0)) / 2
+    ax[2].plot(a, sig, color=BLUE, lw=2, label='piecewise-linear layer, thickness 2d (Rayleigh)')
+    ax[2].plot(a[a < 0.35], a[a < 0.35], color=RED, ls='--', lw=1.5, label='vortex sheet, sigma = k U0')
+    i = sig.argmax()
+    ax[2].plot(a[i], sig[i], 'o', color=BLUE); ax[2].text(a[i] + 0.02, sig[i] + 0.008, 'max %.3f at kd = %.3f' % (sig[i], a[i]), fontsize=8)
+    ax[2].axvline(0.6392, color='gray', ls=':'); ax[2].text(0.65, 0.12, 'cutoff kd = 0.639', fontsize=8)
+    ax[2].plot([0.4446], [0.1897], 's', color=GREEN, label='tanh profile, delta = d (Michalke 1964)')
+    ax[2].set_xlim(0, 1); ax[2].set_ylim(0, 0.3)
+    ax[2].set_xlabel('k d'); ax[2].set_ylabel('growth rate sigma d / U0')
+    ax[2].set_title('Finite-thickness shear layer'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L2302-1-kelvin-helmholtz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

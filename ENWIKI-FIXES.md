@@ -5213,3 +5213,8 @@ Status: proposed, not yet edited.
 - Birth and death places are given as fact in the infobox (Bruges; The Hague) although the body says both are uncertain (death in Leiden or The Hague).
 - The works list includes both a 1585 L'arithmetique and a separate "Arithmetic" dated 1594 without reconciling them.
 - Status: proposed, not yet edited.
+
+## 1248. Kelvin–Helmholtz instability
+- References: the NASA citation (K. C. Fox, "NASA's Solar Dynamics Observatory Catches 'Surfer' Waves on the Sun") is dated 30 December 2014 but carries "Retrieved 21 July 2011"; the access date cannot precede the publication date.
+- History paragraph: Richardson's contribution is dated to "the early 1920s" with no citation; his 1920 paper ("The supply of energy from and to atmospheric eddies", Proc. R. Soc. A 97, 354) should be cited.
+- Status: proposed, not yet edited.
