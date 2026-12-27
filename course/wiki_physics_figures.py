@@ -53981,6 +53981,43 @@ def _l3202():
     plt.tight_layout()
     save('L3202-1-energy-conservation')
 
+@fig('L5200-1-vector-calculus')
+def _l5200():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = np.linspace(-2, 2, 15)
+    X, Y = np.meshgrid(g, g)
+    # panel 1: gradient of f = x^2 - y^2 + 0.5 x
+    a = ax[0]
+    gg = np.linspace(-2, 2, 200); XX, YY = np.meshgrid(gg, gg)
+    F = XX**2 - YY**2 + 0.5*XX
+    cs = a.contour(XX, YY, F, levels=14, cmap='coolwarm', linewidths=1)
+    a.quiver(X, Y, 2*X + 0.5, -2*Y, color=INK, alpha=0.7, scale=60)
+    a.plot([-0.25], [0], 'o', color=RED, ms=7, label='saddle (grad f = 0)')
+    a.set_title('Gradient: f = x^2 - y^2 + x/2'); a.set_aspect('equal'); a.legend(fontsize=8, loc='upper right')
+    a.set_xlabel('x'); a.set_ylabel('y')
+    # panel 2: divergence, F = (x, y) with flux through a circle
+    a = ax[1]
+    a.quiver(X, Y, X, Y, color=BLUE, scale=40)
+    t = np.linspace(0, 2*np.pi, 200); R = 1.5
+    a.plot(R*np.cos(t), R*np.sin(t), color=RED, lw=2, label='circle R = 1.5')
+    for th in np.linspace(0, 2*np.pi, 12, endpoint=False):
+        a.annotate('', xy=((R+0.45)*np.cos(th), (R+0.45)*np.sin(th)), xytext=(R*np.cos(th), R*np.sin(th)),
+                   arrowprops=dict(arrowstyle='->', color=RED))
+    a.text(0, -0.35, 'div F = 2', ha='center', fontsize=10, color=INK)
+    a.set_title('Divergence: F = (x, y), flux = 2 pi R^2'); a.set_aspect('equal'); a.legend(fontsize=8, loc='upper right')
+    a.set_xlabel('x'); a.set_ylabel('y')
+    # panel 3: curl, F = (-y, x)
+    a = ax[2]
+    a.quiver(X, Y, -Y, X, color=GREEN, scale=40)
+    a.plot(R*np.cos(t), R*np.sin(t), color=RED, lw=2, label='circulation = 2 pi R^2')
+    a.annotate('', xy=(R*np.cos(1.0), R*np.sin(1.0)), xytext=(R*np.cos(0.6), R*np.sin(0.6)),
+               arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.text(0, -0.35, 'curl F = 2 z', ha='center', fontsize=10, color=INK)
+    a.set_title('Curl: F = (-y, x), rigid rotation'); a.set_aspect('equal'); a.legend(fontsize=8, loc='upper right')
+    a.set_xlabel('x'); a.set_ylabel('y')
+    plt.tight_layout()
+    save('L5200-1-vector-calculus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

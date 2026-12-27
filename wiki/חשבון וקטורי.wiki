@@ -1,0 +1,266 @@
+'''חשבון וקטורי''' (נקרא גם '''אנליזה וקטורית'''; באנגלית: '''Vector calculus''') הוא הענף של המתמטיקה שעוסק בגזירה ובאינטגרציה של [[שדה וקטורי|שדות וקטוריים]] ושל שדות סקלריים, בעיקר במרחב האוקלידי התלת-ממדי <math>\mathbb{R}^3</math>. לפעמים משתמשים במונח במובן רחב יותר, כשם נרדף ל[[חשבון אינפיניטסימלי של פונקציות של כמה משתנים|חשבון דיפרנציאלי ואינטגרלי של כמה משתנים]], שהחשבון הווקטורי הוא חלק ממנו. החשבון הווקטורי הוא הבסיס של [[גאומטריה דיפרנציאלית]] ושל רוב התורה של [[משוואה דיפרנציאלית חלקית|משוואות דיפרנציאליות חלקיות]], והוא השפה הטבעית של הפיזיקה הקלאסית של שדות: [[משוואות מקסוול|האלקטרומגנטיות]], [[כבידה|הכבידה]], [[מכניקת הזורמים|זרימת נוזלים]], [[הולכת חום]] ו[[תורת האלסטיות|אלסטיות]].
+
+ארבעה מושגים עומדים במרכז: '''[[גרדיאנט]]''' של שדה סקלרי, '''[[דיברגנץ]]''' ו'''[[רוטור (מתמטיקה)|רוטור]]''' של שדה וקטורי, ו'''[[לפלסיאן]]'''. סביבם בנויים שלושה '''משפטים אינטגרליים''' – [[משפט היסוד של החשבון האינפיניטסימלי|משפט הגרדיאנט]], [[משפט סטוקס]] ו[[משפט הדיברגנץ]] (משפט גאוס) – שכולם הכללות של משפט היסוד של החשבון האינפיניטסימלי: אינטגרל של נגזרת על תחום שווה לערכים של הפונקציה על השפה של התחום.
+
+[[קובץ:L5200-1-vector-calculus.svg|ממוזער|900px|שלושת האופרטורים הדיפרנציאליים על דוגמאות. משמאל: קווי גובה של <math>f = x^2 - y^2 + x/2</math> והגרדיאנט שלה, שניצב לקווי הגובה ומתאפס בנקודת האוכף. באמצע: השדה <math>\mathbf F = (x, y)</math>, שהדיברגנץ שלו 2 בכל מקום; השטף החוצה דרך מעגל ברדיוס R שווה <math>2\pi R^2</math>. מימין: השדה <math>\mathbf F = (-y, x)</math> של סיבוב קשיח, שהרוטור שלו <math>2\hat z</math>; הסירקולציה סביב המעגל שווה <math>2\pi R^2</math>.]]
+
+== היסטוריה ==
+החשבון הווקטורי צמח בסוף [[המאה ה-19]] מתוך תורת ה[[קווטרניון|קווטרניונים]] של [[ויליאם רואן המילטון]] (1843). המילטון כבר הגדיר את האופרטור <math>\nabla</math> ואת החלקים ה"סקלרי" וה"וקטורי" של מכפלת קווטרניונים, ו[[ג'יימס קלרק מקסוול]] ניסח חלק מתורת השדה האלקטרומגנטי בכתיב קווטרניוני ב"[[מסה על חשמל ומגנטיות]]" (1873). הכתיב הקווטרניוני היה מסורבל לפיזיקאים, ובשנות ה-80 של המאה ה-19 פיתחו באופן בלתי תלוי [[ג'וזיה וילארד גיבס]] ב[[אוניברסיטת ייל]] ו[[אוליבר הביסייד]] באנגליה מערכת פשוטה יותר: הם הפרידו בין [[מכפלה סקלרית|המכפלה הסקלרית]] ל[[מכפלה וקטורית|מכפלה הווקטורית]] וזנחו את הקווטרניון עצמו. הביסייד השתמש בה כדי לכתוב את משוואות מקסוול בצורה המוכרת היום – ארבע משוואות וקטוריות במקום עשרים משוואות ברכיבים.
+
+רוב הכתיב והמינוח המקובלים נקבעו בספר "Vector Analysis" (1901) שכתב [[אדווין בידוול וילסון]] על פי הרצאותיו של גיבס. בשנות ה-90 של המאה ה-19 התנהלה "מלחמת הקווטרניונים" בין חסידי הכתיב של המילטון (בראשם [[פיטר גאת'רי טייט]]) לבין גיבס והביסייד, והחשבון הווקטורי ניצח בה בפועל. במאה ה-20 התברר שהחשבון הווקטורי הוא מקרה פרטי של מבנים כלליים יותר: [[תבנית דיפרנציאלית|תבניות דיפרנציאליות]] ו[[אלגברה גאומטרית]] (ראו [[#הכללות|הכללות]]).
+
+== שדות ==
+=== שדה סקלרי ===
+'''[[שדה סקלרי]]''' מתאים מספר לכל נקודה במרחב: <math>f : \mathbb R^3 \to \mathbb R</math>. דוגמאות: [[טמפרטורה]] בחדר, [[לחץ]] באטמוספרה, [[פוטנציאל חשמלי]], צפיפות של נוזל. בפיזיקה של חלקיקים גם [[שדה היגס]] הוא שדה סקלרי (קוונטי).
+
+=== שדה וקטורי ===
+'''[[שדה וקטורי]]''' מתאים וקטור לכל נקודה: <math>\mathbf F : \mathbb R^3 \to \mathbb R^3</math>, <math>\mathbf F(x,y,z) = (F_x, F_y, F_z)</math>. דוגמאות: שדה המהירות של נוזל זורם, [[שדה חשמלי|השדה החשמלי]], [[שדה מגנטי|השדה המגנטי]] ושדה הכבידה. שדה כוח מאפשר לחשב [[עבודה (פיזיקה)|עבודה]] לאורך מסלול, באמצעות [[אינטגרל קווי]].
+
+=== וקטורים ופסאודו-וקטורים ===
+בטיפול מדוקדק מבחינים בין וקטורים "אמיתיים" לבין '''[[פסאודו-וקטור|פסאודו-וקטורים]]''' (וקטורים צירים). תחת שיקוף של מערכת הצירים (העתקה שהופכת את ה[[אוריינטציה]]), וקטור כמו מקום או מהירות מתהפך, ואילו פסאודו-וקטור כמו [[תנע זוויתי]] או השדה המגנטי מקבל סימן נוסף. הסיבה: המכפלה הווקטורית של שני וקטורים תלויה בכלל יד ימין, ולכן תלויה באוריינטציה. כך גם הרוטור של שדה וקטורי הוא שדה פסאודו-וקטורי, ומכפלה סקלרית של וקטור בפסאודו-וקטור היא [[פסאודו-סקלר]].
+
+== פעולות אלגבריות ==
+הפעולות הבסיסיות על וקטורים, שאינן כוללות גזירה, הן:
+{| class="wikitable"
+! פעולה !! כתיב !! תוצאה
+|-
+| חיבור וקטורים || <math>\mathbf a + \mathbf b</math> || וקטור
+|-
+| כפל בסקלר || <math>\lambda\,\mathbf a</math> || וקטור
+|-
+| [[מכפלה סקלרית]] || <math>\mathbf a\cdot\mathbf b = a_xb_x + a_yb_y + a_zb_z</math> || סקלר
+|-
+| [[מכפלה וקטורית]] || <math>\mathbf a\times\mathbf b</math> || פסאודו-וקטור
+|-
+| [[מכפלה משולשת|מכפלה משולשת סקלרית]] || <math>\mathbf a\cdot(\mathbf b\times\mathbf c)</math> || פסאודו-סקלר
+|-
+| מכפלה משולשת וקטורית || <math>\mathbf a\times(\mathbf b\times\mathbf c)</math> || וקטור
+|}
+
+=== המכפלה הסקלרית ===
+המכפלה הסקלרית מוגדרת ברכיבים כ-<math>\mathbf a\cdot\mathbf b = \sum_i a_i b_i</math>. המשמעות הגאומטרית שלה נובעת מ[[משפט הקוסינוסים]]: נתבונן במשולש שצלעותיו <math>\mathbf a</math>, <math>\mathbf b</math> ו-<math>\mathbf a - \mathbf b</math>. מצד אחד, לפי משפט הקוסינוסים, <math>|\mathbf a-\mathbf b|^2 = |\mathbf a|^2 + |\mathbf b|^2 - 2|\mathbf a||\mathbf b|\cos\theta</math>. מצד שני, פתיחת הסוגריים ברכיבים נותנת <math>|\mathbf a-\mathbf b|^2 = \sum_i (a_i - b_i)^2 = |\mathbf a|^2 + |\mathbf b|^2 - 2\,\mathbf a\cdot\mathbf b</math>. השוואת שני הביטויים נותנת
+:<math>\mathbf a\cdot\mathbf b = |\mathbf a|\,|\mathbf b|\cos\theta .</math>
+לכן מכפלה סקלרית מתאפסת בדיוק כששני הווקטורים ניצבים, ו-<math>\mathbf a\cdot\hat{\mathbf u}</math> הוא ההיטל של <math>\mathbf a</math> על כיוון היחידה <math>\hat{\mathbf u}</math>.
+
+=== המכפלה הווקטורית ===
+המכפלה הווקטורית מוגדרת ברכיבים כ-
+:<math>\mathbf a\times\mathbf b = (a_yb_z - a_zb_y,\; a_zb_x - a_xb_z,\; a_xb_y - a_yb_x),</math>
+או, בכתיב מקוצר, כ[[דטרמיננטה]] פורמלית שבשורה הראשונה שלה וקטורי היחידה <math>\hat x, \hat y, \hat z</math>. שתי תכונות נבדקות ישירות מההגדרה: הווקטור <math>\mathbf a\times\mathbf b</math> ניצב גם ל-<math>\mathbf a</math> וגם ל-<math>\mathbf b</math> (למשל <math>a_x(a_yb_z - a_zb_y) + a_y(a_zb_x - a_xb_z) + a_z(a_xb_y - a_yb_x) = 0</math>, כי כל איבר מופיע פעמיים בסימנים מנוגדים), והגודל שלו נתון ב'''זהות לגראנז''':
+:<math>|\mathbf a\times\mathbf b|^2 = |\mathbf a|^2|\mathbf b|^2 - (\mathbf a\cdot\mathbf b)^2 .</math>
+הזהות נבדקת בפתיחת סוגריים: באגף שמאל מופיעים כל המכפלות <math>a_i^2b_j^2</math> עם <math>i\ne j</math> ומכפלות מעורבות <math>-2a_ia_jb_ib_j</math>; באגף ימין האיברים <math>a_i^2b_i^2</math> מתקזזים בין שני המחוברים, ומה שנשאר זהה. כיוון ש-<math>(\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2\cos^2\theta</math>, מקבלים <math>|\mathbf a\times\mathbf b| = |\mathbf a||\mathbf b|\sin\theta</math>: זהו השטח של המקבילית שנפרשת על ידי שני הווקטורים.
+
+'''דוגמה מחושבת.''' יהיו <math>\mathbf a = (1,2,3)</math> ו-<math>\mathbf b = (4,5,6)</math>.
+* המכפלה הסקלרית: <math>\mathbf a\cdot\mathbf b = 1\cdot4 + 2\cdot5 + 3\cdot6 = 4 + 10 + 18 = 32</math>.
+* המכפלה הווקטורית, רכיב אחר רכיב: <math>(2\cdot6 - 3\cdot5,\; 3\cdot4 - 1\cdot6,\; 1\cdot5 - 2\cdot4) = (12-15,\; 12-6,\; 5-8) = (-3, 6, -3)</math>.
+* בדיקת ניצבות: <math>(-3,6,-3)\cdot(1,2,3) = -3 + 12 - 9 = 0</math> ו-<math>(-3,6,-3)\cdot(4,5,6) = -12 + 30 - 18 = 0</math>.
+* בדיקת זהות לגראנז: <math>|\mathbf a\times\mathbf b|^2 = 9 + 36 + 9 = 54</math>; מצד שני <math>|\mathbf a|^2 = 14</math>, <math>|\mathbf b|^2 = 77</math>, ו-<math>14\cdot77 - 32^2 = 1078 - 1024 = 54</math>. השטח של המקבילית הוא <math>\sqrt{54} \approx 7.35</math>.
+
+=== המכפלות המשולשות ===
+'''המכפלה המשולשת הסקלרית''' <math>\mathbf a\cdot(\mathbf b\times\mathbf c)</math> שווה לדטרמיננטה של המטריצה שבשורותיה <math>\mathbf a,\mathbf b,\mathbf c</math>, ולכן היא הנפח (עם סימן) של המקבילון שנפרש על ידי שלושת הווקטורים. מאחר שהחלפה מחזורית של שורות אינה משנה דטרמיננטה, <math>\mathbf a\cdot(\mathbf b\times\mathbf c) = \mathbf b\cdot(\mathbf c\times\mathbf a) = \mathbf c\cdot(\mathbf a\times\mathbf b)</math>.
+
+'''המכפלה המשולשת הווקטורית''' מקיימת את הזהות הידועה בכינוי "BAC–CAB":
+:<math>\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b\,(\mathbf a\cdot\mathbf c) - \mathbf c\,(\mathbf a\cdot\mathbf b).</math>
+'''גזירה.''' די לבדוק את רכיב ה-x; שני הרכיבים האחרים מתקבלים בהחלפה מחזורית של התוויות. נסמן <math>\mathbf d = \mathbf b\times\mathbf c</math>, כלומר <math>d_y = b_zc_x - b_xc_z</math> ו-<math>d_z = b_xc_y - b_yc_x</math>. אז
+:<math>(\mathbf a\times\mathbf d)_x = a_yd_z - a_zd_y = a_yb_xc_y - a_yb_yc_x - a_zb_zc_x + a_zb_xc_z .</math>
+נוסיף ונחסיר את האיבר <math>a_xb_xc_x</math>:
+:<math>= b_x(a_xc_x + a_yc_y + a_zc_z) - c_x(a_xb_x + a_yb_y + a_zb_z) = b_x(\mathbf a\cdot\mathbf c) - c_x(\mathbf a\cdot\mathbf b).</math>
+הזהות הזאת היא הבסיס לזהות הדיפרנציאלית החשובה <math>\nabla\times(\nabla\times\mathbf F) = \nabla(\nabla\cdot\mathbf F) - \nabla^2\mathbf F</math> שמופיעה בהמשך.
+
+== אופרטור הנבלה ==
+את כל האופרטורים הדיפרנציאליים נוח לכתוב בעזרת '''אופרטור [[נבלה]]''' (או "דל"), שהוא "וקטור" של נגזרות חלקיות:
+:<math>\nabla = \left(\frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z}\right).</math>
+הפעלתו על סקלר נותנת את הגרדיאנט <math>\nabla f</math>; "מכפלה סקלרית" שלו בשדה וקטורי נותנת את הדיברגנץ <math>\nabla\cdot\mathbf F</math>; ו"מכפלה וקטורית" שלו בשדה נותנת את הרוטור <math>\nabla\times\mathbf F</math>. זהו כתיב מנמוני: <math>\nabla</math> אינו וקטור של ממש (למשל <math>\nabla\cdot\mathbf F \ne \mathbf F\cdot\nabla</math>), אבל כל עוד שומרים על סדר הגורמים ועל [[כלל לייבניץ|כלל המכפלה]], זהויות רבות של אלגברה וקטורית עוברות אליו.
+
+{| class="wikitable"
+! אופרטור !! כתיב !! פועל על → נותן !! משמעות
+|-
+| [[גרדיאנט]] || <math>\nabla f</math> || סקלר → וקטור || כיוון העלייה התלולה ביותר וקצב השינוי בכיוון זה
+|-
+| [[דיברגנץ]] || <math>\nabla\cdot\mathbf F</math> || וקטור → סקלר || עוצמת המקור (או הבור) בנקודה: השטף נטו החוצה ליחידת נפח
+|-
+| [[רוטור (מתמטיקה)|רוטור]] || <math>\nabla\times\mathbf F</math> || וקטור → פסאודו-וקטור || הנטייה של השדה להסתובב סביב נקודה: סירקולציה ליחידת שטח
+|-
+| [[לפלסיאן]] || <math>\nabla^2 f = \nabla\cdot\nabla f</math> || סקלר → סקלר || הפרש בין הערך בנקודה לבין הממוצע סביבה
+|-
+| לפלסיאן וקטורי || <math>\nabla^2\mathbf F</math> || וקטור → וקטור || לפלסיאן של כל רכיב (בקואורדינטות קרטזיות)
+|}
+
+== הגרדיאנט ==
+הגרדיאנט של שדה סקלרי <math>f</math> הוא השדה הווקטורי
+:<math>\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right).</math>
+
+=== גזירת המשמעות: הנגזרת הכיוונית ===
+נשאל כמה מהר משתנה <math>f</math> כשזזים מהנקודה <math>\mathbf r_0</math> בכיוון וקטור יחידה <math>\hat{\mathbf u}</math>. נגדיר את הפונקציה של משתנה אחד <math>g(t) = f(\mathbf r_0 + t\hat{\mathbf u})</math>; ה[[נגזרת כיוונית|נגזרת הכיוונית]] היא <math>g'(0)</math>. לפי [[כלל השרשרת]] למשתנים רבים, כל קואורדינטה <math>x_i(t) = x_{0,i} + t u_i</math> משתנה בקצב <math>u_i</math>, ולכן
+:<math>g'(0) = \sum_i \frac{\partial f}{\partial x_i}\,\frac{dx_i}{dt} = \sum_i \frac{\partial f}{\partial x_i} u_i = \nabla f\cdot\hat{\mathbf u} = |\nabla f|\cos\theta .</math>
+מכאן שתי מסקנות: (1) הנגזרת הכיוונית מרבית כש-<math>\hat{\mathbf u}</math> מקביל ל-<math>\nabla f</math>, כלומר הגרדיאנט מצביע לכיוון העלייה התלולה ביותר, וגודלו הוא קצב העלייה בכיוון זה; (2) בכיוון ניצב לגרדיאנט הנגזרת מתאפסת, ולכן הגרדיאנט ניצב ל[[משטח גובה|משטחי הגובה]] <math>f = \text{const}</math> (ראו האיור, משמאל).
+
+'''דוגמה מחושבת.''' תהי <math>f(x,y,z) = x^2y + yz</math> בנקודה <math>(1,2,3)</math>.
+* <math>\partial f/\partial x = 2xy = 2\cdot1\cdot2 = 4</math>;
+* <math>\partial f/\partial y = x^2 + z = 1 + 3 = 4</math>;
+* <math>\partial f/\partial z = y = 2</math>.
+לכן <math>\nabla f(1,2,3) = (4,4,2)</math>, וקצב העלייה המרבי הוא <math>|\nabla f| = \sqrt{16+16+4} = \sqrt{36} = 6</math>. בכיוון היחידה <math>\hat{\mathbf u} = (2,1,2)/3</math> (אכן <math>4/9+1/9+4/9 = 1</math>) הנגזרת הכיוונית היא <math>(4\cdot2 + 4\cdot1 + 2\cdot2)/3 = 16/3 \approx 5.33</math>, קטנה מ-6 כצפוי.
+
+=== שדות משמרים ===
+שדה שהוא גרדיאנט, <math>\mathbf F = \nabla\varphi</math>, נקרא '''[[שדה משמר]]''' (או שדה פוטנציאלי), ו-<math>\varphi</math> נקרא ה[[פוטנציאל]] שלו. בפיזיקה נהוג לכתוב <math>\mathbf F = -\nabla U</math>, כך שהכוח פועל בכיוון ירידת ה[[אנרגיה פוטנציאלית|אנרגיה הפוטנציאלית]]. למשל, ל-<math>U = -GMm/r</math> מקבלים את [[חוק הכבידה של ניוטון|כוח הכבידה]] <math>\mathbf F = -GMm\,\hat{\mathbf r}/r^2</math>, כי <math>\nabla(1/r) = -\hat{\mathbf r}/r^2</math>. גזירה: <math>\partial_x (x^2+y^2+z^2)^{-1/2} = -\tfrac12(x^2+y^2+z^2)^{-3/2}\cdot 2x = -x/r^3</math>, וכך לכל רכיב.
+
+== הדיברגנץ ==
+הדיברגנץ של שדה וקטורי הוא הסקלר
+:<math>\nabla\cdot\mathbf F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}.</math>
+
+=== גזירת המשמעות: שטף מתיבה קטנה ===
+נחשב את השטף של <math>\mathbf F</math> החוצה מתיבה קטנה שצלעותיה <math>\Delta x, \Delta y, \Delta z</math> ופינתה ב-<math>(x,y,z)</math>. דרך הפאה הימנית, במישור <math>x + \Delta x</math>, הנורמל החיצוני הוא <math>+\hat x</math>, ולכן השטף בקירוב הוא <math>F_x(x+\Delta x)\,\Delta y\Delta z</math>. דרך הפאה השמאלית הנורמל הוא <math>-\hat x</math>, והשטף <math>-F_x(x)\,\Delta y\Delta z</math>. סכום שתי הפאות:
+:<math>[F_x(x+\Delta x) - F_x(x)]\,\Delta y\Delta z \approx \frac{\partial F_x}{\partial x}\,\Delta x\Delta y\Delta z .</math>
+שני הזוגות האחרים תורמים באותו אופן <math>\partial_yF_y\,\Delta V</math> ו-<math>\partial_zF_z\,\Delta V</math>. בסך הכול
+:<math>\nabla\cdot\mathbf F = \lim_{\Delta V\to0} \frac{1}{\Delta V}\oint_{\partial(\Delta V)} \mathbf F\cdot d\mathbf S .</math>
+לכן הדיברגנץ הוא '''השטף נטו היוצא ליחידת נפח''': חיובי ב[[מקור (פיזיקה)|מקור]], שלילי ב"בור", ואפס בשדה של נוזל שאינו נדחס. ההגדרה הזאת אינה תלויה במערכת הצירים, וזו הסיבה שהדיברגנץ הוא סקלר אמיתי.
+
+'''דוגמה מחושבת.''' לשדה <math>\mathbf F = (xy,\, yz,\, zx)</math>: <math>\partial_x(xy) = y</math>, <math>\partial_y(yz) = z</math>, <math>\partial_z(zx) = x</math>, ולכן <math>\nabla\cdot\mathbf F = x + y + z</math>; בנקודה <math>(1,2,3)</math> הדיברגנץ הוא 6. לשדה <math>\mathbf F = \mathbf r = (x,y,z)</math> הדיברגנץ הוא <math>1+1+1 = 3</math> בכל מקום, ובמישור, לשדה <math>(x,y)</math> שבאיור, הוא 2.
+
+== הרוטור ==
+הרוטור של שדה וקטורי הוא השדה (הפסאודו-)וקטורי
+:<math>\nabla\times\mathbf F = \left(\frac{\partial F_z}{\partial y} - \frac{\partial F_y}{\partial z},\; \frac{\partial F_x}{\partial z} - \frac{\partial F_z}{\partial x},\; \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right).</math>
+
+=== גזירת המשמעות: סירקולציה סביב ריבוע קטן ===
+נחשב את ה[[סירקולציה]] (האינטגרל הקווי) של <math>\mathbf F</math> סביב מלבן קטן במישור xy, שפינותיו <math>(x,y)</math> ו-<math>(x+\Delta x, y+\Delta y)</math>, בכיוון נגד השעון. ארבע הצלעות:
+* הצלע התחתונה, ימינה בגובה <math>y</math>: <math>F_x(y)\,\Delta x</math>;
+* הצלע העליונה, שמאלה בגובה <math>y + \Delta y</math>: <math>-F_x(y+\Delta y)\,\Delta x</math>;
+* הצלע הימנית, למעלה ב-<math>x + \Delta x</math>: <math>F_y(x+\Delta x)\,\Delta y</math>;
+* הצלע השמאלית, למטה ב-<math>x</math>: <math>-F_y(x)\,\Delta y</math>.
+סכום שתי הצלעות האופקיות הוא <math>-\partial_yF_x\,\Delta x\Delta y</math>, וסכום שתי האנכיות <math>\partial_xF_y\,\Delta x\Delta y</math>. לכן
+:<math>\oint \mathbf F\cdot d\mathbf r \approx \left(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)\Delta x\Delta y = (\nabla\times\mathbf F)_z\,\Delta A .</math>
+רכיב הרוטור בכיוון <math>\hat{\mathbf n}</math> הוא אפוא '''הסירקולציה ליחידת שטח''' סביב לולאה קטנה שניצבת ל-<math>\hat{\mathbf n}</math>, בכיוון שנקבע בכלל יד ימין. גלגל משוטים זעיר שמונח בזרם מסתובב במהירות זוויתית שהיא מחצית רכיב הרוטור בכיוון הציר שלו.
+
+'''דוגמה מחושבת: סיבוב קשיח.''' גוף שמסתובב במהירות זוויתית <math>\boldsymbol\omega</math> סביב הראשית הוא בעל שדה מהירויות <math>\mathbf v = \boldsymbol\omega\times\mathbf r = (\omega_yz - \omega_zy,\; \omega_zx - \omega_xz,\; \omega_xy - \omega_yx)</math>. רכיב ה-x של הרוטור: <math>\partial_y v_z - \partial_z v_y = \omega_x - (-\omega_x) = 2\omega_x</math>, וכך לשאר הרכיבים: <math>\nabla\times\mathbf v = 2\boldsymbol\omega</math>. גם <math>\nabla\cdot\mathbf v = 0 + 0 + 0 = 0</math>, כי כל רכיב אינו תלוי בקואורדינטה שלו. במקרה המישורי <math>\boldsymbol\omega = \hat z</math> מקבלים את השדה <math>(-y, x)</math> שבאיור, עם רוטור <math>2\hat z</math>.
+
+לעומת זאת, לשדה הזרימה <math>\mathbf v = (-y, x)/(x^2+y^2)</math> של [[מערבולת]] נקודתית הרוטור מתאפס בכל מקום מחוץ לציר, אף שהזרימה מסתובבת: גלגל משוטים קטן אינו מסתובב בה, כי הזרם מהיר יותר בצד הקרוב לציר והאפקטים מתקזזים.
+
+== הלפלסיאן ==
+הלפלסיאן הוא הדיברגנץ של הגרדיאנט:
+:<math>\nabla^2 f = \nabla\cdot\nabla f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}.</math>
+המשמעות שלו נראית בקירוב הפרשים סופיים בממד אחד: <math>f''(x) \approx [f(x+h) + f(x-h) - 2f(x)]/h^2 = \tfrac{2}{h^2}\left[\tfrac{f(x+h)+f(x-h)}{2} - f(x)\right]</math>. כלומר <math>\nabla^2 f</math> מודד כמה הממוצע של <math>f</math> בסביבת הנקודה גדול מהערך בנקודה עצמה. פונקציה שמקיימת <math>\nabla^2 f = 0</math> (משוואת [[משוואת לפלס|לפלס]]) נקראת [[פונקציה הרמונית|הרמונית]], ובכל נקודה ערכה שווה לממוצע שלה על כל כדור סביב הנקודה. הלפלסיאן מופיע ב[[משוואת החום]] <math>\partial_tT = \alpha\nabla^2T</math>, ב[[משוואת הגלים]], ב[[משוואת פואסון]] <math>\nabla^2\varphi = -\rho/\varepsilon_0</math> וב[[משוואת שרדינגר]].
+
+'''דוגמה מחושבת.''' ל-<math>f = x^2 + y^2 + z^2 = r^2</math>: כל נגזרת שנייה היא 2, ולכן <math>\nabla^2 f = 6</math>. ל-<math>f = x^2 - y^2</math>: <math>2 - 2 = 0</math>, כלומר זו פונקציה הרמונית. ול-<math>f = 1/r</math>, מחוץ לראשית: <math>\nabla(1/r) = -\mathbf r/r^3</math>, ו-<math>\nabla\cdot(\mathbf r/r^3) = 3/r^3 - 3\mathbf r\cdot\mathbf r/r^5 = 0</math> (לפי כלל המכפלה <math>\nabla\cdot(g\mathbf F) = g\nabla\cdot\mathbf F + \mathbf F\cdot\nabla g</math>, עם <math>\nabla r^{-3} = -3\mathbf r/r^5</math>).
+
+== זהויות עם נגזרות שניות ==
+שתי זהויות יסודיות נובעות מ[[משפט שוורץ]] (שוויון הנגזרות המעורבות, <math>\partial_x\partial_yf = \partial_y\partial_xf</math>, לפונקציות גזירות ברציפות פעמיים):
+* '''רוטור של גרדיאנט מתאפס:''' <math>\nabla\times(\nabla f) = 0</math>. רכיב ה-x הוא <math>\partial_y\partial_zf - \partial_z\partial_yf = 0</math>, וכך לשאר הרכיבים.
+* '''דיברגנץ של רוטור מתאפס:''' <math>\nabla\cdot(\nabla\times\mathbf F) = 0</math>. בפירוט:
+:<math>\partial_x(\partial_yF_z - \partial_zF_y) + \partial_y(\partial_zF_x - \partial_xF_z) + \partial_z(\partial_xF_y - \partial_yF_x) .</math>
+:לכל אחד משלושת הרכיבים של <math>\mathbf F</math> יש שני איברים: למשל <math>\partial_x\partial_yF_z</math> ו-<math>-\partial_y\partial_xF_z</math>, והם מתקזזים. כך כל ששת האיברים מתבטלים בזוגות.
+הזהויות ההפוכות נכונות בתחום פשוט קשר (ובאופן כללי יותר, בתחום ש[[קוהומולוגיה של דה ראם|הקוהומולוגיה]] שלו טריוויאלית; זו [[הלמה של פואנקרה]]): שדה שהרוטור שלו אפס הוא גרדיאנט, ושדה שהדיברגנץ שלו אפס הוא רוטור. לכן אפשר לכתוב את השדה המגנטי, שמקיים <math>\nabla\cdot\mathbf B = 0</math>, כ-<math>\mathbf B = \nabla\times\mathbf A</math>, עם [[פוטנציאל וקטורי]] <math>\mathbf A</math>; ואת השדה האלקטרוסטטי, שמקיים <math>\nabla\times\mathbf E = 0</math>, כ-<math>\mathbf E = -\nabla\varphi</math>. דוגמת המערבולת הנקודתית מראה שהתנאי הטופולוגי הכרחי: לשדה <math>(-y,x)/(x^2+y^2)</math> הרוטור אפס במישור בלי הראשית, אבל הסירקולציה שלו סביב הראשית היא <math>2\pi</math>, ולכן אינו גרדיאנט של שום פונקציה חד-ערכית.
+
+=== זהויות נוספות ===
+{| class="wikitable"
+! זהות !! הערה
+|-
+| <math>\nabla(fg) = f\nabla g + g\nabla f</math> || כלל המכפלה
+|-
+| <math>\nabla\cdot(f\mathbf F) = f\,\nabla\cdot\mathbf F + \mathbf F\cdot\nabla f</math> ||
+|-
+| <math>\nabla\times(f\mathbf F) = f\,\nabla\times\mathbf F + \nabla f\times\mathbf F</math> ||
+|-
+| <math>\nabla\cdot(\mathbf F\times\mathbf G) = \mathbf G\cdot(\nabla\times\mathbf F) - \mathbf F\cdot(\nabla\times\mathbf G)</math> || מכאן [[משפט פוינטינג]]
+|-
+| <math>\nabla\times(\nabla\times\mathbf F) = \nabla(\nabla\cdot\mathbf F) - \nabla^2\mathbf F</math> || גרסה דיפרנציאלית של BAC–CAB
+|}
+הזהות האחרונה מאפשרת לגזור את [[משוואת הגלים]] ממשוואות מקסוול בריק: מפעילים רוטור על <math>\nabla\times\mathbf E = -\partial_t\mathbf B</math>, מציבים <math>\nabla\times\mathbf B = \mu_0\varepsilon_0\partial_t\mathbf E</math> ו-<math>\nabla\cdot\mathbf E = 0</math>, ומקבלים <math>\nabla^2\mathbf E = \mu_0\varepsilon_0\,\partial_t^2\mathbf E</math>: גל שמהירותו <math>c = 1/\sqrt{\mu_0\varepsilon_0}</math>.
+
+== קואורדינטות עקומות ==
+בבעיות בעלות סימטריה גלילית או כדורית נוח לעבוד ב[[קואורדינטות גליליות]] <math>(\rho,\varphi,z)</math> או ב[[קואורדינטות כדוריות]] <math>(r,\theta,\varphi)</math>. האופרטורים אינם מקבלים בהן צורה של "נגזרות חלקיות בלבד", כי וקטורי היחידה משתנים ממקום למקום והמרחקים תלויים במקדמי מטריקה (<math>ds^2 = dr^2 + r^2d\theta^2 + r^2\sin^2\theta\,d\varphi^2</math>). למשל, בקואורדינטות כדוריות
+:<math>\nabla f = \frac{\partial f}{\partial r}\hat{\mathbf r} + \frac1r\frac{\partial f}{\partial\theta}\hat{\boldsymbol\theta} + \frac{1}{r\sin\theta}\frac{\partial f}{\partial\varphi}\hat{\boldsymbol\varphi},\qquad
+\nabla\cdot\mathbf F = \frac{1}{r^2}\frac{\partial(r^2F_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta F_\theta)}{\partial\theta} + \frac{1}{r\sin\theta}\frac{\partial F_\varphi}{\partial\varphi}.</math>
+הגורם <math>r^2</math> בדיברגנץ נגזר מהגדרת השטף: קליפה כדורית דקה ברדיוס <math>r</math> ששטחה <math>4\pi r^2</math>. השטף נטו מהקליפה שבין <math>r</math> ל-<math>r + dr</math> הוא <math>\partial_r(4\pi r^2F_r)\,dr</math>, והנפח שלה <math>4\pi r^2\,dr</math>. היחס הוא <math>r^{-2}\partial_r(r^2F_r)</math>. '''דוגמה:''' לשדה <math>\mathbf F = \hat{\mathbf r}/r^2</math> (שדה של מטען נקודתי) <math>r^2F_r = 1</math> קבוע, ולכן הדיברגנץ מתאפס בכל מקום חוץ מהראשית, בהתאם לחישוב של <math>\nabla^2(1/r)</math> למעלה.
+
+== המשפטים האינטגרליים ==
+{| class="wikitable"
+! משפט !! נוסחה !! תוכן
+|-
+| [[משפט הגרדיאנט]] || <math>\int_{\mathbf a}^{\mathbf b}\nabla\varphi\cdot d\mathbf r = \varphi(\mathbf b) - \varphi(\mathbf a)</math> || אינטגרל קווי של גרדיאנט תלוי רק בנקודות הקצה
+|-
+| [[משפט גרין]] || <math>\iint_A\left(\frac{\partial M}{\partial x} - \frac{\partial L}{\partial y}\right)dA = \oint_{\partial A}(L\,dx + M\,dy)</math> || מקרה דו-ממדי של משפט סטוקס
+|-
+| [[משפט סטוקס]] (קלווין–סטוקס) || <math>\iint_S (\nabla\times\mathbf F)\cdot d\mathbf S = \oint_{\partial S}\mathbf F\cdot d\mathbf r</math> || שטף הרוטור דרך משטח = סירקולציה סביב השפה
+|-
+| [[משפט הדיברגנץ]] (גאוס) || <math>\iiint_V (\nabla\cdot\mathbf F)\,dV = \oint_{\partial V}\mathbf F\cdot d\mathbf S</math> || אינטגרל הדיברגנץ על נפח = השטף החוצה דרך השפה
+|}
+
+=== משפט הגרדיאנט ===
+'''הוכחה.''' נבחר פרמטריזציה <math>\mathbf r(t)</math>, <math>t\in[t_0,t_1]</math>, של המסילה מ-<math>\mathbf a</math> ל-<math>\mathbf b</math>. לפי כלל השרשרת <math>\tfrac{d}{dt}\varphi(\mathbf r(t)) = \nabla\varphi\cdot\mathbf r'(t)</math>, ולכן <math>\int\nabla\varphi\cdot d\mathbf r = \int_{t_0}^{t_1}\tfrac{d}{dt}\varphi(\mathbf r(t))\,dt = \varphi(\mathbf b) - \varphi(\mathbf a)</math>, לפי משפט היסוד של החשבון האינפיניטסימלי בממד אחד. מכאן שהעבודה של כוח משמר אינה תלויה במסלול, והעבודה לאורך מסלול סגור היא אפס: זהו הבסיס ל[[שימור אנרגיה|שימור האנרגיה המכנית]].
+
+'''דוגמה.''' לאורך כל מסלול מ-<math>(0,0,0)</math> ל-<math>(1,2,3)</math>, האינטגרל של <math>\nabla(x^2y + yz)</math> שווה ל-<math>f(1,2,3) - f(0,0,0) = 2 + 6 - 0 = 8</math>.
+
+=== משפט הדיברגנץ ===
+'''רעיון ההוכחה.''' מחלקים את הנפח <math>V</math> לתיבות קטנות. לכל תיבה, לפי הגזירה שלמעלה, השטף היוצא ממנה הוא <math>(\nabla\cdot\mathbf F)\,\Delta V</math>. כשמסכמים על כל התיבות, השטף דרך כל פאה פנימית נספר פעמיים, פעם לכל אחת משתי התיבות הסמוכות, עם נורמלים מנוגדים, ולכן מתקזז. נשאר רק השטף דרך הפאות שעל השפה החיצונית. בגבול, הסכום <math>\sum(\nabla\cdot\mathbf F)\Delta V</math> הופך לאינטגרל הנפח.
+
+'''דוגמה מחושבת: קובייה.''' השדה <math>\mathbf F = (xy, yz, zx)</math> על קוביית היחידה <math>[0,1]^3</math>.
+* '''אגף שמאל:''' <math>\iiint(x+y+z)\,dV</math>. כל איבר תורם <math>\int_0^1 x\,dx = \tfrac12</math> (האינטגרלים על שני המשתנים האחרים נותנים 1), ובסך הכול <math>3\cdot\tfrac12 = \tfrac32</math>.
+* '''אגף ימין:''' בפאה <math>x = 1</math> (נורמל <math>+\hat x</math>) <math>F_x = y</math>, והשטף <math>\iint y\,dy\,dz = \tfrac12</math>. בפאה <math>x = 0</math> <math>F_x = 0</math>, והשטף אפס. באותו אופן, הפאות <math>y = 1</math> ו-<math>z = 1</math> תורמות כל אחת <math>\tfrac12</math>, והפאות <math>y = 0</math> ו-<math>z = 0</math> תורמות אפס. הסך: <math>\tfrac32</math>. שני האגפים שווים.
+
+'''דוגמה מחושבת: כדור.''' לשדה <math>\mathbf F = \mathbf r</math> בכדור ברדיוס <math>R</math>: <math>\nabla\cdot\mathbf F = 3</math>, ולכן אגף שמאל הוא <math>3\cdot\tfrac43\pi R^3 = 4\pi R^3</math>. על הספרה <math>\mathbf F\cdot\hat{\mathbf n} = R</math>, ולכן אגף ימין הוא <math>R\cdot4\pi R^2 = 4\pi R^3</math>. ל-<math>R = 2</math>: <math>32\pi \approx 100.5</math>.
+
+החשיבות הפיזיקלית: משפט הדיברגנץ הופך [[חוק שימור]] מקומי (<math>\partial_t\rho + \nabla\cdot\mathbf J = 0</math>, [[משוואת הרציפות]]) לחוק שימור גלובלי: קצב השינוי של הכמות בתוך נפח שווה לשטף שנכנס דרך השפה. בעזרתו עוברים מ[[חוק גאוס]] בצורתו האינטגרלית לצורתו הדיפרנציאלית <math>\nabla\cdot\mathbf E = \rho/\varepsilon_0</math>.
+
+=== משפט סטוקס ומשפט גרין ===
+'''רעיון ההוכחה''' זהה: מחלקים את המשטח לריבועים קטנים. הסירקולציה סביב כל ריבוע היא <math>(\nabla\times\mathbf F)\cdot\hat{\mathbf n}\,\Delta A</math>; הצלעות הפנימיות נסרקות פעמיים בכיוונים מנוגדים ומתקזזות, ונשארת רק הסירקולציה סביב השפה. משפט גרין הוא המקרה שבו המשטח שטוח במישור xy.
+
+'''דוגמה מחושבת: עיגול.''' השדה <math>\mathbf F = (-y, x, 0)</math> על עיגול ברדיוס <math>R</math> במישור xy.
+* '''הסירקולציה:''' עם הפרמטריזציה <math>\mathbf r(t) = (R\cos t, R\sin t)</math>, <math>\mathbf r'(t) = (-R\sin t, R\cos t)</math>, ועל המעגל <math>\mathbf F = (-R\sin t, R\cos t)</math>. האינטגרנד הוא <math>\mathbf F\cdot\mathbf r' = R^2\sin^2t + R^2\cos^2t = R^2</math>, והאינטגרל מ-0 עד <math>2\pi</math> הוא <math>2\pi R^2</math>.
+* '''שטף הרוטור:''' <math>(\nabla\times\mathbf F)_z = \partial_x(x) - \partial_y(-y) = 2</math>, ולכן <math>\iint 2\,dA = 2\pi R^2</math>. שני האגפים שווים.
+יישום מעשי של משפט גרין הוא ה[[פלנימטר]]: עם <math>L = -y/2</math>, <math>M = x/2</math> אגף שמאל הוא <math>\iint 1\,dA</math>, ולכן השטח של כל צורה הוא <math>\tfrac12\oint(x\,dy - y\,dx)</math>, ואפשר למדוד אותו בהקפת השפה בלבד.
+
+== פירוק הלמהולץ ==
+'''[[פירוק הלמהולץ]]''' (המשפט היסודי של החשבון הווקטורי) קובע ששדה וקטורי חלק, שדועך מספיק מהר באינסוף, ניתן לפירוק יחיד לסכום של חלק חסר רוטור וחלק חסר דיברגנץ:
+:<math>\mathbf F = -\nabla\varphi + \nabla\times\mathbf A,\qquad \varphi(\mathbf r) = \frac{1}{4\pi}\int\frac{\nabla'\cdot\mathbf F(\mathbf r')}{|\mathbf r - \mathbf r'|}d^3r',\quad \mathbf A(\mathbf r) = \frac{1}{4\pi}\int\frac{\nabla'\times\mathbf F(\mathbf r')}{|\mathbf r - \mathbf r'|}d^3r' .</math>
+כלומר, שדה כזה נקבע במלואו על ידי ה"מקורות" שלו (הדיברגנץ) וה"מערבולות" שלו (הרוטור). משוואות מקסוול הן בדיוק מפרט של הדיברגנץ והרוטור של <math>\mathbf E</math> ושל <math>\mathbf B</math>, וזו הסיבה שהן קובעות את השדות.
+
+== נגזרות במובן הכללי: יעקוביאן, הסיאן ונקודות קריטיות ==
+לפונקציה וקטורית <math>\mathbf F:\mathbb R^n\to\mathbb R^m</math> הנגזרת היא '''[[מטריצת יעקובי]]''' <math>J_{ij} = \partial F_i/\partial x_j</math>. היא נותנת את הקירוב הליניארי <math>\mathbf F(\mathbf x + \delta\mathbf x) \approx \mathbf F(\mathbf x) + J\,\delta\mathbf x</math>, והדטרמיננטה שלה מופיעה בהחלפת משתנים באינטגרל. למשל, במעבר לקואורדינטות קוטביות <math>(x,y) = (r\cos\theta, r\sin\theta)</math>, <math>\det J = \cos\theta\cdot r\cos\theta - (-r\sin\theta)\sin\theta = r</math>, ולכן <math>dx\,dy = r\,dr\,d\theta</math>. הדיברגנץ הוא ה[[עקבה (אלגברה ליניארית)|עקבה]] של מטריצת היעקובי של השדה, והרוטור הוא החלק האנטי-סימטרי שלה.
+
+לשדה סקלרי <math>f:\mathbb R^n\to\mathbb R</math> הקירוב הליניארי הוא <math>f(\mathbf x) \approx f(\mathbf x_0) + \nabla f(\mathbf x_0)\cdot(\mathbf x - \mathbf x_0)</math>; בשני משתנים זה ה[[מישור משיק|מישור המשיק]] לגרף <math>z = f(x,y)</math>. '''נקודה קריטית''' היא נקודה שבה <math>\nabla f = 0</math>; לפי [[משפט פרמה (נקודות קיצון)|משפט פרמה]] כל [[נקודת קיצון]] פנימית של פונקציה גזירה היא נקודה קריטית. סיווג הנקודה נעשה לפי [[מטריצת הסיאן]] <math>H_{ij} = \partial_i\partial_jf</math>: אם כל ה[[ערך עצמי|ערכים העצמיים]] חיוביים – מינימום מקומי; אם כולם שליליים – מקסימום; אם יש ערכים משני הסימנים – [[נקודת אוכף]].
+
+'''דוגמה מחושבת.''' ל-<math>f = x^2 - y^2 + x/2</math> (האיור, משמאל): <math>\nabla f = (2x + \tfrac12, -2y)</math>, ומתאפס ב-<math>(-\tfrac14, 0)</math>. ההסיאן קבוע: <math>\operatorname{diag}(2,-2)</math>, עם ערכים עצמיים בסימנים מנוגדים, ולכן זו נקודת אוכף, שבה <math>f = \tfrac1{16} - \tfrac18 = -\tfrac1{16}</math>.
+
+== הכללות ==
+=== ממדים אחרים ויריעות ===
+החשבון הווקטורי מוגדר על כל יריעה [[יריעה רימנית|רימנית]] (או פסאודו-רימנית) תלת-ממדית מכוונת, ואפילו באופן כללי יותר: הוא דורש רק [[מכפלה פנימית]] (מטריקה) ו[[אוריינטציה]]. הגרדיאנט והדיברגנץ מוכללים מיד לכל ממד. הרוטור והמכפלה הווקטורית, לעומת זאת, אינם מוכללים באותה צורה: מכפלה וקטורית בילינארית שנותנת וקטור ניצב לשני הגורמים, עם גודל המקבילית, קיימת רק בממדים 3 ו-7 (ובאופן טריוויאלי ב-0 וב-1). הסיבה העמוקה היא שבממד <math>n</math> ה"רוטור" של שדה וקטורי הוא אובייקט עם <math>n(n-1)/2</math> רכיבים, ורק כאשר <math>n = 3</math> המספר הזה שווה ל-<math>n</math>.
+
+=== תבניות דיפרנציאליות ===
+בשפה של [[תבנית דיפרנציאלית|תבניות דיפרנציאליות]] כל שלושת האופרטורים הם מקרים של אופרטור יחיד, ה[[נגזרת חיצונית|נגזרת החיצונית]] <math>d</math>: הגרדיאנט הוא <math>d</math> של 0-תבנית, הרוטור הוא <math>d</math> של 1-תבנית, והדיברגנץ הוא <math>d</math> של 2-תבנית (עם זיהויים בעזרת [[אופרטור הודג']] והמטריקה). שתי הזהויות <math>\nabla\times\nabla f = 0</math> ו-<math>\nabla\cdot\nabla\times\mathbf F = 0</math> הן שני מקרים של הזהות היחידה <math>d^2 = 0</math>, ושלושת המשפטים האינטגרליים הם מקרים של [[משפט סטוקס|משפט סטוקס המוכלל]] <math>\int_\Omega d\omega = \int_{\partial\Omega}\omega</math>. בשפה הזאת משוואות מקסוול נכתבות כשתי משוואות: <math>dF = 0</math> ו-<math>d{\star F} = \mu_0{\star J}</math>.
+
+=== אלגברה גאומטרית ===
+ב[[אלגברה גאומטרית]] מחליפים את המכפלה הווקטורית ב[[מכפלה חיצונית|מכפלה החיצונית]], שנותנת [[ביווקטור]] (אלמנט שטח מכוון) ואינה תלויה בממד, ואת השדות הווקטוריים בשדות של k-וקטורים. הרוטור של שדה הוא אז שדה ביווקטורי, והמכפלה הגאומטרית <math>\nabla\mathbf F = \nabla\cdot\mathbf F + \nabla\wedge\mathbf F</math> מאחדת את הדיברגנץ והרוטור באופרטור אחד. שדות סקלריים ווקטוריים הם גם מקרים פרטיים של [[טנזור|שדות טנזוריים]].
+
+== יישומים ==
+* '''[[אלקטרומגנטיות]]:''' משוואות מקסוול בצורה דיפרנציאלית: <math>\nabla\cdot\mathbf E = \rho/\varepsilon_0</math>, <math>\nabla\cdot\mathbf B = 0</math>, <math>\nabla\times\mathbf E = -\partial_t\mathbf B</math>, <math>\nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\partial_t\mathbf E</math>. משפטי הדיברגנץ וסטוקס מעבירים אותן לצורה האינטגרלית (חוק גאוס, [[חוק ההשראה של פאראדיי|חוק פאראדיי]], [[חוק אמפר]]).
+* '''[[מכניקת הזורמים]]:''' משוואת הרציפות <math>\partial_t\rho + \nabla\cdot(\rho\mathbf v) = 0</math>, [[משוואות נאוויה-סטוקס]], ה[[ערבוליות]] <math>\boldsymbol\omega = \nabla\times\mathbf v</math> ו[[זרימה פוטנציאלית]] <math>\mathbf v = \nabla\phi</math>.
+* '''[[כבידה]]:''' <math>\mathbf g = -\nabla\Phi</math> ו-<math>\nabla^2\Phi = 4\pi G\rho</math>; [[משפט הקליפה]] של ניוטון נובע ממשפט הדיברגנץ.
+* '''העברת חום ודיפוזיה:''' [[חוק פורייה]] <math>\mathbf q = -k\nabla T</math> יחד עם שימור אנרגיה נותן את משוואת החום.
+* '''מכניקה קלאסית:''' העבודה של כוח לאורך מסלול, [[כוח משמר|כוחות משמרים]] ופוטנציאלים.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/VectorCalculus.lean VectorCalculus.lean]. בקובץ נבדקים המכפלה הסקלרית והווקטורית של <math>(1,2,3)</math> ו-<math>(4,5,6)</math> והניצבות של התוצאה; זהות לגראנז, זהות BAC–CAB (לשלושת הרכיבים) והסימטריה המחזורית של המכפלה המשולשת, באופן כללי לכל רכיבים ממשיים; שלוש הנגזרות החלקיות של <math>x^2y + yz</math> בנקודה <math>(1,2,3)</math> (כטענות HasDerivAt), גודל הגרדיאנט 6 והנגזרת הכיוונית <math>16/3</math>; הזהויות <math>\nabla\times\nabla f = 0</math> ו-<math>\nabla\cdot\nabla\times\mathbf F = 0</math> כמסקנה אלגברית מסימטריית הנגזרות המעורבות (שמונחת כהנחה); הרוטור <math>2\boldsymbol\omega</math> של סיבוב קשיח; ושלוש הדוגמאות של המשפטים האינטגרליים: הקובייה (כולל <math>\int_0^1x\,dx = 1/2</math>), הכדור, והעיגול (כולל האינטגרנד <math>R^2</math> והאינטגרל <math>2\pi R^2</math>). זהו ערך מתמטי, ולכן אין בקובץ אקסיומה ניסיונית.
+
+== ראו גם ==
+* [[וקטור (מתמטיקה ופיזיקה)]]
+* [[ביווקטור]]
+* [[שדה וקטורי]]
+* [[גרדיאנט]]
+* [[דיברגנץ]]
+* [[רוטור (מתמטיקה)]]
+* [[לפלסיאן]]
+* [[משפט הדיברגנץ]]
+* [[משפט סטוקס]]
+* [[תבנית דיפרנציאלית]]
+* [[מסה על יישום האנליזה המתמטית לתורות החשמל והמגנטיות]]
+
+== מקורות ==
+* J. W. Gibbs, E. B. Wilson, ''Vector Analysis'', Yale University Press, 1901.
+* H. M. Schey, ''Div, Grad, Curl, and All That: An Informal Text on Vector Calculus'', W. W. Norton.
+* J. E. Marsden, A. Tromba, ''Vector Calculus'', W. H. Freeman.
+* M. J. Crowe, ''A History of Vector Analysis'', University of Notre Dame Press, 1967.
+* D. J. Griffiths, ''Introduction to Electrodynamics'', פרק 1.
+
+[[קטגוריה:חשבון וקטורי]]
+[[קטגוריה:חשבון אינפיניטסימלי]]
+[[קטגוריה:וקטורים]]
+[[קטגוריה:מושגי יסוד בפיזיקה]]

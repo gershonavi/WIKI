@@ -4772,3 +4772,8 @@ Status: proposed, not yet edited.
 - The text dates the review of vis viva by Lavoisier and Laplace to 1783, while the memoir it cites is dated 1780.
 - The sentence that conservation of energy and conservation of mass "are one (equivalent) law" is stated without qualification, while the later sections say total energy is not well defined in general relativity and cosmology; it should be qualified.
 - Status: proposed, not yet edited.
+
+## 1154. Vector calculus
+- In the table of differential operators the divergence row reads "Measures the scalar of a source or sink at a given point in a vector field"; this should be "the strength (scalar magnitude) of a source or sink".
+- The History section says Isaac Newton "pioneered the field" without a source; vector calculus in its modern form was created by Gibbs and Heaviside from Hamilton's quaternions, and Newton's contribution (the parallelogram of forces, calculus itself) is a precursor rather than the founding of the field.
+- Status: proposed, not yet edited.
