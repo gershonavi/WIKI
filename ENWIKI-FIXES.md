@@ -5273,3 +5273,9 @@ Status: proposed, not yet edited.
 - The orbit altitude is given as 650 km in the text, 641–645 km in the orbital table and 642 km at decommissioning; the text could say the 650 km figure is approximate.
 - The launch time conversion between PDT and UTC is garbled in the text, and the orbital epoch (15:57 UTC) differs by one hour from the launch time (16:57:24 UTC) without explanation.
 - Status: proposed, not yet edited.
+
+## 1260. Second-harmonic generation
+- The account of Heinz and Shen's surface experiment describes the pump as a "nanosecond ultra-fast laser", which is self-contradictory; nanosecond pulses are not ultrafast.
+- The autocorrelation paragraph gives the time scale as "below 1ps (sec)", a garbled unit.
+- The paragraph on the forward/backward ratio for Gaussian-beam excitation appears twice verbatim.
+- Status: proposed, not yet edited.

@@ -59170,6 +59170,41 @@ def _l4415():
     plt.tight_layout()
     save('L4415-1-gravity-probe-b')
 
+@fig('L3415-1-second-harmonic-generation')
+def _l3415():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 3, 600)
+    E = np.cos(2 * np.pi * t)
+    a.plot(t, E, color=BLUE, lw=2, label='E(t) = E0 cos(wt)')
+    a.plot(t, E ** 2, color=RED, lw=2, label='E^2 = E0^2/2 + (E0^2/2) cos(2wt)')
+    a.axhline(0.5, color=RED, ls=':', lw=1); a.text(0.05, -1.22, 'dotted line: DC part of E^2 (optical rectification)', fontsize=8, color=RED)
+    a.set_xlabel('time (optical periods)'); a.set_ylabel('field (units of E0)')
+    a.set_ylim(-1.3, 1.6); a.legend(fontsize=8, loc='upper left')
+    a.set_title('A quadratic response oscillates at 2w')
+    b = ax[1]
+    z = np.linspace(0, 6, 600)
+    b.plot(z, z ** 2 / 36, color=GREEN, lw=2, label='phase matched: grows as z^2')
+    Lc = 1.0
+    dk = np.pi / Lc
+    b.plot(z, (np.sin(dk * z / 2) / (dk / 2)) ** 2 / 36, color=RED, lw=2, label='mismatched: oscillates, period 2 Lc')
+    zz = np.linspace(0, 6, 3000)
+    sign = np.where(np.floor(zz / Lc) % 2 == 0, 1.0, -1.0)
+    amp = np.cumsum(sign * np.exp(1j * dk * zz)) * (zz[1] - zz[0])
+    b.plot(zz, np.abs(amp) ** 2 / 36, color=BLUE, lw=2, label='quasi-phase matched (domains flipped every Lc)')
+    b.set_xlabel('distance z (coherence lengths Lc)'); b.set_ylabel('second-harmonic intensity (arb.)')
+    b.set_title('Growth along the crystal'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    x = np.linspace(0, 3, 300)
+    c.plot(x, 100 * np.tanh(x) ** 2, color=BLUE, lw=2, label='with pump depletion: tanh^2(L/l)')
+    c.plot(x, 100 * x ** 2, color='0.4', lw=1.5, ls='--', label='undepleted pump: (L/l)^2')
+    c.plot(x, 100 - 100 * np.tanh(x) ** 2, color=RED, lw=1.5, label='remaining fundamental')
+    c.plot(1, 58.0, 'o', color='k'); c.text(1.08, 52, 'L = l: 58 %', fontsize=9)
+    c.set_ylim(0, 110); c.set_xlabel('crystal length L / l'); c.set_ylabel('power fraction (%)')
+    c.set_title('Conversion efficiency'); c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3415-1-second-harmonic-generation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
