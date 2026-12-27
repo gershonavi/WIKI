@@ -1514,3 +1514,4 @@ import WikiPhysics.AbsoluteZeroArticle
 import WikiPhysics.DilutionRefrigerator
 import WikiPhysics.OpticalLattice
 import WikiPhysics.ContactResistance
+import WikiPhysics.EvanescentWave
