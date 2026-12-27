@@ -1503,3 +1503,4 @@ import WikiPhysics.KillingVector
 import WikiPhysics.WaterVapor
 import WikiPhysics.RayleighTaylorInstability
 import WikiPhysics.PvsNPStatus
+import WikiPhysics.Ergosphere
