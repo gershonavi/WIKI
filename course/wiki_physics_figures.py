@@ -65331,6 +65331,25 @@ def _l3444():
     plt.tight_layout()
     save('L3444-1-ope')
 
+@fig('H3021-1-watt')
+def _h3021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={'width_ratios': [1.35, 1.1, 1]})
+    a = ax[0]
+    it = [('GPS signal received', 1e-16), ('quartz watch', 1e-6), ('LED indicator', .02), ('human at rest', 100), ('kettle', 2300), ('car engine', 1e5), ('wind turbine', 5e6), ('nuclear reactor (electric)', 1e9), ('humanity', 2e13), ('sunlight on Earth', 1.74e17), ('Sun', 3.83e26)]
+    y = np.arange(len(it)); a.barh(y, [v for _, v in it], left=1e-18, color=BLUE, alpha=.75); a.set_xscale('log'); a.set_xlim(1e-18, 1e30); a.set_yticks(y); a.set_yticklabels([n for n, _ in it])
+    a.set_xticks([1e-18, 1e-12, 1e-6, 1, 1e6, 1e12, 1e18, 1e24, 1e30]); a.minorticks_off(); a.grid(axis='x', alpha=.3); a.set_xlabel('power (W)'); a.set_title('Typical powers')
+    b = ax[1]
+    t = np.linspace(0, 24, 1441); P = .15 + .25 * np.exp(-(t - 7.5) ** 2 / 1.5) + .55 * np.exp(-(t - 20) ** 2 / 5) + np.where((t > 7) & (t < 7.1), 2.3, 0) + np.where((t > 17) & (t < 17.75), 1.2, 0)
+    b.plot(t, P, color=BLUE, lw=1.8); b.fill_between(t, P, color=BLUE, alpha=.2); E = ((P[1:] + P[:-1]) / 2 * np.diff(t)).sum()
+    b.text(12, 1.75, f'shaded area = {E:.1f} kWh', ha='center', fontsize=11); b.set_xlim(0, 24); b.set_ylim(0, 3); b.set_xticks(range(0, 25, 4)); b.set_xlabel('hour of the day'); b.set_ylabel('power (kW)'); b.set_title('Power is a rate, energy is the area')
+    c_ = ax[2]
+    V = np.linspace(50, 500, 200); L = (100 / V) ** 2 * 5 * 1e0
+    c_.plot(V, (1e8 / (V * 1e3)) ** 2 * 5 / 1e6, color=RED, lw=2.4); c_.set_ylim(0, 21)
+    for v in (100, 400): q = (1e8 / (v * 1e3)) ** 2 * 5 / 1e6; c_.plot(v, q, 'o', color='k', ms=8); c_.text(v + 10, q + .8, f'{v} kV: {q:.2g} MW lost', fontsize=10, ha='left' if v < 300 else 'center')
+    c_.set_xlabel('line voltage (kV)'); c_.set_ylabel('loss (MW)'); c_.set_title('Sending 100 MW through 5 ohm')
+    plt.tight_layout()
+    save('H3021-1-watt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

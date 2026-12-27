@@ -6187,3 +6187,8 @@ Status: proposed, not yet edited.
 ## 1470. Operator product expansion
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1471. Watt
+- The sentence in the gigawatt entry "is typical the annually averaged" is garbled ("is a typical annually averaged ...").
+- The petawatt entry ends in the middle of a sentence ("One such laser is").
+- Status: proposed, not yet edited.
