@@ -55782,6 +55782,51 @@ def _l3302():
     plt.tight_layout()
     save('L3302-1-pmns')
 
+@fig('L2201-1-absorption-coefficient')
+def _l2201():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Lorentz oscillator, dilute medium
+    a = ax[0]
+    d = np.linspace(-6, 6, 800)  # detuning in units of gamma
+    alpha = 1 / (1 + 4 * d ** 2)
+    disp = -2 * d / (1 + 4 * d ** 2)
+    a.plot(d, alpha, color=BLUE, lw=2, label='alpha / alpha_max (absorption)')
+    a.plot(d, disp, color=RED, lw=2, ls='--', label='(n - 1), scaled (dispersion)')
+    a.axhline(0.5, color='gray', lw=0.8, ls=':')
+    a.annotate('FWHM = gamma', xy=(0.5, 0.5), xytext=(1.8, 0.75), arrowprops=dict(arrowstyle='->'), fontsize=9)
+    a.axhline(0, color='k', lw=0.5)
+    a.set_xlabel('detuning (omega - omega_0) / gamma'); a.set_ylabel('relative value')
+    a.set_title('Lorentz oscillator: absorption and dispersion'); a.legend(fontsize=8, loc='lower left')
+    # panel 2: semiconductor absorption edges (model curves)
+    a = ax[1]
+    E = np.linspace(0.9, 2.0, 600)
+    Eg_d = 1.424
+    ad = np.where(E > Eg_d, 1e4 * np.sqrt(np.clip(E - Eg_d, 0, None) / 0.126), np.nan)
+    urb = 1e4 * np.sqrt(0.0 + 1e-9) + 0
+    tail = 1e4 * np.sqrt(0.01 / 0.126) * np.exp((E - Eg_d - 0.01) / 0.007)
+    ad = np.where(E > Eg_d + 0.01, ad, np.where(E > Eg_d - 0.06, tail, np.nan))
+    Eg_i = 1.12
+    ai = np.where(E > Eg_i, 1.0e3 * ((E - Eg_i) / (1.55 - Eg_i)) ** 2, np.nan)
+    a.semilogy(E, ad, color=BLUE, lw=2, label='direct gap (GaAs-like): sqrt(E - Eg), Urbach tail')
+    a.semilogy(E, ai, color=RED, lw=2, label='indirect gap (Si-like): (E - Eg)^2')
+    a.axvline(Eg_d, color=BLUE, ls=':', lw=1); a.axvline(Eg_i, color=RED, ls=':', lw=1)
+    a.set_ylim(1, 1e5); a.set_xlim(0.9, 2.0)
+    a.set_xlabel('photon energy (eV)'); a.set_ylabel('alpha (1/cm), model')
+    a.set_title('Band-edge absorption: direct vs indirect'); a.legend(fontsize=8, loc='lower right')
+    # panel 3: stimulated emission correction 1 - exp(-h nu / kT)
+    a = ax[2]
+    nu = np.logspace(8, 15.5, 400)
+    h = 6.62607015e-34; kB = 1.380649e-23
+    for T, c in [(3, GREEN), (300, BLUE), (6000, RED)]:
+        a.loglog(nu, 1 - np.exp(-h * nu / (kB * T)), color=c, lw=2, label='T = %d K' % T)
+    a.axvline(1e10, color='gray', ls=':', lw=1); a.text(1.2e10, 2e-4, '10 GHz', fontsize=9)
+    a.axvline(4.74e14, color='gray', ls=':', lw=1); a.text(5.2e14, 2e-4, '633 nm', fontsize=9)
+    a.set_ylim(1e-5, 2)
+    a.set_xlabel('frequency (Hz)'); a.set_ylabel('alpha / alpha (no stimulated emission)')
+    a.set_title('Stimulated emission reduces absorption'); a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2201-1-absorption-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
