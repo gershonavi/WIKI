@@ -61804,6 +61804,37 @@ def _h1002():
     plt.tight_layout()
     save('H1002-1-band-gap')
 
+@fig('H3002-1-condensed-matter')
+def _h3002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    m = np.linspace(-1.1, 1.1, 400)
+    for T, col in [(1.25, RED), (1.0, '0.4'), (0.75, GREEN), (0.5, BLUE)]:
+        a.plot(m, (T - 1) * m ** 2 + .5 * m ** 4, color=col, lw=2, label=f'T = {T:g} Tc')
+        if T < 1:
+            m0 = np.sqrt(1 - T); y0 = (T - 1) * m0 ** 2 + .5 * m0 ** 4
+            a.plot([m0, -m0], [y0, y0], 'o', color=col)
+    a.axhline(0, color='k', lw=.6); a.set_ylim(-.15, .4)
+    a.set_xlabel('order parameter m'); a.set_ylabel('free energy F - F0'); a.set_title('Landau: order as a broken symmetry')
+    a.legend(fontsize=9, loc='upper center')
+    b = ax[1]
+    q = np.linspace(-1, 1, 400)
+    b.plot(q, 4.98 * np.abs(np.sin(np.pi * q / 2)), color=BLUE, lw=2.4, label='chain of atoms')
+    b.plot(q, 4.98 * np.abs(np.pi * q / 2), '--', color=RED, lw=1.5, label='sound, v = 4000 m/s')
+    b.set_ylim(0, 7.6); b.set_xlim(-1, 1); b.axhline(4.98, color='0.6', ls=':', lw=1.2); b.text(-.2, 5.1, 'max 4.98 THz', fontsize=9)
+    b.set_xlabel('wave number, k a / pi'); b.set_ylabel('frequency (THz)'); b.set_title('Phonons: collective vibrations')
+    b.legend(fontsize=9, loc='upper center')
+    d = ax[2]
+    T = np.linspace(.02, 5, 2000); Tc = 2 / np.log(1 + np.sqrt(2))
+    M = np.zeros_like(T); s = T < Tc; M[s] = (1 - np.sinh(np.minimum(2 / T[s], 300)) ** -4.) ** .125
+    d.plot(T, M, color=BLUE, lw=2.4, label='2D, exact (Onsager, Yang)')
+    mm = np.linspace(1e-3, .99999, 2000); d.plot(4 * mm / np.arctanh(mm), mm, '--', color='0.5', lw=1.8, label='mean-field theory, 4 neighbours')
+    d.plot(T, 0 * T, color=RED, lw=3, label='1D, exact (Ising): no order')
+    d.set_xlim(0, 5); d.set_ylim(-.04, 1.4); d.set_xlabel('k T / J'); d.set_ylabel('spontaneous magnetization')
+    d.set_title('Ising model: dimension decides'); d.legend(fontsize=9, loc='upper right')
+    plt.tight_layout()
+    save('H3002-1-condensed-matter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

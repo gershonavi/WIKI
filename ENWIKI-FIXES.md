@@ -5621,3 +5621,9 @@ Status: proposed, not yet edited.
 ## 1335. Band gap
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1336. Condensed matter physics
+- The text says that the Ising model "was solved exactly to show that spontaneous magnetization can occur in one dimension"; it is the opposite: Ising (1925) showed that it cannot occur in one dimension at any non-zero temperature, and it is possible only from two dimensions up (Onsager's solution).
+- The text says that the correlation length, specific heat and magnetic susceptibility "diverge exponentially" near the critical point; at an ordinary critical point they diverge as power laws (that is what the critical exponents are).
+- The text speaks of Sommerfeld explaining "the anomalous specific heat ... in the Wiedemann-Franz law"; the specific heat of metals and the Wiedemann-Franz law (ratio of thermal to electrical conductivity) are two different results.
+- Status: proposed, not yet edited.
