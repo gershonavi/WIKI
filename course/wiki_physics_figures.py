@@ -54223,6 +54223,59 @@ def _l5201():
     plt.tight_layout()
     save('L5201-1-dalton')
 
+@fig('L4202-1-lagrangian-mechanics')
+def _l4202():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g, R = 9.81, 0.1
+    Oc = np.sqrt(g / R)
+    th = np.linspace(-np.pi, np.pi, 600)
+    for Om, col in [(6.0, BLUE), (Oc, GREEN), (14.0, RED)]:
+        Veff = -0.5 * R**2 * Om**2 * np.sin(th)**2 - g * R * np.cos(th)   # per unit mass, J/kg
+        ax[0].plot(np.degrees(th), Veff, color=col, lw=2, label='Omega = %.1f rad/s' % Om)
+    ax[0].axvline(59.97, color=RED, ls=':', lw=1); ax[0].axvline(-59.97, color=RED, ls=':', lw=1)
+    ax[0].set_xlabel('angle from the bottom (degrees)'); ax[0].set_ylabel('effective potential per unit mass (J/kg)')
+    ax[0].set_title('Bead on a hoop spinning at Omega (R = 10 cm)\nV_eff = -m R^2 Omega^2 sin^2/2 - m g R cos', fontsize=10)
+    ax[0].legend(fontsize=8, loc='upper center')
+    Om = np.linspace(0, 25, 500)
+    ax[1].plot(Om[Om < Oc], 0 * Om[Om < Oc], color=BLUE, lw=2, label='bottom, stable')
+    ax[1].plot(Om[Om >= Oc], 0 * Om[Om >= Oc], color=BLUE, lw=2, ls='--', label='bottom, unstable')
+    Ou = Om[Om >= Oc]
+    ts = np.degrees(np.arccos(g / (R * Ou**2)))
+    ax[1].plot(Ou, ts, color=RED, lw=2, label='cos(theta*) = g / (R Omega^2)')
+    ax[1].plot(Ou, -ts, color=RED, lw=2)
+    ax[1].plot([14], [59.97], 'o', color=RED); ax[1].text(14.5, 50, '14 rad/s: 60.0 deg', fontsize=9)
+    ax[1].axvline(Oc, color='0.6', lw=0.8); ax[1].text(Oc + 0.3, -80, 'Omega_c = 9.90 rad/s', fontsize=9)
+    ax[1].set_xlabel('Omega (rad/s)'); ax[1].set_ylabel('equilibrium angle (degrees)')
+    ax[1].set_title('Pitchfork bifurcation of the equilibria', fontsize=10); ax[1].legend(fontsize=8, loc='upper left')
+    # pendulum on a free cart, M = 2 kg, m = 1 kg, l = 0.5 m
+    M, m, l = 2.0, 1.0, 0.5
+    def rhs(s):
+        x, th_, v, w = s
+        c, si = np.cos(th_), np.sin(th_)
+        A = np.array([[M + m, m * l * c], [c, l]])
+        b = np.array([m * l * w**2 * si, -g * si])
+        a = np.linalg.solve(A, b)
+        return np.array([v, w, a[0], a[1]])
+    dt, n = 0.001, 3000
+    s = np.array([0.0, 0.2, 0.0, 0.0]); xs, ths = [], []
+    for i in range(n):
+        xs.append(s[0]); ths.append(s[1])
+        k1 = rhs(s); k2 = rhs(s + dt / 2 * k1); k3 = rhs(s + dt / 2 * k2); k4 = rhs(s + dt * k3)
+        s = s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    t = np.arange(n) * dt
+    ax[2].plot(t, np.degrees(ths), color=RED, lw=2, label='theta(t), free cart')
+    ax[2].plot(t, np.degrees(0.2) * np.cos(np.sqrt(g / l) * t), color='0.5', lw=1, ls='--', label='theta(t), fixed support')
+    ax2 = ax[2].twinx()
+    ax2.plot(t, np.array(xs) * 100, color=BLUE, lw=1.5, label='cart x(t) (cm)')
+    ax2.set_ylabel('cart position x (cm)', color=BLUE)
+    ax[2].set_xlabel('time (s)'); ax[2].set_ylabel('pendulum angle (degrees)')
+    ax[2].set_title('Pendulum on a free cart (M = 2 kg, m = 1 kg, l = 0.5 m)\nperiod 1.158 s instead of 1.419 s', fontsize=10)
+    h1, l1 = ax[2].get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax[2].legend(h1 + h2, l1 + l2, fontsize=8, loc='lower left')
+    ax[2].set_ylim(-20, 20); ax2.set_ylim(-8, 8)
+    plt.tight_layout()
+    save('L4202-1-lagrangian-mechanics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

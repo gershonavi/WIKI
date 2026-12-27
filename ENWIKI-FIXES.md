@@ -4800,3 +4800,7 @@ Status: proposed, not yet edited.
 ## 1159. Dalton (unit)
 - In the section on molecular masses, chromosome 1 is said to have "about 249 million base pairs, each with an average mass of about 650 Da, or 156 giga dalton (GDa) total"; the product 249 × 10^6 × 650 Da is about 162 GDa, so either the per-pair mass or the total should be corrected (156 GDa corresponds to about 627 Da per base pair).
 - Status: proposed, not yet edited.
+
+## 1160. Lagrangian mechanics
+- No errors found.
+- Status: proposed, not yet edited.
