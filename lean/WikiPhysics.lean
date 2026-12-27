@@ -1472,3 +1472,4 @@ import WikiPhysics.AmorphousSolid
 import WikiPhysics.GravitationalTimeDilation
 import WikiPhysics.EmissionSpectrum
 import WikiPhysics.EmbeddingExamples
+import WikiPhysics.ScalarFieldArticle
