@@ -1496,3 +1496,4 @@ import WikiPhysics.CosmologicalConstantProblem
 import WikiPhysics.NewtonianFluid
 import WikiPhysics.HighElectronMobilityTransistor
 import WikiPhysics.OldQuantumTheory
+import WikiPhysics.FriedmannEquations
