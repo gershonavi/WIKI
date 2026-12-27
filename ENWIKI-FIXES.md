@@ -5540,3 +5540,7 @@ Status: proposed, not yet edited.
 ## 1317. Laser Interferometer Space Antenna
 - The orbital planes are said to be inclined by about 0.33 degrees to the ecliptic. For an equilateral triangle of side L = 2.5 million km, first-order geometry gives i = L/(2a) = 0.48 degrees (and e = L/(2√3 a) = 0.0048, which agrees with the published trajectory design, arXiv:2101.03040), so the value looks inconsistent with the stated arm length. Check the cited source before editing.
 - Status: proposed, not yet edited.
+
+## 1318. Unitary representation
+- No errors found.
+- Status: proposed, not yet edited.

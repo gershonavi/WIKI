@@ -61180,6 +61180,31 @@ def _l1127():
     plt.tight_layout()
     save('L1127-1-lisa')
 
+@fig('L3432-1-unitary-representation')
+def _l3432():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2 * np.pi, 400); c = np.array([np.cos(t), np.sin(t)])
+    A = np.array([[1, 1], [0, -1.0]]); P = np.array([[1, 0.5], [0.5, 1.5]])
+    w, V = np.linalg.eigh(P); S = V @ np.diag(w ** -0.5) @ V.T; e = S @ c
+    a.plot(*c, color='0.5', lw=1.3, ls='--', label='unit circle'); a.plot(*(A @ c), color=RED, lw=1.8, label='its image under A')
+    a.plot(*e, color=BLUE, lw=2.4, label='averaged unit ball: A maps it to itself')
+    for v, col in [((1, 0), GREEN), ((1, -2), GREEN)]:
+        v = np.array(v, float); v = v / np.sqrt(v @ P @ v); a.annotate('', xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=col, lw=2))
+    a.set_aspect('equal'); a.set_xlim(-2.1, 2.1); a.set_ylim(-1.4, 2.0); a.legend(fontsize=8, loc='upper right'); a.set_title('Averaging makes A unitary')
+    b = ax[1]
+    x = np.linspace(0, 4, 200)
+    b.semilogy(x, np.ones_like(x), color=BLUE, lw=2, label='rotation by angle x'); b.semilogy(x, np.exp(x), color=RED, lw=2, label='boost with rapidity x')
+    b.set_xlabel('group parameter x'); b.set_ylabel('length of the vector / initial'); b.set_title('Compact versus non-compact'); b.legend(fontsize=9)
+    d = ax[2]
+    th = np.linspace(1e-6, 4 * np.pi - 1e-6, 800)
+    for j, col, l in [(0, '0.5', '0'), (0.5, BLUE, '1/2'), (1, RED, '1'), (1.5, GREEN, '3/2')]:
+        d.plot(np.degrees(th), np.sin((2 * j + 1) * th / 2) / np.sin(th / 2), color=col, lw=2, label='spin ' + l)
+    d.axvline(360, color='0.7', ls=':', lw=1); d.set_xlim(0, 720); d.set_xticks([0, 180, 360, 540, 720]); d.set_xlabel('rotation angle (deg)'); d.set_ylabel('character'); d.set_ylim(-4.5, 6.2)
+    d.set_title('Characters of SU(2)'); d.legend(fontsize=8, loc='upper center', ncol=2)
+    plt.tight_layout()
+    save('L3432-1-unitary-representation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
