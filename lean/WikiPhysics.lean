@@ -1481,3 +1481,4 @@ import WikiPhysics.LeadOxide
 import WikiPhysics.TauLepton
 import WikiPhysics.WattUnit
 import WikiPhysics.ConservationLaw
+import WikiPhysics.SingletState
