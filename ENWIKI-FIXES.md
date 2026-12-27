@@ -5882,3 +5882,7 @@ Status: proposed, not yet edited.
 ## 1397. Magnetic monopole
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1398. Compression (physics)
+- No errors found.
+- Status: proposed, not yet edited.

@@ -63520,6 +63520,49 @@ def _h1010():
     plt.tight_layout()
     save('H1010-1-magnetic-monopole')
 
+@fig('L4427-1-compression')
+def _l4427():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    from matplotlib.patches import Rectangle
+    def ar(x0, y0, x1, y1):
+        a.annotate('', (x1, y1), (x0, y0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    for k, (cx, name, w, h) in enumerate([(0, 'uniaxial', 1.12, 0.78), (2.6, 'biaxial', 0.84, 0.84), (5.2, 'hydrostatic', 0.8, 0.8)]):
+        a.add_patch(Rectangle((cx - .5, -.5), 1, 1, fill=False, ls='--', color='gray'))
+        a.add_patch(Rectangle((cx - w/2, -h/2), w, h, color=BLUE, alpha=0.45))
+        ar(cx, 1.15, cx, h/2); ar(cx, -1.15, cx, -h/2)
+        if k > 0:
+            ar(cx - 1.12, 0, cx - w/2, 0); ar(cx + 1.12, 0, cx + w/2, 0)
+        if k == 2:
+            ar(cx - .85, -.85, cx - .15, -.15); ar(cx + .85, .85, cx + .15, .15)
+        a.text(cx, 1.35, name, ha='center', fontsize=11)
+    a.text(2.6, -1.6, 'dashed: original size (deformation exaggerated)', ha='center', fontsize=9)
+    a.set_xlim(-1.3, 6.5); a.set_ylim(-1.9, 1.8); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Three kinds of compression')
+    b = ax[1]
+    r = np.linspace(1, 20, 300)
+    b.plot(r, r, color=BLUE, lw=2, label='isothermal: p = r')
+    b.plot(r, r**1.4, color=RED, lw=2, label='adiabatic: p = r^1.4')
+    b.set_xlabel('compression ratio r = V1/V2'); b.set_ylabel('pressure / initial pressure')
+    t = b.twinx(); t.plot(r, 300 * r**0.4, color=GREEN, ls='--', label='adiabatic temperature')
+    t.plot([18], [300 * 18**0.4], 'o', color=GREEN); t.text(11.2, 965, 'r = 18: 953 K', fontsize=9, color=GREEN)
+    t.set_ylabel('temperature (K), start 300 K'); t.set_ylim(200, 1100)
+    b.legend(fontsize=9, loc='upper left', bbox_to_anchor=(0, 0.9)); t.legend(fontsize=9, loc='lower right')
+    b.set_title('Compressing air')
+    c = ax[2]
+    s = np.linspace(20, 250, 300)
+    e = np.pi**2 * 200e3 / s**2
+    c.plot(s, e, color=BLUE, lw=2, label='Euler buckling stress')
+    c.axhline(250, color=RED, ls='--', label='yield stress of mild steel, 250 MPa')
+    c.plot(s, np.minimum(e, 250), color='k', lw=3, alpha=0.3, label='what limits the column')
+    sc = np.pi * np.sqrt(200e3 / 250)
+    c.axvline(sc, color='gray', ls=':'); c.text(sc + 3, 420, f'slenderness {sc:.0f}', fontsize=9)
+    c.set_ylim(0, 600); c.set_xlabel('slenderness L / radius of gyration'); c.set_ylabel('stress (MPa)')
+    c.set_title('Short columns are crushed, long ones buckle')
+    c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L4427-1-compression')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
