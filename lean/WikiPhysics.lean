@@ -1261,3 +1261,4 @@ import WikiPhysics.DetailedBalance
 import WikiPhysics.FermiLiquid
 import WikiPhysics.LandauDamping
 import WikiPhysics.LangmuirProbe
+import WikiPhysics.Magnon
