@@ -1456,3 +1456,4 @@ import WikiPhysics.WaveFunctionCollapse
 import WikiPhysics.QuantumFormalism
 import WikiPhysics.CODATAAdjustment
 import WikiPhysics.TroposphereLapseRate
+import WikiPhysics.EntropyProduction
