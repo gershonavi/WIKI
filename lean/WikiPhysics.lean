@@ -1179,3 +1179,4 @@ import WikiPhysics.Ultrasound
 import WikiPhysics.BondNumber
 import WikiPhysics.ChemicalVaporDeposition
 import WikiPhysics.PathIntegral
+import WikiPhysics.MassEnergyEquivalence
