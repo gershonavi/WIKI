@@ -115,7 +115,9 @@ theorem si_density_value : (2.3289 : ℝ) < rhoSiCalc ∧ rhoSiCalc < 2.3292 := 
 theorem bragg_si111 :
     (0.2456 : ℝ) < 1.5406 * Real.sqrt 3 / (2 * 5.431) ∧ 1.5406 * Real.sqrt 3 / (2 * 5.431) < 0.2457 := by
   obtain ⟨h1, h2⟩ := sqrt3_bounds
-  constructor <;> nlinarith
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem mismatch_gaas_si :
     (0.0408 : ℝ) < (5.653 - 5.431) / 5.431 ∧ (5.653 - 5.431) / 5.431 < (0.0410 : ℝ) := by
