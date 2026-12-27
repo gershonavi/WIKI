@@ -1497,3 +1497,4 @@ import WikiPhysics.NewtonianFluid
 import WikiPhysics.HighElectronMobilityTransistor
 import WikiPhysics.OldQuantumTheory
 import WikiPhysics.FriedmannEquations
+import WikiPhysics.HighPressurePhysics
