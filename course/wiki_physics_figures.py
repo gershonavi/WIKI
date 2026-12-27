@@ -54326,6 +54326,55 @@ def _l3205():
     plt.tight_layout()
     save('L3205-1-penrose-process')
 
+@fig('L2102-1-lattice-constant')
+def _l2102():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    mats = {'Si': (5.431, 1.12, 'ind'), 'Ge': (5.658, 0.66, 'ind'), 'GaAs': (5.653, 1.42, 'dir'),
+            'AlAs': (5.6605, 2.16, 'ind'), 'InP': (5.869, 1.34, 'dir'), 'InAs': (6.0583, 0.35, 'dir'),
+            'GaP': (5.4505, 2.26, 'ind')}
+    for k, (lc, eg, t) in mats.items():
+        a.plot(lc, eg, 'o' if t == 'dir' else 's', color=BLUE if t == 'dir' else RED, ms=8)
+        a.annotate(k, (lc, eg), xytext=(5, 5), textcoords='offset points', fontsize=10)
+    a.plot([5.653, 6.0583], [1.42, 0.35], color=GREEN, lw=1.5, ls='--')
+    a.text(5.87, 1.0, 'InGaAs', color=GREEN, fontsize=9)
+    a.axvline(5.869, color='gray', lw=0.8, ls=':')
+    a.axvspan(5.645, 5.665, color='orange', alpha=0.2)
+    a.text(5.60, 2.45, 'GaAs/AlAs/Ge\nnearly matched', fontsize=8, ha='center')
+    a.plot([], [], 'o', color=BLUE, label='direct gap'); a.plot([], [], 's', color=RED, label='indirect gap')
+    a.set_xlabel('lattice constant a (Angstrom)'); a.set_ylabel('band gap at 300 K (eV, approx.)')
+    a.set_title('Band gap vs lattice constant'); a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 2.7)
+    a = ax[1]
+    lam = 1.5406; aSi = 5.431
+    refl = [((1, 1, 1), 32), ((2, 2, 0), 64), ((3, 1, 1), 32), ((4, 0, 0), 64), ((3, 3, 1), 32), ((4, 2, 2), 64), ((5, 1, 1), 32), ((4, 4, 0), 64)]
+    for hkl, F2 in refl:
+        d = aSi / np.sqrt(sum(i * i for i in hkl))
+        tt = 2 * np.degrees(np.arcsin(lam / (2 * d)))
+        a.vlines(tt, 0, F2 / 64, color=BLUE, lw=2.5)
+        a.text(tt, F2 / 64 + 0.03, '%d%d%d' % hkl, ha='center', fontsize=8)
+    for hkl in [(1, 0, 0), (1, 1, 0), (2, 0, 0), (2, 1, 0), (2, 2, 2)]:
+        d = aSi / np.sqrt(sum(i * i for i in hkl))
+        tt = 2 * np.degrees(np.arcsin(lam / (2 * d)))
+        a.plot(tt, 0.02, 'x', color=RED)
+    a.plot([], [], 'x', color=RED, label='forbidden in diamond lattice')
+    a.set_xlim(20, 115); a.set_ylim(0, 1.2)
+    a.set_xlabel('2 theta (deg), Cu K-alpha 1.5406 Angstrom'); a.set_ylabel('|F|^2 (relative; no multiplicity or LP)')
+    a.set_title('Silicon: Bragg peaks from a = 5.431 Angstrom'); a.legend(fontsize=8)
+    a = ax[2]
+    x = np.linspace(0, 1, 100)
+    aIGA = x * 6.0583 + (1 - x) * 5.653
+    a.plot(x, aIGA, color=BLUE, lw=2, label='Vegard: In(x)Ga(1-x)As')
+    a.axhline(5.869, color=RED, ls='--', label='InP substrate 5.869')
+    a.plot([0.533], [5.869], 'o', color=RED)
+    a.annotate('x = 0.533', (0.533, 5.869), xytext=(0.6, 5.75), arrowprops=dict(arrowstyle='->'))
+    ax2 = a.twinx()
+    ax2.plot(x, 100 * (aIGA - 5.869) / 5.869, color=GREEN, lw=1.2, ls=':')
+    ax2.set_ylabel('mismatch to InP (%)', color=GREEN)
+    a.set_xlabel('indium fraction x'); a.set_ylabel('lattice constant (Angstrom)')
+    a.set_title('Lattice matching by alloy composition'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2102-1-lattice-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

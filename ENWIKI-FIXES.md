@@ -4809,3 +4809,8 @@ Status: proposed, not yet edited.
 - The 29% limit is cited to "Carroll 2004, p. 271", but the reference list contains only Carroll 2003, and the citation shows a broken-link error.
 - The article gives the 20.7% (single splitting) and 29% (total extractable) figures as separate bounds without saying how they relate; one sentence explaining that 29% = 1 − 1/√2 is the rotational energy M − M_irr of an extremal hole, while 20.7% = (√2 − 1)/2 is the best gain of one splitting near the horizon, would resolve this.
 - Status: proposed, not yet edited.
+
+## 1162. Lattice constant
+- Section "Introduction"/lattice systems: the text says that for hexagonal systems "the a and b constants are equal, and the angles are 60°, 90°, and 90°". In the standard hexagonal cell α = β = 90° and γ = 120° (the 60° angle belongs to the other choice of basis vector and is not the convention used in crystallography or in the volume formula).
+- Table of lattice constants: several metal values differ from the standard room-temperature values: Cu is listed as 3.597 Å (standard about 3.615 Å), Pb as 4.920 Å (about 4.95 Å), Fe as 2.856 Å (about 2.867 Å), W as 3.155 Å (about 3.165 Å). Values from memory; should be checked against a reference such as the CRC Handbook before editing.
+- Status: proposed, not yet edited.
