@@ -64799,6 +64799,26 @@ def _h2033():
     plt.tight_layout()
     save('H2033-1-plasmon')
 
+@fig('L5430-1-glass-transition')
+def _l5430():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; T = np.linspace(0, 10, 500); liq = 3+0.45*T; cr = 1.6+0.12*T
+    a.plot(T[T >= 7.5], liq[T >= 7.5], color=INK, lw=2.6, label='liquid'); a.plot(T[T <= 7.5], liq[T <= 7.5], color=INK, lw=1, ls=':')
+    a.plot([7.5, 7.5], [cr[375], liq[375]], color=BLUE, lw=2, ls='--'); a.plot(T[T <= 7.5], cr[T <= 7.5], color=BLUE, lw=2.4, label='crystal')
+    for Tg, c_, n in [(4.6, RED, 'glass, fast cooling'), (3.4, ORANGE, 'glass, slow cooling')]:
+        m = T <= Tg; a.plot(T[m], 3+0.45*Tg+0.13*(T[m]-Tg), color=c_, lw=2.4, label=n); a.plot(T[(T >= Tg) & (T <= 7.5)], liq[(T >= Tg) & (T <= 7.5)], color=INK, lw=2.6)
+        a.plot(Tg, 3+0.45*Tg, 'o', color=c_)
+    a.text(7.6, 3.2, 'melting\npoint', color=BLUE, fontsize=10); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('temperature'); a.set_ylabel('volume'); a.set_ylim(1, 8.8); a.legend(fontsize=9, loc='upper left'); a.set_title('Two ways to become solid')
+    a = ax[1]; d = np.linspace(-9, 60, 400); lt = 2-17.44*d/(51.6+d); a.semilogy(95+d, 10**lt, color=BLUE, lw=2.4)
+    for k, c_ in [(2, INK), (1, GREEN), (0, ORANGE)]:
+        x = (2-k)*51.6/(17.44-(2-k)); a.plot(95+x, 10.0**k, 'o', color=c_); a.annotate(['0.01 x slower: 95.0', '', ''][0] if False else f'{95+x:.0f} C', xy=(95+x, 10.0**k), xytext=(95+x+3, 10.0**k*1.3), fontsize=10)
+    a.set_xlabel('temperature (C)'); a.set_ylabel('relaxation time (s)'); a.set_ylim(1e-8, 1e7); a.set_title('Polystyrene: 3 degrees per decade')
+    a = ax[2]; w = np.linspace(0, 0.5, 100); tg = 1/((1-w)/353+w/188)-273.15; a.plot(100*w, tg, color=RED, lw=2.4); a.axhspan(18, 26, color=GREY, alpha=0.3); a.text(1, 20, 'room temperature', fontsize=9)
+    a.plot(30, 1/(0.7/353+0.3/188)-273.15, 'o', color=INK); a.text(31.5, 9, '30%: 6 C', fontsize=10); a.text(26, 62, 'hard pipe', fontsize=10) if False else None
+    a.set_xlabel('plasticiser (% by mass)'); a.set_ylabel('glass transition (C)'); a.set_title('Softening PVC (Fox equation)')
+    plt.tight_layout()
+    save('L5430-1-glass-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
