@@ -6084,3 +6084,7 @@ Status: proposed, not yet edited.
 ## 1446. Valence and conduction bands
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1447. Quadrupole
+- No errors found.
+- Status: proposed, not yet edited.

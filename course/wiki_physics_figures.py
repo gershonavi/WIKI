@@ -64736,6 +64736,28 @@ def _h2032():
     plt.tight_layout()
     save('H2032-1-valence-band')
 
+@fig('L1148-1-quadrupole')
+def _l1148():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    g = np.linspace(-2, 2, 240); X, Y = np.meshgrid(g, g); V = 0 * X; Ex = 0 * X; Ey = 0 * X
+    for q, x, y in [(1, 0.5, 0.5), (-1, -0.5, 0.5), (1, -0.5, -0.5), (-1, 0.5, -0.5)]:
+        r = np.sqrt((X - x) ** 2 + (Y - y) ** 2 + 1e-4); V += q / r; Ex += q * (X - x) / r ** 3; Ey += q * (Y - y) / r ** 3; a.plot(x, y, 'o', color=RED if q > 0 else BLUE, ms=13, zorder=5); a.text(x, y, '+' if q > 0 else '-', color='w', ha='center', va='center', zorder=6, fontsize=12)
+    a.contourf(X, Y, np.clip(V, -1.5, 1.5), levels=np.linspace(-1.5, 1.5, 25), cmap='RdBu_r', alpha=0.55); a.streamplot(X, Y, Ex, Ey, color='0.35', linewidth=0.7, density=1.1, arrowsize=0.8)
+    a.set_xlim(-2, 2); a.set_ylim(-2, 2); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_title('Four alternating charges')
+    b = ax[1]; r = np.linspace(1.5, 10, 300); b.loglog(r, 2 / (r * (r ** 2 - 1)), color='k', lw=2.3, label='exact, charges +1, -2, +1'); b.loglog(r, 2 / r ** 3, color=RED, ls='--', lw=2, label='quadrupole term, 2 / r^3'); b.loglog(r, 1 / r, color='0.6', lw=1.3, ls=':', label='single charge, 1 / r')
+    b.plot(5, 2 / 120, 'ko'); b.annotate('r = 5a: 4% apart', (5, 2 / 120), (1.7, 0.006), fontsize=10, arrowprops=dict(arrowstyle='-', color='0.5')); b.set_xticks([2, 5, 10]); b.set_xticklabels(['2', '5', '10']); b.minorticks_off(); b.set_xlabel('distance / a'); b.set_ylabel('potential on the axis'); b.set_title('Three charges in a line'); b.legend(fontsize=9, loc='upper right')
+    c = ax[2]; f, d = 1.0, 0.9
+    for sg, col, lab in [(1, BLUE, 'horizontal'), (-1, RED, 'vertical')]:
+        for x0, xp in [(1.0, -0.5 * sg * 0.9), (-1.0, 0.5 * sg * 0.9)]:
+            s, x, p = 0, x0, 0.0; S = [0]; Q = [x]
+            for i in range(8):
+                k = (1 if i % 2 == 0 else -1) * sg; p -= k * x / f * (0.5 if i == 0 else 1); x += p * d; s += d; S.append(s); Q.append(x)
+            c.plot(S, Q, color=col, lw=2, label=lab if x0 > 0 else None)
+    for i in range(9): c.axvspan(i * d - 0.05, i * d + 0.05, color='0.6' if i % 2 == 0 else '0.85', zorder=0)
+    c.axhline(0, color='k', lw=0.7); c.set_xlabel('distance along the beam (focal lengths)'); c.set_ylabel('distance from the axis'); c.set_title('Alternating lenses hold the beam'); c.set_ylim(-1.8, 2.3); c.legend(fontsize=9, loc='upper center', ncol=2)
+    plt.tight_layout()
+    save('L1148-1-quadrupole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
