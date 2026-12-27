@@ -1,7 +1,7 @@
 # P vs NP course, unit 4: diagonalisation and undecidability
 
 
-@fig('C04-a')
+@cfig('C04-a')
 def _():
     r = np.random.RandomState(7); B = r.randint(0, 2, (6, 7))
     ax = cx_ax(6.4, 4.2, (-1.7, 9.2), (-8.4, 1.1), eq=True)
@@ -18,7 +18,7 @@ def _():
     ax.text(6.6, -7.4, '...', ha='center', va='center')
 
 
-@fig('C04-b')
+@cfig('C04-b')
 def _():
     ax = cx_ax(7.2, 2.9, (0, 12), (0, 4.4))
     ax.add_patch(_Bx_c((2.2, .5), 7.4, 3.3, boxstyle='round,pad=0.02,rounding_size=0.15', fc='#fafbfc', ec=INK, lw=1.5)); ax.text(2.5, 3.45, 'D', fontsize=14, fontweight='bold')
@@ -29,7 +29,7 @@ def _():
     cx_box(ax, 8.2, 3.0, 2.2, .8, 'לולאה אינסופית', c=GOAL, fs=10); cx_box(ax, 8.2, 1.2, 2.2, .8, 'עצירה', c=AUX, fs=10)
 
 
-@fig('C04-c')
+@cfig('C04-c')
 def _():
     ax = cx_ax(6.8, 3.4, (-5.6, 5.6), (-2.9, 2.9))
     for cx, c, t, tx in ((-1.5, GIVEN, 'RE', -4.2), (1.5, KEY, 'co-RE', 4.2)):
@@ -39,7 +39,7 @@ def _():
     ax.text(0, 2.45, 'לא כאן ולא כאן: "עוצרת על כל קלט"', ha='center', fontsize=9.8, color='#57606a')
 
 
-@fig('C04-d')
+@cfig('C04-d')
 def _():
     f, ax = plt.subplots(figsize=(5.6, 3.1))
     v = [1, 6, 21, 107, 47176870]

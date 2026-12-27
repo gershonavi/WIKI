@@ -1,7 +1,7 @@
 # P vs NP course, unit 6: the class NP
 
 
-@fig('C06-a')
+@cfig('C06-a')
 def _():
     ax = cx_ax(7.4, 3.8, (-2.4, 8.0), (-2.4, 2.4), eq=True)
     ring = lambda r, o: [(r * math.cos(math.radians(90 + o + 72 * i)), r * math.sin(math.radians(90 + o + 72 * i))) for i in range(5)]
@@ -30,7 +30,7 @@ def _():
     cx_arr(ax, (2.45, 0), (3.2, 0), c=GOAL, lw=2)
 
 
-@fig('C06-b')
+@cfig('C06-b')
 def _():
     ax = cx_ax(7.2, 3.5, (-.4, 16.4), (-1.0, 4.6))
     def rec(d, x0, x1, par, bits):
@@ -44,7 +44,7 @@ def _():
     rec(0, 0, 16, None, '')
 
 
-@fig('C06-c')
+@cfig('C06-c')
 def _():
     ax = cx_ax(7.0, 3.7, (-.8, 11), (-.5, 4.6))
     P0 = {'8243': (5.2, 4.1), '2': (1.4, 2.9), '13': (4.0, 2.9), '317': (8.2, 2.9), '2a': (3.2, 1.7), '3': (4.8, 1.7), '2b': (7.0, 1.7), '79': (9.2, 1.7), '2c': (8.0, .4), "3'": (9.2, .4), "13'": (10.4, .4)}
@@ -57,7 +57,7 @@ def _():
         cx_box(ax, x, y, 1.5 if big else .6, .5, lab[k], c=GIVEN if big else AUX, fs=10)
 
 
-@fig('C06-d')
+@cfig('C06-d')
 def _():
     ax = cx_ax(7.2, 3.0, (-.2, 12.2), (-2.9, 2.6))
     ax.add_patch(_El_c((2.7, -.2), 5.2, 4.6, fc=GIVEN, alpha=.12, ec='none')); ax.add_patch(_El_c((2.7, -.2), 5.2, 4.6, fc='none', ec=GIVEN, lw=1.7)); ax.add_patch(_El_c((2.7, -1.1), 2.8, 1.9, fc=AUX, alpha=.18, ec=AUX, lw=1.7))

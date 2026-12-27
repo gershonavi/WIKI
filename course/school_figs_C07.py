@@ -1,7 +1,7 @@
 # P vs NP course, unit 7: UNSAT and coNP
 
 
-@fig('C07-a')
+@cfig('C07-a')
 def _():
     ax = cx_ax(7.2, 3.7, (-6.0, 6.0), (-3.1, 3.0))
     for cx, c, t, tx in ((-1.7, GIVEN, 'NP', -4.6), (1.7, KEY, 'coNP', 4.6)):
@@ -12,7 +12,7 @@ def _():
     ax.text(3.9, .25, 'UNSAT', ha='center', fontsize=12, color=KEY); ax.text(3.8, -.6, 'טאוטולוגיות', ha='center', fontsize=10, color=KEY)
 
 
-@fig('C07-b')
+@cfig('C07-b')
 def _():
     ax = cx_ax(5.6, 3.6, (-1.1, 6.4), (-.5, 4.6))
     L = {c: (0.6, 4 - i) for i, c in enumerate('abcde')}; R = {str(i + 1): (4.6, 4 - i) for i in range(5)}
@@ -22,14 +22,14 @@ def _():
     ax.text(-.35, 3, r'$S$', fontsize=15, color=GOAL, ha='center', va='center'); ax.text(5.6, 3.5, r'$N(S)$', fontsize=14, color=KEY, ha='center', va='center')
 
 
-@fig('C07-c')
+@cfig('C07-c')
 def _():
     ax = cx_ax(7.4, 2.9, (-.1, 11.4), (-4.5, .1))
     rows = [['', 'p1', 'p2', 'p3', 'סכום העמודות'], ['חור 1', r'$x_{11}$', r'$x_{21}$', r'$x_{31}$', r'$\leq 1$'], ['חור 2', r'$x_{12}$', r'$x_{22}$', r'$x_{32}$', r'$\leq 1$'], ['סכום השורות', r'$\geq 1$', r'$\geq 1$', r'$\geq 1$', r'$3\leq\ \Sigma\ \leq 2$']]
     cx_table(ax, rows, 0, 0, h=1.05, widths=[2.1, 1.9, 1.9, 1.9, 3.4], fs=12.5, cols={(3, 4): '#ffe3e3', (1, 4): '#ffd8b5', (2, 4): '#ffd8b5', (3, 1): '#dff3e4', (3, 2): '#dff3e4', (3, 3): '#dff3e4'})
 
 
-@fig('C07-d')
+@cfig('C07-d')
 def _():
     ax = cx_ax(7.2, 3.9, (0, 12), (0, 6.4))
     it = [(0.7, 'טבלת אמת', GR, 'תמיד מעריכית'), (1.9, 'רזולוציה', GIVEN, 'חסם מעריכי: האקן 1985'), (3.1, 'מישורים חותכים', GIVEN, 'חסם מעריכי: פודלק 1997'), (4.3, 'פרגה (כללי היסק רגילים)', KEY, 'לא ידוע חסם על-פולינומי'), (5.5, 'פרגה מורחבת (עם הגדרות)', GOAL, 'לא ידוע חסם על-פולינומי')]

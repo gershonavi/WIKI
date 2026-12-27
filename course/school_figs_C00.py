@@ -71,3 +71,22 @@ def cx_tape(ax, s, x0=0, y=0, head=None, state=None, w=0.6, fs=12, cols=None):
         cx_arr(ax, (x, y + w + 0.45), (x, y + w + 0.02), c=GOAL, lw=1.8)
         if state:
             ax.text(x, y + w + 0.6, state, ha='center', va='center', fontsize=fs - 1, color=GOAL)
+
+
+def cfig(key):
+    """like @fig, but mixed Hebrew/Latin labels are wrapped in an explicit right-to-left embedding,
+    so that browsers order them as Hebrew text"""
+    import re as _re_c
+    import matplotlib.text as _mt_c
+
+    def deco(f):
+        def g():
+            f()
+            for t in plt.gcf().findobj(_mt_c.Text):
+                s = t.get_text()
+                if '$' not in s and _re_c.search('[\u0590-\u05FF]', s) and _re_c.search('[^\u0590-\u05FF ]', s) and s[0] != '\u202b':
+                    s = _re_c.sub(r'(\d)-(SAT|CNF)', '\u200e\\1-\\2', s)
+                    t.set_text('\u202b' + s + '\u202c')
+        FIGS[key] = g
+        return f
+    return deco

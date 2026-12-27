@@ -22,7 +22,7 @@ def cx_run(d, w, q='q0', cap=5000):
     return H
 
 
-@fig('C02-a')
+@cfig('C02-a')
 def _():
     ax = cx_ax(6.8, 2.7, (-.3, 9.2), (-1.0, 2.9))
     cx_tape(ax, ['_', '0', '1', '1', '0', '_', '_', '_'], 0.4, 0, w=.95, fs=14)
@@ -32,7 +32,7 @@ def _():
     ax.text(4.2, -.55, 'סרט: תא אחד לכל סימן, בלי הגבלה', fontsize=10, ha='center')
 
 
-@fig('C02-b')
+@cfig('C02-b')
 def _():
     H = cx_run(cx_pal(), '0110')
     ax = cx_ax(7.0, 6.2, (-2.6, 9.6), (-.3, len(H) + .9))
@@ -50,7 +50,7 @@ def _():
     ax.text(-.6, len(H) + .35, 'צעד', ha='right', fontsize=9.5); ax.text(6.4, len(H) + .35, 'מצב', ha='left', fontsize=9.5)
 
 
-@fig('C02-c')
+@cfig('C02-c')
 def _():
     f, ax = plt.subplots(figsize=(6.0, 3.2))
     n = np.arange(0, 41); d = cx_pal()
@@ -59,7 +59,7 @@ def _():
     ax.set_xlabel('אורך הקלט n', fontsize=10); ax.set_ylabel('מספר הצעדים', fontsize=10); ax.legend(frameon=False, fontsize=10); ax.tick_params(labelsize=9)
 
 
-@fig('C02-d')
+@cfig('C02-d')
 def _():
     ax = cx_ax(7.2, 3.3, (-.2, 12.4), (-3.4, 1.7))
     for i, (t, c) in enumerate([(r'$u$', '#d6e6ff'), (r'$0\,0\,0\,0$', 'white'), (r'$u^R$', '#d6e6ff')]):
@@ -76,7 +76,7 @@ def _():
     ax.text(.1, -1.7, 'תנועת הראש', fontsize=9.5, ha='left'); ax.text(b, 1.52, r'$i$', color=GOAL, fontsize=12, ha='center')
 
 
-@fig('C02-e')
+@cfig('C02-e')
 def _():
     ax = cx_ax(7.0, 3.6, (-.2, 11.4), (-.6, 5.2))
     rows = [('0110', 1), ('1_10', 3), ('001_', 0)]

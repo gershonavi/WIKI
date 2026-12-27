@@ -4,7 +4,7 @@ from itertools import combinations as _comb_c01
 C01_CLUES = {(0, 0), (0, 3), (3, 1), (3, 2)}
 
 
-@fig('C01-a')
+@cfig('C01-a')
 def _():
     ax = cx_ax(7.2, 3.3, (0, 11.4), (-0.7, 5))
     sol = [[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]]
@@ -26,7 +26,7 @@ def _():
 
 
 
-@fig('C01-b')
+@cfig('C01-b')
 def _():
     a = [12, 17, 23, 31, 38]
     subs = [c for r in range(6) for c in _comb_c01(a, r)]
@@ -40,7 +40,7 @@ def _():
         ax.text(x + 1.86, y, str(sum(c)), fontsize=9.5, va='center', ha='right', color=AUX if hit else GOAL, fontweight='bold')
 
 
-@fig('C01-c')
+@cfig('C01-c')
 def _():
     f, ax = plt.subplots(figsize=(6.4, 3.3))
     n = np.arange(4, 129)
@@ -51,7 +51,7 @@ def _():
     ax.set_xlim(4, 128); ax.tick_params(labelsize=9)
 
 
-@fig('C01-d')
+@cfig('C01-d')
 def _():
     ax = cx_ax(7.2, 3.3, (-6, 93), (-6.6, 0.9))
     lo, hi, k = 2, 91, 0

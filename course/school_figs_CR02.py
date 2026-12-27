@@ -1,7 +1,7 @@
 # P vs NP course, background 2: propositional logic
 
 
-@fig('CR02-a')
+@cfig('CR02-a')
 def _():
     ax = cx_ax(7.4, 2.9, (-.05, 9.3), (-3.1, 0.6))
     heads = ['p', 'q', r'$\neg p$', r'$p\wedge q$', r'$p\vee q$', r'$p\oplus q$', r'$p\to q$', r'$p\leftrightarrow q$']
@@ -13,7 +13,7 @@ def _():
     cx_table(ax, rows, 0, 0.3, h=0.62, cols=cols, fs=12, widths=[.8, .8, 1.1, 1.3, 1.3, 1.3, 1.3, 1.3])
 
 
-@fig('CR02-b')
+@cfig('CR02-b')
 def _():
     ax = cx_ax(6.6, 3.5, (0, 9), (0, 5))
     pos = {'and': (4.5, 4.4), 'or': (2.2, 3.0), 'not': (6.8, 3.0), 'x': (1.1, 1.5), 'y': (3.3, 1.5), 'and2': (6.8, 1.6), 'x2': (5.7, .4), 'z': (7.9, .4)}
@@ -28,7 +28,7 @@ def _():
     ax.set_aspect('equal')
 
 
-@fig('CR02-c')
+@cfig('CR02-c')
 def _():
     ax = cx_ax(7.4, 3.9, (0, 16.4), (-1.2, 7.6), eq=True)
     names = {0: '0', 1: 'NOR', 2: r'$\bar a b$', 3: r'$\bar a$', 4: r'$a\bar b$', 5: r'$\bar b$', 6: 'XOR', 7: 'NAND', 8: 'AND', 9: 'XNOR', 10: 'b', 11: r'$a\to b$', 12: 'a', 13: r'$b\to a$', 14: 'OR', 15: '1'}
@@ -42,7 +42,7 @@ def _():
         ax.text(x + .8, y + 2.05, names[f_], ha='center', fontsize=9.5)
 
 
-@fig('CR02-d')
+@cfig('CR02-d')
 def _():
     ax = cx_ax(7.0, 3.1, (-.6, 9.4), (-.7, 3.6), eq=True)
     for ox, fn, t in ((0, lambda v: sum(v) >= 2, 'MAJ'), (5.4, lambda v: sum(v) % 2 == 1, 'PARITY')):

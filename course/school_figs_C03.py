@@ -1,7 +1,7 @@
 # P vs NP course, unit 3: the class P
 
 
-@fig('C03-a')
+@cfig('C03-a')
 def _():
     x, y = 'GATTACA', 'GCATGCA'
     D = [[i + j if i * j == 0 else 0 for j in range(8)] for i in range(8)]
@@ -21,7 +21,7 @@ def _():
     cx_table(ax, rows, 0, 0, w=1, h=.8, cols=cols, fs=12)
 
 
-@fig('C03-b')
+@cfig('C03-b')
 def _():
     ax = cx_ax(7.6, 2.5, (-.2, 15.6), (-2.7, .8))
     M = [['1110|1', '1011|0', '0111|1', '1101|1'], ['1110|1', '0101|1', '0111|1', '0011|0'], ['1110|1', '0101|1', '0010|0', '0011|0'], ['1110|1', '0101|1', '0010|0', '0001|0']]
@@ -37,7 +37,7 @@ def _():
         if k < 3: cx_arr(ax, (ox + 3.1, -.9), (ox + 3.85, -.9), c=GIVEN, lw=1.8)
 
 
-@fig('C03-c')
+@cfig('C03-c')
 def _():
     ax = cx_ax(6.9, 3.2, (-.3, 1071 + 40), (-15, 480), eq=True)
     a, b, x, y, hor, k = 1071, 462, 0, 0, True, 0
@@ -52,7 +52,7 @@ def _():
     ax.annotate('21', xy=(924 + 10, 451), xytext=(1090, 300), fontsize=12, color=AUX, arrowprops=dict(arrowstyle='->', color=AUX)); ax.set_xlim(-5, 1130)
 
 
-@fig('C03-d')
+@cfig('C03-d')
 def _():
     ax = cx_ax(6.8, 3.5, (-5.6, 5.6), (-3, 2.9))
     ax.add_patch(_El_c((0, 0), 11, 5.6, fc=GR, alpha=.12, ec='none')); ax.add_patch(_El_c((0, 0), 11, 5.6, fc='none', ec=GR, lw=1.6))

@@ -3,7 +3,7 @@ _G3P = {'A': (0, 1.5), 'B': (1.6, 2.6), 'C': (1.6, .4), 'D': (3.4, 2.6), 'E': (3
 _G3E = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'D'), ('C', 'E'), ('D', 'F'), ('E', 'F'), ('E', 'G'), ('H', 'I')]
 
 
-@fig('CR03-a')
+@cfig('CR03-a')
 def _():
     ax = cx_ax(6.6, 3.2, (-.5, 7.4), (-.9, 3.2), eq=True)
     dist = dict(A=0, B=1, C=1, D=2, E=2, F=3, G=3)
@@ -14,7 +14,7 @@ def _():
         ax.text(_G3P[k][0], _G3P[k][1] + .42, str(v), ha='center', fontsize=10, color=GOAL, fontweight='bold')
 
 
-@fig('CR03-b')
+@cfig('CR03-b')
 def _():
     ax = cx_ax(7.2, 2.9, (-.5, 12.6), (-.9, 3.4), eq=True)
     P0 = {k: v for k, v in _G3P.items() if k in 'ABCDEFG'}
@@ -25,7 +25,7 @@ def _():
     cx_graph(ax, P1, E0 + [('D', 'E')], cols={k: '#ffe3e3' if k in 'CDE' else 'white' for k in P1}, ec={e: GOAL for e in [('C', 'D'), ('C', 'E'), ('D', 'E')]}, r=.27, fs=11)
 
 
-@fig('CR03-c')
+@cfig('CR03-c')
 def _():
     ax = cx_ax(7.4, 2.8, (-1.6, 12.4), (-1.7, 1.9), eq=True)
     th = [math.radians(90 + 60 * i) for i in range(6)]
@@ -40,7 +40,7 @@ def _():
 CR03_E = [(1, 2), (2, 3), (3, 4), (4, 5), (1, 6), (2, 6), (4, 6), (2, 4)]
 
 
-@fig('CR03-d')
+@cfig('CR03-d')
 def _():
     ax = cx_ax(7.0, 3.0, (-.6, 11.2), (-.7, 3.4), eq=True)
     bow = {'a': (0, 2.6), 'b': (0, .2), 'c': (2, 1.4), 'd': (4, 2.6), 'e': (4, .2)}
@@ -57,7 +57,7 @@ def _():
     cx_graph(ax, cu, E, ec=hc, r=.25, fs=8.5)
 
 
-@fig('CR03-e')
+@cfig('CR03-e')
 def _():
     ax = cx_ax(5.8, 2.7, (-.5, 7.2), (-.6, 2.7), eq=True)
     p = {1: (0, 2), 2: (2, 2), 3: (1, .3), 4: (3.6, 1.2), 5: (5.2, 2), 6: (6.6, .6), 7: (4.6, .1)}

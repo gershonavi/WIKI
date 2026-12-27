@@ -1,7 +1,7 @@
 # P vs NP course, background 1: growth rates
 
 
-@fig('CR01-a')
+@cfig('CR01-a')
 def _():
     f, ax = plt.subplots(figsize=(6.6, 3.8))
     n = np.linspace(2, 100, 400)
@@ -13,7 +13,7 @@ def _():
     ax.set_ylim(1, 1e14); ax.set_xlim(2, 100); ax.set_xlabel('גודל הקלט n', fontsize=10); ax.set_ylabel('מספר הצעדים', fontsize=10); ax.tick_params(labelsize=9)
 
 
-@fig('CR01-b')
+@cfig('CR01-b')
 def _():
     f, ax = plt.subplots(figsize=(6.2, 3.4))
     n = np.linspace(0, 20, 300)
@@ -24,7 +24,7 @@ def _():
     ax.set_xlim(0, 20); ax.set_ylim(0, 1600); ax.set_xlabel('n', fontsize=10); ax.legend(frameon=False, fontsize=11); ax.tick_params(labelsize=9)
 
 
-@fig('CR01-c')
+@cfig('CR01-c')
 def _():
     ax = cx_ax(7.4, 3.5, (-0.2, 13.2), (-0.5, 4.6))
     def rec(n, x0, x1, d, par):
@@ -39,7 +39,7 @@ def _():
     rec(5, 0, 13, 0, None)
 
 
-@fig('CR01-d')
+@cfig('CR01-d')
 def _():
     f, ax = plt.subplots(figsize=(6.6, 3.7))
     n = np.linspace(4, 400, 500); L = np.log2(n)

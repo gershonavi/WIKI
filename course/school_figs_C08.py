@@ -1,7 +1,7 @@
 # P vs NP course, unit 8: resolution and the pigeonhole principle
 
 
-@fig('C08-a')
+@cfig('C08-a')
 def _():
     ax = cx_ax(7.2, 4.0, (-.4, 12.4), (-.5, 5.6))
     P0 = {'C1': (1.2, 5, r'$x_1\vee x_2$'), 'C5': (3.8, 5, r'$x_1\vee\bar x_2$'), 'C2': (6.2, 4.0, r'$\bar x_1\vee x_3$'), 'C4': (8.8, 2.9, r'$\bar x_3\vee x_4$'), 'C6': (.9, 2.6, r'$\bar x_1\vee\bar x_4$'),
@@ -11,7 +11,7 @@ def _():
     for k, (x, y, t) in P0.items(): cx_box(ax, x, y, 1.9 if k[0] == 'C' else 1.0, .56, t, c=GOAL if k == 'E' else (KEY if k[0] == 'R' else GIVEN), fs=12)
 
 
-@fig('C08-b')
+@cfig('C08-b')
 def _():
     ax = cx_ax(7.2, 3.9, (-.4, 12.6), (-.9, 5.4))
     cl = {'x1': (6, 5), '0x2': (2.6, 3.7), '1x3': (9, 3.7), '11x4': (10.6, 2.2)}
@@ -24,7 +24,7 @@ def _():
     for x, y, t in [(6.75, 5.25, '□'), (1.6, 4.0, r'$x_1$'), (10.0, 4.0, r'$\bar x_1$'), (12.0, 2.35, r'$\bar x_1\vee\bar x_3$')]: ax.text(x, y, t, fontsize=12.5, color=AUX, ha='center', va='center')
 
 
-@fig('C08-c')
+@cfig('C08-c')
 def _():
     ax = cx_ax(7.4, 3.3, (-1.4, 14.2), (-1.2, 5.6), eq=True)
     def grid(ox, on, hl):
@@ -37,7 +37,7 @@ def _():
     cx_arr(ax, (4.6, 2.5), (7.0, 2.5), c=KEY, lw=2); ax.text(2, -.6, r'$\alpha$', fontsize=15, ha='center'); ax.text(10, -.6, r"$\alpha'$", fontsize=15, ha='center'); ax.text(2, 5.25, 'חורים 1 עד 4', ha='center', fontsize=9.5); ax.text(10, 5.25, 'חורים 1 עד 4', ha='center', fontsize=9.5)
 
 
-@fig('C08-d')
+@cfig('C08-d')
 def _():
     f, ax = plt.subplots(figsize=(6.0, 3.1))
     n = np.arange(20, 1001, 5)

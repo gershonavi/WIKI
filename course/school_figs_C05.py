@@ -1,7 +1,7 @@
 # P vs NP course, unit 5: SAT, CNF, Tseitin
 
 
-@fig('C05-a')
+@cfig('C05-a')
 def _():
     ax = cx_ax(7.0, 3.9, (-1.5, 9.4), (-4.4, 1.0))
     C = [(r'$C_1=x_1\vee x_2$', lambda a, b, c, d: a or b, '#d6e6ff'), (r'$C_2=\bar x_1\vee x_3$', lambda a, b, c, d: (not a) or c, '#ffd8b5'),
@@ -19,7 +19,7 @@ def _():
         ax.add_patch(_Re_c((5.0, -.75 - k * .85), .6, .5, fc=c, ec=INK, lw=.9)); ax.text(5.85, -.5 - k * .85, nm, fontsize=12.5, va='center')
 
 
-@fig('C05-b')
+@cfig('C05-b')
 def _():
     ax = cx_ax(6.8, 3.0, (-.6, 10.2), (-.5, 4.1))
     for y, t in ((3.4, 'x'), (2.0, 'y'), (.4, 'z')): ax.text(-.2, y, t, fontsize=14, ha='center', va='center')
@@ -29,7 +29,7 @@ def _():
         cx_arr(ax, a, b, lw=1.4)
 
 
-@fig('C05-c')
+@cfig('C05-c')
 def _():
     f, ax = plt.subplots(figsize=(5.8, 3.0))
     n = np.arange(1, 21)
@@ -37,7 +37,7 @@ def _():
     ax.set_xlabel('n', fontsize=10); ax.set_ylabel('מספר הפסוקיות', fontsize=10); ax.legend(frameon=False, fontsize=10); ax.set_xticks([1, 5, 10, 15, 20]); ax.tick_params(labelsize=9)
 
 
-@fig('C05-d')
+@cfig('C05-d')
 def _():
     ax = cx_ax(6.4, 2.8, (-.6, 10.6), (-.6, 3.3), eq=True)
     P0 = {1: (0, 2.6), 2: (2.6, 2.6), 3: (2.6, 0), 4: (0, 0)}
