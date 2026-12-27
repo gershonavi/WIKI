@@ -63444,6 +63444,21 @@ def _l4426():
     plt.tight_layout()
     save('L4426-1-spin-polarization')
 
+@fig('H1007-1-susceptibility')
+def _h1007():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; L = [('helium (1 atm)', -9.85e-10), ('nitrogen (1 atm)', -5.06e-9), ('air', 3.6e-7), ('oxygen (1 atm)', 1.78e-6), ('water', -9.04e-6), ('copper', -9.63e-6), ('diamond', -2.2e-5), ('aluminium', 2.2e-5), ('bismuth', -1.66e-4), ('graphite (normal)', -6.1e-4), ('superconductor', -1)]
+    a.barh(range(len(L)), [abs(v) for _, v in L], color=[RED if v > 0 else BLUE for _, v in L], left=1e-10); a.set_xscale('log'); a.set_yticks(range(len(L))); a.set_yticklabels([n for n, _ in L]); a.set_xlim(1e-10, 10)
+    a.set_xlabel('absolute value of susceptibility (SI)'); a.set_title('Red: positive, blue: negative')
+    b = ax[1]; T = np.linspace(.25, 4, 300); b.plot(T, 1 / T, color=GREEN, lw=2.5, label='Curie paramagnet'); t2 = np.linspace(1.12, 4, 300); b.plot(t2, 1 / (t2 - 1), color=RED, lw=2.5, label='ferromagnet above its Curie point')
+    b.plot(T, 0 * T + .45, color=ORANGE, lw=2.5, label='metal (Pauli)'); b.plot(T, 0 * T - .4, color=BLUE, lw=2.5, label='diamagnet'); b.axvline(1, color=GREY, ls=':'); b.axhline(0, color='k', lw=.8)
+    b.set_ylim(-1, 5); b.set_xlabel('temperature (arbitrary units)'); b.set_ylabel('susceptibility (arbitrary units)'); b.legend(fontsize=9); b.set_title('Temperature dependence')
+    c_ = ax[2]; x = np.logspace(-2, 5, 300)
+    for N, l, col in ((0, 'ring, N = 0', 'k'), (1 / 3, 'sphere, N = 1/3', RED), (.0203, 'long rod (10:1), N = 0.020', BLUE)): c_.loglog(x, x / (1 + N * x), color=col, lw=2.5, label=l, ls='--' if N == 0 else '-')
+    c_.axhline(3, color=GREY, ls=':'); c_.set_ylim(1e-2, 1e4); c_.set_xlabel('true susceptibility'); c_.set_ylabel('measured M / applied H'); c_.legend(fontsize=9); c_.set_title('The shape limits the response')
+    plt.tight_layout()
+    save('H1007-1-susceptibility')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

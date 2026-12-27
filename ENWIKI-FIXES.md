@@ -5864,3 +5864,7 @@ Status: proposed, not yet edited.
 ## 1393. Spin polarization
 - The article never defines the quantity it is about: there is no formula for the degree of polarization, P = (N_up - N_down)/(N_up + N_down), although percentages are quoted in the text.
 - Status: proposed, not yet edited.
+
+## 1394. Magnetic susceptibility
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.
