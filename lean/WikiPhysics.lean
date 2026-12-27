@@ -1222,3 +1222,4 @@ import WikiPhysics.EventHorizonTelescope
 import WikiPhysics.KerrEffect
 import WikiPhysics.PMNSMatrix
 import WikiPhysics.CoherentState
+import WikiPhysics.VelocityPotential
