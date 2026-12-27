@@ -63661,6 +63661,32 @@ def _l2315():
     plt.tight_layout()
     save('L2315-1-toe')
 
+@fig('H2020-1-intensity-physics')
+def _h2020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot(0, 0, 'o', color='gold', ms=16, mec='0.4')
+    for sg in (-1, 1): a.plot([0, 3.2], [0, sg * 3.2 * .5], color='0.7', lw=1.2)
+    for r, n, col in [(1, 1, BLUE), (2, 2, GREEN), (3, 3, RED)]:
+        h = r * .5
+        for i in range(n):
+            for j in range(n):
+                a.add_patch(plt.Polygon(np.array([[r - .13 + .26 * i / n, 0], [r - .13 + .26 * (i + 1) / n, 0], [r - .13 + .26 * (i + 1) / n, 2 * h / n], [r - .13 + .26 * i / n, 2 * h / n]]) + [0, -h + 2 * h * j / n], fc=col, alpha=.45, ec='k', lw=.8))
+        a.text(r, -h - .28, f'r = {r}\nI = 1/{r * r}' if r > 1 else 'r = 1\nI = 1', ha='center', va='top', fontsize=10, color=col)
+    a.set_xlim(-.4, 3.6); a.set_ylim(-2.5, 1.8); a.axis('off'); a.set_title('The same power on 1, 4, 9 areas')
+    b = ax[1]
+    r = np.logspace(np.log10(.3), np.log10(40), 200); b.loglog(r, 1361.17 / r ** 2, color=BLUE, lw=2)
+    for d, s in [(.387, 'Mercury'), (.723, 'Venus'), (1, 'Earth'), (1.524, 'Mars'), (5.20, 'Jupiter'), (9.58, 'Saturn'), (30.1, 'Neptune')]:
+        v = 1361.17 / d ** 2; b.plot(d, v, 'o', color=RED); b.text(d * 1.12, v * 1.1, f'{s}: {v:.3g}', fontsize=9.5)
+    b.set_xlim(.28, 130); b.set_xlabel('distance from the Sun (au)'); b.set_ylabel('intensity of sunlight (W/m^2)'); b.set_title('Slope -2: the inverse-square law')
+    c = ax[2]
+    items = [('threshold of hearing', 1e-12, GREEN), ('conversation', 1e-6, GREEN), ('threshold of pain', 1, GREEN), ('full moonlight', 1e-3, 'goldenrod'), ('laser pointer', 637, 'goldenrod'), ('sunlight', 1361, 'goldenrod'), ('surface of the Sun', 6.3e7, 'goldenrod'), ('petawatt laser focus', 1.3e25, RED)]
+    items.sort(key=lambda q: q[1])
+    for i, (s, v, col) in enumerate(items): c.plot([1e-14, v], [i, i], color=col, lw=7, solid_capstyle='butt'); c.text(v * 3, i, f'{v:.0e}', va='center', fontsize=9)
+    c.set_xscale('log'); c.set_xlim(1e-14, 1e31); c.set_yticks(range(8)); c.set_yticklabels([q[0] for q in items], fontsize=9); c.set_xlabel('intensity (W/m^2); green: sound'); c.set_title('From a whisper to a laser')
+    plt.tight_layout()
+    save('H2020-1-intensity-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
