@@ -1488,3 +1488,4 @@ import WikiPhysics.BohmCriterion
 import WikiPhysics.SelfEnergy
 import WikiPhysics.ChIPSeq
 import WikiPhysics.LandauPole
+import WikiPhysics.OperatorProductExpansion
