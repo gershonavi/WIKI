@@ -65248,6 +65248,34 @@ def _l2323():
     plt.tight_layout()
     save('L2323-1-self-energy')
 
+@fig('H3020-1-snells-law')
+def _h3020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t1 = np.radians(45); n = 1.333; t2 = np.arcsin(np.sin(t1) / n)
+    a.axhspan(-3, 0, color=BLUE, alpha=.12); a.axhline(0, color='k', lw=1.2); a.plot([0, 0], [-3, 3], ':', color='0.4')
+    lam = .6
+    for k in range(-9, 10):
+        x0 = k * lam / np.sin(t1); s = np.array([0, 9])
+        a.plot(x0 + s * np.cos(t1), s * np.sin(t1), color='0.65', lw=1); a.plot(x0 - s * np.cos(t2), -s * np.sin(t2), color='0.5', lw=1)
+    a.annotate('', (0, 0), (-3 * np.sin(t1), 3 * np.cos(t1)), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.6)); a.annotate('', (2.9 * np.sin(t2), -2.9 * np.cos(t2)), (0, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.6))
+    a.text(-1.05, 1.9, '45 deg', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=1)); a.text(.12, -2.2, '32 deg', color=RED, fontsize=11, bbox=dict(fc='#e4edfd', ec='none', pad=1))
+    a.text(2.9, 2.55, 'air', ha='right', fontsize=12, bbox=dict(fc='white', ec='none')); a.text(2.9, -2.8, 'water', ha='right', fontsize=12, bbox=dict(fc='#e4edfd', ec='none'))
+    a.set_xlim(-3, 3); a.set_ylim(-3, 3); a.set_aspect('equal'); a.axis('off'); a.set_title('Crests must match along the boundary')
+    b = ax[1]
+    d = np.linspace(0, 90, 400); s = np.sin(np.radians(d))
+    for m, col, l in [(1.333, BLUE, 'water'), (1.5168, GREEN, 'glass'), (2.417, RED, 'diamond')]:
+        b.plot(d, np.degrees(np.arcsin(s / m)), color=col, lw=2, label=f'air to {l}'); c0 = np.degrees(np.arcsin(1 / m)); q = np.linspace(0, c0, 300)
+        b.plot(q, np.degrees(np.arcsin(np.minimum(m * np.sin(np.radians(q)), 1))), '--', color=col, lw=2, label=f'{l} to air'); b.text(c0, 91.5, f'{c0:.1f}', color=col, ha='center', fontsize=10)
+    b.plot([0, 90], [0, 90], ':', color='0.5'); b.set_xlim(0, 90); b.set_ylim(0, 98); b.set_xlabel('angle of incidence (deg)'); b.set_ylabel('angle of refraction (deg)'); b.set_title('Critical angles (deg) on the top edge'); b.legend(fontsize=8.5, loc='center right')
+    c_ = ax[2]
+    x = np.linspace(0, 50, 400); T = np.hypot(20, x) / 7 + np.hypot(30, 50 - x) / 1.5
+    c_.plot(x, T, color=BLUE, lw=2.4); c_.plot(20, 32.32, 's', color='0.4', ms=9); c_.text(21, 32.8, 'straight line: 32.3 s', fontsize=10)
+    c_.plot(44.03, 27.30, 'o', color=RED, ms=10); c_.text(44, 28.3, 'best: 27.3 s\nobeys Snell', fontsize=10, color=RED, ha='center'); c_.set_ylim(26, 43)
+    c_.set_xlabel('where the lifeguard enters the water (m)'); c_.set_ylabel('time (s)'); c_.set_title('Least time (run 7 m/s, swim 1.5 m/s)')
+    plt.tight_layout()
+    save('H3020-1-snells-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

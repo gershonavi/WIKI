@@ -6175,3 +6175,7 @@ Status: proposed, not yet edited.
 ## 1467. Self-energy
 - The article says that the self-energy operator is generally complex and that the inverse of its imaginary part gives the lifetime. The factor should be stated: with Σ = Re Σ − iΓ/2 the lifetime is ħ/Γ, i.e. the inverse of twice the imaginary part, not of the imaginary part itself.
 - Status: proposed, not yet edited.
+
+## 1468. Snell's law
+- The section on Fermat's principle says that light follows the path of least time and then presents reflection in a spherical mirror as a violation; the principle requires stationary time, and the mirror example is a stationary (maximal) path, not a violation.
+- Status: proposed, not yet edited.
