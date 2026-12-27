@@ -65746,6 +65746,26 @@ def _h3023():
     plt.tight_layout()
     save('H3023-1-power')
 
+@fig('L3452-1-mgb2')
+def _l3452():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(0.1, 39, 400); s = np.tanh(1.74 * np.sqrt(np.clip(39 / T - 1, 0, None)))
+    a.plot(T, 7.1 * s, color=BLUE, lw=2.5, label='sigma gap (7.1 meV)'); a.plot(T, 2.2 * s ** 1.3, color=RED, lw=2.5, label='pi gap (2.2 meV)'); a.plot(T, 5.93 * s, color='0.5', lw=2, ls='--', label='single BCS gap (5.9 meV)')
+    a.set_xlabel('temperature (K)'); a.set_ylabel('gap (meV)'); a.set_ylim(0, 9.5); a.legend(fontsize=9, loc='upper right'); a.set_title('Two gaps that close together (sketch)')
+    b = ax[1]
+    al = np.linspace(0, 0.6, 100); b.plot(al, 39.2 * (11.009 / 10.013) ** al, color=BLUE, lw=2.5)
+    b.errorbar(0.26, 40.2, xerr=0.03, fmt='o', color=RED, capsize=5, ms=8, label='measured: 0.26 +/- 0.03')
+    b.plot(0.5, 39.2 * (11.009 / 10.013) ** 0.5, 's', color=GREEN, ms=9, label='ideal phonon value 1/2'); b.plot(0, 39.2, 'D', color='k', ms=7, label='no phonons')
+    b.set_xlabel('boron isotope exponent'); b.set_ylabel('Tc with boron-10 (K)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Isotope effect (Tc with boron-11: 39.2 K)')
+    c = ax[2]
+    T = np.linspace(0, 39, 200)
+    c.plot(T, 14 * (1 - T / 39), color=BLUE, lw=2.5, label='field along the layers'); c.plot(T, 3 * (1 - T / 39), color=RED, lw=2.5, label='field across the layers')
+    c.axvspan(15, 25, color=GREEN, alpha=0.15); c.text(20, 13.2, 'working range', ha='center', color=GREEN, fontsize=9); c.axvline(4.2, color='0.5', ls=':'); c.text(4.6, 0.3, 'liquid He', fontsize=8)
+    c.set_ylim(0, 15); c.set_xlabel('temperature (K)'); c.set_ylabel('upper critical field (T)'); c.legend(fontsize=9, loc='upper right', bbox_to_anchor=(1, 0.86)); c.set_title('Anisotropic critical field (linear sketch)')
+    plt.tight_layout()
+    save('L3452-1-mgb2')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
