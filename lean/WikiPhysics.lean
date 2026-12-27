@@ -1263,3 +1263,4 @@ import WikiPhysics.LandauDamping
 import WikiPhysics.LangmuirProbe
 import WikiPhysics.Magnon
 import WikiPhysics.SchottkyBarrier
+import WikiPhysics.BeerLambertLaw
