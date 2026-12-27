@@ -59114,6 +59114,62 @@ def _l3414():
     plt.tight_layout()
     save('L3414-1-lorentzian-manifold')
 
+@fig('L4415-1-gravity-probe-b')
+def _l4415():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2 * np.pi, 300)
+    a.fill(np.cos(t), np.sin(t), color='#cfe0f5', ec=BLUE)
+    a.plot(1.1 * np.cos(t) * 0.12, 1.1 * np.sin(t), color='gray', lw=1.2, ls='--')
+    a.text(-1.5, -1.45, 'dashed: polar orbit seen edge-on (642 km)', fontsize=8, color='gray')
+    a.annotate('', xy=(0, 1.75), xytext=(0, -1.45), arrowprops=dict(arrowstyle='->', color='k', lw=1))
+    a.text(-0.9, 1.75, 'Earth spin axis', fontsize=8)
+    a.plot([0.0], [1.1], 's', color=RED)
+    a.plot([0.0, 1.75], [1.1, 0.0], alpha=0)
+    a.annotate('', xy=(1.75, 1.1), xytext=(0.0, 1.1), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8))
+    a.text(0.5, 1.17, 'gyro spin -> IM Pegasi', fontsize=8, color=RED)
+    a.annotate('', xy=(1.75, 1.55), xytext=(1.75, 1.1), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.8))
+    a.text(1.8, 1.2, 'geodetic\n6606 mas/yr\n(in orbit plane)', fontsize=8, color=GREEN)
+    a.plot([1.75], [0.6], 'o', mfc='white', mec=BLUE, ms=11)
+    a.plot([1.75], [0.6], '.', color=BLUE, ms=5)
+    a.text(1.85, 0.3, 'frame dragging\n39 mas/yr\n(out of page)', fontsize=8, color=BLUE)
+    a.set_xlim(-1.6, 2.9); a.set_ylim(-1.6, 1.9); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Two relativistic drifts of the gyroscope spin')
+    b = ax[1]
+    labels = ['geodetic', 'frame dragging']
+    pred = [6606.1, 39.2]
+    meas = [6601.8, 37.2]
+    err = [18.3, 7.2]
+    for i in range(2):
+        bb = b if i == 0 else b.twinx()
+        x = i
+        bb.bar(x - 0.18, pred[i], width=0.34, color=GREEN if i == 0 else BLUE, alpha=0.45, label='GR prediction')
+        bb.errorbar(x + 0.18, meas[i], yerr=err[i], fmt='o', color=RED, capsize=5, label='GP-B 2011 (1 sigma)')
+        if i == 0:
+            bb.set_ylim(6500, 6650); bb.set_ylabel('geodetic drift (mas/yr)', color=GREEN)
+        else:
+            bb.set_ylim(0, 50); bb.set_ylabel('frame-dragging drift (mas/yr)', color=BLUE)
+    b.set_xticks([0, 1]); b.set_xticklabels(labels)
+    b.set_xlim(-0.6, 1.6)
+    b.set_title('Prediction vs measurement (two scales)')
+    b.legend(fontsize=8, loc='upper center')
+    d = ax[2]
+    GM = 3.986004418e14; c = 2.99792458e8; yr = 3.15576e7; mas = 648000000 / np.pi
+    G = 6.6743e-11; I = 8.034e37; w = 7.2921e-5
+    h = np.logspace(np.log10(200), np.log10(40000), 300)
+    r = 6371e3 + h * 1e3
+    geo = 1.5 * GM ** 1.5 / (c ** 2 * r ** 2.5) * yr * mas
+    fd = G * I * w / (2 * c ** 2 * r ** 3) * yr * mas
+    d.loglog(h, geo, color=GREEN, label='geodetic, ~ r^(-5/2)')
+    d.loglog(h, fd, color=BLUE, label='frame dragging (polar avg), ~ r^(-3)')
+    d.axvline(642, color=RED, ls='--', lw=1)
+    d.text(700, 2, 'GP-B, 642 km', color=RED, fontsize=9)
+    d.set_xlabel('orbital altitude (km)'); d.set_ylabel('precession rate (mas/yr)')
+    d.set_title('Why a low orbit: both effects fall fast with r')
+    d.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4415-1-gravity-probe-b')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

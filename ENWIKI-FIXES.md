@@ -5265,3 +5265,11 @@ Status: proposed, not yet edited.
 ## 1258. Pseudo-Riemannian manifold
 - The statement that "the metric tensor becomes zero on any light-like curve" is imprecise: the metric itself does not vanish; what vanishes is the metric restricted to (induced on) the null curve, i.e. g evaluated on its tangent vectors.
 - Status: proposed, not yet edited.
+
+## 1259. Gravity Probe B
+- Several dates in the body are missing from the rendered text (for example "The spaceflight phase lasted until ;" and "On , it was announced"), leaving the timeline incomplete.
+- The infobox gives a mission duration of 6 years 7 months, while the text says the mission "lasted 16 months" without saying that this refers to the science/operations phase.
+- The uncertainties of the GR predictions are written as percentages ("±0.28%", "±0.19%") in a table whose unit is mas/yr, which reads as an inconsistent unit.
+- The orbit altitude is given as 650 km in the text, 641–645 km in the orbital table and 642 km at decommissioning; the text could say the 650 km figure is approximate.
+- The launch time conversion between PDT and UTC is garbled in the text, and the orbital epoch (15:57 UTC) differs by one hour from the launch time (16:57:24 UTC) without explanation.
+- Status: proposed, not yet edited.
