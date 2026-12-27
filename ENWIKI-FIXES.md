@@ -5218,3 +5218,8 @@ Status: proposed, not yet edited.
 - References: the NASA citation (K. C. Fox, "NASA's Solar Dynamics Observatory Catches 'Surfer' Waves on the Sun") is dated 30 December 2014 but carries "Retrieved 21 July 2011"; the access date cannot precede the publication date.
 - History paragraph: Richardson's contribution is dated to "the early 1920s" with no citation; his 1920 paper ("The supply of energy from and to atmospheric eddies", Proc. R. Soc. A 97, 354) should be cited.
 - Status: proposed, not yet edited.
+
+## 1249. Einstein–Hilbert action
+- The statement that the Palatini formulation "makes it possible to include fermionic matter fields" is vague; fermions are usually coupled through the tetrad (vierbein) formalism, and the text does not say how the Palatini form helps.
+- The history says only that Hilbert proposed the action "in 1915"; the date (20 November 1915) and the priority discussion are missing.
+- Status: proposed, not yet edited.

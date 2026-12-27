@@ -58641,6 +58641,48 @@ def _l2302():
     plt.tight_layout()
     save('L2302-1-kelvin-helmholtz')
 
+@fig('L4412-1-einstein-hilbert-action')
+def _l4412():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    G = 6.6743e-11
+    Mpc = 3.0856775814913673e22
+    mH = 1.6735e-27
+    a = ax[0]
+    H = np.linspace(55, 80, 300)
+    rho = 3 * (H * 1e3 / Mpc) ** 2 / (8 * np.pi * G)
+    a.plot(H, rho * 1e27, color=BLUE, label='rho_c = 3 H^2 / (8 pi G)')
+    a.axvspan(66.9, 67.9, color=RED, alpha=0.2, label='H0 = 67.4 +/- 0.5 (Planck 2018)')
+    a.set_xlabel('H0 (km/s/Mpc)'); a.set_ylabel('critical density (1e-27 kg/m^3)')
+    ax2 = a.twinx()
+    ax2.set_ylim(np.array(a.get_ylim()) * 1e-27 / mH)
+    ax2.set_ylabel('hydrogen atoms per m^3')
+    a.set_title('Friedmann equation from the action')
+    a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    rs = 2953.25
+    r = np.logspace(0.3, 8.3, 400)
+    b.loglog(r, rs / r, color=BLUE, label='|g00 + 1| = r_s / r  (outside the Sun: 2 Phi / c^2)')
+    Rsun = 6.96e8 / rs
+    b.axvline(Rsun, color=RED, ls='--', lw=0.8)
+    b.text(Rsun * 1.3, 1e-2, 'solar surface\n4.2e-6', color=RED, fontsize=8)
+    b.axvline(1.496e11 / rs, color=GREEN, ls='--', lw=0.8)
+    b.text(1.496e11 / rs / 40, 1e-1, 'Earth\norbit', color=GREEN, fontsize=8)
+    b.set_xlabel('r / r_s  (r_s = 2.95 km for the Sun)'); b.set_ylabel('deviation from flat metric')
+    b.set_title('Newtonian limit: g00 = -(1 + 2 Phi / c^2)')
+    b.legend(fontsize=8, loc='upper right')
+    c = ax[2]
+    t = np.linspace(0.001, 2.0, 400)
+    c.plot(t, t ** (2 / 3), color=BLUE, label='matter: a ~ t^(2/3)')
+    c.plot(t, t ** 0.5, color=RED, label='radiation: a ~ t^(1/2)')
+    c.plot(t, np.exp(t - 1), color=GREEN, label='cosmological constant: a ~ exp(H t)')
+    c.axhline(1, color='gray', lw=0.6, ls=':'); c.axvline(1, color='gray', lw=0.6, ls=':')
+    c.set_xlabel('time (units of the time when a = 1)'); c.set_ylabel('scale factor a')
+    c.set_title('Solutions of the Friedmann equation')
+    c.legend(fontsize=8, loc='upper left')
+    c.set_ylim(0, 3)
+    plt.tight_layout()
+    save('L4412-1-einstein-hilbert-action')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
