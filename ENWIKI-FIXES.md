@@ -5653,3 +5653,7 @@ Status: proposed, not yet edited.
 ## 1342. Theoretical physics
 - The history section credits Lagrange, Euler and Hamilton together with the nineteenth century; Euler (1707-1783) worked entirely in the eighteenth century and Lagrange's "Mécanique analytique" is from 1788, only Hamilton's work is from the 1830s.
 - Status: proposed, not yet edited.
+
+## 1343. Ionosphere
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.

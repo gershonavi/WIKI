@@ -62031,6 +62031,34 @@ def _h3003():
     plt.tight_layout()
     save('H3003-1-theoretical-physics')
 
+@fig('H1005-1-ionosphere')
+def _h1005():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; z = np.linspace(60, 800, 800)
+    ch = lambda z0, H, k=.5: np.exp(k * (1 - (z - z0) / H - np.exp(-(z - z0) / H)))
+    day = 3e3 * ch(78, 4) + 1.2e5 * ch(110, 9) + 2.5e5 * ch(180, 22) + 1.0e6 * ch(300, 55)
+    night = 2e3 * ch(110, 8) + 2.0e5 * ch(330, 55)
+    a.semilogx(day, z, color=RED, lw=2.5, label='day'); a.semilogx(night, z, color=BLUE, lw=2.5, label='night')
+    for nm, y0 in (('D', 75), ('E', 112), ('F1', 180), ('F2', 300)): a.text(3e6, y0, nm, va='center', fontsize=12, fontweight='bold')
+    a.set_xlim(1e2, 6e6); a.set_ylim(60, 800); a.set_xlabel('electrons per cubic cm'); a.set_ylabel('altitude (km)'); a.legend(); a.set_title('Electron density (schematic)')
+    b = ax[1]; y = np.linspace(-3, 7, 400)
+    for chi, col in ((0, RED), (45, ORANGE), (60, GREEN), (75, BLUE)):
+        s = 1 / np.cos(np.radians(chi)); b.plot(np.exp(1 - y - s * np.exp(-y)), y, color=col, lw=2.5, label=f'sun {chi} deg from zenith'); b.plot(1 / s, np.log(s), 'o', color=col)
+    b.set_xlabel('ion production / maximum'); b.set_ylabel('altitude above peak (scale heights)'); b.legend(fontsize=9); b.set_title('Chapman layer')
+    d = ax[2]; h0, hm = 200., 300.; F = 1.8; dx = 1.
+    for el, col in ((75, RED), (55, RED), (40, RED), (33, BLUE), (25, BLUE)):
+        x, zz, vx, vz = 0., 0., np.cos(np.radians(el)), np.sin(np.radians(el)); X, Z = [0.], [0.]
+        for _ in range(4000):
+            g = (hm - zz) / (hm - h0); fp2 = max(0, 1 - g * g) if zz > h0 - 0 and zz < 2 * hm - h0 else 0
+            az = 0 if fp2 == 0 else -.5 * (2 * g / (hm - h0)) / F ** 2
+            vz += az * dx; x += vx * dx; zz += vz * dx; X.append(x); Z.append(zz)
+            if zz < 0 or zz > 480 or x > 1800: break
+        d.plot(X, Z, color=col, lw=2, label={75: 'steep: escapes', 33: 'low: returns'}.get(el))
+    d.axhspan(200, 400, color=GREY, alpha=.25); d.text(1250, 215, 'F layer', fontsize=10); d.set_xlim(0, 1500); d.set_ylim(0, 480)
+    d.set_xlabel('distance along the ground (km)'); d.set_ylabel('altitude (km)'); d.legend(fontsize=9, loc='upper right'); d.set_title('Rays at 1.8 x critical frequency (flat Earth)')
+    plt.tight_layout()
+    save('H1005-1-ionosphere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
