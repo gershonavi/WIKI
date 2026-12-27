@@ -1461,3 +1461,4 @@ import WikiPhysics.PvsNPCrossing
 import WikiPhysics.ActinideActivity
 import WikiPhysics.RotatingFrame
 import WikiPhysics.PoincareGroup
+import WikiPhysics.LuxUnit
