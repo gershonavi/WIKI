@@ -60360,6 +60360,67 @@ def _l4418():
     plt.tight_layout()
     save('L4418-1-nusselt-number')
 
+@fig('L4420-1-bravais-lattice')
+def _l4420():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    lattices = [
+        ('oblique', (1.0, 0.0), (0.35, 0.85)),
+        ('rectangular', (1.0, 0.0), (0.0, 0.7)),
+        ('centred rect.', (0.6, 0.45), (0.6, -0.45)),
+        ('square', (0.8, 0.0), (0.0, 0.8)),
+        ('hexagonal', (0.8, 0.0), (0.4, 0.8 * np.sqrt(3) / 2)),
+    ]
+    offs = [(0, 4.2), (4.2, 4.2), (0, 0), (4.2, 0), (8.4, 2.1)]
+    for (name, v1, v2), (ox, oy) in zip(lattices, offs):
+        pts = []
+        for i in range(-6, 7):
+            for j in range(-6, 7):
+                x = i * v1[0] + j * v2[0]
+                y = i * v1[1] + j * v2[1]
+                if -1.5 <= x <= 1.5 and -1.5 <= y <= 1.5:
+                    pts.append((x + ox, y + oy))
+        pts = np.array(pts)
+        a.plot(pts[:, 0], pts[:, 1], 'o', color=BLUE, ms=3.5)
+        a.annotate('', xy=(ox + v1[0], oy + v1[1]), xytext=(ox, oy), arrowprops=dict(arrowstyle='->', color=RED))
+        a.annotate('', xy=(ox + v2[0], oy + v2[1]), xytext=(ox, oy), arrowprops=dict(arrowstyle='->', color=GREEN))
+        a.text(ox, oy - 1.95, name, ha='center', fontsize=9)
+    a.set_xlim(-1.8, 10.2); a.set_ylim(-2.3, 5.9); a.set_aspect('equal'); a.axis('off')
+    a.set_title('The five 2D Bravais lattices (red, green: primitive vectors)')
+    b = ax[1]
+    A = 1.0
+    for i in range(-1, 3):
+        for j in range(-1, 3):
+            b.plot(i * A, j * A, 'o', color=BLUE, ms=7)
+            b.plot(i * A + A / 2, j * A + A / 2, 'o', color=RED, ms=7)
+    b.plot([0, A, A, 0, 0], [0, 0, A, A, 0], color='k', lw=1.5, label='conventional cell (C-centred), side a')
+    b.plot([0, A / 2, A, A / 2, 0], [0, -A / 2, 0, A / 2, 0], color=GREEN, lw=2, label='primitive square, side a / sqrt 2')
+    b.set_xlim(-1.2, 2.2); b.set_ylim(-1.2, 2.2); b.set_aspect('equal')
+    b.set_title('Base-centred tetragonal = primitive tetragonal')
+    b.legend(fontsize=8, loc='upper right')
+    b.set_xticks([]); b.set_yticks([])
+    c = ax[2]
+    v1 = np.array([1.0, 0.0]); v2 = np.array([0.5, np.sqrt(3) / 2])
+    P = []
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            P.append(i * v1 + j * v2)
+    P = np.array(P)
+    c.plot(P[:, 0], P[:, 1], 'o', color=BLUE, ms=6)
+    nbr = [v1, v2, v2 - v1, -v1, -v2, v1 - v2]
+    for n in nbr:
+        c.plot([0, n[0]], [0, n[1]], color='gray', lw=0.8, ls=':')
+    ang = np.radians(np.arange(30, 391, 60))
+    R = 1 / np.sqrt(3)
+    c.fill(R * np.cos(ang), R * np.sin(ang), color=GREEN, alpha=0.35, ec=GREEN, lw=2, label='Wigner-Seitz cell')
+    c.plot([0], [0], 'o', color=RED, ms=8)
+    c.set_xlim(-2.2, 2.2); c.set_ylim(-2.0, 2.0); c.set_aspect('equal')
+    c.set_title('Wigner-Seitz cell of the hexagonal lattice')
+    c.legend(fontsize=8, loc='upper right')
+    c.set_xticks([]); c.set_yticks([])
+    plt.tight_layout()
+    save('L4420-1-bravais-lattice')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

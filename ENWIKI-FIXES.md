@@ -5427,3 +5427,9 @@ Status: proposed, not yet edited.
 - Sieder–Tate example: the correction factors quoted (about 1.45 for a 40 °C surface and 3.57 for a 100 °C surface) equal the raw viscosity ratios μ_b/μ_w; with the exponent 0.14 of the Sieder–Tate correlation the factors would be about 1.05 and 1.20. The example should be checked against the correlation as stated.
 - The Dittus–Boelter equation is said to have been "introduced by W.H. McAdams" while the cited source is Winterton's paper on the equation's origin; the attribution could be stated more clearly.
 - Status: proposed, not yet edited.
+
+## 1293. Bravais lattice
+- Grammar: "There two main types" should read "There are two main types".
+- The defining formula of the lattice (R = n1 a1 + n2 a2 + n3 a3) is not stated explicitly in the introduction, although the text refers to integer combinations of primitive vectors.
+- The history section cites only Bravais's 1850 memoir; Frankenheim's earlier count of fifteen lattices (1842), which Bravais corrected in 1848, is not mentioned.
+- Status: proposed, not yet edited.
