@@ -54453,6 +54453,49 @@ def _l5202():
     plt.tight_layout()
     save('L5202-1-superfluidity')
 
+@fig('L3207-1-photometry')
+def _l3207():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    lam = np.linspace(380, 780, 800)
+    V = 1.019 * np.exp(-285.4 * (lam / 1000 - 0.559) ** 2)
+    a.plot(lam, 683 * V, color=GREEN, lw=2.2, label='photopic: 683 V(lambda)  (Gaussian fit)')
+    a.plot(555, 683, 'ko'); a.text(565, 690, '555 nm: 683 lm/W', fontsize=8)
+    a.plot(700, 683 * 0.0041, 'o', color=RED); a.text(640, 60, '700 nm: 2.8 lm/W', fontsize=8, color=RED)
+    a.set_xlabel('wavelength (nm)'); a.set_ylabel('luminous efficacy of radiation (lm/W)')
+    a.set_title('Eye sensitivity converts watts to lumens'); a.legend(fontsize=8, loc='upper right')
+    a.set_ylim(0, 780)
+    b = ax[1]
+    th = np.linspace(-np.pi / 2, np.pi / 2, 300)
+    b.plot(np.sin(th) * np.cos(th), np.cos(th) ** 2, color=BLUE, lw=2, label='Lambertian: I(theta) = I0 cos(theta)')
+    b.plot(np.sin(th), np.cos(th), color='gray', ls='--', lw=1, label='isotropic: I(theta) = I0')
+    for t in [0, 30, 60]:
+        tr = np.radians(t)
+        b.annotate('', xy=(np.sin(tr) * np.cos(tr), np.cos(tr) ** 2), xytext=(0, 0),
+                   arrowprops=dict(arrowstyle='->', color=RED))
+        b.text(np.sin(tr) * np.cos(tr) + 0.02, np.cos(tr) ** 2 + 0.02, '%d deg' % t, fontsize=8, color=RED)
+    b.plot([-1.1, 1.1], [0, 0], color='k', lw=2)
+    b.text(-1.05, -0.12, 'emitting surface', fontsize=8)
+    b.set_aspect('equal'); b.set_xlim(-1.15, 1.15); b.set_ylim(-0.2, 1.15); b.axis('off')
+    b.set_title('Lambert cosine law: M = pi L'); b.legend(fontsize=7, loc='upper right', bbox_to_anchor=(1.05, 1.12))
+    c = ax[2]
+    T = np.linspace(1000, 12000, 120)
+    h, cc, k = 6.626e-34, 2.998e8, 1.381e-23
+    l = lam * 1e-9
+    L = np.linspace(0.05e-6, 100e-6, 100000)
+    eff = []
+    for Ti in T:
+        B = 1 / l ** 5 / (np.exp(h * cc / (l * k * Ti)) - 1)
+        BB = 1 / L ** 5 / (np.exp(np.minimum(h * cc / (L * k * Ti), 700)) - 1)
+        eff.append(683 * np.trapezoid(V * B, l) / np.trapezoid(BB, L))
+    c.plot(T, eff, color='k', lw=2)
+    for Ti, nm in [(2800, 'tungsten filament'), (5800, 'Sun surface')]:
+        e = np.interp(Ti, T, eff); c.plot(Ti, e, 'o', color=RED); c.text(Ti + 250, e - 6, '%s: %.0f lm/W' % (nm, e), fontsize=8)
+    c.set_xlabel('black-body temperature (K)'); c.set_ylabel('luminous efficacy (lm/W)')
+    c.set_title('Black-body efficacy (approximate V)'); c.set_ylim(0, 110)
+    plt.tight_layout()
+    save('L3207-1-photometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
