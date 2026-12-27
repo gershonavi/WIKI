@@ -65725,6 +65725,27 @@ def _l3450():
     plt.tight_layout()
     save('L3450-1-edge')
 
+@fig('H3023-1-power')
+def _h3023():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; E = 70 * 9.81 * 12 / 1e3
+    a.plot([0, 60], [0, E], color=BLUE, lw=2.5, label='60 s: 137 W'); a.plot([0, 15, 60], [0, E, E], color=RED, lw=2.5, label='15 s: 549 W')
+    a.axhline(E, color=GREY, ls=':', lw=1.2); a.text(33, E + .15, 'same energy, 8.24 kJ', fontsize=10)
+    a.set_xlim(0, 62); a.set_ylim(0, 9.4); a.set_xlabel('time (s)'); a.set_ylabel('energy gained (kJ)'); a.set_title('Climbing 12 m, 70 kg: power is the slope'); a.legend(fontsize=10, loc='lower right')
+    b = ax[1]; v = np.linspace(0, 200, 300); u = v / 3.6
+    r = .01 * 1500 * 9.81 * u / 1e3; d = .5 * 1.2 * .65 * u ** 3 / 1e3
+    b.fill_between(v, 0, r, color=GREEN, alpha=.35, label='rolling resistance'); b.fill_between(v, r, r + d, color=BLUE, alpha=.3, label='air drag')
+    b.plot(v, r + d, color=BLUE, lw=2.5)
+    for s in (50, 100, 130, 200):
+        w = s / 3.6; P = (147.15 + .39 * w * w) * w / 1e3; b.plot(s, P, 'o', color=RED); b.text(s - 4, P + 2, f'{P:.1f} kW', ha='right', fontsize=10)
+    b.set_xlim(0, 205); b.set_ylim(0, 82); b.set_xlabel('steady speed (km/h)'); b.set_ylabel('power (kW)'); b.set_title('A car at constant speed'); b.legend(fontsize=10, loc='upper left')
+    d_ = ax[2]; t = np.linspace(0, 40, 600); x = 2 * np.pi * .05 * t
+    d_.plot(t, 2 * np.sin(x) ** 2, color=RED, lw=2.5, label='instantaneous power'); d_.axhline(1, color=BLUE, lw=2, ls='--', label='average (1 kW)')
+    d_.plot(t, np.sin(x), color=GREY, lw=1.3, label='voltage (arb. units)'); d_.axhline(0, color=INK, lw=.8)
+    d_.set_xlim(0, 40); d_.set_ylim(-1.15, 2.9); d_.set_xlabel('time (ms)'); d_.set_ylabel('power (kW)'); d_.set_title('Resistor on a 50 Hz supply'); d_.legend(fontsize=9.5, loc='upper right', ncol=2)
+    plt.tight_layout()
+    save('H3023-1-power')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
