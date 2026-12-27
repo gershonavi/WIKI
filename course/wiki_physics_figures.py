@@ -64274,6 +64274,26 @@ def _h2027():
     plt.tight_layout()
     save('H2027-1-gravitational-constant')
 
+@fig('H2028-1-troposphere')
+def _h2028():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    z = [0, 11, 20, 32, 47, 50]; T = [15, -56.5, -56.5, -44.5, -2.5, -2.5]
+    a.plot(T, z, color=BLUE, lw=2.4); a.axhspan(0, 11, color=GREEN, alpha=.15); a.axhspan(11, 50, color='purple', alpha=.06)
+    a.text(8, 5, 'troposphere', ha='center', fontsize=11, color=GREEN); a.text(-22, 26, 'stratosphere:\nozone absorbs UV', fontsize=10.5, color='purple'); a.text(-3, 12, 'tropopause', fontsize=10, ha='center')
+    a.annotate('-6.5 C per km', xy=(-21, 5.5), xytext=(-62, 3), arrowprops=dict(arrowstyle='->'), fontsize=10); a.set_ylim(0, 50); a.set_xlabel('temperature (C)'); a.set_ylabel('altitude (km)'); a.set_title('Standard atmosphere: cooling, then warming')
+    b = ax[1]
+    h = np.linspace(0, 11, 200); p = (1 - .0065 * 1000 * h / 288.15) ** 5.2559; h2 = np.linspace(11, 25, 100); p2 = p[-1] * np.exp(-(h2 - 11) / 6.3416)
+    H = np.concatenate([h, h2]); P = np.concatenate([p, p2]); b.plot(100 * P, H, color=RED, lw=2.3, label='pressure (% of sea level)'); b.plot(100 * (1 - P), H, color=BLUE, lw=2.3, ls='--', label='mass below this height (%)')
+    b.axhline(11, color='0.6', ls=':'); b.plot([22.3, 77.7], [11, 11], 'o', color='k'); b.text(23, 11.5, '22%', fontsize=10); b.text(68, 11.5, '78%', fontsize=10); b.plot(31.0, 8.849, '^', color='0.3'); b.text(33, 8.2, 'Everest', fontsize=9.5)
+    b.set_ylim(0, 25); b.set_xlabel('percent'); b.set_ylabel('altitude (km)'); b.legend(fontsize=9.5, loc='upper center'); b.set_title('Most of the air is in the troposphere')
+    c = ax[2]
+    zb = 1.04; z = np.linspace(0, 6, 200)
+    c.plot(25 - 9.8 * z, z, color='0.6', ls=':', lw=1.6, label='if it stayed dry: 9.8 C/km'); c.plot(np.where(z < zb, 25 - 9.8 * z, np.nan), z, color=RED, lw=2.6); c.plot(np.where(z >= zb, 25 - 9.8 * zb - 5 * (z - zb), np.nan), z, color=BLUE, lw=2.6, label='saturated: about 5 C/km'); c.plot(25 - 6.5 * z, z, color=GREEN, lw=1.6, ls='--', label='average surroundings: 6.5 C/km')
+    c.axhspan(zb, 6, color=BLUE, alpha=.06); c.text(-33, 1.12, 'cloud base 1.04 km', fontsize=10); c.set_xlabel('temperature (C)'); c.set_ylabel('altitude (km)'); c.set_ylim(0, 6); c.set_xlim(-35, 27); c.legend(fontsize=9, loc='upper right'); c.set_title('A rising parcel of air')
+    plt.tight_layout()
+    save('H2028-1-troposphere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

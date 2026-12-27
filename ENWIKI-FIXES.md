@@ -6000,3 +6000,8 @@ Status: proposed, not yet edited.
 ## 1426. Gravitational constant
 - The table of recommended values gives the 1986 value as 6.67449(81) with 120 ppm; the CODATA 1986 adjustment gives 6.67259(85) x 10^-11 (128 ppm). To be checked against the published adjustment before editing.
 - Status: proposed, not yet edited.
+
+## 1427. Troposphere
+- The structure section says that the gas layers of the atmosphere are "less dense at the poles and denser at the equator" and derives the greater height of the tropical troposphere from this; warm tropical air is less dense, which is why the layer is deeper there.
+- The tropopause is described as an inversion layer in which temperature increases with altitude; it is the level where the lapse rate drops to about zero, and the increase occurs above it, in the stratosphere.
+- Status: proposed, not yet edited.
