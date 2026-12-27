@@ -62698,6 +62698,34 @@ def _h2010():
     plt.tight_layout()
     save('H2010-1-magnetohydrodynamics')
 
+@fig('L3441-1-connection')
+def _l3441():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    u, v = np.mgrid[0:2 * np.pi:40j, 0:np.pi:20j]
+    a.plot_wireframe(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color='0.85', lw=0.5)
+    t = np.linspace(0, np.pi / 2, 60); z = np.zeros_like(t)
+    a.plot(np.sin(t), z, np.cos(t), color='0.3', lw=2); a.plot(np.cos(t), np.sin(t), z, color='0.3', lw=2); a.plot(z, np.sin(t), np.cos(t), color='0.3', lw=2)
+    def arrow(p, d, c): a.quiver(*p, *(0.42 * np.array(d)), color=c, lw=2.2, arrow_length_ratio=0.3)
+    s = lambda x: np.array([np.sin(x), 0, np.cos(x)])
+    arrow((0, 0, 1), (1, 0, 0), GREEN)
+    for x in (np.pi / 6, np.pi / 3): arrow(s(x), (np.cos(x), 0, -np.sin(x)), BLUE)
+    for x in (0, np.pi / 4, np.pi / 2): arrow((np.cos(x), np.sin(x), 0), (0, 0, -1), BLUE)
+    for x in (np.pi / 3, np.pi / 6): arrow((0, np.sin(x), np.cos(x)), (0, np.cos(x), -np.sin(x)), BLUE)
+    arrow((0, 0, 1), (0, 1, 0), RED)
+    a.view_init(28, 38); a.set_axis_off(); a.set_box_aspect((1, 1, 1)); a.set_xlim(-0.8, 0.8); a.set_ylim(-0.8, 0.8); a.set_zlim(-0.7, 0.9)
+    a.set_title('Around an octant: green returns as red')
+    b = fig_.add_subplot(1, 3, 2)
+    lat = np.linspace(0, 90, 300); b.plot(lat, 360 * (1 - np.sin(np.radians(lat))), color=BLUE, lw=2)
+    b.plot(60, 48.23, 'o', color=RED); b.text(62, 55, '60 deg: 48.2 deg', fontsize=9, color=RED)
+    b.set_xlabel('latitude (deg)'); b.set_ylabel('net rotation after one loop (deg)'); b.set_title('Rotation = area of the polar cap')
+    c = fig_.add_subplot(1, 3, 3)
+    c.errorbar([0], [6601.8], yerr=[18.3], fmt='o', color=BLUE, capsize=6, ms=8, label='Gravity Probe B')
+    c.plot([1], [6603.9], 's', color=RED, ms=8, label='this calculation, 6604'); c.axhline(6603.9, color=RED, ls=':', lw=1)
+    c.set_xlim(-0.6, 1.6); c.set_ylim(6570, 6640); c.set_xticks([]); c.set_ylabel('geodetic precession (mas per year)'); c.set_title('Parallel transport in curved spacetime'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L3441-1-connection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

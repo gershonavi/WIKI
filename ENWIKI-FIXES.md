@@ -5750,3 +5750,7 @@ Status: proposed, not yet edited.
 ## 1366. Magnetohydrodynamics
 - The article says that a metre-sized volume of seawater has a magnetic diffusion time "measured in milliseconds". With conductivity of about 5 S/m, mu0*sigma*L^2 is about 6 microseconds.
 - Status: proposed, not yet edited.
+
+## 1367. Connection (mathematics)
+- No errors found.
+- Status: proposed, not yet edited.
