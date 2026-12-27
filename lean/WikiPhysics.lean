@@ -1178,3 +1178,4 @@ import WikiPhysics.VanDerWaalsEquation
 import WikiPhysics.Ultrasound
 import WikiPhysics.BondNumber
 import WikiPhysics.ChemicalVaporDeposition
+import WikiPhysics.PathIntegral
