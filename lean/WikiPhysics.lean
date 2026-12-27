@@ -1373,3 +1373,4 @@ import WikiPhysics.NuclearSpin
 import WikiPhysics.IdealSolution
 import WikiPhysics.BrillouinZone
 import WikiPhysics.ZeroPointEnergy
+import WikiPhysics.DynamicalSystemExamples
