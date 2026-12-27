@@ -1333,3 +1333,4 @@ import WikiPhysics.SpecificEnergy
 import WikiPhysics.NeutralCurrent
 import WikiPhysics.TemperatureInversion
 import WikiPhysics.PureState
+import WikiPhysics.ThomasPrecession
