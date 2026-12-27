@@ -1213,3 +1213,4 @@ import WikiPhysics.PrandtlNumber
 import WikiPhysics.Capacitance
 import WikiPhysics.PlanckSpacecraft
 import WikiPhysics.ScintillationCounter
+import WikiPhysics.LymanSeries
