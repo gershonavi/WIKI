@@ -1337,3 +1337,4 @@ import WikiPhysics.ThomasPrecession
 import WikiPhysics.Pyroelectricity
 import WikiPhysics.VonKlitzingConstant
 import WikiPhysics.AntiunitaryOperator
+import WikiPhysics.Dissipation
