@@ -52491,6 +52491,51 @@ def _l4012():
     plt.tight_layout()
     save('L4012-1-energy-band')
 
+@fig('L4013-1-penning-trap')
+def _l4013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: epitrochoid (exaggerated frequency ratio)
+    t = np.linspace(0, 2 * np.pi, 6000)
+    wm, wp = 1.0, 24.0; rm, rp = 1.0, 0.22
+    x = rm * np.cos(wm * t) + rp * np.cos(wp * t); y = rm * np.sin(wm * t) + rp * np.sin(wp * t)
+    ax[0].plot(x, y, color=BLUE, lw=1)
+    ax[0].plot(rm * np.cos(t), rm * np.sin(t), color=RED, lw=1.5, ls='--', label='magnetron circle (slow, large)')
+    ax[0].plot(0, 0, 'k+', ms=10)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.5, 1.5); ax[0].set_ylim(-1.5, 1.7)
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('y')
+    ax[0].set_title('Radial motion: fast cyclotron loops on a slow magnetron orbit'); ax[0].legend(fontsize=8, loc='upper center')
+    # panel 2: frequencies vs voltage, proton, 5 T, d = 5 mm
+    e, mp = 1.602176634e-19, 1.67262192595e-27
+    B, d = 5.0, 5e-3
+    wc = e * B / mp
+    U = np.logspace(-1, np.log10(29.9e3), 2000)
+    wz = np.sqrt(e * U / (mp * d**2)); s = np.sqrt(wc**2 / 4 - wz**2 / 2)
+    ax[1].loglog(U, (wc / 2 + s) / 2 / np.pi, color=RED, lw=2, label='modified cyclotron f+')
+    ax[1].loglog(U, wz / 2 / np.pi, color=GREEN, lw=2, label='axial f_z')
+    ax[1].loglog(U, (wc / 2 - s) / 2 / np.pi, color=BLUE, lw=2, label='magnetron f-')
+    ax[1].axhline(wc / 2 / np.pi, color='0.5', ls=':', lw=1); ax[1].text(0.15, wc / 2 / np.pi * 1.25, 'f_c = 76.2 MHz', fontsize=8)
+    ax[1].axvline(10, color='0.6', lw=0.8); ax[1].text(12, 3e2, 'U = 10 V:\nf_z = 985 kHz\nf- = 6.4 kHz', fontsize=8)
+    ax[1].text(2.5e3, 1e6, 'unstable\nbeyond\n29.9 kV', fontsize=8)
+    ax[1].set_xlabel('trap voltage U (V)'); ax[1].set_ylabel('frequency (Hz)')
+    ax[1].set_title('Proton, B = 5 T, d = 5 mm: the three eigenfrequencies'); ax[1].legend(fontsize=8, loc='lower left')
+    ax[1].set_ylim(1e2, 3e8)
+    # panel 3: QED series for the electron anomaly
+    x = 7.2973525643e-3 / np.pi
+    terms = [x / 2, -0.328478965579 * x**2, 1.181241456587 * x**3, -1.912245764926 * x**4]
+    meas = 0.00115965218059
+    partial = np.cumsum(terms)
+    diff = np.abs(partial - meas)
+    ax[2].semilogy([1, 2, 3, 4], diff, 'o-', color=RED, lw=2, ms=8, label='|QED series truncated at n loops - measured|')
+    ax[2].axhline(1.3e-13, color=GREEN, lw=1.5, ls='--', label='experimental uncertainty, 1.3e-13')
+    for n, dd in zip([1, 2, 3, 4], diff):
+        ax[2].text(n + 0.08, dd * 1.6, '%.1e' % dd, fontsize=8)
+    ax[2].set_xticks([1, 2, 3, 4]); ax[2].set_xlabel('number of QED loops included')
+    ax[2].set_ylabel('difference in a_e = (g - 2)/2')
+    ax[2].set_title('Electron g - 2 in a Penning trap tests QED'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(1e-14, 1e-4)
+    plt.tight_layout()
+    save('L4013-1-penning-trap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

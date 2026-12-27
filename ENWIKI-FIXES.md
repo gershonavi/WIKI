@@ -4619,3 +4619,8 @@ Status: proposed, not yet edited.
 ## 1120. Cosmic distance ladder
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1121. Penning trap
+- References [7] and [8] are identical (duplicate citation).
+- A wikilink in the applications section pointing "nucleus" to the article on hydrons (chemistry) is the wrong target; it should point to the atomic nucleus (or proton).
+- Status: proposed, not yet edited.
