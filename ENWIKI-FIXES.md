@@ -4888,3 +4888,7 @@ Status: proposed, not yet edited.
 - The article says that in January 2012 "the HFI exhausted its supply of liquid helium", while elsewhere it correctly says that the helium-3 of the dilution refrigerator was exhausted; the dilution cooler's helium-3 and helium-4 were stored as high-pressure gas, so "liquid helium" is inaccurate.
 - The infobox gives the final duration as "4 years, 5 months, 8 days", but launch (14 May 2009) to the last command (23 October 2013) is 4 years, 5 months and 9 days.
 - Status: proposed, not yet edited.
+
+## 1180. Electric dipole moment
+- No errors found.
+- Status: proposed, not yet edited.

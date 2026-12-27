@@ -55088,6 +55088,45 @@ def _l3300():
     plt.tight_layout()
     save('L3300-1-planck')
 
+@fig('L1014-1-electric-dipole')
+def _l1014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    Y, X = np.mgrid[-2:2:300j, -2:2:300j]
+    d = 0.3
+    def pot(x, y):
+        r1 = np.sqrt(x ** 2 + (y - d / 2) ** 2); r2 = np.sqrt(x ** 2 + (y + d / 2) ** 2)
+        return 1 / r1 - 1 / r2
+    V = pot(X, Y)
+    Ey, Ex = np.gradient(-V)
+    a.streamplot(X, Y, Ex, Ey, color='gray', density=1.3, linewidth=0.7, arrowsize=0.7)
+    lv = np.array([-3, -1, -0.3, -0.1, 0.1, 0.3, 1, 3])
+    a.contour(X, Y, V, levels=lv, colors=[BLUE] * 4 + [RED] * 4, linewidths=1)
+    a.plot(0, d / 2, 'o', color=RED, ms=9); a.plot(0, -d / 2, 'o', color=BLUE, ms=9)
+    a.annotate('', xy=(0.6, 0.35), xytext=(0.6, -0.35), arrowprops=dict(arrowstyle='->', lw=2, color=GREEN))
+    a.text(0.68, 0, 'p', color=GREEN, fontsize=12)
+    a.set_aspect('equal'); a.set_xlim(-2, 2); a.set_ylim(-2, 2); a.set_xticks([]); a.set_yticks([])
+    a.set_title('Field lines (gray) and equipotentials of a dipole')
+    b = ax[1]
+    r = np.logspace(-0.3, 1.5, 200)
+    exact = 1 / (r - 0.5) - 1 / (r + 0.5)
+    b.loglog(r, exact, color='k', lw=2, label='two charges +-q, d = 1, on the axis')
+    b.loglog(r, 1 / r ** 2, color=BLUE, ls='--', lw=1.5, label='dipole approximation p / r^2')
+    b.loglog(r, 1 / r, color=RED, ls=':', lw=1.5, label='single charge q / r (for comparison)')
+    b.set_xlabel('distance r / d'); b.set_ylabel('potential (units of q / (4 pi eps0 d))')
+    b.set_title('Dipole potential falls off as 1/r^2'); b.legend(fontsize=8)
+    c = ax[2]
+    x = np.linspace(0.001, 10, 400)
+    L = 1 / np.tanh(x) - 1 / x
+    c.plot(x, L, color=BLUE, lw=2, label='Langevin: <cos theta> = coth x - 1/x')
+    c.plot(x, x / 3, color=RED, ls='--', lw=1.5, label='weak field: x / 3')
+    c.axhline(1, color='gray', ls=':')
+    c.text(4.5, 0.2, 'x = pE / kT\nwater in 1 MV/m at 300 K: x = 0.0015', fontsize=8, bbox=dict(fc='white', ec='gray'))
+    c.set_ylim(0, 1.1); c.set_xlabel('x = p E / (k T)'); c.set_ylabel('mean alignment <cos theta>')
+    c.set_title('Orientation of polar molecules in a field'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1014-1-electric-dipole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
