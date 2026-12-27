@@ -4741,3 +4741,11 @@ Status: proposed, not yet edited.
 - Section "Laue method": the text names the "Greninger chart", but the supporting reference gives the author as "Greilinger AB (1935)"; the author of "A back-reflection Laue method for determining crystal orientation" (Zeitschrift für Kristallographie, 1935) is A. B. Greninger, so the reference should read "Greninger AB".
 - Section "History": Walter Friedrich and Paul Knipping are called "two technicians"; Friedrich was a physicist with a doctorate (Sommerfeld's assistant) and Knipping a doctoral student of Röntgen, so "two technicians" misdescribes them ("two assistants" or "two physicists" would be accurate).
 - Status: proposed, not yet edited.
+
+## 1149. Global Positioning System
+- The date on which Selective Availability was turned off is given as May 1, 2000 in one place and May 2, 2000 in another; the two should agree.
+- The lead says civilian use was made available "as of 1988", while the History section says President Reagan's directive after the KAL 007 shootdown in 1983 opened GPS to civilian use; the lead should match the body.
+- The article says the system was "fully developed in 1995", next to initial operational capability in December 1993 and full operational capability in April 1995; it should name the milestone (full operational capability) instead of "fully developed".
+- The infobox accuracy range (30–500 cm) does not match the body, which gives about 2 cm for high-end survey receivers and about 5 m for legacy civil receivers.
+- The OCX section is internally inconsistent: it says the program was canceled in April 2026, but also that Blocks I and II were accepted on July 1, 2025 and that the system "will enter service in December 2025".
+- Status: proposed, not yet edited.

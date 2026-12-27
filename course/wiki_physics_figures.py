@@ -53754,6 +53754,53 @@ def _l5106():
     plt.tight_layout()
     save('L5106-1-x-ray-diffraction')
 
+@fig('L3200-1-gps')
+def _l3200():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    S = [(1, 12), (13, 7), (-7, 8), (9, 17)]
+    rho = [12, 15, 12, 19]
+    b = 2
+    t = np.linspace(0, 2 * np.pi, 400)
+    cols = [BLUE, RED, GREEN, 'purple']
+    for (sx, sy), r, cl in zip(S, rho, cols):
+        a.plot(sx + r * np.cos(t), sy + r * np.sin(t), color=cl, lw=1, ls=':')
+        a.plot(sx + (r - b) * np.cos(t), sy + (r - b) * np.sin(t), color=cl, lw=1.8)
+        a.plot(sx, sy, 's', color=cl, ms=7)
+        a.text(sx + 0.6, sy + 0.6, 'S (%d,%d)' % (sx, sy), fontsize=8, color=cl)
+    a.plot(1, 2, 'k*', ms=14)
+    a.text(1.8, 0.4, 'receiver (1, 2)', fontsize=9)
+    a.set_xlim(-22, 30); a.set_ylim(-14, 32); a.set_aspect('equal')
+    a.set_title('Toy fix: dotted = raw pseudoranges,\nsolid = after removing clock bias b = 2')
+    a.set_xlabel('x (1000 km)'); a.set_ylabel('y (1000 km)')
+    c = ax[1]
+    GM = 3.986004418e14; cc = 299792458.0; R = 6.371e6
+    r = np.linspace(R, 5e7, 500)
+    sr = -GM / (2 * r * cc ** 2) * 86400e6
+    gr = GM / cc ** 2 * (1 / R - 1 / r) * 86400e6
+    c.plot(r / 1e3, gr, color=RED, lw=2, label='gravity (GR): clock runs faster')
+    c.plot(r / 1e3, sr, color=BLUE, lw=2, label='orbital speed (SR): clock runs slower')
+    c.plot(r / 1e3, gr + sr, color='k', lw=2.4, label='net')
+    c.axhline(0, color='gray', lw=0.8)
+    ag = 26561.75e3
+    n = GM / cc ** 2 * (1 / R - 1 / ag) * 86400e6 - GM / (2 * ag * cc ** 2) * 86400e6
+    c.plot(ag / 1e3, n, 'ko'); c.text(ag / 1e3 + 600, n - 6, 'GPS: +38.5 us/day', fontsize=9)
+    c.plot(1.5 * R / 1e3, 0, 'o', color=GREEN); c.text(1.5 * R / 1e3 + 600, 2, 'r = 1.5 R: no net shift', fontsize=8, color=GREEN)
+    c.set_xlabel('orbit radius r (km)'); c.set_ylabel('clock rate vs ground (us/day)')
+    c.set_title('Relativistic clock rates in circular orbit'); c.legend(fontsize=8, loc='center right')
+    d = ax[2]
+    f = np.linspace(0.8e9, 2.0e9, 400)
+    for tec, ls in [(1e17, '--'), (5e17, '-'), (1e18, ':')]:
+        d.plot(f / 1e6, 40.3 * tec / f ** 2, color='k', ls=ls, lw=1.6, label='TEC = %g /m^2' % tec)
+    for name, fr, cl in [('L5', 1176.45e6, GREEN), ('L2', 1227.60e6, BLUE), ('L1', 1575.42e6, RED)]:
+        d.axvline(fr / 1e6, color=cl, lw=1.2)
+        d.text(fr / 1e6 + (-45 if name == 'L5' else 8), 26, name, color=cl, fontsize=10)
+        d.plot(fr / 1e6, 40.3 * 5e17 / fr ** 2, 'o', color=cl)
+    d.set_xlabel('carrier frequency (MHz)'); d.set_ylabel('ionospheric range delay (m)')
+    d.set_title('Ionospheric delay 40.3 TEC / f^2'); d.legend(fontsize=8); d.set_ylim(0, 30)
+    plt.tight_layout()
+    save('L3200-1-gps')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
