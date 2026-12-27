@@ -4916,3 +4916,8 @@ Status: proposed, not yet edited.
 ## 1185. American Physical Society
 - The article gives the number of units inconsistently: it states that the society has 47 units (divisions, forums, topical groups and sections) and elsewhere speaks of "nearly fifty" units; one figure, with its date, should be used throughout.
 - Status: proposed, not yet edited.
+
+## 1186. Lyman series
+- Section "Explanation and derivation": the statement that the inverse of the Rydberg constant equals the Lyman limit holds only for the infinite-mass constant R∞ in an idealised atom; 1/R∞ = 91.127 nm, whereas the hydrogen Lyman limit (91.1753 nm in the article's own table) corresponds to 1/R_H with the reduced-mass constant R_H = R∞/(1 + mₑ/m_p). The text should say R_H.
+- Section "History": it says that Bohr's model explained the hydrogen lines "in 1914"; Bohr published the model in 1913 (Philosophical Magazine 26, 1), and Lyman's 1914 measurements confirmed the predicted series.
+- Status: proposed, not yet edited.

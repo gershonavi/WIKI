@@ -55385,6 +55385,44 @@ def _l1100():
     plt.tight_layout()
     save('L1100-1-aps')
 
+@fig('L2106-1-lyman')
+def _l2106():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = lambda n: -13.598 / n ** 2
+    for n in range(1, 8):
+        a.hlines(E(n), 0, 10, color='k', lw=1)
+        if n <= 4:
+            a.text(10.2, E(n), 'n = %d' % n, va='center', fontsize=8)
+    a.hlines(0, 0, 10, color='gray', ls='--'); a.text(10.2, 0.3, 'ionisation', fontsize=8)
+    for i, n in enumerate(range(2, 8)):
+        x = 1 + 1.3 * i
+        a.annotate('', xy=(x, E(1)), xytext=(x, E(n)), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    a.annotate('', xy=(9.2, E(1)), xytext=(9.2, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a.text(1, -11.5, 'Ly-alpha\n10.20 eV', fontsize=8, color=BLUE)
+    a.text(8.2, -6.5, 'limit\n13.60 eV', fontsize=8, color=RED)
+    a.set_xlim(0, 12); a.set_xticks([]); a.set_ylabel('energy (eV)')
+    a.set_title('Hydrogen levels: transitions to n = 1')
+    a = ax[1]
+    RH = 10967758.34
+    lam = [1e9 / (RH * (1 - 1 / n ** 2)) for n in range(2, 40)]
+    a.vlines(lam, 0, 1, color=BLUE, lw=1.2)
+    a.axvline(1e9 / RH, color=RED, ls='--', label='series limit 91.18 nm')
+    for n, l in zip(range(2, 5), lam[:3]):
+        a.text(l, 1.03, ['alpha', 'beta', 'gamma'][n - 2], ha='center', fontsize=9)
+    a.set_xlim(88, 125); a.set_ylim(0, 1.15); a.set_yticks([])
+    a.set_xlabel('vacuum wavelength (nm)'); a.set_title('Lyman lines crowd towards the limit'); a.legend(fontsize=8, loc='center right')
+    a = ax[2]
+    z = np.linspace(0, 8, 300)
+    a.plot(z, 121.567 * (1 + z), color=BLUE, lw=2, label='Lyman-alpha, observed')
+    a.plot(z, 91.1753 * (1 + z), color=RED, lw=2, ls='--', label='Lyman limit, observed')
+    a.axhspan(320, 1000, color=GREEN, alpha=0.15, label='ground-based optical window')
+    a.plot([3], [486.3], 'o', color=BLUE); a.plot([3], [364.7], 'o', color=RED)
+    a.set_xlabel('redshift z'); a.set_ylabel('observed wavelength (nm)')
+    a.set_title('Redshift brings Lyman lines into view'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2106-1-lyman')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
