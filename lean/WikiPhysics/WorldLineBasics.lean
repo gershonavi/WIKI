@@ -14,6 +14,8 @@ Units c = 1.
 * `proper_time_gain`: the integral ∫₀ᵀ (g h − h'²/2) dt for h = g t(T − t)/2 is g²T³/24; its value for T = 2 s.
 
 No experimental axiom: the statements are kinematic identities.
+* `rapidity_hyperbola`: x = L cosh η, ct = L sinh η satisfy x² − (ct)² = L²; `rapidity_dt`: d/dτ[(c/g) sinh(gτ/c)] = cosh(gτ/c).
+* `twin_signals`: at 0.6c the Doppler factor squared is 4 and both counts agree; `throw_split`: the two integrals of the thrown ball.
 -/
 
 namespace WikiPhysics.WorldLineBasics
@@ -66,6 +68,23 @@ theorem proper_time_gain (g T : ℝ) :
 
 theorem gain_value : (3.5e-16 : ℝ) < 9.81 ^ 2 * 2 ^ 3 / 24 / 299792458 ^ 2 ∧
     (9.81 : ℝ) ^ 2 * 2 ^ 3 / 24 / 299792458 ^ 2 < 3.6e-16 := by constructor <;> norm_num
+
+theorem rapidity_hyperbola (L η : ℝ) : (L * Real.cosh η) ^ 2 - (L * Real.sinh η) ^ 2 = L ^ 2 := by
+  have h := Real.cosh_sq_sub_sinh_sq η
+  linear_combination L ^ 2 * h
+
+theorem rapidity_dt (k τ : ℝ) (hk : k ≠ 0) :
+    HasDerivAt (fun s => 1 / k * Real.sinh (k * s)) (Real.cosh (k * τ)) τ := by
+  have h1 : HasDerivAt (fun s : ℝ => k * s) k τ := by
+    simpa using (hasDerivAt_id τ).const_mul k
+  have h2 := ((Real.hasDerivAt_sinh (k * τ)).comp τ h1).const_mul (1 / k)
+  convert h2 using 1
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem twin_signals : ((1 : ℝ) + 0.6) / (1 - 0.6) = 2 ^ 2 ∧ (4 : ℝ) / 2 + 4 * 2 = 10 ∧ (8 : ℝ) / 2 + 2 * 2 = 8 := by
+  refine ⟨by norm_num, by norm_num, by norm_num⟩
+
+theorem throw_split (g T : ℝ) : g ^ 2 * T ^ 3 / 12 - g ^ 2 * T ^ 3 / 24 = g ^ 2 * T ^ 3 / 24 := by ring
 
 end
 
