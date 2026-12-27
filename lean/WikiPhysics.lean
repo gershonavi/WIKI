@@ -1429,3 +1429,4 @@ import WikiPhysics.UniqueFactorizationExamples
 import WikiPhysics.Steradian
 import WikiPhysics.IntensityPhysicsBasics
 import WikiPhysics.DeSitterUniverse
+import WikiPhysics.SoundIntensity
