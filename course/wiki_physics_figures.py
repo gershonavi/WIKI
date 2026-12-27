@@ -64711,6 +64711,31 @@ def _l2320():
     plt.tight_layout()
     save('L2320-1-entropy-production')
 
+@fig('H2032-1-valence-band')
+def _h2032():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    def bx(x, y0, y1, full, col): 
+        a.add_patch(plt.Rectangle((x, y0), 1.1, y1 - y0, fc='w', ec=col, lw=1.8)); a.add_patch(plt.Rectangle((x, y0), 1.1, full, fc=col, alpha=.55, ec='none'))
+    bx(0, 0, 3.4, 1.7, BLUE); a.text(.55, -.5, 'metal\n(copper)', ha='center', va='top', fontsize=10.5); a.text(.55, .8, 'half full:\nconducts', ha='center', va='center', fontsize=10)
+    for x, g, s in [(1.9, .75, 'semiconductor\n(silicon, 1.12 eV)'), (3.8, 2.6, 'insulator\n(diamond, 5.5 eV)')]:
+        bx(x, 0, 1.7, 1.7, BLUE); bx(x, 1.7 + g, 1.7 + g + 1.3, 0, RED); a.text(x + .55, .85, 'valence\nband: full', ha='center', va='center', fontsize=10); a.text(x + .55, 1.7 + g + .65, 'conduction\nband: empty', ha='center', va='center', fontsize=10)
+        a.annotate('', xy=(x + .55, 1.7 + g), xytext=(x + .55, 1.7), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.6)); a.text(x + .65, 1.7 + g / 2, 'gap', color=GREEN, fontsize=10, va='center'); a.text(x + .55, -.5, s, ha='center', va='top', fontsize=10.5)
+    a.set_xlim(-.2, 5.1); a.set_ylim(-1.5, 5.8); a.axis('off'); a.set_title('Why some solids conduct')
+    b = ax[1]
+    k = np.linspace(-1, 1, 300)
+    b.plot(k, 1.42 + 2.6 * k ** 2 / (1 + .9 * np.abs(k)), color=RED, lw=2.4, label='conduction band'); b.plot(k, -.55 * k ** 2, color=BLUE, lw=2.4, label='heavy holes'); b.plot(k, -2.2 * k ** 2 / (1 + .7 * k ** 2), color=GREEN, lw=2.2, label='light holes'); b.plot(k, -.34 - 1.3 * k ** 2, color='0.5', lw=2, label='split-off band')
+    b.annotate('', xy=(0, 1.42), xytext=(0, 0), arrowprops=dict(arrowstyle='<->', color='k')); b.text(.04, .7, 'gap 1.42 eV\n(GaAs)', fontsize=10); b.plot(.32, -.056, 'o', color='w', mec=BLUE, ms=11, mew=2); b.text(.36, .1, 'hole', color=BLUE, fontsize=10)
+    b.set_ylim(-1.9, 3.1); b.set_xlabel('wave number k (arbitrary units)'); b.set_ylabel('energy (eV)'); b.legend(fontsize=9, loc='upper center', ncol=2); b.set_title('The top of the valence band (schematic)')
+    c = ax[2]
+    T = np.linspace(200, 600, 200); kB = 8.617333e-5
+    for s, Eg, me, mh, col in [('Ge, 0.66 eV', .66, .55, .37, GREEN), ('Si, 1.12 eV', 1.12, 1.08, .81, BLUE), ('GaAs, 1.42 eV', 1.42, .067, .47, RED)]:
+        n = 2.509e19 * (me * mh) ** .75 * (T / 300) ** 1.5 * np.exp(-Eg / 2 / kB / T); c.semilogy(T, n, color=col, lw=2.2, label=s)
+    c.plot(300, 8.9e9, 'o', color='k'); c.text(308, 2.0e9, 'Si, 300 K: 9e9', fontsize=10); c.axvline(300, color='0.7', ls=':'); c.set_ylim(1e0, 1e18)
+    c.set_xlabel('temperature (K)'); c.set_ylabel('holes per cm^3 in the pure crystal'); c.legend(fontsize=9.5, loc='lower right'); c.set_title('Heat opens the valence band')
+    plt.tight_layout()
+    save('H2032-1-valence-band')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
