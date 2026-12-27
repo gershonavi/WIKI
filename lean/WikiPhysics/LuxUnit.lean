@@ -10,6 +10,9 @@ import Mathlib
 * `sunlight_within_error_bar`: 1000 W/m² at a luminous efficacy of sunlight (axiom: 100 ± 10 lm/W, OUR bar) is
   between 90 000 and 110 000 lx.
 * `foot_candle`, `room`, `museum`, `paper`: the remaining numbers.
+* `tilted`: a beam spread over a·b/cos θ gives E₀·cos θ; `cube_law`: I/r²·(h/r) = I·h/r³.
+* `uniform_ceiling`: 2πL∫₀^{π/2} sin θ cos θ dθ = πL.
+* `street_lamp`, `photons`, `exposure`: the added worked examples.
 -/
 
 namespace WikiPhysics.LuxUnit
@@ -63,6 +66,28 @@ theorem paper : (127 : ℝ) < 0.8 * 500 / Real.pi ∧ 0.8 * 500 / Real.pi < 128 
   constructor
   · rw [lt_div_iff₀ Real.pi_pos]; nlinarith
   · rw [div_lt_iff₀ Real.pi_pos]; nlinarith
+
+theorem tilted (Φ a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) : Φ / (a * b / c) = Φ / (a * b) * c := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem cube_law (I h r : ℝ) (hr : r ≠ 0) : I / r ^ 2 * (h / r) = I * h / r ^ 3 := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem uniform_ceiling (L : ℝ) :
+    2 * Real.pi * L * (∫ θ in (0 : ℝ)..(Real.pi / 2), Real.sin θ * Real.cos θ) = Real.pi * L := by
+  have h : (∫ θ in (0 : ℝ)..(Real.pi / 2), Real.sin θ * Real.cos θ) = 1 / 2 := by
+    rw [integral_sin_mul_cos₁, Real.sin_pi_div_two, Real.sin_zero]; norm_num
+  rw [h]; ring
+
+theorem street_lamp : (5000 : ℝ) / 8 ^ 2 = 78.125 ∧ (8 : ℝ) ^ 2 + 12 ^ 2 = 208 ∧
+    (13.3 : ℝ) ^ 2 < (5000 * 8) ^ 2 / 208 ^ 3 ∧ ((5000 : ℝ) * 8) ^ 2 / 208 ^ 3 < 13.4 ^ 2 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem photons : (4.08e15 : ℝ) < 1 / 683 / (6.62607015e-34 * 299792458 / 555e-9) ∧
+    (1 : ℝ) / 683 / (6.62607015e-34 * 299792458 / 555e-9) < 4.1e15 := by
+  constructor <;> norm_num
+
+theorem exposure : (250 : ℝ) * 16 ^ 2 / (0.01 * 100) = 64000 := by norm_num
 
 end
 
