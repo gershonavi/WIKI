@@ -65401,6 +65401,29 @@ def _h1022():
     plt.tight_layout()
     save('H1022-1-chip-seq')
 
+@fig('L2326-1-composite-particle')
+def _l2326():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.logspace(-15.4, -9, 100); hc = 197.327e6 * 1e-15
+    ax[0].loglog(r[r > 3e-12], (hc / r[r > 3e-12]) ** 2 / (2 * 511e3), color=BLUE, lw=1.8, ls='--', label='estimate, electron inside')
+    ax[0].loglog(r[r < 3e-13], (hc / r[r < 3e-13]) ** 2 / (2 * 939e6), color=RED, lw=1.8, ls='--', label='estimate, nucleon inside')
+    for x, y, s, fx, fy, ha in [(0.74e-10, 0.52, 'H2 molecule (vibration)', 0.6, 0.5, 'right'), (0.53e-10, 10.2, 'hydrogen atom', 0.5, 1.2, 'right'), (4e-15, 0.85e6, 'iron nucleus', 1.8, 0.6, 'left'), (1.7e-15, 20e6, 'helium nucleus', 1.8, 0.9, 'left'), (0.84e-15, 294e6, 'proton', 1.8, 0.9, 'left')]:
+        ax[0].plot(x, y, 'ko', ms=7); ax[0].text(x * fx, y * fy, s, fontsize=10, ha=ha, va='center')
+    ax[0].set_ylim(0.1, 1e10); ax[0].set_xlim(4e-16, 1e-9); ax[0].set_xlabel('size (m)'); ax[0].set_ylabel('first excitation energy (eV)'); ax[0].set_title('Smaller means harder to excite'); ax[0].legend(fontsize=9)
+    q = np.linspace(0, 5, 200)
+    ax[1].axhline(1, color=RED, lw=2.5, label='point particle (electron)')
+    ax[1].plot(q, (1 + (q * 0.197327) ** 2 / 0.71) ** -2, color=BLUE, lw=2.5, label='proton (dipole fit)')
+    qq = np.linspace(0, 2.6, 50); ax[1].plot(qq, 1 - qq ** 2 * 0.841 ** 2 / 6, color='gray', ls=':', lw=2, label='1 - q$^2$ r$^2$ / 6, r = 0.84 fm')
+    ax[1].plot(1, 1 - 0.841 ** 2 / 6, 'ko', ms=6); ax[1].text(1.12, 0.89, '0.88', fontsize=11)
+    ax[1].set_ylim(0, 1.3); ax[1].set_xlabel('momentum transfer q (1/fm)'); ax[1].set_ylabel('form factor F(q)'); ax[1].set_title('Seeing the size of the proton'); ax[1].legend(fontsize=9)
+    nm = ['H2 molecule', 'hydrogen atom', 'deuteron', 'helium-4', 'iron-56', 'proton']; v = [2.4e-9, 1.45e-8, 1.185e-3, 7.53e-3, 9.36e-3, 0.99]
+    ax[2].barh(range(6), v, left=1e-10, color=[GREEN, GREEN, BLUE, BLUE, BLUE, RED], height=0.6); ax[2].set_xscale('log'); ax[2].invert_yaxis()
+    ax[2].set_yticks(range(6)); ax[2].set_yticklabels(nm); ax[2].set_xlim(1e-10, 60)
+    for i, s in enumerate(['2.4e-9', '1.4e-8', '0.12%', '0.75%', '0.94%', '99%']): ax[2].text(v[i] * 1.6, i, s, va='center', fontsize=10)
+    ax[2].set_xlabel('energy of binding and motion / mass'); ax[2].set_title('How much of the mass is energy')
+    plt.tight_layout()
+    save('L2326-1-composite-particle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
