@@ -52444,6 +52444,53 @@ def _l5024():
     plt.tight_layout()
     save('L5024-1-cosmic-distance-ladder')
 
+@fig('L4012-1-energy-band')
+def _l4012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(-np.pi, np.pi, 400)
+    ax[0].plot(k / np.pi, -2 * np.cos(k), color=INK, lw=1.5, label='infinite chain: E = e0 - 2t cos(ka)')
+    for N, col, ms in [(6, RED, 9), (20, BLUE, 5)]:
+        m = np.arange(-N // 2 + 1, N // 2 + 1)
+        kk = 2 * np.pi * m / N
+        ax[0].plot(kk / np.pi, -2 * np.cos(kk), 'o', color=col, ms=ms, label='ring of N = %d atoms' % N)
+    ax[0].axhline(2, color='0.6', ls=':', lw=0.8); ax[0].axhline(-2, color='0.6', ls=':', lw=0.8)
+    ax[0].text(-0.95, 1.6, 'bandwidth 4t', fontsize=8)
+    ax[0].set_xlabel('k a / pi (first Brillouin zone)'); ax[0].set_ylabel('(E - e0) / t')
+    ax[0].set_title('Tight binding: N levels fill a band'); ax[0].legend(fontsize=8, loc='upper center')
+    ax[0].set_ylim(-2.5, 3.2)
+    # Kronig-Penney (delta limit), P = 3 pi / 2
+    P = 1.5 * np.pi
+    q = np.linspace(1e-4, 4 * np.pi, 4000)      # q = alpha a
+    f = np.cos(q) + P * np.sin(q) / q
+    E = q**2 / np.pi**2                         # in units of E1 = (hbar pi / a)^2 / 2m
+    ok = np.abs(f) <= 1
+    ka = np.where(ok, np.arccos(np.clip(f, -1, 1)), np.nan)
+    ax[1].plot(ka / np.pi, E, color=RED, lw=2, label='Kronig-Penney, P = 3 pi / 2')
+    ax[1].plot(-ka / np.pi, E, color=RED, lw=2)
+    kf = np.linspace(-1, 1, 200)
+    for n in [-2, -1, 1, 2]:
+        ax[1].plot(kf, (kf + 2 * n)**2, color='0.6', lw=0.8, ls='--')
+    ax[1].plot(kf, kf**2, color='0.6', lw=0.8, ls='--', label='free electron, folded into the zone')
+    edges = np.where(np.diff(ok.astype(int)) != 0)[0]
+    for i in edges:
+        ax[1].axhline(E[i], color='0.85', lw=0.6)
+    ax[1].set_xlabel('k a / pi'); ax[1].set_ylabel('E / E1,   E1 = (hbar pi / a)^2 / 2m')
+    ax[1].set_title('Periodic potential opens gaps at the zone edge'); ax[1].legend(fontsize=8, loc='upper center')
+    ax[1].set_ylim(0, 16.5); ax[1].set_xlim(-1, 1)
+    # DOS
+    e = np.linspace(-1.999, 1.999, 800)
+    ax[2].plot(e, 1 / (np.pi * np.sqrt(4 - e**2)), color=BLUE, lw=2, label='1D tight binding (per site, per spin)')
+    ef = 0.0
+    ax[2].fill_between(e[e < ef], 0, 1 / (np.pi * np.sqrt(4 - e[e < ef]**2)), color=BLUE, alpha=0.25,
+                       label='half filled: a metal')
+    ax[2].axvline(-2, color='0.6', ls=':'); ax[2].axvline(2, color='0.6', ls=':')
+    ax[2].text(-1.95, 1.05, 'van Hove\nsingularity', fontsize=8); ax[2].text(1.3, 1.05, 'van Hove\nsingularity', fontsize=8)
+    ax[2].set_xlabel('(E - e0) / t'); ax[2].set_ylabel('density of states g(E) t')
+    ax[2].set_title('Density of states of one band'); ax[2].legend(fontsize=8, loc='upper center')
+    ax[2].set_ylim(0, 1.3)
+    plt.tight_layout()
+    save('L4012-1-energy-band')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
