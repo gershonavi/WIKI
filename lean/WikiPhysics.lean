@@ -1486,3 +1486,4 @@ import WikiPhysics.SnellsLaw
 import WikiPhysics.PhotonEnergy
 import WikiPhysics.BohmCriterion
 import WikiPhysics.SelfEnergy
+import WikiPhysics.ChIPSeq
