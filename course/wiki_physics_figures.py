@@ -57899,6 +57899,60 @@ def _l4407():
     plt.tight_layout()
     save('L4407-1-landau-damping')
 
+@fig('L4408-1-langmuir-probe')
+def _l4408():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Te = 3.0
+    Iis = 0.1      # mA
+    Ies = 17.6     # mA
+    Vp = 0.0
+    Vf = Vp + Te * np.log(Iis / Ies)
+    V = np.linspace(-40, 8, 1500)
+    Ie = np.where(V < Vp, Ies * np.exp((V - Vp) / Te), Ies * (1 + 0.01 * (V - Vp)))
+    I = Ie - Iis
+    a = ax[0]
+    a.plot(V, I, color=BLUE)
+    a.axhline(0, color='gray', lw=0.6)
+    a.axvline(Vp, color='gray', lw=0.6, ls='--')
+    a.plot([Vf], [0], 'o', color=RED)
+    a.annotate('floating potential\nVf - Vp = %.1f V' % Vf, (Vf, 0), xytext=(-36, 3.5), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    a.text(0.5, 12, 'plasma potential', fontsize=8)
+    a.text(0.5, 18.5, 'electron saturation', fontsize=8)
+    a.set_ylim(-2, 20)
+    a.set_xlabel('probe voltage relative to plasma potential (V)'); a.set_ylabel('probe current (mA)')
+    a.set_title('Argon, n = 3.8e17 m^-3, Te = 3 eV, A = 1 mm^2')
+    ins = a.inset_axes([0.1, 0.55, 0.36, 0.28])
+    m = V < -10
+    ins.plot(V[m], I[m] * 1000, color=BLUE)
+    ins.axhline(-100, color=RED, ls=':', lw=1)
+    ins.set_title('ion saturation: -0.1 mA', fontsize=7)
+    ins.tick_params(labelsize=6)
+    ins.set_ylabel('uA', fontsize=6)
+    b = ax[1]
+    m = V < Vp - 0.01
+    b.semilogy(V[m], Ie[m], color=BLUE, label='electron current I + I_is')
+    b.semilogy(V[m], Ies * np.exp((V[m] - Vp) / Te), color=RED, ls=':', lw=1, label='slope 1 / Te')
+    for v0 in [-12, -9]:
+        b.plot([v0], [Ies * np.exp(v0 / Te)], 'o', color='k', ms=4)
+    b.annotate('3 V: current x e', (-10.5, Ies * np.exp(-10.5 / Te)), xytext=(-30, 1), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    b.set_xlim(-40, 0)
+    b.set_xlabel('probe voltage relative to plasma potential (V)'); b.set_ylabel('electron current (mA)')
+    b.set_title('Transition region: temperature from the slope')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    Vd = np.linspace(-30, 30, 500)
+    c.plot(Vd, Iis * np.tanh(Vd / (2 * Te)) * 1000, color=BLUE, label='I = I_is tanh(eV / 2kTe)')
+    c.plot(Vd, Iis / (2 * Te) * Vd * 1000, color=RED, ls='--', label='slope at 0: 16.7 uA/V')
+    c.axhline(100, color='gray', ls=':', lw=0.8); c.axhline(-100, color='gray', ls=':', lw=0.8)
+    c.set_ylim(-150, 150)
+    c.set_xlabel('voltage between the two tips (V)'); c.set_ylabel('current (uA)')
+    c.set_title('Double probe')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L4408-1-langmuir-probe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

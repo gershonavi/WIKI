@@ -5141,3 +5141,8 @@ Status: proposed, not yet edited.
 ## 1233. Landau damping
 - The lead describes Landau damping of "an electromagnetic wave", while the whole treatment (and the Malmberg-Wharton experiment it cites) concerns electrostatic (Langmuir) waves in a plasma; "electrostatic" or "plasma wave" would be more accurate.
 - Status: proposed, not yet edited.
+
+## 1234. Langmuir probe
+- The name of the second-derivative method is spelled "Druyvestein" in the body and "Druyvesteyn" in the references; the standard spelling is Druyvesteyn.
+- Leftover template text (a "CS1 maint" fragment and a "[clarification needed]" on "a meander") appears in the body.
+- Status: proposed, not yet edited.
