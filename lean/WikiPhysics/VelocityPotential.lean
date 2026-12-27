@@ -35,6 +35,8 @@ namespace WikiPhysics.VelocityPotential
 
 open Real
 
+noncomputable section
+
 /-! ## Corner flow -/
 
 theorem corner_dx (x y : ℝ) : HasDerivAt (fun s => s * y) y x := by
@@ -57,9 +59,7 @@ theorem cylinder_dr (U a θ r : ℝ) (hr : r ≠ 0) :
       (U * (1 - a ^ 2 / r ^ 2) * Real.cos θ) r := by
   have h1 := ((hasDerivAt_id r).add ((hasDerivAt_inv hr).const_mul (a ^ 2))).const_mul U
   have h2 := h1.mul_const (Real.cos θ)
-  convert h2 using 1
-  · funext s; simp [div_eq_mul_inv]
-  · field_simp
+  convert h2 using 1 <;> first | (funext s; simp [div_eq_mul_inv]) | (field_simp; ring) | field_simp
 
 /-- no flow through the wall `r = a` -/
 theorem cylinder_wall (U a θ : ℝ) (ha : a ≠ 0) : U * (1 - a ^ 2 / a ^ 2) * Real.cos θ = 0 := by
@@ -172,5 +172,7 @@ theorem shallow_speed : 4.42 < Real.sqrt (9.81 * 2) ∧ Real.sqrt (9.81 * 2) < 4
   have u : Real.sqrt (9.81 * 2) < Real.sqrt ((4.44 : ℝ) ^ 2) := Real.sqrt_lt_sqrt (by positivity) (by norm_num)
   rw [Real.sqrt_sq (by norm_num)] at l u
   exact ⟨l, u⟩
+
+end
 
 end WikiPhysics.VelocityPotential
