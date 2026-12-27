@@ -110,7 +110,7 @@ $`\mathrm{FACTOR}=\{\langle N,k\rangle:\ \text{N has a divisor } d,\ 1<d\le k\}`
 
 </div>
 
-**הוכחה.** *אם יש מערכת כזאת:* $`V`$ עם $`|\pi|\le q(|F|)`$ היא בדיוק מוודא NP ל-UNSAT, כלומר $`\mathrm{UNSAT}\in\mathrm{NP}`$. נשתמש בעובדה שנוכיח ביחידה 13: כל שפה ב-coNP מתורגמת בזמן פולינומי ל-UNSAT (כי כל שפה ב-NP מתורגמת ל-SAT). אם $`L\in\mathrm{coNP}`$ ו-$`f`$ התרגום, אז עד ל-$`x\in L`$ הוא הוכחה ש-$`f(x)`$ אינה ספיקה. לכן $`\mathrm{coNP}\subseteq\mathrm{NP}`$, ובמשלים גם להפך.
+**הוכחה.** *אם יש מערכת כזאת:* $`V`$ עם $`|\pi|\le q(|F|)`$ היא בדיוק מוודא NP ל-UNSAT, כלומר $`\mathrm{UNSAT}\in\mathrm{NP}`$. נשתמש בעובדה שנוכיח ב[יחידה 13](C13-%D7%9E%D7%A9%D7%A4%D7%98-%D7%A7%D7%95%D7%A7-%D7%9C%D7%95%D7%99%D7%9F.md): כל שפה ב-coNP מתורגמת בזמן פולינומי ל-UNSAT (כי כל שפה ב-NP מתורגמת ל-SAT). אם $`L\in\mathrm{coNP}`$ ו-$`f`$ התרגום, אז עד ל-$`x\in L`$ הוא הוכחה ש-$`f(x)`$ אינה ספיקה. לכן $`\mathrm{coNP}\subseteq\mathrm{NP}`$, ובמשלים גם להפך.
 
 *אם $`\mathrm{NP}=\mathrm{coNP}`$:* אז $`\mathrm{UNSAT}\in\mathrm{NP}`$, ויש לה מוודא עם עדים קצרים. המוודא הזה הוא מערכת הוכחה חסומה פולינומית. ∎
 
