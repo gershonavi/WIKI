@@ -5798,3 +5798,7 @@ Status: proposed, not yet edited.
 ## 1377. Solid angle
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1378. Majorana equation
+- No errors found.
+- Status: proposed, not yet edited.

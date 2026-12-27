@@ -63055,6 +63055,23 @@ def _h3006():
     plt.tight_layout()
     save('H3006-1-solid-angle')
 
+@fig('L1139-1-majorana')
+def _l1139():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 4 * np.pi, 400); a.plot(t / (2 * np.pi), np.cos(t), color=BLUE, lw=2.2, label='component 1'); a.plot(t / (2 * np.pi), -np.sin(t), color=RED, lw=2.2, label='component 4')
+    a.plot(t / (2 * np.pi), 0 * t + 1, color='k', ls='--', lw=1.4, label='sum of squares'); a.set_ylim(-1.2, 1.75); a.set_xlabel('time (units of h / m c^2)'); a.set_ylabel('real spinor components'); a.set_title('Particle at rest: a real solution'); a.legend(fontsize=9, loc='upper center', ncol=3)
+    b = ax[1]; b.axis('off'); b.set_xlim(0, 10); b.set_ylim(0, 9); b.set_title('Counting real numbers')
+    def sq(x, y, c): b.add_patch(Rectangle((x, y), 0.8, 0.8, fc=c, ec='k', lw=1, alpha=0.75))
+    for i in range(4): sq(3.6 + i, 6.8, BLUE); sq(3.6 + i, 5.9, RED); sq(3.6 + i, 1.2, BLUE)
+    for i in range(2): sq(3.6 + i, 4.2, BLUE); sq(3.6 + i, 3.3, RED)
+    for y, s, r in [(6.7, 'Dirac', '8 = two Majorana'), (4.1, 'Weyl (left)', '4'), (1.6, 'Majorana', '4, all real')]: b.text(3.2, y, s, ha='right', va='center', fontsize=11); b.text(7.9, y, r, va='center', fontsize=10)
+    b.text(5.4, 0.2, 'blue: real parts     red: imaginary parts', ha='center', fontsize=9)
+    c = ax[2]; M = np.logspace(8, 17, 200)
+    for mD, col in [(1, GREEN), (10, BLUE), (100, RED)]: c.loglog(M, mD ** 2 / M * 1e9, color=col, lw=2.2, label='Dirac mass %g GeV' % mD)
+    c.axhline(0.05, color='k', ls='--', lw=1.2); c.text(1.4e8, 0.065, '0.05 eV, from oscillations', fontsize=9); c.plot(2e14, 0.05, 'o', color=RED, ms=8); c.set_ylim(1e-5, 1e5); c.set_xlabel('Majorana mass of the heavy neutrino (GeV)'); c.set_ylabel('mass of the light neutrino (eV)'); c.set_title('Seesaw: the heavier one, the lighter the other'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L1139-1-majorana')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
