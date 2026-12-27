@@ -5644,3 +5644,8 @@ Status: proposed, not yet edited.
 ## 1340. Avogadro constant
 - The reference to the Braggs' X-ray diffraction paper carries the date 1997; the paper is from 1913 (1997 is not the date of the work).
 - Status: proposed, not yet edited.
+
+## 1341. Quark–gluon plasma
+- The duration of the quark-gluon-plasma epoch is given inconsistently: about 20 microseconds after the Big Bang in the lead, but 10^-10 to 10^-6 seconds in a later section.
+- A transverse momentum threshold is given in "GeV/s"; the unit should be GeV/c.
+- Status: proposed, not yet edited.

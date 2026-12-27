@@ -61968,6 +61968,39 @@ def _h2004():
     plt.tight_layout()
     save('H2004-1-avogadro-constant')
 
+@fig('H2005-1-quark-gluon-plasma')
+def _h2005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(80, 400, 400); k = np.pi ** 2 / 30
+    a.axhline(3 * k, color=GREEN, ls='--', lw=1.5); a.text(300, 3 * k + .4, 'ideal pion gas, g = 3', color=GREEN, fontsize=9)
+    a.axhline(47.5 * k, color=RED, ls='--', lw=1.5); a.text(85, 47.5 * k + .35, 'ideal quark-gluon gas (3 flavours), g = 47.5', color=RED, fontsize=9)
+    s = 1 / (1 + np.exp(-(T - 165) / 14)); up = 47.5 * k * (.80 + .05 * np.clip((T - 200) / 200, 0, 1))
+    a.plot(T, 3 * k * (1 - s) + up * s, color=BLUE, lw=2.4, label='smooth crossover (schematic)')
+    a.axvspan(155, 158, color='0.6', alpha=.6); a.text(161, 1.6, 'T_c = 156.5 MeV', fontsize=9)
+    a.set_ylim(0, 18); a.set_xlabel('temperature (MeV)'); a.set_ylabel('energy density x (hbar c)^3 / T^4'); a.legend(fontsize=9, loc='center right')
+    a.set_title('Colour set free: degrees of freedom jump')
+    b = ax[1]
+    mu = np.linspace(0, 1250, 300); Tc = 156.5 * np.sqrt(np.clip(1 - (mu / 1300) ** 2, 0, 1))
+    m = mu < 600
+    b.plot(mu[m], Tc[m], color=BLUE, lw=2.2, ls='--', label='crossover'); b.plot(mu[~m], Tc[~m], color=RED, lw=2.2, label='first order? (not established)')
+    b.plot(600, 156.5 * np.sqrt(1 - (600 / 1300) ** 2), 'o', color='k', ms=8); b.text(600, 148, 'critical point?', fontsize=9)
+    b.text(520, 215, 'quark-gluon plasma', fontsize=11, color=RED); b.text(150, 60, 'hadron gas', fontsize=11, color=BLUE)
+    b.annotate('early universe, LHC', xy=(12, 165), xytext=(60, 262), arrowprops=dict(arrowstyle='->', color='0.3'), fontsize=9)
+    b.plot(923, 2, 's', color=GREEN, ms=8); b.text(700, 14, 'nuclei', fontsize=9, color=GREEN); b.text(1130, 12, 'neutron\nstars', fontsize=9)
+    b.set_xlim(0, 1350); b.set_ylim(0, 290); b.set_xlabel('baryon chemical potential (MeV)'); b.set_ylabel('temperature (MeV)'); b.legend(fontsize=9, loc='upper right')
+    b.set_title('Phase diagram (schematic)')
+    c = ax[2]
+    st = [(0, 1, 'gluon fields', '0.6'), (1, 9, 'quark-gluon plasma: expands as a liquid', RED), (10, 2, '', BLUE), (12, 6, 'hadron gas', GREEN)]
+    for x0, w, s, col in st: c.barh(1, w, left=x0, color=col, height=.45, alpha=.85)
+    c.text(5.5, 1, 'quark-gluon plasma\n(liquid)', ha='center', va='center', color='w', fontsize=10); c.text(15, 1, 'hadron gas', ha='center', va='center', color='w', fontsize=10)
+    c.annotate('gluon fields', xy=(.5, 1.23), xytext=(.2, 1.55), arrowprops=dict(arrowstyle='->'), fontsize=9); c.annotate('hadronization', xy=(11, 1.23), xytext=(8.5, 1.55), arrowprops=dict(arrowstyle='->'), fontsize=9)
+    t = np.linspace(1, 18, 200); c.plot(t, .05 + .55 * (t ** (-1 / 3) - 18 ** (-1 / 3)) / (1 - 18 ** (-1 / 3)), color='k', lw=1.6)
+    c.text(2.4, .52, 'temperature falls:\n~400 MeV to ~156 MeV and below', fontsize=9)
+    c.set_ylim(0, 1.75); c.set_yticks([]); c.set_xlabel('time (fm/c; 1 fm/c = 3.3e-24 s)'); c.set_title('Life of a collision (orders of magnitude)')
+    plt.tight_layout()
+    save('H2005-1-quark-gluon-plasma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
