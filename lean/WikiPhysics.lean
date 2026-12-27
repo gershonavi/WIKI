@@ -1450,3 +1450,4 @@ import WikiPhysics.GleasonTheorem
 import WikiPhysics.LegendreSymbolArticle
 import WikiPhysics.DewPointBasics
 import WikiPhysics.FlavourPhysics
+import WikiPhysics.ConformalSymmetry
