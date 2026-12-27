@@ -204,6 +204,8 @@ $`\bar x_1\vee\bar x_5`$ עם $`C_3`$ נותנת $`\bar x_1\vee\bar x_4`$. הי�
 * הפותר מוציא רשימת פסוקיות שאפשר לבדוק אחת אחת (RUP, DRAT): הוכחת UNSAT.
 * שני האלגוריתמים כותבים רזולוציה, ולכן נתקעים על שובך היונים.
 
+**אימות ב-Lean:** בקובץ [PvsNPSat.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PvsNPSat.lean) נבדק ששתי הפסוקיות הנלמדות נובעות מהנוסחה של סעיף 2 ושהנוסחה ספיקה.
+
 **השיעור הקודם:** [יחידה 9: הצד הקל: ‎2-SAT ופסוקיות הורן](C09-2SAT-%D7%95%D7%94%D7%95%D7%A8%D7%9F.md) · **השיעור הבא:** [רקע ר4: הסתברות בדידה וחסמי זנב](CR04-%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%93%D7%94.md)
 
 **להעמקה:** [בעיית הספיקות](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%99%D7%A7%D7%95%D7%AA) · [עץ חיפוש](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%97%D7%99%D7%A4%D7%95%D7%A9) · [CNF](https://he.wikipedia.org/wiki/CNF) · [NP-שלמות](https://he.wikipedia.org/wiki/NP-%D7%A9%D7%9C%D7%9E%D7%95%D7%AA)

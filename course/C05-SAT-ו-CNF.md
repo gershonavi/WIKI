@@ -231,6 +231,8 @@ $`g_1=x\oplus y`$, $`g_2=g_1\oplus z`$: ארבע פסוקיות לכל שער ו
 * צייטין: משתנה לכל שער, $`O(s)`$ פסוקיות, ומספר ההשמות המספקות נשמר.
 * כל CNF מתורגם ל-‎3-CNF, ולכן ‎3-SAT קשה כמו SAT.
 
+**אימות ב-Lean:** בקובץ [PvsNPSat.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PvsNPSat.lean) נבדקו שלוש ההשמות המספקות של $`F`$, פסוקיות צייטין ל"וגם", "או" ו-XOR, ופיצול פסוקית של חמישה ליטרלים לשרשרת.
+
 **השיעור הקודם:** [יחידה 4: אלכסון ואי-כריעות](C04-%D7%90%D7%9C%D7%9B%D7%A1%D7%95%D7%9F-%D7%95%D7%90%D7%99-%D7%9B%D7%A8%D7%99%D7%A2%D7%95%D7%AA.md) · **השיעור הבא:** [יחידה 6: המחלקה NP: עדים קצרים](C06-%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%94-NP.md)
 
 **להעמקה:** [בעיית הספיקות](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%99%D7%A7%D7%95%D7%AA) · [CNF](https://he.wikipedia.org/wiki/CNF) · [תחשיב הפסוקים](https://he.wikipedia.org/wiki/%D7%AA%D7%97%D7%A9%D7%99%D7%91_%D7%94%D7%A4%D7%A1%D7%95%D7%A7%D7%99%D7%9D) · [אלגברה בוליאנית](https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%94_%D7%91%D7%95%D7%9C%D7%99%D7%90%D7%A0%D7%99%D7%AA)
