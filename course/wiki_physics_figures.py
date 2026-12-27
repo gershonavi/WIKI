@@ -59488,6 +59488,34 @@ def _l2305():
     plt.tight_layout()
     save('L2305-1-statistical-ensemble')
 
+@fig('L5409-1-coefficient-of-performance')
+def _l5409():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = np.linspace(10, 70, 300); TH = 308.15
+    a.plot(d, TH/d, color=RED, lw=2.2, label='Carnot limit, supply at 35 C')
+    a.plot(d, 0.5*TH/d, color=BLUE, lw=2, label='50% of Carnot')
+    a.axhline(1, color=GREY, ls='--', lw=1.2); a.text(45, 1.35, 'electric heater, COP = 1', fontsize=9)
+    a.plot(35, 4.5, 'o', color=ORANGE, ms=8); a.annotate('ground-source test 0 / 35 C: 4.5', (35, 4.5), xytext=(33, 14), fontsize=9, arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_ylim(0, 25); a.set_xlabel('temperature difference (K)'); a.set_ylabel('heating COP'); a.legend(fontsize=9)
+    a.set_title('Second-law limit')
+    a = ax[1]
+    t = np.linspace(-15, 15, 200)
+    for s, col in [(35, GREEN), (45, BLUE), (55, RED)]:
+        a.plot(t, 0.5*(s+273.15)/(s-t), color=col, lw=2, label='supply at %d C' % s)
+    a.set_xlabel('outdoor temperature (C)'); a.set_ylabel('heating COP (50% of Carnot)'); a.legend(fontsize=9)
+    a.set_title('Weather and supply temperature')
+    a = ax[2]
+    x = np.arange(3); w = 0.26
+    for k, (v, col, n) in enumerate([((40, 50, 10), GREY, 'hours'), ((6000/225, 12500/225, 4000/225), BLUE, 'heat delivered'), ((1200/59.25, 3125/59.25, 1600/59.25), RED, 'electricity used')]):
+        a.bar(x+(k-1)*w, v, w, color=col, label=n)
+        for xx, vv in zip(x, v): a.text(xx+(k-1)*w, vv+0.8, '%.0f' % vv, ha='center', fontsize=9)
+    a.set_xticks(x); a.set_xticklabels(['+10 C\nCOP 5.0', '+2 C\nCOP 4.0', '-7 C\nCOP 2.5'])
+    a.set_ylabel('share of the season (%)'); a.set_ylim(0, 68); a.legend(fontsize=9, loc='upper right')
+    a.set_title('Seasonal example: SCOP = 3.80')
+    plt.tight_layout()
+    save('L5409-1-coefficient-of-performance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5313,3 +5313,7 @@ Status: proposed, not yet edited.
 - Section on the main ensembles: the claim that all ensembles give identical observables in the thermodynamic limit "due to Legendre transforms" is stated without explanation; the equivalence rests on the relative fluctuations of the non-fixed quantities vanishing as N^(-1/2) (a sharply peaked distribution), with the Legendre transform being the consequence, not the reason.
 - Footnote on overcounting: the entropy shift of k log 2 per object for the quaternion (double-cover) description is stated without derivation or source.
 - Status: proposed, not yet edited.
+
+## 1267. Coefficient of performance
+- The numerical example (1.2 kW input, 6.5 kW "drawn from the environment", result 6.5/1.2 = 5.417) computes the cooling-type ratio Q_C/W although the device is described as a heat pump; for heating the coefficient would be (6.5 + 1.2)/1.2 = 6.42. The example should say which quantity is meant.
+- Status: proposed, not yet edited.
