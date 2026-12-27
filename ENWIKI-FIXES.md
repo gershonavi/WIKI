@@ -5947,3 +5947,8 @@ Status: proposed, not yet edited.
 ## 1413. Electron cyclotron resonance
 - The statement that whole industries "would not exist" without ECR ion sources has no source and should be toned down or cited.
 - Status: proposed, not yet edited.
+
+## 1414. Work (thermodynamics)
+- The text says that in classical mechanics the net work exerted by a particle "is a state function"; this holds only for conservative forces, in general mechanical work depends on the path.
+- One passage calls the convention "work done by the system is positive" the one preferred in physics, while a later passage says that most physics textbooks have adopted the opposite convention; the two should be reconciled.
+- Status: proposed, not yet edited.

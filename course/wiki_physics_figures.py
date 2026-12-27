@@ -63957,6 +63957,28 @@ def _l2316():
     plt.tight_layout()
     save('L2316-1-cyclotron-resonance')
 
+@fig('H3013-1-thermodynamic-work')
+def _h3013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    V1 = 12.4717; V = np.linspace(V1, 2 * V1, 200)
+    a = ax[0]
+    for P, col, t in [(2 + 0 * V, RED, 'constant pressure: 2494 J'), (2 * V1 / V, BLUE, 'constant temperature: 1729 J'), (2 * (V1 / V) ** (5 / 3), GREEN, 'adiabatic: 1385 J')]:
+        a.plot(V, P, color=col, lw=2.4, label=t); a.fill_between(V, P, color=col, alpha=.10)
+    a.plot(V1, 2, 'o', color='k', ms=8); a.set_ylim(0, 2.9); a.set_xlim(10, 27); a.set_xlabel('volume (L)'); a.set_ylabel('pressure (bar)'); a.set_title('Work = area under the path'); a.legend(fontsize=9)
+    b = ax[1]
+    b.plot(V, 2 * V1 / V, color=BLUE, lw=2.4, label='reversible: 1729 J')
+    N = 4; r = 2 ** (1 / N)
+    for i in range(N):
+        v0, v1 = V1 * r ** i, V1 * r ** (i + 1); p = 2 * V1 / v1
+        b.add_patch(Rectangle((v0, 0), v1 - v0, p, fc='#e16f24', ec='#e16f24', alpha=.35, label='4 steps: 1587 J' if i == 0 else None))
+    b.set_ylim(0, 2.9); b.set_xlim(10, 27); b.set_xlabel('volume (L)'); b.set_ylabel('external pressure (bar)'); b.set_title('Isothermal expansion in steps'); b.legend(fontsize=9)
+    c_ = ax[2]
+    n = np.arange(1, 31); W = n * 8.314462618 * 300 * (1 - 2 ** (-1 / n)); 
+    c_.plot(n, W, 'o', color='#e16f24', ms=6, label='expansion against stepped pressure'); c_.axhline(1728.9, color=BLUE, lw=2, label='reversible limit, RT ln 2')
+    c_.set_xlabel('number of steps'); c_.set_ylabel('work done by the gas (J)'); c_.set_ylim(1150, 1850); c_.set_title('Slower is better'); c_.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('H3013-1-thermodynamic-work')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
