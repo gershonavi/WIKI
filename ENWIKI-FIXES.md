@@ -6192,3 +6192,9 @@ Status: proposed, not yet edited.
 - The sentence in the gigawatt entry "is typical the annually averaged" is garbled ("is a typical annually averaged ...").
 - The petawatt entry ends in the middle of a sentence ("One such laser is").
 - Status: proposed, not yet edited.
+
+## 1472. Alan Arnold Griffith
+- The lead says that Griffith is best known for work on stress and fracture in metals "that is now known as metal fatigue". His 1921 theory is of brittle fracture (tested on glass) under a static load; fatigue, the growth of cracks under repeated loading, is a different subject. Suggested wording: "the foundation of fracture mechanics".
+- The lead dates the first run of the Metropolitan-Vickers F.2 to 1941, while the section on the engine says that it first ran later in 1940. The two dates should be reconciled against a source.
+- The text dates the paper "The phenomenon of rupture and flow in solids" to 1920, but the reference list gives 1921 (read in 1920, published in 1921), and the title is "The Phenomena of Rupture and Flow in Solids".
+- Status: proposed, not yet edited.

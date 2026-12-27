@@ -65350,6 +65350,29 @@ def _h3021():
     plt.tight_layout()
     save('H3021-1-watt')
 
+@fig('L3447-1-griffith')
+def _l3447():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E, g, s = 7e10, 1.0, 5e7; x = np.linspace(0, 45e-6, 300)
+    a.plot(x * 1e6, 4 * x * g * 1e6, color=GREEN, lw=2, label='surface energy, 4 a gamma')
+    a.plot(x * 1e6, -np.pi * s ** 2 * x ** 2 / E * 1e6, color=RED, lw=2, label='released elastic energy')
+    U = (4 * x * g - np.pi * s ** 2 * x ** 2 / E) * 1e6; a.plot(x * 1e6, U, color=BLUE, lw=3, label='total')
+    ac = 2 * E * g / (np.pi * s ** 2); a.plot(ac * 1e6, 2 * ac * g * 1e6, 'o', color='k'); a.axvline(ac * 1e6, color='k', ls='--', lw=1); a.text(18.6, -95, 'critical: 18 um', fontsize=9)
+    a.axhline(0, color='k', lw=0.8); a.set_ylim(-150, 190); a.set_xlabel('half crack length a (um)'); a.set_ylabel('energy (uJ per m of thickness)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Griffith energy balance (glass, 50 MPa)')
+    b = ax[1]
+    x = np.logspace(-9.3, -2, 200); b.loglog(x, np.sqrt(2 * E * g / np.pi / x) / 1e6, color=BLUE, lw=2.5)
+    b.axhline(7000, color=RED, ls='--'); b.text(1e-6, 8000, 'theoretical strength, E/10', color=RED, fontsize=9)
+    for q, n in ((ac, '18 um: 50 MPa'), (1e-3, '1 mm: 6.7 MPa')): b.plot(q, np.sqrt(2 * E * g / np.pi / q) / 1e6, 'o', color='k'); b.text(q * 1.4, np.sqrt(2 * E * g / np.pi / q) / 1e6 * 1.15, n, fontsize=9)
+    b.set_ylim(1, 2e4); b.set_xlim(4e-10, 1e-1); b.set_xlabel('half crack length a (m)'); b.set_ylabel('strength (MPa)'); b.set_title('Small flaws, large loss of strength')
+    c = ax[2]
+    ev = [(1893, 'born'), (1915, 'Royal Aircraft Factory'), (1917, 'soap films, with G. I. Taylor'), (1921, 'rupture paper'), (1926, 'aerodynamic turbine theory'), (1931, 'heads engine research, RAE'), (1939, 'joins Rolls-Royce'), (1943, 'F.2 flies in a Meteor'), (1960, 'retires as chief scientist'), (1963, 'dies')]
+    c.plot([0, 0], [-0.4, len(ev) - 0.6], color=BLUE, lw=3)
+    for i, (y, t) in enumerate(ev): k = len(ev) - 1 - i; c.plot(0, k, 'o', color=RED, ms=8); c.text(-0.08, k, str(y), ha='right', va='center', fontsize=10); c.text(0.08, k, t, va='center', fontsize=10)
+    c.set_xlim(-0.5, 1.6); c.axis('off'); c.set_title('Life and work')
+    plt.tight_layout()
+    save('L3447-1-griffith')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
