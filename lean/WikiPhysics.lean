@@ -1390,3 +1390,4 @@ import WikiPhysics.Tribology
 import WikiPhysics.LocalThermodynamicEquilibrium
 import WikiPhysics.EnthalpyBasics
 import WikiPhysics.GFactor
+import WikiPhysics.MajoranaSpinor
