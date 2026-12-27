@@ -52972,6 +52972,74 @@ def _l5101():
     plt.tight_layout()
     save('L5101-1-rigid-rotor')
 
+@fig('L4101-1-lens')
+def _l4101():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) exact ray trace through a plano-convex lens, convex side first
+    n = 1.5168; R = 40.0; d = 10.0
+    a0 = ax[0]
+    ys = np.linspace(-24, 24, 17)
+    def refract(dv, nv, n1, n2):
+        dv = dv / np.linalg.norm(dv); nv = nv / np.linalg.norm(nv)
+        if np.dot(dv, nv) > 0: nv = -nv
+        ci = -np.dot(nv, dv); r = n1 / n2
+        ct = np.sqrt(1 - r * r * (1 - ci * ci))
+        return r * dv + (r * ci - ct) * nv
+    fpar = R / (n - 1)
+    bfd = fpar - d / n   # paraxial back focal distance from the flat face
+    for y in ys:
+        x1 = R - np.sqrt(R * R - y * y)
+        d1 = refract(np.array([1.0, 0.0]), np.array([x1 - R, y]), 1.0, n)
+        t = (d - x1) / d1[0]; p2 = np.array([x1, y]) + t * d1
+        d2 = refract(d1, np.array([1.0, 0.0]), n, 1.0)
+        t2 = (130 - p2[0]) / d2[0]; p3 = p2 + t2 * d2
+        col = RED if abs(y) > 14 else BLUE
+        a0.plot([-20, x1, p2[0], p3[0]], [y, y, p2[1], p3[1]], color=col, lw=0.8)
+    th = np.linspace(-np.arcsin(26 / R), np.arcsin(26 / R), 100)
+    xs = R - R * np.cos(th); yv = R * np.sin(th)
+    a0.fill(np.r_[xs, d, d], np.r_[yv, 26, -26], color='0.85', zorder=0)
+    a0.axhline(0, color='0.5', lw=0.6)
+    a0.axvline(d + bfd, color=GREEN, ls='--', lw=1)
+    a0.text(d + bfd + 2, 22, 'paraxial focus', color=GREEN, fontsize=8)
+    a0.set_xlim(-15, 130); a0.set_ylim(-28, 28)
+    a0.set_xlabel('z (mm)'); a0.set_ylabel('height (mm)')
+    a0.set_title('Plano-convex lens, R = 40 mm: exact ray trace', fontsize=10)
+    a0.text(-12, -27, 'marginal rays (red) cross the axis early: spherical aberration', fontsize=7)
+    # (b) thin-lens equation
+    f = 100.0
+    s = np.linspace(105, 600, 500)
+    sp = s * f / (s - f)
+    ax[1].plot(s, sp, color=BLUE, lw=2, label="image distance s'")
+    ax[1].plot(s, s + sp, color=RED, lw=2, label="object-image distance s + s'")
+    ax[1].axhline(4 * f, color='0.5', ls=':', lw=1)
+    ax[1].plot(2 * f, 4 * f, 'ko'); ax[1].text(215, 330, 'minimum 4f at s = 2f', fontsize=8)
+    ax[1].plot(300, 150, 'o', color=GREEN); ax[1].text(310, 160, "s = 300, s' = 150, M = -0.5", fontsize=8)
+    ax[1].set_ylim(0, 1000); ax[1].set_xlabel('object distance s (mm)'); ax[1].set_ylabel('distance (mm)')
+    ax[1].set_title('Thin lens, f = 100 mm: 1/s + 1/s\' = 1/f', fontsize=10); ax[1].legend(fontsize=8)
+    # (c) chromatic focal shift: singlet vs achromatic doublet
+    def sell(l, B, C):
+        l2 = l * l
+        return np.sqrt(1 + sum(b * l2 / (l2 - c_) for b, c_ in zip(B, C)))
+    BK7 = ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653])
+    F2 = ([1.34533359, 0.209073176, 0.937357162], [0.00997743871, 0.0470450767, 111.886764])
+    lam = np.linspace(0.42, 0.72, 400)
+    n1 = sell(lam, *BK7); n2 = sell(lam, *F2)
+    n1d = sell(0.5875618, *BK7); n2d = sell(0.5875618, *F2)
+    fs = 100 * (n1d - 1) / (n1 - 1)
+    V1 = 64.17; V2 = 36.37
+    f1 = 100 * (V1 - V2) / V1; f2 = -100 * (V1 - V2) / V2
+    K1 = 1 / (f1 * (n1d - 1)); K2 = 1 / (f2 * (n2d - 1))
+    fd = 1 / ((n1 - 1) * K1 + (n2 - 1) * K2)
+    ax[2].plot(lam * 1e3, fs - 100, color=RED, lw=2, label='singlet, N-BK7')
+    ax[2].plot(lam * 1e3, (fd - 100) * 10, color=BLUE, lw=2, label='achromat N-BK7 + F2 (x10)')
+    for lv, nm in [(486.1, 'F'), (587.6, 'd'), (656.3, 'C')]:
+        ax[2].axvline(lv, color='0.6', ls=':', lw=0.8); ax[2].text(lv + 2, -1.25, nm, fontsize=9)
+    ax[2].axhline(0, color='0.4', lw=0.6)
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('f - f_d (mm)')
+    ax[2].set_title('Chromatic focal shift, f_d = 100 mm', fontsize=10); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4101-1-lens')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

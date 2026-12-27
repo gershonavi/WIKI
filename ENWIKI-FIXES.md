@@ -4672,3 +4672,7 @@ Status: proposed, not yet edited.
 ## 1132. Rigid rotor
 - References section: the citations to articles in ''Science'' (Gimzewski et al., 1998) and ''ChemPhysChem'' (Waldmann et al., 2012) are labelled "(in German)", but both journals publish in English and the cited articles are in English.
 - Status: proposed, not yet edited.
+
+## 1133. Lens
+- Section "History": the text dates Aristophanes' The Clouds to 424 BCE, but the play was first performed at the City Dionysia of 423 BCE (the date given by the source cited for the sentence). The year should read 423 BCE.
+- Status: proposed, not yet edited.
