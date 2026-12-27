@@ -59909,6 +59909,40 @@ def _l1119():
     c_.set_xlabel('x'); c_.set_ylabel('dx/dt'); c_.set_title("Chaos from x''' = -2.017 x'' + x'^2 - x")
     save('L1119-1-jerk')
 
+@fig('L5412-1-rayleigh-wave')
+def _l5412():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x0 = 2-2/np.sqrt(3); q = np.sqrt(1-x0/3); s = np.sqrt(1-x0)
+    U = lambda z: np.exp(-q*z)-2*q*s/(1+s*s)*np.exp(-s*z)
+    W = lambda z: q*(2/(1+s*s)*np.exp(-s*z)-np.exp(-q*z))
+    a = ax[0]; z = np.linspace(0, 1.6, 400); n = W(0)
+    a.plot(U(2*np.pi*z)/n, z, color=BLUE, lw=2, label='horizontal u')
+    a.plot(W(2*np.pi*z)/n, z, color=RED, lw=2, label='vertical w')
+    a.axvline(0, color=GREY, lw=0.8); a.axhline(0.1925, color=GREY, ls=':'); a.text(0.42, 0.18, 'u = 0 at 0.19 wavelengths', fontsize=9)
+    a.invert_yaxis(); a.set_xlabel('amplitude / vertical amplitude at the surface'); a.set_ylabel('depth / wavelength')
+    a.legend(fontsize=9, loc='lower right'); a.set_title('Displacement versus depth (Poisson solid)')
+    a = ax[1]; t = np.linspace(0, 2*np.pi, 200)
+    for i, zz in enumerate([0, 0.1, 0.1925, 0.35, 0.6, 0.9]):
+        A, B = U(2*np.pi*zz)/n*0.16, W(2*np.pi*zz)/n*0.12
+        x = i*0.42; col = RED if A > 1e-3 else (GREEN if A < -1e-3 else INK)
+        xs, ys = x+A*np.sin(t), -zz-B*np.cos(t)
+        a.plot(xs, ys, color=col, lw=1.8)
+        k = 60; a.plot(xs[k], ys[k], 'o', color=col, ms=4)
+        a.annotate('', (xs[k+14], ys[k+14]), xytext=(xs[k], ys[k]), arrowprops=dict(arrowstyle='-|>', color=col, lw=1.6))
+        a.text(x, -zz-0.2, 'z = %.2f' % zz, ha='center', fontsize=8)
+    a.annotate('', (2.3, 0.22), xytext=(1.3, 0.22), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2)); a.text(1.8, 0.25, 'wave direction', ha='center', fontsize=9)
+    a.plot([], [], color=RED, label='retrograde'); a.plot([], [], color=GREEN, label='prograde'); a.legend(fontsize=9, loc='lower left')
+    a.axhline(0, color=GREY, lw=0.8, ls=':'); a.set_xlim(-0.3, 2.45); a.set_ylim(-1.25, 0.35); a.set_xticks([]); a.set_ylabel('depth / wavelength'); a.set_title('Particle orbits')
+    a = ax[2]; nu = np.linspace(0, 0.5, 60); c_ = []
+    for v in nu:
+        k = (1-2*v)/(2-2*v); r = np.roots([1, -8, 24-16*k, -16*(1-k)])
+        c_.append(np.sqrt([y.real for y in r if abs(y.imag) < 1e-9 and 0 < y.real < 1][0]))
+    a.plot(nu, c_, color=BLUE, lw=2.2, label='exact root'); a.plot(nu, (0.862+1.14*nu)/(1+nu), color=RED, ls='--', lw=1.8, label='(0.862 + 1.14 nu) / (1 + nu)')
+    a.plot([0.25, 0.29], [0.9194, 0.9258], 'o', color=ORANGE); a.text(0.262, 0.9165, 'rock 0.919', fontsize=9); a.text(0.3, 0.923, 'steel 0.926', fontsize=9)
+    a.set_xlabel('Poisson ratio nu'); a.set_ylabel('Rayleigh speed / shear speed'); a.legend(fontsize=9); a.set_title('Speed of the Rayleigh wave')
+    plt.tight_layout()
+    save('L5412-1-rayleigh-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

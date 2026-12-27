@@ -5361,3 +5361,7 @@ Status: proposed, not yet edited.
 ## 1277. Jerk (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1278. Rayleigh wave
+- No errors found.
+- Status: proposed, not yet edited.
