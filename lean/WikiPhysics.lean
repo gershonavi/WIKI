@@ -1214,3 +1214,4 @@ import WikiPhysics.Capacitance
 import WikiPhysics.PlanckSpacecraft
 import WikiPhysics.ScintillationCounter
 import WikiPhysics.LymanSeries
+import WikiPhysics.MatrixExponential
