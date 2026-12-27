@@ -5514,3 +5514,8 @@ Status: proposed, not yet edited.
 - The article implies that the 0+ Hoyle state reaches the ground state mainly by pair production. Only the direct single-photon transition 0+ to 0+ is forbidden; the dominant radiative path is the E2 cascade through the 2+ state at 4.44 MeV (about 98 percent), and pair emission contributes only of order 1-2 percent.
 - "Burns 60-80% of the helium in the core" during the helium flash needs a modern source: lifting the degeneracy requires only a few percent of the helium, and current stellar models give a carbon mass fraction of about 5 percent after the flash.
 - Status: proposed, not yet edited.
+
+## 1312. Neutral current
+- The article says that accelerators with the energies needed to observe the Z exchange "were not available until 1983", although neutral currents were discovered in 1973 in neutrino scattering; the 1983 date refers to the direct production of the W and Z bosons, and the sentence should say so.
+- The caption or text contains the misspelling "reounts" (recounts).
+- Status: proposed, not yet edited.

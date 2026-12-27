@@ -60990,6 +60990,25 @@ def _l5418():
     plt.tight_layout()
     save('L5418-1-triple-alpha')
 
+@fig('L5420-1-neutral-current')
+def _l5420():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    s = 0.2312; gL, gR = -0.5+s, s; k = 17.23
+    a = ax[0]; v = [k*((gL+1)**2+gR**2/3), k*((gL+1)**2/3+gR**2), k*(gL**2+gR**2/3), k*(gL**2/3+gR**2)]
+    a.bar(range(4), v, color=[RED, RED, BLUE, BLUE])
+    for i, y in enumerate(v): a.text(i, y+0.15, '%.2f' % y, ha='center', fontsize=10)
+    a.bar([0], [0], color=RED, label='W and Z exchange'); a.bar([0], [0], color=BLUE, label='Z exchange only')
+    a.set_xticks(range(4)); a.set_xticklabels(['nu_e', 'anti-nu_e', 'nu_mu', 'anti-nu_mu']); a.set_ylabel('cross section / energy (1e-42 cm2 / GeV)'); a.set_ylim(0, 11); a.legend(fontsize=9); a.set_title('Neutrino-electron scattering')
+    a = ax[1]; x = np.linspace(0, 0.5, 200)
+    a.plot(x, 0.5-x+5/9*1.5*x**2, color=BLUE, lw=2.2, label='neutrino'); a.plot(x, 0.5-x+5/9*3*x**2, color=RED, lw=2.2, label='antineutrino')
+    a.axvline(0.223, color=GREY, ls=':'); a.plot([0.223]*2, [0.3184, 0.3599], 'o', color=INK); a.text(0.235, 0.375, '0.360', fontsize=9); a.text(0.17, 0.285, '0.318', fontsize=9)
+    a.set_ylim(0, 0.6); a.set_xlabel('sin^2 of the weak mixing angle'); a.set_ylabel('neutral / charged events'); a.legend(fontsize=9); a.set_title('Deep inelastic scattering')
+    a = ax[2]; r = 0.5/(0.0376**2+0.25)
+    for n, col in [(2, GREY), (3, BLUE), (4, GREY)]: a.bar(n, n*r, 0.6, color=col); a.text(n, n*r+0.12, '%.2f' % (n*r), ha='center', fontsize=10)
+    a.axhline(5.943, color=RED, lw=2, label='LEP: 5.943 +- 0.016'); a.set_xticks([2, 3, 4]); a.set_ylim(0, 9.5); a.set_xlabel('number of light neutrino species'); a.set_ylabel('invisible width / charged-lepton width'); a.legend(fontsize=9, loc='upper left'); a.set_title('Counting neutrinos at the Z')
+    plt.tight_layout()
+    save('L5420-1-neutral-current')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
