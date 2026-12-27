@@ -5527,3 +5527,7 @@ Status: proposed, not yet edited.
 ## 1314. Asymptotic safety
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1315. Quadratic field
+- No errors found.
+- Status: proposed, not yet edited.

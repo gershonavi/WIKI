@@ -1,0 +1,188 @@
+'''שדה ריבועי''' ב[[תורת המספרים האלגברית]] הוא השדה שמתקבל כשמוסיפים למספרים הרציונליים שורש ריבועי אחד שאינו רציונלי. לדוגמה, כל המספרים <math>a+b\sqrt2</math>, כאשר <math>a</math> ו-<math>b</math> רציונליים, הם שדה ריבועי: אפשר לחבר, לחסר, לכפול ולחלק אותם בלי לצאת מהקבוצה. בלשון מדויקת, זהו [[שדה מספרים]] ממעלה 2 מעל <math>\mathbb Q</math>. לכל שדה כזה יש צורה <math>\mathbb Q(\sqrt d)</math>, כאשר <math>d\neq 0,1</math> הוא מספר שלם יחיד [[קבוצה ללא הפרשים ריבועיים|חופשי מריבועים]]. אם <math>d\gt0</math> זהו '''שדה ריבועי ממשי''', ואם <math>d\lt0</math> זהו '''שדה ריבועי מדומה'''.
+
+השדות הריבועיים הם שדות המספרים הפשוטים ביותר אחרי <math>\mathbb Q</math> עצמו, ובכל זאת רואים בהם כמעט את כל התופעות של התורה הכללית: פירוק לא יחיד לגורמים, ראשוניים שמתפצלים, יחידות מסדר אינסופי ו[[חבורת מחלקות האידיאלים|חבורת מחלקות]]. מקורם בתורת ה[[תבנית ריבועית|תבניות הריבועיות]] של [[קרל פרידריך גאוס|גאוס]], וכמה מהשאלות עליהם, ובראשן [[בעיית מספר המחלקה]] לשדות ממשיים, עדיין פתוחות.
+
+[[קובץ:H1000-1-quadratic-field.svg|ממוזער|900px|משמאל: השריג של השלמים ב-Q(√−5), ובאדום האידיאל שנוצר על ידי 2 ו-1+√−5. האידיאל אינו מתקבל מהשריג כולו בסיבוב ובהגדלה, ולכן הוא אינו ראשי. במרכז: ההתנהגות של הראשוניים הקטנים בכמה שדות ריבועיים. מימין: החלק של הראשוניים המתפצלים מתקרב לחצי.]]
+
+== הצורה הכללית ==
+=== חשבון בשדה ===
+נעבוד ב-<math>\mathbb Q(\sqrt2)</math>. חיבור וכפל נעשים כרגיל, עם הכלל <math>(\sqrt2)^2=2</math>:
+:<math>(3+\sqrt2)(1-2\sqrt2)=3-6\sqrt2+\sqrt2-2\cdot2=-1-5\sqrt2.</math>
+כדי לחלק, מכפילים את המונה ואת המכנה ב'''צמוד''' של המכנה:
+:<math>\frac{1}{3+\sqrt2}=\frac{3-\sqrt2}{(3+\sqrt2)(3-\sqrt2)}=\frac{3-\sqrt2}{9-2}=\frac37-\frac17\sqrt2.</math>
+המכנה החדש רציונלי ושונה מאפס, משום ש-<math>\sqrt2</math> אינו רציונלי. לכן לכל איבר שונה מאפס יש הופכי בשדה.
+
+=== מדוע כל הרחבה ממעלה 2 היא מהצורה הזו ===
+יהי <math>K</math> שדה מממד 2 מעל <math>\mathbb Q</math>, ויהי <math>\alpha\in K</math> לא רציונלי.
+# שלושת האיברים <math>1,\alpha,\alpha^2</math> תלויים ליניארית, כי הממד הוא 2. לכן <math>\alpha</math> הוא שורש של משוואה <math>Ax^2+Bx+C=0</math> עם מקדמים שלמים ו-<math>A\neq0</math>.
+# לפי נוסחת השורשים, <math>\alpha=\dfrac{-B\pm\sqrt{D}}{2A}</math> עם <math>D=B^2-4AC</math>. לכן <math>\sqrt D\in K</math> ואינו רציונלי, ומכאן <math>K=\mathbb Q(\sqrt D)</math>.
+# כותבים <math>D=m^2d</math> עם <math>d</math> חופשי מריבועים. אז <math>\sqrt D=m\sqrt d</math>, ולכן <math>K=\mathbb Q(\sqrt d)</math>.
+
+'''יחידות של <math>d</math>.''' נניח ש-<math>\mathbb Q(\sqrt d)=\mathbb Q(\sqrt{e})</math>, כלומר <math>\sqrt e=r+s\sqrt d</math>. העלאה בריבוע נותנת <math>e=r^2+s^2d+2rs\sqrt d</math>, ולכן <math>rs=0</math>. אם <math>s=0</math> אז <math>\sqrt e</math> רציונלי, וזה אינו אפשרי. לכן <math>r=0</math> ו-<math>e=s^2d</math>. שני המספרים חופשיים מריבועים, ומכאן <math>s^2=1</math> ו-<math>e=d</math>.
+
+'''דוגמה.''' השורשים של <math>3x^2+5x-4=0</math> נמצאים בשדה עם <math>D=25+48=73</math>, כלומר <math>\mathbb Q(\sqrt{73})</math>. השורשים של <math>x^2-6x+1=0</math> מתאימים ל-<math>D=36-4=32=4^2\cdot2</math>, ולכן הם ב-<math>\mathbb Q(\sqrt2)</math>; ואכן הם <math>3\pm2\sqrt2</math>.
+
+=== צמוד, נורמה ועקבה ===
+ההעתקה <math>\sigma(a+b\sqrt d)=a-b\sqrt d</math> שומרת על חיבור ועל כפל. היא והזהות הן כל ה[[אוטומורפיזם|אוטומורפיזמים]] של השדה, ולכן [[חבורת גלואה]] שלו היא מסדר 2. מגדירים
+:<math>N(\alpha)=\alpha\,\sigma(\alpha)=a^2-db^2,\qquad \mathrm{Tr}(\alpha)=\alpha+\sigma(\alpha)=2a .</math>
+הנורמה כפלית, <math>N(\alpha\beta)=N(\alpha)N(\beta)</math>, כי <math>\sigma</math> כפלית. ל-<math>\alpha=3+\sqrt2</math> ו-<math>\beta=1-2\sqrt2</math> מהדוגמה: <math>N(\alpha)=7</math>, <math>N(\beta)=1-8=-7</math>, והנורמה של המכפלה <math>-1-5\sqrt2</math> היא <math>1-50=-49=7\cdot(-7)</math>.
+
+== חוג השלמים והדיסקרימיננטה ==
+'''חוג השלמים''' <math>\mathcal O_K</math> הוא קבוצת האיברים ב-<math>K</math> שהם שורשים של משוואה <math>x^2+bx+c=0</math> עם <math>b,c</math> שלמים, והשלמים הרגילים בכללם. איבריו נקראים [[שלם ריבועי|שלמים ריבועיים]], ובערך ההוא מוכח ש-<math>\mathcal O_K=\mathbb Z[\omega]=\{a+b\omega\}</math>, כאשר
+:<math>\omega=\sqrt d\ \ (d\equiv2,3\bmod4),\qquad \omega=\frac{1+\sqrt d}{2}\ \ (d\equiv1\bmod 4).</math>
+
+ה[[דיסקרימיננטה של שדה מספרים|דיסקרימיננטה]] של השדה היא ריבוע הדטרמיננטה של הבסיס <math>1,\omega</math> ושל צמודיו:
+:<math>\Delta=\begin{vmatrix}1&\omega\\1&\sigma(\omega)\end{vmatrix}^2=(\sigma(\omega)-\omega)^2 .</math>
+* אם <math>\omega=\sqrt d</math>, אז <math>\sigma(\omega)-\omega=-2\sqrt d</math> ולכן <math>\Delta=4d</math>.
+* אם <math>\omega=\tfrac{1+\sqrt d}2</math>, אז <math>\sigma(\omega)-\omega=-\sqrt d</math> ולכן <math>\Delta=d</math>.
+
+לכן ל-<math>\mathbb Q(i)</math> יש <math>\Delta=-4</math>, ל-<math>\mathbb Q(\sqrt{-3})</math> יש <math>\Delta=-3</math>, ל-<math>\mathbb Q(\sqrt2)</math> יש <math>\Delta=8</math> ול-<math>\mathbb Q(\sqrt5)</math> יש <math>\Delta=5</math>. המספרים שמתקבלים כך נקראים '''דיסקרימיננטות יסודיות''' (גם 1 נחשב יסודי, אך אינו מתאים לשדה ריבועי). כשהשדה מדומה, <math>|\Delta|</math> מודד את גודל התא של השריג <math>\mathcal O_K</math> במישור המרוכב: ששטח התא הוא <math>\tfrac12\sqrt{|\Delta|}</math>. ל-<math>\mathbb Z[i]</math> השטח הוא <math>\tfrac12\sqrt4=1</math>, כצפוי משריג של ריבועי יחידה.
+
+== פירוק של ראשוניים ==
+מספר ראשוני רגיל <math>p</math> אינו חייב להישאר ראשוני ב-<math>\mathcal O_K</math>. ב-<math>\mathbb Z[i]</math>, למשל, <math>5=(2+i)(2-i)</math>. באופן כללי מפרקים את ה[[אידיאל (אלגברה)|אידיאל]] <math>(p)</math>, ויש שלוש אפשרויות:
+{| class="wikitable"
+! שם !! הפירוק !! המנה <math>\mathcal O_K/(p)</math> !! תנאי
+|-
+| מתפצל || <math>(p)=\mathfrak p\,\mathfrak p'</math>, שונים || <math>\mathbb F_p\times\mathbb F_p</math> || <math>\left(\tfrac{\Delta}{p}\right)=1</math>
+|-
+| אינרטי || <math>(p)</math> ראשוני || <math>\mathbb F_{p^2}</math> || <math>\left(\tfrac{\Delta}{p}\right)=-1</math>
+|-
+| מסועף || <math>(p)=\mathfrak p^2</math> || <math>\mathbb F_p[x]/(x^2)</math> || <math>p\mid\Delta</math>
+|}
+הסימון <math>\left(\tfrac{\Delta}{p}\right)</math> הוא '''סמל קרונקר'''. ל-<math>p</math> אי-זוגי הוא 1 אם <math>\Delta</math> הוא ריבוע שונה מאפס מודולו <math>p</math>, <math>-1</math> אם אינו ריבוע ו-0 אם <math>p\mid\Delta</math>. ל-<math>p=2</math> הוא 1 אם <math>\Delta\equiv1\pmod8</math>, <math>-1</math> אם <math>\Delta\equiv5\pmod 8</math> ו-0 אם <math>\Delta</math> זוגי.
+
+=== הוכחה ===
+יהי <math>f</math> ה[[פולינום מינימלי|פולינום המינימלי]] של <math>\omega</math>, כלומר <math>x^2-d</math> או <math>x^2-x+\tfrac{1-d}4</math>. בשני המקרים הדיסקרימיננטה של <math>f</math> היא בדיוק <math>\Delta</math>. מאחר ש-<math>\mathcal O_K=\mathbb Z[\omega]\cong\mathbb Z[x]/(f)</math>, מתקיים
+:<math>\mathcal O_K/(p)\cong\mathbb F_p[x]/(\bar f).</math>
+לכן הפירוק של <math>(p)</math> נקבע לפי הפירוק של <math>\bar f</math> מודולו <math>p</math>:
+* שני שורשים שונים <math>u,v</math>: לפי [[משפט השאריות הסיני]] המנה היא <math>\mathbb F_p\times\mathbb F_p</math>, ויש שני אידיאלים ראשוניים <math>\mathfrak p=(p,\omega-u)</math>, <math>\mathfrak p'=(p,\omega-v)</math>.
+* אין שורשים: <math>\bar f</math> אי-פריק והמנה היא שדה בן <math>p^2</math> איברים.
+* שורש כפול <math>u</math>: האיבר <math>\omega-u</math> [[איבר נילפוטנטי|נילפוטנטי]] במנה, ו-<math>(p)=(p,\omega-u)^2</math>.
+
+ל-<math>p</math> אי-זוגי נוסחת השורשים תקפה ב-<math>\mathbb F_p</math>, ולכן מספר השורשים נקבע לפי השאלה אם <math>\Delta</math> הוא ריבוע. ל-<math>p=2</math> היא אינה תקפה (אי אפשר לחלק ב-2), ובודקים ישירות. אם <math>d\equiv1\pmod 8</math>, המקדם <math>\tfrac{1-d}4</math> זוגי ו-<math>\bar f=x(x+1)</math>. אם <math>d\equiv5\pmod8</math> הוא אי-זוגי ו-<math>\bar f=x^2+x+1</math>, שאין לו שורשים ב-<math>\mathbb F_2</math>. אם <math>d\equiv2,3\pmod 4</math> אז <math>\bar f=x^2</math> או <math>x^2+1=(x+1)^2</math>. <math>\blacksquare</math>
+
+=== דוגמה: השדה של יחס הזהב ===
+ב-<math>\mathbb Q(\sqrt5)</math> הפולינום הוא <math>x^2-x-1</math> ו-<math>\Delta=5</math>.
+* <math>p=11</math>: ל-4 ול-8 מתקיים <math>16-4-1=11</math> ו-<math>64-8-1=55</math>, ולכן יש שני שורשים ו-11 מתפצל. ואכן <math>11=(4+\sqrt5)(4-\sqrt5)</math>.
+* <math>p=7</math>: הצבת <math>0,1,\dots,6</math> נותנת מודולו 7 את <math>6,6,1,5,4,5,1</math>. אין אפס, ולכן 7 אינרטי.
+* <math>p=5</math>: <math>x^2-x-1\equiv(x-3)^2</math>, ולכן 5 מסועף. ואכן <math>5=(\sqrt5)^2</math>.
+
+לפי [[חוק ההדדיות הריבועית]], <math>\left(\tfrac5p\right)=\left(\tfrac p5\right)</math>. לכן אין צורך להציב: <math>p</math> מתפצל אם ורק אם <math>p\equiv\pm1\pmod5</math>, ואינרטי אם <math>p\equiv\pm2\pmod5</math>. זה מקרה פרטי של עיקרון כללי: ההתנהגות של <math>p</math> ב-<math>\mathbb Q(\sqrt d)</math> תלויה רק ב-<math>p</math> מודולו <math>|\Delta|</math>. לכן <math>|\Delta|</math> הוא גם ה[[מוליך (תורת המספרים)|מוליך]] של השדה.
+
+כתוצאה מכך, בצירוף [[משפט דיריכלה על ראשוניים בסדרות חשבוניות|משפט דיריכלה]], חצי מהראשוניים מתפצלים וחצי אינרטיים; רק מספר סופי, המחלקים של <math>\Delta</math>, מסועפים. באיור רואים שההתכנסות לחצי אינה מיידית, ושבתחילה יש יתרון קטן לאינרטיים, תופעה שקשורה ל[[הטיה של צ'בישב]].
+
+== יחידות ==
+יחידה היא שלם ריבועי שגם ההופכי שלו שלם. תנאי שקול הוא <math>N(\varepsilon)=\pm1</math>.
+
+'''בשדה מדומה''' הנורמה היא <math>a^2+|d|b^2</math>, ריבוע המרחק מהראשית, ולכן יש רק מספר סופי של יחידות. מספרן <math>w</math> הוא 4 ב-<math>\mathbb Q(i)</math>, 6 ב-<math>\mathbb Q(\sqrt{-3})</math> ו-2 בכל שאר השדות.
+
+'''בשדה ממשי''' יש אינסוף: כולן <math>\pm\varepsilon^n</math>, כאשר <math>\varepsilon\gt1</math> היא ה[[יחידה יסודית (תורת המספרים)|יחידה היסודית]]. לדוגמה, ב-<math>\mathbb Q(\sqrt2)</math> <math>\varepsilon=1+\sqrt2</math>, והחזקות הן <math>3+2\sqrt2,\ 7+5\sqrt2,\ 17+12\sqrt2</math>. הנורמות מתחלפות, <math>-1,1,-1,1</math>, וכל חזקה נותנת פתרון של [[משוואת פל]] <math>x^2-2y^2=\pm1</math>: למשל <math>17^2-2\cdot12^2=289-288=1</math>. זהו מקרה פרטי של [[משפט היחידות של דיריכלה]].
+
+== חבורת המחלקות ==
+חבורת המחלקות מודדת עד כמה אידיאלים אינם ראשיים. הגודל שלה, '''מספר המחלקה''' <math>h</math>, שווה ל-1 בדיוק כשהפירוק לגורמים ב-<math>\mathcal O_K</math> יחיד. לפי [[חסם מינקובסקי]], כל מחלקה מכילה אידיאל שהנורמה שלו אינה עולה על
+:<math>M=\frac2\pi\sqrt{|\Delta|}\ \ (\Delta\lt0),\qquad M=\frac12\sqrt{\Delta}\ \ (\Delta\gt0).</math>
+לכן די לבדוק את האידיאלים הראשוניים שמעל ראשוניים <math>p\le M</math>.
+
+=== דוגמה: המחלקות של Q(√−5) ===
+כאן <math>\Delta=-20</math> ו-<math>M=0.6366\cdot4.472=2.85</math>, ולכן רק <math>p=2</math> רלוונטי. הוא מחלק את <math>\Delta</math>, ולכן <math>(2)=\mathfrak p^2</math> עם <math>\mathfrak p=(2,1+\sqrt{-5})</math>. אילו <math>\mathfrak p</math> היה ראשי, היה לו יוצר מנורמה 2, כלומר <math>a^2+5b^2=2</math>. אין לכך פתרון: מודולו 5 נקבל <math>a^2\equiv2</math>, והריבועים מודולו 5 הם רק 0, 1 ו-4. לכן <math>\mathfrak p</math> אינו ראשי, <math>\mathfrak p^2</math> ראשי, ו-<math>h=2</math>. התוצאה הגלויה היא שהפירוק אינו יחיד: <math>6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})</math>.
+
+=== דוגמה: המחלקות של Q(√−23) ===
+<math>\Delta=-23</math> ו-<math>M=0.6366\cdot4.796=3.05</math>, ולכן בודקים את 2 ואת 3.
+# <math>-23\equiv1\pmod8</math>, ולכן <math>(2)=\mathfrak p_2\mathfrak p_2'</math>. גם <math>-23\equiv1\pmod 3</math>, ולכן <math>(3)=\mathfrak p_3\mathfrak p_3'</math>.
+# הנורמה של <math>x+y\omega</math> היא <math>x^2+xy+6y^2</math>. היא אינה מקבלת את הערך 2, ולכן <math>\mathfrak p_2</math> אינו ראשי.
+# הערך 4 מתקבל רק מ-<math>\pm2</math>, ו-<math>(2)=\mathfrak p_2\mathfrak p_2'\neq\mathfrak p_2^2</math>. לכן גם <math>\mathfrak p_2^2</math> אינו ראשי.
+# <math>N(1+\omega)=1+1+6=8</math>, ו-<math>1+\omega</math> אינו מתחלק ב-2. לכן <math>(1+\omega)</math> הוא <math>\mathfrak p_2^3</math> או <math>\mathfrak p_2'^3</math>, והסדר של המחלקה של <math>\mathfrak p_2</math> הוא 3.
+# <math>N(\omega)=6</math>, ולכן המכפלה של אידיאל מעל 2 ואידיאל מעל 3 היא ראשית, ו-<math>\mathfrak p_3</math> אינו מוסיף מחלקה חדשה.
+לכן <math>h=3</math> והחבורה ציקלית.
+
+=== דוגמה ממשית: Q(√10) ===
+<math>\Delta=40</math> ו-<math>M=\tfrac12\cdot6.325=3.16</math>. המשוואות <math>x^2-10y^2=\pm2</math> ו-<math>\pm3</math> אינן פתירות, כי מודולו 5 הן דורשות שריבוע יהיה 2 או 3. לכן האידיאלים שמעל 2 ומעל 3 אינם ראשיים. אבל <math>N(2+\sqrt{10})=4-10=-6</math>, ולכן מכפלתם ראשית; והאידיאל מעל 2 בריבוע הוא <math>(2)</math>. מכאן <math>h=2</math>.
+
+=== נוסחת מספר המחלקה ===
+[[נוסחת מספר המחלקה]] של דיריכלה קושרת את <math>h</math> ל[[פונקציית L של דיריכלה|פונקציית L]] של הקרקטר <math>\chi(n)=\left(\tfrac\Delta n\right)</math>:
+:<math>h=\frac{w\sqrt{|\Delta|}}{2\pi}L(1,\chi)\ \ (\Delta\lt0),\qquad h=\frac{\sqrt\Delta}{2\ln\varepsilon}L(1,\chi)\ \ (\Delta\gt0).</math>
+בדיקה עבור <math>\mathbb Q(i)</math>: <math>L(1,\chi)=1-\tfrac13+\tfrac15-\dots=\tfrac\pi4</math> ו-<math>w=4</math>, ולכן <math>h=\tfrac{4\cdot2}{2\pi}\cdot\tfrac\pi4=1</math>.
+
+כש-<math>\Delta\lt-4</math> אפשר לסכם את הטור ולקבל סכום סופי:
+:<math>h=-\frac1{|\Delta|}\sum_{a=1}^{|\Delta|-1}a\,\chi(a).</math>
+עבור <math>\Delta=-23</math> הריבועים מודולו 23 הם <math>1,2,3,4,6,8,9,12,13,16,18</math>, וסכומם 92. סכום כל המספרים מ-1 עד 22 הוא 253, ולכן סכום הלא-ריבועים הוא 161. מכאן <math>h=-\tfrac{92-161}{23}=\tfrac{69}{23}=3</math>, כמו בחישוב הישיר.
+
+=== מה ידוע ומה פתוח ===
+בשדות מדומים <math>h\to\infty</math> כש-<math>|\Delta|\to\infty</math>, ויש בדיוק תשעה שדות עם <math>h=1</math> ([[מספר הגנר|מספרי הגנר]]): <math>d=-1,-2,-3,-7,-11,-19,-43,-67,-163</math>. בשדות ממשיים המצב אחר: מופיע בנוסחה גם <math>\ln\varepsilon</math>, שיכול להיות גדול, ולכן <math>h</math> נשאר לעתים קרובות 1. גאוס שיער שיש אינסוף שדות ריבועיים ממשיים עם <math>h=1</math>, וזה עדיין לא הוכח.
+
+== שדות ריבועיים בתוך שדות ציקלוטומיים ==
+לכל ראשוני אי-זוגי <math>p</math>, ה[[שדה ציקלוטומי|שדה הציקלוטומי]] <math>\mathbb Q(\zeta_p)</math> מכיל שדה ריבועי אחד ויחיד. חבורת גלואה שלו ציקלית מסדר <math>p-1</math>, ולחבורה ציקלית מסדר זוגי יש תת-חבורה אחת מאינדקס 2; לפי [[המשפט היסודי של תורת גלואה|התאמת גלואה]] זה נותן תת-שדה ריבועי אחד. רק <math>p</math> מסועף ב-<math>\mathbb Q(\zeta_p)</math>, ולכן רק <math>p</math> מחלק את הדיסקרימיננטה, והשדה הוא
+:<math>\mathbb Q(\sqrt{p^*}),\qquad p^*=(-1)^{(p-1)/2}p .</math>
+כלומר <math>p^*=p</math> אם <math>p\equiv1\pmod4</math>, ו-<math>p^*=-p</math> אם <math>p\equiv3\pmod 4</math>.
+
+את השורש אפשר לכתוב במפורש כ[[סכום גאוס]] <math>g=\sum_a\left(\tfrac ap\right)\zeta^a</math>. '''דוגמה, <math>p=5</math>:''' הריבועים הם 1 ו-4, ולכן <math>g=\zeta-\zeta^2-\zeta^3+\zeta^4</math>. נעלה בריבוע ונשתמש ב-<math>\zeta^5=1</math>:
+# ריבועי האיברים: <math>\zeta^2+\zeta^4+\zeta^6+\zeta^8=\zeta^2+\zeta^4+\zeta+\zeta^3=-1</math>.
+# המכפלות המעורבות: <math>2(-\zeta^3-\zeta^4+\zeta^5+\zeta^5-\zeta^6-\zeta^7)=2(2-\zeta-\zeta^2-\zeta^3-\zeta^4)=2\cdot3=6</math>.
+# סך הכול <math>g^2=-1+6=5</math>.
+לכן <math>\sqrt5=\zeta-\zeta^2-\zeta^3+\zeta^4=2\cos72^\circ-2\cos144^\circ=0.618+1.618=2.236</math>. בדרך זו אפשר גם להוכיח את [[הוכחות של חוק ההדדיות הריבועית|חוק ההדדיות הריבועית]].
+
+בשדות ציקלוטומיים אחרים יכולים להיות כמה שדות ריבועיים. <math>\mathbb Q(\zeta_8)</math> מכיל שלושה: <math>\mathbb Q(i)</math>, <math>\mathbb Q(\sqrt2)</math> ו-<math>\mathbb Q(\sqrt{-2})</math>. באופן כללי, <math>\mathbb Q(\sqrt d)\subset\mathbb Q(\zeta_{|\Delta|})</math>, מקרה פרטי של [[משפט קרונקר–ובר]].
+
+== טבלה של שדות ריבועיים קטנים ==
+{| class="wikitable" style="text-align:center"
+! השדה !! <math>\Delta</math> !! <math>h</math> !! יחידות !! הערה
+|-
+| <math>\mathbb Q(\sqrt{-3})</math> || −3 || 1 || 6 שורשי יחידה || שלמי אייזנשטיין
+|-
+| <math>\mathbb Q(i)</math> || −4 || 1 || 4 שורשי יחידה || [[חוג השלמים של גאוס]]
+|-
+| <math>\mathbb Q(\sqrt{-7})</math> || −7 || 1 || ±1 || שלמי קליין
+|-
+| <math>\mathbb Q(\sqrt{-2})</math> || −8 || 1 || ±1 || אוקלידי
+|-
+| <math>\mathbb Q(\sqrt{-11})</math> || −11 || 1 || ±1 || אוקלידי
+|-
+| <math>\mathbb Q(\sqrt{-15})</math> || −15 || 2 || ±1 || 
+|-
+| <math>\mathbb Q(\sqrt{-19})</math> || −19 || 1 || ±1 || תחום ראשי שאינו אוקלידי
+|-
+| <math>\mathbb Q(\sqrt{-5})</math> || −20 || 2 || ±1 || <math>6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})</math>
+|-
+| <math>\mathbb Q(\sqrt{-23})</math> || −23 || 3 || ±1 || 
+|-
+| <math>\mathbb Q(\sqrt5)</math> || 5 || 1 || <math>\tfrac{1+\sqrt5}2</math>, נורמה −1 || [[יחס הזהב]]
+|-
+| <math>\mathbb Q(\sqrt2)</math> || 8 || 1 || <math>1+\sqrt2</math>, נורמה −1 || 
+|-
+| <math>\mathbb Q(\sqrt3)</math> || 12 || 1 || <math>2+\sqrt3</math>, נורמה 1 || 
+|-
+| <math>\mathbb Q(\sqrt{13})</math> || 13 || 1 || <math>\tfrac{3+\sqrt{13}}2</math>, נורמה −1 || 
+|-
+| <math>\mathbb Q(\sqrt{17})</math> || 17 || 1 || <math>4+\sqrt{17}</math>, נורמה −1 || 
+|-
+| <math>\mathbb Q(\sqrt{10})</math> || 40 || 2 || <math>3+\sqrt{10}</math>, נורמה −1 || השדה הממשי הראשון עם <math>h\gt1</math>
+|}
+
+== הקשר לתבניות ריבועיות ==
+המחלקות של שדה מדומה מתאימות אחת לאחת למחלקות של תבניות <math>ax^2+bxy+cy^2</math> חיוביות עם <math>b^2-4ac=\Delta</math>. כל מחלקה מכילה תבנית מצומצמת אחת, כזו שמקיימת <math>|b|\le a\le c</math> (וכאשר יש שוויון, <math>b\ge0</math>). לכן אפשר לחשב את <math>h</math> בספירה. עבור <math>\Delta=-20</math> תנאי הצמצום נותן <math>a\le\sqrt{20/3}=2.58</math>, ו-<math>b</math> זוגי:
+* <math>a=1</math>, <math>b=0</math>: <math>c=5</math>, כלומר <math>x^2+5y^2</math>.
+* <math>a=2</math>, <math>b=0</math>: <math>8c=20</math>, אין. <math>a=2</math>, <math>b=2</math>: <math>8c=24</math> ו-<math>c=3</math>, כלומר <math>2x^2+2xy+3y^2</math>.
+שוב <math>h=2</math>. לכן ראשוני שמתפצל ב-<math>\mathbb Q(\sqrt{-5})</math> מיוצג בדיוק על ידי אחת משתי התבניות: <math>29=3^2+5\cdot2^2</math>, ואילו <math>7=2\cdot1+2\cdot1\cdot1+3\cdot1</math>. הפירוט נמצא בערכים [[שדה הגנוס]] ו[[שדה המחלקה של הילברט]].
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/QuadraticField.lean QuadraticField.lean]. בקובץ מוכחים: כפליות הנורמה ודוגמת ההופכי; שתי נוסחאות הדיסקרימיננטה; השורשים של <math>x^2-x-1</math> מודולו 11, 7 ו-5 והמקרה <math>p=2</math>; שאין איבר מנורמה 2 ב-<math>\mathbb Z[\sqrt{-5}]</math> ושהנורמות <math>\pm2,\pm3</math> אינן מתקבלות ב-<math>\mathbb Z[\sqrt{10}]</math>; הערכים של <math>x^2+xy+6y^2</math> בדוגמת <math>\Delta=-23</math>; רשימת הריבועים מודולו 23 והסכום הסופי שנותן <math>h=3</math>; וריבוע סכום גאוס עבור <math>p=5</math>. חסם מינקובסקי, הקשר בין פירוק הפולינום לפירוק האידיאל, נוסחת מספר המחלקה ומספרי המחלקה שבטבלה אינם מוכחים בקובץ; נבדק בו רק החשבון של הדוגמאות. אין אקסיומה ניסיונית, כי הנושא מתמטי טהור.
+
+== ראו גם ==
+* [[שלם ריבועי]]
+* [[שדה ממעלה שלישית]]
+* [[אי-רציונל ריבועי]]
+* [[בעיית מספר המחלקה]]
+* [[חוק הדדיות]]
+* [[כפל מרוכב]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* P. Samuel, ''Algebraic Theory of Numbers'', Dover, 2008
+* I. Stewart, D. Tall, ''Algebraic Number Theory'', Chapman and Hall, 1979, chapter 3
+* D. A. Buell, ''Binary Quadratic Forms: Classical Theory and Modern Computations'', Springer, 1989
+* D. A. Cox, ''Primes of the Form x² + ny²'', Wiley, 1989
+* M. Artin, ''Algebra'', 2nd ed., chapter 13
+* P. Stevenhagen, ''Number Rings'' (lecture notes)
+</div>
+
+[[קטגוריה:תורת המספרים האלגברית]]

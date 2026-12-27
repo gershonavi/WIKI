@@ -61062,6 +61062,45 @@ def _l3431():
     plt.tight_layout()
     save('L3431-1-asymptotic-safety')
 
+@fig('H1000-1-quadratic-field')
+def _h1000():
+    from matplotlib.colors import ListedColormap
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; r5 = np.sqrt(5)
+    for x in range(-5, 6):
+        for y in range(-2, 3):
+            inI = (x + y) % 2 == 0
+            a.plot(x, y * r5, 'o', color=RED if inI else GREY, ms=9 if inI else 5)
+    a.fill([0, 2, 3, 1], [0, 0, r5, r5], color=RED, alpha=0.15); a.fill([-4, -3, -3, -4], [0, 0, r5, r5], color=GREY, alpha=0.3)
+    a.annotate('2', (2, 0), (2.15, 0.25)); a.annotate(r'$1+\sqrt{-5}$', (1, r5), (1.15, r5 + 0.3)); a.annotate('0', (0, 0), (0.12, 0.25))
+    a.set_aspect('equal'); a.set_xlabel('real part'); a.set_ylabel('imaginary part')
+    a.set_title(r'Integers of $Q(\sqrt{-5})$; red: ideal $(2,1+\sqrt{-5})$')
+    b = ax[1]; ps = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+    ds = [-23, -20, -7, -4, -3, 5, 8, 12, 13]
+    def kr(D, p):
+        if p == 2:
+            return 0 if D % 2 == 0 else (1 if D % 8 == 1 else -1)
+        t = pow(D % p, (p - 1) // 2, p)
+        return -1 if t == p - 1 else t
+    M = np.array([[kr(D, p) for p in ps] for D in ds])
+    b.imshow(M, cmap=ListedColormap(['#f3c6c8', '#dddddd', '#b9d3fb']), vmin=-1, vmax=1, aspect='auto')
+    for i in range(len(ds)):
+        for j in range(len(ps)):
+            b.text(j, i, {1: 'S', -1: 'I', 0: 'R'}[M[i, j]], ha='center', va='center', fontsize=10)
+    b.set_xticks(range(len(ps))); b.set_xticklabels(ps); b.set_yticks(range(len(ds))); b.set_yticklabels(ds)
+    b.set_xlabel('prime p'); b.set_ylabel('discriminant'); b.set_title('S = splits, I = inert, R = ramified')
+    c_ = ax[2]; N = 20000; s = np.ones(N, bool); s[:2] = False
+    for i in range(2, 150):
+        if s[i]: s[i * i::i] = False
+    P = np.nonzero(s)[0]
+    for D, col in ((-4, BLUE), (5, RED), (-23, GREEN)):
+        k = np.array([kr(D, int(p)) for p in P]); ok = k != 0
+        c_.plot(P[ok], np.cumsum(k[ok] == 1) / np.arange(1, ok.sum() + 1), color=col, lw=1.6, label=f'discriminant {D}')
+    c_.axhline(0.5, color='k', lw=1, ls=':'); c_.set_xscale('log'); c_.set_ylim(0, 1)
+    c_.set_xlabel('primes up to x'); c_.set_ylabel('fraction that split'); c_.legend(); c_.set_title('Half of the primes split')
+    plt.tight_layout()
+    save('H1000-1-quadratic-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
