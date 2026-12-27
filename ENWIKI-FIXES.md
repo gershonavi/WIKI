@@ -5773,3 +5773,7 @@ Status: proposed, not yet edited.
 - The microscope section gives 70° as the practical limit of the half-angle and a maximum numerical aperture of 1.45 in oil with n = 1.52; sin 70° × 1.52 = 1.43, so 1.45 already needs about 72.5°.
 - Dawes' limit is said to correspond to a 5% dip between the maxima and to a wavelength of 562 nm. At 562 nm the limit 4.56/D equals λ/D, and two equal Airy patterns separated by λ/D have a dip of only about 1.7%. The two statements are inconsistent and need a source.
 - Status: proposed, not yet edited.
+
+## 1372. Exciton
+- No errors found.
+- Status: proposed, not yet edited.

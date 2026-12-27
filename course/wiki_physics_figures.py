@@ -62836,6 +62836,35 @@ def _l2311():
     plt.tight_layout()
     save('L2311-1-rayleigh')
 
+@fig('H2011-1-exciton')
+def _h2011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n in range(2, 13):
+        E = 2172.08 - 92 / (n - .23) ** 2
+        a.plot([.15, .75], [E, E], color=BLUE, lw=2 if n < 6 else 1)
+        if n < 5: a.text(.78, E, f'n = {n}: {E:.1f}', va='center', fontsize=10)
+    a.axhspan(2172.08, 2178, color=RED, alpha=.25); a.text(.45, 2175, 'free electron and hole', ha='center', va='center', fontsize=10, color=RED)
+    a.text(.78, 2169.9, 'n = 5, 6, ... up to 25', va='center', fontsize=9)
+    a.set_xlim(0, 1.35); a.set_ylim(2139, 2178); a.set_xticks([]); a.set_ylabel('photon energy (meV)'); a.set_title('Exciton series of Cu2O: a hydrogen atom in a crystal')
+    b = ax[1]
+    for r, E, s, col in [(13.5, 4.2, 'GaAs', BLUE), (5.4, 15, 'CdSe', BLUE), (1.8, 60, 'ZnO', BLUE), (1.11, 92, 'Cu2O (P series)', BLUE), (1.0, 500, 'MoS2 monolayer', GREEN), (.5, 800, 'organic crystal (Frenkel)', RED)]:
+        b.loglog(r, E, 'o', color=col, ms=8); b.text(r * 1.13, E * 1.06, s, fontsize=9.5)
+    b.axhline(25.9, color='0.4', ls='--'); b.text(3.2, 29, 'k T at 300 K: 26 meV', fontsize=9.5, color='0.3')
+    b.set_xlim(.3, 40); b.set_ylim(2, 2000); b.set_xlabel('radius (nm)'); b.set_ylabel('binding energy (meV)'); b.set_title('Small means strongly bound')
+    c = ax[2]
+    R = np.linspace(1.7, 6, 300); mu = .10086
+    E = 1.74 + .0380998 * np.pi ** 2 / mu / R ** 2 - 1.786 * 1.43996 / 10.6 / R; lam = 1239.84 / E
+    def col(l):
+        s = [(430, (.2, 0, .9)), (480, (0, .5, 1)), (520, (0, .75, .2)), (570, (.85, .85, 0)), (600, (1, .5, 0)), (640, (.9, 0, 0)), (720, (.5, 0, 0))]
+        return [np.interp(l, [q[0] for q in s], [q[1][i] for q in s]) for i in range(3)]
+    for i in range(len(R) - 1): c.plot(R[i:i + 2], lam[i:i + 2], color=col(lam[i]), lw=5)
+    c.plot([2, 3], [486.07, 597.98], 'o', color='k'); c.text(2.12, 477, 'R = 2 nm: 486 nm', fontsize=10); c.text(3.12, 588, 'R = 3 nm: 598 nm', fontsize=10)
+    c.axhline(1239.84 / 1.74, color='0.6', ls=':'); c.text(1.8, 716, 'bulk CdSe: 713 nm', fontsize=9)
+    c.set_xlabel('radius of the dot (nm)'); c.set_ylabel('wavelength (nm)'); c.set_ylim(420, 740); c.set_title('Quantum dot: size sets the colour (Brus formula)')
+    plt.tight_layout()
+    save('H2011-1-exciton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
