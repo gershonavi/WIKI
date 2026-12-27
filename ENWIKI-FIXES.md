@@ -5681,3 +5681,7 @@ Status: proposed, not yet edited.
 ## 1349. Brillouin zone
 - The list of three-dimensional lattices repeats some lattices under two names (for example "Primitive monoclinic (MCL)" and "Monoclinic Lattice (MCL)", and the primitive tetragonal and simple orthorhombic lattices), and "rhombohedral" is misspelled "rhombohederal".
 - Status: proposed, not yet edited.
+
+## 1350. Dynamical system
+- The topological section states that limit sets of systems on compact spaces are "simply connected"; omega-limit sets of flows on compact spaces are non-empty, compact, invariant and connected, but need not be simply connected (a limit cycle is a circle).
+- Status: proposed, not yet edited.

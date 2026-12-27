@@ -62231,6 +62231,41 @@ def _h3004():
     plt.tight_layout()
     save('H3004-1-brillouin-zone')
 
+@fig('H2007-1-dynamical-system')
+def _h2007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th, w = np.meshgrid(np.linspace(-2 * np.pi, 2 * np.pi, 500), np.linspace(-3.2, 3.2, 300))
+    E = .5 * w ** 2 - np.cos(th)
+    a.contour(th, w, E, levels=[-.9, -.6, -.1, .5], colors=[BLUE], linewidths=1.2)
+    a.contour(th, w, E, levels=[1.0], colors=[RED], linewidths=2)
+    a.contour(th, w, E, levels=[1.6, 2.6, 4], colors=[GREEN], linewidths=1.2)
+    a.plot([-2 * np.pi, 0, 2 * np.pi], [0] * 3, 'o', color=BLUE); a.plot([-np.pi, np.pi], [0, 0], 's', color=RED)
+    a.text(0, .12, 'down', ha='center', fontsize=9); a.text(np.pi, .28, 'up', ha='center', fontsize=9)
+    a.text(0, 2.55, 'rotation', color=GREEN, ha='center', fontsize=10, bbox=dict(color='w', pad=1)); a.text(0, -1.02, 'swinging', color=BLUE, ha='center', fontsize=10, bbox=dict(color='w', pad=1))
+    a.set_xlabel('angle (rad)'); a.set_ylabel('angular velocity'); a.set_title('Pendulum: every possible motion at once')
+    b = ax[1]
+    r = np.linspace(2.4, 4, 1400); x = .5 * np.ones_like(r)
+    for _ in range(600): x = r * x * (1 - x)
+    R, X = [], []
+    for _ in range(120):
+        x = r * x * (1 - x); R.append(r); X.append(x)
+    b.plot(np.concatenate(R), np.concatenate(X), ',', color=BLUE, alpha=.25, rasterized=True)
+    b.plot([2.5, 3.2, 3.2], [.6, .7995, .5130], 'o', color=RED, ms=6)
+    b.text(2.43, .66, 'r = 2.5: 0.6', fontsize=9); b.text(3.0, .85, '0.7995', fontsize=9); b.text(3.02, .44, '0.5130', fontsize=9)
+    b.set_xlabel('parameter r'); b.set_ylabel('long-term values of x'); b.set_title('Logistic map x -> r x (1 - x)')
+    c = ax[2]
+    u, v = .3, .3 + 1e-10; U, V = [u], [v]
+    for _ in range(50):
+        u, v = 4 * u * (1 - u), 4 * v * (1 - v); U.append(u); V.append(v)
+    n = np.arange(51); d = np.abs(np.array(U) - np.array(V))
+    c.semilogy(n, np.maximum(d, 1e-12), 'o-', color=BLUE, ms=4, lw=1, label='difference of the two orbits')
+    c.semilogy(n[:34], 1e-10 * 2. ** n[:34], '--', color=RED, label='1e-10 x 2^n')
+    c.axvline(33.2, color='0.6', ls=':'); c.text(34, 1e-9, '33 steps', fontsize=9)
+    c.set_xlabel('step n'); c.set_ylabel('distance'); c.set_title('r = 4: a tiny error doubles every step'); c.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('H2007-1-dynamical-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
