@@ -6143,3 +6143,7 @@ Status: proposed, not yet edited.
 ## 1459. Emission spectrum
 - "Emission coefficient": the text says that the monochromatic emission coefficient is sometimes called the second Einstein coefficient. The Einstein coefficients (A for spontaneous emission, B for absorption and stimulated emission) are transition probabilities of an atom, not a power per unit volume, solid angle and wavelength; the emission coefficient is computed from A. To be checked against the cited textbook before editing.
 - Status: proposed, not yet edited.
+
+## 1460. Lead(II) oxide
+- No errors found.
+- Status: proposed, not yet edited.

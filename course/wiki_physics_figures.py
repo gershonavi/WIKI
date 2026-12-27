@@ -65050,6 +65050,38 @@ def _h1020():
     plt.tight_layout()
     save('H1020-1-emission-spectrum')
 
+@fig('L4434-1-lead-oxide')
+def _l4434():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(20, 888, 200)
+    d = 1670 - 2.20 * (T + 273.15)
+    a.plot(T, d, color=BLUE, lw=2)
+    a.axhline(0, color='k', lw=0.8); a.axvline(486, color='gray', ls=':')
+    a.fill_between(T, d, 0, where=d > 0, color=RED, alpha=0.2); a.fill_between(T, d, 0, where=d < 0, color='#e6c000', alpha=0.35)
+    a.text(90, 180, 'red litharge\nis stable', fontsize=10); a.text(640, -300, 'yellow massicot\nis stable', fontsize=10)
+    a.text(500, 600, '486 °C', fontsize=10)
+    a.set_xlabel('temperature (°C)'); a.set_ylabel('G(massicot) - G(litharge)   (J/mol)')
+    a.set_title('Which form is stable')
+    b = ax[1]
+    lam = np.linspace(380, 780, 400)
+    for lg, col, n in [(653, RED, 'litharge, gap 1.9 eV'), (459, '#c9a800', 'massicot, gap 2.7 eV')]:
+        b.plot(lam, 1 / (1 + np.exp(-(lam - lg) / 12)), color=col, lw=2.5, label=n)
+    for x0, x1, c in [(380, 450, '#6a3df0'), (450, 495, '#2b6cff'), (495, 570, '#2fb344'), (570, 590, '#f2d600'), (590, 620, '#ff9900'), (620, 780, '#e03131')]:
+        b.axvspan(x0, x1, ymin=0, ymax=0.05, color=c)
+    b.set_ylim(-0.08, 1.35); b.set_xlabel('wavelength (nm)'); b.set_ylabel('reflected fraction (schematic)')
+    b.set_title('The band gap sets the colour'); b.legend(fontsize=9, loc='upper left')
+    c = ax[2]
+    v = [46.8, 98.9, 0.010]
+    c.bar(range(3), v, color=[RED, '#c9a800', GREEN]); c.set_yscale('log')
+    for i, s in enumerate(['47', '99', '0.01']):
+        c.text(i, v[i] * 1.25, s, ha='center', fontsize=11)
+    c.set_xticks(range(3)); c.set_xticklabels(['water saturated\nwith litharge', 'water saturated\nwith massicot', 'WHO guideline for\ndrinking water'], fontsize=9)
+    c.set_ylim(1e-3, 1e3); c.set_ylabel('dissolved lead (mg per litre)')
+    c.set_title('"Insoluble" is not harmless')
+    plt.tight_layout()
+    save('L4434-1-lead-oxide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
