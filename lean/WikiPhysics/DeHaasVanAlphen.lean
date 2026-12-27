@@ -31,9 +31,11 @@ open WikiPhysics Real
 noncomputable section
 
 theorem onsager_period (S B₁ B₂ n γ ħ' e' : ℝ) (hS : S ≠ 0) (h1 : B₁ ≠ 0) (h2 : B₂ ≠ 0)
-    (hħ : ħ' ≠ 0) (he : e' ≠ 0) (hπ : π ≠ 0)
+    (hħ : ħ' ≠ 0) (he : e' ≠ 0) (hπ : π ≠ 0) (hn : 0 < n + γ)
     (q1 : S = 2 * π * e' * B₁ * (n + γ) / ħ') (q2 : S = 2 * π * e' * B₂ * (n + 1 + γ) / ħ') :
     1 / B₂ - 1 / B₁ = 2 * π * e' / (ħ' * S) := by
+  have n1 : n + γ ≠ 0 := hn.ne'
+  have n2 : n + 1 + γ ≠ 0 := by linarith
   have a1 : 1 / B₁ = 2 * π * e' * (n + γ) / (ħ' * S) := by
     rw [q1]; field_simp
   have a2 : 1 / B₂ = 2 * π * e' * (n + 1 + γ) / (ħ' * S) := by
