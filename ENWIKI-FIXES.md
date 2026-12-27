@@ -5111,3 +5111,7 @@ Status: proposed, not yet edited.
 - In the section on occurrence, the sentence "Quantized conductance occurs in wires that are ballistic conductors, when the elastic mean free path is much larger than the length of the wire" carries a leftover "[clarification needed]" tag; the condition should also mention that the wire width must be comparable to the Fermi wavelength (few open channels) and that adiabatic contacts are assumed.
 - The citation of Frank et al. (1998) gives the page range redundantly ("280 (1744–1746): 1744–6").
 - Status: proposed, not yet edited.
+
+## 1228. Adiabatic invariant
+- The text describes the "Rayleigh-Lorentz pendulum" in a link but does not explain the attribution to Rayleigh, and the Solvay conference at which Lorentz raised it is not dated (1911).
+- Status: proposed, not yet edited.

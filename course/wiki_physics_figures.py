@@ -57610,6 +57610,68 @@ def _l5401():
     plt.tight_layout()
     save('L5401-1-conductance-quantum')
 
+@fig('L4406-1-adiabatic-invariant')
+def _l4406():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+
+    def run(Tramp, tmax):
+        dt = 0.002
+        n = int(tmax / dt)
+        t = np.arange(n) * dt
+        w = np.where(t < 10, 1.0, np.where(t < 10 + Tramp, 1.0 + (t - 10) / Tramp, 2.0))
+        q, p = 1.0, 0.0
+        Q = np.empty(n); P = np.empty(n)
+        for i in range(n):
+            # symplectic (velocity Verlet) with m = 1
+            p -= 0.5 * dt * w[i] ** 2 * q
+            q += dt * p
+            p -= 0.5 * dt * w[min(i + 1, n - 1)] ** 2 * q
+            Q[i] = q; P[i] = p
+        E = 0.5 * P ** 2 + 0.5 * w ** 2 * Q ** 2
+        return t, w, Q, P, E
+
+    t, w, Q, P, E = run(60 * 2 * np.pi / 1.5, 10 + 60 * 2 * np.pi / 1.5 + 30)
+    a = ax[0]
+    a.plot(t, E, color=RED, lw=1, label='energy E')
+    a.plot(t, E / w, color=BLUE, lw=1.5, label='E / omega (slow ramp)')
+    t2, w2, Q2, P2, E2 = run(0.3, 60)
+    print('fast ratio', (E2 / w2)[-1] / (E2 / w2)[0])
+    a.plot(t2, E2 / w2, color='k', ls='--', lw=1, label='E / omega (fast ramp, 0.3 time units)')
+    a.set_xlabel('time'); a.set_ylabel('value')
+    a.set_title('Oscillator: omega rises from 1 to 2')
+    a.text(150, 0.6, 'E = omega / 2 throughout\nthe slow ramp', fontsize=8, color=RED)
+    a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    m0 = t < 10
+    m1 = t > t[-1] - 6
+    b.plot(Q[m0], P[m0], color=BLUE, label='start: omega = 1')
+    b.plot(Q[m1], P[m1], color=RED, label='end: omega = 2')
+    A0 = np.pi * np.sqrt(2 * E[m0].mean()) * np.sqrt(2 * E[m0].mean()) / 1.0
+    A1 = np.pi * 2 * E[m1].mean() / 2.0
+    b.text(0, 0, 'area J = 2 pi E / omega\nstart %.3f, end %.3f' % (2 * np.pi * E[m0].mean() / 1.0, A1),
+           ha='center', va='center', fontsize=8.5, bbox=dict(fc='white', ec='gray'))
+    b.set_aspect('equal'); b.set_xlabel('q'); b.set_ylabel('p')
+    b.set_title('Phase-space orbits keep their area')
+    b.legend(fontsize=8, loc='upper right')
+    c = ax[2]
+    s = np.linspace(-1, 1, 400)
+    R = 4.0
+    B = 1 + (R - 1) * s ** 2
+    c.plot(s, B, color='k', label='B(s) / B0, mirror ratio 4')
+    for a0, col in [(20, RED), (30, GREEN), (45, BLUE), (70, BLUE)]:
+        sa2 = np.sin(np.radians(a0)) ** 2
+        vpar2 = 1 - sa2 * B
+        ok = vpar2 >= 0
+        c.plot(s[ok], np.sqrt(vpar2[ok]) * 3, color=col, lw=1.2,
+               label='pitch %d deg: v_par (scaled)' % a0)
+    c.axhline(0, color='gray', lw=0.6)
+    c.set_xlabel('position along field line'); c.set_ylabel('B / B0  and  3 v_par / v')
+    c.set_title('Magnetic mirror: loss cone 30 deg')
+    c.legend(fontsize=7.5, loc='upper center')
+    c.set_ylim(0, 4.6)
+    plt.tight_layout()
+    save('L4406-1-adiabatic-invariant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
