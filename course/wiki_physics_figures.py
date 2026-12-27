@@ -59774,6 +59774,47 @@ def _l1116():
     plt.tight_layout()
     save('L1116-1-psychoacoustics')
 
+@fig('L1117-1-transmutation')
+def _l1117():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    def node(N, Z, s, col='#e8eef7'):
+        a.add_patch(Rectangle((N - 0.42, Z - 0.42), 0.84, 0.84, fc=col, ec=INK, lw=1))
+        a.text(N, Z, s, ha='center', va='center', fontsize=9)
+    node(142, 90, 'Th-232', '#d9ead3'); node(143, 90, 'Th-233'); node(142, 91, 'Pa-233'); node(141, 92, 'U-233', '#fce5cd')
+    node(146, 92, 'U-238', '#d9ead3'); node(147, 92, 'U-239'); node(146, 93, 'Np-239'); node(145, 94, 'Pu-239', '#fce5cd')
+    for (x0, y0, x1, y1, col) in [(142.42, 90, 142.58, 90, BLUE), (146.42, 92, 146.58, 92, BLUE),
+                                  (142.58, 90.42, 142.42, 90.58, RED), (141.58, 91.42, 141.42, 91.58, RED),
+                                  (146.58, 92.42, 146.42, 92.58, RED), (145.58, 93.42, 145.42, 93.58, RED)]:
+        a.annotate('', (x1 + (x1 - x0) * 0.4, y1 + (y1 - y0) * 0.4), (x0 - (x1 - x0) * 0.4, y0 - (y1 - y0) * 0.4),
+                   arrowprops=dict(arrowstyle='-|>', color=col, lw=2))
+    a.text(140.6, 94.2, 'blue: neutron capture (N + 1)', color=BLUE, fontsize=9)
+    a.text(140.6, 93.8, 'red: beta decay (N - 1, Z + 1)', color=RED, fontsize=9)
+    a.set_xlim(140.2, 148); a.set_ylim(89.3, 94.7); a.set_xlabel('neutron number N'); a.set_ylabel('proton number Z')
+    a.set_yticks(range(90, 95)); a.set_title('Breeding fissile nuclei')
+    b = ax[1]
+    phi = np.logspace(11, 17, 300); yr = 3.15576e7
+    for nm, T, sg, col in (('Tc-99 (23 b)', 2.111e5, 23, BLUE), ('I-129 (30 b)', 1.61e7, 30, GREEN),
+                           ('Cs-137 (0.25 b)', 30.05, 0.25, RED), ('Sr-90 (0.01 b)', 28.9, 0.01, 'k')):
+        l = np.log(2) / (T * yr)
+        b.loglog(phi, np.log(2) / (l + sg * 1e-24 * phi) / yr, color=col, lw=2, label=nm)
+    b.axvspan(3e13, 1e15, color='0.85', alpha=0.6); b.text(4e13, 2e-2, 'reactors', fontsize=9)
+    b.set_xlabel('thermal neutron flux (per cm2 per s)'); b.set_ylabel('effective half-life (years)')
+    b.set_title('Removal in a neutron flux'); b.legend(fontsize=8, loc='upper right')
+    c_ = ax[2]
+    t = np.linspace(0, 200, 400); l1 = np.log(2) / (21.8 / 1440); l2 = np.log(2) / 26.98
+    # irradiation at constant rate for 30 days, then decay
+    ti = 30.0
+    Pa_on = (1 - np.exp(-l2 * np.minimum(t, ti))) / l2 / ti
+    Pa = Pa_on * np.exp(-l2 * np.maximum(t - ti, 0))
+    U = np.minimum(t, ti) / ti - Pa
+    c_.plot(t, Pa, color=RED, lw=2, label='Pa-233'); c_.plot(t, U, color=BLUE, lw=2, label='U-233')
+    c_.axvspan(0, ti, color='0.85', alpha=0.6); c_.text(3, 1.03, 'irradiation', fontsize=9)
+    c_.set_ylim(0, 1.1); c_.set_xlabel('time (days)'); c_.set_ylabel('nuclei / total neutrons captured')
+    c_.set_title('Th-232 irradiated for 30 days'); c_.legend(fontsize=9, loc='center right')
+    plt.tight_layout()
+    save('L1117-1-transmutation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
