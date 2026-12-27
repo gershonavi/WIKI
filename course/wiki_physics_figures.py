@@ -55310,6 +55310,46 @@ def _l1022():
     plt.tight_layout()
     save('L1022-1-tesla')
 
+@fig('L1023-1-band-structure')
+def _l1023():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    k = np.linspace(-np.pi, np.pi, 400)
+    t = 1.0
+    E = -2 * t * np.cos(k)
+    a.plot(k / np.pi, E, color=BLUE, lw=2, label='tight binding: E = -2t cos(ka), t = 1 eV')
+    a.plot(k / np.pi, -2 * t + t * k ** 2, color=RED, ls='--', lw=1.5, label='parabola at band bottom: m* = hbar^2 / (2 t a^2)')
+    a.fill_between(k / np.pi, -2.2, E, where=np.abs(k) < np.pi / 2, color=ORANGE, alpha=0.3, label='filled states, one electron per atom')
+    a.axhline(0, color='gray', ls=':'); a.text(0.55, 0.12, 'Fermi level (half filling)', fontsize=8)
+    a.set_ylim(-2.3, 2.6); a.set_xlabel('k a / pi'); a.set_ylabel('E (eV)')
+    a.set_title('1D tight-binding band: width 4t'); a.legend(fontsize=7.5, loc='upper center')
+    b = ax[1]
+    kk = np.linspace(-1, 1, 600)
+    G = 2.0; V = 0.15
+    e0 = kk ** 2; e1 = (kk - np.sign(kk + 1e-12) * G) ** 2
+    lo = (e0 + e1) / 2 - np.sqrt(((e0 - e1) / 2) ** 2 + V ** 2)
+    hi = (e0 + e1) / 2 + np.sqrt(((e0 - e1) / 2) ** 2 + V ** 2)
+    b.plot(kk, lo, color=BLUE, lw=2, label='nearly free electrons, |V_G| = 0.15')
+    b.plot(kk, hi, color=BLUE, lw=2)
+    b.plot(kk, e0, color='gray', ls=':', lw=1, label='free electrons (empty lattice)')
+    b.plot(kk, e1, color='gray', ls=':', lw=1)
+    b.annotate('', xy=(0.98, 1 + V), xytext=(0.98, 1 - V), arrowprops=dict(arrowstyle='<->', color=RED))
+    b.text(0.62, 1.0, 'gap 2|V_G|', color=RED, fontsize=9)
+    b.set_xlim(-1, 1); b.set_ylim(0, 2.2); b.set_xlabel('k / (pi / a)'); b.set_ylabel('E / E_0')
+    b.set_title('Gap opens at the zone boundary'); b.legend(fontsize=7.5, loc='upper center')
+    c = ax[2]
+    kx = np.linspace(-np.pi, np.pi, 801)
+    KX, KY = np.meshgrid(kx, kx)
+    E2 = -2 * (np.cos(KX) + np.cos(KY))
+    hist, edges = np.histogram(E2.ravel(), bins=200, range=(-4, 4), density=True)
+    c.plot(0.5 * (edges[1:] + edges[:-1]), hist, color=GREEN, lw=1.5, label='2D square lattice (log peak at E = 0)')
+    E1 = np.linspace(-1.999, 1.999, 600)
+    c.plot(E1 * 2, 1 / (np.pi * np.sqrt(4 - E1 ** 2)) / 2, color=BLUE, lw=1.5, label='1D chain, hopping 2t (same width; 1/sqrt edges)')
+    c.set_xlabel('E / t'); c.set_ylabel('density of states (per t, per site)'); c.set_ylim(0, 0.6)
+    c.set_title('Van Hove singularities'); c.legend(fontsize=7.5, loc='upper right')
+    plt.tight_layout()
+    save('L1023-1-band-structure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
