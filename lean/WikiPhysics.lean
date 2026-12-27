@@ -1355,3 +1355,4 @@ import WikiPhysics.BandGap
 import WikiPhysics.DivergenceTheoremExamples
 import WikiPhysics.CondensedMatterPhysics
 import WikiPhysics.Magnetization
+import WikiPhysics.EntireFunctionExamples
