@@ -4757,3 +4757,8 @@ Status: proposed, not yet edited.
 - The reference for ice X is dated "July 1986" while its volume and year (273, 1996) belong to 1996.
 - The gas-loading media table contains stray text ("Daphne 7474"), and one citation has a malformed page range ("434–442–230").
 - Status: proposed, not yet edited.
+
+## 1151. Klystron
+- Section on variants/uses: the article says klystrons operate "up to hundreds of gigahertz", and the example cited for that range is the CloudSat extended-interaction klystron, but CloudSat's cloud profiling radar works at about 94 GHz, so the example does not support "hundreds of GHz".
+- Section "Gyroklystron": it says gyroklystrons were used "as traveling-wave tube signal amplifiers"; this conflates the gyroklystron with the gyro-TWT, and the cited source concerns gyrotron traveling-wave tubes.
+- Status: proposed, not yet edited.

@@ -53849,6 +53849,45 @@ def _l3201():
     plt.tight_layout()
     save('L3201-1-diamond-anvil-cell')
 
+@fig('L2100-1-klystron')
+def _l2100():
+    from scipy.special import jv
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    X = 1.84; th0 = 12.0
+    for p1 in np.linspace(0, 4 * np.pi, 49):
+        ratio = 1.0 / (1 + (X / th0) * 2 * np.sin(p1)) ** 0.5
+        p2 = p1 + th0 * ratio
+        a.plot([p1 / (2 * np.pi), p2 / (2 * np.pi)], [0, 1], color=BLUE, lw=0.8)
+    a.axhline(1, color=RED, lw=1.5, ls='--')
+    a.text(0.05, 1.03, 'catcher gap', color=RED, fontsize=9)
+    a.text(0.05, 0.03, 'buncher gap', color='k', fontsize=9)
+    a.set_xlabel('time (RF periods)'); a.set_ylabel('distance z / L')
+    a.set_title('Applegate diagram: velocity modulation forms bunches')
+    a.set_xlim(0, 4); a.set_ylim(-0.05, 1.12)
+    a = ax[1]
+    p1 = np.linspace(0, 2 * np.pi, 400000, endpoint=False)
+    for Xv, c in [(0.5, GREEN), (1.0, BLUE), (1.84, RED)]:
+        p2 = np.mod(p1 - Xv * np.sin(p1) + np.pi, 2 * np.pi)
+        h, ed = np.histogram(p2, bins=360, range=(0, 2 * np.pi))
+        cur = h / h.mean()
+        a.plot(np.degrees(0.5 * (ed[1:] + ed[:-1])), cur, color=c, lw=1.6, label='X = %.2f' % Xv)
+    a.set_ylim(0, 8); a.set_xlabel('arrival phase at catcher, bunch centre at 180 (deg)'); a.set_ylabel('beam current i / I0')
+    a.set_title('Current waveform at the catcher'); a.legend(fontsize=9)
+    a = ax[2]
+    x = np.linspace(0, 4, 400)
+    a.plot(x, 2 * jv(1, x), color=BLUE, lw=2, label='fundamental current I1 / I0 = 2 J1(X)')
+    a.plot(x, jv(1, x), color=RED, lw=2, ls='--', label='ideal efficiency J1(X) (M = 1, V2 = V0)')
+    a.plot(x, 2 * jv(2, 2 * x), color=GREEN, lw=1.5, ls=':', label='second harmonic 2 J2(2X)')
+    a.plot([1.841], [2 * 0.5819], 'o', color=BLUE); a.plot([1.841], [0.5819], 'o', color=RED)
+    a.annotate('X = 1.841: 58.2 %', xy=(1.841, 0.5819), xytext=(2.3, 0.25), arrowprops=dict(arrowstyle='->'))
+    a.axhline(0, color='gray', lw=0.5)
+    a.set_xlabel('bunching parameter X'); a.set_ylabel('relative amplitude')
+    a.set_title('Ballistic theory: harmonics and efficiency'); a.legend(fontsize=8, loc='upper right')
+    a.set_ylim(-0.6, 1.6)
+    plt.tight_layout()
+    save('L2100-1-klystron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
