@@ -1259,3 +1259,4 @@ import WikiPhysics.AdiabaticInvariant
 import WikiPhysics.Stellarator
 import WikiPhysics.DetailedBalance
 import WikiPhysics.FermiLiquid
+import WikiPhysics.LandauDamping
