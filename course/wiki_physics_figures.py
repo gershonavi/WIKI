@@ -64046,6 +64046,52 @@ def _h2024():
     plt.tight_layout()
     save('H2024-1-pair-production')
 
+@fig('L4431-1-ionosonde')
+def _l4431():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    fc, h0, ym = 8.0, 200.0, 100.0
+    f = np.linspace(0.05, 7.97, 600); x = f / fc
+    a.plot(f, h0 + ym * (1 - np.sqrt(1 - x**2)), color=BLUE, lw=2, label='true height of reflection')
+    a.plot(f, h0 + ym * x / 2 * np.log((1 + x) / (1 - x)), color=RED, lw=2, label='virtual height (from the delay)')
+    a.axvline(fc, color='gray', ls=':'); a.text(4.6, 420, 'critical\nfrequency 8 MHz', fontsize=9)
+    a.plot([4.8, 4.8], [220, 241.6], 'o', color='k'); a.text(3.7, 249, '241.6', fontsize=9); a.text(4.95, 209, '220', fontsize=9)
+    a.set_ylim(180, 480); a.set_xlim(0, 9)
+    a.set_xlabel('frequency (MHz)'); a.set_ylabel('height (km)')
+    a.set_title('One parabolic layer'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]
+    def vh(f):
+        fE, hE, yE = 3.2, 105.0, 15.0; fF, hF, yF = 8.0, 200.0, 80.0
+        X = f / fE
+        E = np.where(X < 1, hE + yE * X / 2 * np.log(np.abs((1 + X) / (1 - X))), np.nan)
+        XF = f / fF
+        extra = np.where(X > 1, yE * X * np.log(np.abs((X + 1) / (X - 1))) - 2 * yE, np.nan)
+        F = np.where((X > 1) & (XF < 1), hF + extra + yF * XF / 2 * np.log(np.abs((1 + XF) / (1 - XF))), np.nan)
+        return E, F
+    f = np.linspace(1.2, 7.995, 4000); E, F = vh(f)
+    fH = 1.2; fx = (fH + np.sqrt(fH**2 + 4 * f**2)) / 2
+    for y, l in [(E, 'ordinary wave'), (F, None)]:
+        b.plot(f, np.where(y < 600, y, np.nan), color=RED, lw=2, label=l)
+    for y, l in [(E, 'extraordinary wave'), (F, None)]:
+        b.plot(fx, np.where(y < 600, y, np.nan), color=GREEN, lw=2, label=l)
+    b.axvline(8, color=RED, ls=':'); b.axvline(fx[-1], color=GREEN, ls=':'); b.axvline(3.2, color='gray', ls=':')
+    b.text(3.3, 60, 'foE', fontsize=9); b.text(7.2, 60, 'foF2', fontsize=9, color=RED); b.text(8.75, 60, 'fxF2', fontsize=9, color=GREEN)
+    b.text(1.5, 135, 'E layer', fontsize=10); b.text(5.2, 200, 'F layer', fontsize=10)
+    b.set_xlim(1, 10); b.set_ylim(40, 640)
+    b.set_xlabel('frequency (MHz)'); b.set_ylabel('virtual height (km)')
+    b.set_title('A schematic ionogram (model layers)'); b.legend(fontsize=9, loc='upper left')
+    c = ax[2]
+    t = np.linspace(0, 10, 100)
+    c.plot(t, 100 * t, color=BLUE, lw=2, label='transmitted: 100 kHz per second')
+    c.plot(t, 100 * (t - 1.0), color=RED, lw=2, label='echo (delay hugely exaggerated)')
+    c.annotate('', (6, 600), (6, 500), arrowprops=dict(arrowstyle='<->'))
+    c.text(6.5, 380, 'beat = rate x delay\n2 ms gives 200 Hz', fontsize=9)
+    c.set_ylim(0, 1050); c.set_xlim(0, 10)
+    c.set_xlabel('time (s)'); c.set_ylabel('frequency above start (kHz)')
+    c.set_title('Chirp sounder: delay becomes a tone'); c.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L4431-1-ionosonde')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
