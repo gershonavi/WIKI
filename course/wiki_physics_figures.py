@@ -53389,6 +53389,44 @@ def _l3105():
     plt.tight_layout()
     save('L3105-1-path-integral')
 
+@fig('L5104-1-quantum-foundations')
+def _l5104():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(-np.pi, np.pi, 400)
+    a.plot(np.degrees(th), -np.cos(th), color=BLUE, lw=2, label='quantum singlet: E = -cos(theta)')
+    a.plot(np.degrees(th), -1 + 2*np.abs(th)/np.pi, color=RED, ls='--', lw=2, label='simple local model: linear')
+    for d in [45, -45, 135]:
+        a.plot(d, -np.cos(np.radians(d)), 'o', color='k')
+    a.set_xlabel('angle difference alpha - beta (degrees)'); a.set_ylabel('correlation E')
+    a.set_title('Correlations of a spin singlet'); a.legend(fontsize=8, loc='upper center')
+    a = ax[1]
+    names = ['local\nbound', 'Delft 2015\n(measured)', 'Tsirelson\n2 sqrt 2', 'PR box']
+    vals = [2, 2.42, 2*np.sqrt(2), 4]
+    cols = [GREY, GREEN, BLUE, RED]
+    a.bar(range(4), vals, color=cols)
+    a.errorbar([1], [2.42], yerr=[0.20], fmt='none', ecolor='k', capsize=8, lw=2)
+    a.axhline(2, color=GREY, ls=':')
+    for i, v in enumerate(vals):
+        a.text(i, v+(0.28 if i == 1 else 0.08), '%.2f' % v, ha='center', fontsize=10)
+    a.set_xticks(range(4)); a.set_xticklabels(names, fontsize=9)
+    a.set_ylabel('CHSH value |S|'); a.set_ylim(0, 4.6)
+    a.set_title('Local < quantum < no-signalling')
+    a = ax[2]
+    a.axis('off')
+    cells = [['X I', 'I X', 'X X'], ['I Y', 'Y I', 'Y Y'], ['X Y', 'Y X', 'Z Z']]
+    for r in range(3):
+        for c in range(3):
+            a.add_patch(plt.Rectangle((c, 2-r), 0.95, 0.95, fc='#eef3fb', ec=BLUE))
+            a.text(c+0.475, 2-r+0.475, cells[r][c], ha='center', va='center', fontsize=14)
+        a.text(3.15, 2-r+0.475, 'row product +1', va='center', fontsize=10, color=GREEN)
+    for c, t, col in [(0, '+1', GREEN), (1, '+1', GREEN), (2, '-1', RED)]:
+        a.text(c+0.475, -0.3, 'col ' + t, ha='center', fontsize=10, color=col)
+    a.set_xlim(-0.2, 4.6); a.set_ylim(-0.6, 3.1)
+    a.set_title('Mermin-Peres square: no fixed +-1 values')
+    plt.tight_layout()
+    save('L5104-1-quantum-foundations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

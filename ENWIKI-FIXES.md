@@ -4705,3 +4705,8 @@ Status: proposed, not yet edited.
 ## 1140. Path integral formulation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1141. Quantum foundations
+- References: the Mermin (1993) citation ("Hidden variables and the two theorems of John Bell", Rev. Mod. Phys. 65, 803) carries the arXiv identifier 1802.10119, a 2018 identifier, which does not match a 1993 paper and should be checked.
+- Section "Generalized probabilistic theories": the formula stating the purification axiom is rendered with missing symbols, so the definition is not readable as written.
+- Status: proposed, not yet edited.
