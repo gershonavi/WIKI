@@ -1454,3 +1454,4 @@ import WikiPhysics.ConformalSymmetry
 import WikiPhysics.GravitationalConstantMeasurement
 import WikiPhysics.WaveFunctionCollapse
 import WikiPhysics.QuantumFormalism
+import WikiPhysics.CODATAAdjustment
