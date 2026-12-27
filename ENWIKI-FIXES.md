@@ -4605,3 +4605,8 @@ Status: proposed, not yet edited.
 ## 1117. Fokker–Planck equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1118. Gravitational lens
+- The JWST-ER1 lens is described as "approximately 17 billion light-years away" at z ≈ 2; this exceeds any light-travel distance at that redshift (about 10 billion light-years) and must be a comoving distance, which the text should say.
+- The same physicist is spelled "Khvolson" in the text and "Chwolson" in the references.
+- Status: proposed, not yet edited.

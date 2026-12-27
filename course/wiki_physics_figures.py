@@ -52338,6 +52338,47 @@ def _l5016():
     plt.tight_layout()
     save('L5016-1-fokker-planck')
 
+@fig('L1018-1-gravitational-lens')
+def _l1018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    # geometry sketch: observer, lens, source; deflected rays
+    Dl, Ds = 4.0, 10.0
+    a.plot([0], [0], 'ko'); a.text(-0.2, -0.35, 'observer', fontsize=9)
+    a.plot([Dl], [0], 'o', color=ORANGE, ms=14); a.text(Dl - 0.3, -0.45, 'lens M', fontsize=9)
+    beta = 0.06; ys = beta * Ds
+    a.plot([Ds], [ys], '*', color=RED, ms=14); a.text(Ds - 0.4, ys + 0.2, 'source', fontsize=9)
+    thE = 0.12
+    tp = (beta + np.sqrt(beta ** 2 + 4 * thE ** 2)) / 2; tm = (beta - np.sqrt(beta ** 2 + 4 * thE ** 2)) / 2
+    for th, col in [(tp, BLUE), (tm, GREEN)]:
+        yl = th * Dl
+        a.plot([0, Dl], [0, yl], color=col, lw=1.8); a.plot([Dl, Ds], [yl, ys], color=col, lw=1.8)
+        a.plot([0, Ds], [0, th * Ds], color=col, lw=0.8, ls=':')
+        a.plot(Ds, th * Ds, 'o', color=col, mfc='white')
+    a.plot([0, Ds], [0, ys], color='gray', lw=0.8, ls='--')
+    a.text(6.5, 1.55, 'apparent images (dotted)', fontsize=8, color=BLUE)
+    a.set_xlim(-0.6, 10.8); a.set_ylim(-1.6, 2.0); a.axis('off')
+    a.set_title('Point-mass lens: two images on either side of the lens')
+    b = ax[1]
+    u = np.linspace(0.05, 2.5, 400)
+    b.plot(u, (u ** 2 + 2) / (u * np.sqrt(u ** 2 + 4)), color=BLUE, lw=2, label='total magnification (u^2+2) / (u sqrt(u^2+4))')
+    for uu in [0.1, 0.5, 1.0]:
+        m = (uu ** 2 + 2) / (uu * np.sqrt(uu ** 2 + 4))
+        b.plot(uu, m, 'ko'); b.annotate('u = %.1f: %.2f' % (uu, m), (uu, m), textcoords='offset points', xytext=(8, 4), fontsize=8)
+    b.set_yscale('log'); b.set_xlabel('source offset u = beta / theta_E'); b.set_ylabel('magnification')
+    b.set_title('Microlensing magnification'); b.legend(fontsize=8)
+    c = ax[2]
+    t = np.linspace(-60, 60, 600)
+    tE = 19.1
+    for u0, col in [(0.1, RED), (0.3, ORANGE), (0.7, GREEN)]:
+        uu = np.sqrt(u0 ** 2 + (t / tE) ** 2)
+        c.plot(t, (uu ** 2 + 2) / (uu * np.sqrt(uu ** 2 + 4)), color=col, lw=2, label='impact parameter u0 = %.1f' % u0)
+    c.set_xlabel('time from peak (days)'); c.set_ylabel('magnification')
+    c.set_title('Light curves: M = 0.3 Msun, D_l = 4 kpc, D_s = 8 kpc, v = 200 km/s', fontsize=9)
+    c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1018-1-gravitational-lens')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
