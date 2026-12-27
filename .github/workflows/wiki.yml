@@ -3,11 +3,15 @@ name: Sync GitHub wiki
 on:
   push:
     branches: [main]
-    paths: ['pages/**', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'sync_wiki.py', '.github/workflows/wiki.yml']
+    paths: ['pages/**', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'COMPLEXITY.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'sync_wiki.py', '.github/workflows/wiki.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: false
 
 jobs:
   sync:
