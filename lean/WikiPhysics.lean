@@ -1297,3 +1297,4 @@ import WikiPhysics.PvsNPFoundations
 import WikiPhysics.Helicity
 import WikiPhysics.IntegrableSystem
 import WikiPhysics.Hydroxyapatite
+import WikiPhysics.RiemannTensor
