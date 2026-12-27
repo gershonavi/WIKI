@@ -65385,6 +65385,22 @@ def _h1021():
     plt.tight_layout()
     save('H1021-1-conservation-law')
 
+@fig('H1022-1-chip-seq')
+def _h1022():
+    from math import factorial
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); rng = np.random.default_rng(4); a = ax[0]; d = rng.normal(200, 25, 1500); s = rng.normal(0, 30, 1500); bins = np.arange(-400, 401, 20); fw = rng.random(1500) < .5
+    bg = lambda: rng.uniform(-400, 400, 120)
+    a.hist(np.r_[(s - d / 2)[fw], bg()], bins, color=BLUE, alpha=.7, label='forward-strand reads'); h, e_ = np.histogram(np.r_[(s + d / 2)[~fw], bg()], bins); a.bar(e_[:-1] + 10, -h, 20, color=RED, alpha=.7, label='reverse-strand reads')
+    a.axvline(0, color='k', ls='--'); a.text(8, 118, 'binding site'); a.annotate('', (100, 55), (-100, 55), arrowprops=dict(arrowstyle='<->')); a.text(12, 60, 'd = 200', fontsize=9); a.set_ylim(-190, 230); a.set_xlabel('position (base pairs)'); a.set_ylabel('reads (reverse strand drawn downward)'); a.legend(fontsize=9, loc='lower left'); a.set_title('Two hills around one site')
+    b = ax[1]; k = np.arange(1, 16)
+    for l, col in ((.74, BLUE), (3, ORANGE)): P = [sum(np.exp(-l) * l ** i / factorial(i) for i in range(q, q + 50)) for q in k]; b.semilogy(k, np.array(P) * 1.35e7, 'o-', color=col, label=f'background {l} reads per window')
+    b.axhline(1, color=RED, ls='--'); b.text(1, .2, 'one false window per genome', color=RED, fontsize=9); b.set_ylim(1e-6, 1e9); b.set_xlabel('height of the pile (reads in 200 bp)'); b.set_ylabel('windows expected by chance'); b.legend(fontsize=9); b.set_title('How high is high enough?')
+    c_ = ax[2]; N = np.linspace(0, 100, 200); c_.plot(N, N, color=GREY, ls=':', label='no duplicates')
+    for C, col in ((5, RED), (20, BLUE), (100, GREEN)): c_.plot(N, C * (1 - np.exp(-N / C)), color=col, lw=2.4, label=f'library of {C} million')
+    c_.set_ylim(0, 70); c_.set_xlabel('reads (millions)'); c_.set_ylabel('different fragments (millions)'); c_.legend(fontsize=9, loc='upper left'); c_.set_title('Library complexity')
+    plt.tight_layout()
+    save('H1022-1-chip-seq')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

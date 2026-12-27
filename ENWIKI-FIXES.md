@@ -6202,3 +6202,7 @@ Status: proposed, not yet edited.
 ## 1473. Conservation law
 - Table of exact conservation laws: the row for colour charge gives 3 as the number of parameters of the SU(3) symmetry, and the row for weak isospin gives 1 for SU(2). The groups have 8 and 3 generators; the numbers of commuting (simultaneously measurable) charges are 2 and 1. The column should say what it counts and use one convention. To be checked against the live table before editing.
 - Status: proposed, not yet edited.
+
+## 1474. ChIP sequencing
+- No errors found.
+- Status: proposed, not yet edited.
