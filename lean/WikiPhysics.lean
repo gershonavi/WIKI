@@ -1277,3 +1277,4 @@ import WikiPhysics.HundsRules
 import WikiPhysics.RareEarthElements
 import WikiPhysics.KochenSpeckerTheorem
 import WikiPhysics.PauliEquation
+import WikiPhysics.OpticalTweezers
