@@ -57549,6 +57549,67 @@ def _l3406():
     plt.tight_layout()
     save('L3406-1-curie-unit')
 
+@fig('L5401-1-conductance-quantum')
+def _l5401():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.linspace(-0.5, 5.5, 1200)   # Fermi energy above first threshold, in units of hbar*omega_y
+    wy_over_wx = 3.0
+
+    def G(Ef, kT):
+        if kT == 0:
+            return sum(1 / (1 + np.exp(-2 * np.pi * wy_over_wx * (Ef - n))) for n in range(8))
+        x = np.linspace(-12 * kT, 12 * kT, 801)
+        w = 1 / (4 * kT * np.cosh(x / (2 * kT)) ** 2)
+        tot = np.zeros_like(Ef)
+        for i, e in enumerate(Ef):
+            g = sum(1 / (1 + np.exp(-2 * np.pi * wy_over_wx * (e + x - n))) for n in range(8))
+            tot[i] = np.trapezoid(g * w, x)
+        return tot
+    a.plot(E, G(E, 0), color=BLUE, lw=2, label='T = 0')
+    a.plot(E, G(E, 0.08), color=GREEN, lw=1.6, label='kT = 0.08 hbar omega_y')
+    a.plot(E, G(E, 0.25), color=RED, lw=1.6, label='kT = 0.25 hbar omega_y')
+    for n in range(1, 6):
+        a.axhline(n, color=GREY, lw=0.6, ls=':')
+    a.set_xlabel('(E_F - E_0) / hbar omega_y   (set by gate voltage)')
+    a.set_ylabel('conductance G / G0')
+    a.set_title('Quantized steps of a point contact (saddle point)')
+    a.legend(fontsize=8, loc='upper left')
+    a.set_xlim(-0.5, 5.5); a.set_ylim(0, 6.2)
+    a = ax[1]
+    k = np.linspace(-1.6, 1.6, 400)
+    Ek = k ** 2
+    a.plot(k, Ek, color=INK, lw=1.5)
+    muL, muR = 1.6, 1.0
+    kr = k[(k > 0) & (Ek <= muL)]
+    kl = k[(k < 0) & (Ek <= muR)]
+    a.fill_between(kr, kr ** 2, muL, color=BLUE, alpha=0.0)
+    a.plot(kr, kr ** 2, color=BLUE, lw=5, alpha=0.6, label='right-movers, filled to mu_L')
+    a.plot(kl, kl ** 2, color=RED, lw=5, alpha=0.6, label='left-movers, filled to mu_R')
+    a.axhline(muL, color=BLUE, ls='--', lw=1); a.axhline(muR, color=RED, ls='--', lw=1)
+    a.text(-1.55, muL + 0.05, 'mu_L', color=BLUE, fontsize=9); a.text(-1.55, muR + 0.05, 'mu_R', color=RED, fontsize=9)
+    a.annotate('', xy=(1.45, muL), xytext=(1.45, muR), arrowprops=dict(arrowstyle='<->', color=INK))
+    a.text(1.0, 1.27, 'window eV', fontsize=9)
+    ks = np.linspace(np.sqrt(muR), np.sqrt(muL), 50)
+    a.fill_between(ks, ks ** 2, muL, color=BLUE, alpha=0.15)
+    a.set_xlabel('wavenumber k (arb. units)'); a.set_ylabel('energy E (arb. units)')
+    a.set_xlim(-1.6, 1.6); a.set_ylim(0, 2.4)
+    a.set_title('One channel: net current from the eV window')
+    a.legend(fontsize=8, loc='upper center')
+    a = ax[2]
+    lamF = 41.8
+    W = np.linspace(0, 250, 1000)
+    a.plot(W, np.floor(2 * W / lamF), color=BLUE, lw=2, label='N = floor(2W / lambda_F)')
+    a.plot(W, 2 * W / lamF, '--', color=RED, lw=1.5, label='classical (Sharvin) limit 2W / lambda_F')
+    a.plot([200], [9], 'o', color=INK)
+    a.annotate('W = 200 nm: N = 9, R = 1434 ohm', (200, 9), xytext=(95, 3.0), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlabel('channel width W (nm)'); a.set_ylabel('open channels N  (= G / G0)')
+    a.set_title('Channel counting, lambda_F = 41.8 nm')
+    a.legend(fontsize=8, loc='upper left'); a.set_xlim(0, 250); a.set_ylim(0, 12.5)
+    plt.tight_layout()
+    save('L5401-1-conductance-quantum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

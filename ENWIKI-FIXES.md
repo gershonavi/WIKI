@@ -5106,3 +5106,8 @@ Status: proposed, not yet edited.
 - The text says the becquerel was given official SI status in 1975, but the radiation-quantities table dates it 1974.
 - The text says the curie was redefined as 3.7×10^10 decays per second in 1964, but the same table dates the curie's derivation 1953.
 - Status: proposed, not yet edited.
+
+## 1227. Conductance quantum
+- In the section on occurrence, the sentence "Quantized conductance occurs in wires that are ballistic conductors, when the elastic mean free path is much larger than the length of the wire" carries a leftover "[clarification needed]" tag; the condition should also mention that the wire width must be comparable to the Fermi wavelength (few open channels) and that adiabatic contacts are assumed.
+- The citation of Frank et al. (1998) gives the page range redundantly ("280 (1744–1746): 1744–6").
+- Status: proposed, not yet edited.
