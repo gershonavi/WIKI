@@ -10,6 +10,9 @@ import Mathlib
   sixth and the fifth power of the temperature ratio; the tabulated value (axiom: 0.2234, standard-atmosphere table, OUR bar ±0.0005) does. This is a coarse check; the value 0.223 itself was
   computed numerically.
 * `parcel`, `mass_below`, `column`: the remaining numbers.
+* `moist_lapse_warm`: the moist lapse rate at 25 °C and 1000 hPa (q_s = 0.02035) is between 3.8 and 4.0 K/km.
+* `rain_latent_heat`, `thickness_ratio`, `updraft`, `geostrophic`: the added worked examples.
+* `potential_temperature`: d/dp of ln T − κ ln p vanishes when dT/dp = κT/p, so T·p^(−κ) is conserved.
 -/
 
 namespace WikiPhysics.TroposphereLapseRate
@@ -51,6 +54,38 @@ theorem parcel : |(25 : ℝ) - 9.8 * 1.04 - 5 * (4 - 1.04)| < 0.1 ∧ |(25 : ℝ
   constructor <;> rw [abs_lt] <;> constructor <;> norm_num
 
 theorem column : (10300 : ℝ) < 101325 / 9.80665 ∧ (101325 : ℝ) / 9.80665 < 10340 := by norm_num
+
+theorem moist_lapse_warm :
+    (3.8 : ℝ) < 9.81 / 1005 * 1000 * ((1 + 2.45e6 * 0.02035 / (287.05 * 298.15)) /
+      (1 + 0.622 * 2.45e6 ^ 2 * 0.02035 / (1005 * 287.05 * 298.15 ^ 2))) ∧
+    (9.81 : ℝ) / 1005 * 1000 * ((1 + 2.45e6 * 0.02035 / (287.05 * 298.15)) /
+      (1 + 0.622 * 2.45e6 ^ 2 * 0.02035 / (1005 * 287.05 * 298.15 ^ 2))) < 4.0 := by
+  constructor <;> norm_num
+
+theorem rain_latent_heat : (77 : ℝ) < 1000 * 2.45e6 / 3.156e7 ∧ (1000 : ℝ) * 2.45e6 / 3.156e7 < 78 := by
+  constructor <;> norm_num
+
+theorem thickness_ratio : (5270 : ℝ) < 287 * 260 / 9.81 * Real.log 2 ∧ 287 * 260 / 9.81 * Real.log 2 < (5280 : ℝ) := by
+  have l1 := Real.log_two_gt_d9
+  have l2 := Real.log_two_lt_d9
+  constructor <;> nlinarith
+
+theorem updraft : (62 : ℝ) ^ 2 < 2 * 9.81 * (5 / 250) * 1e4 ∧ (2 : ℝ) * 9.81 * (5 / 250) * 1e4 < 63 ^ 2 := by
+  constructor <;> norm_num
+
+theorem geostrophic : (26 : ℝ) < 9.81 / 1e-4 * (800 / 3e6) ∧ (9.81 : ℝ) / 1e-4 * (800 / 3e6) < 26.2 := by
+  constructor <;> norm_num
+
+theorem potential_temperature (T : ℝ → ℝ) (κ p : ℝ) (hT : T p ≠ 0) (hp : p ≠ 0)
+    (h : HasDerivAt T (κ * T p / p) p) :
+    HasDerivAt (fun x => Real.log (T x) - κ * Real.log x) 0 p := by
+  have h1 := h.log hT
+  have h2 := (Real.hasDerivAt_log hp).const_mul κ
+  have h3 := h1.sub h2
+  have e : κ * T p / p / T p - κ * p⁻¹ = 0 := by
+    first | (field_simp; done) | (field_simp; ring)
+  rw [e] at h3
+  exact h3
 
 end
 
