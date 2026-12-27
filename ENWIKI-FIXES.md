@@ -5868,3 +5868,7 @@ Status: proposed, not yet edited.
 ## 1394. Magnetic susceptibility
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1395. Divisor function
+- No errors found.
+- Status: proposed, not yet edited.

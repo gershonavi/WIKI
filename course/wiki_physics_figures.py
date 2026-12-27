@@ -63459,6 +63459,33 @@ def _h1007():
     plt.tight_layout()
     save('H1007-1-susceptibility')
 
+@fig('H2018-1-divisor-function')
+def _h2018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = 60000
+    d = np.zeros(N + 1, int); s = np.zeros(N + 1, int)
+    for k in range(1, N + 1): d[k::k] += 1; s[k::k] += k
+    a = ax[0]
+    n = np.arange(1, 201); a.plot(n, d[1:201], 'o', ms=3.5, color=BLUE); m = 0
+    for k in n:
+        if d[k] > m:
+            m = d[k]; a.plot(k, d[k], 'o', ms=8, color=RED)
+            if k >= 12: a.text(k, d[k] + .5, str(k), ha='center', fontsize=9, color=RED)
+    a.set_xlabel('n'); a.set_ylabel('number of divisors d(n)'); a.set_ylim(0, 20.5); a.set_title('Single values jump')
+    b = ax[1]
+    n = np.arange(2, 1001); av = np.cumsum(d[1:1001])[1:] / n
+    b.semilogx(n, av, color=BLUE, lw=2, label='average of d(1), ..., d(n)'); b.semilogx(n, np.log(n) + 2 * .5772157 - 1, color=RED, ls='--', lw=1.8, label='ln n + 2 gamma - 1')
+    b.set_xlabel('n'); b.set_ylabel('average number of divisors'); b.legend(fontsize=9.5); b.set_title('The average is smooth (Dirichlet)')
+    c = ax[2]
+    n = np.arange(3, N + 1); r = s[3:] / (n * np.log(np.log(n)))
+    q = (r > 1.2) & (n > 20); c.semilogx(n[q], r[q], ',', color=BLUE, alpha=.6, rasterized=True)
+    e = 1.7810724
+    c.axhline(e, color=RED, lw=1.8, label='e^gamma = 1.7811')
+    h = (r >= e) & (n > 20); c.plot(n[h], r[h], 'o', ms=5, color='k', label='exceptions'); c.annotate('5040', xy=(5040, r[5037]), xytext=(9000, 1.93), arrowprops=dict(arrowstyle='->'), fontsize=10)
+    c.set_ylim(1.2, 2.45); c.set_xlabel('n'); c.set_ylabel('sigma(n) / (n ln ln n)'); c.legend(fontsize=9.5, loc='upper right'); c.set_title("Robin: no exception after 5040 iff Riemann's hypothesis")
+    plt.tight_layout()
+    save('H2018-1-divisor-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
