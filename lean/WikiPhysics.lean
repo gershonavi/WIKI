@@ -1438,3 +1438,4 @@ import WikiPhysics.ColorCharge
 import WikiPhysics.PhaseVelocity
 import WikiPhysics.LorentzFactorBasics
 import WikiPhysics.NdYAGLaser
+import WikiPhysics.SU3Group
