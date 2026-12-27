@@ -57953,6 +57953,44 @@ def _l4408():
     plt.tight_layout()
     save('L4408-1-langmuir-probe')
 
+@fig('L1109-1-nif-yields')
+def _l1109():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    shots = [(2013.7, 0.0144, '2013'), (2018.5, 0.054, '2018'), (2021.6, 1.3, 'Aug 2021'),
+             (2022.93, 3.15, 'Dec 2022'), (2023.58, 3.88, 'Jul 2023'), (2024.1, 5.2, 'Feb 2024'), (2025.3, 8.6, '2025')]
+    x = [s[0] for s in shots]; y = [s[1] for s in shots]
+    a.semilogy(x, y, 'o-', color=BLUE, lw=2, ms=6, label='fusion yield (MJ)')
+    offs = {'Dec 2022': (-48, 4), 'Jul 2023': (6, -12), 'Feb 2024': (-46, 6), '2025': (-10, 8)}
+    for xi, yi, t in shots:
+        a.annotate(t, (xi, yi), textcoords='offset points', xytext=offs.get(t, (-10, 8)), fontsize=8)
+    a.axhline(2.05, color=RED, ls='--', lw=1.2, label='laser energy ~2 MJ (target gain = 1)')
+    a.set_xlabel('year'); a.set_ylabel('fusion energy (MJ, log scale)')
+    a.set_xlim(2012.5, 2026); a.set_ylim(0.005, 30)
+    a.set_title('NIF fusion yield of selected shots'); a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    stages = ['capacitor\nbank', 'laser IR', 'laser UV', 'X-rays on\ncapsule', 'into fuel']
+    vals = [400, 3.0, 1.8, 0.150, 0.012]
+    b.bar(range(5), vals, color=[GREEN, RED, BLUE, BLUE, RED], alpha=0.8)
+    b.set_yscale('log')
+    for i, v in enumerate(vals):
+        b.text(i, v * 1.3, f'{v:g} MJ', ha='center', fontsize=9)
+    b.set_xticks(range(5)); b.set_xticklabels(stages, fontsize=8)
+    b.set_ylabel('energy (MJ, log scale)'); b.set_ylim(0.005, 2000)
+    b.set_title('Energy chain in an indirect-drive shot')
+    c = ax[2]
+    lab = ['Aug 2021', 'Dec 2022', 'Jul 2023', 'Feb 2024']
+    gain = [1.3 / 1.8, 3.15 / 2.05, 3.88 / 2.05, 5.2 / 2.2]
+    c.bar(range(4), gain, color=[BLUE, RED, RED, RED], alpha=0.8)
+    for i, g in enumerate(gain):
+        c.text(i, g + 0.05, f'{g:.2f}', ha='center', fontsize=9)
+    c.axhline(1, color='k', ls='--', lw=1); c.text(3.4, 1.04, 'breakeven', fontsize=8, ha='right')
+    c.set_xticks(range(4)); c.set_xticklabels(lab)
+    c.set_ylabel('target gain = fusion energy / laser energy'); c.set_ylim(0, 2.8)
+    c.set_title('Target gain since ignition')
+    plt.tight_layout()
+    save('L1109-1-nif-yields')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

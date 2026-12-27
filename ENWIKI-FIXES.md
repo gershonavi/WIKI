@@ -5146,3 +5146,7 @@ Status: proposed, not yet edited.
 - The name of the second-derivative method is spelled "Druyvestein" in the body and "Druyvesteyn" in the references; the standard spelling is Druyvesteyn.
 - Leftover template text (a "CS1 maint" fragment and a "[clarification needed]" on "a meander") appears in the body.
 - Status: proposed, not yet edited.
+
+## 1235. National Ignition Facility
+- The lead says the 2.05 MJ pulse of December 2022 took about 300 MJ to produce, while a later section speaks of about 400 MJ of power input (the capacitor-bank energy), without reconciling the two figures.
+- Status: proposed, not yet edited.
