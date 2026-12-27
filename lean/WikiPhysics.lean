@@ -1422,3 +1422,4 @@ import WikiPhysics.WeylSpinor
 import WikiPhysics.DivisorFunctionExamples
 import WikiPhysics.BooleanAlgebraArticle
 import WikiPhysics.SolarMass
+import WikiPhysics.TensorField
