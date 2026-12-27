@@ -1265,3 +1265,4 @@ import WikiPhysics.Magnon
 import WikiPhysics.SchottkyBarrier
 import WikiPhysics.BeerLambertLaw
 import WikiPhysics.BlochEquations
+import WikiPhysics.ExteriorAlgebra
