@@ -1284,3 +1284,4 @@ import WikiPhysics.SecondHarmonicGeneration
 import WikiPhysics.RadiationShielding
 import WikiPhysics.Sonoluminescence
 import WikiPhysics.KondoEffect
+import WikiPhysics.MagneticAnisotropy
