@@ -62551,6 +62551,39 @@ def _l3440():
     plt.tight_layout()
     save('L3440-1-caesium-137')
 
+@fig('H3005-1-theta-function')
+def _h3005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-.5, .5, 500); n = np.arange(1, 60)
+    for Dt, col in [(.002, RED), (.005, '#e16f24'), (.02, GREEN), (.05, BLUE), (.1, 'k')]:
+        u = 1 + 2 * (np.exp(-4 * np.pi ** 2 * n ** 2 * Dt)[:, None] * np.cos(2 * np.pi * n[:, None] * x)).sum(0)
+        a.plot(x, u, color=col, lw=2, label=f'D t = {Dt:g}')
+    a.axhline(1, color='0.6', ls=':', lw=1)
+    a.set_xlabel('position on a ring of circumference 1'); a.set_ylabel('temperature'); a.set_title('Theta as spreading heat')
+    a.legend(fontsize=9)
+    b = ax[1]
+    t = np.logspace(-1.3, .6, 300)
+    th = 1 + 2 * np.exp(-np.pi * n[:, None] ** 2 * t).sum(0)
+    b.loglog(t, th, color='k', lw=3, label='theta(t)')
+    b.loglog(t, 1 / np.sqrt(t), '--', color=RED, lw=1.8, label='1 / sqrt(t)')
+    b.loglog(t, 1 + 2 * np.exp(-np.pi * t), '--', color=BLUE, lw=1.8, label='1 + 2 exp(-pi t)')
+    b.plot(1, 1.0864, 'o', color=GREEN, ms=9); b.text(1.1, 1.17, 't = 1: 1.0864', color=GREEN, fontsize=10)
+    b.set_ylim(.8, 5); b.set_yticks([1, 2, 3, 4]); b.set_yticklabels(['1', '2', '3', '4']); b.minorticks_off()
+    b.set_xticks([.1, 1]); b.set_xticklabels(['0.1', '1'])
+    b.set_xlabel('t'); b.set_ylabel('theta(t)'); b.set_title('Inversion: theta(1/t) = sqrt(t) theta(t)'); b.legend(fontsize=9)
+    d = ax[2]
+    g = np.arange(-6, 7); X, Y = np.meshgrid(g, g); R2 = X ** 2 + Y ** 2
+    d.plot(X.ravel(), Y.ravel(), '.', color='0.7', ms=5)
+    p = np.linspace(0, 2 * np.pi, 300)
+    for N, col in [(5, BLUE), (25, RED)]:
+        d.plot(np.sqrt(N) * np.cos(p), np.sqrt(N) * np.sin(p), color=col, lw=1.3)
+        m = R2 == N; d.plot(X[m], Y[m], 'o', color=col, ms=8, label=f'a^2 + b^2 = {N}: {m.sum()} points')
+    d.set_aspect('equal'); d.set_xlim(-6.4, 6.4); d.set_ylim(-6.4, 8.6); d.legend(fontsize=9, loc='upper center', ncol=2)
+    d.set_xlabel('a'); d.set_ylabel('b'); d.set_title('theta squared counts lattice points')
+    plt.tight_layout()
+    save('H3005-1-theta-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

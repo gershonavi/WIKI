@@ -5729,3 +5729,7 @@ Status: proposed, not yet edited.
 ## 1361. Caesium-137
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1362. Theta function
+- The reference to Yi (2004) is listed twice with the same DOI, and a visible "ISBN / Date incompatibility" template error remains in the reference list.
+- Status: proposed, not yet edited.
