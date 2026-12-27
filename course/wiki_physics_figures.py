@@ -58164,6 +58164,66 @@ def _l5403():
     plt.tight_layout()
     save('L5403-1-bloch-equations')
 
+@fig('L5404-1-victor-veselago')
+def _l5404():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.axvspan(0, 2, color='#d9e4f2')
+    a.axvline(0, color=INK, lw=1)
+    a.plot([0, 0], [-2, 2], color=GREY, lw=0.8, ls='--')
+    a.plot([-2, 2], [0, 0], color=GREY, lw=0.8, ls=':')
+    th1 = np.radians(30)
+    a.annotate('', xy=(0, 0), xytext=(-2 * np.cos(th1), 2 * np.sin(th1)),
+               arrowprops=dict(arrowstyle='->', color=INK, lw=2))
+    th2 = np.arcsin(np.sin(th1) / 1.5)
+    a.annotate('', xy=(2 * np.cos(th2), 2 * np.sin(th2)), xytext=(0, 0),
+               arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.annotate('', xy=(2 * np.cos(th2), -2 * np.sin(th2)), xytext=(0, 0),
+               arrowprops=dict(arrowstyle='->', color=BLUE, lw=2, ls='--'))
+    a.text(-1.9, 1.2, 'incident, 30 deg', fontsize=9)
+    a.text(0.9, 0.85, 'n = -1.5: -19.5 deg', fontsize=9, color=RED)
+    a.text(0.9, -0.95, 'n = +1.5: +19.5 deg', fontsize=9, color=BLUE)
+    a.text(0.1, -1.8, 'medium', fontsize=9); a.text(-1.9, -1.8, 'air, n = 1', fontsize=9)
+    a.set_xlim(-2, 2); a.set_ylim(-2, 2); a.set_aspect('equal')
+    a.set_xticks([]); a.set_yticks([])
+    a.set_title('Negative refraction (Snell law with n < 0)')
+    a = ax[1]
+    d, a0 = 1.0, 0.4
+    a.axvspan(0, d, color='#d9e4f2')
+    a.text(0.25, 0.92, 'slab, n = -1', fontsize=9)
+    for th in np.radians([-50, -35, -20, -8, 8, 20, 35, 50]):
+        t = np.tan(th)
+        xs = [-a0, 0, d, 2 * d - a0 + 0.35]
+        ys = [0, a0 * t, a0 * t - d * t, a0 * t - d * t + (2 * d - a0 + 0.35 - d) * t]
+        a.plot(xs, ys, color=RED, lw=1)
+    a.plot([-a0], [0], 'o', color=INK); a.text(-a0 - 0.05, 0.08, 'source', fontsize=9, ha='right')
+    a.plot([a0], [0], 'o', color=BLUE); a.text(a0, -0.12, 'focus 1', fontsize=8, ha='center')
+    a.plot([2 * d - a0], [0], 'o', color=BLUE); a.text(2 * d - a0, -0.12, 'focus 2', fontsize=8, ha='center')
+    a.annotate('', xy=(2 * d - a0, -0.8), xytext=(-a0, -0.8), arrowprops=dict(arrowstyle='<->', color=INK))
+    a.text(0.6, -0.76, '2d', fontsize=9, ha='center')
+    a.set_xlim(-0.8, 2.0); a.set_ylim(-1, 1)
+    a.set_xlabel('position (units of slab thickness d)'); a.set_yticks([])
+    a.set_title('Veselago lens: flat slab, a = 0.4 d')
+    a = ax[2]
+    w = np.linspace(0.6, 2.0, 800)
+    eps = 1 - 1.6 ** 2 / w ** 2
+    mu = 1 - 0.5 * w ** 2 / (w ** 2 - 1)
+    mu = np.where(np.abs(w - 1) < 0.01, np.nan, mu)
+    a.plot(w, eps, color=BLUE, lw=2, label='epsilon (wires), wp = 1.6')
+    a.plot(w, mu, color=RED, lw=2, label='mu (resonators), w0 = 1, F = 0.5')
+    a.axvspan(1, np.sqrt(2), color=GREEN, alpha=0.15)
+    a.text(1.02, 2.3, 'both < 0:\nn < 0', fontsize=9, color=GREEN)
+    a.axhline(0, color=GREY, lw=0.8)
+    a.plot([1.2, 1.2], [-0.778, -0.636], 'o', color=INK, ms=4)
+    a.annotate('w = 1.2: n = -0.70', (1.2, -0.7), xytext=(1.45, -2.2), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_ylim(-4, 3); a.set_xlim(0.6, 2.0)
+    a.set_xlabel('frequency w (units of w0)'); a.set_ylabel('relative permittivity / permeability')
+    a.set_title('Artificial medium with a negative-index band')
+    a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L5404-1-victor-veselago')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

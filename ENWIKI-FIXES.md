@@ -5171,3 +5171,11 @@ Status: proposed, not yet edited.
 - In the rotating-frame section, "Mxy(t) appears to be stationary" drops the prime; it refers to the rotating-frame magnetization Mxy′(t).
 - The sentence "If the observer were rotating around the same axis in clockwise direction with angular frequency Ω, Mxy it would appear ..." contains a stray "it".
 - Status: proposed, not yet edited.
+
+## 1240. Victor Veselago
+- The Russian patronymic is spelled "Виктор Гиоргиевич Веселаго"; the correct spelling is "Георгиевич".
+- The infobox lists the Moscow Institute of Physics and Technology as his alma mater, while the text says "Victor Veselago attended Moscow University and graduated from there in 1952"; the two should be reconciled.
+- In the awards section the name is misspelled: "In 2009, Victor Vesalgo won the ...".
+- The citation for the 2009 C.E.K. Mees Medal carries "Retrieved 2005-10-20", a date before the award.
+- The claimed "Nobel Prize nomination, 2011" cannot be verified from the Nobel nomination archive, which keeps nominations secret for 50 years; it needs a reliable source or qualification.
+- Status: proposed, not yet edited.
