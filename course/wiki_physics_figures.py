@@ -61205,6 +61205,34 @@ def _l3432():
     plt.tight_layout()
     save('L3432-1-unitary-representation')
 
+@fig('L1128-1-interval')
+def _l1128():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; x = np.linspace(-4, 4, 400)
+    a.fill_between(x, np.abs(x), 4, color=BLUE, alpha=0.10); a.fill_between(x, -4, -np.abs(x), color=GREEN, alpha=0.10)
+    a.plot(x, x, color='k', lw=1.5); a.plot(x, -x, color='k', lw=1.5)
+    a.text(0, 3.2, 'future\ns^2 > 0', ha='center', color=BLUE); a.text(0, -3.5, 'past\ns^2 > 0', ha='center', color=GREEN)
+    a.text(2.9, -0.15, 'elsewhere\ns^2 < 0', ha='center', color=RED); a.text(-2.9, -0.15, 'elsewhere\ns^2 < 0', ha='center', color=RED)
+    a.text(2.0, 2.45, 'light: s^2 = 0', rotation=45, fontsize=9, ha='center'); a.plot(0, 0, 'o', color='k')
+    a.set_xlim(-4, 4); a.set_ylim(-4, 4); a.set_aspect('equal'); a.set_xlabel('x (light-seconds)'); a.set_ylabel('t (seconds)'); a.set_title('Sign of the interval from the event at the centre')
+    b = ax[1]; u = np.linspace(-1.6, 1.6, 200)
+    for r, col in ((1, BLUE), (2, BLUE)):
+        b.plot(r * np.sinh(u), r * np.cosh(u), color=col, lw=2)
+    b.plot(np.cosh(u), np.sinh(u), color=RED, lw=1.5)
+    b.plot([0, 5], [0, 5], color='k', lw=1); b.plot([0, -5], [0, 5], color='k', lw=1)
+    B = 0.6; g_ = 1 / np.sqrt(1 - B * B)
+    b.plot([0, B * 5], [0, 5], color=GREEN, lw=1.5, ls='--'); b.text(2.95, 4.35, "t' axis\n(v = 0.6 c)", color=GREEN, fontsize=9, ha='left')
+    for r in (1, 2):
+        b.plot(0, r, 'o', color='k'); b.plot(g_ * B * r, g_ * r, 'o', color=GREEN)
+    b.text(-0.15, 1.05, '1 s', ha='right'); b.text(-0.15, 2.05, '2 s', ha='right'); b.text(g_ * B + 0.12, g_ - 0.42, "1 s of t'", color=GREEN, fontsize=9)
+    b.set_xlim(-3, 4); b.set_ylim(-0.6, 5); b.set_xlabel('x (light-seconds)'); b.set_ylabel('t (seconds)'); b.set_title('Curves of constant interval calibrate the axes')
+    c_ = ax[2]
+    c_.plot([0, 0], [0, 10], color=BLUE, lw=2.5, label='stays: 10 years'); c_.plot([0, 3, 0], [0, 5, 10], color=RED, lw=2.5, label='0.6 c out and back: 8 years')
+    c_.plot([0, 4.5, 0], [0, 5, 10], color=GREEN, lw=2.5, label='0.9 c out and back: 4.4 years'); c_.plot([0, 5, 0], [0, 5, 10], color='k', lw=1, ls=':', label='light: 0')
+    c_.set_xlim(-1.5, 7.5); c_.set_xlabel('x (light-years)'); c_.set_ylabel('t (years)'); c_.set_title('The straight path has the longest proper time'); c_.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L1128-1-interval')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
