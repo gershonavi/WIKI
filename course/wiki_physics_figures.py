@@ -61617,6 +61617,31 @@ def _l3436():
     plt.tight_layout()
     save('L3436-1-leptogenesis')
 
+@fig('L3437-1-projection-valued-measure')
+def _l3437():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for v, l in [((1, 1), 'outcome 3'), ((1, -1), 'outcome 1')]:
+        v = np.array(v) / np.sqrt(2); a.plot([-1.1 * v[0], 1.1 * v[0]], [-1.1 * v[1], 1.1 * v[1]], color='0.75', lw=1); a.text(1.02 * v[0], 1.02 * v[1] + 0.07 * np.sign(v[1]), l, fontsize=9, color='0.4', va='center')
+    p = np.array([1, 2]) / np.sqrt(5); p3 = np.array([1.5, 1.5]) / np.sqrt(5); p1 = np.array([-0.5, 0.5]) / np.sqrt(5)
+    for w, col, l in [(p, RED, 'state'), (p3, BLUE, 'length^2 = 0.9'), (p1, GREEN, 'length^2 = 0.1')]:
+        a.annotate('', xy=w, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=col, lw=2.4)); a.plot([], [], color=col, lw=2.4, label=l)
+    a.plot([p3[0], p[0], p1[0]], [p3[1], p[1], p1[1]], color='0.5', ls=':', lw=1.2)
+    a.set_aspect('equal'); a.set_xlim(-0.9, 1.35); a.set_ylim(-0.95, 1.25); a.legend(fontsize=9, loc='lower left'); a.set_title('Two orthogonal projections')
+    b = ax[1]
+    b.plot([0, 1], [0, 0], color=BLUE, lw=2.5); b.plot([1, 3], [0.1, 0.1], color=BLUE, lw=2.5); b.plot([3, 4.5], [1, 1], color=BLUE, lw=2.5)
+    b.plot([1, 1], [0, 0.1], color=BLUE, lw=1, ls=':'); b.plot([3, 3], [0.1, 1], color=BLUE, lw=1, ls=':'); b.plot([1, 3], [0.1, 1], 'o', color=BLUE)
+    b.axvline(2.8, color=RED, ls='--', lw=1.3); b.text(2.72, 0.5, 'mean 2.8', color=RED, rotation=90, ha='right', va='center', fontsize=9)
+    b.set_xlabel('x'); b.set_ylabel('probability of an outcome up to x'); b.set_title('Spectral measure of A in this state')
+    c = ax[2]
+    x = np.linspace(0, 1, 300); f = np.sqrt(2 * x)
+    c.plot(x, f, color='0.5', lw=2, label='wave function'); m = x >= 0.5
+    c.plot(x[m], f[m], color=BLUE, lw=3, label='its projection on [1/2, 1]'); c.plot([0, 0.5], [0, 0], color=BLUE, lw=3)
+    c.fill_between(x[m], 0, 2 * x[m], color=BLUE, alpha=0.2, label='probability density: area 3/4')
+    c.set_xlabel('position x'); c.set_title('Continuous spectrum: position'); c.legend(fontsize=8, loc='upper left'); c.set_ylim(-0.05, 2.5)
+    plt.tight_layout()
+    save('L3437-1-projection-valued-measure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

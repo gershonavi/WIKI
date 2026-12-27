@@ -5596,3 +5596,7 @@ Status: proposed, not yet edited.
 ## 1330. Leptogenesis
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1331. Projection-valued measure
+- No errors found.
+- Status: proposed, not yet edited.
