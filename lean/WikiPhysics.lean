@@ -1453,3 +1453,4 @@ import WikiPhysics.FlavourPhysics
 import WikiPhysics.ConformalSymmetry
 import WikiPhysics.GravitationalConstantMeasurement
 import WikiPhysics.WaveFunctionCollapse
+import WikiPhysics.QuantumFormalism
