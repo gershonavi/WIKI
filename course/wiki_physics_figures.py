@@ -59558,6 +59558,37 @@ def _l3417():
     plt.tight_layout()
     save('L3417-1-lift-induced-drag')
 
+@fig('L5410-1-yukawa-coupling')
+def _l5410():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.linspace(0.4, 6, 300); R = 1.43
+    a.plot(r, -np.exp(-r/R)/r, color=RED, lw=2.2, label='Yukawa, range 1.43 fm')
+    a.plot(r, -1/r, color=BLUE, lw=2, ls='--', label='Coulomb, same coupling')
+    a.axvline(R, color=GREY, ls=':', lw=1); a.text(R+0.08, -1.9, 'r = 1.43 fm', fontsize=9)
+    a.axhline(0, color=GREY, lw=0.8); a.set_xlabel('distance (fm)'); a.set_ylabel('V / (g^2 / 4 pi)   (1/fm)')
+    a.set_ylim(-2.2, 0.1); a.legend(fontsize=9, loc='lower right'); a.set_title('Potential from boson exchange')
+    a = ax[1]
+    m = np.array([0.10566, 1.777, 2.8, 172.6]); k = np.array([1.08, 0.94, 0.91, 0.93])
+    lo = np.array([0.31, 0.06, 0.09, 0.05]); hi = np.array([0.25, 0.06, 0.10, 0.06])
+    x = np.logspace(-1.3, 2.6, 50); a.loglog(x, x/246.22, color=INK, lw=1.5, ls='--', label='Standard Model, m / v')
+    a.errorbar(m, k*m/246.22, yerr=[lo*m/246.22, hi*m/246.22], fmt='o', color=RED, capsize=3, label='ATLAS 2026 (kappa m / v)')
+    for mm, kk, n in zip(m, k, ['muon', 'tau', 'b (running mass)', 't']):
+        a.text(mm*1.25, kk*mm/246.22*0.62, n, fontsize=9)
+    a.set_xlabel('fermion mass (GeV)'); a.set_ylabel('coupling to the Higgs boson'); a.legend(fontsize=9)
+    a.set_title('Coupling is proportional to mass')
+    a = ax[2]
+    n = ['e', 'u', 'd', 's', 'muon', 'c', 'tau', 'b', 't']
+    M = np.array([0.000511, 0.00216, 0.0047, 0.0935, 0.10566, 1.273, 1.777, 4.18, 172.6])
+    y = np.sqrt(2)*M/246.22; cols = [RED if q in ('e', 'muon', 'tau') else BLUE for q in n]
+    a.bar(range(9), np.log10(y)+7, color=cols)
+    a.set_yticks(range(0, 8)); a.set_yticklabels(['1e%d' % (i-7) for i in range(0, 8)])
+    a.set_xticks(range(9)); a.set_xticklabels(n)
+    a.bar([0], [0], color=RED, label='charged leptons'); a.bar([0], [0], color=BLUE, label='quarks')
+    a.legend(fontsize=9, loc='upper left'); a.set_ylabel('Yukawa coupling y'); a.set_title('Couplings in the Standard Model')
+    plt.tight_layout()
+    save('L5410-1-yukawa-coupling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

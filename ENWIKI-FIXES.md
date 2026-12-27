@@ -5321,3 +5321,7 @@ Status: proposed, not yet edited.
 ## 1268. Lift-induced drag
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1269. Yukawa interaction
+- The section on the classical potential explains the factor e^(-mu r) by saying that the exchanged mesons are unstable, have a finite lifetime and disappear by radioactive decay. This is wrong: the factor follows from the mass of the exchanged particle, (nabla^2 - mu^2) phi = source, and is present for a perfectly stable massive mediator; the lifetime of the pion (2.6e-8 s for charged pions, 7.8 m of flight) plays no role at 1.4 fm.
+- Status: proposed, not yet edited.
