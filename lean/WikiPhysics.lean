@@ -1380,3 +1380,4 @@ import WikiPhysics.TsirelsonBound
 import WikiPhysics.PressurizedWaterReactor
 import WikiPhysics.RayleighCriterion
 import WikiPhysics.ThetaFunctionArticle
+import WikiPhysics.CherenkovRadiationBasics
