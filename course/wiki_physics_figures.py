@@ -60637,6 +60637,40 @@ def _l3422():
     plt.tight_layout()
     save('L3422-1-lyman-alpha-forest')
 
+@fig('L1131-1-beltrami')
+def _l1131():
+    from scipy.special import j0, j1
+    f_ = plt.figure(figsize=(16, 5))
+    a = f_.add_subplot(1, 3, 1, projection='3d')
+    z = np.linspace(0, 2 * np.pi, 25)
+    a.plot([0, 0], [0, 0], [0, 2 * np.pi], color='0.6', lw=1)
+    a.quiver(0 * z, 0 * z, z, np.sin(z), np.cos(z), 0 * z, color=BLUE, lw=1.6, arrow_length_ratio=0.18)
+    zz = np.linspace(0, 2 * np.pi, 200); a.plot(np.sin(zz), np.cos(zz), zz, color=RED, lw=1.5)
+    a.set_xlabel('x'); a.set_ylabel('y'); a.set_zlabel('k z'); a.set_box_aspect((1, 1, 1.4)); a.view_init(18, -55)
+    a.set_title('Simplest case: u turns steadily with height,\ncurl u = k u')
+    b = f_.add_subplot(1, 3, 2); A, B, C = np.sqrt(3), np.sqrt(2), 1.0
+    def F(p):
+        x, y, w = p; return np.array([A * np.sin(w) + C * np.cos(y), B * np.sin(x) + A * np.cos(w), C * np.sin(y) + B * np.cos(x)])
+    g = np.linspace(0.12, 2 * np.pi - 0.12, 16); X, Y = np.meshgrid(g, g); p = np.array([X.ravel(), Y.ravel(), 0 * X.ravel()]); dt = 0.03; tp = 2 * np.pi
+    ptsx, ptsy = [], []
+    for n in range(8000):
+        k1 = F(p); k2 = F(p + dt / 2 * k1); k3 = F(p + dt / 2 * k2); k4 = F(p + dt * k3); q = p + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        cr = np.floor(q[2] / tp) != np.floor(p[2] / tp)
+        if cr.any():
+            lv = np.maximum(np.floor(q[2][cr] / tp), np.floor(p[2][cr] / tp)) * tp; s = (lv - p[2][cr]) / (q[2][cr] - p[2][cr])
+            ptsx.append(np.mod(p[0][cr] + s * (q[0][cr] - p[0][cr]), tp)); ptsy.append(np.mod(p[1][cr] + s * (q[1][cr] - p[1][cr]), tp))
+        p = q
+    b.plot(np.concatenate(ptsx), np.concatenate(ptsy), ',', color=BLUE, rasterized=True, alpha=0.8)
+    b.set_aspect('equal'); b.set_xlim(0, tp); b.set_ylim(0, tp); b.set_xlabel('x'); b.set_ylabel('y'); b.set_title('ABC flow: where streamlines cross z = 0')
+    c_ = f_.add_subplot(1, 3, 3); r = np.linspace(0, 6, 300)
+    c_.plot(r, j0(r), color=BLUE, lw=2.2, label='axial component J0'); c_.plot(r, j1(r), color=RED, lw=2.2, label='azimuthal component J1')
+    c_.plot(r, 1 - j0(r) ** 2 - j1(r) ** 2, color='k', lw=1.5, ls='--', label='pressure excess, units of rho u0^2 / 2')
+    c_.axhline(0, color='0.6', lw=0.8); c_.axvline(2.405, color='0.6', ls=':'); c_.text(2.5, 0.1, 'axial flow reverses\nat 2.405', fontsize=9)
+    c_.set_ylim(-0.5, 1.5)
+    c_.set_xlabel('a r'); c_.set_title('Swirling Beltrami flow in a tube'); c_.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L1131-1-beltrami')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

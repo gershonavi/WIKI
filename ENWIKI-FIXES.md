@@ -5462,3 +5462,7 @@ Status: proposed, not yet edited.
 ## 1300. Lyman-alpha forest
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1301. Beltrami flow
+- The article says that Beltrami flows cannot be planar or axisymmetric because vorticity is then perpendicular to velocity. For axisymmetric flows this holds only without swirl: with an azimuthal velocity component there are axisymmetric Beltrami flows, for example (0, J1(ar), J0(ar)) in cylindrical coordinates. The sentence should say "axisymmetric without swirl".
+- Status: proposed, not yet edited.
