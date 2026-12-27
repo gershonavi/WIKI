@@ -1357,3 +1357,4 @@ import WikiPhysics.CondensedMatterPhysics
 import WikiPhysics.Magnetization
 import WikiPhysics.EntireFunctionExamples
 import WikiPhysics.Leptogenesis
+import WikiPhysics.ProjectionValuedMeasure
