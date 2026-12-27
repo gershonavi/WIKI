@@ -62523,6 +62523,34 @@ def _l3439():
     plt.tight_layout()
     save('L3439-1-quantum-statistical-mechanics')
 
+@fig('L3440-1-caesium-137')
+def _l3440():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([0, 1.2], [1176, 1176], color='k', lw=2.5); a.text(0.6, 1200, 'Cs-137 (30.0 y)', ha='center', fontsize=10)
+    a.plot([1.7, 3.1], [662, 662], color='k', lw=2.5); a.text(2.4, 684, 'Ba-137m (153 s)', ha='center', fontsize=10)
+    a.plot([1.7, 3.1], [0, 0], color='k', lw=2.5); a.text(2.4, -70, 'Ba-137 (stable)', ha='center', fontsize=10)
+    a.annotate('', xy=(1.75, 672), xytext=(1.1, 1170), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.6)); a.text(1.55, 930, 'beta 94.4 %, 514 keV', color=BLUE, fontsize=9)
+    a.annotate('', xy=(1.75, 10), xytext=(0.7, 1170), arrowprops=dict(arrowstyle='-|>', color='0.55', lw=1.4)); a.text(0.12, 470, 'beta 5.6 %\n1176 keV', color='0.4', fontsize=9)
+    a.annotate('', xy=(2.5, 8), xytext=(2.5, 655), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.6)); a.text(2.56, 320, 'gamma 662 keV\n85 % of decays', color=RED, fontsize=9)
+    a.set_xlim(-0.05, 3.5); a.set_ylim(-120, 1290); a.set_xticks([]); a.set_ylabel('energy (keV)'); a.set_title('Decay scheme')
+    b = ax[1]
+    E = np.linspace(20, 800, 1500); s = lambda e: 0.07 * 662 / 2.355 * np.sqrt(e / 662)
+    edge = 477.3; T = np.linspace(1, edge, 500); al = 661.657 / 511; t = T / 661.657
+    kn = (2 + t ** 2 / (al ** 2 * (1 - t) ** 2) + t / (1 - t) * (t - 2 / al)); kn = kn / kn.max()
+    C = np.array([np.trapezoid(kn * np.exp(-(e - T) ** 2 / (2 * s(max(e, 60)) ** 2)) / (np.sqrt(2 * np.pi) * s(max(e, 60))), T) for e in E])
+    y = C + 4.2 * np.exp(-(E - 661.7) ** 2 / (2 * s(661.7) ** 2)) + 0.3 * np.exp(-(E - 200) ** 2 / (2 * 22 ** 2))
+    b.plot(E, y, color=BLUE, lw=2)
+    for x, t0, h in [(661.7, '662: full absorption', 4.35), (477.3, 'Compton edge 477', 1.35), (184.3, 'backscatter 184', 2.0)]:
+        b.axvline(x, color=RED, ls=':', lw=1); b.text(x - 8, h, t0, ha='right' if x > 300 else 'left', fontsize=9, color=RED)
+    b.set_xlabel('energy deposited (keV)'); b.set_ylabel('counts (arbitrary)'); b.set_ylim(0, 4.8); b.set_title('Scintillation spectrum (schematic)')
+    c = ax[2]
+    t = np.linspace(0, 100, 400); c.semilogy(t, 2 ** (-t / 30.018), color=BLUE, lw=2, label='Cs-137, 30.0 y'); c.semilogy(t, 2 ** (-t / 2.065), color=RED, lw=2, label='Cs-134, 2.1 y')
+    c.plot(40, 2 ** (-40 / 30.018), 'o', color='k'); c.text(42, 0.44, '40 years: 40 % left', fontsize=9)
+    c.set_ylim(1e-4, 1.5); c.set_xlabel('years after release'); c.set_ylabel('fraction remaining'); c.set_title('Why Cs-137 dominates for decades'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L3440-1-caesium-137')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
