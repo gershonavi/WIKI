@@ -1240,3 +1240,4 @@ import WikiPhysics.EnergyCondition
 import WikiPhysics.ArchitecturalAcoustics
 import WikiPhysics.KinematicViscosity
 import WikiPhysics.ChromaticAberration
+import WikiPhysics.BeamEmittance
