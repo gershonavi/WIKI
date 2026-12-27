@@ -5894,3 +5894,7 @@ Status: proposed, not yet edited.
 ## 1400. Boolean algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1401. Theory of everything
+- The history section places Dirac's combination of relativity with quantum mechanics in the 1930s. The relativistic electron equation was published in 1928, and his quantum theory of radiation in 1927; the sentence should say "in the late 1920s".
+- Status: proposed, not yet edited.

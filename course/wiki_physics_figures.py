@@ -63629,6 +63629,38 @@ def _h3010():
     plt.tight_layout()
     save('H3010-1-boolean-algebra')
 
+@fig('L2315-1-toe')
+def _l2315():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    m = np.logspace(-32, 6, 100)
+    ax[0].loglog(m, 3.518e-43 / m, color=BLUE, lw=2.5, label='Compton length (quantum)')
+    ax[0].loglog(m, 7.426e-28 * m, color=RED, lw=2.5, label='gravitational radius (relativity)')
+    ax[0].plot(2.176e-8, 1.616e-35, 'ko', ms=7); ax[0].text(3e-5, 2e-38, 'Planck scale:\n2.2e-8 kg\n1.6e-35 m', fontsize=9)
+    for mm, s in [(9.109e-31, 'electron'), (1.673e-27, 'proton')]:
+        ax[0].plot(mm, 3.518e-43 / mm, 'o', color=BLUE); ax[0].text(mm * 5, 3.518e-43 / mm * 3, s, fontsize=9)
+    ax[0].plot(7e1, 7.426e-28 * 70, 'o', color=RED); ax[0].text(30, 7.426e-28 * 70 * 30, 'person', fontsize=9, ha='right')
+    ax[0].set_xlabel('mass (kg)'); ax[0].set_ylabel('length (m)'); ax[0].set_ylim(1e-55, 1e-8); ax[0].set_title('Where the two theories meet'); ax[0].legend(fontsize=9, loc='lower left')
+    E = np.logspace(2, 19.6, 200); L = np.log(E / 91.19) / (2 * np.pi)
+    for a, b, col, lab in [(59.0, 4.1, BLUE, 'electromagnetic (hypercharge)'), (29.6, -19 / 6, GREEN, 'weak'), (8.5, -7, RED, 'strong')]:
+        ax[1].loglog(E, 1 / (a - b * L), color=col, lw=2.2, label=lab)
+    ax[1].loglog(E, (E / 1.2209e19) ** 2, color='k', lw=2.2, ls='--', label='gravity')
+    ax[1].axvline(1.3e4, color='gray', ls=':'); ax[1].text(2.2e4, 1e-14, 'LHC', fontsize=9, color='gray')
+    ax[1].set_ylim(1e-36, 30); ax[1].set_xlabel('energy (GeV)'); ax[1].set_ylabel('strength of the force')
+    ax[1].set_title('Gravity catches up only at the Planck energy'); ax[1].legend(fontsize=8, loc='lower right')
+    a = ax[2]
+    ys = {'electricity': 5, 'magnetism': 4.2, 'weak force': 3.2, 'strong force': 2.0, 'gravity': 0.8}
+    for s, y in ys.items():
+        a.text(-0.1, y, s, ha='right', va='center', fontsize=10)
+    def merge(x0, ya, xb, yb, x, y, col, ls='-'):
+        a.plot([x0, x], [ya, y], color=col, lw=2, ls=ls); a.plot([xb, x], [yb, y], color=col, lw=2, ls=ls)
+    merge(0, 5, 0, 4.2, 1.2, 4.6, BLUE); merge(1.2, 4.6, 0, 3.2, 3.0, 3.9, BLUE)
+    merge(3.0, 3.9, 0, 2.0, 5.2, 3.0, RED, '--'); merge(5.2, 3.0, 0, 0.8, 7.0, 2.0, RED, '--')
+    for x, y, s in [(1.2, 4.6, 'electromagnetism\n(Maxwell, 1865)'), (3.0, 3.9, 'electroweak\n100 GeV'), (5.2, 3.0, 'grand unified?\n1e16 GeV'), (7.0, 2.0, 'theory of\neverything?\n1e19 GeV')]:
+        a.plot(x, y, 'ko', ms=6); a.text(x + 0.1, y + 0.25, s, fontsize=9, va='bottom')
+    a.set_xlim(-2.4, 8.8); a.set_ylim(0.3, 6); a.axis('off'); a.set_title('Unifications: solid = confirmed, dashed = conjectured')
+    plt.tight_layout()
+    save('L2315-1-toe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
