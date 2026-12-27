@@ -55552,6 +55552,53 @@ def _l3301():
     plt.tight_layout()
     save('L3301-1-crystal-defects')
 
+@fig('L5206-1-young-equation')
+def _l5206():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.radians(60); R = 1.0
+    xc = R*np.sin(th); yc0 = -R*np.cos(th)
+    t = np.linspace(-np.pi/2 - th, -np.pi/2 + th, 200) + np.pi
+    a.plot(R*np.sin(np.linspace(-th, th, 200)), yc0 + R*np.cos(np.linspace(-th, th, 200)), color=BLUE, lw=2)
+    a.fill_between(R*np.sin(np.linspace(-th, th, 200)), 0, yc0 + R*np.cos(np.linspace(-th, th, 200)), color='#cfe2ff')
+    a.axhline(0, color=INK, lw=2)
+    a.fill_between([-1.6, 1.6], -0.3, 0, color='#dddddd')
+    x0 = xc
+    a.annotate('', xy=(x0 - 0.6*np.cos(th), 0.6*np.sin(th)), xytext=(x0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.text(x0 - 0.6*np.cos(th) - 0.1, 0.6*np.sin(th) + 0.06, 'gamma_LG', color=RED, fontsize=9)
+    a.annotate('', xy=(x0 + 0.6, 0.0), xytext=(x0, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a.text(x0 + 0.25, 0.05, 'gamma_SG', color=GREEN, fontsize=9)
+    a.annotate('', xy=(x0 - 0.35, -0.0), xytext=(x0, 0), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2))
+    a.text(x0 - 0.45, -0.17, 'gamma_SL', color=ORANGE, fontsize=9)
+    a.text(x0 - 0.33, 0.07, 'theta', fontsize=10)
+    a.text(0, 0.2, 'liquid', ha='center', fontsize=10); a.text(-1.2, 0.6, 'gas', fontsize=10); a.text(-1.2, -0.2, 'solid', fontsize=10)
+    a.set_xlim(-1.6, 1.8); a.set_ylim(-0.3, 1.0); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Force balance at the contact line')
+    a = ax[1]
+    tt = np.linspace(0.05, np.pi - 0.05, 400)
+    D = tt - np.sin(tt)*np.cos(tt)
+    for thY, col in [(30, GREEN), (60, BLUE), (120, RED)]:
+        Dl = np.cos(np.radians(thY))
+        E = 2*np.sqrt(1/D)*(tt - Dl*np.sin(tt))
+        a.plot(np.degrees(tt), E, color=col, lw=2, label=f'(gSG - gSL)/g = cos {thY} deg')
+        i = np.argmin(E); a.plot(np.degrees(tt[i]), E[i], 'o', color=col)
+    a.set_xlabel('contact angle (deg)'); a.set_ylabel('surface energy (units of g sqrt(A))')
+    a.set_ylim(0, 6); a.set_title('2D drop of fixed area: minimum at Young angle'); a.legend(fontsize=8)
+    a = ax[2]
+    thy = np.linspace(0, 180, 400); c = np.cos(np.radians(thy))
+    a.plot(thy, thy, color=INK, lw=1, ls=':', label='smooth surface')
+    for r, col in [(1.5, BLUE), (2.0, GREEN)]:
+        cw = np.clip(r*c, -1, 1)
+        a.plot(thy, np.degrees(np.arccos(cw)), color=col, lw=2, label=f'Wenzel, r = {r}')
+    for f, col in [(0.1, RED)]:
+        cc = f*(c + 1) - 1
+        a.plot(thy, np.degrees(np.arccos(cc)), color=col, lw=2, label=f'Cassie-Baxter, f = {f}')
+    a.plot([110], [159.1], 'o', color=RED); a.plot([110], [120.9], 'o', color=BLUE)
+    a.set_xlabel('Young angle on flat surface (deg)'); a.set_ylabel('apparent angle (deg)')
+    a.set_title('Rough and textured surfaces'); a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L5206-1-young-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
