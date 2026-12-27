@@ -60291,6 +60291,29 @@ def _l1132():
     plt.tight_layout()
     save('L1132-1-rowland')
 
+@fig('L5419-1-tight-binding')
+def _l5419():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; k = np.linspace(-1, 1, 300)
+    a.plot(k, -2*np.cos(np.pi*k), color=BLUE, lw=2.2, label='infinite chain')
+    m = np.arange(-4, 5)/4; a.plot(m, -2*np.cos(np.pi*m), 'o', color=RED, label='ring of 8 atoms')
+    a.plot(k, -2+(np.pi*k)**2, color=GREEN, ls='--', lw=1.5, label='effective-mass parabola')
+    a.set_ylim(-2.4, 3.6); a.set_xlabel('k a / pi'); a.set_ylabel('(E - e0) / t'); a.legend(fontsize=9, loc='upper center'); a.set_title('One orbital per site')
+    a = ax[1]; q = np.linspace(-1, 1, 801); a0 = 0.246
+    K = 4*np.pi/(3*a0); kx = K*(1+q)
+    f = np.abs(1+2*np.cos(kx*a0/2)*1.0)  # ky = 0: 1 + 2 cos(kx a/2) up to a phase
+    a.plot(q, 2.8*f, color=RED, lw=2.2, label='empty band'); a.plot(q, -2.8*f, color=BLUE, lw=2.2, label='filled band')
+    qq = np.linspace(-0.25, 0.25, 11); vf = np.sqrt(3)/2*a0*2.8
+    a.plot(qq, vf*K*np.abs(qq), color=INK, ls='--', lw=1.2, label='linear: v = 0.91e6 m/s'); a.plot(qq, -vf*K*np.abs(qq), color=INK, ls='--', lw=1.2)
+    a.text(-0.03, 0.9, 'K', fontsize=12); a.set_xlim(-1, 0.5); a.set_ylim(-9.5, 13); a.set_xlabel('distance from K along Gamma-K (units of |K|)'); a.set_ylabel('E (eV)'); a.legend(fontsize=9, loc='upper right'); a.set_title('Graphene, t = 2.8 eV')
+    a = ax[2]
+    for t1, t2, col, n in [(2.5, 2.5, GREY, 'equal bonds: metal'), (2.85, 2.15, RED, 't1 = 2.85, t2 = 2.15 eV')]:
+        E = np.sqrt(np.maximum(t1**2+t2**2+2*t1*t2*np.cos(np.pi*k), 0)); a.plot(k, E, color=col, lw=2, label=n); a.plot(k, -E, color=col, lw=2)
+    a.annotate('', (1.0, 0.7), xytext=(1.0, -0.7), arrowprops=dict(arrowstyle='<->', color=INK)); a.text(0.52, -0.25, 'gap 1.4 eV', fontsize=9)
+    a.set_ylim(-6, 8); a.set_xlabel('k a / pi'); a.set_ylabel('E (eV)'); a.legend(fontsize=9, loc='upper center'); a.set_title('Alternating chain')
+    plt.tight_layout()
+    save('L5419-1-tight-binding')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5418,3 +5418,7 @@ Status: proposed, not yet edited.
 ## 1290. Henry Augustus Rowland
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1291. Tight binding
+- The history section spells the name of B. N. Finkelstein as "Finklestein" (Finkelstein and Horowitz, 1928).
+- Status: proposed, not yet edited.
