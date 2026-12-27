@@ -1388,3 +1388,4 @@ import WikiPhysics.Caesium137
 import WikiPhysics.SolidAngle
 import WikiPhysics.Tribology
 import WikiPhysics.LocalThermodynamicEquilibrium
+import WikiPhysics.EnthalpyBasics
