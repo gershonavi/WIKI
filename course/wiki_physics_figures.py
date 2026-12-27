@@ -54845,6 +54845,72 @@ def _l5204():
     plt.tight_layout()
     save('L5204-1-information-entropy')
 
+@fig('L4206-1-prandtl-number')
+def _l4206():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['mercury', 'helium, argon\n(2/3)', 'air', 'water vapour', 'water 360 K', 'water 300 K', 'water 280 K', 'methanol', 'glycerol 30 C', 'engine oil']
+    vals = [0.0248, 0.667, 0.708, 1.02, 2.0, 5.83, 10.6, 6.7, 5160, 6400]
+    order = np.argsort(vals); names = [names[i] for i in order]; vals = [vals[i] for i in order]
+    cols = [RED if v < 0.1 else (GREEN if v < 1.5 else BLUE) for v in vals]
+    ax[0].barh(range(len(vals)), vals, color=cols)
+    ax[0].set_xscale('log'); ax[0].set_yticks(range(len(vals))); ax[0].set_yticklabels(names, fontsize=8)
+    for i, v in enumerate(vals):
+        ax[0].text(v * 1.3, i, '%g' % v, va='center', fontsize=8)
+    ax[0].axvline(1, color='0.5', lw=0.8); ax[0].set_xlim(1e-2, 1e5)
+    ax[0].set_xlabel('Prandtl number Pr = nu / alpha (log scale)')
+    ax[0].set_title('Typical Prandtl numbers (about 300 K unless noted)', fontsize=10)
+    # Blasius + Pohlhausen
+    def blasius():
+        def rhs(y):
+            return np.array([y[1], y[2], -0.5 * y[0] * y[2]])
+        lo, hi = 0.2, 0.5
+        for _ in range(60):
+            s = 0.5 * (lo + hi); y = np.array([0, 0, s]); h = 0.005
+            for i in range(int(12 / h)):
+                k1 = rhs(y); k2 = rhs(y + h / 2 * k1); k3 = rhs(y + h / 2 * k2); k4 = rhs(y + h * k3)
+                y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            if y[1] > 1: hi = s
+            else: lo = s
+        eta = np.arange(0, 12 + 1e-9, 0.005); y = np.array([0, 0, s]); out = [y]
+        for i in range(len(eta) - 1):
+            k1 = rhs(y); k2 = rhs(y + h / 2 * k1); k3 = rhs(y + h / 2 * k2); k4 = rhs(y + h * k3)
+            y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); out.append(y)
+        return eta, np.array(out)
+    eta, F = blasius()
+    f, fp = F[:, 0], F[:, 1]
+    If = np.concatenate([[0], np.cumsum(0.5 * (f[1:] + f[:-1]) * np.diff(eta))])
+    def theta(Pr, eta_, If_):
+        g = np.exp(-0.5 * Pr * If_)
+        G = np.concatenate([[0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(eta_))])
+        return G / G[-1]
+    ax[1].plot(fp, eta, color='k', lw=2.5, label='velocity u / U')
+    for Pr, c in [(0.0248, RED), (0.708, GREEN), (5.83, BLUE)]:
+        if Pr < 0.1:
+            eta2 = np.linspace(0, 60, 6001); f2 = np.interp(eta2, eta, f, right=None)
+            f2 = np.where(eta2 > eta[-1], f[-1] + (eta2 - eta[-1]), f2)
+            If2 = np.concatenate([[0], np.cumsum(0.5 * (f2[1:] + f2[:-1]) * np.diff(eta2))])
+            th = theta(Pr, eta2, If2); ax[1].plot(th, eta2, color=c, lw=2, ls='--', label='temperature, Pr = %g' % Pr)
+        else:
+            th = theta(Pr, eta, If); ax[1].plot(th, eta, color=c, lw=2, ls='--', label='temperature, Pr = %g' % Pr)
+    ax[1].set_ylim(0, 12); ax[1].set_xlabel('(T_w - T) / (T_w - T_inf)  or  u / U')
+    ax[1].set_ylabel('eta = y sqrt(U / (nu x))')
+    ax[1].set_title('Laminar boundary layer on a flat plate\n(Blasius velocity, Pohlhausen temperature)', fontsize=10)
+    ax[1].legend(fontsize=8, loc='upper left')
+    # thickness ratio vs Pr
+    d99 = eta[np.argmax(fp >= 0.99)]
+    Prs = np.logspace(-2, 3, 30); ratio = []
+    eta2 = np.linspace(0, 200, 40001); f2 = np.interp(eta2, eta, f); f2 = np.where(eta2 > eta[-1], f[-1] + (eta2 - eta[-1]), f2)
+    If2 = np.concatenate([[0], np.cumsum(0.5 * (f2[1:] + f2[:-1]) * np.diff(eta2))])
+    for Pr in Prs:
+        th = theta(Pr, eta2, If2); ratio.append(eta2[np.argmax(th >= 0.99)] / d99)
+    ax[2].loglog(Prs, ratio, 'o', color=BLUE, ms=4, label='numerical (99% thicknesses)')
+    ax[2].loglog(Prs, Prs**(-1 / 3), color=GREEN, lw=1.5, label='Pr^(-1/3)')
+    ax[2].loglog(Prs[Prs < 1], 0.75 * Prs[Prs < 1]**(-1 / 2), color=RED, lw=1.5, ls='--', label='~ Pr^(-1/2) (liquid metals)')
+    ax[2].set_xlabel('Pr'); ax[2].set_ylabel('delta_T / delta')
+    ax[2].set_title('Thermal vs velocity boundary-layer thickness', fontsize=10); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4206-1-prandtl-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
