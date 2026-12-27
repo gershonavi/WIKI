@@ -56847,6 +56847,73 @@ def _l3400():
     plt.tight_layout()
     save('L3400-1-chromatic-aberration')
 
+@fig('L4401-1-langmuir')
+def _l4401():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.3, 1, 1]})
+    a = ax[0]
+    ev = [(1881.1, 'Born in Brooklyn', BLUE),
+          (1903, 'BS, Columbia School of Mines', BLUE),
+          (1906, 'PhD, Goettingen', BLUE),
+          (1909, 'Joins GE research lab', BLUE),
+          (1913, 'Child-Langmuir law;\ngas-filled lamp', GREEN),
+          (1917, 'Oil monolayers on water;\nadsorption isotherm', GREEN),
+          (1919, 'Octet theory paper', GREEN),
+          (1924, 'Langmuir probe', GREEN),
+          (1928, 'Coins "plasma"', GREEN),
+          (1932, 'Nobel Prize in Chemistry', RED),
+          (1946, 'Cloud seeding\n(with Schaefer)', GREEN),
+          (1950, 'Retires from GE', BLUE),
+          (1953, '"Pathological science"', BLUE),
+          (1957.6, 'Dies, Woods Hole', BLUE)]
+    a.axhline(0, color='k', lw=1.5)
+    for i, (y, s, col) in enumerate(ev):
+        h = (0.6 + (i // 2 % 4) * 1.0) * (1 if i % 2 == 0 else -1)
+        a.plot([y, y], [0, h], color=col, lw=1)
+        a.plot(y, 0, 'o', color=col)
+        a.text(y, h + (0.1 if h > 0 else -0.1), s, ha='center', va='bottom' if h > 0 else 'top', fontsize=7.2,
+               bbox=dict(boxstyle='round', fc='white', ec=col, lw=0.8))
+    a.set_xlim(1874, 1964); a.set_ylim(-5.2, 5.2); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Irving Langmuir (1881-1957)')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    P = np.linspace(0, 20, 400)
+    for K, col in [(0.1, GREEN), (0.5, BLUE), (2.0, RED)]:
+        b.plot(P, K * P / (1 + K * P), color=col, label='K = %g per atm' % K)
+    b.plot(P, 0.5 * P, ':', color=BLUE, lw=1, label='low-pressure limit, K = 0.5')
+    b.plot([2], [0.5], 'o', color='k')
+    b.annotate('K = 0.5, P = 2 atm:\ncoverage = 1/2', (2, 0.5), xytext=(6, 0.3), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    b.axhline(1, color='gray', lw=0.6, ls='--')
+    b.set_ylim(0, 1.1); b.set_xlim(0, 20)
+    b.set_xlabel('gas pressure P (atm)'); b.set_ylabel('fraction of sites covered')
+    b.set_title('Langmuir adsorption isotherm')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    Te = 2.0
+    Vp = 0.0
+    V = np.linspace(-25, 8, 600)
+    Iis = -0.05
+    Iesat = 2.0
+    Ie = np.where(V < Vp, Iesat * np.exp((V - Vp) / Te), Iesat)
+    I = Ie + Iis
+    c.plot(V, I, color=BLUE, label='probe current (model)')
+    c.axhline(0, color='gray', lw=0.6)
+    c.axvline(Vp, color='gray', lw=0.6, ls='--')
+    c.text(Vp + 0.3, 1.0, 'plasma\npotential', fontsize=8)
+    c.text(-24, 0.25, 'ion saturation', fontsize=8)
+    c.text(-24.5, 1.55, 'exponential region:\nslope of ln I gives kTe = 2 eV', fontsize=8)
+    ci = c.inset_axes([0.1, 0.3, 0.36, 0.3])
+    m = (V < -1) & (V > -12)
+    ci.semilogy(V[m], Ie[m], color=RED)
+    ci.set_title('electron current, log scale', fontsize=7)
+    ci.tick_params(labelsize=6)
+    c.set_xlabel('probe voltage relative to plasma (V)'); c.set_ylabel('current (arb. units)')
+    c.set_title('Langmuir probe characteristic')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L4401-1-langmuir')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
