@@ -5956,3 +5956,7 @@ Status: proposed, not yet edited.
 ## 1415. Carl-Gustaf Rossby
 - The article makes Rossby founding director of the Swedish Meteorological and Hydrological Institute in 1947; the SMHI existed before that (it continues the office he had joined in 1921), and what he founded in 1947 was the Institute of Meteorology at Stockholm.
 - Status: proposed, not yet edited.
+
+## 1416. Lorentz factor
+- No errors found.
+- Status: proposed, not yet edited.

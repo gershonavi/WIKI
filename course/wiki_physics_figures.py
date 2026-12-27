@@ -63995,6 +63995,29 @@ def _l1146():
     plt.tight_layout()
     save('L1146-1-rossby')
 
+@fig('H2023-1-lorentz-factor')
+def _h2023():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    b = np.linspace(0, .9945, 800); a.plot(b, 1 / np.sqrt(1 - b * b), color=BLUE, lw=2.3, label='gamma'); a.plot(b, 1 + b * b / 2, color='0.5', ls='--', lw=1.5, label='1 + v^2 / 2c^2')
+    for q, s, dx in [(.6, '0.6c: 1.25', -.13), (.8, '0.8c: 1.67', -.22), (.9, '0.9c: 2.29', -.24), (.99, '0.99c: 7.09', -.27)]:
+        g = 1 / np.sqrt(1 - q * q); a.plot(q, g, 'o', color=RED); a.text(q + dx, g + .28, s, fontsize=10)
+    a.axvline(1, color='0.6', ls=':'); a.set_ylim(.5, 9.5); a.set_xlim(0, 1.03); a.set_xlabel('speed v / c'); a.set_ylabel('Lorentz factor'); a.legend(fontsize=9.5, loc='upper left'); a.set_title('Flat, then a wall at the speed of light')
+    c = ax[1]
+    for x in (0, 1.5, 3.0):
+        c.plot([x - .35, x + .35], [2, 2], color='k', lw=4); c.plot([x - .35, x + .35], [0, 0], color='k', lw=4)
+    c.annotate('', xy=(1.5, 1.95), xytext=(0, .05), arrowprops=dict(arrowstyle='->', color=RED, lw=2.4)); c.annotate('', xy=(3.0, .05), xytext=(1.5, 1.95), arrowprops=dict(arrowstyle='->', color=RED, lw=2.4, alpha=.35))
+    c.plot([0, 1.5], [0, 0], color=BLUE, lw=2, zorder=0); c.plot([1.5, 1.5], [0, 2], color=GREEN, lw=2, ls='--')
+    c.text(.72, -.3, 'v t', color=BLUE, fontsize=12, ha='center'); c.text(1.56, .9, 'L = c tau', color=GREEN, fontsize=12); c.text(.35, 1.2, 'c t', color=RED, fontsize=12)
+    c.text(1.5, 2.45, '(c t)^2 = (c tau)^2 + (v t)^2', ha='center', fontsize=12); c.set_xlim(-.6, 3.6); c.set_ylim(-.6, 2.8); c.axis('off'); c.set_title('A moving light clock')
+    d = ax[2]
+    h = np.linspace(0, 1907, 100); L = 2.197e-6 * .994 * 2.998e8
+    d.plot(h, 563 * np.exp(-h / L / 9.142), color=BLUE, lw=2.2, label='with time dilation (gamma = 9.1)'); d.plot(h, 563 * np.exp(-h / L), color='0.5', lw=2, ls='--', label='without')
+    d.errorbar([1907], [408], yerr=[9], fmt='o', color=RED, capsize=4, label='measured at sea level'); d.plot(0, 563, 'o', color='k'); d.text(40, 578, 'mountain top: 563 per hour', fontsize=9.5)
+    d.text(1650, 55, '31', fontsize=11); d.set_ylim(0, 860); d.set_xlabel('distance travelled down (m)'); d.set_ylabel('muons per hour'); d.legend(fontsize=9.5, loc='upper right'); d.set_title('Muons that should not have made it (1963)')
+    plt.tight_layout()
+    save('H2023-1-lorentz-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
