@@ -6105,3 +6105,7 @@ Status: proposed, not yet edited.
 ## 1451. Embedding
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1452. Hadron
+- "As of August 2015, there are two known pentaquarks" is out of date; LHCb has reported further states since 2019.
+- Status: proposed, not yet edited.

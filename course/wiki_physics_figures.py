@@ -64841,6 +64841,26 @@ def _h2035():
     plt.tight_layout()
     save('H2035-1-embedding')
 
+@fig('H2034-1-hadron')
+def _h2034():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.pie([9, 929.3], colors=[RED, BLUE], startangle=92, counterclock=False, explode=[.12, 0], wedgeprops=dict(ec='w'))
+    a.annotate('quark masses:\n9 MeV (1%)', xy=(.03, 1.08), xytext=(.55, 1.25), fontsize=10.5, color=RED, arrowprops=dict(arrowstyle='->', color=RED)); a.text(0, -.2, 'motion of quarks and\ngluon field: 929 MeV', ha='center', color='w', fontsize=11.5); a.set_ylim(-1.2, 1.6); a.set_title('Mass of the proton: 938 MeV')
+    b = ax[1]
+    for y, m, s, n, col in [(0, 1232, ['ddd', 'udd', 'uud', 'uuu'], 'Delta', BLUE), (1, 1385, ['dds', 'uds', 'uus'], 'Sigma*', GREEN), (2, 1533, ['dss', 'uss'], 'Xi*', 'darkorange'), (3, 1672, ['sss'], 'Omega', RED)]:
+        for i, q in enumerate(s): x = i - (len(s) - 1) / 2; b.plot(x, m, 'o', color=col, ms=27, alpha=.85 if y < 3 else 1); b.text(x, m, q, ha='center', va='center', color='w', fontsize=10)
+        b.text(2.05, m, f'{n}\n{m}', va='center', fontsize=10.5, color=col)
+    b.annotate('predicted 1684,\nfound 1672 in 1964', xy=(-.18, 1674), xytext=(-2.1, 1640), fontsize=10, arrowprops=dict(arrowstyle='->', color=RED))
+    b.set_xlim(-2.2, 2.8); b.set_ylim(1170, 1735); b.set_xticks([]); b.set_ylabel('mass (MeV)'); b.set_title('The baryon decuplet')
+    c = ax[2]
+    M = np.array([.775, 1.318, 1.689, 1.967]); J = np.array([1, 2, 3, 4]); p = np.polyfit(M ** 2, J, 1); x = np.linspace(0, 4.5, 10)
+    c.plot(x, np.polyval(p, x), color='0.5', ls='--'); c.plot(M ** 2, J, 'o', color=BLUE, ms=9)
+    for m, j, s in zip(M, J, ['rho', 'a2', 'rho3', 'a4']): c.text(m * m + .1, j - .28, f'{s} ({1000 * m:.0f})', fontsize=10.5)
+    c.text(.25, 4.0, f'slope {p[0]:.2f} per GeV^2\nstring tension 0.88 GeV/fm', fontsize=10.5); c.set_xlim(0, 4.6); c.set_ylim(0, 4.8); c.set_xlabel('mass squared (GeV^2)'); c.set_ylabel('spin J'); c.set_title('Mesons as rotating strings')
+    plt.tight_layout()
+    save('H2034-1-hadron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
