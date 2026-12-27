@@ -65838,6 +65838,30 @@ def _l3454():
     plt.tight_layout()
     save('L3454-1-dilution')
 
+@fig('L3449-1-so4')
+def _l3449():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    e = np.linspace(0, 90, 200); er = np.radians(e)
+    for al, be, col, n in ((90, 0, BLUE, 'simple: 90, 0'), (90, 30, RED, 'double: 90, 30'), (90, 90, GREEN, 'isoclinic: 90, 90')):
+        z = np.cos(er) ** 2 * np.cos(np.radians(al)) + np.sin(er) ** 2 * np.cos(np.radians(be)); a.plot(e, np.degrees(np.arccos(z)), color=col, lw=2.5, label=n)
+    a.plot([45, 45], [60, 64.34], 'o', color='k'); a.text(47, 57, '60', fontsize=9, va='top'); a.text(47, 66, '64.3', fontsize=9)
+    a.set_xlabel('inclination eta between the planes (deg)'); a.set_ylabel('displacement angle (deg)'); a.legend(fontsize=9, loc='lower left'); a.set_title('How far does each half-line move?')
+    b = ax[1]
+    def wrap(r1, r2, col, n, turns):
+        t = np.linspace(0, 360 * turns, 4000); x = (r1 * t) % 360; y = (r2 * t) % 360
+        k = (np.abs(np.diff(x)) > 180) | (np.abs(np.diff(y)) > 180); x = x[:-1].copy(); y = y[:-1].copy(); x[k] = np.nan; b.plot(x, y, color=col, lw=2.2, label=n)
+    wrap(1, 0, BLUE, 'simple', 1); wrap(1, 1 / 3, RED, 'double, ratio 3:1', 3); wrap(1, 1, GREEN, 'isoclinic', 1)
+    b.set_xlim(0, 360); b.set_ylim(-8, 360); b.set_xticks([0, 90, 180, 270, 360]); b.set_yticks([0, 90, 180, 270, 360]); b.set_xlabel('angle in plane ux (deg)'); b.set_ylabel('angle in plane yz (deg)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Orbits on the Clifford torus')
+    c = ax[2]
+    for n in range(1, 5):
+        E = -13.606 / n ** 2
+        for l in range(n): c.plot([l - 0.35, l + 0.35], [E, E], color=[BLUE, RED, GREEN, '0.4'][l], lw=3)
+        c.text(3.6, E, f'n={n}: {n*n} states', va='center' if n < 3 else ('top' if n == 3 else 'bottom'), fontsize=9)
+    c.set_xticks(range(4)); c.set_xticklabels(['l=0', 'l=1', 'l=2', 'l=3']); c.set_xlim(-0.6, 5.6); c.set_ylabel('energy (eV)'); c.set_title('Hydrogen: levels depend on n only')
+    plt.tight_layout()
+    save('L3449-1-so4')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

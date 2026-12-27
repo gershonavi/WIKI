@@ -6279,3 +6279,7 @@ Status: proposed, not yet edited.
 ## 1492. Dilution refrigerator
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1493. Rotations in 4-dimensional Euclidean space
+- No errors found.
+- Status: proposed, not yet edited.
