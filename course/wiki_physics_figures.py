@@ -58119,6 +58119,51 @@ def _l2301():
     plt.tight_layout()
     save('L2301-1-beer-lambert')
 
+@fig('L5403-1-bloch-equations')
+def _l5403():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    T2, T1 = 1.0, 3.0
+    t = np.linspace(0, 12, 3000)
+    w = 2 * np.pi * 0.9
+    mx = np.exp(-t / T2) * np.cos(w * t)
+    my = -np.exp(-t / T2) * np.sin(w * t)
+    mz = 1 - np.exp(-t / T1)
+    a.plot(mx, my, mz, color=BLUE, lw=1.4)
+    a.plot([0, 0], [0, 0], [0, 1.1], color=INK, lw=1)
+    a.text(0, 0, 1.15, 'B0, M0', fontsize=8)
+    a.scatter([1], [0], [0], color=RED, s=20)
+    a.text(1.05, 0, 0, 'after 90 deg pulse', fontsize=8)
+    a.set_xlabel('Mx / M0', fontsize=8); a.set_ylabel('My / M0', fontsize=8); a.set_zlabel('Mz / M0', fontsize=8)
+    a.set_title('Free precession with relaxation (T1 = 3 T2)')
+    a = fig_.add_subplot(1, 3, 2)
+    tt = np.linspace(0, 5, 500)
+    a.plot(tt, np.exp(-tt / 0.3), color=GREEN, lw=2, label='|Mxy| / M0 = exp(-t / T2), T2 = 0.3 T1')
+    a.plot(tt, 1 - np.exp(-tt), color=BLUE, lw=2, label='Mz after 90 deg: 1 - exp(-t / T1)')
+    a.plot(tt, 1 - 2 * np.exp(-tt), color=RED, lw=2, label='Mz after 180 deg: 1 - 2 exp(-t / T1)')
+    a.axhline(0, color=GREY, lw=0.8)
+    a.plot([np.log(2)], [0], 'o', color=INK)
+    a.annotate('null at t = T1 ln 2 = 0.693 T1', (np.log(2), 0), xytext=(1.3, -0.55), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlabel('t / T1'); a.set_ylabel('magnetization / M0')
+    a.set_title('Relaxation solutions')
+    a.legend(fontsize=8, loc='lower right'); a.set_ylim(-1.05, 1.1)
+    a = fig_.add_subplot(1, 3, 3)
+    T1, T2 = 1.0, 0.1
+    df = np.linspace(-15, 15, 1000)
+    dw = 2 * np.pi * df
+    for s, col in [(0.1, GREEN), (1.0, BLUE), (10.0, RED)]:
+        w1 = np.sqrt(s / (T1 * T2))
+        D = 1 + (dw * T2) ** 2 + w1 ** 2 * T1 * T2
+        a.plot(df, w1 * T2 / D, color=col, lw=2, label='s = w1^2 T1 T2 = %g' % s)
+    a.axhline(0.5 * np.sqrt(T2 / T1), color=GREY, ls=':', lw=1)
+    a.text(-14.5, 0.163, 'maximum 0.5 sqrt(T2 / T1) = 0.158 (s = 1)', fontsize=8)
+    a.set_xlabel('offset from resonance (Hz)'); a.set_ylabel('absorption signal My\' / M0')
+    a.set_title('Steady state under CW irradiation (T1 = 1 s, T2 = 0.1 s)')
+    a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 0.19)
+    plt.tight_layout()
+    save('L5403-1-bloch-equations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

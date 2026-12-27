@@ -5165,3 +5165,9 @@ Status: proposed, not yet edited.
 - Section "History": the claim about why Beer did not cite Bouguer and Lambert carries an "[original research?]" tag and has no source.
 - The note on Beer's 1852 quotation says that his "Schwächungs-Coëfficient" differs from the article's μ, but the main text never explains the difference (Beer's coefficient is the fraction transmitted per unit length, not the exponent).
 - Status: proposed, not yet edited.
+
+## 1239. Bloch equations
+- In the reference to Bloch (1946) the page range is printed as "Physical Review. 70: 4604–73"; the article (doi:10.1103/PhysRev.70.460) runs from page 460 to 474, so it should read "70: 460–474".
+- In the rotating-frame section, "Mxy(t) appears to be stationary" drops the prime; it refers to the rotating-frame magnetization Mxy′(t).
+- The sentence "If the observer were rotating around the same axis in clockwise direction with angular frequency Ω, Mxy it would appear ..." contains a stray "it".
+- Status: proposed, not yet edited.
