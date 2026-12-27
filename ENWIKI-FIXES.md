@@ -6051,3 +6051,7 @@ Status: proposed, not yet edited.
 ## 1438. Actinide
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1439. Conformal symmetry
+- The 2020 result of Duminil-Copin and collaborators is described as showing rotational invariance "at the boundary between phases in many physical systems". The paper proves it for critical planar lattice models (including Fortuin–Kasteleyn percolation with 1 ≤ q ≤ 4); the sentence should be limited to these.
+- Status: proposed, not yet edited.

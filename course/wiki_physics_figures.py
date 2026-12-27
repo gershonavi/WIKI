@@ -64543,6 +64543,30 @@ def _h2029():
     plt.tight_layout()
     save('H2029-1-actinide')
 
+@fig('L2319-1-conformal-symmetry')
+def _l2319():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    b = np.array([0.32, 0.12]); s = np.linspace(-1.5, 1.5, 400)
+    def sct(x, y):
+        r2 = x * x + y * y; d = 1 - 2 * (b[0] * x + b[1] * y) + (b @ b) * r2
+        return (x - b[0] * r2) / d, (y - b[1] * r2) / d
+    for v in np.linspace(-1.5, 1.5, 13):
+        lw = 2.4 if abs(v) < 1e-9 or abs(v - 1) < 1e-9 else 0.9
+        ax[0].plot(np.full_like(s, v), s, color=BLUE, lw=lw); ax[0].plot(s, np.full_like(s, v), color=RED, lw=lw)
+        ax[1].plot(*sct(np.full_like(s, v), s), color=BLUE, lw=lw); ax[1].plot(*sct(s, np.full_like(s, v)), color=RED, lw=lw)
+    ax[0].plot(1, 1, 'ko', ms=7); p = sct(1.0, 1.0); ax[1].plot(p[0], p[1], 'ko', ms=7)
+    ax[0].set_title('Before'); ax[1].set_title('After a special conformal transformation')
+    for a in ax[:2]:
+        a.set_aspect('equal'); a.axis('off')
+    ax[2].errorbar([0], [0.1105], yerr=[[0.027], [0.025]], fmt='o', color='k', ms=8, capsize=6, lw=2)
+    ax[2].plot([1], [0.1101], 'o', color=BLUE, ms=10); ax[2].plot([2], [0], 's', color=RED, ms=10)
+    ax[2].axhspan(0.0835, 0.1355, color='gray', alpha=0.15)
+    ax[2].set_xticks([0, 1, 2]); ax[2].set_xticklabels(['measured\n(SF6, Spacelab)', 'conformal\nsymmetry, 3D', 'mean field\n(van der Waals)'])
+    ax[2].set_xlim(-0.5, 2.5); ax[2].set_ylim(-0.03, 0.17); ax[2].set_ylabel('heat-capacity exponent alpha'); ax[2].set_title('Critical point of a fluid')
+    for x, y, t in [(0.12, 0.118, '0.1105'), (1.1, 0.114, '0.1101'), (2.1, 0.004, '0')]: ax[2].text(x, y, t, fontsize=11)
+    plt.tight_layout()
+    save('L2319-1-conformal-symmetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
