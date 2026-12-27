@@ -53607,6 +53607,59 @@ def _l4104():
     plt.tight_layout()
     save('L4104-1-interstellar-medium')
 
+@fig('L3107-1-dhva')
+def _l3107():
+    hbar = 1.054571817e-34; e = 1.602176634e-19; me = 9.1093837e-31; kB = 1.380649e-23; h = 2 * np.pi * hbar
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    n = 3e15; m = 0.067 * me
+    B = np.linspace(0.6, 8, 3000)
+
+    def energy(Bv, T):
+        wc = e * Bv / m; D = e * Bv / h
+        lev = hbar * wc * (np.arange(0, 400) + 0.5)
+        if T == 0:
+            Ntot = n; E = 0.0; rem = Ntot
+            for L in lev:
+                take = min(2 * D, rem); E += take * L; rem -= take
+                if rem <= 0: break
+            return E
+        mus = np.linspace(0, 40e-3 * e, 1)
+        lo, hi = 0, lev[200]
+        for _ in range(60):
+            mu = (lo + hi) / 2
+            N = np.sum(2 * D / (1 + np.exp((lev - mu) / (kB * T))))
+            lo, hi = (mu, hi) if N < n else (lo, mu)
+        f = 1 / (1 + np.exp((lev - mu) / (kB * T)))
+        return np.sum(2 * D * f * lev)
+    for T, col in ((0, BLUE), (6, RED)):
+        Eb = np.array([energy(b, T) for b in B])
+        M = -np.gradient(Eb, B)
+        ax[0].plot(B, M / (n * e * hbar / m), color=col, lw=1.5, label=f'T = {T} K')
+    for nu in (2, 4, 6, 8):
+        ax[0].axvline(n * h / (nu * e), color='gray', ls=':', lw=0.8)
+        ax[0].text(n * h / (nu * e), 1.15, f'nu={nu}', fontsize=8, ha='center')
+    ax[0].set_xlabel('magnetic field B (T)'); ax[0].set_ylabel('magnetization per electron (units of e hbar / m*)')
+    ax[0].set_title('2D electron gas, n = 3e15 m^-2, m* = 0.067 m_e'); ax[0].legend(fontsize=8, loc='lower right')
+    ax[0].set_ylim(-1.3, 1.3)
+    T = np.linspace(0.01, 20, 400)
+    for mr, col in ((0.5, GREEN), (1, BLUE), (3, RED)):
+        X = 2 * np.pi**2 * kB * T * mr * me / (hbar * e * 10)
+        ax[1].plot(T, X / np.sinh(X), color=col, lw=2, label=f'm* = {mr} m_e')
+    ax[1].plot([1], [0.7127], 'ko'); ax[1].text(1.4, 0.72, 'X = 1.469, R_T = 0.713', fontsize=8)
+    ax[1].set_xlabel('temperature T (K)'); ax[1].set_ylabel('thermal damping R_T = X / sinh X')
+    ax[1].set_title('Lifshitz-Kosevich temperature factor at B = 10 T'); ax[1].legend(fontsize=8); ax[1].grid(alpha=0.3)
+    kz = np.linspace(-1, 1, 400)
+    A = np.pi * (1 - kz**2)
+    Fsc = 80
+    ax[2].plot(kz, A / np.pi, color=BLUE, lw=2, label='cross-section area A(k_z) / (pi k_F^2)')
+    ax[2].plot(kz, 0.5 * np.cos(Fsc * A) - 0.8, color='gray', lw=0.6, label='phase cos(2 pi F(k_z) / B), offset')
+    ax[2].axvline(0, color=RED, ls='--', lw=1); ax[2].text(0.03, 1.05, 'extremal orbit', color=RED, fontsize=8)
+    ax[2].set_xlabel('k_z / k_F'); ax[2].set_yticks([])
+    ax[2].set_title('Fermi sphere: only the extremal orbit survives')
+    ax[2].legend(fontsize=8, loc='center right'); ax[2].set_ylim(-1.5, 1.2)
+    plt.tight_layout()
+    save('L3107-1-dhva')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
