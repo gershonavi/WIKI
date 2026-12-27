@@ -5251,3 +5251,8 @@ Status: proposed, not yet edited.
 ## 1255. Pauli equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1256. Rare-earth element
+- The crustal abundance of cerium is given as 68 ppm in the text but as 66.5 ppm in the abundance table; one of the two should be made consistent with the cited source.
+- Brazil's share of world reserves is given as 23% in one passage, while the reserves table (21 of 130 million tonnes) gives about 16%.
+- Status: proposed, not yet edited.

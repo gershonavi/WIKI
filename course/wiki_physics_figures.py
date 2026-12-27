@@ -58967,6 +58967,51 @@ def _l5406():
     plt.tight_layout()
     save('L5406-1-pauli-equation')
 
+@fig('L3413-1-rare-earth-elements')
+def _l3413():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['La', 'Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu']
+    x = np.arange(15)
+    a = ax[0]
+    r = [1.032, 1.01, 0.99, 0.983, 0.97, 0.958, 0.947, 0.938, 0.923, 0.912, 0.901, 0.890, 0.880, 0.868, 0.861]
+    a.plot(x, r, 'o-', color=BLUE, lw=2, label='Ln3+ ionic radius (6-coordinate, approx.)')
+    a.axhline(0.900, color=RED, ls='--', lw=1.2, label='Y3+ = 0.900 A (close to Ho3+)')
+    a.set_xticks(x); a.set_xticklabels(names, fontsize=8)
+    a.set_ylabel('ionic radius (A)'); a.set_title('Lanthanide contraction: -17 % from La to Lu')
+    a.legend(fontsize=8)
+    b = ax[1]
+    mu = []
+    ml = [3, 2, 1, 0, -1, -2, -3]
+    for n in range(15):
+        up = min(n, 7); dn = max(0, n - 7)
+        S = (up - dn) / 2; L = abs(sum(ml[:up]) + sum(ml[:dn]))
+        J = abs(L - S) if n < 7 else L + S
+        if J > 0:
+            g = 1 + (J * (J + 1) + S * (S + 1) - L * (L + 1)) / (2 * J * (J + 1))
+            mu.append(g * np.sqrt(J * (J + 1)))
+        else:
+            mu.append(0.0)
+    b.plot(x, mu, 's-', color=GREEN, lw=2, label='Hund rules: g_J sqrt(J(J+1))')
+    meas = [0, 2.4, 3.5, 3.5, np.nan, 1.5, 3.4, 8.0, 9.5, 10.6, 10.4, 9.5, 7.3, 4.5, 0]
+    b.plot(x, meas, 'o', color=RED, ms=7, mfc='none', mew=1.5, label='typical measured values (approx.)')
+    b.annotate('Sm, Eu: excited J levels\nare thermally populated', xy=(6, 3.4), xytext=(1.0, 8.5), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color='0.3'))
+    b.set_xticks(x); b.set_xticklabels(names, fontsize=8)
+    b.set_ylabel('effective moment (Bohr magnetons)'); b.set_title('Magnetic moments of the Ln3+ ions')
+    b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    el = ['Sc', 'Y', 'La', 'Ce', 'Pr', 'Nd', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu']
+    ab = [22, 33, 39, 66.5, 9.2, 41.5, 7.05, 2, 6.2, 1.2, 5.2, 1.3, 3.5, 0.52, 3.2, 0.8]
+    Z = [21, 39, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+    cols = [GREEN if zz < 57 else (BLUE if zz % 2 == 0 else RED) for zz in Z]
+    c.bar(range(len(el)), ab, color=cols)
+    c.set_yscale('log'); c.set_xticks(range(len(el))); c.set_xticklabels(el, fontsize=8)
+    c.axhline(60, color='0.4', ls=':', lw=1); c.text(12.2, 70, 'copper ~60 ppm', fontsize=8, color='0.3')
+    c.set_ylabel('abundance in the crust (ppm, log scale)')
+    c.set_title('Not rare: even Z (blue) > odd Z (red)')
+    plt.tight_layout()
+    save('L3413-1-rare-earth-elements')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
