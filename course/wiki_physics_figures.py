@@ -54496,6 +54496,47 @@ def _l3207():
     plt.tight_layout()
     save('L3207-1-photometry')
 
+@fig('L4203-1-charge-density-wave')
+def _l4203():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0.005, 2.0, 2000)
+    x = x[np.abs(x - 1) > 1e-4]
+    chi1 = 1 / (2 * x) * np.log(np.abs((1 + x) / (1 - x)))
+    chi2 = np.where(x < 1, 1.0, 1 - np.sqrt(np.clip(1 - 1 / x**2, 0, None)))
+    chi3 = 0.5 + (1 - x**2) / (4 * x) * np.log(np.abs((1 + x) / (1 - x)))
+    ax[0].plot(x, chi1, color=RED, lw=2, label='1D: diverges (log) at 2 k_F')
+    ax[0].plot(x, chi2, color=BLUE, lw=2, label='2D: kink at 2 k_F')
+    ax[0].plot(x, chi3, color=GREEN, lw=2, label='3D: smooth')
+    ax[0].set_ylim(0, 3); ax[0].set_xlabel('q / (2 k_F)'); ax[0].set_ylabel('chi(q) / chi(0)')
+    ax[0].set_title('Static Lindhard response of a free electron gas', fontsize=10); ax[0].legend(fontsize=8)
+    # Peierls gap in a 1D band, half filling
+    k = np.linspace(-1, 1, 801)    # in units of pi/a
+    e0 = -2 * np.cos(np.pi * k)    # tight binding, t = 1
+    D = 0.5
+    ax[1].plot(k, e0, color='0.6', ls='--', lw=1.2, label='metal (no distortion)')
+    ep = np.where(np.abs(k) < 0.5, -1, 1) * np.sqrt(e0**2 + D**2)
+    ax[1].plot(k[np.abs(k) < 0.5], ep[np.abs(k) < 0.5], color=BLUE, lw=2, label='distorted: gap 2 Delta at +-k_F')
+    ax[1].plot(k[k > 0.5], ep[k > 0.5], color=BLUE, lw=2); ax[1].plot(k[k < -0.5], ep[k < -0.5], color=BLUE, lw=2)
+    ax[1].axhline(0, color=RED, lw=1, ls=':'); ax[1].text(-0.95, 0.12, 'E_F', color=RED)
+    ax[1].annotate('', xy=(0.5, D), xytext=(0.5, -D), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[1].text(0.2, 0.75, '2 Delta', color=RED, fontsize=9)
+    ax[1].axvline(-0.5, color='0.8', lw=0.8); ax[1].axvline(0.5, color='0.8', lw=0.8)
+    ax[1].set_xlabel('k (units of pi / a)'); ax[1].set_ylabel('energy (units of t)')
+    ax[1].set_title('Peierls gap: half-filled chain, period doubles\nk_F = pi/(2a), CDW wavelength 2a', fontsize=10)
+    ax[1].legend(fontsize=8, loc='upper center')
+    # sliding: overdamped phase model
+    eps = np.linspace(0, 4, 400)
+    f = np.where(eps > 1, np.sqrt(np.clip(eps**2 - 1, 0, None)), 0)
+    ax[2].plot(eps, f, color=RED, lw=2, label='CDW: tau <dphi/dt> = sqrt((E/E_T)^2 - 1)')
+    ax[2].plot(eps, eps, color='0.6', ls='--', lw=1, label='free sliding (no pinning)')
+    ax[2].plot([2], [np.sqrt(3)], 'o', color=RED); ax[2].text(2.1, 1.45, 'E = 2 E_T: sqrt(3)', fontsize=9)
+    ax[2].axvline(1, color='0.7', lw=0.8); ax[2].text(1.05, 0.25, 'threshold E_T', fontsize=9)
+    ax[2].set_xlabel('E / E_T'); ax[2].set_ylabel('tau <dphi/dt>  (proportional to I_CDW, f_NBN)')
+    ax[2].set_title('Depinning: CDW current and narrow-band noise\n(overdamped single-particle model)', fontsize=10)
+    ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L4203-1-charge-density-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

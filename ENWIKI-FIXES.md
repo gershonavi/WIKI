@@ -4829,3 +4829,7 @@ Status: proposed, not yet edited.
 - The example of the 60 W incandescent bulb says it is "about 80% efficient" in radiant terms and then that it emits "about 45 watts" of radiant flux; 45 W of 60 W is 75%, so the two figures should be made consistent.
 - The page states the photopic peak (555 nm) but not the scotopic peak or the scotopic maximum efficacy, although it defines both photopic and scotopic vision; adding them would complete the section.
 - Status: proposed, not yet edited.
+
+## 1166. Charge density wave
+- No errors found.
+- Status: proposed, not yet edited.
