@@ -64758,6 +64758,25 @@ def _l1148():
     plt.tight_layout()
     save('L1148-1-quadrupole')
 
+@fig('H1018-1-mechanics')
+def _h1018():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    def traj(k):
+        v = np.array([20 * np.cos(np.radians(40)), 20 * np.sin(np.radians(40))]); r = np.zeros(2); R = [r.copy()]; dt = 1e-3
+        while r[1] >= 0: v = v + dt * (np.array([0, -9.81]) - k * np.hypot(*v) * v); r = r + dt * v; R.append(r.copy())
+        return np.array(R)
+    for k, col, l in ((0, BLUE, 'no air: 40.2 m'), (.0054, GREEN, 'baseball-like'), (.02, RED, 'tennis-ball-like')):
+        q = traj(k); a.plot(q[:, 0], q[:, 1], color=col, lw=2.4, label=l + (f': {q[-1, 0]:.0f} m' if k else ''))
+    a.set_ylim(0, 13); a.set_xlabel('distance (m)'); a.set_ylabel('height (m)'); a.legend(fontsize=9); a.set_title('Ball thrown at 20 m/s, 40 degrees')
+    b = ax[1]; x = np.linspace(.001, .99, 400); g = 1 / np.sqrt(1 - x * x); b.plot(x, (g - 1) / (x * x / 2), color=BLUE, lw=2.5, label='exact'); b.plot(x, 1 + .75 * x * x, color=RED, ls='--', lw=1.6, label='first correction'); b.axhline(1, color='k', ls=':', lw=1, label='Newton')
+    b.set_ylim(.8, 6); b.set_xlabel('speed / speed of light'); b.set_ylabel('kinetic energy / (m v^2 / 2)'); b.legend(); b.set_title('When does Newton fail?')
+    c_ = ax[2]; c_.set_xlim(-16, 10); c_.set_ylim(0, 1); c_.axvspan(-16, -8.5, color=RED, alpha=.12); c_.axhspan(.75, 1, color=BLUE, alpha=.15)
+    for X, Y, t in ((1, .38, 'classical mechanics'), (-12.3, .38, 'quantum\nmechanics'), (1, .87, 'relativistic mechanics'), (-12.3, .87, 'quantum field\ntheory')): c_.text(X, Y, t, ha='center', va='center', fontsize=11, fontweight='bold')
+    for X, Y, t in ((-10, .12, 'atom'), (-1, .12, 'ball'), (7, .12, 'Earth orbit')): c_.plot(X, Y - .07, 'o', color=INK); c_.text(X, Y - .02, t, ha='center', fontsize=9)
+    c_.set_xticks([-15, -10, -5, 0, 5, 10]); c_.set_xticklabels(['$10^{%d}$' % k for k in (-15, -10, -5, 0, 5, 10)]); c_.set_xlabel('size (m)'); c_.set_ylabel('speed (schematic: slow to light speed)'); c_.set_yticks([]); c_.set_title('Which mechanics is needed?')
+    plt.tight_layout()
+    save('H1018-1-mechanics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
