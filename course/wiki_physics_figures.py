@@ -64224,6 +64224,33 @@ def _l1145():
     plt.tight_layout()
     save('L1145-1-su3')
 
+@fig('H1014-1-additive-combinatorics')
+def _h1014():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; cm = plt.get_cmap('tab20')
+    for k, A in enumerate(([1, 2, 3, 4], [1, 2, 4, 8])):
+        S = sorted({x + y for x in A for y in A})
+        for i, x in enumerate(A):
+            for j, y in enumerate(A):
+                a.add_patch(plt.Rectangle((k * 5.2 + i, j), .95, .95, color=cm(S.index(x + y) * 2 % 20 if len(S) < 8 else S.index(x + y)), alpha=.6)); a.text(k * 5.2 + i + .47, j + .47, x + y, ha='center', va='center', fontsize=11)
+            a.text(k * 5.2 + i + .47, -.35, x, ha='center', color=BLUE, fontweight='bold'); a.text(k * 5.2 - .3, i + .47, x, va='center', color=BLUE, fontweight='bold')
+        a.text(k * 5.2 + 2, 4.25, f'{len(S)} different sums', ha='center')
+    a.set_xlim(-.7, 9.4); a.set_ylim(-1, 5); a.set_aspect('equal'); a.axis('off'); a.set_title('Sum tables')
+    b = ax[1]; n = np.arange(2, 41); rng = np.random.default_rng(1)
+    b.plot(n, 2 * n - 1, color=BLUE, lw=2.5, label='arithmetic progression: 2n - 1'); b.plot(n, n * (n + 1) / 2, color=RED, lw=2.5, label='all sums different: n(n+1)/2')
+    R = []
+    for k in n:
+        q = rng.choice(300, k, replace=False); R.append(len(set((q[:, None] + q[None, :]).ravel())))
+    b.plot(n, R, 'o', color=GREEN, ms=4, label='random subset of {0,...,299}'); b.set_xlabel('size of A'); b.set_ylabel('size of A + A'); b.set_ylim(0, 850); b.legend(fontsize=9); b.set_title('Structure keeps the sumset small')
+    c_ = ax[2]; N = 12; sets = [('arithmetic', np.arange(1, N + 1), BLUE), ('geometric', 2 ** np.arange(N), RED)]
+    for nm, q, col in sets: c_.plot(len(set((q[:, None] + q[None, :]).ravel())), len(set((q[:, None] * q[None, :]).ravel())), 'o', ms=12, color=col, label=nm + ' progression')
+    X = []
+    for _ in range(60):
+        q = rng.choice(np.arange(1, 60), N, replace=False); X.append((len(set((q[:, None] + q[None, :]).ravel())), len(set((q[:, None] * q[None, :]).ravel()))))
+    X = np.array(X); c_.plot(X[:, 0], X[:, 1], '.', color=GREEN, label='random'); c_.axhline(23, color=GREY, ls=':'); c_.axvline(23, color=GREY, ls=':')
+    c_.set_xlim(15, 85); c_.set_ylim(15, 85); c_.set_xlabel('number of sums'); c_.set_ylabel('number of products'); c_.legend(fontsize=9, loc='lower right', bbox_to_anchor=(1, .12)); c_.set_title('12 numbers: never few of both')
+    plt.tight_layout()
+    save('H1014-1-additive-combinatorics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

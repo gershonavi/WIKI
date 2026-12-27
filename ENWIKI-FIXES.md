@@ -5992,3 +5992,7 @@ Status: proposed, not yet edited.
 ## 1424. Special unitary group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1425. Additive combinatorics
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.
