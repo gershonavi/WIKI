@@ -1176,3 +1176,4 @@ import WikiPhysics.OpticalLens
 import WikiPhysics.RigidRotor
 import WikiPhysics.VanDerWaalsEquation
 import WikiPhysics.Ultrasound
+import WikiPhysics.BondNumber
