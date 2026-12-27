@@ -1291,3 +1291,4 @@ import WikiPhysics.StatisticalEnsemble
 import WikiPhysics.CoefficientOfPerformance
 import WikiPhysics.LiftInducedDrag
 import WikiPhysics.YukawaCoupling
+import WikiPhysics.MottInsulator
