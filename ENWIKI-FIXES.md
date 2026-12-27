@@ -5665,3 +5665,7 @@ Status: proposed, not yet edited.
 ## 1345. Rashba effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1346. Visible spectrum
+- The upper limit of perception under optimal conditions is given as 1100 nm, while the detailed text and the cited experiments give 1050 nm and 1064 nm; the values should be reconciled.
+- Status: proposed, not yet edited.

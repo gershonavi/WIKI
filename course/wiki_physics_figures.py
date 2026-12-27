@@ -62107,6 +62107,43 @@ def _l1134():
     plt.tight_layout()
     save('L1134-1-rashba')
 
+@fig('H2006-1-visible-spectrum')
+def _h2006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def rgb(l):
+        if l < 440: r, g, b = -(l - 440) / 60, 0, 1
+        elif l < 490: r, g, b = 0, (l - 440) / 50, 1
+        elif l < 510: r, g, b = 0, 1, -(l - 510) / 20
+        elif l < 580: r, g, b = (l - 510) / 70, 1, 0
+        elif l < 645: r, g, b = 1, -(l - 645) / 65, 0
+        else: r, g, b = 1, 0, 0
+        f = .3 + .7 * (l - 380) / 40 if l < 420 else (.3 + .7 * (750 - l) / 50 if l > 700 else 1)
+        return [np.clip(q, 0, 1) ** .8 * f for q in (r, g, b)]
+    a = ax[0]
+    im = np.array([[rgb(l) for l in np.linspace(380, 750, 600)]])
+    a.imshow(im, extent=[380, 750, 0, 1], aspect='auto')
+    for l0, l1, s in [(380, 450, 'violet'), (450, 485, 'blue'), (485, 500, 'cyan'), (500, 565, 'green'), (565, 590, 'yellow'), (590, 625, 'orange'), (625, 750, 'red')]:
+        a.plot([l1, l1], [0, -.08], color='0.4', lw=.8); a.text((l0 + l1) / 2, -.12, s, rotation=60, ha='right', va='top', fontsize=9)
+    for l, s in [(656.47, 'H 656.5'), (486.27, 'H 486.3'), (434.17, 'H 434.2'), (410.29, 'H 410.3')]:
+        a.plot([l, l], [1, 1.12], color='k', lw=2); a.text(l, 1.15, s, rotation=60, fontsize=8.5, ha='left', va='bottom')
+    for E in (1.7, 2.0, 2.4, 3.0):
+        a.text(1239.84 / E, .45, f'{E} eV', color='w' if E != 2.4 else 'k', ha='center', fontsize=10, fontweight='bold')
+    a.set_ylim(-.62, 1.65); a.set_yticks([]); a.set_xlabel('vacuum wavelength (nm)'); a.set_title('Colours, photon energies, hydrogen lines')
+    b = ax[1]
+    l = np.linspace(150, 3000, 1500)
+    for T, col, s in [(5772, BLUE, 'Sun, 5772 K: 44% visible'), (2700, RED, 'filament, 2700 K: 7% visible')]:
+        B = 1 / l ** 5 / np.expm1(1.438777e7 / (l * T)); n = np.trapezoid(1 / np.linspace(50, 60000, 200000) ** 5 / np.expm1(1.438777e7 / (np.linspace(50, 60000, 200000) * T)), np.linspace(50, 60000, 200000))
+        b.plot(l, 1e3 * B / n, color=col, lw=2, label=s)
+    b.axvspan(380, 750, color='gold', alpha=.25); b.legend(fontsize=9); b.set_xlabel('wavelength (nm)'); b.set_ylabel('share of the energy per micrometre'); b.set_title('Black-body light (equal areas)'); b.set_ylim(0, None)
+    c = ax[2]
+    l = np.linspace(380, 750, 400)
+    c.plot(l, np.exp(-.5 * ((l - 555) / 43) ** 2), color=GREEN, lw=2, label='day vision, peak 555 nm (approx.)')
+    c.plot(l, np.exp(-.5 * ((l - 507) / 40) ** 2), color=BLUE, lw=2, label='night vision, peak 507 nm (approx.)')
+    c.plot(l, (380 / l) ** 4, color='0.4', lw=1.8, ls='--', label='Rayleigh scattering ~ 1/wavelength^4')
+    c.set_xlabel('wavelength (nm)'); c.set_ylabel('relative value'); c.set_ylim(0, 1.45); c.legend(fontsize=9, loc='upper right'); c.set_title('What the eye wants, what the sky scatters')
+    plt.tight_layout()
+    save('H2006-1-visible-spectrum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
