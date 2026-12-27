@@ -1443,3 +1443,4 @@ import WikiPhysics.PairProductionBasics
 import WikiPhysics.AdditiveCombinatorics
 import WikiPhysics.Ionosonde
 import WikiPhysics.ParaffinWaxPhysics
+import WikiPhysics.BoltzmannConstant
