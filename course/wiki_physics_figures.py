@@ -52861,6 +52861,79 @@ def _l4100():
     plt.tight_layout()
     save('L4100-1-tin-dioxide')
 
+@fig('L3101-1-topological-insulator')
+def _l3101():
+    sx = np.array([[0, 1], [1, 0]], complex); sy = np.array([[0, -1j], [1j, 0]]); sz = np.diag([1.0 + 0j, -1.0])
+
+    def hk(kx, ky, m):
+        return np.sin(kx) * sx + np.sin(ky) * sy + (m + np.cos(kx) + np.cos(ky)) * sz
+
+    def chern(m, N=40):
+        ks = np.linspace(0, 2 * np.pi, N, endpoint=False)
+        u = np.empty((N, N, 2), complex)
+        for i, kx in enumerate(ks):
+            for j, ky in enumerate(ks):
+                w, v = np.linalg.eigh(hk(kx, ky, m)); u[i, j] = v[:, 0]
+        F = 0.0
+        for i in range(N):
+            for j in range(N):
+                a = u[i, j]; b = u[(i + 1) % N, j]; c_ = u[(i + 1) % N, (j + 1) % N]; d = u[i, (j + 1) % N]
+                F += np.angle(np.vdot(a, b) * np.vdot(b, c_) * np.vdot(c_, d) * np.vdot(d, a))
+        return F / (2 * np.pi)
+
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ms = np.linspace(-3.4, 3.4, 69)
+    C = np.array([chern(m) for m in ms])
+    ax[0].step(ms, np.round(C), where='mid', color=BLUE, lw=2, label='Chern number C (spin up)')
+    ax[0].step(ms, np.abs(np.round(C)) % 2, where='mid', color=RED, lw=1.5, ls='--', label='Z2 index nu of the spin-up + spin-down pair')
+    for x in (-2, 0, 2):
+        ax[0].axvline(x, color='gray', lw=0.7, ls=':')
+    ax[0].set_xlabel('mass parameter m'); ax[0].set_ylabel('invariant')
+    ax[0].set_title('Lattice model: gap closes at m = -2, 0, 2')
+    ax[0].legend(fontsize=8, loc='lower left'); ax[0].set_ylim(-1.5, 1.5); ax[0].grid(alpha=0.3)
+
+    m = -1.0; Ny = 30
+    T = 0.5 * (sz + 1j * sy)
+    kxs = np.linspace(-np.pi, np.pi, 241)
+    for sgn, col, lab in ((1, BLUE, 'spin up'), (-1, RED, 'spin down (time-reversed copy)')):
+        E_all = []; W_all = []
+        for kx in kxs:
+            k = sgn * kx
+            H = np.zeros((2 * Ny, 2 * Ny), complex)
+            h0 = np.sin(k) * sx + (m + np.cos(k)) * sz
+            for j in range(Ny):
+                H[2 * j:2 * j + 2, 2 * j:2 * j + 2] = h0
+                if j < Ny - 1:
+                    H[2 * j + 2:2 * j + 4, 2 * j:2 * j + 2] = T
+                    H[2 * j:2 * j + 2, 2 * j + 2:2 * j + 4] = T.conj().T
+            w, v = np.linalg.eigh(H)
+            wt = np.sum(np.abs(v[:2, :])**2, axis=0)
+            E_all.append(w); W_all.append(wt)
+        E_all = np.array(E_all); W_all = np.array(W_all)
+        ax[1].plot(kxs, E_all, color='lightgray', lw=0.5, zorder=1)
+        mask = W_all > 0.35
+        ax[1].scatter(np.repeat(kxs[:, None], 2 * Ny, 1)[mask], E_all[mask], s=4, color=col, zorder=3, label=lab)
+    ax[1].set_ylim(-3, 3); ax[1].set_xlim(-np.pi, np.pi)
+    ax[1].set_xlabel('momentum along the edge k_x'); ax[1].set_ylabel('energy (units of t)')
+    ax[1].set_title('Strip, m = -1: states on the bottom edge')
+    ax[1].legend(fontsize=8, loc='upper right', markerscale=3)
+
+    th = np.linspace(0, 2 * np.pi, 13)[:-1]
+    for kr, col in ((0.6, BLUE), (1.0, GREEN)):
+        tt = np.linspace(0, 2 * np.pi, 200)
+        ax[2].plot(kr * np.cos(tt), kr * np.sin(tt), color=col, lw=1.5, label=f'contour |k| = {kr:.1f}')
+        for t in th:
+            x, y = kr * np.cos(t), kr * np.sin(t)
+            ax[2].arrow(x, y, -0.22 * np.sin(t), 0.22 * np.cos(t), head_width=0.05, color=col, lw=1)
+    ax[2].annotate('', xy=(-0.6, 0), xytext=(0.6, 0), arrowprops=dict(arrowstyle='->', color='k', ls='--'))
+    ax[2].text(0, 0.1, 'k -> -k needs spin flip', ha='center', fontsize=9)
+    ax[2].set_aspect('equal'); ax[2].set_xlim(-1.5, 1.5); ax[2].set_ylim(-1.5, 1.5)
+    ax[2].set_xlabel('k_x'); ax[2].set_ylabel('k_y')
+    ax[2].set_title('Surface Dirac cone: spin locked to momentum')
+    ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3101-1-topological-insulator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
