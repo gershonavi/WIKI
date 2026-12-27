@@ -59744,6 +59744,36 @@ def _l1115():
     plt.tight_layout()
     save('L1115-1-riemann')
 
+@fig('L1116-1-psychoacoustics')
+def _l1116():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    f = np.logspace(np.log10(20), np.log10(18000), 500); k = f / 1000
+    T = 3.64 * k ** -0.8 - 6.5 * np.exp(-0.6 * (k - 3.3) ** 2) + 1e-3 * k ** 4
+    a.semilogx(f, T, color=BLUE, lw=2.2, label='threshold in quiet (Terhardt fit)')
+    a.axhline(0, color='0.6', lw=1, ls=':'); a.text(22, 1.5, '0 dB = 20 uPa', fontsize=8, color='0.4')
+    a.axhspan(120, 135, color=RED, alpha=0.15); a.text(25, 125, 'pain', color=RED)
+    a.fill_between([100, 8000], 30, 70, color=GREEN, alpha=0.15); a.text(400, 48, 'speech (typical)', color=GREEN)
+    a.set_ylim(-10, 135); a.set_xlim(20, 20000); a.set_xlabel('frequency (Hz)'); a.set_ylabel('sound pressure level (dB SPL)')
+    a.set_title('Threshold of hearing'); a.legend(fontsize=8, loc='upper right')
+    b = ax[1]
+    P = np.linspace(20, 100, 200)
+    b.semilogy(P, 2 ** ((P - 40) / 10), color=BLUE, lw=2.2, label='sones = 2^((P-40)/10)')
+    b.semilogy(P, 10 ** (0.3 * (P - 40) / 10), color=RED, lw=1.5, ls='--', label='Stevens power law, exponent 0.3')
+    for p in (40, 50, 60, 70, 80):
+        b.plot(p, 2 ** ((p - 40) / 10), 'o', color='k', ms=5); b.text(p + 1.5, 2 ** ((p - 40) / 10) * 0.72, f'{2 ** ((p - 40) // 10)}', fontsize=9)
+    b.set_xlabel('loudness level (phon)'); b.set_ylabel('loudness (sone)')
+    b.set_title('10 phon more = twice as loud'); b.legend(fontsize=8)
+    c_ = ax[2]
+    th = np.linspace(0, 90, 200); t = np.radians(th)
+    c_.plot(th, 0.0875 / 343 * (t + np.sin(t)) * 1e6, color=BLUE, lw=2.2, label='(a/c)(theta + sin theta)')
+    c_.plot(th, 0.0875 / 343 * 2 * np.sin(t) * 1e6, color=GREEN, lw=1.5, ls='--', label='straight path: (2a/c) sin theta')
+    c_.axhline(656, color='0.6', lw=1, ls=':'); c_.text(2, 668, '656 us at 90 degrees', fontsize=9)
+    c_.set_ylim(0, 760); c_.set_xlabel('azimuth of the source (degrees)'); c_.set_ylabel('interaural time difference (us)')
+    c_.set_title('Direction from timing (a = 8.75 cm)'); c_.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L1116-1-psychoacoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5340,3 +5340,7 @@ Status: proposed, not yet edited.
 ## 1272. Riemann curvature tensor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1273. Psychoacoustics
+- No errors found.
+- Status: proposed, not yet edited.
