@@ -4651,3 +4651,7 @@ Status: proposed, not yet edited.
 ## 1127. De Sitter space
 - Section "History": the text says de Sitter "worked with Einstein at Leiden in the 1920s"; de Sitter found the solution in 1917 at Leiden while Einstein was in Berlin (their exchange was by correspondence), so the dating and the description of the collaboration are misleading.
 - Status: proposed, not yet edited.
+
+## 1128. Newton (unit)
+- No errors found.
+- Status: proposed, not yet edited.

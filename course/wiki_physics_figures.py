@@ -52726,6 +52726,40 @@ def _l2023():
     plt.tight_layout()
     save('L2023-1-de-sitter')
 
+@fig('L3100-1-newton-unit')
+def _l3100():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    items = [('gravity, 1 kg - 1 kg at 1 m', 6.674e-11), ('weight of 1 mg', 9.81e-6),
+             ('weight of 1 g', 9.81e-3), ('apple, 200 g', 1.96), ('1 kgf', 9.80665),
+             ('adult, 62 kg', 608), ('climbing-rope test fall', 12e3),
+             ('locomotive / jet engine', 130e3), ('Earth-Moon gravity', 1.98e20)]
+    y = np.arange(len(items))
+    vals = np.array([v for _, v in items])
+    ax[0].barh(y, np.log10(vals) + 12, left=-12, color=BLUE)
+    ax[0].set_yticks(y); ax[0].set_yticklabels([n for n, _ in items], fontsize=8)
+    ax[0].set_xlabel('log10(F / 1 N)'); ax[0].axvline(0, color='k', lw=0.8)
+    ax[0].set_title('Forces on a logarithmic scale'); ax[0].grid(axis='x', alpha=0.3)
+    bodies = ['Moon', 'Mars', 'Earth', 'Jupiter']
+    g = np.array([1.62, 3.71, 9.81, 24.79])
+    m = 70
+    b = ax[1].bar(bodies, m * g, color=[GREEN, RED, BLUE, 'gray'])
+    for i, v in enumerate(m * g):
+        ax[1].text(i, v + 25, f'{v:.0f} N', ha='center', fontsize=9)
+    ax[1].set_ylabel('weight W = m g (N)'); ax[1].set_ylim(0, 1950)
+    ax[1].set_title('Weight of the same 70 kg mass'); ax[1].grid(axis='y', alpha=0.3)
+    units = ['dyne', 'poundal', 'newton', 'pound-force', 'kgf (kilopond)', 'sthene (kN)']
+    inN = np.array([1e-5, 0.138254954376, 1, 4.4482216152605, 9.80665, 1000])
+    ax[2].barh(np.arange(len(units)), np.log10(inN), color=[GREEN, GREEN, BLUE, RED, RED, 'gray'])
+    for i, v in enumerate(inN):
+        ax[2].text(np.log10(v) + (0.1 if v >= 1 else -0.1), i, f'{v:g} N', va='center',
+                   ha='left' if v >= 1 else 'right', fontsize=8)
+    ax[2].set_yticks(np.arange(len(units))); ax[2].set_yticklabels(units, fontsize=9)
+    ax[2].axvline(0, color='k', lw=0.8); ax[2].set_xlim(-7.5, 4.5)
+    ax[2].set_xlabel('log10(unit / 1 N)'); ax[2].set_title('Other units of force, in newtons')
+    ax[2].grid(axis='x', alpha=0.3)
+    plt.tight_layout()
+    save('L3100-1-newton-unit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
