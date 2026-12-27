@@ -55599,6 +55599,48 @@ def _l5206():
     plt.tight_layout()
     save('L5206-1-young-equation')
 
+@fig('L4301-1-kerr-effect')
+def _l4301():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: Kerr cell between crossed polarisers
+    L, d = 0.05, 0.01
+    V = np.linspace(0, 120e3, 600)
+    for K, col, lab in [(4.4e-12, RED, 'nitrobenzene, K = 4.4e-12 m/V^2'), (9.4e-14, BLUE, 'water, K = 9.4e-14 m/V^2')]:
+        Vc = V[V <= (30e3 if K > 1e-12 else 120e3)]
+        E = Vc / d
+        T = np.sin(np.pi * K * L * E**2)**2
+        ax[0].plot(Vc / 1e3, T, color=col, lw=2, label=lab)
+        Vh = d / np.sqrt(2 * K * L)
+        ax[0].axvline(Vh / 1e3, color=col, ls=':', lw=1)
+        ax[0].text(Vh / 1e3 + 1.5, 0.15, 'V = %.0f kV' % (Vh / 1e3), color=col, fontsize=9, rotation=90)
+    ax[0].set_xlabel('voltage across the cell (kV)'); ax[0].set_ylabel('transmission between crossed polarisers')
+    ax[0].set_title('Kerr cell, L = 5 cm, gap 1 cm: T = sin^2(pi K L E^2)\nfirst full opening at E = 1/sqrt(2 K L)', fontsize=10)
+    ax[0].set_ylim(0, 1.05); ax[0].legend(fontsize=8, loc='center right')
+    # 2: orientational order of dipoles in a field
+    x = np.linspace(1e-4, 6, 400)
+    cos2 = 1 - 2 * (1 / np.tanh(x) - 1 / x) / x
+    ax[1].plot(x, cos2 - 1 / 3, color=BLUE, lw=2, label='exact (Boltzmann average)')
+    ax[1].plot(x, 2 * x**2 / 45, color=RED, ls='--', lw=2, label='small field: 2 x^2 / 45')
+    ax[1].set_ylim(0, 0.6)
+    ax[1].set_xlabel('x = mu E / (k T)'); ax[1].set_ylabel('<cos^2 theta> - 1/3')
+    ax[1].set_title('Alignment of polar molecules (orientational Kerr effect)\nquadratic in E for x << 1; nitrobenzene in a Kerr cell: x ~ 0.005', fontsize=10)
+    ax[1].legend(fontsize=8)
+    # 3: self-phase modulation of a Gaussian pulse
+    t = np.linspace(-3, 3, 600)          # in units of T0
+    I = np.exp(-t**2)
+    phimax = 13.7
+    dw = -phimax * np.gradient(I, t)      # instantaneous frequency shift x T0
+    ax[2].plot(t, I, color='0.4', lw=2, label='intensity I(t) / I_peak')
+    ax2 = ax[2].twinx()
+    ax2.plot(t, dw, color=RED, lw=2, label='frequency shift (1/T0)')
+    ax2.set_ylabel('instantaneous frequency shift x T0', color=RED)
+    ax[2].set_xlabel('time t / T0'); ax[2].set_ylabel('normalised intensity')
+    ax[2].set_title('Optical Kerr effect: self-phase modulation\nphi_NL = gamma P L = 13.7 rad (1 W, 10 km of fibre)', fontsize=10)
+    h1, l1 = ax[2].get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax[2].legend(h1 + h2, l1 + l2, fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L4301-1-kerr-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4935,3 +4935,7 @@ Status: proposed, not yet edited.
 - The article dates Dupré's contribution (the work of adhesion, giving the Young–Dupré equation) to 1855; Athanase Dupré's treatment appears in his book "Théorie mécanique de la chaleur" (1869), the source usually cited for the equation.
 - The triangle inequality for the three interfacial energies is written with an inconsistent index pattern, so the stated condition does not read as a valid inequality for all permutations.
 - Status: proposed, not yet edited.
+
+## 1190. Kerr effect
+- Applications list: "Rapatronic camera, which used a Kerr cell". The Rapatronic camera article says the camera used a Faraday cell, with a Kerr cell only in some variants; suggest "a Faraday cell (or, in some variants, a Kerr cell)" or drop the item.
+- Status: proposed, not yet edited.
