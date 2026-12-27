@@ -64895,6 +64895,21 @@ def _l4433():
     plt.tight_layout()
     save('L4433-1-cobalt-60')
 
+@fig('L5431-1-weyl-spinor')
+def _l5431():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 720, 400); a.plot(t, np.cos(np.radians(t/2)), color=BLUE, lw=2.4, label='spinor'); a.plot(t, np.cos(np.radians(t)), color=GREY, lw=1.6, ls='--', label='ordinary vector')
+    a.plot(360, -1, 'o', color=RED); a.text(360, -0.62, 'full turn: -1', ha='center', fontsize=10, color=RED); a.plot(720, 1, 'o', color=GREEN)
+    a.set_xticks([0, 180, 360, 540, 720]); a.set_ylim(-1.15, 1.5); a.set_xlabel('rotation angle (degrees)'); a.set_ylabel('overlap with the initial state'); a.legend(fontsize=9, loc='upper center', ncol=2); a.set_title('Two turns to come back')
+    a = ax[1]; v = np.linspace(0, 1, 50); a.plot(v, (1+v)/2, color=BLUE, lw=2.4, label='spin against the motion'); a.plot(v, (1-v)/2, color=RED, lw=2.4, label='spin along the motion')
+    a.annotate('', xy=(0.6, 0.8), xytext=(0.6, 0.2), arrowprops=dict(arrowstyle='<->', color=INK)); a.text(0.62, 0.48, 'difference 0.6', fontsize=10); a.set_ylim(0, 1.25); a.set_xlabel('speed v / c'); a.set_ylabel('probability'); a.legend(fontsize=9, loc='upper left'); a.set_title('A left-handed electron')
+    a = ax[2]; n = ['no helicity\nsuppression', 'helicity rule', 'with photon\ncorrections', 'measured']; y = [5.487, 1.2834e-4, 1.2352e-4, 1.2327e-4]
+    a.bar(range(4), y, color=[GREY, ORANGE, GREEN, BLUE], width=0.55); a.set_yscale('log'); a.set_ylim(1e-5, 60); a.set_xticks(range(4)); a.set_xticklabels(n, fontsize=9)
+    for i, s in enumerate(['5.5', '1.283e-4', '1.235e-4', '1.233e-4']): a.text(i, y[i]*1.4, s, ha='center', fontsize=10)
+    a.set_ylabel('electron rate / muon rate'); a.set_title('Pion decay')
+    plt.tight_layout()
+    save('L5431-1-weyl-spinor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

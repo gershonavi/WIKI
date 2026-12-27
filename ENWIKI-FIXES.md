@@ -6114,3 +6114,7 @@ Status: proposed, not yet edited.
 - "The decay energy of cobalt-60 amounts to about 26 watts per gram" is too high. With the article's own numbers (2.823 MeV per decay, 42 TBq per gram) the upper limit is 42e12 x 2.823 MeV = 19 W/g, and without the energy carried off by the antineutrinos it is about 17.5 W/g. The comparison "about 40 times larger than that of 238Pu" (0.57 W/g) should then be about 30 times.
 - The mass given in the infobox, 59.9338222 Da, differs from the value in "Isotopes of cobalt", 59.93381554(43) Da, by far more than the quoted uncertainty.
 - Status: proposed, not yet edited.
+
+## 1454. Weyl equation
+- No errors found.
+- Status: proposed, not yet edited.
