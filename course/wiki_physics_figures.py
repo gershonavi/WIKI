@@ -60791,6 +60791,34 @@ def _l3430():
     plt.tight_layout()
     save('L3430-1-von-klitzing-constant')
 
+@fig('L3424-1-antiunitary')
+def _l3424():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    tri = np.array([0.5 + 0.3j, 1.9 + 0.3j, 0.5 + 1.1j])
+    for z, col, lab in [(tri, '0.35', 'original z'), (tri * np.exp(2.0j), BLUE, 'unitary: exp(ia) z'), (np.conj(tri), RED, 'antiunitary: conj(z)')]:
+        w = np.append(z, z[0]); a.fill(w.real, w.imag, color=col, alpha=0.2); a.plot(w.real, w.imag, color=col, lw=2, label=lab)
+        for i, s in enumerate('ABC'):
+            c = z.mean(); p = z[i] + 0.13 * (z[i] - c) / abs(z[i] - c); a.text(p.real, p.imag, s, color=col, ha='center', va='center', fontsize=10)
+    a.axhline(0, color='0.8', lw=0.8); a.axvline(0, color='0.8', lw=0.8); a.set_aspect('equal'); a.set_xlim(-2.4, 2.6); a.set_ylim(-1.7, 2.4)
+    a.legend(fontsize=8, loc='upper right'); a.set_title('Rotation versus reflection'); a.set_xlabel('Re z'); a.set_ylabel('Im z')
+    def ops(S):
+        m = np.arange(S, -S - 0.1, -1); sp = np.diag(np.sqrt(S * (S + 1) - m[1:] * (m[1:] + 1)), 1)
+        return np.diag(m), (sp + sp.T) / 2, (sp - sp.T) / 2j
+    e = np.linspace(0, 1 / 3, 60)
+    for k, S, ttl in [(1, 1.0, 'Spin 1: all levels split'), (2, 1.5, 'Spin 3/2: Kramers pairs survive')]:
+        sz, sx, sy = ops(S); c = ax[k]
+        L = np.array([np.linalg.eigvalsh(sz @ sz + x * (sx @ sx - sy @ sy)) for x in e])
+        for j in range(L.shape[1]):
+            c.plot(e, L[:, j], color=BLUE, lw=2.4, label='no magnetic field' if j == 0 else None)
+        if k == 2:
+            M = np.array([np.linalg.eigvalsh(sz @ sz + x * (sx @ sx - sy @ sy) + 0.15 * sz) for x in e])
+            for j in range(4): c.plot(e, M[:, j], color=RED, lw=1.3, ls='--', label='with magnetic field' if j == 0 else None)
+        for y in sorted(set(np.round(L[-1], 3))): c.text(0.338, y, '%.3f' % y, fontsize=8, va='center')
+        c.set_xlim(0, 0.37); c.set_xlabel('rhombic crystal field E / D'); c.set_ylabel('energy / D'); c.set_title(ttl); c.legend(fontsize=8, loc='center left')
+    plt.tight_layout()
+    save('L3424-1-antiunitary')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5481,3 +5481,7 @@ Status: proposed, not yet edited.
 - The article defines energy density as energy per unit volume and warns against confusing it with specific energy, but its food section uses "energy density" for energy per unit mass (kJ/g); the section should say that nutrition science uses the term differently, or use "specific energy".
 - The conversion table lists Btu/lb twice (2.326 kJ/kg and 2.32444 kJ/kg) without saying that the first uses the International Table Btu and the second the thermochemical Btu.
 - Status: proposed, not yet edited.
+
+## 1305. Antiunitary operator
+- No errors found.
+- Status: proposed, not yet edited.
