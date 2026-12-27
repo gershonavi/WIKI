@@ -1377,3 +1377,4 @@ import WikiPhysics.DynamicalSystemExamples
 import WikiPhysics.QuantumSuperposition
 import WikiPhysics.ChargeConservation
 import WikiPhysics.TsirelsonBound
+import WikiPhysics.PressurizedWaterReactor
