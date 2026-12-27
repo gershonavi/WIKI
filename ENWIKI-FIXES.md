@@ -5600,3 +5600,8 @@ Status: proposed, not yet edited.
 ## 1331. Projection-valued measure
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1332. Metamaterial
+- Veselago's theoretical paper is dated 1967 in the text and 1968 in the cited reference: 1967 is the Russian original and 1968 the English translation; the text should say so.
+- The text says that Pendry "demonstrated" the split-ring array in 1999; the 1999 paper is a theoretical proposal, and the experimental demonstration is Smith et al. (2000).
+- Status: proposed, not yet edited.

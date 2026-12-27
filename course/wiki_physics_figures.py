@@ -61642,6 +61642,49 @@ def _l3437():
     plt.tight_layout()
     save('L3437-1-projection-valued-measure')
 
+@fig('H3000-1-metamaterial')
+def _h3000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for (x, y, col, t) in [(0, 0, BLUE, 'eps > 0, mu > 0\nwave propagates, n > 0\n(glass, water)'),
+                           (-1, 0, '0.6', 'eps < 0, mu > 0\nwave decays\n(metal, wire array)'),
+                           (-1, -1, RED, 'eps < 0, mu < 0\nwave propagates, n < 0\n(metamaterial only)'),
+                           (0, -1, '0.6', 'eps > 0, mu < 0\nwave decays\n(ring array)')]:
+        a.add_patch(Rectangle((x, y), 1, 1, fc=col, alpha=0.2, ec='k', lw=1))
+        a.text(x + .5, y + .5, t, ha='center', va='center', fontsize=10)
+    a.set_xlim(-1, 1); a.set_ylim(-1, 1); a.set_xticks([0]); a.set_yticks([0])
+    a.set_xlabel('permittivity eps'); a.set_ylabel('permeability mu'); a.set_title('Four kinds of media')
+    b = ax[1]
+    n1, n2 = 1.0, 1.5
+    r = np.linspace(1e-3, 0.55, 3000)
+    al, be = 2 * np.pi * r * n1 / 2, 2 * np.pi * r * n2 / 2
+    C = np.cos(al) * np.cos(be) - .5 * (n1 / n2 + n2 / n1) * np.sin(al) * np.sin(be)
+    q = np.where(np.abs(C) <= 1, np.arccos(np.clip(C, -1, 1)), np.nan) / np.pi
+    b.plot(q, r, color=BLUE, lw=2.4, label='exact (Bloch wave)')
+    b.plot(2 * np.sqrt(1.625) * r[r < .392], r[r < .392], '--', color=RED, lw=1.8, label='uniform medium, n = 1.275')
+    gap = r[np.abs(C) > 1]
+    b.axhspan(gap.min(), gap.max(), color='0.85'); b.text(.05, gap.mean(), 'gap: photonic crystal', va='center', fontsize=9)
+    b.axhspan(0, .1, color=GREEN, alpha=.12); b.text(.42, .04, 'metamaterial regime: a < 0.1 wavelength', fontsize=9, color=GREEN)
+    b.set_xlim(0, 1); b.set_ylim(0, .55)
+    b.set_xlabel('phase per cell, q a / pi'); b.set_ylabel('cell size / vacuum wavelength'); b.set_title('When is a stack a material?')
+    b.legend(fontsize=9, loc='upper left')
+    d = ax[2]
+    f = np.linspace(3.5, 10.5, 4000)
+    eps = 1 - (9.11 / f) ** 2
+    mu = 1 - .25 * f ** 2 / (f ** 2 - 25); mu[np.abs(mu) > 9] = np.nan
+    d.axvspan(5, 5.774, color=RED, alpha=.15)
+    d.plot(f, eps, color=BLUE, lw=2, label='eps (wires, 9.11 GHz)')
+    d.plot(f, mu, color=GREEN, lw=2, label='mu (rings, 5 GHz, F = 0.25)')
+    m = (f > 5.003) & (f < 5.774)
+    mu2 = 1 - .25 * f ** 2 / (f ** 2 - 25)
+    d.plot(f[m], -np.sqrt(eps[m] * mu2[m]), color=RED, lw=2.4, label='n in the double-negative band')
+    d.axhline(0, color='k', lw=.8); d.set_ylim(-6, 4); d.set_xlim(3.5, 10.5)
+    d.plot(5.4, -1.18, 'o', color='k'); d.text(5.95, -1.6, 'n(5.4 GHz) = -1.18', fontsize=9)
+    d.set_xlabel('frequency (GHz)'); d.set_ylabel('eps, mu, n'); d.set_title('Wires + rings (lossless model)')
+    d.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('H3000-1-metamaterial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
