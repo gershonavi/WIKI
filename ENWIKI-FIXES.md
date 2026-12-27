@@ -4892,3 +4892,8 @@ Status: proposed, not yet edited.
 ## 1180. Electric dipole moment
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1181. Quantum well
+- The single-junction efficiency limit for solar cells is given as 34% in one place and as 31% in another.
+- Several numbers in the solar-cell section lost their quantities and units (for example "reduces to 4.1276 ps" with no named quantity).
+- Status: proposed, not yet edited.

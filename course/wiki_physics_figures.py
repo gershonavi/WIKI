@@ -55127,6 +55127,76 @@ def _l1014():
     plt.tight_layout()
     save('L1014-1-electric-dipole')
 
+@fig('L1016-1-quantum-well')
+def _l1016():
+    from scipy.optimize import brentq
+    hb = 1.054571817e-34; me = 9.1093837139e-31; q = 1.602176634e-19
+    m = 0.067 * me; V0 = 0.24
+    def levels(L):
+        R = (L / 2) * np.sqrt(2 * m * V0 * q) / hb
+        out = []
+        for n in range(30):
+            lo = n * np.pi / 2 + 1e-9; hi = min((n + 1) * np.pi / 2 - 1e-9, R)
+            if lo >= R:
+                break
+            if n % 2 == 0:
+                f = lambda u: u * np.tan(u) - np.sqrt(max(R * R - u * u, 0))
+            else:
+                f = lambda u: -u / np.tan(u) - np.sqrt(max(R * R - u * u, 0))
+            try:
+                u = brentq(f, lo, hi); out.append((n, u, R))
+            except ValueError:
+                pass
+        return out
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    L = 10e-9
+    z = np.linspace(-15e-9, 15e-9, 1200)
+    a.plot(z * 1e9, np.where(abs(z) < L / 2, 0, V0) * 1e3, color='k', lw=2)
+    for (n, u, R), col in zip(levels(L), [BLUE, GREEN, RED]):
+        k = 2 * u / L; kap = np.sqrt(max(R * R - u * u, 0)) * 2 / L
+        E = (hb * k) ** 2 / (2 * m) / q * 1e3
+        inside = np.cos(k * z) if n % 2 == 0 else np.sin(k * z)
+        edge = np.cos(k * L / 2) if n % 2 == 0 else np.sin(k * L / 2)
+        outside = edge * np.exp(-kap * (abs(z) - L / 2)) * (np.sign(z) if n % 2 == 1 else 1)
+        psi = np.where(abs(z) < L / 2, inside, outside)
+        a.plot(z * 1e9, E + 35 * psi / np.max(abs(psi)), color=col, lw=1.5, label='E%d = %.1f meV' % (n + 1, E))
+        a.axhline(E, color=col, ls=':', lw=0.8)
+    a.set_xlabel('z (nm)'); a.set_ylabel('energy (meV)'); a.set_ylim(-40, 300)
+    a.set_title('GaAs well, 10 nm, barrier 240 meV: three bound states'); a.legend(fontsize=8, loc='lower right', framealpha=1)
+    b = ax[1]
+    R = levels(L)[0][2]
+    u = np.linspace(0.001, 3 * np.pi / 2, 3000)
+    t1 = u * np.tan(u); t1[np.abs(np.cos(u)) < 0.03] = np.nan
+    t2 = -u / np.tan(u); t2[np.abs(np.sin(u)) < 0.03] = np.nan
+    b.plot(u, t1, color=BLUE, lw=1.5, label='even states: v = u tan u')
+    b.plot(u, t2, color=RED, lw=1.5, label='odd states: v = -u cot u')
+    th = np.linspace(0, np.pi / 2, 200)
+    b.plot(R * np.cos(th), R * np.sin(th), color='k', lw=2, label='u^2 + v^2 = R^2, R = %.3f' % R)
+    for n, uu, _ in levels(L):
+        b.plot(uu, np.sqrt(R * R - uu * uu), 'o', color='k')
+    b.set_xlim(0, 4.5); b.set_ylim(0, 4.5); b.set_aspect('equal')
+    b.set_xlabel('u = k L / 2'); b.set_ylabel('v = kappa L / 2'); b.set_title('Graphical solution of the finite well')
+    b.legend(fontsize=7.5, loc='upper right')
+    c = ax[2]
+    Ls = np.linspace(2e-9, 30e-9, 120)
+    for idx, col in zip(range(3), [BLUE, GREEN, RED]):
+        Ef = []
+        for LL in Ls:
+            lv = levels(LL)
+            if len(lv) > idx:
+                n, uu, RR = lv[idx]; Ef.append((hb * 2 * uu / LL) ** 2 / (2 * m) / q * 1e3)
+            else:
+                Ef.append(np.nan)
+        c.plot(Ls * 1e9, Ef, color=col, lw=2, label='finite well, n = %d' % (idx + 1))
+        Einf = (hb * np.pi * (idx + 1) / Ls) ** 2 / (2 * m) / q * 1e3
+        c.plot(Ls * 1e9, Einf, color=col, ls='--', lw=1)
+    c.axhline(240, color='k', ls=':', lw=1); c.text(20, 248, 'barrier height', fontsize=8)
+    c.set_ylim(0, 320); c.set_xlabel('well width L (nm)'); c.set_ylabel('level energy (meV)')
+    c.set_title('Levels vs width (dashed: infinite well)'); c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L1016-1-quantum-well')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
