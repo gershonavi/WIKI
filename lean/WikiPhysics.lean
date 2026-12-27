@@ -1393,3 +1393,4 @@ import WikiPhysics.GFactor
 import WikiPhysics.MajoranaSpinor
 import WikiPhysics.QuasiparticleArticle
 import WikiPhysics.MagnetohydrodynamicsBasics
+import WikiPhysics.ExactDifferential
