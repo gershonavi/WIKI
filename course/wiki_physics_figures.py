@@ -62310,6 +62310,23 @@ def _l2312():
     plt.tight_layout()
     save('L2312-1-mermin')
 
+@fig('H1004-1-superposition')
+def _h1004():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; p = np.linspace(0, 720, 600); c_ = np.cos(np.radians(p))
+    a.plot(p, (1 + c_) / 2, color=BLUE, lw=2.5, label='superposition'); a.plot(p, (1 + .4 * c_) / 2, color=GREEN, lw=2, label='environment overlap 0.4'); a.plot(p, 0 * p + .5, color=RED, lw=2, ls='--', label='mixture / path known')
+    a.set_xticks(range(0, 721, 180)); a.set_ylim(0, 1.35); a.set_xlabel('phase (degrees)'); a.set_ylabel('probability of exit 0'); a.legend(fontsize=9, loc='upper center'); a.set_title('Two beam splitters')
+    b = ax[1]; x = np.linspace(0, 1, 300); s1, s2 = np.sqrt(2) * np.sin(np.pi * x), np.sqrt(2) * np.sin(2 * np.pi * x)
+    for c0, col, l in ((1, BLUE, 't = 0'), (0, GREY, 't = 0.92 fs'), (-1, RED, 't = 1.83 fs')):
+        b.plot(x, .5 * s1 ** 2 + .5 * s2 ** 2 + s1 * s2 * c0, color=col, lw=2.5, label=l)
+    b.set_xlabel('position (nm)'); b.set_ylabel('probability density (1/nm)'); b.legend(); b.set_title('Two levels in a 1 nm box')
+    d = ax[2]; rng = np.random.default_rng(3); n = np.arange(1, 3001)
+    for k, col in enumerate((BLUE, GREEN, ORANGE)):
+        d.plot(n, np.cumsum(rng.random(3000) < .36) / n, color=col, lw=1.4, label=f'run {k + 1}')
+    d.axhline(.36, color='k', ls=':'); d.text(1.2, .375, '0.36'); d.set_xscale('log'); d.set_ylim(0, 1); d.set_xlabel('number of measurements'); d.set_ylabel('fraction of outcome 0'); d.legend(); d.set_title('Random outcomes, definite frequency (simulated)')
+    plt.tight_layout()
+    save('H1004-1-superposition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
