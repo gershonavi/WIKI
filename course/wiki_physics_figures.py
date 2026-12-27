@@ -56784,6 +56784,69 @@ def _l2206():
     plt.tight_layout()
     save('L2206-1-emittance')
 
+@fig('L3400-1-chromatic-aberration')
+def _l3400():
+    def sell(l, B, C):
+        l2 = l * l
+        return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+    BK7 = ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653])
+    F2 = ([1.39757037, 0.159201403, 1.2686543], [0.00995906143, 0.0546931752, 119.248346])
+    lam = np.linspace(0.42, 0.70, 300)
+    n1 = sell(lam, *BK7); n2 = sell(lam, *F2)
+    nd1 = sell(0.5875618, *BK7); nd2 = sell(0.5875618, *F2)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: focal length vs wavelength
+    a = ax[0]
+    K = 1 / ((nd1 - 1) * 100)
+    f_single = 1 / ((n1 - 1) * K)
+    p1, p2 = 0.023134689, -0.013134689
+    K1 = p1 / (nd1 - 1); K2 = p2 / (nd2 - 1)
+    f_ach = 1 / ((n1 - 1) * K1 + (n2 - 1) * K2)
+    a.plot(lam * 1000, f_single - 100, color=RED, lw=2, label='N-BK7 singlet')
+    a.plot(lam * 1000, (f_ach - 100) * 10, color=BLUE, lw=2, label='BK7/F2 achromat (x10)')
+    for wl, nm in [(486.1, 'F'), (587.6, 'd'), (656.3, 'C')]:
+        a.axvline(wl, color='gray', ls=':', lw=1)
+        a.text(wl + 2, 1.05, nm, color='gray')
+    a.axhline(0, color='k', lw=0.6)
+    a.set_xlabel('wavelength (nm)'); a.set_ylabel('f - 100 mm (mm)')
+    a.set_title('Focal length vs wavelength (f_d = 100 mm)')
+    a.legend(loc='lower right', fontsize=9)
+    # panel 2: ray diagram of axial chromatic aberration (exaggerated)
+    b = ax[1]
+    fF, fC = 9.0, 11.0
+    b.plot([0, 0], [-2.2, 2.2], color='k', lw=3)
+    b.annotate('', xy=(0, 2.4), xytext=(0, 2.0), arrowprops=dict(arrowstyle='<-', lw=1.5))
+    b.annotate('', xy=(0, -2.4), xytext=(0, -2.0), arrowprops=dict(arrowstyle='<-', lw=1.5))
+    for y in (2, -2):
+        b.plot([-3, 0], [y, y], color='0.4', lw=1)
+        b.plot([0, 13], [y, y - y * 13 / fF], color=BLUE, lw=1.4)
+        b.plot([0, 13], [y, y - y * 13 / fC], color=RED, lw=1.4)
+    z = 2 * fF * fC / (fF + fC)
+    r = 2 * (z - fF) / fF
+    b.plot([z, z], [-r, r], color=GREEN, lw=4)
+    b.plot([-3.5, 13.5], [0, 0], color='k', lw=0.5, ls='--')
+    b.text(fF - 0.4, -0.6, 'f_F (blue)', color=BLUE, ha='right', fontsize=9)
+    b.text(fC + 0.3, 0.45, 'f_C (red)', color=RED, fontsize=9)
+    b.text(z, -1.4, 'circle of least\nconfusion', color=GREEN, ha='center', fontsize=9)
+    b.text(-3, 2.25, 'white light', fontsize=9)
+    b.set_xlim(-3.5, 13.5); b.set_ylim(-2.8, 2.8); b.axis('off')
+    b.set_title('Axial (longitudinal) chromatic aberration')
+    # panel 3: Huygens condition
+    c = ax[2]
+    f1d, f2d = 30.0, 10.0
+    for d, col, ls in [(20, GREEN, '-'), (12, BLUE, '--'), (28, RED, '--')]:
+        s = (n1 - 1) / (nd1 - 1)
+        P = s / f1d + s / f2d - d * (s / f1d) * (s / f2d)
+        Pd = 1 / f1d + 1 / f2d - d / (f1d * f2d)
+        c.plot(lam * 1000, 100 * (Pd / P - 1), color=col, ls=ls, lw=2,
+               label='d = %d mm' % d + (' = (f1 + f2)/2' if d == 20 else ''))
+    c.axhline(0, color='k', lw=0.6)
+    c.set_xlabel('wavelength (nm)'); c.set_ylabel('relative change of F (%)')
+    c.set_title('Two BK7 lenses, f1 = 30 mm, f2 = 10 mm')
+    c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L3400-1-chromatic-aberration')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5042,3 +5042,7 @@ Status: proposed, not yet edited.
 ## 1212. Beam emittance
 - Section "Beam emittance" (Gaussian table): the single-particle section defines emittance as the ellipse area divided by π, but the table of F values (ε = σ²/β for F = 0.15, πσ²/β for F = 0.39, 4πσ²/β for F = 0.87, 6πσ²/β for F = 0.95) is only correct if "emittance" there means the full area (π included); with the article's own area/π convention the enclosed fractions are 0.39, 0.87 and 0.95 for σ²/β, 4σ²/β and 6σ²/β. The convention should be stated next to the table.
 - Status: proposed, not yet edited.
+
+## 1213. Chromatic aberration
+- No errors found.
+- Status: proposed, not yet edited.
