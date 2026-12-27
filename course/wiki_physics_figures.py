@@ -57505,6 +57505,50 @@ def _l4404():
     plt.tight_layout()
     save('L4404-1-bipolar-transistor')
 
+@fig('L3406-1-curie-unit')
+def _l3406():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    NA = 6.02214076e23; yr = 3.15576e7; l2 = np.log(2)
+    iso = [('Po-210', 209.98, 138.376 / 365.25), ('Co-60', 59.93, 5.27), ('Cs-137', 136.91, 30.1),
+           ('Am-241', 241.06, 432.2), ('Ra-226', 226.03, 1600), ('C-14', 14.003, 5730),
+           ('K-40', 39.964, 1.248e9), ('U-238', 238.05, 4.468e9)]
+    a = ax[0]
+    T = np.logspace(-1, 10.5, 100)
+    a.loglog(T, l2 * NA / (230 * T * yr) / 3.7e10, color='0.6', lw=1, ls='--', label='M = 230 g/mol')
+    for n, M, t in iso:
+        sa = l2 * NA / (M * t * yr) / 3.7e10
+        col = RED if n == 'Ra-226' else BLUE
+        a.loglog(t, sa, 'o', color=col)
+        a.text(t * 1.6, sa * 1.3, n, fontsize=8, color=col)
+    a.axhline(1, color=RED, lw=0.8, ls=':')
+    a.text(0.15, 1.5, '1 Ci per gram', color=RED, fontsize=8)
+    a.set_xlabel('half-life (years)'); a.set_ylabel('specific activity (Ci/g)')
+    a.set_title('Specific activity = ln2 N_A / (M T_1/2)')
+    a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+    names = [i[0] for i in iso]
+    mass = [3.7e10 / (l2 * NA / (M * t * yr)) for _, M, t in iso]
+    y = np.arange(len(iso))[::-1]
+    b.barh(y, np.log10(mass) + 5, left=-5, color=[RED if n == 'Ra-226' else BLUE for n in names], alpha=0.8)
+    for yi, m in zip(y, mass):
+        txt = '%.3g g' % m if m < 1e3 else '%.3g t' % (m / 1e6)
+        b.text(np.log10(m) + 0.2, yi, txt, va='center', fontsize=8)
+    b.set_yticks(y); b.set_yticklabels(names)
+    b.set_xlabel('log10 (mass of one curie, in grams)'); b.set_xlim(-5, 12)
+    b.set_title('How much material is one curie?')
+    c = ax[2]
+    t = np.linspace(0, 30, 300)
+    lam = l2 / 3.8235
+    c.plot(t, 0.9885 * (1 - np.exp(-lam * t)), color=BLUE, lw=2, label='Rn-222 activity')
+    c.axhline(0.9885, color=RED, ls='--', lw=1.2, label='Ra-226 activity, 0.9885 Ci per gram')
+    c.axvline(3.8235, color='0.6', ls=':', lw=1); c.text(4.1, 0.2, 'one Rn half-life\n3.82 d', fontsize=8)
+    c.set_xlabel('days after sealing 1 g of radium'); c.set_ylabel('activity (Ci)')
+    c.set_ylim(0, 1.15)
+    c.set_title('Secular equilibrium: 6.4 ug of radon = 1 "curie"')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3406-1-curie-unit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

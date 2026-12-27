@@ -5101,3 +5101,8 @@ Status: proposed, not yet edited.
 - Current gain: the gain section says beta is "typically greater than 50" for small-signal transistors, while the operation section says "usually 100 or more"; the two statements should be reconciled.
 - Structure: the claim that the collector is about ten times more lightly doped than the base is cited to a reference that does not appear to support it (no page given).
 - Status: proposed, not yet edited.
+
+## 1226. Curie (unit)
+- The text says the becquerel was given official SI status in 1975, but the radiation-quantities table dates it 1974.
+- The text says the curie was redefined as 3.7×10^10 decays per second in 1964, but the same table dates the curie's derivation 1953.
+- Status: proposed, not yet edited.
