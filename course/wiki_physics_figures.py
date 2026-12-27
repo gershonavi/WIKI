@@ -59330,6 +59330,41 @@ def _l3416():
     plt.tight_layout()
     save('L3416-1-kondo-effect')
 
+@fig('L5407-1-internal-conversion')
+def _l5407():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(0.5, 214, 500); mc2 = 511.0
+    pc = np.sqrt(T**2 + 2*T*mc2); beta = pc*(T+mc2)*(214-T)**2
+    et = 2*np.pi*81/137.036*(T+mc2)/pc; beta = beta*et/(1-np.exp(-et)); beta /= beta.max()
+    a.fill_between(T, beta, color=BLUE, alpha=0.25); a.plot(T, beta, color=BLUE, lw=2, label='beta continuum, endpoint 214 keV')
+    for T0, H, n in [(194, 0.9, 'K  194'), (264, 0.42, 'L  264'), (275.5, 0.16, 'M  275.5')]:
+        x = np.linspace(T0-8, T0+8, 120); base = np.interp(x, T, beta, right=0)
+        a.plot(x, base + H*np.exp(-(x-T0)**2/(2*1.8**2)), color=RED, lw=2)
+        a.text(T0, np.interp(T0, T, beta, right=0)+H+0.03, n, ha='center' if n[0] != 'M' else 'left', fontsize=9, color=RED)
+    a.plot([], [], color=RED, lw=2, label='conversion lines of the 279 keV transition')
+    a.set_xlabel('electron kinetic energy (keV)'); a.set_ylabel('counts (schematic)')
+    a.set_title('Hg-203 electron spectrum'); a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 1.45); a.set_xlim(0, 310)
+    a = ax[1]
+    E = np.logspace(np.log10(50), np.log10(500), 200); k = 40**3/137.036**4
+    for L, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        a.loglog(E, k*L/(L+1)*(1022/E)**(L+2.5), color=col, lw=2, label='E%d' % L)
+    a.loglog(E, k*(1022/E)**2.5, color=INK, lw=1.6, ls='--', label='M1')
+    a.plot([100, 100], [0.3097, 4.22], 'o', color=ORANGE)
+    a.annotate('100 keV: E1 0.31, E2 4.2', (100, 4.22), xytext=(125, 60), fontsize=9, arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xticks([50, 100, 200, 500]); a.set_xticklabels(['50', '100', '200', '500'])
+    a.xaxis.set_minor_formatter(plt.NullFormatter()); a.set_xlabel('transition energy (keV)'); a.set_ylabel('K conversion coefficient'); a.legend(fontsize=9)
+    a.set_title('Non-relativistic estimate, Z = 40')
+    a = ax[2]
+    al = np.logspace(-6, 9, 400); a.semilogx(al, 100*al/(1+al), color=INK, lw=2)
+    for x, n, col, ha, dy in [(0.112, 'Ba-137m (662 keV): 10%', BLUE, 'left', -4), (93/7, 'Te-125 (35 keV): 93%', RED, 'right', 2), (1.4e8, 'Th-229m (8.4 eV): ~100%', GREEN, 'right', -9)]:
+        y = 100*x/(1+x); a.plot(x, y, 'o', color=col, ms=8); a.text(x*(3 if ha == 'left' or dy == -9 else 0.5), y+dy, n, ha=ha, fontsize=9, color=col)
+    a.set_xlabel('total conversion coefficient'); a.set_ylabel('decays by conversion (%)'); a.set_ylim(0, 108)
+    a.set_title('Share of internal conversion')
+    a.set_xlim(1e-6, 1e9)
+    plt.tight_layout()
+    save('L5407-1-internal-conversion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

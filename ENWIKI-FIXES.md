@@ -5291,3 +5291,7 @@ Status: proposed, not yet edited.
 - The Vienna result is said to have been "published in December 2017", but the cited Dzsaber et al. paper is dated June 2017.
 - The paragraphs on heavy fermions and on the Kondo lattice repeat each other nearly verbatim.
 - Status: proposed, not yet edited.
+
+## 1263. Internal conversion
+- No errors found.
+- Status: proposed, not yet edited.
