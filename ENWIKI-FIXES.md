@@ -4939,3 +4939,7 @@ Status: proposed, not yet edited.
 ## 1190. Kerr effect
 - Applications list: "Rapatronic camera, which used a Kerr cell". The Rapatronic camera article says the camera used a Faraday cell, with a Kerr cell only in some variants; suggest "a Faraday cell (or, in some variants, a Kerr cell)" or drop the item.
 - Status: proposed, not yet edited.
+
+## 1191. Event Horizon Telescope
+- Section "Technical specifications" (or equivalent): "Since 2018 the EHT has been capable of imaging at a wavelength of 870 μm (345 GHz)" overstates the result; the 2018 and 2021 pilot observations at 345 GHz yielded first fringe detections (published 2024), not images. Suggest "has carried out observations" in place of "has been capable of imaging".
+- Status: proposed, not yet edited.

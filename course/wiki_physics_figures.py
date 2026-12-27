@@ -55641,6 +55641,66 @@ def _l4301():
     plt.tight_layout()
     save('L4301-1-kerr-effect')
 
+@fig('L2200-1-eht-shadow')
+def _l2200():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: photon effective potential in Schwarzschild (units G = c = M = 1)
+    r = np.linspace(2.0, 12, 600)
+    V = (1 - 2 / r) / r ** 2
+    a = ax[0]
+    a.plot(r, V, color=BLUE, lw=2, label='V(r) = (1 - 2M/r) / r^2')
+    a.axhline(1 / 27, color=RED, ls='--', lw=1.5, label='1/b_c^2 = 1/(27 M^2)')
+    a.axvline(3, color=GREEN, ls=':', lw=1.5, label='photon sphere r = 3M')
+    a.axvline(2, color='k', lw=1, label='horizon r = 2M')
+    for b, c in [(4.5, 'gray'), (6.0, 'purple')]:
+        a.axhline(1 / b ** 2, color=c, lw=1, ls='-.', label='1/b^2, b = %.1f M' % b)
+    a.set_xlabel('r (units of GM/c^2)'); a.set_ylabel('V(r)  (units of M^-2)')
+    a.set_title('Photon potential: barrier top at r = 3M'); a.legend(fontsize=8)
+    # panel 2: null geodesics, u'' + u = 3 u^2
+    a = ax[1]
+    th = np.linspace(0, 2 * np.pi, 300)
+    a.fill(2 * np.cos(th), 2 * np.sin(th), color='k')
+    a.plot(3 * np.cos(th), 3 * np.sin(th), color=GREEN, ls=':', lw=1.2)
+    bc = np.sqrt(27)
+    for b in [3.0, 4.0, 4.8, 5.15, 5.25, 5.6, 6.5, 8.0]:
+        x0 = -30.0
+        u = 1 / np.hypot(x0, b); phi = np.arctan2(b, x0)
+        # start far away moving in +x: du/dphi from first integral (du/dphi)^2 = 1/b^2 - u^2 (1 - 2u)
+        du = -np.sqrt(max(1 / b ** 2 - u ** 2 * (1 - 2 * u), 0))
+        xs, ys = [], []
+        h = -0.002
+        for _ in range(20000):
+            xs.append(np.cos(phi) / u); ys.append(np.sin(phi) / u)
+            # RK2 on u'' = -u + 3u^2 with phi decreasing
+            k1u, k1v = du, -u + 3 * u ** 2
+            um, vm = u + 0.5 * h * k1u, du + 0.5 * h * k1v
+            k2u, k2v = vm, -um + 3 * um ** 2
+            u += h * k2u; du += h * k2v; phi += h
+            if u > 0.5 or u < 1 / 40:
+                break
+        col = RED if b < bc else BLUE
+        a.plot(xs, ys, color=col, lw=1.2)
+    a.plot([], [], color=RED, label='b < sqrt(27) M: captured')
+    a.plot([], [], color=BLUE, label='b > sqrt(27) M: escapes')
+    a.set_xlim(-14, 14); a.set_ylim(-9, 12); a.set_aspect('equal')
+    a.set_xlabel('x (GM/c^2)'); a.set_ylabel('y (GM/c^2)')
+    a.set_title('Light rays near a Schwarzschild black hole'); a.legend(fontsize=8, loc='lower left')
+    # panel 3: theta_g = GM/(c^2 D) from independent masses vs EHT
+    a = ax[2]
+    labels = ['M87*\nstellar dyn.\n6.6e9 Msun', 'M87*\ngas dyn.\n3.5e9 Msun', 'Sgr A*\nstellar orbits\n4.30e6 Msun']
+    pred = [3.64, 1.93, 5.12]
+    meas = [3.8, 3.8, 4.8]
+    elo = [0.4, 0.4, 0.7]; ehi = [0.4, 0.4, 1.4]
+    xx = np.arange(3)
+    a.bar(xx - 0.18, pred, 0.34, color=[BLUE, 'lightsteelblue', BLUE], label='from mass and distance')
+    a.errorbar(xx + 0.18, meas, yerr=[elo, ehi], fmt='o', color=RED, capsize=6, ms=8, label='EHT (fit to ring)')
+    a.set_xticks(xx); a.set_xticklabels(labels, fontsize=9)
+    a.set_ylabel('theta_g = GM/(c^2 D)  (microarcsec)')
+    a.set_ylim(0, 7.5)
+    a.set_title('Angular gravitational radius: EHT vs dynamics'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2200-1-eht-shadow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
