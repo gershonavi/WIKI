@@ -1210,3 +1210,4 @@ import WikiPhysics.WignerTheorem
 import WikiPhysics.NumberDensity
 import WikiPhysics.EntropyInformation
 import WikiPhysics.PrandtlNumber
+import WikiPhysics.Capacitance
