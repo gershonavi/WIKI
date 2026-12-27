@@ -5508,3 +5508,9 @@ Status: proposed, not yet edited.
 - The Huang reference is cited in the text with the year 1999, while the reference list gives 1998.
 - The speeds of about 90 m/s (limbs pulled in) and about 150 m/s (head-down competition skydivers) carry "citation needed" tags and have no source.
 - Status: proposed, not yet edited.
+
+## 1311. Triple-alpha process
+- The article says that the ground state of 12C is 7.3367 MeV below the energy of 8Be + 4He. From its own value 7.274 MeV for three alpha particles and the 0.0918 MeV by which 8Be lies above two alpha particles, the figure must be 7.366-7.367 MeV; 7.3367 looks like a transposition, and the derived 0.3193 MeV for the Hoyle state should then be about 0.288 MeV.
+- The article implies that the 0+ Hoyle state reaches the ground state mainly by pair production. Only the direct single-photon transition 0+ to 0+ is forbidden; the dominant radiative path is the E2 cascade through the 2+ state at 4.44 MeV (about 98 percent), and pair emission contributes only of order 1-2 percent.
+- "Burns 60-80% of the helium in the core" during the helium flash needs a modern source: lifting the degeneracy requires only a few percent of the helium, and current stellar models give a carbon mass fraction of about 5 percent after the flash.
+- Status: proposed, not yet edited.

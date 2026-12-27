@@ -60970,6 +60970,26 @@ def _l2307():
     plt.tight_layout()
     save('L2307-1-terminal-velocity')
 
+@fig('L5418-1-triple-alpha')
+def _l5418():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for x0, x1, E, n, col, ty in [(0, 0.9, 7.275, '3 alpha  7.275', BLUE, 7.0), (1.0, 1.9, 7.367, 'Be-8 + alpha  7.367', GREEN, 7.0), (2.1, 3.4, 7.654, 'Hoyle state 0+  7.654', RED, 7.85), (2.1, 3.4, 4.439, '2+  4.439', INK, 4.55), (2.1, 3.4, 0, '0+  carbon-12', INK, 0.12)]:
+        a.plot([x0, x1], [E, E], color=col, lw=3); a.text(2.9 if x0 > 2 else x0, ty, n, fontsize=9, color=col, ha='center' if x0 > 2 else 'left', va='bottom' if x0 > 2 else 'top')
+    a.texts[1].set_position((0.95, 6.5))
+    a.annotate('', (2.25, 4.45), xytext=(2.25, 7.64), arrowprops=dict(arrowstyle='-|>', color=ORANGE, lw=2)); a.text(2.32, 6.0, '3.215 MeV', fontsize=9, color=ORANGE)
+    a.annotate('', (2.25, 0.02), xytext=(2.25, 4.43), arrowprops=dict(arrowstyle='-|>', color=ORANGE, lw=2)); a.text(2.32, 2.2, '4.439 MeV', fontsize=9, color=ORANGE)
+    a.set_ylim(-0.3, 8.6); a.set_xlim(-0.1, 3.5); a.set_xticks([]); a.set_ylabel('energy above C-12 (MeV)'); a.set_title('Levels: 1 decay in 2400 gives carbon')
+    a = ax[1]; T8 = np.linspace(0.8, 3, 300); eps = 5.1e11*1e10*T8**-3*np.exp(-44.0/T8)
+    a.semilogy(T8, eps, color=RED, lw=2.2); a.plot(1, 5.1e21*np.exp(-44.0), 'o', color=INK); a.text(1.07, 2e2, '390 erg/g/s at 1e8 K', fontsize=9)
+    a.set_xlabel('temperature (1e8 K)'); a.set_ylabel('energy rate (erg / g / s)'); a.set_title('Pure helium, density 1e5 g/cm3')
+    a = ax[2]; a.plot(T8, -3+44.0/T8, color=RED, lw=2.2, label='triple alpha')
+    a.axhline(17, color=BLUE, ls='--', label='CNO cycle (near 2.5e7 K)'); a.axhline(4, color=GREEN, ls='--', label='proton-proton chain (1.5e7 K)')
+    a.plot([1, 2], [41, 19], 'o', color=INK); a.text(1.04, 41, '41', fontsize=10); a.text(2.03, 19.8, '19', fontsize=10)
+    a.set_ylim(0, 55); a.set_xlabel('temperature (1e8 K)'); a.set_ylabel('exponent of temperature'); a.legend(fontsize=9); a.set_title('Sensitivity to temperature')
+    plt.tight_layout()
+    save('L5418-1-triple-alpha')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
