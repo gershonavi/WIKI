@@ -62266,6 +62266,25 @@ def _h2007():
     plt.tight_layout()
     save('H2007-1-dynamical-system')
 
+@fig('L5425-1-nuclear-spin')
+def _l5425():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; R_ = np.sqrt(3.5*4.5); th = np.linspace(-np.pi/2, np.pi/2, 200)
+    a.plot(R_*np.cos(th), R_*np.sin(th), color=GREY, lw=1)
+    names = ['-7/2', '-5/2', '-3/2', '-1/2', '1/2', '3/2', '5/2', '7/2']
+    for k in range(8):
+        m = -3.5+k; x = np.sqrt(R_**2-m*m); a.annotate('', xy=(x, m), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=BLUE if m > 0 else RED, lw=1.8)); a.plot([0, x], [m, m], color=GREY, lw=0.6, ls=':'); a.text(-0.15, m, names[k], ha='right', va='center', fontsize=10)
+    a.annotate('', xy=(0, 4.9), xytext=(0, -4.4), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.4)); a.text(0.15, 4.6, 'field axis', fontsize=10)
+    a.set_xlim(-1.6, 5); a.set_ylim(-4.6, 5.2); a.set_aspect('equal'); a.axis('off'); a.set_title('I = 7/2: eight directions')
+    a = ax[1]; B = np.linspace(0, 3, 50); f = 42.577*B/2
+    a.plot(B, f, color=RED, lw=2.2, label='m = -1/2'); a.plot(B, -f, color=BLUE, lw=2.2, label='m = +1/2')
+    a.annotate('', xy=(1.5, 31.9), xytext=(1.5, -31.9), arrowprops=dict(arrowstyle='<->', color=INK, lw=1.6)); a.text(1.57, 2, '63.9 MHz at 1.5 T', fontsize=10); a.set_xlabel('magnetic field (T)'); a.set_ylabel('energy / h (MHz)'); a.legend(fontsize=10, loc='upper left'); a.set_title('Proton levels in a field')
+    a = ax[2]; I = np.arange(0.5, 4.6, 0.5); a.plot(I, (I+1)/I, 'o-', color=INK, lw=1.2, ms=7)
+    a.annotate('hydrogen: 3 to 1', xy=(0.5, 3), xytext=(0.9, 2.95), fontsize=10); a.annotate('nitrogen-14: 2 to 1', xy=(1, 2), xytext=(1.25, 2.05), fontsize=10)
+    a.axhline(1, color=GREY, ls='--', lw=1); a.set_ylim(0.8, 3.3); a.set_xlabel('nuclear spin I'); a.set_ylabel('strong lines / weak lines'); a.set_title('Alternating rotational lines')
+    plt.tight_layout()
+    save('L5425-1-nuclear-spin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

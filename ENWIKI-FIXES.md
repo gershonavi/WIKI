@@ -5685,3 +5685,7 @@ Status: proposed, not yet edited.
 ## 1350. Dynamical system
 - The topological section states that limit sets of systems on compact spaces are "simply connected"; omega-limit sets of flows on compact spaces are non-empty, compact, invariant and connected, but need not be simply connected (a limit cycle is a circle).
 - Status: proposed, not yet edited.
+
+## 1351. Spin quantum number
+- No errors found.
+- Status: proposed, not yet edited.
