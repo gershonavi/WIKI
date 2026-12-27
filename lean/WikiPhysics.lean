@@ -1407,3 +1407,4 @@ import WikiPhysics.Fermion
 import WikiPhysics.JointEuropeanTorus
 import WikiPhysics.SemiclassicalPhysics
 import WikiPhysics.GeneratingFunctionExamples
+import WikiPhysics.MagneticSusceptibility
