@@ -1362,3 +1362,4 @@ import WikiPhysics.JPsiMeson
 import WikiPhysics.DegeneracyPressure
 import WikiPhysics.TheoreticalPhysics
 import WikiPhysics.AvogadroConstantMethods
+import WikiPhysics.QuarkGluonPlasmaBasics
