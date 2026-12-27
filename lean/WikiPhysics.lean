@@ -1276,3 +1276,4 @@ import WikiPhysics.ElectromagneticWaveEquation
 import WikiPhysics.HundsRules
 import WikiPhysics.RareEarthElements
 import WikiPhysics.KochenSpeckerTheorem
+import WikiPhysics.PauliEquation
