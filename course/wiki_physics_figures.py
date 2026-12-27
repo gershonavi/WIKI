@@ -65106,6 +65106,34 @@ def _l2321():
     plt.tight_layout()
     save('L2321-1-stationary-state')
 
+@fig('L2322-1-gravitational-time-dilation')
+def _l2322():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(1, 12, 600); r2 = np.linspace(1.5, 12, 600)
+    ax[0].plot(r, np.sqrt(1 - 1 / r), color=BLUE, lw=2.5, label='clock at rest')
+    ax[0].plot(r2, np.sqrt(1 - 1.5 / r2), color=RED, lw=2.5, ls='--', label='clock on a circular orbit')
+    ax[0].axvspan(0, 1, color='k', alpha=0.85); ax[0].axvline(1.5, color='gray', ls=':')
+    ax[0].text(1.6, 0.03, 'photon sphere', fontsize=9, color='gray')
+    ax[0].plot(2.898, 0.8096, 'ko', ms=6); ax[0].text(3.05, 0.76, 'neutron star surface', fontsize=9)
+    ax[0].set_xlim(0, 12); ax[0].set_ylim(0, 1.02); ax[0].set_xlabel('distance / Schwarzschild radius'); ax[0].set_ylabel('clock rate / rate far away')
+    ax[0].set_title('Near a black hole'); ax[0].legend(fontsize=10, loc='lower right')
+    GM, c_, R = 3.986004e14, 299792458.0, 6.378137e6
+    h_ = np.logspace(5.2, 8, 300); k = GM / c_ ** 2 * 86400e6
+    ax[1].semilogx(h_ / 1e3, k * (1 / R - 1.5 / (R + h_)), color='k', lw=2.5, label='net')
+    ax[1].semilogx(h_ / 1e3, k * (1 / R - 1 / (R + h_)), color=BLUE, lw=1.5, ls='--', label='height (faster)')
+    ax[1].semilogx(h_ / 1e3, -k * 0.5 / (R + h_), color=RED, lw=1.5, ls='--', label='speed (slower)')
+    for hh, s, dx, dy, ha in [(408, 'ISS', 1.1, -7, 'left'), (20183, 'GPS', 0.85, 1, 'right'), (35786, 'geostationary', 1.12, -4.5, 'left')]:
+        y = k * (1 / R - 1.5 / (R + hh * 1e3)); ax[1].plot(hh, y, 'ko', ms=6); ax[1].text(hh * dx, y + dy, s, fontsize=10, ha=ha)
+    ax[1].axhline(0, color='gray', lw=0.8); ax[1].set_xlim(150, 3e5); ax[1].set_xlabel('altitude (km)'); ax[1].set_ylabel('gain of the satellite clock (microseconds/day)')
+    ax[1].set_title('Clocks in orbit'); ax[1].legend(fontsize=9, loc='upper left')
+    H = np.logspace(-3.5, 7.5, 200)
+    ax[2].loglog(H, GM / c_ ** 2 * (H / (R * (R + H))), color=BLUE, lw=2, label='general relativity')
+    for hh, v, s in [(1e-3, 1.09e-19, 'strontium cloud, 2022'), (0.33, 4.1e-17, 'aluminium clocks, 2010'), (22.5, 2.46e-15, 'Pound and Rebka, 1960'), (450, 4.9e-14, 'Tokyo tower, 2020'), (1e7, GM / c_ ** 2 * (1e7 / (R * (R + 1e7))), 'Gravity Probe A, 1976')]:
+        ax[2].plot(hh, v, 'o', color=RED, ms=7); ax[2].text(hh * (2.2 if hh < 1e6 else 0.35), v * (0.35 if hh < 1e6 else 0.12), s, fontsize=9, ha='left' if hh < 1e6 else 'right')
+    ax[2].set_xlabel('height difference (m)'); ax[2].set_ylabel('fractional change of clock rate'); ax[2].set_title('Experiments over ten orders of magnitude'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2322-1-gravitational-time-dilation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

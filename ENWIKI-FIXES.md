@@ -6151,3 +6151,7 @@ Status: proposed, not yet edited.
 ## 1461. Stationary state
 - The section on orbitals says that for a one-electron molecule such as H2+ an orbital is "exactly the same" as the total stationary state. This holds only within the Born–Oppenheimer approximation (fixed nuclei), which the article mentions only later and only for many-electron molecules; the condition should be stated for H2+ too.
 - Status: proposed, not yet edited.
+
+## 1462. Gravitational time dilation
+- The slowing of a clock on the surface of the Sun is given as about 66.4 seconds per year. With the solar values GM = 1.32712×10^20 m³/s² and R = 695,700 km the factor is 2.1225×10^-6, i.e. 67.0 seconds per year.
+- Status: proposed, not yet edited.
