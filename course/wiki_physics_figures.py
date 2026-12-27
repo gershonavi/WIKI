@@ -64466,6 +64466,20 @@ def _h3017():
     plt.tight_layout()
     save('H3017-1-flavour')
 
+@fig('L1147-1-codata')
+def _l1147():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); h0 = 6.62607015
+    D = [(1973, 6.626176, 3.6e-5), (1986, 6.6260755, 4.0e-6), (1998, 6.62606876, 5.2e-7), (2002, 6.6260693, 1.1e-6), (2006, 6.62606896, 3.3e-7), (2010, 6.62606957, 2.9e-7), (2014, 6.626070040, 8.1e-8)]
+    y = np.array([d[0] for d in D]); v = np.array([(d[1] / h0 - 1) * 1e6 for d in D]); s = np.array([d[2] / h0 * 1e6 for d in D])
+    for a, m, t in [(ax[0], slice(None), 'Planck constant: all editions'), (ax[1], slice(2, None), 'The same since 1998')]:
+        a.errorbar(y[m], v[m], yerr=s[m], fmt='o', color=BLUE, ms=7, capsize=4, lw=1.8, label='recommended value, one sigma'); a.axhline(0, color=RED, lw=1.8, label='exact value since 2019'); a.set_xlabel('edition'); a.set_ylabel('difference from the exact value (parts per million)'); a.set_title(t); a.legend(fontsize=9)
+    ax[1].set_xticks([1998, 2002, 2006, 2010, 2014]); ax[1].set_ylim(-0.45, 0.25)
+    c = ax[2]; G = [('time of swing', 6.674184, 7.8e-5, BLUE), ('angular acceleration', 6.674484, 7.8e-5, BLUE), ('weighted mean of the two', 6.674334, 5.5e-5, '0.4'), ('CODATA 2018 and 2022', 6.67430, 1.5e-4, RED)]
+    for i, (n, x, e, col) in enumerate(G): c.errorbar(x, 3 - i, xerr=e, fmt='o', color=col, ms=8, capsize=5, lw=2.2); c.text(x, 3 - i + 0.2, n, ha='center', color=col, fontsize=10)
+    c.set_yticks([]); c.set_ylim(-0.6, 3.7); c.set_xlim(6.67395, 6.6747); c.ticklabel_format(useOffset=False); c.set_xticks([6.6740, 6.6742, 6.6744, 6.6746]); c.set_xlabel('G (units of 1e-11 SI)'); c.set_title('Two precise results that disagree')
+    plt.tight_layout()
+    save('L1147-1-codata')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
