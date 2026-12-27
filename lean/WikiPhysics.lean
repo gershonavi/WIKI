@@ -1217,3 +1217,4 @@ import WikiPhysics.LymanSeries
 import WikiPhysics.MatrixExponential
 import WikiPhysics.YoungEquation
 import WikiPhysics.CrystalDefect
+import WikiPhysics.Compressibility
