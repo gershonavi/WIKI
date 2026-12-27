@@ -4814,3 +4814,8 @@ Status: proposed, not yet edited.
 - Section "Introduction"/lattice systems: the text says that for hexagonal systems "the a and b constants are equal, and the angles are 60°, 90°, and 90°". In the standard hexagonal cell α = β = 90° and γ = 120° (the 60° angle belongs to the other choice of basis vector and is not the convention used in crystallography or in the volume formula).
 - Table of lattice constants: several metal values differ from the standard room-temperature values: Cu is listed as 3.597 Å (standard about 3.615 Å), Pb as 4.920 Å (about 4.95 Å), Fe as 2.856 Å (about 2.867 Å), W as 3.155 Å (about 3.165 Å). Values from memory; should be checked against a reference such as the CRC Handbook before editing.
 - Status: proposed, not yet edited.
+
+## 1163. Joseph von Fraunhofer
+- The epitaph is spelled "Aproximavit sidera"; the Latin verb is "approximavit" (with double p), which is also how the inscription is usually quoted.
+- The statement that he became an honorary citizen of Munich in 1824 carries a "citation needed" tag.
+- Status: proposed, not yet edited.

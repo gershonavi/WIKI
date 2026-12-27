@@ -54375,6 +54375,51 @@ def _l2102():
     plt.tight_layout()
     save('L2102-1-lattice-constant')
 
+@fig('L3206-1-fraunhofer')
+def _l3206():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1787, 'born in Straubing'), (1798, 'orphaned; apprenticed\nto Weichelsberger'),
+          (1801, 'workshop collapse;\nrescued'), (1806, 'Optical Institute,\nBenediktbeuern'),
+          (1811, 'uniform flint glass'), (1814, '574 dark lines\nin sunlight'),
+          (1818, 'director of the\nOptical Institute'), (1821, 'diffraction grating'),
+          (1824, 'knighthood;\nDorpat refractor'), (1826, 'dies in Munich, aged 39')]
+    for i, (y, t) in enumerate(ev):
+        yy = -i
+        a.plot(y, yy, 'o', color=BLUE if i % 2 == 0 else RED, ms=7)
+        a.text(y + 1.0, yy, '%d  %s' % (y, t), va='center', fontsize=8)
+    a.plot([1787, 1826], [0, -9], color='lightgray', lw=1, zorder=0)
+    a.set_xlim(1785, 1842); a.set_ylim(-9.8, 0.8); a.axis('off')
+    a.set_title('Life of Joseph von Fraunhofer (1787-1826)')
+    b = ax[1]
+    lam = np.linspace(380, 770, 3000)
+    T = 5778.0
+    h, c, k = 6.626e-34, 2.998e8, 1.381e-23
+    B = 1 / (lam * 1e-9) ** 5 / (np.exp(h * c / (lam * 1e-9 * k * T)) - 1)
+    B = B / B.max()
+    lines = [('A', 759.4, 0.6), ('B', 686.7, 0.5), ('C', 656.3, 0.7), ('D', 589.3, 0.8),
+             ('E', 527.0, 0.5), ('F', 486.1, 0.7), ('G', 430.8, 0.6), ('H', 396.8, 0.9), ('K', 393.4, 0.9)]
+    S = B.copy()
+    for _, l0, d in lines:
+        S *= 1 - d * np.exp(-0.5 * ((lam - l0) / 0.9) ** 2)
+    b.plot(lam, S, color='k', lw=1)
+    for n, l0, d in lines:
+        b.text(l0, 1.04, n, ha='center', fontsize=9, color=RED)
+        b.axvline(l0, color=RED, lw=0.5, alpha=0.5)
+    b.set_xlabel('wavelength (nm)'); b.set_ylabel('relative intensity'); b.set_ylim(0, 1.12)
+    b.set_title('Schematic solar spectrum with the strongest dark lines')
+    c_ = ax[2]
+    d = 1e-3 / 300  # 300 lines per mm
+    for l0, cl, nm in [(589.3e-9, 'orange', 'D (589.3 nm)'), (486.1e-9, BLUE, 'F (486.1 nm)'), (656.3e-9, RED, 'C (656.3 nm)')]:
+        ms = np.arange(0, 6)
+        s = ms * l0 / d
+        ok = s <= 1
+        c_.plot(ms[ok], np.degrees(np.arcsin(s[ok])), 'o-', color=cl, label=nm)
+    c_.set_xlabel('diffraction order m'); c_.set_ylabel('angle theta (deg)')
+    c_.set_title('Grating equation d sin(theta) = m lambda, 300 lines/mm'); c_.legend(fontsize=8)
+    plt.tight_layout()
+    save('L3206-1-fraunhofer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
