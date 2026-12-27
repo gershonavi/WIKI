@@ -56736,6 +56736,54 @@ def _l5304():
     plt.tight_layout()
     save('L5304-1-thermal-diffusivity')
 
+@fig('L2206-1-emittance')
+def _l2206():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Gaussian beam in trace space, before and after a 1 m drift
+    a = ax[0]
+    rng = np.random.default_rng(7)
+    eps = 0.625  # mm mrad
+    x = rng.normal(0, np.sqrt(eps), 800); xp = rng.normal(0, np.sqrt(eps), 800)
+    a.scatter(x, xp, s=3, color=BLUE, alpha=0.5, label='at waist (alpha = 0)')
+    L = 1.0
+    a.scatter(x + L * xp, xp, s=3, color=RED, alpha=0.5, label='after 1 m drift (sheared)')
+    t = np.linspace(0, 2 * np.pi, 300)
+    R = np.sqrt(eps)
+    ex, ey = R * np.cos(t), R * np.sin(t)
+    a.plot(ex, ey, color=BLUE, lw=2); a.plot(ex + L * ey, ey, color=RED, lw=2)
+    a.set_xlabel('x (mm)'); a.set_ylabel("x' (mrad)")
+    a.set_title('RMS ellipse: shape changes, area pi*eps does not'); a.legend(fontsize=8, markerscale=4)
+    a.set_aspect('equal'); a.set_xlim(-4, 4); a.set_ylim(-3, 3)
+    # panel 2: quadrupole scan
+    a = ax[1]
+    k = np.linspace(-0.5, 1.5, 200); Ld = 2.0
+    s11, s12, s22 = 1.0, 0.0, 0.25
+    def sig(kk):
+        m11 = 1 - Ld * kk
+        return m11 ** 2 * s11 + 2 * m11 * Ld * s12 + Ld ** 2 * s22
+    a.plot(k, sig(k), color=BLUE, lw=2, label='sigma^2 = (1 - L k)^2 s11 + 2(1 - L k) L s12 + L^2 s22')
+    kd = np.linspace(-0.3, 1.3, 9)
+    a.errorbar(kd, sig(kd) * (1 + 0.04 * rng.normal(size=9)), yerr=0.08 * sig(kd), fmt='o', color=RED, capsize=3, label='measured beam size (simulated)')
+    a.axvline(0.5, color='gray', ls=':', lw=1)
+    a.text(0.53, 3.2, 'minimum: L^2 s22', fontsize=9)
+    a.set_xlabel('quadrupole strength k = 1/f (1/m)'); a.set_ylabel('beam size squared at screen (mm^2)')
+    a.set_title('Quadrupole scan (L = 2 m): eps = 0.5 mm mrad'); a.legend(fontsize=7, loc='upper center')
+    # panel 3: equilibrium emittance of an electron ring
+    a = ax[2]
+    N = np.logspace(1, 3.3, 100)
+    Cq = 3.832e-13
+    for E, col in [(3.0, GREEN), (6.0, BLUE)]:
+        gam = E / 0.511e-3
+        epsq = Cq * gam ** 2 * (2 * np.pi / N) ** 3
+        a.loglog(N, epsq * 1e12, color=col, lw=2, label='E = %g GeV, F = 1' % E)
+    for lam, lab in [(1e-10, '1 A'), (1e-9, '1 nm')]:
+        a.axhline(lam / (4 * np.pi) * 1e12, color='gray', ls='--', lw=1)
+        a.text(12, lam / (4 * np.pi) * 1e12 * 1.2, 'diffraction limit, lambda = ' + lab, fontsize=8)
+    a.set_xlabel('number of bending magnets N'); a.set_ylabel('equilibrium emittance (pm rad)')
+    a.set_title('Radiation-damped emittance scales as gamma^2 / N^3'); a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L2206-1-emittance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
