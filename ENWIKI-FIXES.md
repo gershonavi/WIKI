@@ -5261,3 +5261,7 @@ Status: proposed, not yet edited.
 - References: one citation gives its publication year as "1169", an obvious typo.
 - The 2D atom-array result is dated 2002 in the text, while the supporting citation is keyed "dumke_2022"; the year should be checked against the cited paper.
 - Status: proposed, not yet edited.
+
+## 1258. Pseudo-Riemannian manifold
+- The statement that "the metric tensor becomes zero on any light-like curve" is imprecise: the metric itself does not vanish; what vanishes is the metric restricted to (induced on) the null curve, i.e. g evaluated on its tangent vectors.
+- Status: proposed, not yet edited.

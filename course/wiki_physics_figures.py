@@ -59075,6 +59075,45 @@ def _l4414():
     plt.tight_layout()
     save('L4414-1-optical-tweezers')
 
+@fig('L3414-1-lorentzian-manifold')
+def _l3414():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    s = np.linspace(-2.2, 2.2, 10)
+    a.fill_between(s, np.abs(s), 2.3, color=BLUE, alpha=0.12)
+    a.fill_between(s, -2.3, -np.abs(s), color=BLUE, alpha=0.12)
+    a.plot(s, s, color='k', lw=1); a.plot(s, -s, color='k', lw=1)
+    a.text(0.05, 1.9, 'future timelike', fontsize=9, color=BLUE); a.text(0.05, -2.0, 'past timelike', fontsize=9, color=BLUE)
+    a.text(1.35, 0.3, 'spacelike', fontsize=9, color=RED)
+    for (vx, vt, col, lab) in [(0.5, 1.5, BLUE, 'v=(t,x)=(1.5,0.5): g=-2.0'), (1.2, 1.2, GREEN, '(1.2,1.2): g=0 null'),
+                               (1.6, 0.6, RED, '(0.6,1.6): g=+2.2')]:
+        a.annotate('', xy=(vx, vt), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=col, lw=2))
+    a.set_xlim(-2.2, 2.2); a.set_ylim(-2.3, 2.3); a.set_aspect('equal')
+    a.set_xlabel('x'); a.set_ylabel('t'); a.set_title('Light cone in a tangent space, signature (-,+)')
+    b = ax[1]
+    b.plot([0, 0], [0, 10], color=BLUE, lw=2.5, label='stay-at-home twin: tau = 10 yr')
+    b.plot([0, 4, 0], [0, 5, 10], color=RED, lw=2.5, label='travelling twin (v = 0.8): tau = 3 + 3 = 6 yr')
+    for t0 in [0, 5]:
+        b.plot([0, 5], [t0, t0 + 5], color='0.7', lw=0.8, ls='--')
+    b.text(4.1, 5, 'turn-around', fontsize=8)
+    b.set_xlabel('x (light-years)'); b.set_ylabel('t (years)'); b.set_xlim(-0.5, 9); b.set_ylim(0, 10.5)
+    b.set_title('Reverse triangle inequality: straight is longest'); b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    r = np.linspace(0.3, 4, 600)
+    gtt = -(1 - 1 / r); grr = 1 / (1 - 1 / r)
+    m1 = r < 0.985; m2 = r > 1.015
+    for m in (m1, m2):
+        c.plot(r[m], gtt[m], color=BLUE, lw=2)
+        c.plot(r[m], grr[m], color=RED, lw=2)
+    c.plot([], [], color=BLUE, label='g_tt = -(1 - r_s/r)'); c.plot([], [], color=RED, label='g_rr = 1/(1 - r_s/r)')
+    c.axvline(1, color='k', ls=':', lw=1); c.axhline(0, color='0.6', lw=0.8)
+    c.plot([2, 2], [-0.5, 2], 'o', color='k'); c.text(2.08, 2.1, 'r = 2 r_s: -1/2 and 2', fontsize=8)
+    c.text(0.35, 4.2, 'inside: t spacelike,\nr timelike', fontsize=8); c.text(2.3, -1.6, 'outside: t timelike', fontsize=8)
+    c.set_ylim(-5, 5); c.set_xlabel('r / r_s'); c.set_ylabel('metric component')
+    c.set_title('Schwarzschild: signs swap, signature (-,+,+,+) stays'); c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3414-1-lorentzian-manifold')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
