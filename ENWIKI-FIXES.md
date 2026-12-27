@@ -4722,3 +4722,8 @@ Status: proposed, not yet edited.
 ## 1144. Rutherford scattering
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1145. Interstellar medium
+- Table of phases: the volume-filling fractions given for the warm ionized medium (20–50%) and the hot ionized medium (30–70%) overlap so that, taken with the other phases, the upper ends add to well over 100%; the table should say that the ranges are alternative estimates from different models and cannot all hold at once.
+- Reference list: the author name "Potpov" is a misspelling of "Potapov"; the body text has the typos "comperable" and "sounds speed".
+- Status: proposed, not yet edited.

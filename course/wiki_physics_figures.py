@@ -53556,6 +53556,57 @@ def _l5105():
     plt.tight_layout()
     save('L5105-1-rutherford-scattering')
 
+@fig('L4104-1-interstellar-medium')
+def _l4104():
+    from matplotlib.patches import Rectangle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    phases = [('molecular clouds', 1e2, 1e6, 10, 20, BLUE),
+              ('CNM', 20, 50, 50, 100, GREEN),
+              ('WNM', 0.2, 0.5, 6000, 10000, '#d4a017'),
+              ('WIM', 0.2, 0.5, 7000, 9000, RED),
+              ('H II regions', 1e2, 1e4, 7000, 9000, '#b5179e'),
+              ('hot ionized (coronal)', 1e-4, 1e-2, 1e6, 1e7, '0.35')]
+    a0 = ax[0]
+    for name, n1, n2, T1, T2, col in phases:
+        a0.add_patch(Rectangle((n1, T1), n2 - n1, T2 - T1, color=col, alpha=0.55))
+        if name == 'WNM':
+            a0.text(n1 / 1.3, np.sqrt(T1 * T2) * 1.25, name, fontsize=8, va='bottom', ha='right', color=col)
+        elif name == 'WIM':
+            a0.text(n1 / 1.3, np.sqrt(T1 * T2) / 1.25, name, fontsize=8, va='top', ha='right', color=col)
+        else:
+            a0.text(n2 * 1.3, np.sqrt(T1 * T2), name, fontsize=8, va='center', color=col)
+    n = np.geomspace(1e-5, 1e7, 50)
+    for p, ls in [(3e2, ':'), (3e3, '-'), (3e4, ':')]:
+        a0.plot(n, p / n, color='k', lw=0.8, ls=ls)
+    a0.text(2.2, 1.6e3, 'nT = 3000 K/cm^3 (dotted: x10, /10)', fontsize=7, rotation=-50)
+    a0.set_xscale('log'); a0.set_yscale('log'); a0.set_xlim(1e-5, 1e8); a0.set_ylim(3, 3e7)
+    a0.set_xlabel('density n (cm^-3)'); a0.set_ylabel('temperature T (K)')
+    a0.set_title('Phases of the ISM and isobars', fontsize=10)
+    # Jeans mass
+    k = 1.380649e-23; G = 6.6743e-11; mH = 1.6735575e-27; Ms = 1.989e30
+    nn = np.geomspace(1e-2, 1e7, 200)
+    for T, mu, col in [(10, 2.33, BLUE), (100, 1.27, GREEN), (8000, 1.27, RED)]:
+        rho = nn * 1e6 * mu * mH
+        MJ = (5 * k * T / (G * mu * mH))**1.5 * (3 / (4 * np.pi * rho))**0.5 / Ms
+        ax[1].loglog(nn, MJ, color=col, lw=2, label='T = %g K' % T)
+    ax[1].plot(1e4, 5.37, 'ko'); ax[1].text(1.5e4, 8, 'dense core: 5.4 M_sun', fontsize=8)
+    ax[1].plot(30, 7473, 'o', color=GREEN); ax[1].text(45, 1.2e4, 'CNM: 7500 M_sun', fontsize=8)
+    ax[1].set_xlabel('density n (cm^-3)'); ax[1].set_ylabel('Jeans mass (solar masses)')
+    ax[1].set_title('Jeans mass M_J ~ T^(3/2) n^(-1/2)', fontsize=10); ax[1].legend(fontsize=8)
+    # synthetic 21 cm profile
+    v = np.linspace(-60, 60, 600)
+    Ts, tau0, sc = 80.0, 0.5, 1.5
+    tau = tau0 * np.exp(-(v - 5)**2 / (2 * sc**2))
+    Tw = 10 * np.exp(-(v + 3)**2 / (2 * 8**2))
+    TB = Ts * (1 - np.exp(-tau)) + Tw * np.exp(-tau)
+    ax[2].plot(v, TB, color=BLUE, lw=2, label='total brightness temperature')
+    ax[2].plot(v, Tw, color=RED, lw=1.5, ls='--', label='warm component (broad, thin)')
+    ax[2].plot(v, Ts * (1 - np.exp(-tau)), color=GREEN, lw=1.5, ls=':', label='cold cloud (narrow)')
+    ax[2].set_xlabel('radial velocity (km/s)'); ax[2].set_ylabel('T_B (K)')
+    ax[2].set_title('Model 21 cm emission profile', fontsize=10); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4104-1-interstellar-medium')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
