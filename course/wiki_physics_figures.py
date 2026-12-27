@@ -55350,6 +55350,41 @@ def _l1023():
     plt.tight_layout()
     save('L1023-1-band-structure')
 
+@fig('L1100-1-aps')
+def _l1100():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1, 1.2]})
+    a = ax[0]
+    ev = [(1893, 'Physical Review founded at Cornell'), (1899, 'APS founded at Columbia (May 20), 36 physicists'),
+          (1901, 'Bureau of Standards created after APS lobbying'), (1913, 'APS takes over Physical Review'),
+          (1929, 'Reviews of Modern Physics (J. T. Tate)'), (1932, 'APS co-founds the American Institute of Physics'),
+          (1943, 'first division: Electron and Ion Physics'), (1958, 'Physical Review Letters (S. Goudsmit)'),
+          (1967, 'divisions represented on the Council'), (1972, 'Forum on Physics and Society'),
+          (1999, 'centennial meeting in Atlanta'), (2005, 'World Year of Physics; Einstein@Home'),
+          (2022, 'new logo (November 1)')]
+    a.axvline(0, color='k', lw=1.5)
+    n = len(ev)
+    for i, (y, txt) in enumerate(ev):
+        yy = n - i
+        a.plot(0, yy, 'o', color=BLUE)
+        a.text(0.04, yy, '%d   %s' % (y, txt), va='center', fontsize=9)
+    a.set_xlim(-0.05, 1.0); a.set_ylim(0.3, n + 0.7); a.axis('off')
+    a.set_title('American Physical Society: milestones')
+    b = ax[1]
+    yrs = [1893, 1913, 1929, 1958, 2026]
+    labs = ['Phys. Rev.\n(1893)', 'taken over\nby APS (1913)', 'Rev. Mod.\nPhys. (1929)', 'Phys. Rev.\nLett. (1958)', 'today:\n17 journals']
+    pts = [(1899, 36, 'founding: 36', (-30, 10)), (1999, 41786, 'centennial: 41,786', (-110, 6)), (2024, 50000, 'today: about 50,000', (-60, 12))]
+    b.semilogy([p[0] for p in pts], [p[1] for p in pts], 'o', color=RED, ms=9)
+    for x, y, t, off in pts:
+        b.annotate(t, (x, y), textcoords='offset points', xytext=off, fontsize=9)
+    for k, (y, l) in enumerate(zip(yrs, labs)):
+        b.axvline(y, color='gray', ls=':', lw=1)
+        b.text(y + 1, 3 * 4 ** (k % 2), l, fontsize=7.5, va='bottom')
+    b.set_xlim(1885, 2040); b.set_ylim(2, 3e5)
+    b.set_xlabel('year'); b.set_ylabel('members (log scale)')
+    b.set_title('Membership at three dates, and the main journals')
+    plt.tight_layout()
+    save('L1100-1-aps')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4912,3 +4912,7 @@ Status: proposed, not yet edited.
 ## 1184. Tesla (unit)
 - The article states that the 2019 SI revision shifted the tesla's definition "by about 106.67 parts in 10⁹". This figure belongs to the change of the 1990 conventional electrical units (for example the conventional volt, ΔV/V ≈ 1.067×10⁻⁷), not to the tesla; after 2019 the magnetic constant μ₀ differs from 4π×10⁻⁷ N/A² only by about 1×10⁻¹⁰ relative (CODATA 2022: 1.25663706127(20)×10⁻⁶).
 - Status: proposed, not yet edited.
+
+## 1185. American Physical Society
+- The article gives the number of units inconsistently: it states that the society has 47 units (divisions, forums, topical groups and sections) and elsewhere speaks of "nearly fifty" units; one figure, with its date, should be used throughout.
+- Status: proposed, not yet edited.
