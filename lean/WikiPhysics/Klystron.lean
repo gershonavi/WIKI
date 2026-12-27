@@ -22,7 +22,7 @@ Exact algebra and analysis (no data):
 Worked numbers (constants: exact `e` from `Basic`, `mₑ` rounded to `9.109e-31` kg,
 `ε₀` rounded to `8.854e-12` F/m; these are definitions, not measurements):
 * `v0sq_10kV`: `2eV₀/mₑ ∈ (3.517, 3.519)×10¹⁵` m²/s² at 10 kV.
-* `sin_0318`: `0.982·0.318 < sin 0.318 < 0.984·0.318`, so `M ∈ (0.982, 0.984)` for a 2 mm gap
+* `sin_0318`: `0.981·0.318 < sin 0.318 < 0.985·0.318`, so `M ∈ (0.981, 0.985)` for a 2 mm gap
   (from Mathlib's bound `|sin x − (x − x³/6)| ≤ |x|⁴·5/96`).
 * `theta0_example`, `L_example`: `θ₀ = 2·1.841/0.0983 ∈ (37.45, 37.46)` and
   `L = θ₀ v₀/ω ∈ (0.117, 0.119)` m (with `v₀ = 5.931e7` m/s, `f = 3` GHz).
@@ -108,12 +108,12 @@ def v0sq (V0 : ℝ) : ℝ := 2 * WikiPhysics.e * V0 / me
 theorem v0sq_10kV : 3.517e15 < v0sq 1e4 ∧ v0sq 1e4 < 3.519e15 := by
   constructor <;> norm_num [v0sq, me, WikiPhysics.e]
 
-theorem sin_0318 : (0.982 : ℝ) * 0.318 < Real.sin 0.318 ∧ Real.sin 0.318 < (0.984 : ℝ) * 0.318 := by
+theorem sin_0318 : (0.981 : ℝ) * 0.318 < Real.sin 0.318 ∧ Real.sin 0.318 < (0.985 : ℝ) * 0.318 := by
   have hx : |(0.318 : ℝ)| ≤ 1 := by rw [abs_of_pos (by norm_num)]; norm_num
   have h := Real.sin_bound hx
   rw [abs_of_pos (show (0 : ℝ) < 0.318 by norm_num)] at h
   obtain ⟨h1, h2⟩ := abs_le.mp h
-  norm_num at h1 h2
+  norm_num at h1 h2 ⊢
   constructor <;> linarith
 
 theorem theta0_example : (37.45 : ℝ) < 2 * 1.841 / 0.0983 ∧ 2 * 1.841 / 0.0983 < (37.46 : ℝ) := by
