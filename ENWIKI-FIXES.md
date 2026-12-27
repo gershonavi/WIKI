@@ -5422,3 +5422,8 @@ Status: proposed, not yet edited.
 ## 1291. Tight binding
 - The history section spells the name of B. N. Finkelstein as "Finklestein" (Finkelstein and Horowitz, 1928).
 - Status: proposed, not yet edited.
+
+## 1292. Nusselt number
+- Sieder–Tate example: the correction factors quoted (about 1.45 for a 40 °C surface and 3.57 for a 100 °C surface) equal the raw viscosity ratios μ_b/μ_w; with the exponent 0.14 of the Sieder–Tate correlation the factors would be about 1.05 and 1.20. The example should be checked against the correlation as stated.
+- The Dittus–Boelter equation is said to have been "introduced by W.H. McAdams" while the cited source is Winterton's paper on the equation's origin; the attribution could be stated more clearly.
+- Status: proposed, not yet edited.

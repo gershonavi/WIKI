@@ -60314,6 +60314,52 @@ def _l5419():
     plt.tight_layout()
     save('L5419-1-tight-binding')
 
+@fig('L4418-1-nusselt-number')
+def _l4418():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    y = np.linspace(0, 1, 300)
+    a.plot(1 - y, y, color=GREEN, label='pure conduction: Nu = 1')
+    for d, col in [(0.25, BLUE), (0.1, RED)]:
+        T = np.exp(-y / d * 1.0)
+        T = (T - np.exp(-1 / d)) / (1 - np.exp(-1 / d))
+        a.plot(T, y, color=col, label='convection, delta_T = %.2f L: Nu ~ %.0f' % (d, 1 / d))
+    a.set_xlabel('dimensionless temperature (T - T_inf) / (T_w - T_inf)')
+    a.set_ylabel('distance from wall y / L')
+    a.set_title('Nu = dimensionless wall gradient ~ L / delta_T')
+    a.legend(fontsize=8)
+    b = ax[1]
+    r = np.linspace(0, 1, 300)
+    u = 2 * (1 - r ** 2)
+    theta = (r ** 2 / 4 - r ** 4 / 16)
+    Tw = 3 / 16
+    Tm = 7 / 96
+    b.plot(u / 2, r, color=BLUE, label='velocity u / u_max (Poiseuille)')
+    b.plot(theta / Tw, r, color=RED, label='temperature (T - T_c) / (T_w - T_c)')
+    b.axvline(Tm / Tw, color=RED, ls=':', lw=1)
+    b.text(Tm / Tw + 0.02, 0.05, 'bulk T_m', color=RED, fontsize=9)
+    b.set_xlabel('normalised profile')
+    b.set_ylabel('r / R')
+    b.set_title('Laminar pipe flow, uniform wall flux: Nu = 48/11 = 4.36')
+    b.legend(fontsize=8, loc='upper right')
+    c = ax[2]
+    Re = np.logspace(3, 5.7, 200)
+    Pr = 0.71
+    c.loglog(Re, 0.664 * Re ** 0.5 * Pr ** (1 / 3), color=BLUE, label='laminar plate: 0.664 Re^1/2 Pr^1/3')
+    c.loglog(Re, 0.037 * Re ** 0.8 * Pr ** (1 / 3), color=RED, ls='--', label='turbulent plate: 0.037 Re^4/5 Pr^1/3')
+    Re2 = np.logspace(4, 5.7, 100)
+    c.loglog(Re2, 0.023 * Re2 ** 0.8 * 7 ** 0.4, color=GREEN, label='Dittus-Boelter, water (Pr = 7) in pipe')
+    c.plot([1.649e5], [240.5], 'o', color=BLUE)
+    c.annotate('air, 5 m/s, L = 0.5 m:\nNu = 240', (1.649e5, 240.5), xytext=(2.5e3, 900), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    c.plot([5e4], [287.7], 's', color=GREEN)
+    c.set_xlabel('Reynolds number')
+    c.set_ylabel('Nusselt number')
+    c.set_title('Forced-convection correlations')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L4418-1-nusselt-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
