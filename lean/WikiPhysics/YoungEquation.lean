@@ -27,8 +27,8 @@ namespace WikiPhysics.YoungEquation
 theorem virtual_displacement (gSL gSG g c : ℝ) :
     (∀ dx : ℝ, (gSL - gSG) * dx + g * c * dx = 0) ↔ g * c = gSG - gSL := by
   constructor
-  · intro h; have := h 1; linarith
-  · intro h dx; have : g * c = gSG - gSL := h; nlinarith [this]
+  · intro h; have h1 := h 1; simp only [mul_one] at h1; linarith
+  · intro h dx; linear_combination dx * h
 
 theorem drop_stationary (g θ s c : ℝ) (h : s ^ 2 + c ^ 2 = 1) :
     (g - g * c * c) * (θ - s * c) = (g * θ - g * c * s) * s ^ 2 := by
