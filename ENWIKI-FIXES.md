@@ -6075,3 +6075,8 @@ Status: proposed, not yet edited.
 ## 1444. Poincaré group
 - "Overview": the text attributes "three degrees of freedom" to reflections through a plane, described as the freedom in the orientation of that plane. The orientation of a plane in space has two degrees of freedom (a unit normal up to sign); the count of three needs the rotations, i.e. products of two reflections. The wording should say so.
 - Status: proposed, not yet edited.
+
+## 1445. Entropy production
+- The section on constant temperature and pressure says that in a homogeneous system "all internal processes are reversible". A homogeneous system can still have irreversible internal processes such as a chemical reaction away from equilibrium; the condition should be "in internal equilibrium".
+- The term "irreversible processes" links to the article "Reversible process (thermodynamics)" instead of "Irreversible process".
+- Status: proposed, not yet edited.

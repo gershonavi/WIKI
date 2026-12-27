@@ -64680,6 +64680,37 @@ def _h1017():
     plt.tight_layout()
     save('H1017-1-poincare-group')
 
+@fig('L2320-1-entropy-production')
+def _l2320():
+    from math import comb
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c_, T1, T2 = 4186.0, 293.15, 353.15
+    ns = np.arange(1, 13); out = []
+    for n in ns:
+        T = np.linspace(T1, T2, n + 1)
+        out.append(np.sum(c_ * np.log(T[1:] / T[:-1]) - c_ * (T[1:] - T[:-1]) / T[1:]))
+    ax[0].bar(ns, out, color=[RED if n in (1, 2, 6) else 'lightgray' for n in ns], edgecolor='gray')
+    for n in (1, 2, 6): ax[0].text(n, out[n - 1] + 2.2, '%.1f' % out[n - 1], ha='center', fontsize=10)
+    ax[0].plot(ns, out[0] / ns, 'k--', lw=1, label='first value / n'); ax[0].legend(fontsize=10)
+    ax[0].set_xlabel('number of heat reservoirs (steps)'); ax[0].set_ylabel('entropy produced (J/K)'); ax[0].set_title('Heating 1 kg of water from 20 to 80 C')
+    s = np.linspace(0, 2.4, 100)
+    ax[1].plot(s, 100 * (1 - 298 / 838 - 298 * s * 1e-3), color=BLUE, lw=2.5)
+    ax[1].plot(0, 100 * (1 - 298 / 838), 'o', color=BLUE, ms=8); ax[1].text(0.08, 64.5, 'Carnot: 64%', fontsize=10)
+    sp = (0.64 / 298 - 1 / 838) * 1e3
+    ax[1].plot(sp, 36, 'ko', ms=8); ax[1].text(sp + 0.08, 36.5, 'real plant: 36%', fontsize=10)
+    ca = 1 - np.sqrt(298 / 838); sc = ((1 - ca) / 298 - 1 / 838) * 1e3
+    ax[1].plot(sc, 100 * ca, 's', color=GREEN, ms=8); ax[1].text(sc - 0.08, 100 * ca - 4.5, 'maximum power\nmodel: 40%', fontsize=10, ha='right', va='center')
+    ax[1].set_ylim(0, 72); ax[1].set_xlim(-0.05, 2.4)
+    ax[1].set_xlabel('entropy produced per joule of heat (mJ/K per J)'); ax[1].set_ylabel('efficiency (%)'); ax[1].set_title('Engine between 838 K and 298 K')
+    N = 12; r = np.arange(N + 1); P = np.array([comb(N, k) * (2 / 3) ** k * (1 / 3) ** (N - k) for k in r]); x = 2 * r - N
+    ax[2].bar(x, P, width=1.5, color=[RED if v < 0 else (BLUE if v > 0 else 'gray') for v in x])
+    for v in (4, -4):
+        ax[2].annotate('%.3f' % P[(v + N) // 2], (v, P[(v + N) // 2]), (v + (0 if v > 0 else -4.5), P[(v + N) // 2] + 0.03), ha='center', fontsize=10, arrowprops=dict(arrowstyle='-'))
+    ax[2].set_ylim(0, 0.29); ax[2].text(-12, 0.2, 'ratio at 4 and -4:\n2$^4$ = 16', fontsize=11)
+    ax[2].set_xlabel('entropy produced (units of k ln 2)'); ax[2].set_ylabel('probability after 12 steps'); ax[2].set_title('Fluctuation theorem')
+    plt.tight_layout()
+    save('L2320-1-entropy-production')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
