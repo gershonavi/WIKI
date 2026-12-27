@@ -95,8 +95,8 @@ theorem pr_box : (1 : ℤ) + 1 + 1 - (-1) = 4 := by norm_num
 /-- Rows: `xor = false` (product `+1`); columns 1, 2: `xor = false`; column 3: `xor = true`
 (product `-1`). No assignment satisfies all six. -/
 theorem mermin_peres : ∀ a b c d e f g h i : Bool,
-    ¬ ((a ^^ b ^^ c) = false ∧ (d ^^ e ^^ f) = false ∧ (g ^^ h ^^ i) = false ∧
-       (a ^^ d ^^ g) = false ∧ (b ^^ e ^^ h) = false ∧ (c ^^ f ^^ i) = true) := by
+    ¬ ((Bool.xor a (Bool.xor b c)) = false ∧ (Bool.xor d (Bool.xor e f)) = false ∧ (Bool.xor g (Bool.xor h i)) = false ∧
+       (Bool.xor a (Bool.xor d g)) = false ∧ (Bool.xor b (Bool.xor e h)) = false ∧ (Bool.xor c (Bool.xor f i)) = true) := by
   decide
 
 /-! ## Parameter counting -/
