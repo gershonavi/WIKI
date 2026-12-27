@@ -60176,6 +60176,48 @@ def _l3419():
     plt.tight_layout()
     save('L3419-1-integrable-system')
 
+@fig('L3420-1-mott-scattering')
+def _l3420():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, np.pi, 400)
+    for b2, col, lab in [(0.25, GREEN, 'beta = 0.5 (79 keV)'), (0.8856, BLUE, 'beta^2 = 0.886 (1 MeV)'), (1.0, RED, 'beta -> 1: cos^2(theta/2)')]:
+        a.plot(np.degrees(th), 1 - b2 * np.sin(th / 2) ** 2, color=col, lw=2, label=lab)
+    a.plot(90, 0.557, 'o', color='k'); a.text(93, 0.6, '1 MeV, 90 deg: 0.557', fontsize=8)
+    a.set_xlabel('scattering angle theta (deg)'); a.set_ylabel('Mott / Rutherford')
+    a.set_title('Spin suppresses backscattering'); a.legend(fontsize=8, loc='lower left'); a.set_ylim(0, 1.05)
+    b = ax[1]
+    thd = np.linspace(15, 165, 600); t = np.radians(thd)
+    s2, c2 = np.sin(t / 2) ** 2, np.cos(t / 2) ** 2
+    eta = 1.0
+    phase = np.cos(eta * np.log(s2 / c2))
+    dist = 1 / s2 ** 2 + 1 / c2 ** 2
+    bos = dist + 2 * phase / (s2 * c2)
+    fer = dist - phase / (s2 * c2)
+    ruth = 1 / s2 ** 2
+    b.semilogy(thd, dist / ruth, color='0.4', lw=1.5, ls='--', label='distinguishable (classical)')
+    b.semilogy(thd, bos / ruth, color=BLUE, lw=2, label='identical spin-0 bosons')
+    b.semilogy(thd, fer / ruth, color=RED, lw=2, label='identical spin-1/2 fermions, unpolarized')
+    b.plot([90, 90], [16 / 4, 4 / 4], 'o', color='k')
+    b.text(93, 4.4, '90 deg: x2 (bosons), x1/2 (fermions)', fontsize=8)
+    b.set_xlabel('CM angle theta (deg)'); b.set_ylabel('cross section / Rutherford term')
+    b.set_title('Mott formula for identical particles (eta = 1)'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    thd = np.linspace(5, 60, 800); t = np.radians(thd)
+    p, R, hc = 500.0, 5.0, 197.327
+    q = 2 * p * np.sin(t / 2) / hc
+    x = q * R
+    F = 3 * (np.sin(x) - x * np.cos(x)) / x ** 3
+    mott = np.cos(t / 2) ** 2 / np.sin(t / 2) ** 4
+    c.semilogy(thd, mott / mott[0], color='0.5', lw=1.5, ls='--', label='point nucleus (Mott)')
+    c.semilogy(thd, mott * F ** 2 / mott[0], color=BLUE, lw=2, label='uniform sphere, R = 5 fm')
+    c.axvline(20.43, color=RED, ls=':', lw=1.2); c.text(21.5, 1e-1, 'first zero: qR = 4.49\ntheta = 20.4 deg', fontsize=8, color=RED)
+    c.set_xlabel('scattering angle (deg), 500 MeV electrons'); c.set_ylabel('relative cross section')
+    c.set_title('Form factor: diffraction from the nucleus'); c.legend(fontsize=8, loc='upper right')
+    c.set_ylim(1e-9, 2)
+    plt.tight_layout()
+    save('L3420-1-mott-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

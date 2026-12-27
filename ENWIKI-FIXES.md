@@ -5399,3 +5399,9 @@ Status: proposed, not yet edited.
 ## 1286. Integrable system
 - In the list of examples, "Geodesic motion on ellipsoids" links to the article "Anosov flow"; geodesic flow on a triaxial ellipsoid is Jacobi's classical integrable system, the opposite of an Anosov (hyperbolic, chaotic) flow, so the link target is wrong.
 - Status: proposed, not yet edited.
+
+## 1287. Mott scattering
+- The text dates the first experimental observation to 1942, but the cited source (Shull, Chase and Myers) was published in 1943.
+- The recoil correction to the Mott cross section is described as an "inelastic scattering term"; Mott scattering is elastic, and the recoil factor E'/E is a kinematic correction to elastic scattering, not an inelastic term.
+- The Born approximation is described as "an extension of Mott scattering"; it is an approximation method used to derive the Mott formula, not an extension of it.
+- Status: proposed, not yet edited.
