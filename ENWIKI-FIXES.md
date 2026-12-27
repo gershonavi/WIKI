@@ -4641,3 +4641,9 @@ Status: proposed, not yet edited.
 ## 1125. Fizeau experiment
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1126. Albert A. Michelson
+- The 1879 measurement of the speed of light is given as 299,864 ± 51 km/s (in air, with a vacuum estimate of 299,940 km/s) in one section and as 299,910 ± 50 km/s in another; the article should state which value is which (the 299,910 km/s figure is the published vacuum-corrected result) and remove the inconsistent 299,940 km/s.
+- The "1926" value comes from the 1924–1926 Mount Wilson–Mount San Antonio series and was published in 1927; the dating should be stated consistently.
+- The article omits his 1892–93 determination of the metre in wavelengths of the red cadmium line, which is part of his Nobel citation, and the 1925 Michelson–Gale–Pearson measurement of the Earth's rotation.
+- Status: proposed, not yet edited.

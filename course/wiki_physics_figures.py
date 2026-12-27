@@ -52669,6 +52669,31 @@ def _l5018():
     plt.tight_layout()
     save('L5018-1-fizeau-experiment')
 
+
+@fig('L2022-1-michelson')
+def _l2022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ev = [(1852, 'born in Strelno, Prussia'), (1873, 'graduates, US Naval Academy'), (1879, 'speed of light, Annapolis'),
+          (1883, 'professor, Case School'), (1887, 'Michelson-Morley experiment'), (1890, 'Clark University'),
+          (1892, 'University of Chicago'), (1907, 'Nobel Prize in Physics'), (1920, 'diameter of Betelgeuse'),
+          (1926, 'Mount Wilson: c = 299,796 km/s'), (1931, 'dies in Pasadena')]
+    for i, (y, t) in enumerate(ev):
+        row = len(ev) - i
+        ax[0].plot([y], [row], 'o', color=BLUE); ax[0].plot([1850, y], [row, row], color='gray', lw=0.5, ls=':')
+        ax[0].text(y + 0.8, row, '%d  %s' % (y, t), fontsize=8, va='center')
+    ax[0].set_xlim(1848, 1975); ax[0].set_yticks([]); ax[0].set_xlabel('year'); ax[0].set_title('Albert A. Michelson (1852-1931)')
+    yrs = [1879, 1883, 1926, 1935]; c = [299910, 299853, 299796, 299774]; err = [50, 60, 4, 11]
+    ax[1].errorbar(yrs, c, yerr=err, fmt='o', color=BLUE, capsize=5, label='Michelson (and posthumous 1935)')
+    ax[1].axhline(299792.458, color=RED, ls='--', label='exact value since 1983: 299,792.458 km/s')
+    ax[1].set_xlabel('year'); ax[1].set_ylabel('speed of light (km/s)'); ax[1].set_title('Michelson and the speed of light'); ax[1].legend(fontsize=8)
+    th = np.linspace(0, 360, 400)
+    ax[2].plot(th, 0.44 * np.cos(2 * np.radians(th)) / 2, color=RED, lw=2, label='expected for ether wind 30 km/s (0.44 fringe peak-to-peak)')
+    ax[2].fill_between(th, -0.011, 0.011, color=BLUE, alpha=0.3, label='observed: below 1/20 of the expected shift')
+    ax[2].set_xlabel('orientation of the interferometer (deg)'); ax[2].set_ylabel('fringe shift (fringes)')
+    ax[2].set_title('Michelson-Morley 1887: L = 11 m, wavelength 500 nm'); ax[2].legend(fontsize=7, loc='lower left'); ax[2].set_ylim(-0.35, 0.35)
+    plt.tight_layout()
+    save('L2022-1-michelson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
