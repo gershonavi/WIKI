@@ -59292,6 +59292,44 @@ def _l1114():
     plt.tight_layout()
     save('L1114-1-sonoluminescence')
 
+@fig('L3416-1-kondo-effect')
+def _l3416():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    T = np.linspace(2, 60, 500)
+    a5 = 2e-9
+    for b, col, lab in [(0.05, BLUE, 'impurity term b = 0.05'), (0.10, RED, 'b = 0.10 (twice the impurities)')]:
+        rho = 1.0 + a5 * T ** 5 - b * np.log(T)
+        a.plot(T, rho, color=col, lw=2, label=lab)
+        Tm = (b / (5 * a5)) ** 0.2
+        a.plot(Tm, 1.0 + a5 * Tm ** 5 - b * np.log(Tm), 'o', color=col)
+        a.text(Tm - 3, 1.0 + a5 * Tm ** 5 - b * np.log(Tm) - 0.06, 'T_min = %.1f K' % Tm, fontsize=8, color=col)
+    a.plot(T, 1.0 + a5 * T ** 5, color='0.5', ls='--', lw=1.2, label='pure metal: rho0 + a T^5')
+    a.set_xlabel('temperature T (K)'); a.set_ylabel('resistivity (arb. units)')
+    a.set_title('Resistance minimum: rho0 + aT^5 - b ln T'); a.legend(fontsize=8, loc='upper center')
+    a.set_ylim(0.55, 1.45)
+    b_ = ax[1]
+    lnD = np.linspace(0, -7.5, 2000)
+    for g0, col in [(0.25, BLUE), (0.2, GREEN), (0.15, RED)]:
+        den = 1 + g0 * lnD
+        m = den > 0.02
+        b_.plot(-lnD[m], g0 / den[m], color=col, lw=2, label='g0 = %.2f: diverges at ln(D0/D) = %.1f' % (g0, 1 / g0))
+    b_.set_ylim(0, 3); b_.set_xlim(0, 7.5)
+    b_.set_xlabel('ln(D0 / D)  (lowering the energy scale)'); b_.set_ylabel('effective coupling g = rho J')
+    b_.set_title('Poor man\'s scaling: dg/d ln D = -g^2'); b_.legend(fontsize=8, loc='upper right')
+    b_.axhline(1, color='0.6', ls=':', lw=1)
+    c = ax[2]
+    t = np.logspace(-2, 2, 400)
+    s = 0.22
+    G = 1 / (1 + (2 ** (1 / s) - 1) * t ** 2) ** s
+    c.semilogx(t, G, color=BLUE, lw=2)
+    c.axhline(1, color='0.5', ls=':', lw=1); c.text(0.012, 1.03, 'unitary limit 2e^2/h = 77.5 microsiemens', fontsize=8)
+    c.plot(1, 0.5, 'o', color=RED); c.text(1.3, 0.52, 'T = T_K: G = G0/2', fontsize=8, color=RED)
+    c.set_ylim(0, 1.15); c.set_xlabel('T / T_K'); c.set_ylabel('G / G0')
+    c.set_title('Quantum dot in the Kondo regime (empirical form, s = 0.22)')
+    plt.tight_layout()
+    save('L3416-1-kondo-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5285,3 +5285,9 @@ Status: proposed, not yet edited.
 - The title of Frenzel and Schultes' 1934 paper, "Luminescenz im ultraschallbeschickten Wasser", is rendered as referring to "ultra-hot water"; it means water treated with ultrasound.
 - The temperatures quoted in different sections (about 10,000 K, 12,000 K, 20,000 K and over 100,000 K) are not reconciled, and the 100,000 K claim is attributed to a paper on time-resolved spectra in sulfuric acid.
 - Status: proposed, not yet edited.
+
+## 1262. Kondo effect
+- The reference for Lai et al. (Weyl-Kondo semimetal) carries arXiv identifier 1206.2224, which is the identifier of the Béri–Cooper paper on the topological Kondo effect; the text also dates Lai et al. to 2012 while the reference gives PNAS 115 (2018).
+- The Vienna result is said to have been "published in December 2017", but the cited Dzsaber et al. paper is dated June 2017.
+- The paragraphs on heavy fermions and on the Kondo lattice repeat each other nearly verbatim.
+- Status: proposed, not yet edited.
