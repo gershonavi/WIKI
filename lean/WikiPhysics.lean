@@ -1237,3 +1237,4 @@ import WikiPhysics.GravitationalRedshift
 import WikiPhysics.MottTransition
 import WikiPhysics.RefractiveIndex
 import WikiPhysics.EnergyCondition
+import WikiPhysics.ArchitecturalAcoustics
