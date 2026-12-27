@@ -1346,3 +1346,4 @@ import WikiPhysics.UnitaryRepresentation
 import WikiPhysics.AbelianVarietyBasics
 import WikiPhysics.Etendue
 import WikiPhysics.AnalyticContinuation
+import WikiPhysics.ReducedMassTwoBody
