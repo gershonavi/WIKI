@@ -1326,3 +1326,4 @@ import WikiPhysics.PvsNPReductions
 import WikiPhysics.Ellipsometry
 import WikiPhysics.TerminalVelocity
 import WikiPhysics.LISAMission
+import WikiPhysics.PorousMedium
