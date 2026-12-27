@@ -58445,6 +58445,58 @@ def _l4411():
     plt.tight_layout()
     save('L4411-1-acoustic-metamaterial')
 
+@fig('L3410-1-neutron-diffraction')
+def _l3410():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    lam = 1.5; ac = 4.445
+    tt = np.linspace(10, 70, 3000)
+    def pk(two_theta, h):
+        return h * np.exp(-0.5 * ((tt - two_theta) / 0.25) ** 2)
+    def tth(d):
+        return 2 * np.degrees(np.arcsin(lam / (2 * d)))
+    nuc = sum(pk(tth(ac / np.sqrt(s)), hgt) for s, hgt in [(3, 0.35), (4, 1.0), (8, 0.8), (11, 0.25), (12, 0.3)])
+    am = 2 * ac
+    mag = sum(pk(tth(am / np.sqrt(s)), hgt) for s, hgt in [(3, 1.2), (11, 0.6), (19, 0.3), (27, 0.2)])
+    a.plot(tt, nuc + 2.0, color='0.3', lw=1.2, label='above T_N: nuclear peaks only')
+    a.plot(tt, nuc + mag, color=RED, lw=1.2, label='below T_N: extra magnetic peaks')
+    a.annotate('(1/2 1/2 1/2)\nmagnetic', xy=(tth(am / np.sqrt(3)), 1.25), xytext=(19, 1.6), fontsize=8, color=RED,
+               arrowprops=dict(arrowstyle='->', color=RED))
+    a.text(tth(ac / np.sqrt(3)) - 1.5, 2.45, '(111)', fontsize=8); a.text(tth(ac / 2) - 1.5, 3.1, '(200)', fontsize=8)
+    a.set_xlabel('scattering angle 2theta (deg), wavelength 1.5 A'); a.set_ylabel('intensity (schematic, offset)')
+    a.set_title('MnO powder: antiferromagnetic order doubles the cell'); a.legend(fontsize=8, loc='upper right')
+    a.set_ylim(0, 3.6)
+    b = ax[1]
+    refl = ['111', '200', '220', '311', '222', '400']
+    odd = [True, False, False, True, False, False]
+    bNa, bCl, fNa, fCl = 3.63, 9.577, 11.0, 17.0
+    Fn = np.array([4 * abs(bNa - bCl) if o else 4 * (bNa + bCl) for o in odd])
+    Fx = np.array([4 * abs(fNa - fCl) if o else 4 * (fNa + fCl) for o in odd])
+    x = np.arange(len(refl))
+    b.bar(x - 0.2, (Fn / Fn[1]) ** 2, width=0.4, color=BLUE, label='neutrons (b_Na = 3.63, b_Cl = 9.58 fm)')
+    b.bar(x + 0.2, (Fx / Fx[1]) ** 2, width=0.4, color=GREEN, label='X-rays at small angle (f ~ Z)')
+    b.set_xticks(x); b.set_xticklabels(refl); b.set_xlabel('reflection hkl')
+    b.set_ylabel('|F|^2 relative to (200)')
+    b.text(0, 0.27, '0.20', ha='center', color=BLUE, fontsize=9); b.text(0.2, 0.08, '0.046', ha='left', color=GREEN, fontsize=9)
+    b.set_title('NaCl: odd reflections are |b_Na - b_Cl|'); b.set_ylim(0, 1.4); b.legend(fontsize=8, loc='upper center')
+    c = ax[2]
+    el = [('H', 1, -3.74), ('D', 1, 6.67), ('Li', 3, -1.90), ('C', 6, 6.65), ('N', 7, 9.36), ('O', 8, 5.80),
+          ('Na', 11, 3.63), ('Al', 13, 3.45), ('Si', 14, 4.15), ('Cl', 17, 9.58), ('Ti', 22, -3.44), ('V', 23, -0.38),
+          ('Mn', 25, -3.73), ('Fe', 26, 9.45), ('Ni', 28, 10.3), ('Cu', 29, 7.72), ('Zr', 40, 7.16), ('Ag', 47, 5.92),
+          ('W', 74, 4.86), ('Pb', 82, 9.41), ('U', 92, 8.42)]
+    Z = np.array([e[1] for e in el]); bb = np.array([e[2] for e in el])
+    zz = np.arange(0, 95)
+    c.plot(zz, 2.818 * zz / 10, color=GREEN, lw=2, label='X-rays: Z r_e (divided by 10)')
+    c.scatter(Z, bb, color=BLUE, zorder=3, label='neutrons: coherent b (approx.)')
+    for (s, zq, bq) in el:
+        c.annotate(s, (zq, bq), xytext=(3, 3), textcoords='offset points', fontsize=7)
+    c.axhline(0, color='0.6', lw=0.8)
+    c.set_xlabel('atomic number Z'); c.set_ylabel('scattering length (fm)')
+    c.set_title('Neutron scattering lengths do not follow Z'); c.legend(fontsize=8, loc='upper left')
+    c.set_ylim(-5, 27)
+    plt.tight_layout()
+    save('L3410-1-neutron-diffraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

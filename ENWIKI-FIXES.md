@@ -5199,3 +5199,7 @@ Status: proposed, not yet edited.
 - The resonance frequency is written as sqrt(1)/(LC); it should be 1/sqrt(LC).
 - The refractive index is given as n^2 = rho/beta in one place and as n^2 = u*epsilon in another, with the symbols undefined.
 - Status: proposed, not yet edited.
+
+## 1245. Neutron diffraction
+- The article states that lithium atoms are "almost opaque" to X-rays; the opposite is true: lithium, with three electrons, scatters X-rays very weakly, which is why neutrons are used to locate it.
+- Status: proposed, not yet edited.
