@@ -63321,6 +63321,25 @@ def _h3009():
     plt.tight_layout()
     save('H3009-1-rational-function')
 
+@fig('L1141-1-eps')
+def _l1141():
+    P = [(1968, 1970, 'Bernardini', 'Italy'), (1970, 1972, 'Rydberg', 'Sweden'), (1972, 1976, 'Casimir', 'Netherlands'), (1976, 1978, 'Ursu', 'Romania'), (1978, 1980, 'Zichichi', 'Italy'),
+         (1980, 1982, 'Mackintosh', 'Denmark'), (1982, 1984, 'Friedel', 'France'), (1984, 1986, 'Stafford', 'UK'), (1986, 1988, 'Buckel', 'Germany'), (1988, 1991, 'Ricci', 'Italy'), (1991, 1993, 'Jacob', 'Switzerland'),
+         (1993, 1995, 'Kroo', 'Hungary'), (1995, 1997, 'Schopper', 'Germany'), (1997, 1999, 'Weaire', 'Ireland'), (1999, 2001, 'Wolfendale', 'UK'), (2001, 2003, 'Ducloy', 'France'), (2003, 2005, 'Huber', 'Switzerland'),
+         (2005, 2007, 'Poulsen', 'Denmark'), (2007, 2009, 'Wagner', 'Germany'), (2009, 2011, 'Kolwas', 'Poland'), (2011, 2013, 'Cifarelli', 'Italy'), (2013, 2015, 'Dudley', 'France'), (2015, 2017, 'Rossel', 'Switzerland'),
+         (2017, 2019, 'Voss', 'Switzerland'), (2019, 2021, 'Rudolf', 'Netherlands'), (2021, 2024, 'Berge', 'France'), (2024, 2026, 'Sakellariadou', 'UK'), (2026, 2027, 'de Teresa', 'Spain')]
+    f_, ax = plt.subplots(1, 2, figsize=(16, 6), gridspec_kw={'width_ratios': [2.1, 1]}); a = ax[0]; n = len(P)
+    for i, (s, e, w, c) in enumerate(P):
+        col = BLUE if s < 1997 else GREEN; a.barh(n - i, e - s, left=s, color=col, height=0.75, alpha=0.8)
+        if s < 1998: a.text(e + 0.4, n - i, '%s (%s)' % (w, c), va='center', fontsize=8.5)
+        else: a.text(s - 0.4, n - i, '%s (%s)' % (w, c), va='center', ha='right', fontsize=8.5)
+    a.axvline(1997, color='0.8', ls='--', lw=1.1, zorder=0); a.text(1996.5, 1.2, 'seat in Geneva', ha='right', color=BLUE); a.text(1997.5, n, 'seat in Mulhouse', color=GREEN, va='center')
+    a.set_yticks([]); a.set_xlim(1967, 2028); a.set_xlabel('year'); a.set_title('Presidents of the European Physical Society')
+    from collections import Counter
+    C = sorted(Counter(p[3] for p in P).items(), key=lambda q: (q[1], q[0])); b = ax[1]; b.barh([q[0] for q in C], [q[1] for q in C], color=RED, alpha=0.75); b.set_xticks(range(5)); b.set_xlabel('number of presidents, 1968 to 2026'); b.set_title('By listed country')
+    plt.tight_layout()
+    save('L1141-1-eps')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

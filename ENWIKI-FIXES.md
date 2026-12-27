@@ -5843,3 +5843,8 @@ Status: proposed, not yet edited.
 ## 1388. Rational function
 - The reference list repeats the Corless and Frazho entry.
 - Status: proposed, not yet edited.
+
+## 1389. European Physical Society
+- In the list of presidents the name of the president for 2024–2026 is misspelled "Sakellariaou"; the correct spelling is Mairi Sakellariadou.
+- The text speaks of 11 divisions, while the list that follows names 12.
+- Status: proposed, not yet edited.
