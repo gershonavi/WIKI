@@ -1287,3 +1287,4 @@ import WikiPhysics.KondoEffect
 import WikiPhysics.MagneticAnisotropy
 import WikiPhysics.InternalConversion
 import WikiPhysics.MagneticDomain
+import WikiPhysics.StatisticalEnsemble
