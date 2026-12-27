@@ -58921,6 +58921,52 @@ def _l2303():
     plt.tight_layout()
     save('L2303-1-kochen-specker')
 
+@fig('L5406-1-pauli-equation')
+def _l5406():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n in range(4):
+        for s, col, dx in [(+1, RED, 0.08), (-1, BLUE, -0.08)]:
+            E = n + 0.5 + s / 2
+            a.plot([n + dx - 0.3, n + dx + 0.3], [E, E], color=col, lw=3)
+    a.plot([], [], color=RED, lw=3, label='spin up: E = hbar wc (n + 1/2) + muB B')
+    a.plot([], [], color=BLUE, lw=3, label='spin down: E = hbar wc (n + 1/2) - muB B')
+    a.annotate('(n=0, up) = (n=1, down)', (0.1, 1.0), xytext=(0.3, 3.6), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xticks(range(4)); a.set_xlabel('Landau index n')
+    a.set_ylabel('energy / (hbar wc),  hbar wc = 2 muB B')
+    a.set_title('Landau levels with spin (g = 2)')
+    a.legend(fontsize=8, loc='upper left'); a.set_ylim(-0.3, 5.3)
+    a = ax[1]
+    wt = np.linspace(0, 4 * np.pi, 600)
+    for th, col in [(90, RED), (30, BLUE)]:
+        a.plot(wt / np.pi, np.sin(np.radians(th)) ** 2 * np.sin(wt / 2) ** 2, color=col, lw=2,
+               label='field tilted %d deg' % th)
+    a.axhline(0.25, color=GREY, ls=':', lw=1)
+    a.set_xlabel('omega t / pi   (omega = 2 muB B / hbar)')
+    a.set_ylabel('spin-flip probability')
+    a.set_title('Spin precession from the Pauli equation')
+    a.text(0.05, 0.9, 'B = 1 T: full flip after 17.9 ps', fontsize=8)
+    a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 1.05)
+    a = ax[2]
+    labels = ['2s 1/2', '2p 1/2', '2p 3/2']
+    kin = np.array([-13, -7 / 3, -7 / 3]); so = np.array([0, -8 / 3, 4 / 3]); dar = np.array([8, 0, 0])
+    tot = kin + so + dar
+    xg = np.arange(3); wdt = 0.2
+    a.bar(xg - 1.5 * wdt, kin, wdt, color=BLUE, label='kinetic  -p^4 / 8 m^3 c^2')
+    a.bar(xg - 0.5 * wdt, so, wdt, color=RED, label='spin-orbit')
+    a.bar(xg + 0.5 * wdt, dar, wdt, color=GREEN, label='Darwin')
+    a.bar(xg + 1.5 * wdt, tot, wdt, color=INK, label='total')
+    for x0, t in zip(xg, tot):
+        a.text(x0 + 1.5 * wdt, t - 0.9, '%d' % round(t), ha='center', fontsize=8)
+    a.axhline(0, color=GREY, lw=0.8)
+    a.set_xticks(xg); a.set_xticklabels(labels)
+    a.set_ylabel('shift (units of alpha^4 m c^2 / 128)')
+    a.set_title('Hydrogen n = 2 fine structure: total depends on j only')
+    a.legend(fontsize=8, loc='lower right'); a.set_ylim(-15, 10)
+    plt.tight_layout()
+    save('L5406-1-pauli-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

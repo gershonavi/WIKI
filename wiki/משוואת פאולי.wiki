@@ -1,0 +1,102 @@
+'''משוואת פאולי''' (באנגלית: '''Pauli equation''', נקראת גם '''משוואת שרדינגר–פאולי''') היא הניסוח של [[משוואת שרדינגר]] לחלקיקים בעלי [[ספין]] 1/2, שכולל את הצימוד של הספין לשדה אלקטרומגנטי חיצוני. היא הגבול הלא-יחסותי של [[משוואת דיראק]], ואפשר להשתמש בה כשהחלקיק נע במהירות קטנה בהרבה ממהירות האור, וכשאין צורך בתיקונים יחסותיים. את המשוואה ניסח [[וולפגנג פאולי]] ב-1927, במאמר "Zur Quantenmechanik des magnetischen Elektrons" ("על מכניקת הקוונטים של האלקטרון המגנטי"), שנה לפני שדיראק גזר את המשוואה היחסותית שלו. בצורה הלינארית שלה, היא נקראת [[משוואת לוי-לבלון]].
+
+עבור חלקיק בעל מסה <math>m</math> ומטען <math>q</math>, בשדה מגנטי שנגזר מפוטנציאל וקטורי <math>\mathbf A</math> ובפוטנציאל חשמלי <math>\phi</math>, משוואת פאולי היא:
+:<math>i\hbar\frac{\partial}{\partial t}|\psi\rangle = \left[\frac{1}{2m}\big(\boldsymbol\sigma\cdot(\mathbf p - q\mathbf A)\big)^2 + q\phi\right]|\psi\rangle = \left[\frac{(\mathbf p - q\mathbf A)^2}{2m} - \frac{q\hbar}{2m}\boldsymbol\sigma\cdot\mathbf B + q\phi\right]|\psi\rangle,</math>
+כאשר <math>|\psi\rangle = \begin{pmatrix}\psi_+\\ \psi_-\end{pmatrix}</math> הוא [[ספינור]] בעל שני רכיבים, <math>\boldsymbol\sigma = (\sigma_x, \sigma_y, \sigma_z)</math> הן [[מטריצות פאולי]], ו-<math>\mathbf p = -i\hbar\nabla</math> אופרטור התנע. ההמילטוניאן הוא מטריצה בגודל 2×2 של אופרטורים. האיבר <math>-\frac{q\hbar}{2m}\boldsymbol\sigma\cdot\mathbf B</math> הוא האינטראקציה של [[מומנט מגנטי|המומנט המגנטי]] של הספין עם השדה, והוא מתאר את [[אפקט זימן]] של הספין, את [[ניסוי שטרן–גרלך]] ואת [[תהודה פאראמגנטית אלקטרונית|התהודה הפאראמגנטית]]. הגורם שלפניו מתאים ל[[גורם g]] של <math>g = 2</math>.
+
+[[קובץ:L5406-1-pauli-equation.svg|ממוזער|900px|משמאל: רמות האנרגיה של אלקטרון בשדה מגנטי אחיד לפי משוואת פאולי (רמות לנדאו עם ספין), <math>E = \hbar\omega_c(n + 1/2) \pm \mu_BB</math>. מאחר ש-<math>g = 2</math>, הפיצול של הספין שווה בדיוק למרווח בין רמות לנדאו, והרמה <math>(n, \uparrow)</math> מתלכדת עם <math>(n+1, \downarrow)</math>. באמצע: הסתברות היפוך הספין באלקטרון שמתחיל במצב "מעלה" לאורך z, כשהשדה מוטה בזווית 90° (נקיפה מלאה) או 30°, לפי פתרון משוואת פאולי. מימין: מבנה הדק של רמות n = 2 במימן מן התיקונים של סדר <math>v^2/c^2</math> שמופיעים בהרחבת משוואת דיראק מעבר למשוואת פאולי: התיקון הקינטי, ספין-מסלול ואיבר דרווין; הסכום תלוי רק ב-j.]]
+
+== גזירת האיבר המגנטי ==
+=== זהות פאולי ===
+מטריצות פאולי מקיימות <math>\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k</math>. לכן, עבור שני וקטורים <math>\mathbf a</math> ו-<math>\mathbf b</math> שרכיביהם מתחלפים עם מטריצות פאולי (אבל לא בהכרח זה עם זה):
+:<math>(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b) = \sum_{ij}\sigma_i\sigma_ja_ib_j = \sum_{ij}(\delta_{ij} + i\epsilon_{ijk}\sigma_k)a_ib_j = \mathbf a\cdot\mathbf b + i\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b).</math>
+'''בדיקה מפורשת בזוג אחד.''' <math>\sigma_x\sigma_y = \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix} = \begin{pmatrix}i&0\\0&-i\end{pmatrix} = i\sigma_z</math>, ו-<math>\sigma_x^2 = \begin{pmatrix}0&1\\1&0\end{pmatrix}^2 = I</math>, בהתאם לנוסחה.
+
+=== המכפלה הווקטורית של התנע הקינטי בעצמו ===
+נסמן <math>\boldsymbol\pi = \mathbf p - q\mathbf A</math>, התנע הקינטי. עבור וקטור רגיל, <math>\mathbf a\times\mathbf a = 0</math>, אבל רכיבי <math>\boldsymbol\pi</math> הם אופרטורים שאינם מתחלפים. מחשבים את הקומוטטור, תוך שימוש ב-<math>[p_j, f] = -i\hbar\,\partial_jf</math>:
+:<math>[\pi_j, \pi_k] = -q[p_j, A_k] - q[A_j, p_k] = -q(-i\hbar\,\partial_jA_k) - q(i\hbar\,\partial_kA_j) = i\hbar q(\partial_jA_k - \partial_kA_j).</math>
+לכן
+:<math>(\boldsymbol\pi\times\boldsymbol\pi)_i = \epsilon_{ijk}\pi_j\pi_k = \tfrac12\epsilon_{ijk}[\pi_j, \pi_k] = i\hbar q\,(\nabla\times\mathbf A)_i = i\hbar q\,B_i.</math>
+המכפלה הווקטורית של האופרטור בעצמו אינה אפס, והיא פרופורציונית לשדה המגנטי.
+
+=== ההמילטוניאן ===
+מציבים <math>\mathbf a = \mathbf b = \boldsymbol\pi</math> בזהות פאולי:
+:<math>(\boldsymbol\sigma\cdot\boldsymbol\pi)^2 = \boldsymbol\pi^2 + i\boldsymbol\sigma\cdot(\boldsymbol\pi\times\boldsymbol\pi) = \boldsymbol\pi^2 + i\cdot i\hbar q\,\boldsymbol\sigma\cdot\mathbf B = \boldsymbol\pi^2 - q\hbar\,\boldsymbol\sigma\cdot\mathbf B.</math>
+חלוקה ב-<math>2m</math> נותנת את הצורה השנייה של משוואת פאולי. השוואה לאנרגיה של מומנט מגנטי, <math>-\boldsymbol\mu\cdot\mathbf B</math>, עם <math>\mathbf S = \tfrac\hbar2\boldsymbol\sigma</math>, נותנת
+:<math>\boldsymbol\mu = \frac{q\hbar}{2m}\boldsymbol\sigma = 2\cdot\frac{q}{2m}\mathbf S,</math>
+כלומר <math>g = 2</math>: המומנט המגנטי של הספין גדול פי שניים ממה שהיה מקבל זרם מסתובב קלאסי עם אותו תנע זוויתי. פאולי עצמו הכניס את האיבר הזה בעבודתו מ-1927 באופן פנומנולוגי, כדי להתאים לניסוי; הניסוח <math>(\boldsymbol\sigma\cdot\boldsymbol\pi)^2</math> מראה שהערך <math>g = 2</math> נובע באופן טבעי מ"שורש" של האנרגיה הקינטית, וזה גם מה שקורה במשוואת דיראק (ראו [[מומנט מגנטי אנומלי]] לסטייה הקטנה מ-2 שנובעת מ[[אלקטרודינמיקה קוונטית]]).
+
+== פתרונות ודוגמאות ==
+=== אלקטרון בשדה אחיד: אפקט זימן של הספין ===
+עבור אלקטרון (<math>q = -e</math>) בשדה אחיד <math>\mathbf B = B\hat{\mathbf z}</math>, האיבר המגנטי הוא <math>+\frac{e\hbar}{2m_e}B\sigma_z = \mu_BB\sigma_z</math>, עם [[מגנטון בוהר]] <math>\mu_B = e\hbar/2m_e = 9.274\times10^{-24}</math> J/T. שני מצבי הספין נבדלים באנרגיה <math>\Delta E = 2\mu_BB</math>.
+
+'''דוגמה מחושבת.''' ב-<math>B = 1</math> T: <math>\Delta E = 2\cdot9.274\times10^{-24} = 1.855\times10^{-23}</math> J, כלומר 115.8 מיקרואלקטרון-וולט. תדירות הפוטון שמהפך את הספין היא <math>\Delta E/h = 1.855\times10^{-23}/6.626\times10^{-34} = 27.99</math> ג'יגה-הרץ – זו התדירות של תהודה פאראמגנטית אלקטרונית (ESR) בשדה של טסלה אחת. בספקטרומטרי ESR נפוצים, שעובדים בתדר של כ-9.5 ג'יגה-הרץ (פס X), השדה הדרוש הוא <math>9.5/27.99 = 0.34</math> טסלה.
+
+=== נקיפת הספין והיפוך ===
+אם השדה מוטה בזווית <math>\theta</math> מן הציר z, וספין מתחיל במצב <math>|\uparrow_z\rangle</math>, הספינור מתפתח לפי <math>i\hbar\dot\psi = \mu_BB(\hat{\mathbf n}\cdot\boldsymbol\sigma)\psi</math> (בהזנחת התנועה המרחבית). מאחר ש-<math>(\hat{\mathbf n}\cdot\boldsymbol\sigma)^2 = I</math> (לפי זהות פאולי), אופרטור ההתפתחות הוא <math>e^{-i\omega t\,\hat{\mathbf n}\cdot\boldsymbol\sigma/2} = \cos(\omega t/2)I - i\sin(\omega t/2)\,\hat{\mathbf n}\cdot\boldsymbol\sigma</math>, עם <math>\omega = 2\mu_BB/\hbar</math>. הסתברות ההיפוך היא אפוא
+:<math>P_{\uparrow\to\downarrow}(t) = \sin^2\theta\,\sin^2\frac{\omega t}{2}.</math>
+'''דוגמה מחושבת.''' בשדה של 1 טסלה בניצב לספין (<math>\theta = 90^\circ</math>), <math>\omega = 2\pi\cdot27.99</math> GHz, והספין מתהפך לחלוטין אחרי <math>t = \pi/\omega = 1/(2\cdot27.99\ \mathrm{GHz}) = 17.9</math> פיקושניות. בשדה מוטה ב-<math>30^\circ</math>, ההסתברות המרבית להיפוך היא רק <math>\sin^230^\circ = 0.25</math>.
+
+=== ניסוי שטרן–גרלך ===
+בשדה לא אחיד, האיבר <math>-\boldsymbol\mu\cdot\mathbf B(\mathbf r)</math> תלוי במקום, ולכן הוא פועל כפוטנציאל שמפעיל כוח שונה על כל אחד ממצבי הספין: <math>F_z = \pm\mu_B\,\partial B_z/\partial z</math>. משוואת פאולי מנבאת אפוא שאלומה של חלקיקים בעלי ספין 1/2 מתפצלת לשתי אלומות בדיוק – זה מה שנצפה בניסוי שטרן–גרלך ב-1922 באטומי כסף, שהמומנט המגנטי שלהם נובע מאלקטרון בודד.
+
+'''דוגמה מחושבת.''' בגרדיאנט שדה של <math>10^3</math> T/m (ערך אופייני לניסוי המקורי, בקירוב), הכוח על אטום כסף הוא <math>9.27\times10^{-24}\cdot10^3 = 9.27\times10^{-21}</math> N. מסת אטום הכסף היא <math>108\cdot1.66\times10^{-27} = 1.79\times10^{-25}</math> ק"ג, ולכן התאוצה היא <math>5.2\times10^4</math> מ'/ש². באטום שעובר 3.5 ס"מ במהירות 500 מ'/ש', זמן המעבר הוא <math>7\times10^{-5}</math> ש', וההסטה <math>\tfrac12\cdot5.2\times10^4\cdot(7\times10^{-5})^2 = 0.13</math> מ"מ לכל צד – הפרדה של כרבע מילימטר בין האלומות, מסדר הגודל שנצפה.
+
+=== שדה חלש ואחיד: g = 2 והאיבר הדיאמגנטי ===
+בכיול הסימטרי, <math>\mathbf A = \tfrac12\mathbf B\times\mathbf r</math>. פיתוח של <math>\boldsymbol\pi^2 = (\mathbf p - q\mathbf A)^2</math> נותן <math>\mathbf p^2 - q(\mathbf p\cdot\mathbf A + \mathbf A\cdot\mathbf p) + q^2\mathbf A^2</math>. מאחר ש-<math>\nabla\cdot\mathbf A = 0</math> בכיול הזה, <math>\mathbf p\cdot\mathbf A = \mathbf A\cdot\mathbf p</math>, ו-<math>\mathbf A\cdot\mathbf p = \tfrac12(\mathbf B\times\mathbf r)\cdot\mathbf p = \tfrac12\mathbf B\cdot(\mathbf r\times\mathbf p) = \tfrac12\mathbf B\cdot\mathbf L</math>. לכן:
+:<math>H = \frac{\mathbf p^2}{2m} - \frac{q}{2m}\mathbf B\cdot(\mathbf L + 2\mathbf S) + \frac{q^2}{8m}(\mathbf B\times\mathbf r)^2 + q\phi.</math>
+האיבר הלינארי מראה ש[[תנע זוויתי מסלולי|התנע הזוויתי המסלולי]] מתצמד לשדה עם <math>g_L = 1</math> והספין עם <math>g_S = 2</math>. באטום, שבו מצבים מאופיינים בתנע הזוויתי הכולל <math>\mathbf J = \mathbf L + \mathbf S</math>, [[משפט וויגנר–אקרט]] נותן את [[גורם g של לנדה]], <math>g_J = 1 + \frac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}</math>. האיבר הריבועי הוא האיבר ה[[דיאמגנטיות|דיאמגנטי]].
+
+'''דוגמה מחושבת.''' לאטום מימן במצב היסוד (<math>\langle x^2 + y^2\rangle = 2a_0^2</math>) בשדה של 1 טסלה, האיבר הדיאמגנטי הוא <math>e^2B^2\cdot2a_0^2/8m_e = (1.602\times10^{-19})^2\cdot2\cdot(5.29\times10^{-11})^2/(8\cdot9.109\times10^{-31}) = 1.97\times10^{-29}</math> J, פי מיליון בערך פחות מאיבר הספין, <math>\mu_BB = 9.27\times10^{-24}</math> J. זו הסיבה שבשדות מעבדתיים רגילים הדיאמגנטיות האטומית חלשה מאוד ביחס לפאראמגנטיות.
+
+=== רמות לנדאו עם ספין ===
+לאלקטרון חופשי בשדה אחיד, חלק התנועה הניצב לשדה הוא [[מתנד הרמוני קוונטי|מתנד הרמוני]] בתדירות הציקלוטרון <math>\omega_c = eB/m_e</math>, והאנרגיות הן [[רמות לנדאו]], <math>\hbar\omega_c(n + \tfrac12)</math>. עם האיבר של הספין:
+:<math>E_{n,\sigma} = \hbar\omega_c\left(n + \tfrac12\right) + \sigma\mu_BB,\qquad \sigma = \pm1.</math>
+מאחר ש-<math>\hbar\omega_c = \hbar eB/m_e = 2\mu_BB</math>, מתקבל <math>E_{n,\sigma} = 2\mu_BB(n + \tfrac12 + \tfrac\sigma2)</math>, ולכן <math>E_{n,+} = E_{n+1,-}</math>: כל רמה, פרט לנמוכה ביותר, מנוונת כפליים בין שני מצבי ספין. זה ביטוי מדויק של <math>g = 2</math>; הסטייה הקטנה של <math>g</math> מ-2 מסירה את הניוון, ובמדידת ההפרש הזעיר הזה בין תדירות הציקלוטרון לתדירות הספין נמדד המומנט המגנטי האנומלי של האלקטרון בדיוק הגבוה ביותר בפיזיקה.
+
+== גזירה ממשוואת דיראק ==
+=== הגבול הלא-יחסותי ===
+משוואת דיראק לחלקיק בשדה אלקטרומגנטי היא <math>i\hbar\partial_t\Psi = [c\boldsymbol\alpha\cdot\boldsymbol\pi + \beta mc^2 + q\phi]\Psi</math>. כותבים את הספינור בעל ארבעת הרכיבים כשני ספינורים בעלי שני רכיבים, ומפרידים את תלות הזמן המהירה של אנרגיית המנוחה:
+:<math>\Psi = \begin{pmatrix}\varphi\\ \chi\end{pmatrix}e^{-imc^2t/\hbar}.</math>
+בייצוג הסטנדרטי, <math>\boldsymbol\alpha = \begin{pmatrix}0 & \boldsymbol\sigma\\ \boldsymbol\sigma & 0\end{pmatrix}</math> ו-<math>\beta = \begin{pmatrix}I & 0\\ 0 & -I\end{pmatrix}</math>, והמשוואה מתפרקת לשתיים:
+:<math>i\hbar\dot\varphi = c\,\boldsymbol\sigma\cdot\boldsymbol\pi\,\chi + q\phi\varphi,\qquad i\hbar\dot\chi = c\,\boldsymbol\sigma\cdot\boldsymbol\pi\,\varphi + (q\phi - 2mc^2)\chi.</math>
+'''הקירוב.''' במשוואה השנייה, <math>2mc^2</math> גדול בהרבה מכל אנרגיה אחרת (האנרגיה הקינטית, <math>q\phi</math> ו-<math>i\hbar\partial_t</math> אחרי הסרת אנרגיית המנוחה). לכן בסדר המוביל <math>0\approx c\,\boldsymbol\sigma\cdot\boldsymbol\pi\,\varphi - 2mc^2\chi</math>, כלומר
+:<math>\chi\approx\frac{\boldsymbol\sigma\cdot\boldsymbol\pi}{2mc}\varphi.</math>
+הרכיב <math>\chi</math> קטן מ-<math>\varphi</math> בערך פי <math>v/2c</math>, ולכן הוא נקרא "הרכיב הקטן". מציבים במשוואה הראשונה:
+:<math>i\hbar\dot\varphi = \left[\frac{(\boldsymbol\sigma\cdot\boldsymbol\pi)^2}{2m} + q\phi\right]\varphi,</math>
+וזו בדיוק משוואת פאולי לרכיב העליון <math>\varphi</math>. הערך <math>g = 2</math> הוא אפוא תוצאה של משוואת דיראק, ולא הנחה.
+
+'''דוגמה מחושבת.''' באטום המימן, מהירות האלקטרון היא בערך <math>v = \alpha c</math>, עם <math>\alpha\approx1/137</math>. לכן <math>|\chi|/|\varphi|\approx\alpha/2 = 0.00365</math>, ותרומת הרכיב הקטן לנורמה היא מסדר <math>(\alpha/2)^2\approx1.3\times10^{-5}</math>. משוואת פאולי מדויקת אפוא במימן עד לתיקונים מסדר <math>10^{-5}</math> ביחס לאנרגיות האטומיות – זה סדר הגודל של [[מבנה דק|המבנה הדק]].
+
+=== הסדר הבא: טרנספורמציית פולדי–וואוטהויסן ===
+הדרך השיטתית להמשיך היא [[טרנספורמציית פולדי–וואוטהויסן]], טרנספורמציה אוניטרית שמנתקת את הרכיב העליון מן התחתון סדר אחר סדר ב-<math>1/mc^2</math>. בסדר <math>v^2/c^2</math>, עבור פוטנציאל אלקטרוסטטי <math>V = q\phi</math> ללא שדה מגנטי, מתקבל:
+:<math>H = \frac{\mathbf p^2}{2m} + V - \frac{\mathbf p^4}{8m^3c^2} + \frac{\hbar}{4m^2c^2}\boldsymbol\sigma\cdot(\nabla V\times\mathbf p) + \frac{\hbar^2}{8m^2c^2}\nabla^2V.</math>
+שלושת האיברים החדשים הם: תיקון יחסותי לאנרגיה הקינטית; '''[[אינטראקציית ספין-מסלול]]''', שבפוטנציאל מרכזי היא <math>\frac{1}{2m^2c^2}\frac1r\frac{dV}{dr}\mathbf L\cdot\mathbf S</math> – כולל [[קדימת תומאס]] באופן אוטומטי; ו'''איבר דרווין''', שפועל רק במקום שבו <math>\nabla^2V\ne0</math>, כלומר במימן רק בגרעין, ולכן משפיע רק על מצבי s.
+
+'''דוגמה מחושבת (המבנה הדק של n = 2 במימן).''' שלושת התיקונים יחד נותנים את הנוסחה <math>\Delta E_{nj} = -\frac{\alpha^4mc^2}{2n^4}\left(\frac{n}{j + 1/2} - \frac34\right)</math>. עבור <math>n = 2</math>: ל-<math>j = 1/2</math> (המצבים <math>2s_{1/2}</math> ו-<math>2p_{1/2}</math>) הסוגריים שווים <math>2 - 0.75 = 1.25</math>, ול-<math>j = 3/2</math> (<math>2p_{3/2}</math>) הם שווים <math>1 - 0.75 = 0.25</math>. ההפרש הוא <math>\frac{\alpha^4mc^2}{32}(1.25 - 0.25) = \frac{\alpha^4mc^2}{32}</math>. עם <math>mc^2 = 510{,}999</math> eV ו-<math>\alpha = 1/137.036</math>: <math>\alpha^2 = 5.3251\times10^{-5}</math>, <math>\alpha^4 = 2.8357\times10^{-9}</math>, <math>\alpha^4mc^2 = 1.4490\times10^{-3}</math> eV, וההפרש הוא <math>4.528\times10^{-5}</math> eV, כלומר תדירות של <math>4.528\times10^{-5}\cdot2.418\times10^{14} = 10.95</math> ג'יגה-הרץ. הערך הנמדד של הפיצול בין <math>2p_{3/2}</math> ל-<math>2p_{1/2}</math> הוא כ-10.97 ג'יגה-הרץ. ההפרש, כ-0.2%, נובע בעיקר מן המומנט המגנטי האנומלי של האלקטרון, שמגדיל את איבר ספין-המסלול בגורם של כ-<math>1 + 2a_e = 1.0023</math>, ומתיקון המסה המצומצמת, שמקטין את כל הרמות בגורם <math>1 - m_e/m_p\approx 0.99946</math>: <math>10.949\cdot1.0023\cdot0.99946\approx 10.969</math> ג'יגה-הרץ.
+
+== צימוד פאולי ==
+'''צימוד פאולי''' הוא צימוד לא-מינימלי שמשמש ב[[תורת השדות הקוונטית]] היחסותית כדי להוסיף לחלקיק מומנט מגנטי אנומלי: מוסיפים ללגראנז'יאן של דיראק איבר שפרופורציוני ל-<math>\bar\psi\sigma^{\mu\nu}\psi F_{\mu\nu}</math>. במכניקת קוונטים לא-יחסותית, צימוד כזה שקול למשוואת פאולי עם גורם g שרירותי, <math>-\frac{gq\hbar}{4m}\boldsymbol\sigma\cdot\mathbf B</math> במקום <math>-\frac{q\hbar}{2m}\boldsymbol\sigma\cdot\mathbf B</math>. כך מתארים למשל את ה[[פרוטון]] (<math>g_p\approx5.586</math>) וה[[נייטרון]] (<math>g_n\approx-3.826</math>, אף שהוא נייטרלי), שהמומנטים המגנטיים שלהם רחוקים מן הערך של דיראק בגלל המבנה הפנימי שלהם.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PauliEquation.lean PauliEquation.lean]. בקובץ מוכחים: הזהויות <math>\sigma_x\sigma_y = i\sigma_z</math> ו-<math>\sigma_x^2 = I</math> כמטריצות מרוכבות 2×2; הצעד <math>\boldsymbol\pi^2 + i(i\hbar q\,\mathbf B) = \boldsymbol\pi^2 - \hbar q\,\mathbf B</math>; שמגנטון בוהר <math>eh/4\pi m_e</math> נמצא בין <math>9.273\times10^{-24}</math> ל-<math>9.275\times10^{-24}</math> J/T ושתדירות היפוך הספין ב-1 טסלה נמצאת בין 27.98 ל-28.00 ג'יגה-הרץ (עם פס השגיאה של CODATA למסת האלקטרון); השדה של ESR בפס X וזמן ההיפוך של 17.9 פיקושניות; הסתברויות ההיפוך 1 ו-1/4; הניוון <math>E_{n,\uparrow} = E_{n+1,\downarrow}</math> של רמות לנדאו; המספרים של ניסוי שטרן–גרלך ושל האיבר הדיאמגנטי; התרומות למבנה הדק של n = 2 והתאמתן לנוסחת דיראק; ותדירות הפיצול <math>\alpha^4mc^2/32h</math> (בין 10.94 ל-10.96 ג'יגה-הרץ). האקסיומה הניסיונית היא הפיצול הנמדד בין <math>2p_{3/2}</math> ל-<math>2p_{1/2}</math> במימן, כ-10.969 ג'יגה-הרץ (ערך מן הזיכרון), עם פס שגיאה שלנו של <math>\pm0.03</math> ג'יגה-הרץ, רחב בהרבה מאי-הוודאות הניסיונית כי התאוריה מהסדר המוביל אינה כוללת את המומנט האנומלי ואת תיקון המסה המצומצמת; המשפט fs_within_error_bar מוכיח שהערך התאורטי נופל בתוכו. הצמצום של משוואת דיראק וטרנספורמציית פולדי–וואוטהויסן מובאים ואינם מנוסחים בקובץ.
+
+== ראו גם ==
+* [[משוואת דיראק]]
+* [[מומנט מגנטי אנומלי]]
+* [[פוטנציאל קוונטי]]
+* [[מערכות פרמיונים סיבתיות]]
+* [[אינטראקציית ספין-מסלול]]
+* [[מטריצות פאולי]]
+* [[ניסוי שטרן–גרלך]]
+
+== מקורות ==
+* W. Pauli, "Zur Quantenmechanik des magnetischen Elektrons", ''Zeitschrift für Physik'' 43, 601–623 (1927).
+* J. J. Sakurai, J. Napolitano, ''Modern Quantum Mechanics'', 2nd ed., Addison-Wesley, 2011, פרקים 2 ו-8.
+* L. D. Landau, E. M. Lifshitz, ''Quantum Mechanics: Non-Relativistic Theory'', 3rd ed., Pergamon, 1977, §§111–112.
+* F. Schwabl, ''Advanced Quantum Mechanics'', 4th ed., Springer, 2008, פרק 5.
+* L. L. Foldy, S. A. Wouthuysen, "On the Dirac theory of spin 1/2 particles and its non-relativistic limit", ''Physical Review'' 78, 29 (1950).
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:משוואות בפיזיקה]]
+[[קטגוריה:ספין]]
