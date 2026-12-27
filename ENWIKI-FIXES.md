@@ -5713,3 +5713,7 @@ Status: proposed, not yet edited.
 ## 1357. Pressurized water reactor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1358. Zero-point energy
+- No errors found (only the first part of the page was read, and formulas were not visible in it).
+- Status: proposed, not yet edited.

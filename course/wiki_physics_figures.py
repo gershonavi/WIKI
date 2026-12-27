@@ -62446,6 +62446,26 @@ def _l1136():
     plt.tight_layout()
     save('L1136-1-pwr')
 
+@fig('H1006-1-zero-point-energy')
+def _h1006():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; r = np.linspace(.4, 3, 500); V = 4.748 * (1 - np.exp(-1.943 * (r - .7414))) ** 2 - 4.748
+    a.plot(r, V, color='k', lw=2); ins = a.inset_axes([.48, .09, .50, .40])
+    for e0, col, l in ((.269, RED, 'H2: 0.269 eV'), (.191, BLUE, 'D2: 0.191 eV')):
+        ok = V < e0 - 4.748
+        for q in (a, ins): q.plot(r[ok], 0 * r[ok] + e0 - 4.748, color=col, lw=2.5, label=l)
+    ins.plot(r, V, color='k', lw=2); ins.set_xlim(.55, 1.0); ins.set_ylim(-4.78, -4.3); ins.set_title('bottom of the well', fontsize=9); ins.tick_params(labelsize=8)
+    a.set_ylim(-5, 1); a.legend(fontsize=9, loc='upper right'); a.set_xlabel('distance between nuclei (angstrom)'); a.set_ylabel('energy (eV)'); a.set_title('Same well, different ground states')
+    b = ax[1]; t = np.linspace(.02, 2, 400); b.plot(t, .5 + 1 / np.expm1(1 / t), color=BLUE, lw=2.5, label='quantum oscillator'); b.plot(t, t, color='k', ls='--', label='classical: kT')
+    b.plot(t, 1 / np.expm1(1 / t), color=GREEN, lw=1.8, ls=':', label='without the zero-point term'); b.plot(0, .5, 'o', color=RED, clip_on=False); b.text(.05, .56, '1/2', color=RED)
+    b.set_xlim(0, 2); b.set_ylim(0, 2.1); b.set_xlabel('temperature (units of quantum / k)'); b.set_ylabel('mean energy (units of one quantum)'); b.legend(fontsize=9); b.set_title('Mean energy of an oscillator')
+    c_ = ax[2]; d = np.logspace(1.5, 4, 200); P = 1.3001e-3 * (1000 / d) ** 4; c_.loglog(d, P, color=BLUE, lw=2.5)
+    for x0, s in ((100, '13 Pa'), (1000, '1.3 mPa')): c_.plot(x0, 1.3001e-3 * (1000 / x0) ** 4, 'o', color=RED); c_.text(x0 * 1.15, 1.3e-3 * (1000 / x0) ** 4 * 1.3, s)
+    c_.axhline(101325, color=GREY, ls=':'); c_.text(300, 1.4e5, 'atmospheric pressure', fontsize=9); c_.set_ylim(1e-7, 1e6)
+    c_.set_xlabel('separation (nm)'); c_.set_ylabel('attractive pressure (Pa)'); c_.set_title('Casimir pressure, ideal plates')
+    plt.tight_layout()
+    save('H1006-1-zero-point-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
