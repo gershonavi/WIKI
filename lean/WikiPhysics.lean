@@ -1197,3 +1197,4 @@ import WikiPhysics.Microstate
 import WikiPhysics.FourVelocity
 import WikiPhysics.DaltonUnit
 import WikiPhysics.LambdaCDM
+import WikiPhysics.LatticeConstant
