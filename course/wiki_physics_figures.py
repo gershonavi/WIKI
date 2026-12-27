@@ -56179,6 +56179,33 @@ def _l3304():
     plt.tight_layout()
     save('L3304-1-einstein-notation')
 
+@fig('L1103-1-scalar-curvature')
+def _l1103():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8))
+    a = ax[0]
+    e = np.linspace(0.01, 2.0, 300)
+    a.plot(e, 2 * (1 - np.cos(e)) / e ** 2, color=RED, lw=2, label='unit sphere, R = +2 (exact)')
+    a.plot(e, np.ones_like(e), color='k', lw=1.5, label='plane, R = 0')
+    a.plot(e, 2 * (np.cosh(e) - 1) / e ** 2, color=BLUE, lw=2, label='hyperbolic plane, R = -2 (exact)')
+    a.plot(e, 1 - 2 * e ** 2 / 24, color=RED, ls='--', lw=1, label='1 - R eps^2 / 24, R = +2')
+    a.plot(e, 1 + 2 * e ** 2 / 24, color=BLUE, ls='--', lw=1, label='1 - R eps^2 / 24, R = -2')
+    a.set_xlabel('geodesic radius eps'); a.set_ylabel('area of geodesic disk / (pi eps^2)')
+    a.set_title('Scalar curvature measures the area deficit of small disks'); a.legend(fontsize=8)
+    b = ax[1]
+    G = 6.674e-11; c2 = 8.98755e16
+    items = [('universe today (LCDM, R = 3H^2(Om + 4 OL)/c^2)', 4.9e-52),
+             ('inside the Sun, mean density', 6 * 1.32712e20 / (c2 * 6.957e8 ** 3)),
+             ('inside the Earth, mean density', 6 * 3.986004418e14 / (c2 * 6.371e6 ** 3)),
+             ('inside a white dwarf (1e9 kg/m^3)', 8 * np.pi * G * 1e9 / c2),
+             ('nuclear density (2.3e17 kg/m^3, p neglected)', 8 * np.pi * G * 2.3e17 / c2),
+             ("Earth's surface as a 2D sphere, 2/r^2 (space only)", 2 / 6.371e6 ** 2)]
+    y = np.arange(len(items))[::-1]
+    b.barh(y, [v for _, v in items], color=[GREEN, ORANGE, BLUE, RED, RED, 'gray'])
+    b.set_xscale('log'); b.set_yticks(y); b.set_yticklabels([n for n, _ in items], fontsize=8.5)
+    b.set_xlabel('scalar curvature (1/m^2)'); b.set_title('Spacetime scalar curvature R = 8 pi G (rho - 3p/c^2) / c^2')
+    plt.tight_layout()
+    save('L1103-1-scalar-curvature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
