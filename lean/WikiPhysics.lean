@@ -1396,3 +1396,4 @@ import WikiPhysics.MagnetohydrodynamicsBasics
 import WikiPhysics.ExactDifferential
 import WikiPhysics.ConnectionGeometry
 import WikiPhysics.ExcitonBasics
+import WikiPhysics.ChernNumber
