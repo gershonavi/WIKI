@@ -4837,3 +4837,7 @@ Status: proposed, not yet edited.
 ## 1167. Oak Ridge National Laboratory
 - Infobox vs body, area: the infobox gives the laboratory about 10,000 acres (40 km²) of a reservation of about 35,000 acres (140 km²), while the body gives the reservation as 150 km² (58 sq mi) and the laboratory as 18 km² (7 sq mi). The two pairs of figures are mutually inconsistent and one of them should be corrected or the difference explained (e.g. main campus vs. total managed land).
 - Status: proposed, not yet edited.
+
+## 1168. Fermi's interaction
+- No errors found.
+- Status: proposed, not yet edited.

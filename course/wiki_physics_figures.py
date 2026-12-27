@@ -54576,6 +54576,36 @@ def _l4204():
     plt.tight_layout()
     save('L4204-1-oak-ridge')
 
+@fig('L2103-1-fermi-constant')
+def _l2103():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 1, 300)
+    a.plot(x, 2 * x ** 2 * (3 - 2 * x), color=BLUE, lw=2, label='dGamma/dx / Gamma = 2x^2(3 - 2x)')
+    a.axvline(0.7, color=RED, ls='--', label='mean x = 0.7 (E = 37 MeV)')
+    a.fill_between(x, 0, 2 * x ** 2 * (3 - 2 * x), color=BLUE, alpha=0.15)
+    a.set_xlabel('x = 2E_e / m_mu'); a.set_ylabel('normalised spectrum')
+    a.set_title('Muon decay: electron energy spectrum (area = 1)'); a.legend(fontsize=8, loc='upper left')
+    a = ax[1]
+    MW = 80.37; g = 0.6517
+    q = np.logspace(-1, 2.6, 400)
+    full = g ** 2 / (8 * np.abs(MW ** 2 - q ** 2))
+    a.loglog(q, full, color=BLUE, lw=2, label='W exchange: g^2 / 8|M_W^2 - q^2|')
+    a.loglog(q, np.full_like(q, 1.1664e-5 / np.sqrt(2)), color=RED, ls='--', lw=2, label='Fermi contact: G_F / sqrt 2')
+    a.axvline(MW, color='gray', lw=0.8, ls=':'); a.text(MW * 1.1, 2e-3, 'M_W', fontsize=9)
+    a.set_xlabel('momentum transfer |q| (GeV)'); a.set_ylabel('effective coupling (GeV^-2)')
+    a.set_title('Fermi theory as the low-energy limit'); a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    hbar = 6.582119569e-25; G = 1.1663787e-5
+    m = np.logspace(-1.3, 0.5, 100)
+    a.loglog(m, G ** 2 * m ** 5 / (192 * np.pi ** 3), color=BLUE, lw=2, label='G_F^2 m^5 / 192 pi^3')
+    a.loglog([0.10566], [hbar / 2.1969811e-6], 'o', color=RED, ms=8, label='muon: hbar / tau_mu')
+    a.loglog([1.77686], [0.1782 * hbar / 290.3e-15], 's', color=GREEN, ms=8, label='tau -> e nu nu: B hbar / tau_tau')
+    a.set_xlabel('lepton mass (GeV)'); a.set_ylabel('leptonic width (GeV)')
+    a.set_title('Universality: one G_F, width ~ m^5'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2103-1-fermi-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
