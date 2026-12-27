@@ -4897,3 +4897,8 @@ Status: proposed, not yet edited.
 - The single-junction efficiency limit for solar cells is given as 34% in one place and as 31% in another.
 - Several numbers in the solar-cell section lost their quantities and units (for example "reduces to 4.1276 ps" with no named quantity).
 - Status: proposed, not yet edited.
+
+## 1182. Reflection coefficient
+- The two-port section's sentence "A reflection coefficient for each port in the same way ..." has no main verb, so its meaning is unclear.
+- The sentence "Reflection coefficient is used in feeder testing for reliability of medium" is vague and unsourced.
+- Status: proposed, not yet edited.

@@ -55197,6 +55197,48 @@ def _l1016():
     plt.tight_layout()
     save('L1016-1-quantum-well')
 
+@fig('L1020-1-reflection-coefficient')
+def _l1020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    z = np.linspace(-1.0, 0, 600)  # in wavelengths, load at z = 0
+    for G, col, lab in [(0, 'k', 'matched: Gamma = 0'), (0.2, BLUE, '75 Ohm load: Gamma = 0.2 (VSWR 1.5)'),
+                        (0.2 + 0.4j, GREEN, '50+j50 Ohm: Gamma = 0.2+0.4j (VSWR 2.62)'), (-1, RED, 'short: Gamma = -1')]:
+        V = np.abs(np.exp(-2j * np.pi * z) + G * np.exp(2j * np.pi * z))
+        a.plot(z, V, color=col, lw=2, label=lab)
+    a.set_xlabel('position from load (wavelengths)'); a.set_ylabel('|V(z)| / |V+|')
+    a.set_title('Standing waves on a 50 Ohm line'); a.legend(fontsize=7.5, loc='upper left'); a.set_ylim(0, 2.6)
+    b = ax[1]
+    th = np.linspace(0, 2 * np.pi, 400)
+    b.plot(np.cos(th), np.sin(th), color='k', lw=1.5)
+    for r in [0.2, 0.5, 1, 2, 5]:
+        cx, rad = r / (1 + r), 1 / (1 + r)
+        b.plot(cx + rad * np.cos(th), rad * np.sin(th), color='gray', lw=0.7)
+    for x in [0.5, 1, 2, -0.5, -1, -2]:
+        cy, rad = 1 / x, 1 / abs(x)
+        pts = 1 + rad * np.cos(th) + 1j * (cy + rad * np.sin(th))
+        m = np.abs(pts) <= 1.0001
+        b.plot(pts.real[m], pts.imag[m], '.', color='lightgray', ms=1)
+    b.plot([-1, 1], [0, 0], color='gray', lw=0.7)
+    for G, lab, col in [(0.2, '75 Ohm', BLUE), (0.2 + 0.4j, '50 + j50 Ohm', GREEN), (0, 'matched', 'k'), (-1, 'short', RED), (1, 'open', ORANGE)]:
+        G = complex(G)
+        b.plot(G.real, G.imag, 'o', color=col); b.annotate(lab, (G.real, G.imag), textcoords='offset points', xytext=(5, -12) if lab == '75 Ohm' else (-45, 6) if lab == 'matched' else (5, 5), fontsize=8)
+    b.set_aspect('equal'); b.set_xlim(-1.15, 1.25); b.set_ylim(-1.15, 1.15); b.axis('off')
+    b.set_title('Smith chart: the Gamma plane (circles of constant R)')
+    c = ax[2]
+    t = np.linspace(0, 89.9, 500); n1, n2 = 1.0, 1.5
+    ti = np.deg2rad(t); tt = np.arcsin(n1 * np.sin(ti) / n2)
+    rs = (n1 * np.cos(ti) - n2 * np.cos(tt)) / (n1 * np.cos(ti) + n2 * np.cos(tt))
+    rp = (n2 * np.cos(ti) - n1 * np.cos(tt)) / (n2 * np.cos(ti) + n1 * np.cos(tt))
+    c.plot(t, rs ** 2, color=BLUE, lw=2, label='R_s, air to glass')
+    c.plot(t, rp ** 2, color=RED, lw=2, label='R_p, air to glass')
+    c.plot([56.31], [0], 'ko'); c.annotate('Brewster 56.3 deg', (56.31, 0), textcoords='offset points', xytext=(-60, 25), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    c.plot([0], [0.04], 'ks'); c.annotate('normal incidence: 4%', (0, 0.04), textcoords='offset points', xytext=(10, 25), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('angle of incidence (deg)'); c.set_ylabel('reflectance R = |r|^2'); c.set_ylim(0, 1)
+    c.set_title('Fresnel reflectance, n = 1 to n = 1.5'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1020-1-reflection-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
