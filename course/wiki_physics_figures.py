@@ -62358,6 +62358,23 @@ def _l2313():
     plt.tight_layout()
     save('L2313-1-chapman')
 
+@fig('L5426-1-charge-conservation')
+def _l5426():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.add_patch(plt.Rectangle((3, 2), 4, 4, fc='#dbe9ff', ec=BLUE, lw=2)); a.text(5, 4.3, 'charge Q', ha='center', fontsize=13); a.text(5, 3.4, 'grows by 3 C\nevery second', ha='center', va='center', fontsize=10)
+    a.annotate('', xy=(3, 4), xytext=(0.3, 4), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=5)); a.annotate('', xy=(9.7, 4), xytext=(7, 4), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.4))
+    a.text(1.5, 4.5, '5 A in', ha='center', fontsize=12, color=GREEN); a.text(8.4, 4.5, '2 A out', ha='center', fontsize=12, color=RED); a.set_xlim(0, 10); a.set_ylim(1, 7); a.axis('off'); a.set_title('Charge changes only by flow')
+    a = ax[1]; t = np.logspace(-10, -2, 500); e0 = 80*8.854e-12
+    for s, c_, n in [(0.05, RED, 'tap water, 14 ns'), (5.5e-6, BLUE, 'pure water, 0.13 ms')]:
+        a.semilogx(t, np.exp(-t*s/e0), color=c_, lw=2.3, label=n); a.plot(e0/s, np.exp(-1), 'o', color=c_)
+    a.axhline(np.exp(-1), color=GREY, lw=0.8, ls='--'); a.set_xlabel('time (s)'); a.set_ylabel('charge density inside / initial'); a.legend(fontsize=10, loc='lower left'); a.set_title('Excess charge moves to the surface')
+    a = ax[2]; n = ['age of the universe', 'Borexino test facility, 2002', 'Borexino, 2015']; v = [1.38e10, 4.6e26, 6.6e28]
+    a.barh([2, 1, 0], v, color=[GREY, ORANGE, BLUE], height=0.5, left=1); a.set_xscale('log'); a.set_xlim(1e5, 1e36); a.set_yticks([2, 1, 0]); a.set_yticklabels(n)
+    for y, vv, s in zip([2, 1, 0], v, ['1.4e10', '> 4.6e26', '> 6.6e28']): a.text(vv*4, y, s, va='center', fontsize=10)
+    a.set_xlabel('years'); a.set_title('Lower limits on the electron lifetime')
+    plt.tight_layout()
+    save('L5426-1-charge-conservation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
