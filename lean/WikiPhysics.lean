@@ -1363,3 +1363,4 @@ import WikiPhysics.DegeneracyPressure
 import WikiPhysics.TheoreticalPhysics
 import WikiPhysics.AvogadroConstantMethods
 import WikiPhysics.QuarkGluonPlasmaBasics
+import WikiPhysics.RashbaEffect
