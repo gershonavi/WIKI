@@ -59516,6 +59516,48 @@ def _l5409():
     plt.tight_layout()
     save('L5409-1-coefficient-of-performance')
 
+@fig('L3417-1-lift-induced-drag')
+def _l3417():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    W, b, S, e, CD0, rho = 1e4, 11.0, 16.2, 0.8, 0.03, 1.225
+    V = np.linspace(20, 80, 400)
+    q = 0.5 * rho * V ** 2
+    Dp = q * S * CD0
+    Di = W ** 2 / (q * np.pi * e * b ** 2)
+    a = ax[0]
+    a.plot(V, Dp, color=BLUE, lw=2, label='parasitic: q S C_D0 (grows as V^2)')
+    a.plot(V, Di, color=RED, lw=2, label='induced: W^2/(q pi e b^2) (falls as 1/V^2)')
+    a.plot(V, Dp + Di, color='k', lw=2.2, label='total')
+    a.plot(36.6, 800, 'o', color=GREEN, ms=8); a.text(40, 1450, 'minimum drag 800 N at 36.6 m/s:\ninduced = parasitic, L/D = 12.5',
+                                                   fontsize=8, color=GREEN)
+    a.set_ylim(0, 2200); a.set_xlabel('airspeed V (m/s)'); a.set_ylabel('drag (N)')
+    a.set_title('Light aircraft, W = 10 kN, b = 11 m'); a.legend(fontsize=8, loc='upper right')
+    b_ = ax[1]
+    y = np.linspace(-1, 1, 400)
+    b_.plot(y, np.sqrt(1 - y ** 2), color=BLUE, lw=2.2, label='elliptic circulation Gamma(y)/Gamma0')
+    b_.plot(y, -0.35 + 0 * y, color=RED, lw=2.2, label='downwash w: uniform, = Gamma0/(2b)')
+    for yy in np.linspace(-0.9, 0.9, 7):
+        b_.annotate('', xy=(yy, -0.6), xytext=(yy, -0.38), arrowprops=dict(arrowstyle='->', color=RED, lw=1))
+    for sgn in (-1, 1):
+        t = np.linspace(0, 2 * np.pi, 100)
+        b_.plot(sgn * np.pi / 4 + 0.07 * np.cos(t), 0.0 + 0.07 * np.sin(t) - 0.9, color='0.4', lw=1)
+    b_.text(-0.25, -0.98, 'tip vortices, pi b/4 apart', fontsize=8, color='0.3')
+    b_.axhline(0, color='0.7', lw=0.8)
+    b_.set_xlabel('spanwise position 2y/b'); b_.set_ylim(-1.1, 1.3)
+    b_.set_title('Lifting-line theory: elliptic loading'); b_.legend(fontsize=8, loc='upper right')
+    c = ax[2]
+    hb = np.linspace(0.01, 1.0, 400)
+    x = (16 * hb) ** 2
+    c.plot(hb, x / (1 + x), color=GREEN, lw=2)
+    for h0 in [0.05, 0.1, 0.2]:
+        x0 = (16 * h0) ** 2
+        c.plot(h0, x0 / (1 + x0), 'o', color=RED)
+        c.text(h0 + 0.03, x0 / (1 + x0) - 0.05, 'h/b = %.2f: %.2f' % (h0, x0 / (1 + x0)), fontsize=8, color=RED)
+    c.set_xlabel('height above ground / span, h/b'); c.set_ylabel('induced drag / free-air value')
+    c.set_title('Ground effect (empirical factor)'); c.set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('L3417-1-lift-induced-drag')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
