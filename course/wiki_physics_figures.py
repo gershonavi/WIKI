@@ -62789,6 +62789,24 @@ def _l4424():
     plt.tight_layout()
     save('L4424-1-g-factor')
 
+@fig('H1008-1-curie-temperature')
+def _h1008():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; m = np.linspace(1e-4, .99999, 1500); a.plot(m / np.arctanh(m), m, color=BLUE, lw=2.5, label='mean field, exponent 1/2')
+    t = np.linspace(.05, 1, 3000)[:-1]; a.plot(np.append(t, 1), np.append((1 - np.sinh(np.log(1 + np.sqrt(2)) / t) ** -4.) ** .125, 0), color=RED, lw=2.5, label='2D Ising, exact, exponent 1/8')
+    t2 = np.linspace(.85, 1, 400); a.plot(t2, 1.2 * (1 - t2) ** .378, color=GREEN, lw=2.2, ls='--', label='power law 0.378 (nickel)')
+    a.axvline(1, color=GREY, ls=':'); a.set_xlim(0, 1.2); a.set_ylim(0, 1.45); a.legend(fontsize=9, loc='upper left'); a.set_xlabel('T / Tc'); a.set_ylabel('spontaneous magnetization / maximum'); a.set_title('Order vanishes continuously')
+    b = ax[1]; x = np.linspace(0, 1.15, 300); b.plot(x, x, color='k', lw=1.5, label='y = m')
+    for r, col, l in ((2, BLUE, 'T = 0.5 Tc'), (1, GREY, 'T = Tc'), (1 / 1.5, RED, 'T = 1.5 Tc')): b.plot(x, np.tanh(r * x), color=col, lw=2.5, label=l)
+    b.plot(.9575, .9575, 'o', color=BLUE, ms=8); b.plot(0, 0, 'o', color='k'); b.annotate('solution m = 0.9575', (.9575, .9575), (.25, 1.05), arrowprops=dict(arrowstyle='->')); b.legend(loc='lower right', fontsize=9)
+    b.set_xlabel('m'); b.set_ylabel('tanh(m Tc / T)'); b.set_title('Where does the curve cross the line?')
+    c_ = ax[2]; L = [('EuO', 69), ('Dy', 88), ('Gd', 293), ('CrO2', 386), ('Nd2Fe14B', 585), ('Ni', 627), ('Fe3O4', 858), ('Fe', 1043), ('Co', 1400)]
+    c_.barh(range(len(L)), [v for _, v in L], color=BLUE); c_.set_yticks(range(len(L))); c_.set_yticklabels([n for n, _ in L]); c_.axvline(295, color=RED, ls='--'); c_.text(305, -.1, 'room temperature', color=RED, fontsize=9)
+    for i, (_, v) in enumerate(L): c_.text(v + 15, i + (.0 if i else .0), str(v) if i else '', va='center', fontsize=9)
+    c_.set_xlim(0, 1550); c_.set_xlabel('Curie temperature (K)'); c_.set_title('Curie temperatures')
+    plt.tight_layout()
+    save('H1008-1-curie-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
