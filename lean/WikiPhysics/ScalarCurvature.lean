@@ -10,7 +10,7 @@ Checks of the derivations and worked numbers in the article:
 * `ricci_scalar_sphere`: `g^θθ R_θθ + g^φφ R_φφ = (1/r²)·1 + (1/(r² sin²θ))·sin²θ = 2/r²`;
 * `n_sphere`: `n(n-1)` is 2, 6, 12 for n = 2, 3, 4;
 * `disk_series`: `2π(ε²/2 - ε⁴/24) = πε²(1 - ε²/12)` and `R ε²/(6(n+2))` with R = 2, n = 2 is `ε²/12`;
-* `ball_second_derivative`: `d²/dε² (1 - Rε²/(6(n+2))) = -R/(3(n+2))`;
+* `ball_second_derivative`: `d²/dε² (1 - Rε²/(6k)) = -R/(3k)` with k = n + 2;
 * `trace_einstein`: in four dimensions `R - 2R + 4Λ = κT` gives `R = 4Λ - κT`;
 * `de_sitter`: with `Λ = 3H²/c²`, `R = 4Λ = 12H²/c²`;
 * `earth_surface`: `2/(6.371e6)² ∈ (4.92, 4.94)·10⁻¹⁴ m⁻²`;
@@ -50,12 +50,12 @@ theorem disk_series (ε : ℝ) : 2 * π * (ε ^ 2 / 2 - ε ^ 4 / 24) = π * ε ^
     2 * ε ^ 2 / (6 * (2 + 2)) = ε ^ 2 / 12 := by
   constructor <;> ring
 
-theorem ball_second_derivative (Rs n : ℝ) (hn : n + 2 ≠ 0) (ε : ℝ) :
-    HasDerivAt (fun e => -(2 * Rs * e / (6 * (n + 2)))) (-Rs / (3 * (n + 2))) ε := by
-  have h := ((hasDerivAt_id ε).const_mul (2 * Rs / (6 * (n + 2)))).neg
+theorem ball_second_derivative (Rs k : ℝ) (ε : ℝ) :
+    HasDerivAt (fun e => -(2 * Rs * e / (6 * k))) (-Rs / (3 * k)) ε := by
+  have h := ((hasDerivAt_id ε).const_mul (2 * Rs / (6 * k))).neg
   convert h using 1
-  · funext e; simp only [id]; ring
-  · first | ring | (field_simp; ring) | field_simp
+  · funext e; simp only [Pi.neg_apply, id]; ring
+  · ring
 
 theorem trace_einstein (Rs Λ κ T : ℝ) (h : Rs - 1 / 2 * Rs * 4 + Λ * 4 = κ * T) : Rs = 4 * Λ - κ * T := by
   linarith
