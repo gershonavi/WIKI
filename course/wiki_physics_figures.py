@@ -56294,6 +56294,66 @@ def _l5302():
     plt.tight_layout()
     save('L5302-1-effective-temperature')
 
+@fig('L2203-1-magnetic-mirror')
+def _l2203():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a0, d = 0.5, 1.0
+    def Bz(z):
+        return (a0 ** 2 + (z - d) ** 2) ** -1.5 + (a0 ** 2 + (z + d) ** 2) ** -1.5
+    def dBz(z):
+        return -3 * (z - d) * (a0 ** 2 + (z - d) ** 2) ** -2.5 - 3 * (z + d) * (a0 ** 2 + (z + d) ** 2) ** -2.5
+    B0 = Bz(0.0)
+    z = np.linspace(-2.5, 2.5, 500)
+    a = ax[0]
+    a.plot(z, Bz(z) / B0, color=BLUE, lw=2)
+    Rm = Bz(d) / B0
+    a.axhline(Rm, color=RED, ls='--', lw=1.2, label='mirror ratio R = Bmax/B0 = %.2f' % Rm)
+    for zc in (-d, d):
+        a.axvline(zc, color='gray', ls=':', lw=1)
+    a.text(-d, 0.3, 'coil', ha='center', fontsize=9); a.text(d, 0.3, 'coil', ha='center', fontsize=9)
+    a.set_xlabel('z (m)'); a.set_ylabel('B(z) / B(0) on axis')
+    a.set_ylim(0, 6.8); a.set_title('Two coils: a magnetic bottle (a = 0.5 m, coils at +-1 m)'); a.legend(fontsize=8, loc='upper center')
+    # panel 2: velocity space loss cone
+    a = ax[1]
+    rng = np.random.default_rng(3)
+    v = rng.normal(size=(1500, 3))
+    vpar = v[:, 2]; vperp = np.hypot(v[:, 0], v[:, 1])
+    Rlc = 4.0
+    lost = vperp ** 2 < (vpar ** 2 + vperp ** 2) / Rlc
+    a.scatter(vpar[~lost], vperp[~lost], s=4, color=BLUE, label='trapped')
+    a.scatter(vpar[lost], vperp[lost], s=4, color=RED, label='in loss cone (lost)')
+    t = np.linspace(0, 3.5, 10)
+    sl = np.tan(np.radians(30))
+    a.plot(t, sl * t, 'k--', lw=1); a.plot(-t, sl * t, 'k--', lw=1)
+    a.text(2.3, 0.75, 'theta_lc = 30 deg (R = 4)', fontsize=9)
+    a.set_xlim(-3.5, 3.5); a.set_ylim(0, 3.5)
+    a.set_xlabel('v_parallel (thermal units)'); a.set_ylabel('v_perp (thermal units)')
+    a.set_title('Loss cone: sin^2(theta) < 1/R escapes'); a.legend(fontsize=8, loc='upper left', markerscale=3)
+    # panel 3: full-orbit integration (Boris) in the bottle, normalised units
+    a = ax[2]
+    def field(p):
+        x, y, zz = p
+        bz = Bz(zz) / B0; br = -0.5 * dBz(zz) / B0
+        return np.array([br * x, br * y, bz])
+    for pitch, col, lab in [(60, BLUE, 'pitch 60 deg: reflected'), (20, RED, 'pitch 20 deg: escapes')]:
+        p = np.array([0.03, 0.0, 0.0]); th = np.radians(pitch)
+        vv = np.array([0.0, np.sin(th), np.cos(th)]) * 1.0
+        qm = 40.0; dt = 0.002; zs = []; ts = []
+        for i in range(6000):
+            Bv = field(p)
+            tv = qm * Bv * dt / 2; sv = 2 * tv / (1 + tv @ tv)
+            vp = vv + np.cross(vv, tv); vv = vv + np.cross(vp, sv)
+            p = p + vv * dt
+            zs.append(p[2]); ts.append(i * dt)
+            if abs(p[2]) > 2.4:
+                break
+        a.plot(ts, zs, color=col, lw=1.5, label=lab)
+    a.axhline(d, color='gray', ls=':', lw=1); a.axhline(-d, color='gray', ls=':', lw=1)
+    a.set_xlabel('time (arb. units)'); a.set_ylabel('z of particle (m)')
+    a.set_title('Full Lorentz-force orbits in the bottle'); a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2203-1-magnetic-mirror')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

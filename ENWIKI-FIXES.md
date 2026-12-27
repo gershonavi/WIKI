@@ -4998,3 +4998,7 @@ Status: proposed, not yet edited.
 - In the section on planets, Jupiter's effective temperature including internal heating is given as about 152 K; the measured effective temperature of Jupiter (Voyager, Hanel et al. 1981) is about 124 K, while the equilibrium value from absorbed sunlight alone, with Bond albedo about 0.34, is about 110 K.
 - The article states that a net emissivity below 1 makes the actual temperature higher than the effective temperature, but then lists HD 209458 b with an actual temperature (1,130 K) lower than its effective temperature (1,359 K) without explanation; one of the two figures, or the explanation, needs correcting.
 - Status: proposed, not yet edited.
+
+## 1204. Magnetic mirror
+- No errors found.
+- Status: proposed, not yet edited.
