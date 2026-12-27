@@ -58085,6 +58085,40 @@ def _l3408():
     plt.tight_layout()
     save('L3408-1-magnon')
 
+@fig('L2301-1-beer-lambert')
+def _l2301():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.linspace(0, 5, 300)
+    for a, col in [(0.5, GREEN), (1.0, BLUE), (2.0, RED)]:
+        ax[0].plot(z, np.exp(-a * z), color=col, lw=2, label='alpha = %.1f cm^-1' % a)
+        ax[0].plot([1 / a], [np.exp(-1)], 'o', color=col)
+    ax[0].axhline(np.exp(-1), color='gray', ls=':', lw=1); ax[0].text(3.6, np.exp(-1) + 0.02, 'I/I0 = 1/e', fontsize=8)
+    ax[0].set_xlabel('depth z (cm)'); ax[0].set_ylabel('relative intensity I/I0')
+    ax[0].set_title('Exponential attenuation, I = I0 exp(-alpha z)'); ax[0].legend(fontsize=8)
+    At = np.linspace(0, 4, 400)
+    ax[1].plot(At, At, color='k', lw=2, label='ideal Beer-Lambert')
+    for s, col in [(1e-3, BLUE), (1e-2, RED)]:
+        T = 10 ** (-At)
+        ax[1].plot(At, -np.log10((T + s) / (1 + s)), color=col, lw=2, label='stray light s = %g' % s)
+    ax[1].plot(At, -np.log10((10 ** (-At) + 10 ** (-At / 2)) / 2), color=GREEN, lw=2, ls='--',
+               label='two wavelengths, eps and eps/2 (vs. larger eps)')
+    ax[1].set_xlabel('true absorbance eps c l'); ax[1].set_ylabel('measured absorbance')
+    ax[1].set_xlim(0, 4); ax[1].set_ylim(0, 4)
+    ax[1].set_title('Instrumental deviations'); ax[1].legend(fontsize=8, loc='upper left')
+    rng = np.random.default_rng(3)
+    m = np.linspace(1.2, 6, 14)
+    for tau, col in [(0.1, GREEN), (0.3, BLUE), (0.6, RED)]:
+        y = -tau * m + rng.normal(0, 0.015, m.size)
+        ax[2].plot(m, y, 'o', color=col, ms=4)
+        mm = np.linspace(0, 6, 50)
+        p = np.polyfit(m, y, 1)
+        ax[2].plot(mm, np.polyval(p, mm), color=col, lw=1.5, label='tau = %.1f: fit slope %.3f, ln(I0) = %.3f' % (tau, p[0], p[1]))
+    ax[2].axvline(0, color='gray', lw=0.5)
+    ax[2].set_xlabel('air mass m = sec(zenith angle)'); ax[2].set_ylabel('ln(I / I0)')
+    ax[2].set_title('Langley plot: extrapolate to m = 0'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L2301-1-beer-lambert')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

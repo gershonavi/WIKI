@@ -5159,3 +5159,9 @@ Status: proposed, not yet edited.
 ## 1237. Magnon
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1238. Beer–Lambert law
+- Section "Deviations": the deviations are said to fall into three categories (real, chemical, instrumental), but the categories are only named and never explained; the stray-light, polychromatic-light and refractive-index effects that make up the instrumental and real deviations are not described.
+- Section "History": the claim about why Beer did not cite Bouguer and Lambert carries an "[original research?]" tag and has no source.
+- The note on Beer's 1852 quotation says that his "Schwächungs-Coëfficient" differs from the article's μ, but the main text never explains the difference (Beer's coefficient is the fraction transmitted per unit length, not the exponent).
+- Status: proposed, not yet edited.
