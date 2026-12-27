@@ -6021,3 +6021,7 @@ Status: proposed, not yet edited.
 ## 1431. Legendre symbol
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1432. Boltzmann constant
+- The infobox attributes the discovery and naming of the constant to one person, while the history section quotes Planck saying that Boltzmann himself never introduced it; the infobox should say that Planck introduced it (1900) and named it after Boltzmann.
+- Status: proposed, not yet edited.

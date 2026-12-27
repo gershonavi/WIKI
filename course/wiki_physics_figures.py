@@ -64378,6 +64378,29 @@ def _h3015():
     plt.tight_layout()
     save('H3015-1-legendre-symbol')
 
+@fig('H3016-1-boltzmann-constant')
+def _h3016():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = np.linspace(0, 2800, 600)
+    for n, M, col in [('xenon', 131.293, GREEN), ('nitrogen', 28.014, BLUE), ('helium', 4.0026, RED)]:
+        m = M * 1e-3 / NA; f = 4 * np.pi * (m / (2 * np.pi * kB * 300)) ** 1.5 * v ** 2 * np.exp(-m * v ** 2 / (2 * kB * 300))
+        r = np.sqrt(3 * kB * 300 / m); a.plot(v, f * 1e3, color=col, lw=2.2, label=f'{n}: rms {r:.0f} m/s'); a.axvline(r, color=col, ls=':', lw=1.2)
+    a.set_xlim(0, 2800); a.set_ylim(0, 4.8); a.set_xlabel('speed (m/s)'); a.set_ylabel('probability density (1000 s/m)'); a.set_title('Same mean energy, 300 K'); a.legend(fontsize=9)
+    b = ax[1]
+    E = np.linspace(0, .5, 100)
+    for T, col in [(300, BLUE), (600, GREEN), (1500, RED)]: b.semilogy(E, np.exp(-E * e / (kB * T)), color=col, lw=2.2, label=f'{T} K, kT = {kB*T/e:.3f} eV')
+    b.set_xlim(0, .5); b.set_ylim(1e-9, 2); b.set_xlabel('energy above the ground state (eV)'); b.set_ylabel('exp(-E / kT)'); b.set_title('Boltzmann factor'); b.legend(fontsize=9, loc='lower left')
+    d = ax[2]
+    k0 = 1.380649
+    pts = [('NIST 1988, sound in argon', 1.3806513, .0000025), ('CODATA 2014', 1.38064852, .00000079), ('CODATA 2017', 1.38064903, .00000051)]
+    for i, (n, val, s) in enumerate(pts):
+        d.errorbar((val / k0 - 1) * 1e6, 2 - i, xerr=s / k0 * 1e6, fmt='o', color=BLUE, capsize=5, lw=2); d.text(-1.4, 2.2 - i, n, fontsize=10)
+    d.axvline(0, color=RED, lw=2); d.text(.08, -.6, 'exact since 2019', color=RED, fontsize=10)
+    d.set_ylim(-.8, 2.7); d.set_yticks([]); d.set_xlim(-1.6, 4); d.set_xlabel('deviation (parts per million)'); d.set_title('Measured values')
+    plt.tight_layout()
+    save('H3016-1-boltzmann-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
