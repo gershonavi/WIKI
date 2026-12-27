@@ -5988,3 +5988,7 @@ Status: proposed, not yet edited.
 ## 1423. Dew point
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1424. Special unitary group
+- No errors found.
+- Status: proposed, not yet edited.

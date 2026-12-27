@@ -64201,6 +64201,29 @@ def _h2026():
     plt.tight_layout()
     save('H2026-1-dew-point')
 
+@fig('L1145-1-su3')
+def _l1145():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2))
+    def base(a, t, l): a.axhline(0, color='0.85', lw=0.8, zorder=0); a.axvline(0, color='0.85', lw=0.8, zorder=0); a.set_xlim(-l, l); a.set_ylim(-l * 1.35 if l > 1.6 else -l, l); a.set_xlabel('isospin component'); a.set_ylabel('hypercharge'); a.set_title(t)
+    a = ax[0]; base(a, 'Quarks (3) and antiquarks (3-bar)', 1.0); q = [(0.5, 1 / 3, 'u'), (-0.5, 1 / 3, 'd'), (0, -2 / 3, 's')]
+    a.plot([p[0] for p in q + q[:1]], [p[1] for p in q + q[:1]], color=BLUE, lw=1.3); a.plot([-p[0] for p in q + q[:1]], [-p[1] for p in q + q[:1]], color=RED, lw=1.3, ls='--')
+    for x, y, s in q:
+        a.plot(x, y, 'o', color=BLUE, ms=11); a.text(x + 0.07, y + 0.07, s, fontsize=13, color=BLUE); a.plot(-x, -y, 's', color=RED, ms=10); a.text(-x + 0.07, -y - 0.14, s + '-bar', fontsize=11, color=RED)
+    b = ax[1]; base(b, 'Octet (8): the light baryons', 1.6); o = [(-0.5, 1, 'n'), (0.5, 1, 'p'), (1, 0, 'Sigma+'), (0.5, -1, 'Xi0'), (-0.5, -1, 'Xi-'), (-1, 0, 'Sigma-')]
+    b.plot([p[0] for p in o + o[:1]], [p[1] for p in o + o[:1]], color='0.6', lw=1.2)
+    for x, y, s in o: b.plot(x, y, 'o', color=BLUE, ms=11); b.text(x, y + 0.13, s, ha='center', fontsize=10)
+    b.plot(0, 0, 'o', color=BLUE, ms=9); b.plot(0, 0, 'o', mfc='none', mec=BLUE, ms=17, mew=2); b.text(0, -0.32, 'Sigma0, Lambda', ha='center', fontsize=10)
+    for d, c, t in [((1, 0), GREEN, 'd to u'), ((0.5, 1), RED, 's to u'), ((-0.5, 1), '0.3', 's to d')]:
+        b.annotate('', (0.86 * d[0], 0.86 * d[1]), (0.12 * d[0], 0.12 * d[1]), arrowprops=dict(arrowstyle='-|>', color=c, lw=1.8)); b.plot([], [], color=c, label=t)
+    b.legend(fontsize=9, loc='upper left')
+    c = ax[2]; base(c, 'Decuplet (10): masses in MeV', 2.0)
+    for y, xs, nm, m in [(1, (-1.5, -0.5, 0.5, 1.5), 'Delta', 1232), (0, (-1, 0, 1), 'Sigma*', 1385), (-1, (-0.5, 0.5), 'Xi*', 1533), (-2, (0,), 'Omega-', 1672)]:
+        for x in xs: c.plot(x, y, 'o', color=RED if y == -2 else BLUE, ms=11)
+        c.text(0, y + 0.2, '%s  %d' % (nm, m), ha='center', fontsize=10)
+    c.plot([-1.5, 1.5, 0, -1.5], [1, 1, -2, 1], color='0.6', lw=1.2, zorder=0)
+    plt.tight_layout()
+    save('L1145-1-su3')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
