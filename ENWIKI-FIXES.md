@@ -5902,3 +5902,7 @@ Status: proposed, not yet edited.
 ## 1402. Intensity (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1403. Tensor field
+- No errors found.
+- Status: proposed, not yet edited.

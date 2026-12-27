@@ -63687,6 +63687,29 @@ def _h2020():
     plt.tight_layout()
     save('H2020-1-intensity-physics')
 
+@fig('L1142-1-tensorfield')
+def _l1142():
+    from matplotlib.patches import Ellipse
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for x in np.arange(-3, 3.1, 1):
+        for y in np.arange(-3, 3.1, 1):
+            r = np.hypot(x, y)
+            if r < 0.9: continue
+            k = 0.36 * min(1, (1.4 / r) ** 0.9); a.add_patch(Ellipse((x, y), 2 * (0.36 + k), 2 * (0.36 - 0.5 * k) * 0.8, angle=np.degrees(np.arctan2(y, x)), fc=BLUE, ec='k', alpha=0.55, lw=0.8))
+    a.plot(0, 0, 'o', color=RED, ms=16); a.set_xlim(-3.8, 3.8); a.set_ylim(-3.8, 3.8); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_title('Tidal field: an ellipse at every point\n(size not to scale)')
+    b = ax[1]; t = np.linspace(0, 2 * np.pi, 200); b.plot(np.cos(t), np.sin(t), color='0.7')
+    for q in np.arange(0, 2 * np.pi, np.pi / 4):
+        p = np.array([np.cos(q), np.sin(q)]); er = p; et = np.array([-np.sin(q), np.cos(q)]); b.annotate('', p + [0.5, 0], p, arrowprops=dict(arrowstyle='-|>', color='k', lw=2))
+        vr, vt = 0.5 * np.cos(q), -0.5 * np.sin(q)
+        if abs(vr) > 0.02: b.annotate('', p + vr * er, p, arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+        if abs(vt) > 0.02: b.annotate('', p + vt * et, p, arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    b.plot([], [], color='k', lw=2, label='the vector (constant)'); b.plot([], [], color=RED, label='radial part'); b.plot([], [], color=GREEN, label='angular part'); b.set_xlim(-1.6, 1.9); b.set_ylim(-1.45, 2.0); b.set_aspect('equal'); b.set_xticks([]); b.set_yticks([]); b.legend(fontsize=9, loc='upper center', ncol=1); b.set_title('A constant field has changing components')
+    c = ax[2]; v = np.linspace(-0.9, 0.9, 300); g = 1 / np.sqrt(1 - v ** 2); E = 3 * g; B = -3 * g * v
+    c.plot(v, E, color=BLUE, lw=2.2, label='E_y'); c.plot(v, B, color=RED, lw=2.2, label='B_z'); c.plot(v, E ** 2 - B ** 2, color='k', ls='--', lw=2, label='E^2 - B^2 = 9'); c.plot([0.6, 0.6], [3.75, -2.25], 'o', color='k'); c.text(0.62, 4.6, '3.75', fontsize=9, ha='right'); c.text(0.6, -3.6, '-2.25', fontsize=9, ha='right')
+    c.axhline(0, color='0.8', lw=0.8); c.set_xlabel('observer speed (units of c)'); c.set_ylabel('field components'); c.set_title('Components change, the invariant does not'); c.legend(fontsize=9, loc='lower left')
+    plt.tight_layout()
+    save('L1142-1-tensorfield')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
