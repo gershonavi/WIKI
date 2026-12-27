@@ -5493,3 +5493,7 @@ Status: proposed, not yet edited.
 ## 1307. Purity (quantum mechanics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1308. Thomas precession
+- No errors found.
+- Status: proposed, not yet edited.

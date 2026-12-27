@@ -60871,6 +60871,35 @@ def _l3425():
     plt.tight_layout()
     save('L3425-1-pure-state')
 
+@fig('L3426-1-thomas-precession')
+def _l3426():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    b = np.linspace(0, 0.999, 500); g = 1 / np.sqrt(1 - b ** 2)
+    a.plot(b, np.degrees(2 * np.arctan((g * b / (1 + g)) ** 2)), color=BLUE, lw=2, label='exact')
+    a.plot(b, np.degrees(b ** 2 / 2), color=RED, lw=1.5, ls='--', label='slow limit: beta^2 / 2')
+    a.plot(0.6, 12.68, 'o', color='k'); a.text(0.36, 16, '0.6 c: 12.7 deg', fontsize=9)
+    a.set_xlabel('speed of each boost v/c'); a.set_ylabel('rotation angle (deg)'); a.set_title('Two perpendicular boosts = boost + rotation'); a.legend(fontsize=8)
+    c = ax[1]
+    t = np.linspace(0, 2 * np.pi, 300); c.plot(np.cos(t), np.sin(t), color='0.6', lw=1.2)
+    for k in range(9):
+        p = 2 * np.pi * k / 8; an = np.pi / 2 - 0.25 * p
+        x, y = (1, 0) if k == 8 else (np.cos(p), np.sin(p))
+        col = GREEN if k == 0 else (RED if k == 8 else BLUE)
+        c.annotate('', xy=(x + 0.42 * np.cos(an), y + 0.42 * np.sin(an)), xytext=(x, y), arrowprops=dict(arrowstyle='->', color=col, lw=2))
+    c.annotate('', xy=(0.45 * np.cos(2.2), 0.45 * np.sin(2.2)), xytext=(0.45, 0), arrowprops=dict(arrowstyle='->', color='0.5', connectionstyle='arc3,rad=0.55'))
+    c.text(0, -0.05, 'orbit', fontsize=9, ha='center', color='0.4')
+    c.text(1.03, 0.47, 'start', color=GREEN, fontsize=9); c.text(1.22, -0.17, 'after one orbit', color=RED, fontsize=9)
+    c.set_aspect('equal'); c.set_xlim(-1.6, 2.1); c.set_ylim(-1.4, 1.7); c.set_xticks([]); c.set_yticks([])
+    c.set_title('Gyroscope axis at v = 0.6 c')
+    d = ax[2]
+    d.bar([0, 1, 2], [21.90, 10.95, 10.97], color=[RED, BLUE, GREEN], width=0.6)
+    for i, y in enumerate([21.90, 10.95, 10.97]): d.text(i, y + 0.4, '%.2f' % y, ha='center', fontsize=10)
+    d.set_xticks([0, 1, 2]); d.set_xticklabels(['without\nThomas', 'with\nThomas half', 'measured'])
+    d.set_ylabel('2p splitting in hydrogen (GHz)'); d.set_ylim(0, 25); d.set_title('The missing factor of two')
+    plt.tight_layout()
+    save('L3426-1-thomas-precession')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
