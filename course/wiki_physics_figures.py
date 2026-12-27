@@ -63103,6 +63103,23 @@ def _l2314():
     plt.tight_layout()
     save('L2314-1-abraham')
 
+@fig('L5428-1-pu239')
+def _l5428():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; n = ['fission fragments', 'prompt gamma rays', 'antineutrinos (lost)', 'prompt neutrons', 'beta particles', 'delayed gamma rays']; v = [175.8, 7.8, 7.1, 5.9, 5.3, 5.2]
+    y = np.arange(6)[::-1]; a.barh(y, v, color=[RED, ORANGE, GREY, BLUE, GREEN, GREEN], height=0.62); a.set_yticks(y); a.set_yticklabels(n)
+    for yy, vv in zip(y, v): a.text(vv+3, yy, f'{vv}', va='center', fontsize=10)
+    a.set_xlim(0, 205); a.set_xlabel('energy per fission (MeV)'); a.set_title('Where 207.1 MeV go')
+    a = ax[1]; t = np.linspace(0, 15, 600); l1 = np.log(2)/(23.45/1440); l2 = np.log(2)/2.356
+    U = np.exp(-l1*t); Np = l1/(l1-l2)*(np.exp(-l2*t)-np.exp(-l1*t)); a.plot(t, U, color=ORANGE, lw=2, label='uranium-239'); a.plot(t, Np, color=BLUE, lw=2.2, label='neptunium-239'); a.plot(t, 1-U-Np, color=RED, lw=2.4, label='plutonium-239')
+    a.plot(12, 1-Np[np.argmin(abs(t-12))], 'o', color=INK); a.text(12, 0.89, '97% after\n12 days', ha='center', va='top', fontsize=9); a.set_xlabel('days after neutron capture'); a.set_ylabel('fraction of nuclei'); a.legend(fontsize=9, loc='center right', bbox_to_anchor=(1, 0.45)); a.set_title('From uranium to plutonium')
+    a = ax[2]; x = np.arange(3); s = [6.53, 6.55, 4.81]; b = [6.0, 5.7, 6.3]
+    a.bar(x-0.18, s, width=0.34, color=BLUE, label='energy brought by the neutron'); a.bar(x+0.18, b, width=0.34, color=GREY, label='fission barrier (approx.)')
+    for i in range(3): a.text(x[i]-0.18, s[i]+0.08, f'{s[i]:.2f}', ha='center', fontsize=10); a.text(x[i]+0.18, b[i]+0.08, f'{b[i]:.1f}', ha='center', fontsize=10)
+    a.set_xticks(x); a.set_xticklabels(['plutonium-239', 'uranium-235', 'uranium-238']); a.set_ylim(0, 8.8); a.set_ylabel('MeV'); a.legend(fontsize=9, loc='upper right'); a.set_title('Slow neutrons split only two of them')
+    plt.tight_layout()
+    save('L5428-1-pu239')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
