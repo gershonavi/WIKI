@@ -59420,6 +59420,38 @@ def _l4416():
     plt.tight_layout()
     save('L4416-1-magnetic-domain')
 
+@fig('L5408-1-magnetic-anisotropy')
+def _l5408():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.radians(np.linspace(0, 180, 400))
+    a1 = np.sin(t)/np.sqrt(2); a3 = np.cos(t)
+    g = a1**4 + 2*a1**2*a3**2
+    a.plot(np.degrees(t), 48*g, color=BLUE, lw=2, label='Fe, K1 = +48 kJ/m3')
+    a.plot(np.degrees(t), -5*g, color=RED, lw=2, label='Ni, K1 = -5 kJ/m3')
+    for x, n in [(0, '[001]'), (54.74, '[111]'), (90, '[110]'), (180, '[00-1]')]:
+        a.axvline(x, color=GREY, ls=':', lw=1); a.text(x+1.5, 18.2, n, fontsize=9)
+    a.axhline(0, color=GREY, lw=0.8); a.set_ylim(-4, 23); a.set_xlim(0, 200)
+    a.set_xlabel('angle from [001] in the (1-10) plane (deg)'); a.set_ylabel('anisotropy energy (kJ/m3)')
+    a.set_title('Cubic anisotropy (K2 neglected)'); a.legend(fontsize=9, loc='upper right')
+    a = ax[1]
+    a.plot([-1.6, 1, 1, 1.6], [-1, -1, 1, 1], color=RED, lw=2.4, label='field along easy axis')
+    a.plot([1.6, -1, -1, -1.6], [1, 1, -1, -1], color=RED, lw=2.4)
+    a.plot([-1.6, -1, 1, 1.6], [-1, -1, 1, 1], color=BLUE, lw=2, label='field along hard axis')
+    a.set_xlabel('H / H_K'); a.set_ylabel('M / Ms along the field'); a.set_ylim(-1.25, 1.55)
+    a.legend(fontsize=9, loc='upper left'); a.set_title('Uniaxial single-domain grain')
+    a = ax[2]
+    d = np.linspace(2, 12, 300); V = np.pi/6*(d*1e-9)**3; kT = kB*300
+    for K, n, col in [(4.9e6, 'Nd2Fe14B, K = 4.9 MJ/m3', GREEN), (4.5e5, 'Co, K = 0.45 MJ/m3', BLUE)]:
+        a.plot(d, -9 + K*V/kT/np.log(10), color=col, lw=2, label=n)
+    a.axhline(2, color=INK, ls='--', lw=1); a.text(9.2, 2.4, '100 s', fontsize=9)
+    a.axhline(np.log10(3.156e8), color=GREY, ls='--', lw=1); a.text(9.2, 8.9, '10 years', fontsize=9)
+    a.plot(7.64, 2, 'o', color=ORANGE); a.text(7.8, 0.6, '7.6 nm', fontsize=9, color=ORANGE)
+    a.set_ylim(-9, 18); a.set_xlabel('grain diameter (nm)'); a.set_ylabel('log10 of switching time (s)')
+    a.set_title('Thermal stability at 300 K'); a.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('L5408-1-magnetic-anisotropy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5303,3 +5303,7 @@ Status: proposed, not yet edited.
 - Closure domains are said to reduce the magnetostatic energy "to zero"; this holds only in the idealised picture, and the magnetoelastic cost of the closure domains is not mentioned there.
 - The number of atomic moments per domain ("typically 10^12–10^18") is tagged citation needed.
 - Status: proposed, not yet edited.
+
+## 1265. Magnetic anisotropy
+- The last sentence of the introductory paragraph of the single-domain ferromagnet section ("Anti particle reactions can cause essential electron positron relationships to break down ...") is about antimatter, has no citation and has nothing to do with magnetic anisotropy; it should be removed.
+- Status: proposed, not yet edited.
