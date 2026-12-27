@@ -1267,3 +1267,4 @@ import WikiPhysics.BeerLambertLaw
 import WikiPhysics.BlochEquations
 import WikiPhysics.ExteriorAlgebra
 import WikiPhysics.QuantumTriviality
+import WikiPhysics.AcousticMetamaterial
