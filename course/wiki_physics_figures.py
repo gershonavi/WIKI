@@ -64910,6 +64910,22 @@ def _l5431():
     plt.tight_layout()
     save('L5431-1-weyl-spinor')
 
+@fig('L5432-1-solar-mass')
+def _l5432():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; n = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']; A = np.array([0.3871, 0.7233, 1, 1.5237, 5.2034, 9.537, 19.19, 30.07]); T = np.array([0.2408, 0.6152, 1, 1.8809, 11.862, 29.457, 84.02, 164.8])
+    x = np.logspace(-1.8, 5, 50); a.loglog(x, x, color=RED, lw=1.8); a.loglog(A**3, T**2, 'o', color=BLUE, ms=7)
+    for i in range(8): a.text(A[i]**3*1.8, T[i]**2*0.55, n[i], fontsize=9)
+    a.set_xlim(1e-2, 1e6); a.set_xlabel('distance cubed (AU^3)'); a.set_ylabel('period squared (years^2)'); a.set_title('One Sun, one line')
+    a = ax[1]; v = [28700, 227512, 169282, 332946]; a.bar(range(4), v, color=[GREY, GREY, GREY, BLUE], width=0.55); a.set_xticks(range(4)); a.set_xticklabels(['Newton\n1687', 'Newton\n1713', 'Newton\n1726', 'modern'])
+    for i, s in enumerate(['28,700', '227,512', '169,282', '332,946']): a.text(i, [48000, 12000, 12000, 340000][i], s, ha='center', fontsize=10, color='white' if i in (1, 2) else INK)
+    for i, y in [(0, 28303), (1, 226430), (2, 195600)]: a.plot(i, y, 'D', color=ORANGE, ms=8, label='recomputed from his solar parallax' if i == 0 else None)
+    a.set_ylim(0, 400000); a.legend(fontsize=9, loc='upper left'); a.set_ylabel('mass of the Sun / mass of the Earth'); a.set_title('A cubed distance error')
+    a = ax[2]; n = ['Earth', 'Jupiter', 'lightest star', 'white dwarf limit', 'GW150914, heavier', 'Sagittarius A*', 'M87*', 'Milky Way']; v = [3.0e-6, 9.55e-4, 0.08, 1.4, 36, 4.3e6, 6.5e9, 1e12]
+    y = np.arange(8)[::-1]; a.semilogx(v, y, 'o', color=INK, ms=8); a.hlines(y, 1e-7, v, color=GREY, lw=1); a.set_yticks(y); a.set_yticklabels(n); a.axvline(1, color=ORANGE, lw=1.8, ls='--'); a.text(1.5, 7.2, 'the Sun', color=ORANGE, fontsize=10); a.set_xlim(1e-7, 1e14); a.set_ylim(-0.6, 7.7); a.set_xlabel('mass (solar masses)'); a.set_title('The unit in use')
+    plt.tight_layout()
+    save('L5432-1-solar-mass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

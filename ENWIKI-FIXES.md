@@ -6118,3 +6118,9 @@ Status: proposed, not yet edited.
 ## 1454. Weyl equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1455. Solar mass
+- The "current total loss" of (2–3) × 10⁻¹⁴ M☉ per year is only the solar-wind part. Radiation alone (L/c² = 4.26 × 10⁹ kg/s) removes 0.68 × 10⁻¹³ M☉ per year, a value the article itself quotes, so the total is about 9 × 10⁻¹⁴ M☉ per year.
+- The mass-loss rate of (7–9) × 10⁻¹⁴ M☉ per year given for the tip of the red-giant branch cannot be right: it is no larger than today's total rate, while Schröder and Smith (2008) have the Sun losing about a third of its mass on that branch, which needs rates of order 10⁻⁷ M☉ per year near the tip.
+- The "best estimate" 1.988475(92) × 10³⁰ kg rests on an older value of G; with GM☉ and CODATA 2018/2022 G = 6.67430(15) × 10⁻¹¹ the mass is 1.98841(4) × 10³⁰ kg.
+- Status: proposed, not yet edited.
