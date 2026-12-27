@@ -55701,6 +55701,35 @@ def _l2200():
     plt.tight_layout()
     save('L2200-1-eht-shadow')
 
+@fig('L1101-1-compressibility')
+def _l1101():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    items = [('air, isothermal (1 atm)', 1 / 101325.), ('air, adiabatic (1 atm)', 1 / (1.4 * 101325.)),
+             ('CO2 near critical (Tr=1.01, vdW)', 1 / (6 * 0.01) / 7.38e6), ('water, 25 C', 4.6e-10),
+             ('glycerine', 2.1e-10), ('mercury', 3.7e-11), ('steel', 6e-12), ('diamond', 2.3e-12)]
+    y = np.arange(len(items))[::-1]
+    a.barh(y, [v for _, v in items], color=[BLUE, BLUE, RED, GREEN, GREEN, GREEN, 'gray', 'gray'])
+    a.set_xscale('log'); a.set_yticks(y); a.set_yticklabels([n for n, _ in items], fontsize=8.5)
+    a.set_xlabel('compressibility (1/Pa)'); a.set_title('Compressibility spans about seven orders of magnitude')
+    b = ax[1]
+    V = np.linspace(0.45, 5, 600)
+    for T, col in [(0.9, BLUE), (1.0, 'k'), (1.1, GREEN), (1.3, RED)]:
+        p = 8 * T / (3 * V - 1) - 3 / V ** 2
+        b.plot(V, p, color=col, lw=1.8, label='T/Tc = %.1f' % T)
+    b.plot(1, 1, 'ko'); b.annotate('critical point: dp/dV = 0', (1, 1), textcoords='offset points', xytext=(10, 12), fontsize=8)
+    b.set_ylim(0, 2.5); b.set_xlim(0.4, 5); b.set_xlabel('V / Vc'); b.set_ylabel('p / pc')
+    b.set_title('van der Waals isotherms (reduced units)'); b.legend(fontsize=8)
+    c = ax[2]
+    t = np.logspace(-3, 0, 100)
+    c.loglog(t, 1 / (6 * t), color=RED, lw=2, label='vdW, critical isochore: kappa_T pc = 1/(6(Tr - 1))')
+    c.loglog(t, 0.08 * t ** -1.24, color=BLUE, lw=1.5, ls='--', label='real fluids: exponent about 1.24 (shape only)')
+    c.plot(0.01, 1 / 0.06, 'ko'); c.annotate('Tr = 1.01: 16.7', (0.01, 16.7), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    c.set_xlabel('Tr - 1 = (T - Tc)/Tc'); c.set_ylabel('kappa_T x pc')
+    c.set_title('Compressibility diverges at the critical point'); c.legend(fontsize=7.5)
+    plt.tight_layout()
+    save('L1101-1-compressibility')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

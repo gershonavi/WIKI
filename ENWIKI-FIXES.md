@@ -4943,3 +4943,8 @@ Status: proposed, not yet edited.
 ## 1191. Event Horizon Telescope
 - Section "Technical specifications" (or equivalent): "Since 2018 the EHT has been capable of imaging at a wavelength of 870 μm (345 GHz)" overstates the result; the 2018 and 2021 pilot observations at 345 GHz yielded first fringe detections (published 2024), not images. Suggest "has carried out observations" in place of "has been capable of imaging".
 - Status: proposed, not yet edited.
+
+## 1192. Compressibility
+- The table of values is headed "vertical, drained compressibilities", a heading that fits soils and rocks, but it also lists liquids such as water, mercury, alcohol and glycerine, for which "drained" has no meaning.
+- The hypersonic-flow passage speaks of "an initial 30 gram moles of air", which is confusing; it presumably means about 30 grams (roughly one mole) of air.
+- Status: proposed, not yet edited.
