@@ -1208,3 +1208,4 @@ import WikiPhysics.ExponentialMapLie
 import WikiPhysics.Instanton
 import WikiPhysics.WignerTheorem
 import WikiPhysics.NumberDensity
+import WikiPhysics.EntropyInformation
