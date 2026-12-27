@@ -63710,6 +63710,26 @@ def _l1142():
     plt.tight_layout()
     save('L1142-1-tensorfield')
 
+@fig('H1011-1-crystallography')
+def _h1011():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-.5, .5, 1000); at = [(0, 16), (.2, 6), (-.2, 6)]; B = .0006
+    F = lambda h: sum(f * np.cos(2 * np.pi * h * p) for p, f in at) * np.exp(-B * h * h * 8)
+    a = ax[0]
+    for n, col in ((3, GREY), (6, ORANGE), (15, BLUE)):
+        r = F(0) + 2 * sum(F(h) * np.cos(2 * np.pi * h * x) for h in range(1, n + 1)); a.plot(x, r / 10, color=col, lw=2.4, label=f'reflections up to h = {n}')
+    for p, f in at: a.axvline(p, color='k', ls=':', lw=.8)
+    a.text(.01, 36, 'S'); a.text(.205, 19, 'C'); a.text(-.24, 19, 'C'); a.set_xlabel('position in the cell'); a.set_ylabel('electron density (electrons per angstrom)'); a.legend(fontsize=8.5, loc='upper left'); a.set_ylim(-9, 50); a.set_title('More reflections, finer detail')
+    b = ax[1]; at2 = [(.2, 6), (-.2, 6)]; F2 = lambda h: 12 * np.cos(2 * np.pi * .2 * h) * np.exp(-B * h * h * 8)
+    rng = np.random.default_rng(5); sg = rng.choice([-1, 1], 16)
+    b.plot(x, (12 + 2 * sum(F2(h) * np.cos(2 * np.pi * h * x) for h in range(1, 16))) / 10, color=BLUE, lw=2.4, label='correct signs: two atoms'); b.plot(x, (12 + 2 * sum(abs(F2(h)) * sg[h] * np.cos(2 * np.pi * h * x) for h in range(1, 16))) / 10, color=RED, lw=1.6, label='same intensities, random signs')
+    b.set_xlabel('position in the cell'); b.set_ylabel('electron density (electrons per angstrom)'); b.legend(fontsize=9, loc='upper center'); b.set_ylim(-12, 30); b.set_title('The phase problem')
+    c_ = ax[2]; P = F(0) ** 2 + 2 * sum(F(h) ** 2 * np.cos(2 * np.pi * h * x) for h in range(1, 16)); c_.plot(x, P / 1e3, color=GREEN, lw=2.4)
+    for u, s in ((0, 'origin: 328'), (.2, 'S-C: 192'), (.4, 'C-C: 36')): c_.text(u, np.interp(u, x, P / 1e3) + .15, s, ha='center')
+    c_.set_xlabel('distance between atoms (fraction of the cell)'); c_.set_ylabel('Patterson function (arbitrary units)'); c_.set_title('Patterson map: no phases needed')
+    plt.tight_layout()
+    save('H1011-1-crystallography')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
