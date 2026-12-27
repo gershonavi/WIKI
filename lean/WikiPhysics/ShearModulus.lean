@@ -68,8 +68,9 @@ theorem poisson_from_KG (E ν : ℝ) (hE : E ≠ 0) (h1 : 1 - 2 * ν ≠ 0) (h2 
   have hN : 3 * (E / (3 * (1 - 2 * ν))) - 2 * (E / (2 * (1 + ν))) =
       3 * E * ν / ((1 - 2 * ν) * (1 + ν)) := by
     first | (field_simp; ring) | field_simp
-  rw [hD, hN]
-  first | (field_simp; ring) | field_simp
+  rw [hD, hN, div_div_div_cancel_right₀ hX]
+  have h3E : 3 * E ≠ 0 := mul_ne_zero (by norm_num) hE
+  rw [mul_comm (3 * E) ν, mul_div_assoc, div_self h3E, mul_one]
 
 theorem wave_equation_slab (ρ G k ω z t : ℝ) (hρ : ρ ≠ 0) (hdisp : ω ^ 2 = G / ρ * k ^ 2) :
     ρ * (-(ω ^ 2) * Real.sin (k * z - ω * t)) = G * (-(k ^ 2) * Real.sin (k * z - ω * t)) := by
