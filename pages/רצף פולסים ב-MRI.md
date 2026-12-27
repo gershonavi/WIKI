@@ -65,40 +65,40 @@ S=\mathrm{PD}\,\bigl(1-e^{-\mathrm{TR}/T_1}\bigr)\,e^{-\mathrm{TE}/T_2}.
 <tr class="odd">
 <td style="background: silver"><p><strong>גבוה</strong></p></td>
 <td><ul>
-<li><a href="שומן" title="wikilink">שומן</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%A9%D7%95%D7%9E%D7%9F">שומן</a></li>
 <li>דימום תת-חריף</li>
-<li><a href="מלנין" title="wikilink">מלנין</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%9E%D7%9C%D7%A0%D7%99%D7%9F">מלנין</a></li>
 <li>נוזל עשיר בחלבון</li>
 <li>דם שזורם לאט</li>
-<li>חומרים <a href="פרמגנטיות" title="wikilink">פרמגנטיים</a>, כמו <a href="גדוליניום" title="wikilink">גדוליניום</a>, <a href="מנגן" title="wikilink">מנגן</a>, <a href="נחושת" title="wikilink">נחושת</a></li>
+<li>חומרים <a href="https://he.wikipedia.org/wiki/%D7%A4%D7%90%D7%A8%D7%90%D7%9E%D7%92%D7%A0%D7%98%D7%99%D7%95%D7%AA">פרמגנטיים</a>, כמו <a href="https://he.wikipedia.org/wiki/%D7%92%D7%93%D7%95%D7%9C%D7%99%D7%A0%D7%99%D7%95%D7%9D">גדוליניום</a>, <a href="https://he.wikipedia.org/wiki/%D7%9E%D7%A0%D7%92%D7%9F">מנגן</a>, <a href="https://he.wikipedia.org/wiki/%D7%A0%D7%97%D7%95%D7%A9%D7%AA">נחושת</a></li>
 <li>נמק פסאודו-שכבתי של הקליפה</li>
 </ul></td>
 <td><ul>
-<li>תכולת מים מוגברת, כמו ב<a href="בצקת" title="wikilink">בצקת</a>, <a href="גידול" title="wikilink">גידול</a>, <a href="אוטם" title="wikilink">אוטם</a>, <a href="דלקת" title="wikilink">דלקת</a> ו<a href="זיהום" title="wikilink">זיהום</a></li>
-<li><a href="מתהמוגלובין" title="wikilink">מתהמוגלובין</a> מחוץ לתאים, בדימום תת-חריף</li>
+<li>תכולת מים מוגברת, כמו ב<a href="https://he.wikipedia.org/wiki/%D7%91%D7%A6%D7%A7%D7%AA">בצקת</a>, <a href="https://he.wikipedia.org/wiki/%D7%92%D7%99%D7%93%D7%95%D7%9C">גידול</a>, <a href="https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%98%D7%9D">אוטם</a>, <a href="https://he.wikipedia.org/wiki/%D7%93%D7%9C%D7%A7%D7%AA">דלקת</a> ו<a href="https://he.wikipedia.org/wiki/%D7%96%D7%99%D7%94%D7%95%D7%9D">זיהום</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%9E%D7%AA%D7%94%D7%9E%D7%95%D7%92%D7%9C%D7%95%D7%91%D7%99%D7%9F">מתהמוגלובין</a> מחוץ לתאים, בדימום תת-חריף</li>
 </ul></td>
 </tr>
 <tr class="even">
 <td style="background: grey"><p><strong>בינוני</strong></p></td>
-<td><p><a href="חומר_אפור" title="wikilink">חומר אפור</a> כהה מ<a href="חומר_לבן" title="wikilink">חומר לבן</a></p></td>
-<td><p><a href="חומר_לבן" title="wikilink">חומר לבן</a> כהה מ<a href="חומר_אפור" title="wikilink">חומר אפור</a></p></td>
+<td><p><a href="https://he.wikipedia.org/wiki/%D7%97%D7%95%D7%9E%D7%A8_%D7%90%D7%A4%D7%95%D7%A8">חומר אפור</a> כהה מ<a href="https://he.wikipedia.org/wiki/%D7%97%D7%95%D7%9E%D7%A8_%D7%9C%D7%91%D7%9F">חומר לבן</a></p></td>
+<td><p><a href="https://he.wikipedia.org/wiki/%D7%97%D7%95%D7%9E%D7%A8_%D7%9C%D7%91%D7%9F">חומר לבן</a> כהה מ<a href="https://he.wikipedia.org/wiki/%D7%97%D7%95%D7%9E%D7%A8_%D7%90%D7%A4%D7%95%D7%A8">חומר אפור</a></p></td>
 </tr>
 <tr class="odd">
 <td style="background: black; color: white;"><p><strong>נמוך</strong></p></td>
 <td><ul>
 <li>עצם</li>
 <li>שתן</li>
-<li><a href="נוזל_שדרה-מוחי" title="wikilink">נוזל שדרה-מוחי</a> (CSF)</li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%A0%D7%95%D7%96%D7%9C_%D7%A9%D7%93%D7%A8%D7%94-%D7%9E%D7%95%D7%97%D7%99">נוזל שדרה-מוחי</a> (CSF)</li>
 <li>אוויר</li>
 <li>תכולת מים מוגברת, כמו בבצקת, גידול, אוטם, דלקת, זיהום, ודימום היפר-חריף או כרוני</li>
-<li>צפיפות פרוטונים נמוכה, כמו ב<a href="הסתיידות" title="wikilink">הסתיידות</a></li>
+<li>צפיפות פרוטונים נמוכה, כמו ב<a href="https://he.wikipedia.org/wiki/%D7%94%D7%A1%D7%AA%D7%99%D7%99%D7%93%D7%95%D7%AA">הסתיידות</a></li>
 </ul></td>
 <td><ul>
-<li><a href="עצם" title="wikilink">עצם</a></li>
-<li><a href="אוויר" title="wikilink">אוויר</a></li>
-<li><a href="שומן" title="wikilink">שומן</a> (ברצפי הד ספין קלאסיים; ברצפי הד ספין מהירים שומן נשאר בהיר יחסית)</li>
-<li>צפיפות פרוטונים נמוכה, כמו בהסתיידות ו<a href="פיברוזיס" title="wikilink">פיברוזיס</a></li>
-<li>חומר <a href="פרמגנטיות" title="wikilink">פרמגנטי</a>, כמו <a href="דאוקסיהמוגלובין" title="wikilink">דאוקסיהמוגלובין</a>, מתהמוגלובין תוך-תאי, <a href="ברזל" title="wikilink">ברזל</a>, <a href="פריטין" title="wikilink">פריטין</a>, <a href="המוסידרין" title="wikilink">המוסידרין</a>, <a href="מלנין" title="wikilink">מלנין</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%A2%D7%A6%D7%9D">עצם</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%95%D7%99%D7%A8">אוויר</a></li>
+<li><a href="https://he.wikipedia.org/wiki/%D7%A9%D7%95%D7%9E%D7%9F">שומן</a> (ברצפי הד ספין קלאסיים; ברצפי הד ספין מהירים שומן נשאר בהיר יחסית)</li>
+<li>צפיפות פרוטונים נמוכה, כמו בהסתיידות ו<a href="https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%91%D7%A8%D7%95%D7%96%D7%99%D7%A1">פיברוזיס</a></li>
+<li>חומר <a href="https://he.wikipedia.org/wiki/%D7%A4%D7%90%D7%A8%D7%90%D7%9E%D7%92%D7%A0%D7%98%D7%99%D7%95%D7%AA">פרמגנטי</a>, כמו <a href="https://he.wikipedia.org/wiki/%D7%93%D7%90%D7%95%D7%A7%D7%A1%D7%99%D7%94%D7%9E%D7%95%D7%92%D7%9C%D7%95%D7%91%D7%99%D7%9F">דאוקסיהמוגלובין</a>, מתהמוגלובין תוך-תאי, <a href="https://he.wikipedia.org/wiki/%D7%91%D7%A8%D7%96%D7%9C">ברזל</a>, <a href="https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%99%D7%98%D7%99%D7%9F">פריטין</a>, <a href="https://he.wikipedia.org/wiki/%D7%94%D7%9E%D7%95%D7%A1%D7%99%D7%93%D7%A8%D7%99%D7%9F">המוסידרין</a>, <a href="https://he.wikipedia.org/wiki/%D7%9E%D7%9C%D7%A0%D7%99%D7%9F">מלנין</a></li>
 <li>נוזל עשיר בחלבון</li>
 </ul></td>
 </tr>
