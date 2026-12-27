@@ -1433,3 +1433,4 @@ import WikiPhysics.SoundIntensity
 import WikiPhysics.CyclotronResonance
 import WikiPhysics.ThermodynamicWork
 import WikiPhysics.ExcitedStateBasics
+import WikiPhysics.PhysicalQuantityBasics
