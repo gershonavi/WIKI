@@ -15,6 +15,10 @@ import Mathlib
 * `irrational_line`: 5√2 and 12√2 are within 0.072 and 0.030 of integers.
 
 No experimental axiom: this is pure mathematics. The theorems of Whitney and Nash are quoted, not proved.
+* `cayley`: g ↦ (x ↦ gx) is injective, so every group embeds in a permutation group.
+* `biquadratic`: √2 + √3 is a root of x⁴ − 10x² + 1 (for any a² = 2, b² = 3, so for all four embeddings).
+* `K5_not_planar`: Euler's formula with 3F ≤ 2E is impossible for V = 5, E = 10; `circle_not_in_line`: the zero of f(θ) − f(θ+π).
+* `frechet_ring_road`: the four towns embed without distortion in the maximum metric.
 -/
 
 namespace WikiPhysics.EmbeddingExamples
@@ -69,5 +73,40 @@ theorem irrational_line :
   have s2 : Real.sqrt 2 < 1.4143 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   constructor <;> rw [abs_lt] <;> constructor <;> linarith
+
+theorem cayley {G : Type*} [Group G] : Function.Injective (fun g : G => Equiv.mulLeft g) := by
+  intro g h e
+  have := congrArg (fun p : Equiv.Perm G => p 1) e
+  simpa using this
+
+theorem biquadratic (a b : ℝ) (ha : a ^ 2 = 2) (hb : b ^ 2 = 3) : (a + b) ^ 4 - 10 * (a + b) ^ 2 + 1 = 0 := by
+  have hs : (a + b) ^ 2 = 5 + 2 * a * b := by linear_combination ha + hb
+  have hp : (a * b) ^ 2 = 6 := by rw [mul_pow, ha, hb]; norm_num
+  linear_combination ((a + b) ^ 2 + 5 + 2 * a * b - 10) * hs + 4 * hp
+
+theorem K5_not_planar (F : ℤ) (h1 : 5 - 10 + F = 2) (h2 : 3 * F ≤ 2 * 10) : False := by omega
+
+theorem circle_not_in_line (f : ℝ → ℝ) (hf : Continuous f) (hper : ∀ t, f (t + 2 * Real.pi) = f t) :
+    ∃ t, f t = f (t + Real.pi) := by
+  have hg : Continuous (fun t => f t - f (t + Real.pi)) := by fun_prop
+  have hanti : f Real.pi - f (Real.pi + Real.pi) = -(f 0 - f (0 + Real.pi)) := by
+    have h := hper 0
+    rw [zero_add] at h
+    rw [zero_add, ← two_mul, h]; ring
+  have hz : (0 : ℝ) ∈ Set.uIcc (f 0 - f (0 + Real.pi)) (f Real.pi - f (Real.pi + Real.pi)) := by
+    rw [hanti, Set.mem_uIcc]
+    rcases le_total 0 (f 0 - f (0 + Real.pi)) with h | h
+    · right; constructor <;> linarith
+    · left; constructor <;> linarith
+  obtain ⟨t, -, ht⟩ := intermediate_value_uIcc (a := 0) (b := Real.pi) hg.continuousOn hz
+  exact ⟨t, sub_eq_zero.mp ht⟩
+
+def supDist (x y : List ℤ) : ℤ := ((List.zipWith (fun a b => |a - b|) x y).foldl max 0)
+
+theorem frechet_ring_road :
+    supDist [0, 1, 2, 1] [1, 0, 1, 2] = 1 ∧ supDist [1, 0, 1, 2] [2, 1, 0, 1] = 1 ∧
+      supDist [2, 1, 0, 1] [1, 2, 1, 0] = 1 ∧ supDist [1, 2, 1, 0] [0, 1, 2, 1] = 1 ∧
+      supDist [0, 1, 2, 1] [2, 1, 0, 1] = 2 ∧ supDist [1, 0, 1, 2] [1, 2, 1, 0] = 2 := by decide
+
 
 end WikiPhysics.EmbeddingExamples
