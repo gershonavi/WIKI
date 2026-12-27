@@ -58780,6 +58780,49 @@ def _l3411():
     plt.tight_layout()
     save('L3411-1-em-wave-equation')
 
+@fig('L3412-1-particle-data-group')
+def _l3412():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    yrs = [1964, 1974, 1984, 2016, 2020]
+    pages = [27, 200, 300, 1808, 2000]
+    a.semilogy(yrs, pages, 'o-', color=BLUE, lw=2)
+    labs = ['1964: 27 pp. (RMP)', '1974: 200 pp.', '1984: ~300 pp.', '2016: 1808 pp. (online)', '2020: ~2000 pp.']
+    offs = [(5, -12), (5, -12), (5, 6), (-120, 8), (-95, -16)]
+    for y, p, l, o in zip(yrs, pages, labs, offs):
+        a.annotate(l, (y, p), xytext=o, textcoords='offset points', fontsize=8)
+    a.set_xlabel('year'); a.set_ylabel('pages of the Review (log scale)')
+    a.set_xlim(1955, 2025); a.set_ylim(10, 5000)
+    a.set_title('Growth of the Review of Particle Physics')
+    b = ax[1]
+    eds = ['2016 edition', '2020 edition']
+    old = [35436, 41371]; new = [3062, 3324]
+    b.bar(eds, old, color=BLUE, label='carried over from earlier editions')
+    b.bar(eds, new, bottom=old, color=RED, label='new in this edition')
+    for i in range(2):
+        b.text(i, old[i] + new[i] + 600, '%d' % (old[i] + new[i]), ha='center', fontsize=10)
+    b.set_ylabel('measurements in the Particle Listings'); b.set_ylim(0, 52000)
+    b.set_title('Measurements compiled'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    xs = np.array([10.0, 11.0, 12.5]); ss = np.array([0.5, 0.5, 1.0])
+    xx = np.linspace(8, 15, 600)
+    tot = np.zeros_like(xx)
+    for xi, si, col in zip(xs, ss, [GREEN, GREEN, GREEN]):
+        g = (1 / si) * np.exp(-0.5 * ((xx - xi) / si) ** 2) / (np.sqrt(2 * np.pi) * si)
+        tot += g
+        c.plot(xx, g, color=col, lw=1, ls='--')
+    c.plot(xx, tot, color='k', lw=1.8, label='ideogram (sum of Gaussians, area ~ 1/error)')
+    m = 96.5 / 9
+    c.axvline(m, color=RED, lw=1.5, label='weighted mean 10.72')
+    c.axvspan(m - 1 / 3, m + 1 / 3, color=RED, alpha=0.25, label='unscaled error 0.33')
+    c.axvspan(m - 5 / 9, m + 5 / 9, color=RED, alpha=0.10, label='scaled error S x 0.33 = 0.56 (S = 1.67)')
+    c.errorbar(xs, [1.9, 2.1, 2.3], xerr=ss, fmt='o', color=BLUE, capsize=3, label='three measurements')
+    c.set_xlabel('measured quantity (arbitrary units)'); c.set_yticks([])
+    c.set_ylim(0, 4.4); c.legend(fontsize=7, loc='upper right')
+    c.set_title('PDG averaging: chi2/(N-1) = 2.78, result 10.7 +/- 0.6')
+    plt.tight_layout()
+    save('L3412-1-particle-data-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
