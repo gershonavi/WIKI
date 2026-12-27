@@ -4972,3 +4972,7 @@ Status: proposed, not yet edited.
 - Quartz is first described correctly as SiO4 tetrahedra linked by shared vertices (corners), but a later sentence says that "2 out of 4 of each the edges" are shared; in quartz the tetrahedra share corners, not edges.
 - The text switches between the notations (hkℓ) and (ℓmn) for the same Miller indices.
 - Status: proposed, not yet edited.
+
+## 1198. Microcanonical ensemble
+- No errors found.
+- Status: proposed, not yet edited.

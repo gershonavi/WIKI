@@ -56033,6 +56033,49 @@ def _l1102():
     plt.tight_layout()
     save('L1102-1-crystal-lattice')
 
+@fig('L2202-1-microcanonical')
+def _l2202():
+    from math import comb, lgamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: two Einstein solids in thermal contact
+    a = ax[0]
+    NA_, NB, q = 300, 200, 100
+    qa = np.arange(q + 1)
+    lw = np.array([lgamma(x + NA_) - lgamma(x + 1) - lgamma(NA_) + lgamma(q - x + NB) - lgamma(q - x + 1) - lgamma(NB) for x in qa])
+    w = np.exp(lw - lw.max()); p = w / w.sum()
+    a.bar(qa, p, color=BLUE, width=0.9, label='N_A = 300, N_B = 200, q = 100')
+    a.axvline(60, color=RED, ls='--', lw=1.5, label='peak at q_A = 60 (equal T)')
+    a.set_xlabel('energy quanta in solid A, q_A'); a.set_ylabel('probability of the macrostate')
+    a.set_title('Thermal contact: Omega_A * Omega_B is sharply peaked'); a.legend(fontsize=8)
+    # panel 2: two-level system, Boltzmann (surface) vs Gibbs (volume) entropy
+    a = ax[1]
+    N = 1000
+    n = np.arange(N + 1)
+    SB = np.array([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) for k in n]) / N
+    cum = np.cumsum(np.exp([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) - 600 for k in n]))
+    SG = (np.log(cum) + 600) / N
+    a.plot(n / N, SB, color=BLUE, lw=2, label='Boltzmann: ln Omega(E) / N')
+    a.plot(n / N, SG, color=RED, lw=2, ls='--', label='Gibbs (volume): ln Phi(E) / N')
+    a.axvline(0.5, color='gray', ls=':', lw=1)
+    a.text(0.53, 0.15, 'dS/dE < 0:\nnegative T\n(Boltzmann)', fontsize=9)
+    a.text(0.08, 0.6, 'T > 0', fontsize=10)
+    a.set_xlabel('fraction of excited spins n/N  (E = n eps)'); a.set_ylabel('entropy per spin (units of k_B)')
+    a.set_title('Two-level system, N = 1000'); a.legend(fontsize=8, loc='lower center')
+    # panel 3: ideal gas, Sackur-Tetrode vs measured standard entropies
+    a = ax[2]
+    k = 1.380649e-23; h = 6.62607015e-34; R = k * 6.02214076e23
+    T = np.linspace(50, 600, 300); P = 1e5
+    for mass, lab, c, meas in [(6.6465e-27, 'He', GREEN, 126.15), (3.3509e-26, 'Ne', BLUE, 146.33), (6.6335e-26, 'Ar', RED, 154.85)]:
+        X = (k * T / P) ** 2 * (2 * np.pi * mass * k * T) ** 3 / h ** 6
+        S = R * (0.5 * np.log(X) + 2.5)
+        a.plot(T, S, color=c, lw=2, label='Sackur-Tetrode, ' + lab)
+        a.plot([298.15], [meas], 'o', color=c, ms=8, mec='k')
+    a.plot([], [], 'o', color='w', mec='k', label='standard entropy, 298.15 K, 1 bar')
+    a.set_xlabel('temperature (K)'); a.set_ylabel('molar entropy S (J / (mol K))')
+    a.set_title('Microcanonical ideal gas vs calorimetry'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L2202-1-microcanonical')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
