@@ -63271,6 +63271,26 @@ def _h3008():
     plt.tight_layout()
     save('H3008-1-photonic-crystal')
 
+@fig('L1140-1-wetbulb')
+def _l1140():
+    from scipy.optimize import brentq
+    es = lambda t: 610.94 * np.exp(17.625 * t / (t + 243.04)); g = 66.7
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; T = 30; e = 0.4 * es(30); t = np.linspace(12, 30, 200); w = brentq(lambda u: es(u) - e - g * (T - u), 0, 30)
+    a.plot(t, T - t, color=RED, lw=2.3, label='heat arriving from the air'); a.plot(t, (es(t) - e) / g, color=BLUE, lw=2.3, label='heat taken by evaporation'); a.plot(w, T - w, 'ko', ms=7)
+    a.annotate('wet bulb: %.1f C' % w, (w, T - w), (22, 11.5), fontsize=10, arrowprops=dict(arrowstyle='-', color='0.5')); a.axhline(0, color='0.7', lw=0.8); a.plot(14.93, 0, 's', color=BLUE); a.text(15.2, -2.2, 'dew point 14.9', fontsize=9)
+    a.set_ylim(-5, 25); a.set_xlabel('bulb temperature (C)'); a.set_ylabel('heat flow / h (degrees)'); a.set_title('Air at 30 C, 40% humidity'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]; TT, RH = np.meshgrid(np.linspace(15, 50, 90), np.linspace(2, 100, 80)); W = TT * 0; lo = np.full(TT.shape, -20.0); hi = TT.copy()
+    for _ in range(45): m = (lo + hi) / 2; s = es(m) - RH / 100 * es(TT) - g * (TT - m) > 0; hi = np.where(s, m, hi); lo = np.where(s, lo, m)
+    W = (lo + hi) / 2; cf = b.contourf(TT, RH, W, levels=[0, 10, 15, 20, 25, 28, 31, 35, 50], cmap='YlOrRd'); cs = b.contour(TT, RH, W, levels=[10, 15, 20, 25, 28, 31, 35], colors='k', linewidths=0.9); b.clabel(cs, fmt='%d', fontsize=9)
+    b.contour(TT, RH, W, levels=[35], colors='k', linewidths=2.5); b.set_xlabel('air temperature (C)'); b.set_ylabel('relative humidity (%)'); b.set_title('Wet-bulb temperature (C) at sea level')
+    c = ax[2]; tw = np.linspace(18, 37, 200); q = lambda h: 1.8 * h * ((35 - tw) + (es(35) - es(tw)) / g)
+    c.plot(tw, q(5), color=BLUE, lw=2.3, label='nearly still air (h = 5)'); c.plot(tw, q(12), color=GREEN, lw=2.3, label='breeze (h = 12)')
+    for y, s in [(100, 'rest, 100 W'), (300, 'walking, 300 W'), (600, 'hard work, 600 W')]: c.axhline(y, color=RED, ls='--', lw=1.2); c.text(18.2, y + 12, s, color=RED, fontsize=9)
+    c.axvline(35, color='k', lw=1); c.text(35.1, 730, '35', fontsize=9); c.set_ylim(-100, 900); c.set_xlabel('wet-bulb temperature (C)'); c.set_ylabel('greatest heat loss (W)'); c.set_title('Skin at 35 C, fully wet'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L1140-1-wetbulb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

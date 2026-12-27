@@ -5835,3 +5835,7 @@ Status: proposed, not yet edited.
 - The text attributes Rayleigh's one-dimensional result to 1887 while the reference is dated 1888, and the discoveries in beetles and butterflies are given years (2006, 2012) that differ from the years of the cited papers (2008, 2011).
 - The text says that silica spheres are dissolved with hydrochloric acid to make inverse opals; hydrochloric acid does not dissolve silica, hydrofluoric acid is used.
 - Status: proposed, not yet edited.
+
+## 1387. Wet-bulb temperature
+- No errors found.
+- Status: proposed, not yet edited.
