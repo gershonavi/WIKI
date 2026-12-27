@@ -62188,6 +62188,49 @@ def _l1135():
     plt.tight_layout()
     save('L1135-1-ideal')
 
+@fig('H3004-1-brillouin-zone')
+def _h3004():
+    from matplotlib.colors import ListedColormap
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 10, 1500); n = np.arange(0, 11)
+    a.plot(x, np.cos(.2 * np.pi * x), color=BLUE, lw=2.4, label='k = 0.2 pi/a')
+    a.plot(x, np.cos(1.8 * np.pi * x), color=RED, lw=1.1, label='k - 2 pi/a = -1.8 pi/a')
+    a.plot(n, np.cos(.2 * np.pi * n), 'o', color='k', ms=8, label='atoms')
+    a.set_ylim(-1.2, 1.75); a.set_xlabel('position x / a'); a.set_ylabel('displacement')
+    a.set_title('Two waves, the same at every atom'); a.legend(fontsize=9, loc='upper center', ncol=3)
+    b = ax[1]
+    g = np.linspace(-2.3, 2.3, 700); X, Y = np.meshgrid(g, g)
+    d0 = np.hypot(X, Y); cnt = np.ones_like(X)
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            if i or j: cnt += (np.hypot(X - 2 * i, Y - 2 * j) < d0)
+    Z = np.where(cnt <= 4, cnt, 5)
+    b.imshow(Z, extent=[-2.3, 2.3, -2.3, 2.3], origin='lower', cmap=ListedColormap(['#8db8f5', '#f5a3a3', '#a5d9b0', '#f3cf8b', '#ffffff']), vmin=.5, vmax=5.5)
+    t = np.linspace(0, 2 * np.pi, 200); r = 2 / np.sqrt(np.pi)
+    b.plot(r * np.cos(t), r * np.sin(t), color='k', lw=1.8)
+    b.plot([0], [0], 'o', color='k', ms=4)
+    for (u, v, s) in [(0, .15, '1'), (1.4, 0, '2'), (0, 1.4, '2'), (-1.4, 0, '2'), (0, -1.4, '2'), (1.12, 1.12, '4'), (-1.12, -1.12, '4'), (1.7, .8, '3'), (-1.7, -.8, '3')]:
+        b.text(u, v, s, ha='center', va='center', fontsize=11, weight='bold')
+    b.text(0, -.45, 'circle: 2 free\nelectrons per cell', ha='center', fontsize=8.5)
+    b.set_xlabel('kx a / pi'); b.set_ylabel('ky a / pi'); b.set_title('Square lattice: zones 1-4, equal areas')
+    d = ax[2]
+    k = np.linspace(-1, 1, 401); E0 = 4.178; V = .5
+    G = np.arange(-4, 5)
+    E = []
+    for q in k:
+        H = np.diag(E0 * (q + 2 * G) ** 2) + V * (np.eye(len(G), k=1) + np.eye(len(G), k=-1)) + .3 * (np.eye(len(G), k=2) + np.eye(len(G), k=-2))
+        E.append(np.linalg.eigvalsh(H)[:3])
+    E = np.array(E)
+    for q in G: d.plot(k, E0 * (k + 2 * q) ** 2, '--', color='0.55', lw=1)
+    for i, col in enumerate([BLUE, RED, GREEN]): d.plot(k, E[:, i], color=col, lw=2.4, label=f'band {i+1}')
+    lo, hi = E[-1, 0], E[-1, 1]
+    d.axhspan(lo, hi, color='0.88'); d.text(0, (lo + hi) / 2, 'gap: 2 V = 1 eV', ha='center', va='center', fontsize=9)
+    d.set_xlim(-1, 1); d.set_ylim(-.5, 24); d.set_xlabel('k a / pi'); d.set_ylabel('energy (eV), a = 0.3 nm')
+    d.set_title('Folded bands and gaps'); d.legend(fontsize=9, loc='upper right')
+    plt.tight_layout()
+    save('H3004-1-brillouin-zone')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

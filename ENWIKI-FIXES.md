@@ -5677,3 +5677,7 @@ Status: proposed, not yet edited.
 ## 1348. Ideal solution
 - The section on non-ideality says that activities of components can be determined by measuring densities. Densities give excess volumes and partial molar volumes; activities need vapour pressures, osmotic pressures, cell potentials or freezing points.
 - Status: proposed, not yet edited.
+
+## 1349. Brillouin zone
+- The list of three-dimensional lattices repeats some lattices under two names (for example "Primitive monoclinic (MCL)" and "Monoclinic Lattice (MCL)", and the primitive tetragonal and simple orthorhombic lattices), and "rhombohedral" is misspelled "rhombohederal".
+- Status: proposed, not yet edited.
