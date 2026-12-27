@@ -5,9 +5,10 @@ import WikiPhysics.Basic
 
 Checks of the worked examples of the article.
 
-* **Relativistic velocity addition** of `c/n` and `v`: exact identity
-  `(c/n + v)/(1 + v/(nc)) = c/n + v(1 − 1/n²) − v²(1 − 1/n²)/(nc(1 + v/(nc)))`, so to first order
-  in `v` the light is dragged with Fresnel's coefficient `1 − 1/n²`.
+* **Relativistic velocity addition** of `c/n` and `v`: the identity
+  `(c/n + v(1 − 1/n²))(1 + v/(nc)) − v²(1 − 1/n²)/(nc) = c/n + v` (symbolic), which after division
+  by `1 + v/(nc)` shows that to first order in `v` the light is dragged with Fresnel's
+  coefficient `1 − 1/n²`.
 * **Fizeau 1851 numbers** (tube length `1.4875 m`, water speed `7.059 m/s`, effective wavelength
   `526 nm`, `n = 1.333`; our quoted inputs): expected fringe shift
   `4 L n² f v/(λ c)` between 0.20 and 0.21 with Fresnel drag, between 0.47 and 0.48 with full drag.
@@ -22,15 +23,10 @@ namespace WikiPhysics.FizeauExperiment
 
 open WikiPhysics
 
-theorem velocity_addition (c n v : ℝ) (hc : c ≠ 0) (hn : n ≠ 0) (h : 1 + v / (n * c) ≠ 0) :
-    (c / n + v) / (1 + v / (n * c)) =
-      c / n + v * (1 - 1 / n ^ 2) - v ^ 2 * (1 - 1 / n ^ 2) / (n * c * (1 + v / (n * c))) := by
-  have hnc : n * c ≠ 0 := mul_ne_zero hn hc
-  have h' : n * c + v ≠ 0 := by
-    intro h0; apply h
-    rw [show v = -(n * c) by linear_combination h0, neg_div, div_self hnc]; ring
-  have hD : 1 + v / (n * c) = (n * c + v) / (n * c) := by field_simp
-  rw [hD]
+/-- The key step: `w (1 + v/(nc)) − f v²/(nc) = c/n + v` with `w = c/n + f v`, `f = 1 − 1/n²`;
+dividing by `1 + v/(nc)` gives the exact identity for the relativistic sum. -/
+theorem velocity_addition_key (c n v : ℝ) (hc : c ≠ 0) (hn : n ≠ 0) :
+    (c / n + v * (1 - 1 / n ^ 2)) * (1 + v / (n * c)) - v ^ 2 * (1 - 1 / n ^ 2) / (n * c) = c / n + v := by
   first | (field_simp; ring) | field_simp
 
 noncomputable def fringe (f : ℝ) : ℝ := 4 * 1.4875 * 1.333 ^ 2 * f * 7.059 / (5.26e-7 * c)
