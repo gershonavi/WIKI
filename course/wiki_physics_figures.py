@@ -62923,6 +62923,47 @@ def _l1138():
     plt.tight_layout()
     save('L1138-1-tribology')
 
+@fig('L4425-1-exact-differential')
+def _l4425():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 1.15, 200); X, Y = np.meshgrid(x, x)
+    cs = a.contour(X, Y, X**2 * Y, levels=[0.05, 0.15, 0.3, 0.5, 0.75, 1.0], colors='#bbbbbb')
+    a.clabel(cs, fontsize=7)
+    t = np.linspace(0, 1, 50)
+    a.plot([0, 1, 1], [0, 0, 1], color=BLUE, lw=2, label='right, then up:   1  |  0')
+    a.plot(t, t, color=GREEN, lw=2, label='diagonal:   1  |  1/2')
+    a.plot([0, 0, 1], [0, 1, 1], color=RED, lw=2, label='up, then right:   1  |  1')
+    a.plot([0, 1], [0, 1], 'ko')
+    a.set_xlim(-0.05, 1.15); a.set_ylim(-0.05, 1.5)
+    a.set_aspect('equal'); a.set_xlabel('x'); a.set_ylabel('y')
+    a.legend(fontsize=8, loc='upper left', title='path: integral of 2xy dx + x² dy | of y dx', title_fontsize=8)
+    a.set_title('Exact: same value on every path. Inexact: not')
+    b = ax[1]
+    R = 8.314462618; L2 = np.log(2)
+    QA = 1.5 * R * 300 + R * 600 * L2; QB = 1.5 * R * 300 + R * 300 * L2; S = 2.5 * R * L2
+    b.bar([0, 1], [QA / 1000, QB / 1000], color=[BLUE, RED], width=0.6)
+    b.text(0, QA / 1000 + 0.1, f'{QA:.0f} J', ha='center'); b.text(1, QB / 1000 + 0.1, f'{QB:.0f} J', ha='center')
+    b.bar([3, 4], [S / 2, S / 2], color=[BLUE, RED], width=0.6, alpha=0.5)
+    for i in (3, 4):
+        b.text(i, S / 2 + 0.1, f'{S:.2f} J/K', ha='center')
+    b.set_xticks([0, 1, 3, 4]); b.set_xticklabels(['heat\npath A', 'heat\npath B', 'entropy\npath A', 'entropy\npath B'])
+    b.set_yticks([]); b.set_ylim(0, 8.6)
+    b.set_title('Ideal gas, 300 K, V to 600 K, 2V: heat depends on the path')
+    c = ax[2]
+    v = [1488.8, 1496.6, 1496.7]
+    c.plot([0, 1], v[:2], 'o', color=BLUE, ms=9)
+    c.errorbar([2], [v[2]], yerr=[1.0], fmt='s', color=RED, capsize=5)
+    for i in range(3):
+        c.text(i + 0.08, v[i] - 0.15, f'{v[i]:.1f}', fontsize=10)
+    c.axhspan(1495.7, 1497.7, color=RED, alpha=0.12)
+    c.set_xticks(range(3)); c.set_xticklabels(['Cv = Cp\n(no correction)', 'Cp - Cv from\nexactness of dS', 'measured'])
+    c.set_xlim(-0.4, 2.7); c.set_ylim(1486, 1500)
+    c.set_ylabel('speed of sound in water at 25 C (m/s)')
+    c.set_title('A consequence of exactness, tested')
+    plt.tight_layout()
+    save('L4425-1-exact-differential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

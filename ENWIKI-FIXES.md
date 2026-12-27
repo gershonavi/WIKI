@@ -5781,3 +5781,7 @@ Status: proposed, not yet edited.
 ## 1373. Tribology
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1374. Exact differential
+- No errors found.
+- Status: proposed, not yet edited.
