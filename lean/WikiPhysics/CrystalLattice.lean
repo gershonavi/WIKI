@@ -32,7 +32,8 @@ theorem miller_example : (6 : ℝ) * (1 / 2) = 3 ∧ (6 : ℝ) * (1 / 3) = 2 ∧
 theorem hex_cell_factor :
     Real.sqrt (1 - 0 ^ 2 - 0 ^ 2 - (-1 / 2 : ℝ) ^ 2 + 2 * 0 * 0 * (-1 / 2)) = Real.sqrt 3 / 2 := by
   have h : (1 - 0 ^ 2 - 0 ^ 2 - (-1 / 2 : ℝ) ^ 2 + 2 * 0 * 0 * (-1 / 2)) = (Real.sqrt 3 / 2) ^ 2 := by
-    rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
+    rw [show (Real.sqrt 3 / 2) ^ 2 = Real.sqrt 3 ^ 2 / 4 by ring, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+    norm_num
   rw [h]; exact Real.sqrt_sq (by positivity)
 
 theorem s3_cube : Real.sqrt 3 ^ 3 = 3 * Real.sqrt 3 := by
