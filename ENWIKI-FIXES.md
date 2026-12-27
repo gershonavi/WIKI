@@ -6255,3 +6255,7 @@ Status: proposed, not yet edited.
 ## 1486. Ergosphere
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1487. Absorption edge
+- The article calls the far-infrared absorption peak of compound semiconductors, caused by lattice vibrations of polar bonds, the "fundamental edge". In semiconductor physics the fundamental absorption edge is the onset of band-to-band transitions at the band gap (near infrared to ultraviolet); the far-infrared phonon peak is the reststrahlen band. The paragraph should be corrected.
+- Status: proposed, not yet edited.

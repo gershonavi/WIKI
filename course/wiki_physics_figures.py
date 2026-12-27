@@ -65703,6 +65703,28 @@ def _l3451():
     plt.tight_layout()
     save('L3451-1-ergosphere')
 
+@fig('L3450-1-edge')
+def _l3450():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n, E0, lo, hi, col in (('iodine, 33.2 keV', 33.17, 6.55, 35.8, GREEN), ('tungsten, 69.5 keV', 69.53, 2.55, 11.2, BLUE), ('lead, 88.0 keV', 88.0, 1.91, 7.68, RED)):
+        E1 = np.linspace(22, E0, 200); E2 = np.linspace(E0, 130, 200)
+        a.semilogy(np.r_[E1, E2], np.r_[lo * (E1 / E0) ** -2.7, hi * (E2 / E0) ** -2.6], color=col, lw=2.5, label=n)
+    a.set_xlabel('photon energy (keV)'); a.set_ylabel('mass absorption coefficient (cm$^2$/g)'); a.legend(fontsize=9); a.set_title('K edges: absorption jumps upwards')
+    b = ax[1]
+    Z = np.array([6, 13, 20, 26, 29, 42, 53, 74, 82]); K = np.array([0.284, 1.560, 4.038, 7.112, 8.979, 20.0, 33.17, 69.53, 88.0]); z = np.linspace(4, 92, 200)
+    b.plot(z, 13.606e-3 * z ** 2, color='0.6', lw=2, ls='--', label='13.6 eV x Z^2'); b.plot(z, 13.606e-3 * (z - 3) ** 2, color=BLUE, lw=2.5, label='13.6 eV x (Z - 3)^2'); b.plot(Z, K, 'o', color=RED, label='measured')
+    for q, k, n in ((29, 8.979, 'Cu'), (53, 33.17, 'I'), (74, 69.53, 'W'), (82, 88.0, 'Pb')): b.text(q - 1.2, k + 3, n, ha='right', fontsize=9)
+    b.set_xlabel('atomic number Z'); b.set_ylabel('K-edge energy (keV)'); b.legend(fontsize=9); b.set_title('A hydrogen-like estimate')
+    c = ax[2]
+    c.axvspan(1.65, 3.1, color='#ffd54f', alpha=0.35); c.text(2.37, 1.12, 'visible', ha='center', fontsize=9)
+    E = np.linspace(0.3, 4.2, 900)
+    for n, g, col in (('GaAs 1.42', 1.42, RED), ('CdS 2.42', 2.42, GREEN), ('GaN 3.4', 3.4, BLUE)): c.plot(E, np.sqrt(np.clip(E - g, 0, None)) / E * 1.6, color=col, lw=2.5, label=n + ' eV (direct)')
+    c.plot(E, 0.1 * np.clip(E - 1.12, 0, None) ** 2 / E, color='k', lw=2, label='Si 1.12 eV (indirect)')
+    c.set_ylim(0, 1.2); c.set_xlabel('photon energy (eV)'); c.set_ylabel('absorption (arb. units)'); c.legend(fontsize=9, loc='upper left', bbox_to_anchor=(0, 0.93)); c.set_title('Optical edges of semiconductors')
+    plt.tight_layout()
+    save('L3450-1-edge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
