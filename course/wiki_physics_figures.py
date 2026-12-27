@@ -65440,6 +65440,47 @@ def _l5433():
     plt.tight_layout()
     save('L5433-1-photon-energy')
 
+@fig('H3022-1-egyptian-fraction')
+def _h3022():
+    from matplotlib.patches import Wedge
+    from fractions import Fraction as Fr
+    from math import gcd
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.1, 1, 1.15]})
+    cm = plt.get_cmap('tab10').colors
+    a = ax[0]
+    for i in range(4):
+        x, y = (i % 2) * 2.4, 2.4 - (i // 2) * 2.4
+        for h_ in range(2): a.add_patch(Wedge((x, y), 1, 90 + 180 * h_, 270 + 180 * h_, fc=cm[2 * i + h_], ec='k', alpha=.75)); a.text(x + (-.5 if h_ == 0 else .5), y, '1/2', ha='center', va='center', fontsize=11)
+    for k in range(8):
+        a.add_patch(Wedge((5.2, 1.2), 1.15, 45 * k, 45 * k + 45, fc=cm[k], ec='k', alpha=.75)); t = np.radians(45 * k + 22.5); a.text(5.2 + .78 * np.cos(t), 1.2 + .78 * np.sin(t), '1/8', ha='center', va='center', fontsize=9)
+    a.set_xlim(-1.2, 6.6); a.set_ylim(-1.3, 3.8); a.set_aspect('equal'); a.axis('off'); a.set_title('5 pizzas, 8 people (one colour each)')
+    b = ax[1]
+    parts = [(1 / 3, '1/3', BLUE), (1 / 8, '1/8', GREEN), (1 / 120, '1/120', RED)]; tot = 0
+    for i, (v, l, col) in enumerate(parts):
+        b.barh(2 - i, v, left=tot, color=col, alpha=.8, height=.55); b.text(tot + v / 2 if v > .05 else tot + v + .012, 2 - i, l, ha='center' if v > .05 else 'left', va='center', fontsize=12, color='white' if v > .05 else col); tot += v
+        b.text(-.012, 2 - i, f'step {i+1}', ha='right', va='center', fontsize=11); b.plot([tot, tot], [2 - i - .3, 2 - i - .75], ':', color='0.5')
+    b.axvline(7 / 15, color='k', lw=1.6, ls='--'); b.text(7 / 15, 2.55, '7/15', ha='center', fontsize=12); b.set_xlim(0, .56); b.set_ylim(-.6, 2.8); b.set_yticks([]); b.spines['left'].set_visible(False)
+    b.set_title('Greedy method')
+    def ok(x, k, lo=1):
+        if k == 1: return x.numerator == 1 and x.denominator > lo
+        n = max(lo + 1, -(-x.denominator // x.numerator))
+        while Fr(k, n) >= x:
+            r = x - Fr(1, n)
+            if r > 0 and ok(r, k - 1, n): return True
+            n += 1
+        return False
+    c_ = ax[2]; col = {1: '#cfe0fb', 2: '#8db8f5', 3: '#f3cf8b', 4: '#e58a8f', 5: '#8b1a2b'}; seen = {}
+    for q in range(2, 26):
+        for p in range(1, q):
+            if gcd(p, q) == 1:
+                k = 1
+                while not ok(Fr(p, q), k): k += 1
+                seen[k] = seen.get(k, 0) + 1; c_.add_patch(Rectangle((q - .5, p - .5), 1, 1, fc=col[k], ec='white', lw=.4))
+    for k in sorted(seen): c_.plot([], [], 's', color=col[k], ms=10, label=f'{k} term{"s" if k > 1 else ""}: {seen[k]} fractions')
+    c_.set_xlim(1, 26); c_.set_ylim(0, 26); c_.set_xlabel('denominator'); c_.set_ylabel('numerator'); c_.set_title('Fewest unit fractions needed'); c_.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('H3022-1-egyptian-fraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
