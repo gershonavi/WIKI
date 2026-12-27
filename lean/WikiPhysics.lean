@@ -1352,3 +1352,4 @@ import WikiPhysics.JacobiIdentity
 import WikiPhysics.TensileStrength
 import WikiPhysics.Metamaterial
 import WikiPhysics.BandGap
+import WikiPhysics.DivergenceTheoremExamples
