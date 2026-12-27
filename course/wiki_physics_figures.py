@@ -54736,6 +54736,35 @@ def _l3209():
     plt.tight_layout()
     save('L3209-1-bridgman')
 
+@fig('L2104-1-number-density')
+def _l2104():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    items = [('intergalactic gas (approx.)', 2e-1), ('interstellar medium (approx.)', 1e6), ('solar wind at 1 AU (approx.)', 5e6),
+             ('CMB photons', 4.11e8), ('air at 100 km (approx.)', 1e19), ('air, 20 C, 1 atm', 2.50e25),
+             ('liquid water', 3.34e28), ('conduction electrons, Cu', 8.49e28), ('diamond (atoms)', 1.76e29),
+             ('nuclear matter (approx.)', 1.6e44)]
+    y = np.arange(len(items))
+    a.barh(y, [np.log10(v) for _, v in items], color=[BLUE] * 3 + [GREEN] + [BLUE] * 2 + [RED] * 4)
+    a.set_yticks(y); a.set_yticklabels([s for s, _ in items], fontsize=8)
+    a.set_xlabel('log10 of n (m^-3)'); a.set_title('Number densities across nature')
+    a = ax[1]
+    z = np.linspace(0, 40, 300); H = 8.43
+    nz = 2.55e25 * np.exp(-z / H)
+    a.semilogx(nz, z, color=BLUE, lw=2, label='isothermal model, H = 8.4 km')
+    a.axhline(H, color=RED, ls='--', label='scale height: n falls by e')
+    a.set_xlabel('n (m^-3)'); a.set_ylabel('altitude z (km)')
+    a.set_title('Atmosphere: column density N = n0 H = 2.1e29 m^-2'); a.legend(fontsize=8)
+    a = ax[2]
+    T = np.linspace(100, 1000, 300)
+    for p, c_, lab in [(101325, BLUE, '1 atm'), (10132.5, GREEN, '0.1 atm'), (1013250, RED, '10 atm')]:
+        a.semilogy(T, p / (1.380649e-23 * T), color=c_, lw=2, label=lab)
+    a.plot([273.15], [2.6868e25], 'ko'); a.annotate('Loschmidt n0 = 2.687e25', (273.15, 2.6868e25), xytext=(400, 1e26), arrowprops=dict(arrowstyle='->'), fontsize=9)
+    a.set_xlabel('temperature T (K)'); a.set_ylabel('n = p / (k_B T)  (m^-3)')
+    a.set_title('Ideal gas number density'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L2104-1-number-density')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
