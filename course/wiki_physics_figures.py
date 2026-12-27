@@ -64177,6 +64177,30 @@ def _h2025():
     plt.tight_layout()
     save('H2025-1-paraffin-wax')
 
+@fig('H2026-1-dew-point')
+def _h2026():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    es = lambda t: 6.112 * np.exp(17.62 * t / (243.12 + t))
+    def td(t, r): g = np.log(r) + 17.62 * t / (243.12 + t); return 243.12 * g / (17.62 - g)
+    a = ax[0]
+    t = np.linspace(-5, 37, 200); a.plot(t, es(t), color=BLUE, lw=2.3); a.fill_between(t, es(t), 65, color=BLUE, alpha=.08); a.text(3, 38, 'more vapour than this\ncondenses', color=BLUE, fontsize=10)
+    e = .6 * es(25); d = td(25, .6); a.plot(25, e, 'o', color=RED, ms=8); a.text(25.6, e - 3.2, '25 C, 60%:\n19.0 mbar', fontsize=10)
+    a.annotate('', xy=(d, e), xytext=(25, e), arrowprops=dict(arrowstyle='->', color=RED, lw=2)); a.plot([d, d], [0, e], color=GREEN, ls='--'); a.text(d - .5, 3, 'dew point\n16.7 C', ha='right', color=GREEN, fontsize=10.5); a.plot([25, 25], [e, es(25)], color='0.5', ls=':')
+    a.set_ylim(0, 62); a.set_xlabel('temperature (C)'); a.set_ylabel('vapour pressure (mbar)'); a.set_title('Cool the air until it is saturated')
+    b = ax[1]
+    r = np.linspace(.15, 1, 200)
+    for T, col in [(10, BLUE), (20, GREEN), (30, 'darkorange'), (35, RED)]:
+        b.plot(100 * r, td(T, r), color=col, lw=2, label=f'air at {T} C'); b.plot(100 * r[r > .5], T - (100 - 100 * r[r > .5]) / 5, color=col, lw=1, ls=':')
+    b.axhspan(20, 24, color=RED, alpha=.12); b.text(17, 21.2, 'sticky', fontsize=10, color=RED); b.axhspan(10, 16, color=GREEN, alpha=.1); b.text(17, 12.4, 'comfortable', fontsize=10, color=GREEN)
+    b.set_ylim(-15, 38); b.set_xlabel('relative humidity (%)'); b.set_ylabel('dew point (C)'); b.legend(fontsize=9.5, loc='lower right'); b.set_title('Dotted: the rule of thumb')
+    c = ax[2]
+    h = np.linspace(0, 24, 300); T = 24 + 6 * np.cos((h - 15) * np.pi / 12); D = 16.5 + .7 * np.sin((h - 9) * np.pi / 12); RH = 100 * es(D) / es(T)
+    c.plot(h, T, color=RED, lw=2.2, label='temperature'); c.plot(h, D, color=GREEN, lw=2.2, label='dew point'); c.set_ylim(10, 36); c.set_xlabel('hour of the day'); c.set_ylabel('temperature (C)'); c.set_xticks(range(0, 25, 6))
+    e2 = c.twinx(); e2.plot(h, RH, color=BLUE, lw=1.8, ls='--', label='relative humidity'); e2.set_ylim(20, 125); e2.set_ylabel('relative humidity (%)', color=BLUE)
+    c.legend(fontsize=9.5, loc='upper left'); e2.legend(fontsize=9.5, loc='upper right'); c.set_title('Same vapour all day (schematic)')
+    plt.tight_layout()
+    save('H2026-1-dew-point')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

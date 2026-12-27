@@ -5984,3 +5984,7 @@ Status: proposed, not yet edited.
 ## 1422. Paraffin wax
 - Vaseline is listed among cosmetic uses of paraffin wax; Vaseline is petrolatum (petroleum jelly), a softer mixture that also contains liquid hydrocarbons.
 - Status: proposed, not yet edited.
+
+## 1423. Dew point
+- No errors found.
+- Status: proposed, not yet edited.
