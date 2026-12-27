@@ -4796,3 +4796,7 @@ Status: proposed, not yet edited.
 - The table lists Ω_b h² = 0.0224 and Ω_c h² = 0.120 (sum 0.1424) next to Ω_m h² = 0.1428 without explaining the difference; it is the massive-neutrino contribution (Σm_ν = 0.06 eV gives Ω_ν h² ≈ 0.0006), which should be stated.
 - The text says the DES and Planck dark-energy fractions are "more than 68.3%", but the DES value quoted (0.669 ± 0.038) is below 68.3%; the wording should be corrected.
 - Status: proposed, not yet edited.
+
+## 1159. Dalton (unit)
+- In the section on molecular masses, chromosome 1 is said to have "about 249 million base pairs, each with an average mass of about 650 Da, or 156 giga dalton (GDa) total"; the product 249 × 10^6 × 650 Da is about 162 GDa, so either the per-pair mass or the total should be corrected (156 GDa corresponds to about 627 Da per base pair).
+- Status: proposed, not yet edited.

@@ -54183,6 +54183,46 @@ def _l3204():
     plt.tight_layout()
     save('L3204-1-lambda-cdm')
 
+@fig('L5201-1-dalton')
+def _l5201():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    names = ['n', 'H-1', 'He-4', 'C-12', 'O-16', 'Fe-56', 'U-238']
+    mass = [1.00866492, 1.00782503, 4.00260325, 12.0, 15.99491462, 55.9349363, 238.0507884]
+    A = [1, 1, 4, 12, 16, 56, 238]
+    ex = [1000*(m - k) for m, k in zip(mass, A)]
+    cols = [RED if v > 0 else BLUE for v in ex]
+    a.bar(names, ex, color=cols)
+    a.axhline(0, color=INK, lw=0.8)
+    for i, v in enumerate(ex):
+        a.text(i, v + (3 if v >= 0 else -7), f'{v:.1f}', ha='center', fontsize=8)
+    a.set_ylabel('mass excess m - A (milli-dalton)')
+    a.set_title('Mass excess: zero for C-12 by definition')
+    a = ax[1]
+    items = [('electron', 5.4858e-4), ('H atom', 1.00783), ('water', 18.0153), ('aspirin', 180.157),
+             ('insulin', 5808), ('hemoglobin', 64.5e3), ('titin', 3.5e6), ('ribosome (E. coli)', 2.7e6),
+             ('chromosome 1 DNA', 1.6e11)]
+    items.sort(key=lambda t: t[1])
+    y = np.arange(len(items))
+    a.barh(y, [np.log10(v) for _, v in items], color=GREEN)
+    a.set_yticks(y); a.set_yticklabels([n for n, _ in items], fontsize=8)
+    a.set_xlabel('log10 (mass / Da)')
+    a.set_title('Masses in daltons (approx.)')
+    a = ax[2]
+    scales = ['physical (O-16 = 16)', 'chemical (O-nat = 16)', 'unified (C-12 = 12)']
+    o16 = 15.99491462; onat = 15.9994; c12 = 12.0
+    fac = [16/o16, 16/onat, 1.0]
+    vals = [1e6*(f - 1) for f in fac]
+    a.bar(scales, vals, color=[BLUE, RED, GREEN])
+    for k, v in enumerate(vals):
+        a.text(k, v + 6, f'+{v:.1f} ppm', ha='center', fontsize=9)
+    a.set_xticks(range(3)); a.set_xticklabels(scales, fontsize=8)
+    a.set_ylabel('atomic masses relative to C-12 scale (ppm)')
+    a.set_ylim(0, 360)
+    a.set_title('Three atomic mass scales (modern values)')
+    plt.tight_layout()
+    save('L5201-1-dalton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
