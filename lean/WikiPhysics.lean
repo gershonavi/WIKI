@@ -1205,3 +1205,4 @@ import WikiPhysics.ChargeDensityWave
 import WikiPhysics.PhotometryOptics
 import WikiPhysics.FermiConstant
 import WikiPhysics.ExponentialMapLie
+import WikiPhysics.Instanton
