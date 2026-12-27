@@ -5531,3 +5531,8 @@ Status: proposed, not yet edited.
 ## 1315. Quadratic field
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1316. Porous medium
+- One sentence in the discussion of flow says that the fundamental function of the medium is to expend energy and to create fluid via the wellbore; it describes a petroleum reservoir, not porous media in general, and does not parse. It needs a rewrite or removal.
+- The section on pore structure models lists "trimodal" as a third class of model beside networks of capillaries and arrays of solid particles, without any explanation; a trimodal pore-size distribution is not a structural model.
+- Status: proposed, not yet edited.

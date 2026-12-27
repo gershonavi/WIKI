@@ -61101,6 +61101,45 @@ def _h1000():
     plt.tight_layout()
     save('H1000-1-quadratic-field')
 
+@fig('L1126-1-porous')
+def _l1126():
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.linalg import spsolve
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    rng = np.random.default_rng(5); nx, ny = 150, 100; discs = []
+    for _ in range(20000):
+        r = rng.uniform(5, 9); x, y = rng.uniform(8, nx - 8), rng.uniform(0, ny)
+        if all((x - p) ** 2 + (y - q) ** 2 > (r + s + 2.2) ** 2 for p, q, s in discs): discs.append((x, y, r))
+    X, Y = np.meshgrid(np.arange(nx), np.arange(ny)); solid = np.zeros((ny, nx), bool)
+    for p, q, s in discs: solid |= (X - p) ** 2 + (Y - q) ** 2 < s ** 2
+    k = np.where(solid, 1e-5, 1.0); idx = np.arange(nx * ny).reshape(ny, nx)
+    I, J_, V = [], [], []; rhs = np.zeros(nx * ny); diag = np.zeros(nx * ny)
+    for (s1, s2) in (((slice(None), slice(0, -1)), (slice(None), slice(1, None))), ((slice(0, -1), slice(None)), (slice(1, None), slice(None)))):
+        g = (2 * k[s1] * k[s2] / (k[s1] + k[s2])).ravel(); i, j = idx[s1].ravel(), idx[s2].ravel()
+        I += [i, j]; J_ += [j, i]; V += [-g, -g]; np.add.at(diag, i, g); np.add.at(diag, j, g)
+    for col, val in ((0, 1.0), (nx - 1, 0.0)):
+        diag[idx[:, col]] += 2; rhs[idx[:, col]] += 2 * val
+    I.append(np.arange(nx * ny)); J_.append(np.arange(nx * ny)); V.append(diag)
+    P = spsolve(coo_matrix((np.concatenate(V), (np.concatenate(I), np.concatenate(J_)))).tocsr(), rhs).reshape(ny, nx)
+    vy, vx = np.gradient(-P); vx = np.where(solid, 0, vx); vy = np.where(solid, 0, vy)
+    a.streamplot(X, Y, vx, vy, color=BLUE, density=1.5, linewidth=0.8, arrowsize=0.8)
+    for p, q, s in discs: a.add_patch(Circle((p, q), s, fc='#d9c8a5', ec=INK, lw=0.8))
+    a.set_xlim(0, nx); a.set_ylim(0, ny); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
+    a.set_title(f'Flow between grains (2D model, porosity {1 - solid.mean():.2f})')
+    b = ax[1]; ph = np.linspace(0.1, 0.6, 200)
+    for d, col, n in ((1e-3, BLUE, 'grains 1 mm'), (2e-4, GREEN, 'grains 0.2 mm (sand)'), (1e-5, RED, 'grains 0.01 mm (silt)')):
+        b.semilogy(ph, ph ** 3 * d ** 2 / (180 * (1 - ph) ** 2), color=col, lw=2, label=n)
+    b.plot(0.36, 0.36 ** 3 * 4e-8 / (180 * 0.64 ** 2), 'o', color='k'); b.axhline(9.869e-13, color='0.5', ls=':', lw=1); b.text(0.42, 1.2e-12, '1 darcy', fontsize=9)
+    b.set_xlabel('porosity'); b.set_ylabel('permeability (m^2)'); b.set_title('Kozeny-Carman estimate'); b.legend(fontsize=8, loc='lower right')
+    c_ = ax[2]; q = np.logspace(-5, 0, 200); d, p, mu, rho = 1e-3, 0.4, 1e-3, 1000.0
+    visc = 150 * mu * (1 - p) ** 2 * q / (p ** 3 * d ** 2); iner = 1.75 * rho * (1 - p) * q ** 2 / (p ** 3 * d)
+    c_.loglog(q, visc + iner, color=BLUE, lw=2.2, label='Ergun equation'); c_.loglog(q, visc, color=RED, ls='--', lw=1.5, label='Darcy: proportional to q'); c_.loglog(q, iner, color=GREEN, ls='--', lw=1.5, label='inertial: proportional to q^2')
+    q1 = 150 * (1 - p) * mu / (1.75 * rho * d); c_.axvline(q1, color='0.6', lw=1, ls=':'); c_.text(q1 * 1.2, 1e3, 'equal parts', fontsize=9)
+    c_.set_ylim(1e1, 1e9); c_.set_xlabel('flux q (m/s)'); c_.set_ylabel('pressure gradient (Pa/m)'); c_.set_title('Water through a bed of 1 mm grains'); c_.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1126-1-porous')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
