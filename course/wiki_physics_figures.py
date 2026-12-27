@@ -65170,6 +65170,21 @@ def _h1019():
     plt.tight_layout()
     save('H1019-1-tau')
 
+@fig('L5435-1-fowler')
+def _l5435():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.35, 1]})
+    a = ax[0]; ev = [(1889, 'born in Roydon'), (1911, 'degree, Trinity College'), (1915, 'wounded at Gallipoli'), (1922, 'partition functions, with Darwin'), (1924, 'stellar spectra, with Milne'), (1926, 'white dwarfs: "On Dense Matter"'), (1928, 'field emission, with Nordheim'), (1932, 'Plummer Professor'), (1933, 'ice rules, with Bernal'), (1942, 'knighted'), (1944, 'dies, aged 55')]
+    y = np.arange(len(ev))[::-1]; a.plot([0, 0], [-0.4, len(ev)-0.6], color=GREY, lw=2)
+    for yy, (yr, t) in zip(y, ev):
+        s = yr in (1922, 1924, 1926, 1928, 1933); a.plot(0, yy, 'o', color=RED if s else BLUE, ms=9); a.text(-0.04, yy, str(yr), ha='right', va='center', fontsize=11); a.text(0.04, yy, t, ha='left', va='center', fontsize=11)
+    a.set_xlim(-0.35, 1); a.axis('off'); a.set_title('Ralph Fowler (science in red)')
+    a = ax[1]; kev = 8.617333e-5; k = 1.380649e-23; T = np.linspace(5000, 18000, 500); r = 4*np.exp(-10.1988/(kev*T))
+    for P, c_ in [(1, GREEN), (10, BLUE), (100, RED)]:
+        S = k*T/P*(2*np.pi*9.109e-31*k*T/6.626e-34**2)**1.5*np.exp(-13.598/(kev*T)); f = r/(1+r)/(1+S); a.plot(T, f*1e6, color=c_, lw=2.3, label=f'electron pressure {P} Pa'); i = f.argmax(); a.plot(T[i], f[i]*1e6, 'o', color=c_)
+    a.set_yscale('log'); a.set_ylim(1e-3, 60); a.set_xlabel('temperature (K)'); a.set_ylabel('hydrogen able to absorb Balmer lines (per million)'); a.legend(fontsize=10, loc='lower right'); a.set_title('Why the lines peak near 10,000 K')
+    plt.tight_layout()
+    save('L5435-1-fowler')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
