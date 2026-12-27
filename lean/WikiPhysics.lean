@@ -1374,3 +1374,4 @@ import WikiPhysics.IdealSolution
 import WikiPhysics.BrillouinZone
 import WikiPhysics.ZeroPointEnergy
 import WikiPhysics.DynamicalSystemExamples
+import WikiPhysics.QuantumSuperposition
