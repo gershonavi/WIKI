@@ -65028,6 +65028,28 @@ def _h3019():
     plt.tight_layout()
     save('H3019-1-scalar-field')
 
+@fig('H1020-1-emission-spectrum')
+def _h1020():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    def col(w):
+        P = [(380, (.35, 0, .55)), (420, (.35, 0, .9)), (450, (.1, .1, 1)), (490, (0, .8, 1)), (520, (0, .85, .2)), (560, (.6, .9, 0)), (585, (1, .85, 0)), (610, (1, .5, 0)), (640, (1, .1, 0)), (700, (.75, 0, 0)), (780, (.5, 0, 0))]
+        return tuple(np.interp(w, [q[0] for q in P], [q[1][i] for q in P]) for i in range(3))
+    L = {'hydrogen': [656.3, 486.1, 434.0, 410.2], 'helium': [667.8, 587.6, 501.6, 492.2, 471.3, 447.1], 'sodium': [589.0, 589.6, 568.8, 616.1], 'mercury': [404.7, 435.8, 546.1, 577.0, 579.1]}
+    for i, (n, v) in enumerate(L.items()):
+        a.add_patch(plt.Rectangle((390, 3 - i), 300, .7, color='k'))
+        for w in v: a.plot([w, w], [3 - i, 3.7 - i], color=col(w), lw=2.5 if w not in (568.8, 616.1) else 1)
+        a.text(386, 3.35 - i, n, ha='right', va='center')
+    a.set_xlim(330, 692); a.spines['left'].set_visible(False); a.set_ylim(-.1, 3.9); a.set_yticks([]); a.set_xticks(range(400, 700, 50)); a.set_xlabel('wavelength (nm)'); a.set_title('Every element has its own lines')
+    b = ax[1]
+    for n in range(2, 7): b.plot([0, 6], [-13.6 / n ** 2] * 2, color='k', lw=1.3); b.text(6.1, -13.6 / n ** 2, f'n = {n}' if n < 5 else ('' if n == 5 else 'n = 5, 6'), va='center', fontsize=9)
+    for k, (n, w) in enumerate(((3, 656), (4, 486), (5, 434), (6, 410))): b.annotate('', (1 + k * 1.2, -3.4), (1 + k * 1.2, -13.6 / n ** 2), arrowprops=dict(arrowstyle='->', color=col(w), lw=2.5)); b.text(1 + k * 1.2, -3.85, f'{w}', ha='center', fontsize=9, color=col(w))
+    b.set_ylim(-5, .3); b.set_xlim(0, 7.4); b.set_xticks([]); b.set_ylabel('energy (eV)'); b.set_title('Hydrogen: jumps down to n = 2 (nm)')
+    c_ = ax[2]; x = np.linspace(-.1, .1, 500)
+    for T, cl in ((3000, BLUE), (10000, RED)): w = .0468 * np.sqrt(T / 1e4); c_.plot(x, np.exp(-4 * np.log(2) * (x / w) ** 2) / np.sqrt(T / 3000), color=cl, lw=2.5, label=f'{T} K: width {w:.3f} nm')
+    c_.set_ylim(0, 1.25); c_.set_xlabel('distance from line centre (nm)'); c_.set_ylabel('intensity (arbitrary units)'); c_.legend(fontsize=9); c_.set_title('Doppler shape of the red hydrogen line')
+    plt.tight_layout()
+    save('H1020-1-emission-spectrum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

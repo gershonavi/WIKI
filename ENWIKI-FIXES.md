@@ -6139,3 +6139,7 @@ Status: proposed, not yet edited.
 - The sentence on the Higgs field attributes the masses of leptons and of the massive vector bosons together to the Yukawa interaction; Yukawa couplings give the fermion masses, the W and Z masses come from the gauge coupling to the Higgs condensate.
 - The bullet about scalar fields in scalar-tensor theories appears twice.
 - Status: proposed, not yet edited.
+
+## 1459. Emission spectrum
+- "Emission coefficient": the text says that the monochromatic emission coefficient is sometimes called the second Einstein coefficient. The Einstein coefficients (A for spontaneous emission, B for absorption and stimulated emission) are transition probabilities of an atom, not a power per unit volume, solid angle and wavelength; the emission coefficient is computed from A. To be checked against the cited textbook before editing.
+- Status: proposed, not yet edited.
