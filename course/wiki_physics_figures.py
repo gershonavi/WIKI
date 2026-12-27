@@ -52607,6 +52607,34 @@ def _l4014():
     plt.tight_layout()
     save('L4014-1-shear-modulus')
 
+
+@fig('L2021-1-plasma-frequency')
+def _l2021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(0, 3, 300)
+    ax[0].plot(k, np.sqrt(1 + k ** 2), color=BLUE, lw=2, label='EM wave: w^2 = wp^2 + c^2 k^2')
+    ax[0].plot(k, k, color='gray', ls=':', label='light in vacuum: w = c k')
+    ax[0].plot(k, np.sqrt(1 + 3 * (0.1 * k) ** 2 * 100 / 100), color=RED, lw=2, ls='--', label='Langmuir (Bohm-Gross), v_th = 0.1 c')
+    ax[0].axhline(1, color=GREEN, ls='-.', label='cold plasma oscillation w = wp')
+    ax[0].set_xlabel('k c / wp'); ax[0].set_ylabel('w / wp'); ax[0].set_title('Dispersion in an unmagnetised plasma'); ax[0].legend(fontsize=7)
+    n = np.logspace(6, 32, 300)
+    ax[1].loglog(n, 8.98 * np.sqrt(n), color=BLUE, lw=2)
+    for nn, lab in [(1e7, 'solar wind'), (1e12, 'ionosphere'), (1e15, 'solar corona'), (1e20, 'tokamak'), (9.85e26, 'critical, 1.064 um laser'), (2.65e28, 'sodium metal')]:
+        ax[1].plot(nn, 8.98 * np.sqrt(nn), 'o', color=RED); ax[1].annotate(lab, (nn, 8.98 * np.sqrt(nn)), textcoords='offset points', xytext=(-10, 8), fontsize=7, ha='right')
+    ax[1].set_xlabel('electron density (m^-3)'); ax[1].set_ylabel('plasma frequency f_p (Hz)'); ax[1].set_title('f_p = 8.98 sqrt(n) Hz')
+    lam = np.linspace(100, 400, 400); lp = 205.1
+    w = lp / lam
+    eps = 1 - 1 / w ** 2
+    nc = np.sqrt(eps.astype(complex))
+    R = np.abs((nc - 1) / (nc + 1)) ** 2
+    ax[2].plot(lam, R, color=BLUE, lw=2, label='Drude reflectance, lambda_p = 205 nm')
+    ax[2].axvline(lp, color=RED, ls='--', label='free-electron plasma wavelength')
+    ax[2].axvline(210, color=GREEN, ls=':', label='observed transparency edge ~210 nm')
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('normal-incidence reflectance')
+    ax[2].set_title('Sodium: mirror below w_p, transparent above'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('L2021-1-plasma-frequency')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

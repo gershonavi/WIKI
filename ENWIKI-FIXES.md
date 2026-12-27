@@ -4632,3 +4632,8 @@ Status: proposed, not yet edited.
 ## 1123. Shear modulus
 - Table "Typical values of shear modulus": iron is listed at 52.5 GPa while steel is 79.3 GPa. Polycrystalline pure iron has a shear modulus of about 82 GPa (E ≈ 211 GPa, ν ≈ 0.29 give E/(2(1+ν)) ≈ 82 GPa), close to steel; 52.5 GPa looks like an error (perhaps a value for cast iron) and should be checked against the cited source.
 - Status: proposed, not yet edited.
+
+## 1124. Plasma oscillation
+- ("Plasma frequency" redirects here.) The article says plasma oscillations occur "typically" in the ultraviolet; that holds for metals but not for plasmas in general, whose plasma frequencies range from kilohertz (solar wind) through megahertz (ionosphere) to the ultraviolet (metals). The general formula f_p ≈ 8.98 √n Hz (n in m⁻³) would make this clear.
+- The "Bohm–Gross" dispersion relation is a red link and is not written out (ω² = ω_p² + 3k²k_BT_e/m_e).
+- Status: proposed, not yet edited.
