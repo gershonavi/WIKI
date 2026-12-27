@@ -4628,3 +4628,7 @@ Status: proposed, not yet edited.
 ## 1122. Cross section (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1123. Shear modulus
+- Table "Typical values of shear modulus": iron is listed at 52.5 GPa while steel is 79.3 GPa. Polycrystalline pure iron has a shear modulus of about 82 GPa (E ≈ 211 GPa, ν ≈ 0.29 give E/(2(1+ν)) ≈ 82 GPa), close to steel; 52.5 GPa looks like an error (perhaps a value for cast iron) and should be checked against the cited source.
+- Status: proposed, not yet edited.

@@ -52566,6 +52566,47 @@ def _l3009():
     plt.tight_layout()
     save('L3009-1-cross-section')
 
+@fig('L4014-1-shear-modulus')
+def _l4014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: shear deformation sketch
+    h, d = 1.0, 0.35
+    ax[0].fill([0, 1, 1, 0], [0, 0, h, h], color='0.85', label='undeformed block')
+    ax[0].fill([0, 1, 1 + d, d], [0, 0, h, h], color=BLUE, alpha=0.35, label='sheared: parallelepiped')
+    ax[0].annotate('', xy=(1.3, 1.08), xytext=(0.5, 1.08), arrowprops=dict(arrowstyle='->', lw=2, color=RED))
+    ax[0].text(0.62, 1.14, 'force F on area A', fontsize=9, color=RED)
+    ax[0].annotate('', xy=(0.25, -0.08), xytext=(1.0, -0.08), arrowprops=dict(arrowstyle='->', lw=2, color=RED))
+    ax[0].text(0.3, -0.2, 'opposing force', fontsize=9, color=RED)
+    ax[0].plot([0, d], [0, h], color=INK, lw=1); ax[0].plot([0, 0], [0, h], color=INK, lw=1, ls=':')
+    ax[0].text(0.05, 0.55, 'gamma', fontsize=10)
+    ax[0].text(1.05, 0.5, 'h', fontsize=10); ax[0].text(0.95 + d / 2, h + 0.03, 'dx', fontsize=10)
+    ax[0].set_xlim(-0.2, 1.7); ax[0].set_ylim(-0.3, 1.35); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('G = (F/A) / gamma,  gamma = dx / h'); ax[0].legend(fontsize=8, loc='lower right')
+    # panel 2: table of shear moduli (log scale)
+    mats = [('diamond (111)', 478.0), ('steel', 79.3), ('copper', 44.7), ('titanium', 41.4), ('glass', 26.2),
+            ('aluminium', 25.5), ('granite', 24), ('limestone', 24), ('wood', 4), ('chalk', 3.2), ('shale', 1.6),
+            ('sandstone', 0.4), ('polyethylene', 0.117), ('rubber', 0.0006)]
+    y = np.arange(len(mats))
+    ax[1].barh(y, [m[1] for m in mats], color=[BLUE if m[1] > 20 else GREEN if m[1] > 0.3 else RED for m in mats])
+    ax[1].set_xscale('log'); ax[1].set_yticks(y); ax[1].set_yticklabels([m[0] for m in mats], fontsize=8)
+    ax[1].invert_yaxis(); ax[1].set_xlabel('shear modulus G (GPa), log scale')
+    ax[1].set_title('Six orders of magnitude of shear stiffness')
+    for yi, m in zip(y, mats):
+        ax[1].text(m[1] * 1.15, yi, '%g' % m[1], va='center', fontsize=7)
+    ax[1].set_xlim(3e-4, 3e3)
+    # panel 3: G/E vs Poisson ratio
+    nu = np.linspace(-0.9, 0.5, 300)
+    ax[2].plot(nu, 1 / (2 * (1 + nu)), color=RED, lw=2, label='G / E = 1 / (2 (1 + nu))')
+    ax[2].plot(nu, 1 / (3 * (1 - 2 * nu + 1e-9)), color=BLUE, lw=2, ls='--', label='K / E = 1 / (3 (1 - 2 nu))')
+    for n_, lab in [(0.5, 'rubber: G = E/3'), (0.3, 'steel'), (0.0, 'cork')]:
+        ax[2].plot([n_], [1 / (2 * (1 + n_))], 'ko')
+        ax[2].text(n_ - 0.08, 1 / (2 * (1 + n_)) - 0.2, lab, fontsize=8, rotation=0)
+    ax[2].set_xlabel("Poisson's ratio nu"); ax[2].set_ylabel('modulus / E')
+    ax[2].set_title('Isotropic solid: two constants fix all moduli'); ax[2].legend(fontsize=8, loc='upper left')
+    ax[2].set_ylim(0, 3)
+    plt.tight_layout()
+    save('L4014-1-shear-modulus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
