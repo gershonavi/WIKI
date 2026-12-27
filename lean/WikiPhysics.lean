@@ -1194,3 +1194,4 @@ import WikiPhysics.StreamFunction
 import WikiPhysics.VectorCalculus
 import WikiPhysics.ConservationOfEnergy
 import WikiPhysics.Microstate
+import WikiPhysics.FourVelocity
