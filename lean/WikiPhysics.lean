@@ -1415,3 +1415,4 @@ import WikiPhysics.GlassTransitionTemperature
 import WikiPhysics.MagneticMonopole
 import WikiPhysics.SpinPolarization
 import WikiPhysics.RingOfIntegersExamples
+import WikiPhysics.PolylogarithmValues
