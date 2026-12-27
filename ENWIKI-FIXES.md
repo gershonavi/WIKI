@@ -5673,3 +5673,7 @@ Status: proposed, not yet edited.
 ## 1347. Baroclinity
 - The laboratory-annulus reference to Nadiga and Aurnou carries the year 2015, but the paper "A Tabletop Demonstration of Atmospheric Dynamics: Baroclinic Instability" appeared in Oceanography 21(4), 2008, as its DOI (10.5670/oceanog.2008.24) shows; the year should be 2008.
 - Status: proposed, not yet edited.
+
+## 1348. Ideal solution
+- The section on non-ideality says that activities of components can be determined by measuring densities. Densities give excess volumes and partial molar volumes; activities need vapour pressures, osmotic pressures, cell potentials or freezing points.
+- Status: proposed, not yet edited.

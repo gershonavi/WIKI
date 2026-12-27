@@ -62165,6 +62165,29 @@ def _l5424():
     plt.tight_layout()
     save('L5424-1-baroclinity')
 
+@fig('L1135-1-ideal')
+def _l1135():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; A, B = 95.1, 28.4; x = np.linspace(0, 1, 300); P = lambda u: u * A + (1 - u) * B
+    a.plot(x, P(x), color=BLUE, lw=2.2, label='liquid composition'); a.plot(x * A / P(x), P(x), color=RED, lw=2.2, label='vapour composition')
+    a.plot(x, x * A, color=BLUE, ls=':', lw=1.2); a.plot(x, (1 - x) * B, color=BLUE, ls=':', lw=1.2)
+    u = 0.5
+    for i in range(3):
+        y = u * A / P(u); a.plot([u, y], [P(u)] * 2, 'k', lw=1.2); a.plot([y, y], [P(u), P(y)], 'k', lw=1.2); u = y
+    a.plot(0.5, P(0.5), 'ko', ms=5); a.text(0.62, 34, 'dotted: partial\npressures', fontsize=9)
+    a.set_xlabel('mole fraction of benzene'); a.set_ylabel('pressure (mmHg)'); a.set_title('Benzene and toluene at 25 C'); a.legend(fontsize=9, loc='upper left'); a.set_xlim(0, 1); a.set_ylim(0, 100)
+    b = ax[1]; x = np.linspace(1e-6, 1 - 1e-6, 500); s = -(x * np.log(x) + (1 - x) * np.log(1 - x)); RT = 8.314 * 298.15 / 1000
+    b.plot(x, RT * s, color=RED, lw=2.2, label='T x entropy of mixing'); b.plot(x, 0 * x, color='0.5', lw=2.2, label='enthalpy of mixing'); b.plot(x, -RT * s, color=BLUE, lw=2.2, label='free energy of mixing')
+    b.text(0.5, -1.55, '-1.72 kJ/mol', ha='center', fontsize=9, color=BLUE); b.set_xlabel('mole fraction'); b.set_ylabel('kJ per mole'); b.set_title('Ideal mixing at 25 C'); b.legend(fontsize=9, loc='center'); b.set_xlim(0, 1)
+    c = ax[2]
+    for be, col in [(-1, GREEN), (0, 'k'), (1.5, BLUE), (2, '0.5'), (2.8, RED)]:
+        c.plot(x, -s + be * x * (1 - x), color=col, lw=2.2 if be else 2.8, label='beta = %g%s' % (be, ' (ideal)' if be == 0 else ''))
+    from scipy.optimize import brentq
+    g = lambda q: np.log(q / (1 - q)) + 2.8 * (1 - 2 * q); r = brentq(g, 1e-4, 0.3); gg = r * np.log(r) + (1 - r) * np.log(1 - r) + 2.8 * r * (1 - r)
+    c.plot([r, 1 - r], [gg, gg], 'o--', color=RED, ms=5, lw=1); c.set_xlabel('mole fraction'); c.set_ylabel('free energy of mixing / RT'); c.set_title('Beyond the ideal case: unequal attractions'); c.legend(fontsize=8, loc='lower left', bbox_to_anchor=(0.32, 0.02)); c.set_xlim(0, 1)
+    plt.tight_layout()
+    save('L1135-1-ideal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
