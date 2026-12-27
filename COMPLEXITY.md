@@ -88,19 +88,19 @@
 
 ### יחידה 10: פותרי SAT: DPLL ו-CDCL
 
-שיעור 10: פותרי SAT: DPLL ו-CDCL (בכתיבה)
+**[שיעור 10: פותרי SAT: DPLL ו-CDCL](course/C10-DPLL-%D7%95-CDCL.md)**
 
 ערכים: [בעיית הספיקות](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%99%D7%A7%D7%95%D7%AA) ↗ · [עץ חיפוש](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%97%D7%99%D7%A4%D7%95%D7%A9) ↗
 
 ### רקע ר4: הסתברות בדידה וחסמי זנב
 
-שיעור ר4: הסתברות בדידה וחסמי זנב (בכתיבה)
+**[שיעור ר4: הסתברות בדידה וחסמי זנב](course/CR04-%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%93%D7%94.md)**
 
 ערכים: [תורת ההסתברות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA) ↗ · [תוחלת](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%97%D7%9C%D7%AA) ↗ · [אי-שוויון צ'רנוף](https://he.wikipedia.org/wiki/%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F_%D7%A6%27%D7%A8%D7%A0%D7%95%D7%A3) ↗
 
 ### יחידה 11: נוסחאות k-SAT אקראיות והסף
 
-שיעור 11: נוסחאות k-SAT אקראיות והסף (בכתיבה)
+**[שיעור 11: נוסחאות k-SAT אקראיות והסף](course/C11-SAT-%D7%90%D7%A7%D7%A8%D7%90%D7%99.md)**
 
 ערכים: [בעיית הספיקות](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%99%D7%A7%D7%95%D7%AA) ↗ · [מעבר פאזה](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%91%D7%A8_%D7%A4%D7%90%D7%96%D7%94) ↗
 
