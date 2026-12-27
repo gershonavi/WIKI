@@ -1418,3 +1418,4 @@ import WikiPhysics.RingOfIntegersExamples
 import WikiPhysics.PolylogarithmValues
 import WikiPhysics.CompressionPhysics
 import WikiPhysics.XRayCrystallography
+import WikiPhysics.WeylSpinor
