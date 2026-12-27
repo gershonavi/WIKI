@@ -5564,3 +5564,8 @@ Status: proposed, not yet edited.
 ## 1323. George Zweig
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1324. Muon
+- The muonic-helium passage describes the muon as part of the nucleus together with two protons and two neutrons; the muon orbits the nucleus in a small atomic orbital, and only screens one unit of nuclear charge.
+- The g-2 section gives an achieved precision that predates the final June 2025 Fermilab result (127 ppb), which appears only in a reference title.
+- Status: proposed, not yet edited.

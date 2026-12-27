@@ -61388,6 +61388,40 @@ def _l2308():
     plt.tight_layout()
     save('L2308-1-zweig')
 
+@fig('H3001-1-muon')
+def _h3001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    h_ = np.linspace(0, 15, 300); ct = 0.65864
+    for E, col in [(1, '0.5'), (2, GREEN), (4, BLUE), (10, 'k')]:
+        g = E / 0.1056584; bg = np.sqrt(g * g - 1)
+        a.semilogy(h_, np.exp(-(15 - h_) / (bg * ct)), color=col, lw=2, label=f'{E} GeV (gamma = {g:.1f})')
+    a.semilogy(h_, np.exp(-(15 - h_) / ct), '--', color=RED, lw=2, label='no time dilation, v = c')
+    a.set_xlim(15, 0); a.set_ylim(1e-10, 3)
+    a.set_xlabel('altitude (km), muon created at 15 km'); a.set_ylabel('fraction surviving')
+    a.set_title('Why muons reach the ground'); a.legend(fontsize=9, loc='lower left')
+    b = ax[1]
+    x = np.linspace(0, 1, 300)
+    b.plot(x * 52.83, 2 * x ** 2 * (3 - 2 * x), color=BLUE, lw=2.4)
+    b.fill_between(x * 52.83, 2 * x ** 2 * (3 - 2 * x), color=BLUE, alpha=.12)
+    b.plot([52.83, 52.83], [0, 2], color=BLUE, lw=1.5)
+    b.axvline(36.98, color=GREEN, ls=':', lw=1.8); b.text(35.8, .25, 'mean 37.0 MeV', rotation=90, color=GREEN, ha='right', fontsize=9)
+    b.annotate('endpoint 52.8 MeV', (52.83, 1.98), (18, 2.05), arrowprops=dict(arrowstyle='->', color=RED), color=RED, fontsize=10)
+    b.set_xlabel('electron energy (MeV)'); b.set_ylabel('dN/dx,  x = E / E_max'); b.set_ylim(0, 2.25)
+    b.set_title('Michel spectrum: three decay products')
+    d = ax[2]
+    pts = [('Theory 2020', 116591810, 43, RED), ('Theory 2025', 116592033, 62, RED), ('Brookhaven 2006', 116592089, 63, BLUE),
+           ('Fermilab 2021', 116592040, 54, BLUE), ('Fermilab 2023', 116592055, 24, BLUE), ('Fermilab 2025', 116592070.5, 14.8, BLUE)]
+    for i, (n, v, s, col) in enumerate(pts):
+        y = len(pts) - i
+        d.errorbar(v - 116590000, y, xerr=s, fmt='o', color=col, capsize=4, lw=2)
+        d.text(1420, y, n, va='center', fontsize=10, color=col)
+    d.axvspan(1971, 2095, color=RED, alpha=.08)
+    d.set_xlim(1400, 2200); d.set_yticks([]); d.set_ylim(.3, 6.8)
+    d.set_xlabel('a_mu x 10^11  -  116 590 000'); d.set_title('Anomalous magnetic moment')
+    plt.tight_layout()
+    save('H3001-1-muon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
