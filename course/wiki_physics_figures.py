@@ -65639,6 +65639,21 @@ def _l4437():
     plt.tight_layout()
     save('L4437-1-high-pressure')
 
+@fig('L5436-1-old-quantum')
+def _l5436():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 2*np.pi, 300)
+    a.fill(np.sqrt(3)*np.cos(t), np.sqrt(3)*np.sin(t), color=ORANGE, alpha=0.35); a.fill(np.sqrt(2)*np.cos(t), np.sqrt(2)*np.sin(t), color='white')
+    for n in range(1, 5): a.plot(np.sqrt(n)*np.cos(t), np.sqrt(n)*np.sin(t), color=BLUE, lw=2); a.text(0, np.sqrt(n)+0.03, f'n = {n}', ha='center', va='bottom', fontsize=9, bbox=dict(fc='white', ec='none', pad=0.5))
+    a.plot(0, 0, 'o', color=BLUE); a.text(0.12, -0.05, 'n = 0', fontsize=9, va='top'); a.annotate('ring area = h', xy=(1.12, -1.12), xytext=(1.35, -2.2), fontsize=10, arrowprops=dict(arrowstyle='-', color=INK)); a.set_aspect('equal'); a.set_xlim(-2.4, 2.9); a.set_ylim(-2.5, 2.5); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('position'); a.set_ylabel('momentum'); a.set_title('Allowed orbits of an oscillator')
+    a = ax[1]; T = np.linspace(40, 1400, 400); x = 1320/T; C = 24.94*x*x*np.exp(x)/np.expm1(x)**2; a.plot(T, C, color=BLUE, lw=2.4, label='Einstein 1907, diamond'); a.axhline(24.94, color=RED, ls='--', lw=1.8, label='classical value')
+    a.plot(300, 6.06, 'o', color=ORANGE); a.text(330, 5.0, '6.1 at 300 K', fontsize=10); a.set_ylim(0, 31); a.set_xlabel('temperature (K)'); a.set_ylabel('molar heat capacity (J / mol K)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Frozen vibrations')
+    a = ax[2]; v = [28.9, 20.6, 24.587]; a.bar(range(3), v, color=[GREY, GREY, BLUE], width=0.55); a.set_xticks(range(3)); a.set_xticklabels(['one circle,\ntwo electrons', 'crossed orbits,\n1922', 'measured'])
+    for i, s in enumerate(['28.9', '20.6', '24.587']): a.text(i, v[i]+0.6, s, ha='center', fontsize=11)
+    a.set_ylim(0, 34); a.set_ylabel('ionisation energy of helium (eV)'); a.set_title('Where the theory broke')
+    plt.tight_layout()
+    save('L5436-1-old-quantum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

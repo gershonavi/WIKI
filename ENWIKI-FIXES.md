@@ -6242,3 +6242,8 @@ Status: proposed, not yet edited.
 ## 1483. High pressure
 - The article says silicate perovskite is thought to form half of the Earth's bulk. The commonly quoted figure (also in the English article "Silicate perovskite") is about 38 % of the Earth's volume (up to 93 % of the lower mantle). Check the source and align the two articles.
 - Status: proposed, not yet edited.
+
+## 1484. Old quantum theory
+- The article lists helium among the systems the old theory could not quantise and, a few lines later, says the theory "can be used to describe atoms with more than one electron (e.g. helium)"; only the later semiclassical trace formula (Gutzwiller) does this, so the second sentence should name it instead of the old quantum theory.
+- Einstein's paper on specific heats is dated 1906 in one place and 1907 in another; it was submitted in November 1906 and published in 1907.
+- Status: proposed, not yet edited.
