@@ -1182,3 +1182,4 @@ import WikiPhysics.PathIntegral
 import WikiPhysics.MassEnergyEquivalence
 import WikiPhysics.QuantumFoundations
 import WikiPhysics.AcousticAttenuation
+import WikiPhysics.InterstellarMedium
