@@ -12,6 +12,9 @@ G in units of 10⁻¹¹ m³ kg⁻¹ s⁻² where stated.
 * `HUST_first_within_error_bar`: 6.674184 lies inside the CODATA bar; `HUST_methods_disagree`: the two 2018 results
   (two axioms, ±0.000078 published) differ by more than the sum of their one-sigma bars.
 * `earth_mass`, `earth_density`, `proton_ratio`, `two_people`: the remaining numbers.
+* `newton_guess`: densities between 5000 and 6000 kg/m³ give G between 6.1 and 7.4 (×10⁻¹¹).
+* `period_density`: 4π²R³/(G·(4/3)πR³ρ) = 3π/(Gρ); `low_orbit`: 84–85 minutes for the Earth.
+* `swing`: eliminating the fibre stiffness from the two periods; `milky_way`: the mass inside the Sun's orbit.
 -/
 
 namespace WikiPhysics.GravitationalConstantMeasurement
@@ -86,6 +89,34 @@ theorem proton_ratio :
   constructor <;> norm_num
 
 theorem two_people : (3.2e-7 : ℝ) < 6.6743e-11 * 70 * 70 ∧ (6.6743e-11 : ℝ) * 70 * 70 < 3.3e-7 := by
+  constructor <;> norm_num
+
+theorem newton_guess :
+    (6.1e-11 : ℝ) < 3 * 9.81 / (4 * Real.pi * 6.371e6 * 6000) ∧ 3 * 9.81 / (4 * Real.pi * 6.371e6 * 5000) < (7.4e-11 : ℝ) := by
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+
+theorem period_density (G R ρ : ℝ) (hG : G ≠ 0) (hR : R ≠ 0) (hρ : ρ ≠ 0) :
+    4 * Real.pi ^ 2 * R ^ 3 / (G * (4 / 3 * Real.pi * R ^ 3 * ρ)) = 3 * Real.pi / (G * ρ) := by
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem low_orbit : (84 * 60 : ℝ) ^ 2 < 3 * Real.pi / (6.6743e-11 * 5514) ∧
+    3 * Real.pi / (6.6743e-11 * 5514) < (85 * 60 : ℝ) ^ 2 := by
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
+
+theorem swing (k G A₁ A₂ I w₁ w₂ : ℝ) (hA : A₁ + A₂ ≠ 0) (h1 : I * w₁ = k + G * A₁) (h2 : I * w₂ = k - G * A₂) :
+    G = I * (w₁ - w₂) / (A₁ + A₂) := by
+  rw [eq_div_iff hA]; linear_combination h2 - h1
+
+theorem milky_way : (9.2e10 : ℝ) < 220 ^ 2 * 8200 / 4.301e-3 ∧ (220 : ℝ) ^ 2 * 8200 / 4.301e-3 < 9.3e10 := by
   constructor <;> norm_num
 
 end
