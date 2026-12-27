@@ -64251,6 +64251,29 @@ def _h1014():
     plt.tight_layout()
     save('H1014-1-additive-combinatorics')
 
+@fig('H2027-1-gravitational-constant')
+def _h2027():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = .16
+    for t, col, al in [(0, '0.75', 1), (th, 'k', 1)]:
+        a.plot([-2 * np.cos(t), 2 * np.cos(t)], [-2 * np.sin(t), 2 * np.sin(t)], color=col, lw=3 if t else 1.5, ls='-' if t else '--')
+    for sg in (1, -1):
+        a.add_patch(plt.Circle((sg * 2 * np.cos(th), sg * 2 * np.sin(th)), .17, color=BLUE, zorder=3)); a.add_patch(plt.Circle((sg * 2.0, sg * 1.25), .55, color='0.45'))
+        a.annotate('', xy=(sg * 1.98, sg * .68), xytext=(sg * 1.98, sg * .47), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.plot(0, 0, 'o', color=GREEN, ms=9, zorder=4); a.text(.1, -.42, 'wire (seen from above)', color=GREEN, fontsize=10); a.text(.75, 1.95, 'M = 158 kg', fontsize=10.5, ha='center'); a.text(-1.2, .25, 'm = 0.73 kg', color=BLUE, fontsize=10.5, ha='center'); a.text(1.05, .02, 'angle', fontsize=10)
+    a.set_xlim(-3, 3); a.set_ylim(-2.1, 2.3); a.set_aspect('equal'); a.axis('off'); a.set_title("Cavendish's torsion balance (angle exaggerated)")
+    b = ax[1]
+    d = [(1798, 6.74, .04, 'Cavendish'), (1895, 6.66, .01, 'Boys'), (1930, 6.670, .005, 'Heyl'), (1942, 6.673, .003, ''), (2014, 6.67191, .00099, 'cold atoms'), (2018, 6.67433, .0001, '')]
+    for y, v, e, s in d: b.errorbar(y, v, yerr=e, fmt='o', color=BLUE, capsize=4); b.text(y + 3, v + .003, s, fontsize=9.5)
+    b.axhline(6.6743, color=GREEN, lw=1.5); b.set_xlim(1785, 2050); b.set_ylim(6.63, 6.79); b.set_xlabel('year'); b.set_ylabel('G (1e-11 m^3 kg^-1 s^-2)'); b.set_title('Two centuries of weighing'); b.ticklabel_format(axis='y', useOffset=False)
+    c = ax[2]
+    d = [('CODATA 1998', 6.673, .010), ('atom interferometer 2014', 6.67191, .00099), ('torsion, period 2018', 6.674184, .000078), ('torsion, feedback 2018', 6.674484, .000078), ('CODATA 2022', 6.67430, .00015)]
+    for i, (s, v, e) in enumerate(d): c.errorbar(v, 4 - i, xerr=e, fmt='o', color=GREEN if 'CODATA 2022' in s else BLUE, capsize=5); c.text(6.6693, 4 - i + .16, s, fontsize=9.5)
+    c.axvspan(6.67415, 6.67445, color=GREEN, alpha=.2); c.set_xlim(6.669, 6.6755); c.set_ylim(-.5, 4.6); c.set_yticks([]); c.set_xlabel('G (1e-11 m^3 kg^-1 s^-2)'); c.ticklabel_format(axis='x', useOffset=False); c.set_title('Good experiments that disagree')
+    plt.tight_layout()
+    save('H2027-1-gravitational-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5996,3 +5996,7 @@ Status: proposed, not yet edited.
 ## 1425. Additive combinatorics
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1426. Gravitational constant
+- The table of recommended values gives the 1986 value as 6.67449(81) with 120 ppm; the CODATA 1986 adjustment gives 6.67259(85) x 10^-11 (128 ppm). To be checked against the published adjustment before editing.
+- Status: proposed, not yet edited.
