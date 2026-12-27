@@ -5794,3 +5794,7 @@ Status: proposed, not yet edited.
 ## 1376. Boson
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1377. Solid angle
+- No errors found.
+- Status: proposed, not yet edited.

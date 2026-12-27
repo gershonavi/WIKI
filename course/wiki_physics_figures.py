@@ -63019,6 +63019,42 @@ def _h2013():
     plt.tight_layout()
     save('H2013-1-boson')
 
+@fig('H3006-1-solid-angle')
+def _h3006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1, 1.15, 1.25]})
+    a = ax[0]
+    t0 = np.radians(40)
+    a.add_patch(Circle((0, 0), 1, fc='none', ec='k', lw=1.5))
+    p = np.linspace(-t0, t0, 100)
+    a.fill(np.r_[0, np.sin(p)], np.r_[0, np.cos(p)], color=BLUE, alpha=.15)
+    a.plot(np.sin(p), np.cos(p), color=BLUE, lw=5)
+    a.plot([0, np.sin(t0)], [0, np.cos(t0)], color='k', lw=1.3); a.plot([0, -np.sin(t0)], [0, np.cos(t0)], color='k', lw=1.3)
+    a.plot([0, 0], [0, 1], color='k', lw=.9, ls=':')
+    a.plot([-np.sin(t0), np.sin(t0)], [np.cos(t0)] * 2, color=GREEN, lw=1.3, ls='--')
+    a.annotate('', (.0, 1), (.0, np.cos(t0)), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.6)); a.text(.05, .84, 'h', color=GREEN, fontsize=13)
+    q = np.linspace(0, t0, 40); a.plot(.3 * np.sin(q), .3 * np.cos(q), color=RED, lw=1.8); a.text(.09, .36, 'theta', color=RED, fontsize=11)
+    a.text(.42, .36, 'r', fontsize=12); a.text(.62, .98, 'area A', color=BLUE, fontsize=12)
+    a.text(0, -.45, 'Omega = A / r^2\n= 2 pi (1 - cos theta)', ha='center', fontsize=12)
+    a.set_xlim(-1.15, 1.15); a.set_ylim(-1.1, 1.2); a.set_aspect('equal'); a.axis('off'); a.set_title('Cone and spherical cap')
+    b = ax[1]
+    d = np.linspace(0, 180, 400); th = np.radians(d)
+    b.plot(d, 2 * np.pi * (1 - np.cos(th)), color=BLUE, lw=2.4, label='exact: 2 pi (1 - cos theta)')
+    m = d <= 115; b.plot(d[m], np.pi * th[m] ** 2, '--', color=RED, lw=1.8, label='small angles: pi theta^2')
+    for x, y, s in [(90, 2 * np.pi, 'half space, 2 pi'), (180, 4 * np.pi, 'everything, 4 pi'), (32.77, 1, '1 sr at 32.8 deg')]:
+        b.plot(x, y, 'o', color='k'); b.text(x + (-4 if x == 180 else 5), y - (.9 if x < 180 else -.35), s, ha='right' if x == 180 else 'left', fontsize=10)
+    b.set_xlim(0, 185); b.set_ylim(0, 14); b.set_xlabel('half-angle of the cone (deg)'); b.set_ylabel('solid angle (sr)')
+    b.set_title('Solid angle of a cone'); b.legend(fontsize=9, loc='upper left')
+    c_ = ax[2]
+    it = [('Moon', 6.418e-5), ('Sun', 6.794e-5), ('optical fibre, NA 0.14', .0616), ('detector, 2.5 cm at 10 cm', .1876), ('computer screen', .4889),
+          ('regular tetrahedron corner', .5513), ('cube corner', np.pi / 2), ('cube face from centre', 2 * np.pi / 3), ('whole sphere', 4 * np.pi)]
+    y = np.arange(len(it))
+    c_.barh(y, [v for _, v in it], left=1e-5, color=BLUE, alpha=.75)
+    c_.set_xscale('log'); c_.set_yticks(y); c_.set_yticklabels([n for n, _ in it], fontsize=10); c_.set_xlim(1e-5, 300)
+    for i, (n, v) in enumerate(it): c_.text(v * 1.25, i, f'{v:.3g}', va='center', fontsize=9)
+    c_.set_xlabel('solid angle (sr)'); c_.set_title('Typical values')
+    plt.tight_layout()
+    save('H3006-1-solid-angle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
