@@ -45,8 +45,7 @@ theorem einstein_1905_kinetic (L γ : ℝ) : γ * L - L = L * (γ - 1) := by rin
 theorem energy_momentum (m c v γ : ℝ) (hc : c ≠ 0) (hγ : γ ^ 2 * (1 - v ^ 2 / c ^ 2) = 1) :
     (γ * m * c ^ 2) ^ 2 - (γ * m * v * c) ^ 2 = (m * c ^ 2) ^ 2 := by
   have h : (γ * m * c ^ 2) ^ 2 - (γ * m * v * c) ^ 2 = (m * c ^ 2) ^ 2 * (γ ^ 2 * (1 - v ^ 2 / c ^ 2)) := by
-    field_simp
-    ring
+    first | (field_simp; ring) | field_simp
   rw [h, hγ, mul_one]
 
 theorem kinetic_ge_newton (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) :
