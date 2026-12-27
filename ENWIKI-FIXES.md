@@ -4684,3 +4684,7 @@ Status: proposed, not yet edited.
 ## 1135. Van der Waals equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1136. Maria Goeppert Mayer
+- No errors found.
+- Status: proposed, not yet edited.

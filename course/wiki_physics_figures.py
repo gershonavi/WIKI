@@ -53146,6 +53146,66 @@ def _l3102():
     plt.tight_layout()
     save('L3102-1-van-der-waals')
 
+@fig('L3103-1-shell-model')
+def _l3103():
+    L = 'spdfghij'
+    kap, mu = 0.0637, 0.42
+    fig_, axs = plt.subplots(1, 2, figsize=(16, 6.2), gridspec_kw={'width_ratios': [2.2, 1]})
+    ax = axs[0]
+    xs = {'ho': (0, 1), 'l2': (2, 3), 'so': (4.4, 5.4)}
+    rows_l2 = []; rows_so = []
+    for N in range(0, 7):
+        avg = N * (N + 3) / 2
+        Eho = N + 1.5
+        if Eho < 7.6:
+            ax.plot(xs['ho'], [Eho] * 2, color='k', lw=2)
+            ax.text(-0.1, Eho, f'N = {N}', ha='right', va='center', fontsize=8)
+        for l in range(N, -1, -2):
+            El = Eho - kap * mu * (l * (l + 1) - avg)
+            rows_l2.append((El, N, l))
+            for j2 in ([2 * l + 1, 2 * l - 1] if l > 0 else [1]):
+                j = j2 / 2
+                ls = (j * (j + 1) - l * (l + 1) - 0.75) / 2
+                rows_so.append((El - 2 * kap * ls, N, l, j2))
+    for El, N, l in rows_l2:
+        if El < 7.3:
+            ax.plot(xs['l2'], [El] * 2, color=BLUE, lw=1.5)
+            ax.plot([1, 2], [N + 1.5, El], color='gray', lw=0.5)
+    rows_so.sort()
+    cum = 0; prev = None; yl = -1
+    for E, N, l, j2 in rows_so:
+        if E > 7.15:
+            break
+        if prev is not None and E - prev > 0.26 and cum in (2, 8, 20, 28, 50, 82):
+            ax.plot([4.2, 5.6], [(E + prev) / 2] * 2, color=RED, ls='--', lw=0.8)
+            ax.text(5.65, (E + prev) / 2, str(cum), color=RED, fontsize=11, va='center', weight='bold')
+        cum += j2 + 1; prev = E
+        ax.plot(xs['so'], [E] * 2, color=GREEN, lw=1.5)
+        El = [r[0] for r in rows_l2 if r[1] == N and r[2] == l][0]
+        ax.plot([3, 4.4], [El, E], color='gray', lw=0.5)
+        y = max(E, yl + 0.1)
+        ax.text(6.3, y, f'{(N - l) // 2 + 1}{L[l]} {j2}/2  ({j2 + 1})', fontsize=7, va='center')
+        yl = y
+    ax.text(5.65, 7.25, '126', color=RED, fontsize=11, weight='bold')
+    ax.text(0.5, 7.55, 'oscillator', ha='center'); ax.text(2.5, 7.55, '+ l^2 term', ha='center')
+    ax.text(4.9, 7.55, '+ spin-orbit', ha='center')
+    ax.set_xlim(-0.9, 8); ax.set_ylim(1.2, 7.8); ax.set_xticks([])
+    ax.set_ylabel('single-particle energy (units of hbar omega)')
+    ax.set_title('Shell model: spin-orbit coupling produces the magic numbers (red)')
+    ax2 = axs[1]
+    ev = [(1906.5, 'born, Kattowitz'), (1924.3, 'Goettingen'), (1930.05, 'marries J. Mayer'),
+          (1931, 'PhD: two-photon absorption'), (1935, 'double beta decay'), (1942.3, 'Manhattan Project (SAM)'),
+          (1946, 'Chicago and Argonne'), (1950, 'shell model, Phys. Rev.'), (1960, 'UC San Diego'),
+          (1963, 'Nobel Prize'), (1972.1, 'dies, San Diego')]
+    for i, (yr, txt) in enumerate(ev):
+        ax2.plot([0], [yr], 'o', color=BLUE if yr != 1963 else RED)
+        ax2.text(0.08, yr + (-0.8 if yr == 1930.05 else (0.8 if yr == 1931 else 0)), f'{int(yr)}  {txt}', va='center', fontsize=9)
+    ax2.plot([0, 0], [1905, 1974], color='gray', lw=1, zorder=0)
+    ax2.set_ylim(1974, 1904); ax2.set_xlim(-0.2, 1.2); ax2.axis('off')
+    ax2.set_title('Timeline')
+    plt.tight_layout()
+    save('L3103-1-shell-model')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
