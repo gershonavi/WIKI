@@ -10,8 +10,8 @@ def _():
         a, b = pos[p], pos[k]; ax.plot([a[0], b[0]], [a[1], b[1]], color=GR, lw=1.4, zorder=1); ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, k[-1], fontsize=9.5, ha='center', va='center', bbox=dict(fc='white', ec='none', pad=1), zorder=2)
     for k, t in {'': r'$x_1$', '1': r'$x_2$', '11': r'$x_3$', '111': r'$x_4$', '110': r'$x_4$', '10': r'$x_4$'}.items():
         ax.plot(*pos[k], 'o', ms=23, mfc='white', mec=INK, mew=1.3, zorder=3); ax.text(*pos[k], t, ha='center', va='center', fontsize=12, zorder=4)
-    for k in ('1111', '1110', '1101', '1100', '101', '100'): cx_box(ax, *pos[k], .9, .6, '✗', c=GOAL, fs=12)
-    cx_box(ax, *pos['0'], 1.3, .7, 'SAT', c=AUX, fs=11)
+    for k in ('1111', '1110', '1101', '1100', '101', '100'): ax.add_patch(_Re_c((pos[k][0] - .45, pos[k][1] - .3), .9, .6, fc='white', ec='none', zorder=1.5)); cx_box(ax, *pos[k], .9, .6, '✗', c=GOAL, fs=12)
+    ax.add_patch(_Re_c((pos['0'][0] - .65, pos['0'][1] - .35), 1.3, .7, fc='white', ec='none', zorder=1.5)); cx_box(ax, *pos['0'], 1.3, .7, 'SAT', c=AUX, fs=11)
 
 
 @cfig('C10-b')
@@ -35,7 +35,7 @@ def _():
     ax.step(xs, ys, where='post', color=GIVEN, lw=2.2)
     for x, y, t in [(1.5, 1, r'$x_1$'), (2.5, 2, r'$x_2$'), (3.5, 3, r'$x_3$'), (4.5, 4, r'$x_4$')]: ax.text(x, y + .28, t, ha='center', fontsize=12)
     for x, y in ((6.4, 4), (8.8, 1)): ax.plot(x, y, 'X', color=GOAL, ms=11, zorder=4)
-    ax.text(6.75, 3.3, 'לומדים L1 וקופצים לרמה 1', fontsize=10, color=GOAL); ax.text(9.15, 1.15, 'לומדים L2', fontsize=10, color=GOAL); ax.text(10.9, .28, r'$\bar x_1,\,x_2$', fontsize=12)
+    ax.text(6.75, 3.3, 'לומדים L1 וקופצים לרמה 1', fontsize=10, color=GOAL); ax.text(9.15, 1.15, 'לומדים L2', fontsize=10, color=GOAL); ax.text(10.9, .28, r'$\overline{x}_1,\,x_2$', fontsize=12)
 
 
 @cfig('C10-d')

@@ -4,7 +4,7 @@
 @cfig('CR02-a')
 def _():
     ax = cx_ax(7.4, 2.9, (-.05, 9.3), (-3.1, 0.6))
-    heads = ['p', 'q', r'$\neg p$', r'$p\wedge q$', r'$p\vee q$', r'$p\oplus q$', r'$p\to q$', r'$p\leftrightarrow q$']
+    heads = ['p', 'q', r'$\neg p$', r'$p\wedge q$', r'$p\vee q$', r'$p\;\oplus\;\;q$', r'$p\to q$', r'$p\leftrightarrow q$']
     rows = [heads]
     for p in (0, 1):
         for q in (0, 1):
@@ -31,7 +31,7 @@ def _():
 @cfig('CR02-c')
 def _():
     ax = cx_ax(7.4, 3.9, (0, 16.4), (-1.2, 7.6), eq=True)
-    names = {0: '0', 1: 'NOR', 2: r'$\bar a b$', 3: r'$\bar a$', 4: r'$a\bar b$', 5: r'$\bar b$', 6: 'XOR', 7: 'NAND', 8: 'AND', 9: 'XNOR', 10: 'b', 11: r'$a\to b$', 12: 'a', 13: r'$b\to a$', 14: 'OR', 15: '1'}
+    names = {0: '0', 1: 'NOR', 2: r'$\overline{a} b$', 3: r'$\overline{a}$', 4: r'$a\overline{b}$', 5: r'$\overline{b}$', 6: 'XOR', 7: 'NAND', 8: 'AND', 9: 'XNOR', 10: 'b', 11: r'$a\to b$', 12: 'a', 13: r'$b\to a$', 14: 'OR', 15: '1'}
     for f_ in range(16):
         i, j = f_ // 8, f_ % 8
         x, y = j * 2.05, 4.2 - i * 4.1

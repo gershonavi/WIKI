@@ -7,7 +7,7 @@ def _c14g(ox=0):
     for i, cl in enumerate(_C14F):
         cx = 1.7 + i * 4.4 + ox
         for j, (dx, dy) in enumerate(((0, 1.25), (-1.1, -.55), (1.1, -.55))):
-            pos[(i, j)] = (cx + dx, 1.8 + dy); lab[(i, j)] = ('$' + (r'\bar ' + cl[j][1] if cl[j][0] == '-' else cl[j]) + '$')
+            pos[(i, j)] = (cx + dx, 1.8 + dy); lab[(i, j)] = ('$' + (r'\overline{' + cl[j][1] + '}' if cl[j][0] == '-' else cl[j]) + '$')
         E += [((i, 0), (i, 1)), ((i, 1), (i, 2)), ((i, 0), (i, 2))]
     con = [(p, q) for p in pos for q in pos if p[0] < q[0] and _C14F[p[0]][p[1]].lstrip('-') == _C14F[q[0]][q[1]].lstrip('-') and _C14F[p[0]][p[1]] != _C14F[q[0]][q[1]]]
     return pos, E, lab, con

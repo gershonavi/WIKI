@@ -46,6 +46,6 @@ def _():
     for y, lab, c in [(n, r'$2^{n}$', GOAL), (n / 2, r'$2^{n/2}$', KEY), (n / L, r'$2^{n/\log n}$', GIVEN), (np.sqrt(n), r'$2^{\sqrt{n}}$', AUX), (L ** 2 / 2, r'$n^{(\log n)/2}$', '#8250df'), (3 * L, r'$n^3$', INK)]:
         ax.plot(n, y, color=c, lw=2.2)
         k = -1 if y[-1] < 130 else np.argmax(y > 128)
-        dy = {r'$n^{(\log n)/2}$': 3, r'$n^3$': -2, r'$2^{\sqrt{n}}$': -8}.get(lab, 0)
+        dy = {r'$2^{n/\log n}$': 4, r'$n^{(\log n)/2}$': -1, r'$n^3$': -2, r'$2^{\sqrt{n}}$': -8}.get(lab, 0)
         ax.text(n[k] + 5, y[k] + dy, lab, color=c, fontsize=11.5, va='center')
     ax.set_ylim(0, 135); ax.set_xlim(4, 400); ax.set_xlabel('n', fontsize=10); ax.set_ylabel('לוגריתם של מספר הצעדים (בסיס 2)', fontsize=9.5); ax.tick_params(labelsize=9)

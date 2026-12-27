@@ -22,7 +22,7 @@ def _():
     cx_box(ax, 12.4, 6.9, 4.6, 1.2, '', c=GOAL); ax.text(12.4, 6.9, 'ETH', fontsize=13, ha='center', va='center', zorder=6)
     cx_box(ax, 12.4, 3.9, 4.6, 1.3, 'לכל בעיה ב-P\nמעגלים לינאריים', c=GOAL, fs=10.5)
     cx_box(ax, 5.6, 5.4, 3.6, 1.3, '', c=GIVEN); ax.text(5.6, 5.4, r'$P\neq NP$', fontsize=15, ha='center', va='center', zorder=6)
-    cx_box(ax, 5.6, 1.0, 4.4, 1.3, '', c=GIVEN); ax.text(5.6, 1.0, r'$NP\nsubseteq P/poly$', fontsize=14, ha='center', va='center', zorder=6)
+    cx_box(ax, 5.6, 1.0, 4.4, 1.3, '', c=GIVEN); ax.text(5.6, 1.0, r'$NP\;\nsubseteq\;\;P/poly$', fontsize=14, ha='center', va='center', zorder=6)
     cx_box(ax, 12.4, 1.0, 4.6, 1.3, '', c=AUX); ax.text(12.4, 1.0, r'$VP\neq VNP$', fontsize=14, ha='center', va='center', zorder=6)
     cx_arr(ax, (10.0, 6.8), (7.5, 5.8), lw=2.2); cx_arr(ax, (10.0, 4.0), (7.5, 5.0), lw=2.2); cx_arr(ax, (5.6, 1.75), (5.6, 4.65), lw=2.2); cx_arr(ax, (7.9, 1.0), (10.0, 1.0), lw=2.2)
     ax.text(12.4, 7.85, 'הופרכה', fontsize=9.5, ha='center', va='center', color=GOAL); ax.text(12.4, 2.95, 'הופרכה', fontsize=9.5, ha='center', va='center', color=GOAL); ax.text(12.4, 0.0, 'הוכרזה כמוכחת', fontsize=9.5, ha='center', va='center', color=AUX)

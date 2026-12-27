@@ -34,7 +34,7 @@ def _():
 @cfig('C11-d')
 def _():
     ax = cx_ax(7.4, 2.5, (-.6, 12.6), (-.9, 2.8), eq=True)
-    xs = [0, 2, 4, 6, 8, 10, 12]; lab = [r'$w_0=\bar w_3$', r'$w_1$', r'$w_2$', r'$w_3$', r'$w_4$', r'$w_5$', r'$w_6=\bar w_2$']
+    xs = [0, 2, 4, 6, 8, 10, 12]; lab = [r'$w_0=\overline{w}_3$', r'$w_1$', r'$w_2$', r'$w_3$', r'$w_4$', r'$w_5$', r'$w_6=\overline{w}_2$']
     for i in range(6): cx_arr(ax, (xs[i] + .32, 1), (xs[i + 1] - .32, 1), lw=1.6)
     for i, x in enumerate(xs):
         e = i in (0, 6); ax.add_patch(_Ci_c((x, 1), .32, fc='#ffd8b5' if e else 'white', ec=INK, lw=1.3, zorder=4)); ax.text(x, .25, lab[i], ha='center', fontsize=12)

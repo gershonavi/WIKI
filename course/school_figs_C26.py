@@ -32,7 +32,7 @@ def _():
 @cfig('C26-c')
 def _():
     ax = cx_ax(7.4, 2.7, (-.2, 14.4), (-.4, 4.4))
-    ax.plot([.6, 13.6], [2.2, 2.2], color=GR, lw=1.4); ax.text(.5, 2.45, 'קטנה יותר', fontsize=9.5, ha='left', color='#57606a'); ax.text(13.6, 2.45, 'גדולה יותר', fontsize=9.5, ha='right', color='#57606a')
+    ax.plot([.6, 13.6], [2.2, 2.2], color=GR, lw=1.4, zorder=1); ax.text(.5, 2.45, 'קטנה יותר', fontsize=9.5, ha='left', color='#57606a'); ax.text(13.6, 2.45, 'גדולה יותר', fontsize=9.5, ha='right', color='#57606a')
     cx_box(ax, 7, 2.2, 2.6, .9, 'השער המדויק', c=INK, fs=10.5, a=.1); ax.add_patch(_Re_c((5.7, 1.75), 2.6, .9, fc='white', ec='none', zorder=1.5))
     cx_arr(ax, (5.6, 3.1), (2.2, 3.1), c=GOAL, lw=2.2); ax.text(3.9, 3.55, 'זריקת קבוצות גדולות', ha='center', fontsize=10.5, color=GOAL); ax.text(3.0, 1.1, r'$\Pr\leq m^2(k/n)^{\ell+1}$', ha='center', fontsize=12.5); ax.text(3.0, .2, 'טעות על גרפים חיוביים', ha='center', fontsize=10)
     cx_arr(ax, (8.4, 3.1), (11.8, 3.1), c=GIVEN, lw=2.2); ax.text(10.1, 3.55, 'קטיפת חמניות', ha='center', fontsize=10.5, color=GIVEN); ax.text(11.0, 1.1, r'$\Pr\leq m^2\,2^{-p}$', ha='center', fontsize=12.5); ax.text(11.0, .2, 'טעות על גרפים שליליים', ha='center', fontsize=10)

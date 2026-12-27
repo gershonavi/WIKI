@@ -46,6 +46,6 @@ def _():
 def _():
     ax = cx_ax(5.6, 3.3, (-1.2, 7.2), (-.9, 6.6))
     P = {'s1': (0, 5.6), 's2': (6, 5.6), 'm1': (3, 4.0), 'm2': (3, 1.8), 't1': (0, 0), 't2': (6, 0)}
-    for a, b, t, o, c in (('s1', 'm1', 'a', (.25, .3), GIVEN), ('s2', 'm1', 'b', (-.25, .3), AUX), ('m1', 'm2', r'a\oplus b', (.85, 0), KEY), ('m2', 't1', r'a\oplus b', (.55, -.35), KEY), ('m2', 't2', r'a\oplus b', (-.55, -.35), KEY), ('s1', 't1', 'a', (-.4, 0), GIVEN), ('s2', 't2', 'b', (.4, 0), AUX)): cx_arr(ax, P[a], P[b], c=c, lw=2, sh=9, t=f'${t}$', off=o, fs=13)
+    for a, b, t, o, c in (('s1', 'm1', 'a', (.25, .3), GIVEN), ('s2', 'm1', 'b', (-.25, .3), AUX), ('m1', 'm2', r'a\;\oplus\;\;b', (.85, 0), KEY), ('m2', 't1', r'a\;\oplus\;\;b', (.55, -.35), KEY), ('m2', 't2', r'a\;\oplus\;\;b', (-.55, -.35), KEY), ('s1', 't1', 'a', (-.4, 0), GIVEN), ('s2', 't2', 'b', (.4, 0), AUX)): cx_arr(ax, P[a], P[b], c=c, lw=2, sh=9, t=f'${t}$', off=o, fs=13)
     for k, p in P.items(): ax.add_patch(_Ci_c(p, .33, fc='white', ec=INK, lw=1.5, zorder=4))
     for k, t in (('s1', 'a'), ('s2', 'b'), ('t1', 'b'), ('t2', 'a')): ax.text(P[k][0], P[k][1], f'${t}$', fontsize=13, ha='center', va='center', zorder=5)
