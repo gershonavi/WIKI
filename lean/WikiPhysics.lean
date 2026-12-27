@@ -1177,3 +1177,4 @@ import WikiPhysics.RigidRotor
 import WikiPhysics.VanDerWaalsEquation
 import WikiPhysics.Ultrasound
 import WikiPhysics.BondNumber
+import WikiPhysics.ChemicalVaporDeposition
