@@ -57991,6 +57991,58 @@ def _l1109():
     plt.tight_layout()
     save('L1109-1-nif-yields')
 
+@fig('L4409-1-schottky-barrier')
+def _l4409():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    PhiB, d, W = 0.80, 0.205, 0.277
+    Vbi = PhiB - d
+    x = np.linspace(0, 0.6, 400)
+    Ec = np.where(x < W, d + Vbi * (1 - x / W) ** 2, d)
+    a.plot(x, Ec, color=BLUE, label='conduction band edge Ec')
+    a.plot(x, Ec - 1.12, color=GREEN, label='valence band edge Ev')
+    a.axhline(0, color='k', ls='--', lw=1, label='Fermi level')
+    a.fill_between([-0.15, 0], -1.4, 0, color='0.8')
+    a.text(-0.075, -0.7, 'metal', ha='center', fontsize=9)
+    a.annotate('', xy=(0.005, PhiB), xytext=(0.005, 0), arrowprops=dict(arrowstyle='<->', color=RED))
+    a.text(0.015, 0.4, 'Phi_B = 0.80 eV', color=RED, fontsize=8)
+    a.annotate('', xy=(0.45, PhiB), xytext=(0.45, d), arrowprops=dict(arrowstyle='<->', color=RED))
+    a.plot([0.0, 0.45], [PhiB, PhiB], color=RED, lw=0.5, ls=':')
+    a.text(0.46, 0.5, 'q Vbi = 0.595 eV', color=RED, fontsize=8)
+    a.axvline(W, color='gray', lw=0.6, ls=':')
+    a.text(W + 0.005, -1.3, 'W = 0.28 um', fontsize=8)
+    a.set_xlim(-0.15, 0.6); a.set_ylim(-1.4, 1.1)
+    a.set_xlabel('distance from interface (um)'); a.set_ylabel('energy (eV)')
+    a.set_title('Metal / n-Si, N_D = 1e16 cm^-3')
+    a.legend(fontsize=7.5, loc='upper right')
+    b = ax[1]
+    VT = 0.025852
+    V = np.linspace(0, 0.8, 400)
+    Js = 112 * 300 ** 2 * np.exp(-0.8 / VT)  # A/cm^2
+    Isch = Js * 1e-2 * (np.exp(V / (1.03 * VT)) - 1)
+    Ipn = 1e-14 * (np.exp(V / VT) - 1)
+    b.semilogy(V, Isch * 1e3, color=BLUE, label='Schottky, Phi_B = 0.8 eV, 1 mm^2')
+    b.semilogy(V, Ipn * 1e3, color=RED, label='silicon p-n diode, I_s = 1e-14 A')
+    b.axhline(1, color='gray', lw=0.6, ls=':')
+    b.set_ylim(1e-6, 1e3)
+    b.set_xlabel('forward voltage (V)'); b.set_ylabel('current (mA)')
+    b.set_title('Lower forward drop of a Schottky diode')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    phim = np.linspace(3.8, 5.8, 50)
+    c.plot(phim, phim - 4.05, color='k', ls='--', label='Schottky-Mott rule, slope 1')
+    c.plot(phim, 0.6 + 0.15 * (phim - 4.4), color=BLUE, label='pinned, slope S = 0.15')
+    pts = {'Al': (4.28, 0.65), 'Ti': (4.33, 0.55), 'Cr': (4.5, 0.6), 'Ni': (5.15, 0.68), 'Au': (5.1, 0.80), 'Pt': (5.65, 0.85)}
+    for k, (xv, yv) in pts.items():
+        c.plot(xv, yv, 'o', color=RED)
+        c.text(xv + 0.03, yv + 0.04, k, fontsize=8)
+    c.set_xlabel('metal work function (eV)'); c.set_ylabel('barrier height on n-Si (eV)')
+    c.set_title('Fermi-level pinning (illustrative values)')
+    c.legend(fontsize=8, loc='upper left')
+    c.set_ylim(0, 1.8)
+    plt.tight_layout()
+    save('L4409-1-schottky-barrier')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

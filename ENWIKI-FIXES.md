@@ -5150,3 +5150,8 @@ Status: proposed, not yet edited.
 ## 1235. National Ignition Facility
 - The lead says the 2.05 MJ pulse of December 2022 took about 300 MJ to produce, while a later section speaks of about 400 MJ of power input (the capacitor-bank energy), without reconciling the two figures.
 - Status: proposed, not yet edited.
+
+## 1236. Schottky barrier
+- The thermionic-emission and triangular-barrier tunneling expressions are marked "citation needed" and the attribution of the correct thermionic interpretation to Bethe has no date or reference (Bethe, 1942).
+- The phrase "pin the center of the band gap to the Fermi level" is loose: pinning fixes the Fermi level at an interface charge-neutrality level, which is not in general the gap centre.
+- Status: proposed, not yet edited.
