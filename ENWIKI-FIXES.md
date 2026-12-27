@@ -4804,3 +4804,8 @@ Status: proposed, not yet edited.
 ## 1160. Lagrangian mechanics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1161. Penrose process
+- The 29% limit is cited to "Carroll 2004, p. 271", but the reference list contains only Carroll 2003, and the citation shows a broken-link error.
+- The article gives the 20.7% (single splitting) and 29% (total extractable) figures as separate bounds without saying how they relate; one sentence explaining that 29% = 1 − 1/√2 is the rotational energy M − M_irr of an extremal hole, while 20.7% = (√2 − 1)/2 is the best gain of one splitting near the horizon, would resolve this.
+- Status: proposed, not yet edited.

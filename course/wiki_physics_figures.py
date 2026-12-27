@@ -54276,6 +54276,56 @@ def _l4202():
     plt.tight_layout()
     save('L4202-1-lagrangian-mechanics')
 
+@fig('L3205-1-penrose-process')
+def _l3205():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a_ = ax[0]
+    M, a = 1.0, 0.9
+    th = np.linspace(0, 2 * np.pi, 400)
+    rp = M + np.sqrt(M ** 2 - a ** 2)
+    rE = M + np.sqrt(M ** 2 - a ** 2 * np.cos(th) ** 2)
+    a_.fill(rE * np.sin(th), rE * np.cos(th), color='#ffe0b3', ec=RED, lw=1.5, label='ergosphere (outer surface)')
+    a_.fill(rp * np.sin(th), rp * np.cos(th), color='k', label='event horizon r+ = 1.436 M')
+    # trajectories (schematic)
+    t = np.linspace(0, 1, 50)
+    a_.plot(3.4 - 1.6 * t, 0.9 - 0.9 * t ** 0.7, color=BLUE, lw=2)
+    a_.annotate('', xy=(1.82, 0.02), xytext=(1.95, 0.12), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2))
+    a_.text(2.6, 0.95, 'E0 = 1 falls in', fontsize=8, color=BLUE)
+    a_.plot([1.8, 1.55, 1.46], [0.0, -0.25, -0.33], color='purple', lw=2)
+    a_.text(0.9, -1.25, 'E2 < 0\ninto hole', fontsize=8, color='purple')
+    a_.plot(1.8 + 1.6 * t, -1.2 * t ** 0.8, color=GREEN, lw=2)
+    a_.annotate('', xy=(3.4, -1.2), xytext=(3.2, -1.08), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2))
+    a_.text(2.4, -1.45, 'E1 = E0 - E2 > E0 escapes', fontsize=8, color=GREEN)
+    a_.plot(1.8, 0, 'k*', ms=10)
+    a_.text(-0.6, 2.2, 'rotation axis', fontsize=8)
+    a_.plot([0, 0], [-2.2, 2.2], color='gray', ls=':', lw=1)
+    a_.set_xlim(-2.4, 4.2); a_.set_ylim(-2.4, 2.4); a_.set_aspect('equal')
+    a_.set_xlabel('x / M'); a_.set_ylabel('z / M'); a_.legend(fontsize=7, loc='lower left')
+    a_.set_title('Kerr, a = 0.9 M: splitting inside the ergosphere')
+    b = ax[1]
+    aa = np.linspace(0, 1, 400)
+    rp = 1 + np.sqrt(1 - aa ** 2)
+    Mirr = np.sqrt(rp / 2)
+    b.plot(aa, 1 - Mirr, color=RED, lw=2, label='extractable rotational energy 1 - M_irr / M')
+    b.plot(aa, 0.5 * (np.sqrt(2 / rp) - 1), color=BLUE, lw=2, label='single splitting, best case')
+    b.plot(1, 1 - 1 / np.sqrt(2), 'o', color=RED); b.text(0.62, 0.285, '29.3% (a = M)', fontsize=8, color=RED)
+    b.plot(1, (np.sqrt(2) - 1) / 2, 'o', color=BLUE); b.text(0.62, 0.20, '20.7% (a = M)', fontsize=8, color=BLUE)
+    b.plot(0.9, 1 - np.sqrt((1 + np.sqrt(0.19)) / 2), 'ko', ms=4); b.text(0.66, 0.16, 'a = 0.9 M: 15.3%', fontsize=8)
+    b.set_xlabel('spin a / M'); b.set_ylabel('fraction of M (or of E0)'); b.legend(fontsize=8, loc='upper left')
+    b.set_title('How much energy can be extracted'); b.set_ylim(0, 0.4)
+    c = ax[2]
+    thd = np.linspace(0, 90, 300); thr = np.radians(thd)
+    for av, cl in [(0.5, BLUE), (0.9, GREEN), (1.0, RED)]:
+        rpv = 1 + np.sqrt(1 - av ** 2)
+        c.plot(thd, 1 + np.sqrt(1 - av ** 2 * np.cos(thr) ** 2), color=cl, lw=2, label='ergosurface, a = %.1f M' % av)
+        c.plot(thd, rpv * np.ones_like(thd), color=cl, lw=1.4, ls='--')
+    c.text(3, 1.47, 'horizons r+ (dashed)', fontsize=8)
+    c.set_xlabel('polar angle theta (deg); 90 = equator'); c.set_ylabel('r / M')
+    c.set_title('Ergoregion between r+ and r_E(theta)'); c.legend(fontsize=8, loc='upper left')
+    c.set_ylim(0.9, 2.15)
+    plt.tight_layout()
+    save('L3205-1-penrose-process')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
