@@ -1359,3 +1359,4 @@ import WikiPhysics.EntireFunctionExamples
 import WikiPhysics.Leptogenesis
 import WikiPhysics.ProjectionValuedMeasure
 import WikiPhysics.JPsiMeson
+import WikiPhysics.DegeneracyPressure
