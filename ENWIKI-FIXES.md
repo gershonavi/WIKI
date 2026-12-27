@@ -5592,3 +5592,7 @@ Status: proposed, not yet edited.
 ## 1329. Entire function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1330. Leptogenesis
+- No errors found.
+- Status: proposed, not yet edited.

@@ -61590,6 +61590,33 @@ def _h2003():
     plt.tight_layout()
     save('H2003-1-entire-function')
 
+@fig('L3436-1-leptogenesis')
+def _l3436():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    u = np.linspace(0, 12, 3000); du = u[1] - u[0]
+    Kn = lambda n, z: np.sum(np.exp(-z * (np.cosh(u) - 1)) * np.cosh(n * u)) * du
+    zz = np.linspace(0.05, 20, 8000); h = zz[1] - zz[0]; K = 5.0
+    k1 = np.array([Kn(1, z) for z in zz]); k2 = np.array([Kn(2, z) for z in zz]); e = np.exp(-zz)
+    Ne = 3 / 8 * zz ** 2 * k2 * e; D = K * zz * k1 / k2; W = K / 4 * zz ** 3 * k1 * e
+    N, L = Ne[0], 0.0; NN, LL = [], []
+    for i in range(len(zz)):
+        N = (N + h * D[i] * Ne[i]) / (1 + h * D[i]); L = (L + h * D[i] * (N - Ne[i])) / (1 + h * W[i]); NN.append(N); LL.append(L)
+    a.loglog(zz, NN, color=BLUE, lw=2, label='heavy neutrinos'); a.loglog(zz, Ne, color=BLUE, lw=1.2, ls='--', label='equilibrium')
+    a.loglog(zz, np.maximum(LL, 1e-9), color=RED, lw=2, label='B - L asymmetry / epsilon')
+    a.set_ylim(1e-5, 3); a.set_xlim(0.1, 20); a.set_xlabel('M / T (time runs to the right)'); a.set_ylabel('number per comoving volume'); a.set_title('Out-of-equilibrium decay, K = 5'); a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+    b.bar([-0.2, 0.8], [0, 28], 0.4, color=GREEN, label='baryons B'); b.bar([0.2, 1.2], [-79, -51], 0.4, color=RED, label='leptons L')
+    for x, y in [(-0.2, 0), (0.2, -79), (0.8, 28), (1.2, -51)]: b.text(x, y + (2 if y >= 0 else -8), '%d' % y, ha='center', fontsize=10)
+    b.axhline(0, color='k', lw=0.8); b.set_xticks([0, 1]); b.set_xticklabels(['before sphalerons', 'after sphalerons']); b.set_ylim(-95, 45); b.set_title('B - L = 79 is conserved; 28/79 becomes baryons'); b.legend(fontsize=9, loc='lower left')
+    c = ax[2]
+    M = np.logspace(7, 13, 200); eps = 3 / (16 * np.pi) * M * 5e-11 / 174 ** 2
+    c.loglog(M, 1.383e-3 * eps, color=BLUE, lw=2, label='perfect efficiency'); c.loglog(M, 1.383e-3 * eps * 0.005, color=RED, lw=2, label='efficiency 0.5 %')
+    c.axhspan(8.5e-11, 8.9e-11, color=GREEN, alpha=0.6); c.text(1.3e7, 1.2e-10, 'observed', color=GREEN, fontsize=9)
+    c.set_xlabel('heavy neutrino mass M1 (GeV)'); c.set_ylabel('largest possible n_B / s'); c.set_title('Lower bound on M1'); c.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L3436-1-leptogenesis')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
