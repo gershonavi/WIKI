@@ -54765,6 +54765,50 @@ def _l2104():
     plt.tight_layout()
     save('L2104-1-number-density')
 
+@fig('L4205-1-wigner-theorem')
+def _l4205():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: equatorial cross-section of the Bloch sphere: rotation vs reflection
+    t = np.linspace(0, 2 * np.pi, 400)
+    ax[0].plot(np.cos(t), np.sin(t), color='0.6', lw=1)
+    pts = {'|+>': (1, 0), '|+i>': (0, 1), '|->': (-1, 0), '|-i>': (0, -1)}
+    for k, (x, y) in pts.items():
+        ax[0].plot(x, y, 'o', color='k', ms=4); ax[0].text(x * 1.15, y * 1.15, k, ha='center', va='center', fontsize=9)
+    a0 = np.radians(30); p = np.array([np.cos(a0), np.sin(a0)])
+    ax[0].plot(*p, 'o', color=BLUE, ms=8); ax[0].text(p[0] + 0.05, p[1] + 0.08, 'psi', color=BLUE)
+    r = np.array([np.cos(a0 + np.pi / 2), np.sin(a0 + np.pi / 2)])
+    ax[0].plot(*r, 'o', color=GREEN, ms=8); ax[0].text(r[0] - 0.25, r[1] + 0.05, 'U psi', color=GREEN)
+    arc = np.linspace(a0, a0 + np.pi / 2, 50)
+    ax[0].plot(0.55 * np.cos(arc), 0.55 * np.sin(arc), color=GREEN, lw=1.5)
+    ax[0].text(-1.35, 1.25, 'rotation by 90 deg about z (unitary, det +1)', color=GREEN, fontsize=8)
+    q = np.array([p[0], -p[1]])
+    ax[0].plot(*q, 'o', color=RED, ms=8); ax[0].text(q[0] + 0.05, q[1] - 0.15, 'K psi', color=RED)
+    ax[0].annotate('', xy=q * 0.97, xytext=p * 0.97, arrowprops=dict(arrowstyle='->', color=RED, ls='--'))
+    ax[0].text(-1.35, -1.33, 'complex conjugation K: y -> -y (antiunitary, det -1)', color=RED, fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.4, 1.4); ax[0].set_ylim(-1.4, 1.4)
+    ax[0].set_xlabel('Bloch x'); ax[0].set_ylabel('Bloch y')
+    ax[0].set_title('Qubit: ray space = Bloch sphere\n(equator shown)', fontsize=10)
+    # 2: transition probability vs Bloch angle
+    th = np.linspace(0, 180, 300)
+    ax[1].plot(th, (1 + np.cos(np.radians(th))) / 2, color=BLUE, lw=2, label='|<psi|phi>|^2 = (1 + cos Theta) / 2')
+    for d, lab in [(0, 'same ray'), (90, '|0>, |+>: 1/2'), (180, 'orthogonal')]:
+        v = (1 + np.cos(np.radians(d))) / 2
+        ax[1].plot(d, v, 'o', color=RED); ax[1].text(d + (4 if d < 150 else -4), v + 0.04, lab, fontsize=8, ha='left' if d < 150 else 'right')
+    ax[1].set_xlabel('angle Theta between Bloch vectors (deg)'); ax[1].set_ylabel('transition probability')
+    ax[1].set_title('Transition probability depends only on the angle:\nsymmetries = isometries of the sphere = O(3)', fontsize=10)
+    ax[1].legend(fontsize=8, loc='upper right'); ax[1].set_ylim(-0.05, 1.15)
+    # 3: projective representation: spin 1/2 vs spin 1
+    tt = np.linspace(0, 4 * np.pi, 500)
+    ax[2].plot(tt / np.pi, np.cos(tt / 2), color=RED, lw=2, label='spin 1/2: <up|R(theta)|up> = e^{-i theta/2}, real part')
+    ax[2].plot(tt / np.pi, np.cos(tt), color=BLUE, lw=2, ls='--', label='spin 1 (m = 1): e^{-i theta}, real part')
+    ax[2].axvline(2, color='0.6', lw=0.8); ax[2].text(2.08, 0.15, 'theta = 2 pi:\nspin 1/2 gets -1', fontsize=8)
+    ax[2].set_xlabel('rotation angle theta / pi'); ax[2].set_ylabel('real part of phase')
+    ax[2].set_ylim(-1.2, 1.5)
+    ax[2].set_title('Projective representation of SO(3):\nU(2 pi) = -1 for half-integer spin', fontsize=10)
+    ax[2].legend(fontsize=7.5, loc='upper center')
+    plt.tight_layout()
+    save('L4205-1-wigner-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

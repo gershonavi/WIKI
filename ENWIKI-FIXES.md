@@ -4859,3 +4859,7 @@ Status: proposed, not yet edited.
 ## 1172. Number density
 - Section on units: the text says that number densities of gases are "on the order of 10^20" without a unit; at room temperature and 1 atm a gas has about 2.5×10^19 molecules per cm^3 and 2.5×10^25 per m^3, so the statement is only roughly right in cm^-3 and wrong by five orders of magnitude in the SI unit the section is about. The unit should be stated.
 - Status: proposed, not yet edited.
+
+## 1173. Wigner's theorem
+- No errors found.
+- Status: proposed, not yet edited.
