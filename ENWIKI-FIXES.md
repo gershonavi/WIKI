@@ -4819,3 +4819,8 @@ Status: proposed, not yet edited.
 - The epitaph is spelled "Aproximavit sidera"; the Latin verb is "approximavit" (with double p), which is also how the inscription is usually quoted.
 - The statement that he became an honorary citizen of Munich in 1824 carries a "citation needed" tag.
 - Status: proposed, not yet edited.
+
+## 1164. Superfluidity
+- The citation for the starling-murmuration study (Attanasi et al., "Information transfer and behavioural inertia in starling flocks", Nature Physics 10, 2014) gives the page range 615–698; the paper occupies pages 691–696.
+- The section on ultracold fermionic gases says superfluidity of fermionic lithium-6 was "experimentally proven" by the observation of vortices; the observation of a vortex lattice is strong evidence of superfluidity, but the wording overstates it relative to the cited source, which reports the observation of vortices.
+- Status: proposed, not yet edited.

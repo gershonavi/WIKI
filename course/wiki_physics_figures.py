@@ -54420,6 +54420,39 @@ def _l3206():
     plt.tight_layout()
     save('L3206-1-fraunhofer')
 
+@fig('L5202-1-superfluidity')
+def _l5202():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    p = np.linspace(0, 4, 400)
+    E_b = np.sqrt(p**2 + (p**2/2)**2)
+    a.plot(p, E_b, color=BLUE, lw=2, label='Bogoliubov: sqrt(c^2 p^2 + (p^2/2m)^2)')
+    a.plot(p, p**2/2, color=RED, lw=2, ls='--', label='free particle: p^2/2m')
+    a.plot(p, p, color=INK, lw=1, ls=':', label='line E = c p (slope v_c = c)')
+    a.set_xlabel('momentum p / (m c)'); a.set_ylabel('excitation energy E / (m c^2)')
+    a.set_xlim(0, 4); a.set_ylim(0, 8)
+    a.set_title('Landau criterion: v_c = min E(p)/p'); a.legend(fontsize=8, loc='upper left')
+    a = ax[1]
+    Tl = 2.1768
+    T = np.linspace(0, 2.4, 400)
+    rs = np.where(T < Tl, 1 - (T/Tl)**5.6, 0)
+    a.plot(T, rs, color=BLUE, lw=2, label='rho_s / rho (approx. fit)')
+    a.plot(T, 1 - rs, color=RED, lw=2, label='rho_n / rho')
+    a.axhline(0.07, color=GREEN, ls='--', lw=1.5, label='condensate fraction at T=0 (approx. 7-9 %)')
+    a.axvline(Tl, color=INK, lw=0.8, ls=':')
+    a.text(Tl - 0.06, 0.2, 'T_lambda = 2.177 K', rotation=90, ha='right', fontsize=9)
+    a.set_xlabel('temperature (K)'); a.set_ylabel('fraction')
+    a.set_title('Helium-4: superfluid vs condensate'); a.legend(fontsize=8, loc='center left')
+    a = ax[2]
+    Om = np.linspace(0, 2, 100)
+    k4 = 9.969e-8; k3 = 6.615e-8
+    a.plot(Om, 2*Om/k4/1e4, color=BLUE, lw=2, label='He-4, kappa = h/m4')
+    a.plot(Om, 2*Om/k3/1e4, color=RED, lw=2, label='He-3, kappa = h/(2 m3)')
+    a.set_xlabel('rotation rate Omega (rad/s)'); a.set_ylabel('vortex density (per cm^2)')
+    a.set_title('Feynman rule: n_v = 2 Omega / kappa'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5202-1-superfluidity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
