@@ -1184,3 +1184,4 @@ import WikiPhysics.QuantumFoundations
 import WikiPhysics.AcousticAttenuation
 import WikiPhysics.InterstellarMedium
 import WikiPhysics.RutherfordScattering
+import WikiPhysics.DeHaasVanAlphen
