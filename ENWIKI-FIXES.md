@@ -5083,3 +5083,7 @@ Status: proposed, not yet edited.
 - History: the text dates Robert von Helmholtz's conversion to the Ostwald-Freundlich form to his 1885 dissertation, while the cited reference is Annalen der Physik 263 (1886); the two dates should be reconciled.
 - The 2020 statement that the equation holds down to about 1 nm is sourced to a press article (Ars Technica) rather than the primary paper.
 - Status: proposed, not yet edited.
+
+## 1222. Stability theory
+- No errors found.
+- Status: proposed, not yet edited.

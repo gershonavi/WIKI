@@ -57296,6 +57296,57 @@ def _l4403():
     plt.tight_layout()
     save('L4403-1-kelvin-equation')
 
+@fig('L3405-1-stability-theory')
+def _l3405():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    xs = np.linspace(0, 1, 300)
+    a.plot(xs, xs, 'k', lw=0.8)
+    for r, col, x0, n in [(2.5, BLUE, 0.15, 25), (3.2, RED, 0.15, 40)]:
+        a.plot(xs, r * xs * (1 - xs), color=col, lw=1.8, label='r = %.1f' % r)
+        x = x0
+        px, py = [x], [0]
+        for i in range(n):
+            y = r * x * (1 - x)
+            px += [x, y]; py += [y, y]
+            x = y
+        a.plot(px, py, color=col, lw=0.7, alpha=0.8)
+    a.plot(0.6, 0.6, 'o', color=BLUE)
+    a.text(0.62, 0.53, 'x* = 0.6, slope -0.5', color=BLUE, fontsize=8)
+    a.text(0.30, 0.86, "x* = 0.6875 unstable (slope -1.2)\n2-cycle 0.513 <-> 0.799", color=RED, fontsize=8)
+    a.set_xlabel('x_n'); a.set_ylabel('x_n+1'); a.set_xlim(0, 1); a.set_ylim(0, 1)
+    a.set_title('Logistic map: cobweb diagrams')
+    a.legend(loc='upper left', fontsize=9)
+    b = ax[1]
+    tr = np.linspace(-4, 4, 400)
+    b.plot(tr, tr ** 2 / 4, 'k--', lw=1, label='trace^2 = 4 det')
+    b.axhline(0, color='k', lw=1); b.axvline(0, color='k', lw=1)
+    b.fill_between(tr[tr < 0], 0, 6, color=GREEN, alpha=0.15)
+    b.text(-3.6, 5.2, 'stable\n(Re < 0)', color=GREEN, fontsize=10)
+    b.text(-3.6, 1.2, 'sink\n(node)', fontsize=9); b.text(-2.3, 2.4, 'spiral\nsink', fontsize=9)
+    b.text(0.4, 3.5, 'spiral\nsource', fontsize=9); b.text(2.6, 1.2, 'source', fontsize=9)
+    b.text(-0.6, -2.5, 'saddle', fontsize=10)
+    b.plot(-1, 4, 'o', color=BLUE); b.text(-0.95, 4.2, 'damped oscillator', color=BLUE, fontsize=8)
+    b.plot(-0.5, -2.0, 'v', color=RED); b.text(-0.4, -1.85, 'pendulum at pi (det = -9.81)', color=RED, fontsize=8)
+    b.set_xlim(-4, 4); b.set_ylim(-3, 6)
+    b.set_xlabel('trace'); b.set_ylabel('determinant')
+    b.set_title('2x2 linear systems: trace-determinant plane')
+    b.legend(loc='upper right', fontsize=8)
+    c = ax[2]
+    th, om = np.meshgrid(np.linspace(-2 * np.pi, 2 * np.pi, 40), np.linspace(-6, 6, 30))
+    dth = om; dom = -9.81 * np.sin(th) - 0.5 * om
+    c.streamplot(th, om, dth, dom, color='0.5', density=1.2, linewidth=0.7)
+    for p in (-2 * np.pi, 0, 2 * np.pi):
+        c.plot(p, 0, 'o', color=BLUE, ms=8)
+    for p in (-np.pi, np.pi):
+        c.plot(p, 0, 'X', color=RED, ms=9)
+    c.text(0.15, 0.4, 'stable spiral', color=BLUE, fontsize=9)
+    c.text(np.pi + 0.1, 0.4, 'saddle', color=RED, fontsize=9)
+    c.set_xlabel('theta (rad)'); c.set_ylabel('d theta / dt (1/s)')
+    c.set_title('Damped pendulum: g/L = 9.81, b = 0.5')
+    plt.tight_layout()
+    save('L3405-1-stability-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
