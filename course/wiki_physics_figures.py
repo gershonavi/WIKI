@@ -54090,6 +54090,52 @@ def _l3203():
     plt.tight_layout()
     save('L3203-1-four-velocity')
 
+@fig('L4201-1-microstates')
+def _l4201():
+    from math import lgamma, comb
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: binomial multiplicity, sharpening with N
+    for N, col in [(4, GREEN), (100, BLUE), (10000, RED)]:
+        n = np.arange(0, N + 1)
+        lw = np.array([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) for k in n])
+        w = np.exp(lw - lw.max())
+        if N == 4:
+            ax[0].plot(n / N, w, 'o-', color=col, label='N = 4: 1, 4, 6, 4, 1')
+        else:
+            ax[0].plot(n / N, w, '-', color=col, lw=2, label='N = %d' % N)
+    ax[0].set_xlabel('fraction of spins up, n / N'); ax[0].set_ylabel('Omega(n) / Omega(N/2)')
+    ax[0].set_title('Microstates per macrostate (two-state spins)\nwidth of the peak shrinks like 1 / sqrt(N)', fontsize=10)
+    ax[0].legend(fontsize=8)
+    # 2: two Einstein solids sharing 6 quanta
+    qa = np.arange(0, 7)
+    oa = np.array([comb(q + 2, q) for q in qa]); ob = np.array([comb(6 - q + 2, 6 - q) for q in qa])
+    ax[1].bar(qa, oa * ob, color=BLUE)
+    for q, v, a_, b_ in zip(qa, oa * ob, oa, ob):
+        ax[1].text(q, v + 2, '%d x %d\n= %d' % (a_, b_, v), ha='center', fontsize=8)
+    ax[1].set_ylim(0, 130); ax[1].set_xlabel('quanta in solid A, q_A (q_A + q_B = 6)')
+    ax[1].set_ylabel('microstates of the combined system')
+    ax[1].set_title('Two Einstein solids, N_A = N_B = 3 oscillators\ntotal 462 microstates; most probable q_A = 3', fontsize=10)
+    # 3: phase space of a harmonic oscillator, quantum cells
+    th = np.linspace(0, 2 * np.pi, 400)
+    for nq in range(0, 6):
+        E = nq + 0.5          # in units of hbar*omega; x and p in natural units: E = (x^2 + p^2)/2
+        r = np.sqrt(2 * E)
+        ax[2].plot(r * np.cos(th), r * np.sin(th), color=RED if nq == 3 else BLUE, lw=2 if nq == 3 else 1)
+    for nb in range(0, 7):
+        r = np.sqrt(2 * nb)
+        ax[2].plot(r * np.cos(th), r * np.sin(th), color='0.75', lw=0.8, ls='--')
+    xo, yo = np.sqrt(8) * np.cos(th), np.sqrt(8) * np.sin(th)
+    xi, yi = np.sqrt(6) * np.cos(th[::-1]), np.sqrt(6) * np.sin(th[::-1])
+    ax[2].fill(np.concatenate([xo, xi]), np.concatenate([yo, yi]), color=GREEN, alpha=0.3, lw=0)
+    ax[2].text(-3.8, 3.4, 'green ring: area h, one state', color=GREEN, fontsize=8)
+    ax[2].text(0, -3.55, 'dashed: area h, 2h, 3h, ... ; solid: E_n = (n + 1/2) hbar omega', ha='center', fontsize=8)
+    ax[2].text(1.9, 2.25, 'n = 3', color=RED, fontsize=9)
+    ax[2].set_aspect('equal'); ax[2].set_xlim(-3.9, 3.9); ax[2].set_ylim(-3.9, 3.9)
+    ax[2].set_xlabel('position (natural units)'); ax[2].set_ylabel('momentum (natural units)')
+    ax[2].set_title('One microstate per phase-space cell of area h\n(1D harmonic oscillator)', fontsize=10)
+    plt.tight_layout()
+    save('L4201-1-microstates')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

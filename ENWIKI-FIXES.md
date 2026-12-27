@@ -4787,3 +4787,7 @@ Status: proposed, not yet edited.
 - The article states that the norm is ±c² "depending on the metric signature" and then works in the (−,+,+,+) signature without stating the resulting sign (−c²) explicitly; the sign should be given for the convention actually used.
 - The sentence "unlike most other four-vectors, the four-velocity has only 3 independent components" is misleading: it has four components, of which three are independent because of the normalization constraint; it should say so.
 - Status: proposed, not yet edited.
+
+## 1157. Microstate (statistical mechanics)
+- No errors found.
+- Status: proposed, not yet edited.
