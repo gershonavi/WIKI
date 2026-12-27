@@ -65785,6 +65785,34 @@ def _l3453():
     plt.tight_layout()
     save('L3453-1-implant')
 
+@fig('H3024-1-absolute-zero')
+def _h3024():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for P0, col, Tl in [(150, BLUE, -195.8), (100, GREEN, -195.8), (50, RED, -195.8)]:
+        t = np.array([Tl, 100]); a.plot(t, P0 * (1 + t / 273.15), color=col, lw=2.4); a.plot([-273.15, Tl], [0, P0 * (1 + Tl / 273.15)], color=col, lw=1.6, ls='--')
+        x = np.array([-195.8, -78.5, 0, 100]); a.plot(x, P0 * (1 + x / 273.15), 'o', color=col, ms=6)
+    a.axhline(0, color=INK, lw=.8); a.plot(-273.15, 0, 'k*', ms=14); a.text(-262, -14, '-273.15 °C', fontsize=11)
+    a.set_xlim(-300, 115); a.set_ylim(-22, 215); a.set_xlabel('temperature (°C)'); a.set_ylabel('pressure (kPa)'); a.set_title('Gas at constant volume: three fillings')
+    b = ax[1]; T = np.linspace(0, 1, 300)[1:]
+    def S(T, B):
+        x = np.minimum(np.hypot(B, .12) / T, 300); return np.log(2 * np.cosh(x)) - x * np.tanh(x)
+    r = .12 / np.hypot(.5, .12)
+    b.plot(T, S(T, 0) / np.log(2), color=BLUE, lw=2.4, label='field off'); b.plot(T, S(T, .5) / np.log(2), color=RED, lw=2.4, label='field on')
+    t0 = .9
+    for i in range(4):
+        s0, s1 = S(np.array([t0]), 0)[0] / np.log(2), S(np.array([t0]), .5)[0] / np.log(2)
+        b.annotate('', (t0, s1), (t0, s0), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5)); b.annotate('', (t0 * r, s1), (t0, s1), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5)); t0 *= r
+    b.set_xlim(0, 1); b.set_ylim(0, 1.05); b.set_xlabel('temperature (arb. units)'); b.set_ylabel('entropy per spin / k ln 2'); b.set_title('Magnetic cooling: every step is shorter'); b.legend(fontsize=10, loc='lower right')
+    d = ax[2]
+    items = [('room', 300, INK), ('liquid nitrogen', 77.4, BLUE), ('liquid helium', 4.22, BLUE), ('space (CMB)', 2.725, INK), ('CUORE cryostat', 6e-3, GREEN), ('first BEC, 1995', 1.7e-7, GREEN), ('Bremen, 2021', 3.8e-11, RED)]
+    for i, (n, T_, c_) in enumerate(items):
+        y = len(items) - 1 - i; d.plot(T_, y, 'o', color=c_, ms=9); d.plot([1e-12, T_], [y, y], color=c_, lw=1.2, alpha=.5)
+        d.text(T_ * 2.2, y - .12, n, fontsize=10)
+    d.set_xscale('log'); d.set_xlim(1e-12, 1e7); d.set_ylim(-.7, 6.7); d.set_yticks([]); d.set_xlabel('temperature (K)'); d.set_title('On this scale zero is infinitely far to the left')
+    plt.tight_layout()
+    save('H3024-1-absolute-zero')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
