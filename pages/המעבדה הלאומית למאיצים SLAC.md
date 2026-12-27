@@ -8,7 +8,7 @@
 
 המעבדה נוסדה ב-1962 על שטח של כ-172 הקטר של אוניברסיטת סטנפורד, ברחוב סנד היל, מערבית לקמפוס הראשי. המאיץ הראשי פועל מ-1966, והיה המאיץ הליניארי הארוך בעולם. מחקרים ב-SLAC זיכו בשלושה [פרסי נובל לפיזיקה](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%A1_%D7%A0%D7%95%D7%91%D7%9C_%D7%9C%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94):
 
-- 1976 – [קווארק הצ'ארם](https://he.wikipedia.org/wiki/%D7%A7%D7%95%D7%95%D7%90%D7%A8%D7%A7_%D7%A7%D7%A1%D7%95%D7%9D), ב[מזון J/ψ](https://he.wikipedia.org/wiki/%D7%9E%D7%96%D7%95%D7%9F_J-psi) ([ברטון ריכטר](https://he.wikipedia.org/wiki/%D7%91%D7%A8%D7%98%D7%95%D7%9F_%D7%A8%D7%99%D7%9B%D7%98%D7%A8)).
+- 1976 – [קווארק הצ'ארם](https://he.wikipedia.org/wiki/%D7%A7%D7%95%D7%95%D7%90%D7%A8%D7%A7_%D7%A7%D7%A1%D7%95%D7%9D), ב[מזון J/ψ](%D7%9E%D7%96%D7%95%D7%9F%20J-psi.md) ([ברטון ריכטר](https://he.wikipedia.org/wiki/%D7%91%D7%A8%D7%98%D7%95%D7%9F_%D7%A8%D7%99%D7%9B%D7%98%D7%A8)).
 - 1990 – מבנה הקווארקים בתוך פרוטונים ונייטרונים ([ריצ'רד טיילור](https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A6%27%D7%A8%D7%93_%D7%98%D7%99%D7%99%D7%9C%D7%95%D7%A8_%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%90%D7%99%29), יחד עם [ג'רום פרידמן](https://he.wikipedia.org/wiki/%D7%92%27%D7%A8%D7%95%D7%9D_%D7%A4%D7%A8%D7%99%D7%93%D7%9E%D7%9F) והנרי קנדל מ-MIT).
 - 1995 – [לפטון הטאו](https://he.wikipedia.org/wiki/%D7%98%D7%90%D7%95_%28%D7%97%D7%9C%D7%A7%D7%99%D7%A7%29) ([מרטין פרל](https://he.wikipedia.org/wiki/%D7%9E%D7%A8%D7%98%D7%99%D7%9F_%D7%A4%D7%A8%D7%9C)).
 
@@ -69,7 +69,7 @@
 
 ## ראו גם
 
-- [J/ψ](https://he.wikipedia.org/wiki/%D7%9E%D7%96%D7%95%D7%9F_J-psi)
+- [J/ψ](%D7%9E%D7%96%D7%95%D7%9F%20J-psi.md)
 - [טאו (חלקיק)](https://he.wikipedia.org/wiki/%D7%98%D7%90%D7%95_%28%D7%97%D7%9C%D7%A7%D7%99%D7%A7%29)
 - [לייזר אלקטרונים חופשיים](https://he.wikipedia.org/wiki/%D7%9C%D7%99%D7%99%D7%96%D7%A8_%D7%90%D7%9C%D7%A7%D7%98%D7%A8%D7%95%D7%A0%D7%99%D7%9D_%D7%97%D7%95%D7%A4%D7%A9%D7%99%D7%99%D7%9D)
 - [פרמילאב](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%9E%D7%99%D7%9C%D7%90%D7%91)
