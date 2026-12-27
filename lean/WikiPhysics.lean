@@ -1511,3 +1511,4 @@ import WikiPhysics.RegularizationPhysics
 import WikiPhysics.MagnesiumDiboride
 import WikiPhysics.IonImplantation
 import WikiPhysics.AbsoluteZeroArticle
+import WikiPhysics.DilutionRefrigerator
