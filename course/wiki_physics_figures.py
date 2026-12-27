@@ -56206,6 +56206,43 @@ def _l1103():
     plt.tight_layout()
     save('L1103-1-scalar-curvature')
 
+@fig('L1104-1-principal-quantum-number')
+def _l1104():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n in range(1, 8):
+        E = -13.6057 / n ** 2
+        a.hlines(E, 0, 1, color='k', lw=1.2)
+        if n <= 3:
+            a.text(1.02, E, 'n = %d  (%.2f eV)' % (n, E), va='center', fontsize=8)
+    a.hlines(0, 0, 1, color='gray', ls='--'); a.text(1.02, 0.3, 'ionization (n -> infinity)', fontsize=8)
+    for k, n2 in enumerate([2, 3, 4]):
+        a.annotate('', (0.12 + 0.07 * k, -13.6057), (0.12 + 0.07 * k, -13.6057 / n2 ** 2), arrowprops=dict(arrowstyle='->', color=BLUE))
+    for k, n2 in enumerate([3, 4, 5]):
+        a.annotate('', (0.55 + 0.07 * k, -13.6057 / 4), (0.55 + 0.07 * k, -13.6057 / n2 ** 2), arrowprops=dict(arrowstyle='->', color=RED))
+    a.text(0.1, -12.6, 'Lyman (UV)', color=BLUE, fontsize=8); a.text(0.52, -4.4, 'Balmer (H-alpha = 3->2)', color=RED, fontsize=8)
+    a.set_xlim(0, 1.7); a.set_ylim(-14.5, 1.2); a.set_xticks([]); a.set_ylabel('energy (eV)')
+    a.set_title('Hydrogen levels E = -13.6 eV / n^2')
+    b = ax[1]
+    r = np.linspace(0, 30, 1500)
+    R10 = 2 * np.exp(-r); R20 = (1 / np.sqrt(2)) * (1 - r / 2) * np.exp(-r / 2)
+    R30 = (2 / (3 * np.sqrt(3))) * (1 - 2 * r / 3 + 2 * r ** 2 / 27) * np.exp(-r / 3)
+    for R, col, lab in [(R10, BLUE, '1s (0 nodes)'), (R20, GREEN, '2s (1 node)'), (R30, RED, '3s (2 nodes)')]:
+        b.plot(r, r ** 2 * R ** 2, color=col, lw=2, label=lab)
+    for n, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        b.axvline(1.5 * n ** 2, color=col, ls=':', lw=1)
+    b.set_xlabel('r / a0'); b.set_ylabel('radial probability r^2 |R(r)|^2')
+    b.set_title('s states: n - 1 radial nodes, <r> = 1.5 n^2 a0 (dotted)'); b.legend(fontsize=8)
+    c = ax[2]
+    R31 = (8 / (27 * np.sqrt(6))) * r * (1 - r / 6) * np.exp(-r / 3)
+    R32 = (4 / (81 * np.sqrt(30))) * r ** 2 * np.exp(-r / 3)
+    for R, col, lab in [(R30, RED, '3s, l = 0: 2 nodes'), (R31, ORANGE, '3p, l = 1: 1 node'), (R32, GREEN, '3d, l = 2: 0 nodes')]:
+        c.plot(r, r ** 2 * R ** 2, color=col, lw=2, label=lab)
+    c.set_xlabel('r / a0'); c.set_ylabel('radial probability r^2 |R(r)|^2')
+    c.set_title('n = 3: nodes n - l - 1, same energy'); c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1104-1-principal-quantum-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

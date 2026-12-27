@@ -4989,3 +4989,7 @@ Status: proposed, not yet edited.
 ## 1201. Scalar curvature
 - The Ricci-decomposition passage says that the scalar-curvature part is "orthogonal to the difference between the Riemann tensor and itself", which is circular; the intended statement is that it is orthogonal to the difference between the Riemann tensor and its scalar-curvature part.
 - Status: proposed, not yet edited.
+
+## 1202. Principal quantum number
+- No errors found.
+- Status: proposed, not yet edited.
