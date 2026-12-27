@@ -12,9 +12,9 @@ import WikiPhysics.Basic
   (CODATA 2022 central value, taken as an exact input here; its relative uncertainty, 1.8 × 10⁻¹¹,
   is far below that of `m_e`). We prove that **every** `m_e` inside its bar gives `m_e/A_r(e)` inside
   the `m_u` bar (`mu_within_error_bar`).
-* **Molar mass constant** `M_u = N_A m_u`: between `0.99999999999` and `1.00000000001` × 10⁻³ kg/mol
-  is *not* claimed; we prove `M_u` lies in `[1.0000000007, 1.0000000014] g/mol`, i.e. it is no longer
-  exactly `1 g/mol` after the 2019 SI (the published value is `1.00000000105(31) g/mol`).
+* **Molar mass constant** `M_u = N_A m_u`: from the `m_u` bar we prove that `M_u` lies in
+  `[1.0000000007, 1.0000000014] g/mol`, so it is no longer exactly `1 g/mol` after the 2019 SI
+  (the published value is `1.00000000105(31) g/mol`).
 * **Energy equivalent** `m_u c²/e` between `931.4941032` and `931.4941042` MeV (with the bar of `m_u`).
 * **Arithmetic**: the ⁴He mass defect from atomic masses
   `2·1.00782503207 + 2·1.00866491595 − 4.00260325413 = 0.03037664191 u` (our quoted values) and its
