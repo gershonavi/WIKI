@@ -63149,6 +63149,34 @@ def _h3007():
     plt.tight_layout()
     save('H3007-1-quasiparticle')
 
+@fig('H2014-1-generating-function')
+def _h2014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    D = np.array([0, 1, 1, 1, 1, 1, 1]); S = np.convolve(D, D)
+    s1 = np.zeros(5, int); s2 = np.zeros(9, int)
+    for q in (1, 2, 2, 3, 3, 4): s1[q] += 1
+    for q in (1, 3, 4, 5, 6, 8): s2[q] += 1
+    T = np.convolve(s1, s2)
+    a.bar(np.arange(2, 13), S[2:13], color=BLUE, width=.6, label='two ordinary dice'); a.plot(np.arange(2, 13), T[2:13], 'o', color=RED, ms=9, mfc='none', mew=2, label='Sicherman dice\n1,2,2,3,3,4 and 1,3,4,5,6,8')
+    a.set_xticks(range(2, 13)); a.set_ylim(0, 8.6); a.set_xlabel('sum s'); a.set_ylabel('coefficient of x^s = number of ways'); a.legend(fontsize=9, loc='upper left'); a.set_title('Multiplying polynomials counts pairs')
+    b = ax[1]
+    n = np.arange(1, 21); F = [1, 1]
+    for _ in range(18): F.append(F[-1] + F[-2])
+    from math import comb, pi
+    C = [comb(2 * k, k) // (k + 1) for k in n]; p = (1 + 5 ** .5) / 2; m = np.linspace(1, 20, 200)
+    b.semilogy(n, C, 'o', color=RED, label='Catalan'); b.semilogy(m, 4 ** m / (np.sqrt(np.pi) * m ** 1.5), color=RED, lw=1.2, label='4^n / (sqrt(pi) n^1.5)')
+    b.semilogy(n, F, 's', color=BLUE, label='Fibonacci'); b.semilogy(m, p ** m / 5 ** .5, color=BLUE, lw=1.2, label='phi^n / sqrt(5)')
+    b.set_xlabel('n'); b.legend(fontsize=9); b.set_title('Nearest singularity sets the growth')
+    c = ax[2]
+    w = [1] + [0] * 30
+    for q in (1, 2, 5):
+        for i in range(q, 31): w[i] += w[i - q]
+    c.bar(range(31), w, color=GREEN, width=.7); c.bar([10], [w[10]], color=RED, width=.7); c.text(10, w[10] + 1.5, '10 ways\nto pay 10', ha='center', fontsize=9.5, color=RED)
+    c.set_xlabel('amount n'); c.set_ylabel('coefficient of x^n'); c.set_title('1/((1-x)(1-x^2)(1-x^5)): paying with 1, 2, 5')
+    plt.tight_layout()
+    save('H2014-1-generating-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
