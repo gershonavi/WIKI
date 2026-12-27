@@ -5078,3 +5078,8 @@ Status: proposed, not yet edited.
 - In the resistivity table, "Single-crystal Ag | 1.49 | 115.4%" is inconsistent with the IACS definition (100% = 1.7241 μΩ·cm) used for the other rows: 1.7241/1.49 = 115.7%.
 - In the section on metals, "catalytic chemistry, surface physics, electrons, and monochromators" lists "electrons" as if it were a field of study; the list is garbled.
 - Status: proposed, not yet edited.
+
+## 1221. Kelvin equation
+- History: the text dates Robert von Helmholtz's conversion to the Ostwald-Freundlich form to his 1885 dissertation, while the cited reference is Annalen der Physik 263 (1886); the two dates should be reconciled.
+- The 2020 statement that the equation holds down to about 1 nm is sourced to a press article (Ars Technica) rather than the primary paper.
+- Status: proposed, not yet edited.

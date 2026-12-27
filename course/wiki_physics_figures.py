@@ -57253,6 +57253,49 @@ def _l5400():
     plt.tight_layout()
     save('L5400-1-single-crystal')
 
+@fig('L4403-1-kelvin-equation')
+def _l4403():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lK = 1.049  # nm, water at 25 C
+    a = ax[0]
+    r = np.logspace(-0.3, 3, 400)
+    a.semilogx(r, np.exp(lK / r), color=BLUE, label='convex droplet: exp(+lK / r)')
+    a.semilogx(r, np.exp(-lK / r), color=RED, label='concave meniscus: exp(-lK / r)')
+    a.axhline(1, color='gray', lw=0.7, ls='--')
+    for rr in [1, 10]:
+        a.plot(rr, np.exp(lK / rr), 'o', color='k', ms=4)
+        a.annotate('r = %g nm: %.2f' % (rr, np.exp(lK / rr)), (rr, np.exp(lK / rr)), xytext=(8, 4),
+                   textcoords='offset points', fontsize=8)
+    a.set_ylim(0, 3.2); a.set_xlabel('radius of curvature r (nm)'); a.set_ylabel('p / p0')
+    a.set_title('Water at 25 C, Kelvin length lK = 1.05 nm')
+    a.legend(fontsize=8, loc='lower right')
+    b = ax[1]
+    gam, Vm, RT, kT = 0.072, 18.07e-6, 2479.0, 4.116e-21
+    rr = np.linspace(0.01, 2.0, 500) * 1e-9
+    for S, col in [(2, GREEN), (3, BLUE), (4, RED)]:
+        A = RT * np.log(S)
+        G = -(4 * np.pi * rr**3 / (3 * Vm)) * A + 4 * np.pi * rr**2 * gam
+        b.plot(rr * 1e9, G / kT, color=col, label='S = %g' % S)
+        rs = 2 * gam * Vm / A
+        Gs = 4 * np.pi / 3 * rs**2 * gam
+        b.plot(rs * 1e9, Gs / kT, 'o', color=col, ms=5)
+    b.axhline(0, color='gray', lw=0.7)
+    b.set_ylim(-60, 200); b.set_xlim(0, 2)
+    b.set_xlabel('droplet radius (nm)'); b.set_ylabel('Delta G / kT')
+    b.set_title('Nucleation barrier; maximum at the Kelvin radius')
+    b.legend(fontsize=8)
+    c = ax[2]
+    h = np.linspace(0.05, 0.99, 400)
+    c.semilogy(h * 100, lK / (-np.log(h)), color=BLUE, label='hemispherical meniscus')
+    c.semilogy(h * 100, lK / 2 / (-np.log(h)), color=GREEN, ls='--', label='cylindrical meniscus (one curvature)')
+    c.plot([50], [lK / np.log(2)], 'o', color=RED)
+    c.annotate('50 %: 1.51 nm', (50, lK / np.log(2)), xytext=(20, 6), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('relative humidity (%)'); c.set_ylabel('largest filled pore radius (nm)')
+    c.set_title('Capillary condensation of water')
+    c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L4403-1-kelvin-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
