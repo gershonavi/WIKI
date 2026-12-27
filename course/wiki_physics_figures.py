@@ -64092,6 +64092,33 @@ def _l4431():
     plt.tight_layout()
     save('L4431-1-ionosonde')
 
+@fig('H3012-1-phase-velocity')
+def _h3012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    k0, s = 2 * np.pi, .28 * np.pi / 2
+    x = np.linspace(-4, 14, 1800); K = np.linspace(k0 - 4 * s, k0 + 4 * s, 400); W = np.exp(-(K - k0) ** 2 / 2 / s ** 2)
+    vp = 1.0; g = k0 * vp ** 2
+    for i, t in enumerate(np.arange(0, 9, 1.0)):
+        u = (W[:, None] * np.cos(K[:, None] * x - np.sqrt(g * K)[:, None] * t)).sum(0) / W.sum()
+        a.plot(x, t + .45 * u, color='k', lw=1)
+    t = np.array([0, 8]); a.plot(-1 + vp * t, t, color=RED, lw=2.4, label='a crest: phase velocity')
+    a.plot(vp / 2 * t, t, color=BLUE, lw=2.4, label='the group: half as fast')
+    a.set_xlim(-3.5, 9); a.set_ylim(-.7, 10.6); a.set_xlabel('position (wavelengths)'); a.set_ylabel('time (periods)'); a.set_title('Deep-water waves'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]
+    k = np.linspace(0, 2.2, 300); b.plot(k, np.sqrt(k), color='k', lw=2.6, label='deep water: omega = sqrt(g k)')
+    b.plot(k, k, '--', color=RED, lw=1.8, label='line from origin: phase velocity')
+    b.plot(k, 1 + .5 * (k - 1), '--', color=BLUE, lw=1.8, label='tangent: group velocity')
+    b.plot(1, 1, 'o', color='k', ms=8); b.set_xlim(0, 2.2); b.set_ylim(0, 2.2); b.set_xlabel('wave number k'); b.set_ylabel('omega'); b.set_title('Two slopes at one point'); b.legend(fontsize=9)
+    c_ = ax[2]
+    f = np.linspace(6.6, 18, 600); r = np.sqrt(1 - (6.557 / f) ** 2)
+    c_.plot(f, 1 / r, color=RED, lw=2.4, label='phase velocity'); c_.plot(f, r, color=BLUE, lw=2.4, label='group velocity')
+    c_.axhline(1, color='0.5', ls=':'); c_.axvline(6.557, color='0.5', ls='--'); c_.text(6.75, 2.6, 'cutoff 6.557 GHz', fontsize=9)
+    c_.plot([10, 10], [1.3245, .755], 'o', color='k'); c_.text(10.3, 1.36, '10 GHz: 1.324 c', fontsize=10); c_.text(10.3, .66, '0.755 c', fontsize=10)
+    c_.set_ylim(0, 3); c_.set_xlim(6, 18); c_.set_xlabel('frequency (GHz)'); c_.set_ylabel('velocity / c'); c_.set_title('Rectangular waveguide, 22.86 mm'); c_.legend(fontsize=9)
+    plt.tight_layout()
+    save('H3012-1-phase-velocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

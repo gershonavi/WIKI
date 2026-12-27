@@ -5968,3 +5968,7 @@ Status: proposed, not yet edited.
 ## 1418. Ionosonde
 - The article never says what an ionogram is read for: the critical frequency of a layer and its relation to the peak electron density (N in m^-3 = 1.24e10 f^2 with f in MHz) are not mentioned.
 - Status: proposed, not yet edited.
+
+## 1419. Phase velocity
+- No errors found.
+- Status: proposed, not yet edited.
