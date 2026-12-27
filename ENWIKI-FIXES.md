@@ -6071,3 +6071,7 @@ Status: proposed, not yet edited.
 ## 1443. Rotating reference frame
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1444. Poincaré group
+- "Overview": the text attributes "three degrees of freedom" to reflections through a plane, described as the freedom in the orientation of that plane. The orientation of a plane in space has two degrees of freedom (a unit normal up to sign); the count of three needs the rotations, i.e. products of two reflections. The wording should say so.
+- Status: proposed, not yet edited.

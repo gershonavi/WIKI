@@ -64663,6 +64663,23 @@ def _l4432():
     plt.tight_layout()
     save('L4432-1-rotating-frame')
 
+@fig('H1017-1-poincare-group')
+def _h1017():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    a.plot([-2, 2], [-2, 2], color=GREY, lw=.8, ls=':'); a.plot([-2, 2], [2, -2], color=GREY, lw=.8, ls=':')
+    ar = lambda p, q, c: a.annotate('', q, p, arrowprops=dict(arrowstyle='->', color=c, lw=2.4))
+    ar((0, 0), (0, 1), BLUE); ar((0, 1), (-.75, 1.25), BLUE); a.plot(-.75, 1.25, 'o', color=BLUE, ms=9); a.text(-1.9, 1.7, 'shift, then boost\n(1.25, -0.75)', color=BLUE)
+    a.plot(0, 1, 's', color=RED, ms=9); a.text(.1, .8, 'boost, then shift\n(1, 0)', color=RED, va='center'); a.plot(0, 0, 'o', color='k'); u = np.linspace(-1.2, 1.2, 100); a.plot(np.sinh(u), np.cosh(u), color=GREEN, lw=1.5, ls='--'); a.text(1.0, 1.72, 'same interval', color=GREEN, fontsize=9, ha='right')
+    a.set_xlim(-2, 2); a.set_ylim(-.3, 2); a.set_xlabel('x'); a.set_ylabel('ct'); a.set_title('The order matters (speed 0.6 c)')
+    b = ax[1]; p = np.linspace(-3, 3, 300)
+    for m, col, n in ((0, 'k', 'm = 0'), (1, BLUE, 'm = 1'), (2, RED, 'm = 2')): b.plot(p, np.sqrt(p * p + m * m), color=col, lw=2.4, label=n)
+    for q in (0, .75, 2.4): b.plot(q, np.sqrt(q * q + 1), 'o', color=BLUE)
+    b.annotate('', (2.3, 2.62), (.85, 1.5), arrowprops=dict(arrowstyle='->', color=GREY, connectionstyle='arc3,rad=-.1')); b.text(1.0, 2.35, 'boost', color=GREY); b.set_ylim(0, 3.8); b.legend(); b.set_xlabel('momentum'); b.set_ylabel('energy'); b.set_title('Mass shells')
+    c_ = ax[2]; s = np.array([0, .5, 1, 1.5, 2]); c_.bar(np.arange(5) - .18, 2 * s + 1, .36, color=BLUE, label='massive: 2s + 1'); c_.bar(np.arange(5) + .18, np.where(s == 0, 1, 2), .36, color=RED, label='massless: +s and -s')
+    c_.set_xticks(range(5)); c_.set_xticklabels(['0', '1/2', '1', '3/2', '2']); c_.set_xlabel('spin'); c_.set_ylabel('number of spin states'); c_.legend(); c_.set_title('Spin states of a particle')
+    plt.tight_layout()
+    save('H1017-1-poincare-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
