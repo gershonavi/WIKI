@@ -4601,3 +4601,7 @@ Status: proposed, not yet edited.
 ## 1116. Polarizability
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1117. Fokker–Planck equation
+- No errors found.
+- Status: proposed, not yet edited.

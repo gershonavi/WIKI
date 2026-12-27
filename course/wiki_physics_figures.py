@@ -52308,6 +52308,36 @@ def _l5017():
     plt.tight_layout()
     save('L5017-1-polarizability')
 
+@fig('L5016-1-fokker-planck')
+def _l5016():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    D = 4.29e-13
+    x = np.linspace(-6e-6, 6e-6, 400)
+    for t, col in [(0.1, RED), (1.0, BLUE), (10.0, GREEN)]:
+        p = np.exp(-x**2/(4*D*t))/np.sqrt(4*np.pi*D*t)
+        a.plot(x*1e6, p*1e-6, color=col, lw=2, label='t = %g s, rms = %.2f um' % (t, np.sqrt(2*D*t)*1e6))
+    a.set_xlabel('x (micrometres)'); a.set_ylabel('p (per micrometre)'); a.set_title('Free diffusion of a 1 um bead in water')
+    a.legend(fontsize=8)
+    a = ax[1]
+    th = 106.0; var = 4.045e-15; x0 = 200e-9
+    x = np.linspace(-300e-9, 400e-9, 400)
+    for t, col in [(0.0005, RED), (0.005, ORANGE), (0.02, BLUE), (0.1, GREEN)]:
+        m = x0*np.exp(-th*t); v = var*(1 - np.exp(-2*th*t))
+        a.plot(x*1e9, np.exp(-(x - m)**2/(2*v))/np.sqrt(2*np.pi*v)*1e-9, color=col, lw=2, label='t = %g ms' % (t*1e3))
+    a.set_xlabel('x (nm)'); a.set_ylabel('p (per nm)'); a.set_title('Ornstein-Uhlenbeck: optical trap'); a.legend(fontsize=8)
+    a = ax[2]
+    xx = np.linspace(-2, 2, 400)
+    U = 4*(xx**2 - 1)**2
+    ps = np.exp(-U); ps /= ps.sum()*(xx[1] - xx[0])
+    a.plot(xx, U, color=GREY, lw=2, label='U(x) / kT')
+    a2 = a.twinx(); a2.spines['right'].set_visible(True)
+    a2.plot(xx, ps, color=BLUE, lw=2, label='p_s = exp(-U / kT) / Z')
+    a.set_ylim(0, 8); a.set_xlabel('x'); a.set_ylabel('U / kT', color=GREY); a2.set_ylabel('stationary density', color=BLUE)
+    a.set_title('Boltzmann distribution in a double well')
+    plt.tight_layout()
+    save('L5016-1-fokker-planck')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
