@@ -1167,3 +1167,4 @@ import WikiPhysics.CPTTheorem
 import WikiPhysics.TeslaUnit
 import WikiPhysics.ElectronicBandStructure
 import WikiPhysics.PlasmaFrequency
+import WikiPhysics.DeSitterSpace
