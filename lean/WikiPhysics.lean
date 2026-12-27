@@ -1238,3 +1238,4 @@ import WikiPhysics.MottTransition
 import WikiPhysics.RefractiveIndex
 import WikiPhysics.EnergyCondition
 import WikiPhysics.ArchitecturalAcoustics
+import WikiPhysics.KinematicViscosity
