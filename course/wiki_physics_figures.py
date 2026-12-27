@@ -53040,6 +53040,41 @@ def _l4101():
     plt.tight_layout()
     save('L4101-1-lens')
 
+@fig('L5102-1-ultrasound')
+def _l5102():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    f = np.logspace(np.log10(2e4), np.log10(1e8), 300)
+    for cc, lab, col in [(343, 'air, 343 m/s', BLUE), (1480, 'water, 1480 m/s', GREEN), (1540, 'soft tissue, 1540 m/s', RED)]:
+        a.loglog(f, cc/f*1e3, color=col, lw=2, label=lab)
+    a.plot([2e4], [343/2e4*1e3], 'o', color=BLUE)
+    a.text(2.4e4, 343/2e4*1e3, '17.2 mm at 20 kHz', fontsize=9, va='bottom')
+    a.plot([5e6], [1540/5e6*1e3], 'o', color=RED)
+    a.text(5.8e6, 0.33, '0.31 mm at 5 MHz', fontsize=9)
+    a.set_xlabel('frequency (Hz)'); a.set_ylabel('wavelength (mm)')
+    a.set_title('Wavelength = c / f'); a.legend(fontsize=8, loc='lower left')
+    a = ax[1]
+    names = ['tissue/air', 'tissue/bone', 'fat/muscle']
+    Z = [(1.63, 0.000413), (1.63, 7.8), (1.38, 1.70)]
+    Rv = [((z2-z1)/(z2+z1))**2 for z1, z2 in Z]
+    bars = a.bar(names, Rv, color=[BLUE, GREEN, RED])
+    for b_, r in zip(bars, Rv):
+        a.text(b_.get_x()+b_.get_width()/2, r*1.3, '%.3g' % r, ha='center', fontsize=10)
+    a.set_yscale('log'); a.set_ylim(5e-3, 3)
+    a.set_ylabel('intensity reflection R = ((Z2-Z1)/(Z2+Z1))^2')
+    a.set_title('Reflection at interfaces')
+    a = ax[2]
+    d = np.linspace(0, 15, 200)
+    for fm, col in [(2, BLUE), (5, GREEN), (10, RED), (15, GREY)]:
+        a.plot(d, -0.5*fm*2*d, color=col, lw=2, label='%d MHz' % fm)
+    a.plot([10], [-50], 'o', color='k')
+    a.text(10.3, -45, '5 MHz, 10 cm: -50 dB', fontsize=9)
+    a.set_ylim(-160, 5)
+    a.set_xlabel('target depth (cm)'); a.set_ylabel('round-trip attenuation (dB)')
+    a.set_title('0.5 dB/(cm MHz): depth vs frequency'); a.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L5102-1-ultrasound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
