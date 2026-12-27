@@ -52796,6 +52796,71 @@ def _l5100():
     plt.tight_layout()
     save('L5100-1-bose-einstein-statistics')
 
+@fig('L4100-1-tin-dioxide')
+def _l4100():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) rutile cell projected on the ab plane, u = 0.307
+    a = 1.0; u = 0.307
+    a0 = ax[0]
+    for (x, y) in [(0, 0), (1, 0), (0, 1), (1, 1)]:
+        a0.plot(x, y, 'o', ms=18, color=BLUE, zorder=3)
+    a0.plot(0.5, 0.5, 'o', ms=18, color=BLUE, mfc='white', mew=2.5, zorder=3)
+    Oz0 = [(u, u), (1 - u, 1 - u)]
+    Oz5 = [(0.5 + u, 0.5 - u), (0.5 - u, 0.5 + u)]
+    for (x, y) in Oz0:
+        a0.plot(x, y, 'o', ms=11, color=RED, zorder=4)
+    for (x, y) in Oz5:
+        a0.plot(x, y, 'o', ms=11, color=RED, mfc='white', mew=2, zorder=4)
+    for (x, y) in Oz0:
+        a0.plot([0 if x < 0.5 else 1, x], [0 if y < 0.5 else 1, y], color='0.5', lw=1)
+        a0.plot([0.5, x], [0.5, y], color='0.5', lw=1, ls=':')
+    a0.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], 'k-', lw=1)
+    a0.set_aspect('equal'); a0.set_xlim(-0.2, 1.2); a0.set_ylim(-0.55, 1.15)
+    a0.set_xticks([0, 0.5, 1]); a0.set_yticks([0, 0.5, 1])
+    a0.set_xlabel('x / a'); a0.set_ylabel('y / a')
+    a0.plot([], [], 'o', color=BLUE, label='Sn at z = 0'); a0.plot([], [], 'o', color=BLUE, mfc='white', label='Sn at z = c/2')
+    a0.plot([], [], 'o', color=RED, label='O at z = 0'); a0.plot([], [], 'o', color=RED, mfc='white', label='O at z = c/2')
+    a0.legend(fontsize=8, loc='lower center', ncol=2, bbox_to_anchor=(0.5, -0.02))
+    a0.set_title('Rutile cell of SnO2 (u = 0.307), view along c', fontsize=10)
+    # (b) optical window of a doped film: interband edge and Drude plasma edge
+    hbar = 1.054571817e-34; e = 1.602176634e-19; me = 9.1093837e-31; eps0 = 8.8541878e-12; c = 2.99792458e8
+    lam = np.linspace(0.25, 3.0, 2000) * 1e-6
+    w = 2 * np.pi * c / lam
+    epsinf = 4.0; ms = 0.3 * me; mu = 20e-4
+    gam = e / (ms * mu)
+    for ncar, col in [(2e26, GREEN), (5e26, RED), (1e27, BLUE)]:
+        wp2 = ncar * e**2 / (eps0 * epsinf * ms)
+        eps = epsinf * (1 - wp2 / (w**2 + 1j * gam * w))
+        N = np.sqrt(eps)
+        R = np.abs((N - 1) / (N + 1))**2
+        alpha_free = 2 * w * N.imag / c
+        E = hbar * w / e
+        alpha_gap = np.where(E > 3.6, 1.5e7 * np.sqrt(np.clip(E - 3.6, 0, None)), 0) * 1e2
+        t = 500e-9
+        T = (1 - R) * np.exp(-(alpha_free + alpha_gap) * t)
+        ax[1].plot(lam * 1e6, T, color=col, lw=2, label='n = %.0e cm^-3' % (ncar * 1e-6))
+    ax[1].axvline(0.344, color='0.5', ls=':', lw=1)
+    ax[1].text(0.36, 0.05, 'gap edge\n344 nm', fontsize=8)
+    ax[1].axvspan(0.38, 0.75, color='0.92', zorder=0)
+    ax[1].text(0.42, 0.93, 'visible', fontsize=8)
+    ax[1].set_xlabel('wavelength (um)'); ax[1].set_ylabel('transmittance (model)')
+    ax[1].set_title('Doped SnO2 film, 500 nm: Drude model', fontsize=10)
+    ax[1].set_ylim(0, 1); ax[1].legend(fontsize=8, loc='upper right')
+    # (c) carbothermal reduction: Delta G(T)
+    T = np.linspace(300, 1700, 300)
+    dH1, dS1 = 356.6e3, 386.2   # SnO2 + 2C -> Sn + 2CO
+    dH2, dS2 = 184.1e3, 210.3   # SnO2 + C -> Sn + CO2
+    ax[2].plot(T, (dH1 - T * dS1) / 1e3, color=RED, lw=2, label='SnO2 + 2C -> Sn + 2CO')
+    ax[2].plot(T, (dH2 - T * dS2) / 1e3, color=BLUE, lw=2, label='SnO2 + C -> Sn + CO2')
+    ax[2].axhline(0, color='0.4', lw=0.8)
+    ax[2].plot(dH1 / dS1, 0, 'ko'); ax[2].text(dH1 / dS1 + 20, 15, 'T* = %.0f K' % (dH1 / dS1), fontsize=8)
+    ax[2].axvspan(1473, 1573, color='0.9'); ax[2].text(1180, 200, 'industrial\n1200-1300 C', fontsize=8)
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('Delta G (kJ per mol SnO2)')
+    ax[2].set_title('Reduction by carbon (constant Delta H, Delta S)', fontsize=10)
+    ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L4100-1-tin-dioxide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

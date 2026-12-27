@@ -4659,3 +4659,8 @@ Status: proposed, not yet edited.
 ## 1129. Bose–Einstein statistics
 - Section "Derivation from the microcanonical ensemble" (or its closing remarks) states the distribution "holds even for a system of interacting bosons", which contradicts the lead, which says the statistics "apply only to" non-interacting bosons; the Bose–Einstein occupation formula is exact only for non-interacting particles (or quasiparticles treated as such).
 - Status: proposed, not yet edited.
+
+## 1130. Tin(IV) oxide
+- Lead: the compound is called "colourless", while the infobox gives the appearance as "gray tetragonal crystals"; and the lead calls it "amphoteric" while the text later says it is not amphoteric. Each pair is mutually inconsistent and should be reconciled against the cited sources.
+- Infobox: the density 6.85 g/cm³ is about 2% below the X-ray density implied by the lattice constants given in the same article (a = 4.737 Å, c = 3.185 Å, Z = 2 give 2 × 150.708 / (6.022 × 10²³ × 71.47 × 10⁻²⁴ cm³) ≈ 7.00 g/cm³), and below the specific gravity 6.98–7.1 given in the article on cassiterite. The value should be checked against the cited source.
+- Status: proposed, not yet edited.
