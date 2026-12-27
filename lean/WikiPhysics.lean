@@ -1327,3 +1327,4 @@ import WikiPhysics.Ellipsometry
 import WikiPhysics.TerminalVelocity
 import WikiPhysics.LISAMission
 import WikiPhysics.PorousMedium
+import WikiPhysics.OrrSommerfeld
