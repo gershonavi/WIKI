@@ -1354,3 +1354,4 @@ import WikiPhysics.Metamaterial
 import WikiPhysics.BandGap
 import WikiPhysics.DivergenceTheoremExamples
 import WikiPhysics.CondensedMatterPhysics
+import WikiPhysics.Magnetization
