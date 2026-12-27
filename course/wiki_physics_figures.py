@@ -62748,6 +62748,47 @@ def _l1137():
     plt.tight_layout()
     save('L1137-1-ybco')
 
+@fig('L4424-1-g-factor')
+def _l4424():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    names = ['classical\nrotor', 'orbital', 'Dirac', 'electron', 'proton', 'neutron', 'deuteron']
+    v = [1, 1, 2, 2.00232, 5.58569, -3.82609, 0.85744]
+    cols = ['#bbbbbb', '#bbbbbb', '#888888', BLUE, RED, GREEN, '#aa7711']
+    a.bar(range(7), v, color=cols)
+    for i, x in enumerate(v):
+        a.text(i, x + (0.15 if x > 0 else -0.45), f'{x:.4g}', ha='center', fontsize=9)
+    a.axhline(0, color='k', lw=0.7); a.axhline(2, color='gray', ls=':')
+    a.set_xticks(range(7)); a.set_xticklabels(names, fontsize=8)
+    a.set_ylim(-4.8, 6.6)
+    a.set_ylabel('g (relative to the natural magneton)')
+    a.set_title('Structureless particles: g = 2. Nucleons: not 2')
+    b = ax[1]
+    B = np.linspace(0, 1, 50); mu = 13.996
+    for name, g, ms, off, col in [('S1/2, g = 2', 2, [-.5, .5], 0, BLUE), ('P1/2, g = 2/3', 2/3, [-.5, .5], 45, GREEN),
+                                  ('P3/2, g = 4/3', 4/3, [-1.5, -.5, .5, 1.5], 100, RED)]:
+        for m in ms:
+            b.plot(B, off + g * m * mu * B, color=col)
+            b.text(1.02, off + g * m * mu - 1.5, f'{m:+.1f}', fontsize=8, color=col)
+        b.text(0.03, off + 7, name, fontsize=9, color=col)
+    b.set_xlim(0, 1.16); b.set_ylim(-25, 138)
+    b.set_xlabel('magnetic field (T)'); b.set_ylabel('level shift / h (GHz), levels offset')
+    b.set_title('Lande factors: each level splits at its own rate')
+    c = ax[2]
+    P = np.linspace(0, 0.10, 100)
+    mus = 0.879804
+    c.plot(P * 100, mus - 1.5 * P * (mus - 0.5), color=BLUE, label='mixture of S and D states')
+    c.axhline(0.857438, color=RED, ls='--', label='measured deuteron moment 0.8574')
+    c.axhline(mus, color='gray', ls=':', label='proton + neutron, 0.8798')
+    c.plot([3.926], [0.857438], 'o', color=RED)
+    c.annotate('about 4 % D state', (3.926, 0.857438), (5.2, 0.866), arrowprops=dict(arrowstyle='->'), fontsize=9)
+    c.set_xlabel('D-state probability (%)'); c.set_ylabel('magnetic moment (nuclear magnetons)')
+    c.set_ylim(0.815, 0.895)
+    c.set_title('What the deuteron moment reveals')
+    c.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L4424-1-g-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

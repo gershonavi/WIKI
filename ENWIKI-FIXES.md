@@ -5758,3 +5758,7 @@ Status: proposed, not yet edited.
 ## 1368. Yttrium barium copper oxide
 - The critical temperature is given as 93 K in the lead and as 95 K at optimum oxygen content further down; the two figures should be reconciled.
 - Status: proposed, not yet edited.
+
+## 1369. G-factor (physics)
+- The muon section is out of date: it stops at the April 2021 Fermilab result and the 4.2-sigma discrepancy, and says that part of the difference "is not explained by the Standard Model". The final Fermilab result (June 2025, world average 0.001165920715(145)) agrees with the 2025 Theory Initiative prediction (0.00116592033(62)).
+- Status: proposed, not yet edited.
