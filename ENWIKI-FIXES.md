@@ -4967,3 +4967,8 @@ Status: proposed, not yet edited.
 - Hanbury Brown–Twiss paragraph: the interferometer baselines are given as "hundreds or thousands of miles"; the HBT radio intensity interferometer used baselines of the order of kilometres and the Narrabri optical one up to about 188 m. Suggest dropping the distance or giving the actual baselines.
 - Applications: the quantum Hall effect is listed as a coherent-state effect "in low-temperature superconducting semiconductors"; the quantum Hall effect is not a superconducting phenomenon (two-dimensional electron gases in semiconductor heterostructures are not superconducting).
 - Status: proposed, not yet edited.
+
+## 1197. Crystal structure
+- Quartz is first described correctly as SiO4 tetrahedra linked by shared vertices (corners), but a later sentence says that "2 out of 4 of each the edges" are shared; in quartz the tetrahedra share corners, not edges.
+- The text switches between the notations (hkℓ) and (ℓmn) for the same Miller indices.
+- Status: proposed, not yet edited.

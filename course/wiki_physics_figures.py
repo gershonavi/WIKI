@@ -55984,6 +55984,55 @@ def _l4302():
     plt.tight_layout()
     save('L4302-1-coherent-state')
 
+@fig('L1102-1-crystal-lattice')
+def _l1102():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a1 = np.array([1.0, 0.0]); a2 = np.array([0.35, 0.9])
+    pts = np.array([i * a1 + j * a2 for i in range(-1, 6) for j in range(-1, 5)])
+    a.plot(pts[:, 0], pts[:, 1], 'o', color=BLUE, ms=6)
+    o = 1 * a1 + 1 * a2
+    a.annotate('', o + a1, o, arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.annotate('', o + a2, o, arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.text(*(o + 0.5 * a1 + np.array([0, -0.18])), 'a1', color=RED); a.text(*(o + 0.5 * a2 + np.array([-0.25, 0])), 'a2', color=RED)
+    cell = np.array([o, o + a1, o + a1 + a2, o + a2, o])
+    a.fill(cell[:, 0], cell[:, 1], color=RED, alpha=0.15)
+    for n in range(-3, 9):
+        t = np.linspace(-2, 8, 2)
+        P0 = n * a1 / 2.0
+        d = a2 - (-0.5 * a1 + 0 * a2) * 0
+        line = np.array([P0 + s * (a2 - 0.5 * a1) for s in t])
+        a.plot(line[:, 0], line[:, 1], color=GREEN, lw=0.8, alpha=0.7)
+    a.text(2.2, -0.75, 'green lines: the (2 1) planes of this 2D lattice', color=GREEN, fontsize=8)
+    a.set_xlim(-0.5, 6); a.set_ylim(-0.9, 4.3); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([])
+    a.set_title('Lattice, primitive cell (red) and a family of planes')
+    b = ax[1]
+    names = ['diamond\n(CN 4)', 'simple cubic\n(CN 6)', 'BCC\n(CN 8)', 'FCC / HCP\n(CN 12)']
+    vals = [np.sqrt(3) * np.pi / 16, np.pi / 6, np.sqrt(3) * np.pi / 8, np.sqrt(2) * np.pi / 6]
+    bars = b.bar(names, vals, color=['gray', BLUE, GREEN, RED])
+    for x, v in zip(range(4), vals):
+        b.text(x, v + 0.015, '%.4f' % v, ha='center', fontsize=9)
+    b.set_ylim(0, 0.85); b.set_ylabel('atomic packing fraction')
+    b.set_title('Packing fraction of equal hard spheres')
+    c = ax[2]
+    lam = 1.5406; acu = 3.615
+    hkls = [(1, 1, 1), (2, 0, 0), (2, 2, 0), (3, 1, 1), (2, 2, 2), (4, 0, 0), (3, 3, 1), (4, 2, 0)]
+    mult = {(1, 1, 1): 8, (2, 0, 0): 6, (2, 2, 0): 12, (3, 1, 1): 24, (2, 2, 2): 8, (4, 0, 0): 6, (3, 3, 1): 24, (4, 2, 0): 24}
+    for k, hkl in enumerate(hkls):
+        d = acu / np.sqrt(sum(x * x for x in hkl))
+        s = lam / (2 * d)
+        if s >= 1:
+            continue
+        th = np.arcsin(s)
+        I = 1.0
+        c.vlines(np.degrees(2 * th), 0, I, color=BLUE, lw=2.5)
+        c.text(np.degrees(2 * th), 1.03 + 0.13 * (k % 2), '(%d%d%d)\n%.1f' % (hkl + (np.degrees(2 * th),)), ha='center', fontsize=8)
+    c.set_xlabel('2 theta (degrees), Cu K-alpha, lambda = 1.5406 A'); c.set_ylabel('allowed reflections (positions only)'); c.set_ylim(0, 1.4)
+    c.set_title('Copper (FCC, a = 3.615 A): allowed reflections')
+    c.set_xlim(30, 150); c.set_yticks([])
+    plt.tight_layout()
+    save('L1102-1-crystal-lattice')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
