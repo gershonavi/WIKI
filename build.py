@@ -4,7 +4,7 @@
 Hebrew templates are expanded or simplified before pandoc runs, so that
 footnotes, math and links render on GitHub. Run: python3 build.py
 """
-import os, re, subprocess, urllib.parse, sys
+import html, os, re, subprocess, urllib.parse, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, 'wiki'), os.path.join(ROOT, 'pages')
