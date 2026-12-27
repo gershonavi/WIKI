@@ -4714,3 +4714,7 @@ Status: proposed, not yet edited.
 ## 1142. Mass–energy equivalence
 - Section "Practical examples": "The rotational energy of the Earth is greater than 10^24 joules, which is over 10^7 kg." The statement is true but understates the quantity by five orders of magnitude: with Earth's moment of inertia I ≈ 8.0 × 10^37 kg m² and ω = 7.29 × 10^−5 rad/s, E = Iω²/2 ≈ 2.1 × 10^29 J, equivalent to about 2.4 × 10^12 kg. The actual figures should be given.
 - Status: proposed, not yet edited.
+
+## 1143. Acoustic attenuation
+- No errors found.
+- Status: proposed, not yet edited.

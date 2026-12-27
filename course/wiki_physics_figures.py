@@ -53468,6 +53468,38 @@ def _l4103():
     plt.tight_layout()
     save('L4103-1-mass-energy')
 
+@fig('L3106-1-acoustic-attenuation')
+def _l3106():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.linspace(0, 15, 300)
+    for f, col in ((2, GREEN), (5, BLUE), (10, RED)):
+        ax[0].plot(z, -0.5 * f * 2 * z, color=col, lw=2, label=f'{f} MHz (round trip)')
+    ax[0].set_xlabel('reflector depth in soft tissue (cm)'); ax[0].set_ylabel('echo level (dB)')
+    ax[0].set_title('Ultrasound echo loss, 0.5 dB/(cm MHz)'); ax[0].legend(fontsize=8, loc='lower left')
+    ax[0].set_ylim(-160, 5); ax[0].grid(alpha=0.3)
+    f = np.logspace(5, 8, 200)
+    ax[1].loglog(f / 1e6, 25e-15 * f**2, color=BLUE, lw=2, label='water, measured scale ~25e-15 f^2')
+    ax[1].loglog(f / 1e6, 8.11e-15 * f**2, color=BLUE, lw=1.5, ls='--', label='water, Stokes (shear viscosity only)')
+    ax[1].loglog(f / 1e6, 0.5 / 8.686 * 100 * (f / 1e6), color=RED, lw=2, label='soft tissue, ~ f^1 (0.5 dB/cm/MHz)')
+    fa = np.logspace(5, 7, 100)
+    ax[1].loglog(fa / 1e6, 1.396e-11 * fa**2, color=GREEN, lw=1.5, ls='--', label='air, classical Stokes-Kirchhoff')
+    ax[1].set_xlabel('frequency (MHz)'); ax[1].set_ylabel('attenuation coefficient alpha (Np/m)')
+    ax[1].set_title('Frequency dependence: power laws'); ax[1].legend(fontsize=7, loc='upper left'); ax[1].grid(alpha=0.3, which='both')
+    x = np.logspace(-2, 2, 400)
+    eps = 0.1
+    ax[2].semilogx(x, np.pi * eps * x / (1 + x**2), color=BLUE, lw=2, label='alpha * wavelength (per relaxation)')
+    c2 = np.sqrt(1 + eps * x**2 / (1 + x**2))
+    ax2 = ax[2].twinx()
+    ax2.semilogx(x, c2, color=RED, lw=2, label='phase velocity c / c_0')
+    ax2.set_ylabel('c(omega) / c_0', color=RED)
+    ax[2].axvline(1, color='gray', ls=':', lw=1)
+    ax[2].set_xlabel('omega tau'); ax[2].set_ylabel('alpha lambda (Np)', color=BLUE)
+    ax[2].set_title('One relaxation process, Delta M / M_0 = 0.1')
+    h1, l1 = ax[2].get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax[2].legend(h1 + h2, l1 + l2, fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3106-1-acoustic-attenuation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
