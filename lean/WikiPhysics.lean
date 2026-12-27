@@ -1190,3 +1190,4 @@ import WikiPhysics.XRayDiffraction
 import WikiPhysics.GlobalPositioningSystem
 import WikiPhysics.Klystron
 import WikiPhysics.DiamondAnvilCell
+import WikiPhysics.StreamFunction
