@@ -64401,6 +64401,45 @@ def _h3016():
     plt.tight_layout()
     save('H3016-1-boltzmann-constant')
 
+@fig('L4430-1-gleason')
+def _l4430():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 180, 500); r = np.radians(t)
+    a.plot(t, np.cos(r)**2, color=BLUE, lw=2, label='cos²(x): the Born rule')
+    a.plot(t, np.cos(3 * r)**2, color=RED, lw=2, label='cos²(3x): also a frame function')
+    a.plot([20, 110], np.cos(3 * np.radians([20, 110]))**2, 'o', color=RED)
+    a.plot([20, 110], np.cos(np.radians([20, 110]))**2, 'o', color=BLUE)
+    a.set_xlabel('direction x in the plane (degrees)'); a.set_ylabel('f')
+    a.set_ylim(-0.05, 1.35); a.legend(fontsize=9, loc='upper center')
+    a.set_title('Dimension 2: f(x) + f(x + 90) = 1 has many solutions')
+    b = ax[1]
+    from numpy.polynomial import legendre
+    ls = np.arange(1, 11)
+    v = [1 + 2 * legendre.legval(0, [0] * l + [1]) for l in ls]
+    b.bar(ls, v, color=[GREEN if abs(x) < 1e-9 else '#999999' for x in v])
+    b.plot([2], [0], 'o', color=GREEN, ms=10)
+    b.annotate('l = 2: allowed', (2, 0.02), (1.2, 1.93), arrowprops=dict(arrowstyle='->', color=GREEN), color=GREEN, fontsize=10)
+    b.set_ylim(0, 2.1); b.set_xticks(ls)
+    b.set_xlabel('degree l of the spherical harmonic'); b.set_ylabel('1 + 2 P_l(0)   (must vanish)')
+    b.set_title('Dimension 3: only l = 2 survives')
+    c = ax[2]
+    th = np.radians(np.linspace(0, 90, 200))
+    c.plot(np.cos(th), np.sin(th), color='#bbbbbb')
+    for i, d in enumerate([0, 22.5, 45, 67.5, 90]):
+        x, y = np.cos(np.radians(d)), np.sin(np.radians(d))
+        c.annotate('', (x, y), (0, 0), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2))
+        c.text(1.06 * x, 1.06 * y, f'{d:g}°', fontsize=10)
+    lim = np.radians(np.linspace(0, 26.565, 50))
+    c.fill(np.r_[0, 0.75 * np.cos(lim)], np.r_[0, 0.75 * np.sin(lim)], color=GREEN, alpha=0.3)
+    c.text(0.26, 0.035, 'same value\n(below 26.6°)', fontsize=8.5)
+    c.text(1.02, -0.09, 'f = 1', color=RED, fontsize=11); c.text(-0.2, 0.93, 'f = 0 ?', color=RED, fontsize=11)
+    c.set_xlim(-0.25, 1.3); c.set_ylim(-0.15, 1.2); c.set_aspect('equal')
+    c.set_title('Yes/no values cannot change over a small angle')
+    c.set_xticks([]); c.set_yticks([])
+    plt.tight_layout()
+    save('L4430-1-gleason')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
