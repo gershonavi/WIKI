@@ -1271,3 +1271,4 @@ import WikiPhysics.AcousticMetamaterial
 import WikiPhysics.NeutronDiffraction
 import WikiPhysics.KelvinHelmholtzInstability
 import WikiPhysics.EinsteinHilbertAction
+import WikiPhysics.NumericalRelativity
