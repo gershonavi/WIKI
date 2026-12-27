@@ -56354,6 +56354,52 @@ def _l2203():
     plt.tight_layout()
     save('L2203-1-magnetic-mirror')
 
+@fig('L4303-1-refractive-index')
+def _l4303():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: dispersion of BK7 glass (Sellmeier) and its group index
+    B = [1.03961212, 0.231792344, 1.01046945]; C = [0.00600069867, 0.0200179144, 103.560653]
+    def nB(l):
+        l2 = l * l
+        return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+    lam = np.linspace(0.35, 1.6, 500)
+    n = nB(lam); ng = n - lam * np.gradient(n, lam)
+    ax[0].plot(lam * 1e3, n, color=BLUE, lw=2, label='phase index n')
+    ax[0].plot(lam * 1e3, ng, color=RED, lw=2, ls='--', label='group index n - lambda dn/dlambda')
+    for l, name, col in [(0.4861, 'F', 'tab:blue'), (0.5876, 'd', 'goldenrod'), (0.6563, 'C', 'tab:red')]:
+        ax[0].plot([l * 1e3], [nB(l)], 'o', color=col)
+        ax[0].annotate('%s: %.4f' % (name, nB(l)), (l * 1e3, nB(l)), xytext=(8, 6), textcoords='offset points', fontsize=8)
+    ax[0].set_xlabel('vacuum wavelength (nm)'); ax[0].set_ylabel('index')
+    ax[0].set_title('BK7 glass (Sellmeier): n_d = 1.5168, Abbe number 64.1\nnormal dispersion, n_g > n in the visible', fontsize=10)
+    ax[0].legend(fontsize=8)
+    # 2: Lorentz oscillator: complex index near a resonance
+    w = np.linspace(0.2, 2.0, 1000); w0, g, wp2 = 1.0, 0.08, 0.3
+    eps = 1 + wp2 / (w0**2 - w**2 - 1j * g * w)
+    nc = np.sqrt(eps)
+    ax[1].plot(w, nc.real, color=BLUE, lw=2, label='n (real part)')
+    ax[1].plot(w, nc.imag, color=RED, lw=2, label='kappa (extinction)')
+    ax[1].axhline(1, color='0.7', lw=0.8); ax[1].axvline(w0, color='0.7', lw=0.8, ls=':')
+    ax[1].set_xlabel('frequency omega / omega_0'); ax[1].set_ylabel('n, kappa')
+    ax[1].set_title('Lorentz oscillator: n^2 = 1 + wp^2 / (w0^2 - w^2 - i gamma w)\nnormal dispersion away from w0, anomalous inside the line', fontsize=10)
+    ax[1].legend(fontsize=8)
+    # 3: Snell's law and total internal reflection
+    t1 = np.linspace(0, 90, 400)
+    for n1, n2, col, lab in [(1.0, 1.333, BLUE, 'air -> water'), (1.0, 1.5168, GREEN, 'air -> BK7'),
+                             (1.333, 1.0, RED, 'water -> air'), (2.417, 1.0, 'purple', 'diamond -> air')]:
+        s = n1 * np.sin(np.radians(t1)) / n2
+        ok = s <= 1
+        ax[2].plot(t1[ok], np.degrees(np.arcsin(s[ok])), color=col, lw=2, label=lab)
+        if n1 > n2:
+            tc = np.degrees(np.arcsin(n2 / n1))
+            ax[2].axvline(tc, color=col, ls=':', lw=1)
+            ax[2].text(tc + 1, 5 if n1 < 2 else 15, 'critical %.1f deg' % tc, color=col, fontsize=8, rotation=90)
+    ax[2].plot([45], [32.04], 'k*', ms=9)
+    ax[2].set_xlabel('angle of incidence (deg)'); ax[2].set_ylabel('angle of refraction (deg)')
+    ax[2].set_title('Snell law n1 sin(theta1) = n2 sin(theta2)\nstar: 45 deg from air into water gives 32.0 deg', fontsize=10)
+    ax[2].legend(fontsize=8, loc='lower right'); ax[2].set_xlim(0, 90); ax[2].set_ylim(0, 92)
+    plt.tight_layout()
+    save('L4303-1-refractive-index')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

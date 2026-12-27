@@ -5002,3 +5002,7 @@ Status: proposed, not yet edited.
 ## 1204. Magnetic mirror
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1205. Refractive index
+- No errors found.
+- Status: proposed, not yet edited.
