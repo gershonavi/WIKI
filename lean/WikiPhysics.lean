@@ -1417,3 +1417,4 @@ import WikiPhysics.SpinPolarization
 import WikiPhysics.RingOfIntegersExamples
 import WikiPhysics.PolylogarithmValues
 import WikiPhysics.CompressionPhysics
+import WikiPhysics.XRayCrystallography
