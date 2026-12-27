@@ -61730,6 +61730,55 @@ def _l4419():
     plt.tight_layout()
     save('L4419-1-infrasound')
 
+@fig('L4421-1-pyroelectricity')
+def _l4421():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0.0, 1.3, 600)
+    Ps = np.where(t < 1, np.sqrt(np.clip(1 - t, 0, None)), 0)
+    p = np.where(t < 0.999, 0.5 / np.sqrt(np.clip(1 - t, 1e-6, None)), np.nan)
+    a.plot(t, Ps, color=BLUE, label='spontaneous polarization Ps / Ps(0)')
+    a.plot(t, p, color=RED, label='pyroelectric coefficient p = -dPs/dT (scaled)')
+    a.axvline(1, color='gray', ls=':')
+    a.text(1.02, 2.5, 'Curie temperature', fontsize=8)
+    a.set_ylim(0, 3.2)
+    a.set_xlabel('T / Tc')
+    a.set_ylabel('dimensionless')
+    a.set_title('Landau theory: Ps ~ (Tc - T)^1/2, p diverges at Tc')
+    a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    tt = np.linspace(0, 6, 1200)
+    tau = 0.4
+    on = ((tt > 1) & (tt < 3))
+    T = np.zeros_like(tt)
+    dt = tt[1] - tt[0]
+    for i in range(1, len(tt)):
+        T[i] = T[i - 1] + dt * ((1.0 if on[i] else 0.0) - T[i - 1]) / tau
+    I = np.gradient(T, dt)
+    b.plot(tt, T, color=BLUE, label='element temperature rise (arb.)')
+    b.plot(tt, I / I.max(), color=RED, label='pyroelectric current ~ dT/dt')
+    b.axvspan(1, 3, color='gray', alpha=0.12)
+    b.text(1.6, 1.08, 'IR source on', fontsize=8)
+    b.axhline(0, color='k', lw=0.6)
+    b.set_ylim(-1.2, 1.25)
+    b.set_xlabel('time (s)')
+    b.set_ylabel('normalised signal')
+    b.set_title('A PIR detector responds to changes, not to level')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    labels = ['all point\ngroups', 'non-centro-\nsymmetric', 'piezo-\nelectric', 'polar\n(pyroelectric)']
+    vals = [32, 21, 20, 10]
+    cols = ['#bbbbbb', GREEN, BLUE, RED]
+    c.bar(range(4), vals, color=cols)
+    for i, v in enumerate(vals):
+        c.text(i, v + 0.6, str(v), ha='center', fontsize=11)
+    c.set_xticks(range(4)); c.set_xticklabels(labels, fontsize=9)
+    c.set_ylim(0, 36)
+    c.set_ylabel('number of crystal classes')
+    c.set_title('Symmetry: 10 of the 32 crystal classes are polar')
+    plt.tight_layout()
+    save('L4421-1-pyroelectricity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5611,3 +5611,9 @@ Status: proposed, not yet edited.
 - The US limit of 150 dB overall and the "maximum overall" of 120 dB in the adjacent table (from an unlabelled source) are presented without explaining that they come from different standards.
 - The title of Tandy's paper is given in two forms ("Ghosts in the Machine" and "The Ghost in the Machine").
 - Status: proposed, not yet edited.
+
+## 1334. Pyroelectricity
+- The sentence "Pyroelectric materials are mostly hard and crystals" is garbled (a word is missing).
+- The definition of the pyroelectric coefficient is given only as a formula image, and no typical numerical values (for example for LiTaO3, TGS or PZT) are given, although the units are stated.
+- The quoted energy-harvesting efficiencies (about 50% of Carnot, and 84–92%) are theoretical or single-group results excluding system losses; the text could state this more clearly where the numbers are given.
+- Status: proposed, not yet edited.
