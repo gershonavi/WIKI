@@ -38,7 +38,7 @@ theorem wavelength_half_filling (a : ℝ) (ha : a ≠ 0) : Real.pi / (Real.pi / 
 theorem q_over_bstar (n a : ℝ) (ha : a ≠ 0) :
     2 * (n * Real.pi / (2 * a)) / (2 * Real.pi / a) = n / 2 := by
   have : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 /-- Satellite position in TTF-TCNQ, units of `b*`. -/
 axiom q_TTF : ℝ
