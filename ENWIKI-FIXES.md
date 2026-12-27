@@ -5738,3 +5738,7 @@ Status: proposed, not yet edited.
 - The remark on ballistic pendulums says that these problems "obey the conservation of kinetic energy only when the block swings to its largest angle". Kinetic energy is not conserved during the swing; it is converted into potential energy. What is conserved after the impact is the mechanical energy (kinetic plus potential), and the kinetic energy is lost in the impact itself. The sentence should be rewritten.
 - The closing remark that for e different from 1 the total energy is not conserved should say "total kinetic energy"; the total energy is always conserved.
 - Status: proposed, not yet edited.
+
+## 1364. Thermodynamic equilibrium
+- No errors found (section on local thermodynamic equilibrium).
+- Status: proposed, not yet edited.

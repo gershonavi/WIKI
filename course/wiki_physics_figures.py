@@ -62617,6 +62617,30 @@ def _l2310():
     plt.tight_layout()
     save('L2310-1-inelastic')
 
+@fig('L3438-1-local-equilibrium')
+def _l3438():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = np.linspace(0, 1800, 400); k, m = 1.380649e-23, 28 * 1.6605e-27
+    for T, col, l in [(300, BLUE, 'cold end, 300 K'), (600, GREEN, 'middle, 600 K'), (900, RED, 'hot end, 900 K')]:
+        f = 4 * np.pi * (m / (2 * np.pi * k * T)) ** 1.5 * v ** 2 * np.exp(-m * v ** 2 / (2 * k * T))
+        a.plot(v, f * 1e3, color=col, lw=2, label=l)
+    a.set_xlabel('molecular speed (m/s), nitrogen'); a.set_ylabel('distribution (per km/s)'); a.set_title('A Maxwell distribution at every point'); a.legend(fontsize=9)
+    b = ax[1]
+    n = np.logspace(0, 7, 400); nc = 2182.0; x = 5.532
+    b.semilogx(n, 1 / (1 / 20 + np.log(1 + nc / n) / x), color=BLUE, lw=2)
+    b.axhline(20, color=RED, ls='--', lw=1.3); b.text(1.5, 20.4, 'gas temperature 20 K', color=RED, fontsize=9)
+    b.axvline(nc, color='0.5', ls=':', lw=1.2); b.text(nc * 1.2, 1, 'critical density', fontsize=9, color='0.4'); b.plot([nc, 10 * nc], [5.70, 14.87], 'o', color='k')
+    b.set_ylim(0, 22.5); b.set_xlabel('gas density (molecules per cm3)'); b.set_ylabel('excitation temperature (K)'); b.set_title('CO 1-0: when levels follow the gas')
+    c = ax[2]
+    names = ['solar interior\n(photons)', 'air, 1000 K/m', 'wall of a\ncandle flame', 'shock wave'][::-1]
+    val = [1e-10, 2.2e-7, 1e-3, 1.0][::-1]
+    c.barh(range(4), [np.log10(x) + 12 for x in val], left=-12, color=[RED, GREEN, BLUE, BLUE])
+    c.set_yticks(range(4)); c.set_yticklabels(names); c.set_xticks([-12, -9, -6, -3, 0]); c.set_xticklabels(['1e-12', '1e-9', '1e-6', '1e-3', '1'])
+    c.set_xlim(-12, 0.6); c.set_xlabel('mean free path x gradient / T'); c.set_title('How good is the approximation?')
+    plt.tight_layout()
+    save('L3438-1-local-equilibrium')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
