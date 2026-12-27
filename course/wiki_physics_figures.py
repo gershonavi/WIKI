@@ -63840,6 +63840,44 @@ def _l1143():
     plt.tight_layout()
     save('L1143-1-universe')
 
+@fig('L4428-1-sound-intensity')
+def _l4428():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.logspace(0, 2.5, 200)
+    for P, c, n in [(1, RED, '1 W'), (0.01, BLUE, '10 mW'), (1e-5, GREEN, '10 uW (speech)')]:
+        a.semilogx(r, 10 * np.log10(P / (4 * np.pi * r**2) / 1e-12), color=c, lw=2, label='point source, ' + n)
+    a.plot([10], [10 * np.log10(1 / (400 * np.pi) / 1e-12)], 'o', color=RED); a.text(11, 90.5, '89 dB at 10 m', fontsize=9)
+    a.set_xlabel('distance (m)'); a.set_ylabel('intensity level (dB re 1 pW/m²)')
+    a.set_title('Inverse-square law: 6 dB less per doubling of distance')
+    a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+    x = np.linspace(0, 1, 500); k = 2 * np.pi
+    for R, c in [(0, GREEN), (0.5, BLUE), (1.0, RED)]:
+        p2 = 1 + R**2 + 2 * R * np.cos(2 * k * x)
+        b.plot(x, p2, color=c, lw=2, label=f'mean square pressure, R = {R}')
+        b.axhline(1 - R**2, color=c, ls='--', lw=1.4)
+    b.set_xlabel('position (wavelengths)'); b.set_ylabel('relative to the incident wave')
+    b.set_ylim(-0.15, 5.6)
+    b.text(0.31, 3.0, 'dashed: intensity = 1 - R²', fontsize=9, bbox=dict(facecolor='white', edgecolor='none'))
+    b.set_title('Standing wave: large pressure, zero net intensity')
+    b.legend(fontsize=8, loc='upper center')
+    c = ax[2]
+    f = np.logspace(1.5, 4.1, 400)
+    for D, col in [(0.006, GREEN), (0.012, BLUE), (0.05, RED)]:
+        z = 2 * np.pi * f / 343 * D
+        y = np.where(z < 3.0, np.sin(z) / z, np.nan)
+        c.semilogx(f, 10 * np.log10(np.clip(y, 1e-3, None)), color=col, lw=2, label=f'spacing {1000*D:.0f} mm: finite difference')
+        ph = np.radians(0.3)
+        c.semilogx(f, 10 * np.log10(1 + ph / z), color=col, ls=':', lw=1.6)
+    c.axhline(0, color='k', lw=0.6)
+    c.set_ylim(-5, 5); c.set_xlabel('frequency (Hz)'); c.set_ylabel('error of the p-p probe (dB)')
+    c.text(33, -1.6, 'dotted: 0.3 degree\nphase mismatch', fontsize=9)
+    c.set_title('Two-microphone probe: each spacing has its band')
+    c.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L4428-1-sound-intensity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

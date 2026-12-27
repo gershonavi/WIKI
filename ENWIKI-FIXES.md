@@ -5931,3 +5931,7 @@ Status: proposed, not yet edited.
 ## 1409. De Sitter universe
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1410. Sound intensity
+- No errors found.
+- Status: proposed, not yet edited.
