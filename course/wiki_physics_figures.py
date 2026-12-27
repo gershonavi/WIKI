@@ -59205,6 +59205,40 @@ def _l3415():
     plt.tight_layout()
     save('L3415-1-second-harmonic-generation')
 
+@fig('L2304-1-radiation-shielding')
+def _l2304():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 60, 400)
+    mats = [('lead', 11.35, 0.110, 0.059, RED), ('concrete', 2.3, 0.0775, 0.0567, BLUE), ('water', 1.0, 0.0857, 0.0632, GREEN)]
+    for name, rho, m662, m125, col in mats:
+        ax[0].semilogy(x, np.exp(-m662 * rho * x), color=col, lw=2, label='%s, Cs-137' % name)
+        ax[0].semilogy(x, np.exp(-m125 * rho * x), color=col, lw=2, ls='--', label='%s, Co-60' % name)
+    ax[0].set_ylim(1e-6, 1.2); ax[0].set_xlim(0, 60)
+    ax[0].set_xlabel('shield thickness (cm)'); ax[0].set_ylabel('narrow-beam transmission exp(-mu x)')
+    ax[0].set_title('Gamma attenuation'); ax[0].legend(fontsize=7, ncol=2, loc='upper right')
+    E0, E1 = 2e6, 0.025
+    for A, col, name in [(1, GREEN, 'hydrogen (A=1)'), (12, BLUE, 'carbon (A=12)'), (207, RED, 'lead (A=207)')]:
+        a = ((A - 1) / (A + 1)) ** 2
+        xi = 1.0 if A == 1 else 1 + a * np.log(a) / (1 - a)
+        n = np.arange(0, 2200)
+        E = E0 * np.exp(-xi * n)
+        nmax = np.log(E0 / E1) / xi
+        ax[1].loglog(np.maximum(n, 0.8), np.maximum(E, 1e-3), color=col, lw=2, label='%s: %.0f collisions' % (name, nmax))
+    ax[1].axhline(E1, color='gray', ls=':'); ax[1].text(1, E1 * 2, 'thermal, 0.025 eV', fontsize=8)
+    ax[1].set_ylim(1e-2, 5e6); ax[1].set_xlim(0.8, 3000)
+    ax[1].set_xlabel('number of elastic collisions'); ax[1].set_ylabel('mean neutron energy (eV)')
+    ax[1].set_title('Neutron slowing down from 2 MeV'); ax[1].legend(fontsize=8, loc='upper right')
+    E = np.logspace(-2, np.log10(2.5), 300)
+    R = 0.412 * E ** (1.265 - 0.0954 * np.log(E))
+    ax[2].loglog(E, R, color=BLUE, lw=2, label='Katz-Penfold: R = 0.412 E^(1.265 - 0.0954 ln E)')
+    for name, Em in [('H-3', 0.0186), ('C-14', 0.156), ('P-32', 1.71), ('Y-90', 2.28)]:
+        r = 0.412 * Em ** (1.265 - 0.0954 * np.log(Em))
+        ax[2].plot(Em, r, 'o', color=RED); ax[2].text(Em * 1.1, r * 0.7, name, fontsize=8)
+    ax[2].set_xlabel('maximum beta energy (MeV)'); ax[2].set_ylabel('maximum range (g/cm^2)')
+    ax[2].set_title('Beta particles: maximum range'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2304-1-radiation-shielding')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
