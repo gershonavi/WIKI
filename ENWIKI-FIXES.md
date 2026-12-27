@@ -5051,3 +5051,7 @@ Status: proposed, not yet edited.
 - Early life/education: the English rendering of the thesis title gives "Dissolved Gases", but the German "dissociierter Gase" means "dissociated gases".
 - The body dates the Goettingen doctorate to 1906, while the infobox gives the thesis year as 1909; one of the two is inconsistent.
 - Status: proposed, not yet edited.
+
+## 1215. Zinc sulfide
+- No errors found.
+- Status: proposed, not yet edited.

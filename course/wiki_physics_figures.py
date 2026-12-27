@@ -56914,6 +56914,59 @@ def _l4401():
     plt.tight_layout()
     save('L4401-1-langmuir')
 
+@fig('L3401-1-zinc-sulfide')
+def _l3401():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    # panel 1: zinc blende cell
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    fcc = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1),
+           (0.5, 0.5, 0), (0.5, 0, 0.5), (0, 0.5, 0.5), (0.5, 0.5, 1), (0.5, 1, 0.5), (1, 0.5, 0.5)]
+    tet = [(0.25, 0.25, 0.25), (0.75, 0.75, 0.25), (0.75, 0.25, 0.75), (0.25, 0.75, 0.75)]
+    for e in [((0, 0, 0), (1, 0, 0)), ((0, 0, 0), (0, 1, 0)), ((0, 0, 0), (0, 0, 1)), ((1, 1, 1), (0, 1, 1)),
+              ((1, 1, 1), (1, 0, 1)), ((1, 1, 1), (1, 1, 0)), ((1, 0, 0), (1, 1, 0)), ((1, 0, 0), (1, 0, 1)),
+              ((0, 1, 0), (1, 1, 0)), ((0, 1, 0), (0, 1, 1)), ((0, 0, 1), (1, 0, 1)), ((0, 0, 1), (0, 1, 1))]:
+        a.plot(*zip(*e), color='0.6', lw=0.8)
+    for t in tet:
+        for p in fcc:
+            if abs(np.linalg.norm(np.subtract(t, p)) - np.sqrt(3) / 4) < 1e-6:
+                a.plot(*zip(t, p), color='0.3', lw=1.2)
+    a.scatter(*zip(*fcc), s=90, color='gold', edgecolor='k', label='S')
+    a.scatter(*zip(*tet), s=60, color='0.45', edgecolor='k', label='Zn')
+    a.set_title('Zinc blende cell, a = 5.409 A\n4 ZnS per cell, bond = a*sqrt(3)/4 = 2.34 A', fontsize=10)
+    a.set_axis_off(); a.legend(loc='upper left', fontsize=9)
+    # panel 2: emission bands vs absorption edges
+    b = fig_.add_subplot(1, 3, 2)
+    lam = np.linspace(280, 700, 600)
+    for c0, w, col, lab in [(450, 25, BLUE, 'ZnS:Ag (~450 nm)'), (530, 35, GREEN, 'ZnS:Cu (green)'),
+                            (590, 30, RED, 'ZnS:Mn (~590 nm)')]:
+        b.plot(lam, np.exp(-0.5 * ((lam - c0) / w) ** 2), color=col, lw=2, label=lab)
+    b.axvline(350.2, color='k', ls='--', lw=1.2)
+    b.axvline(317.1, color='0.5', ls='--', lw=1.2)
+    b.text(352, 1.03, 'gap, cubic\n3.54 eV', fontsize=8)
+    b.text(282, 1.03, 'gap, hex.\n3.91 eV', fontsize=8, color='0.4')
+    b.axvspan(280, 350.2, color='0.9')
+    b.set_ylim(0, 1.2); b.set_xlim(280, 700)
+    b.set_xlabel('wavelength (nm)'); b.set_ylabel('emission (normalized, schematic shape)')
+    b.set_title('Activator emission lies below the band gap')
+    b.legend(loc='upper right', fontsize=8)
+    # panel 3: Fresnel loss
+    c = fig_.add_subplot(1, 3, 3)
+    n = np.linspace(1.0, 4.2, 300)
+    R = ((n - 1) / (n + 1)) ** 2
+    c.plot(n, R, color=RED, lw=2, label='R, one surface')
+    c.plot(n, (1 - R) / (1 + R), color=BLUE, lw=2, label='T, uncoated plate')
+    for nv, lab in [(1.5168, 'BK7'), (2.2, 'ZnS (IR)'), (2.3677, 'ZnS (589 nm)'), (4.0, 'Ge (IR)')]:
+        r = ((nv - 1) / (nv + 1)) ** 2
+        c.plot([nv, nv], [r, (1 - r) / (1 + r)], 'k:', lw=0.8)
+        c.plot(nv, r, 'o', color=RED); c.plot(nv, (1 - r) / (1 + r), 'o', color=BLUE)
+        c.text(nv + 0.04, (1 - r) / (1 + r) + 0.03, lab, fontsize=8, rotation=90)
+    c.set_xlabel('refractive index n'); c.set_ylabel('fraction of light')
+    c.set_ylim(0, 1.15)
+    c.set_title('Reflection loss of an uncoated window')
+    c.legend(loc='center left', fontsize=9)
+    plt.tight_layout()
+    save('L3401-1-zinc-sulfide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
