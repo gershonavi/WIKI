@@ -5064,3 +5064,7 @@ Status: proposed, not yet edited.
 ## 1217. Lagrangian (field theory)
 - Section "Kaluza–Klein theory" (examples): the remark that "the 7-sphere was too small to contain the Standard Model" is out of place and garbled; the argument (Witten 1981) concerns 11-dimensional supergravity compactified on a 7-dimensional manifold: seven extra dimensions are the minimum whose isometry group can contain SU(3)×SU(2)×U(1), and the round 7-sphere's SO(8) does not contain it (and the resulting fermions are not chiral). It is not a statement about five-dimensional Kaluza–Klein theory.
 - Status: proposed, not yet edited.
+
+## 1218. Second sound
+- No errors found.
+- Status: proposed, not yet edited.

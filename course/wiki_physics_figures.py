@@ -57119,6 +57119,56 @@ def _l4402():
     plt.tight_layout()
     save('L4402-1-coulomb-potential')
 
+@fig('L3402-1-second-sound')
+def _l3402():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: diffusion vs wave
+    a = ax[0]
+    x = np.linspace(-1, 10, 600)
+    for i, t in enumerate([0.5, 2.0, 4.0, 7.0]):
+        D = 1.0
+        g = np.exp(-x ** 2 / (4 * D * t)) / np.sqrt(4 * np.pi * D * t)
+        a.plot(x, g * 1.6, color=RED, lw=1.5, alpha=0.4 + 0.15 * i)
+        w = 0.35
+        p = np.exp(-0.5 * ((x - 1.2 * t) / w) ** 2) * 0.9
+        a.plot(x, p, color=BLUE, lw=1.5, alpha=0.4 + 0.15 * i)
+        a.text(1.2 * t, 0.93, 't%d' % (i + 1), color=BLUE, ha='center', fontsize=9)
+    a.plot([], [], color=RED, label='diffusion: width ~ sqrt(Dt)')
+    a.plot([], [], color=BLUE, label='second sound: pulse moves at u2')
+    a.set_xlabel('distance from heater (arb.)'); a.set_ylabel('temperature excess (arb.)')
+    a.set_ylim(0, 1.1); a.set_title('Heat pulse: diffusion vs wave')
+    a.legend(loc='center right', fontsize=8)
+    # panel 2: two-fluid modes
+    b = ax[1]
+    xs = np.linspace(0, 2 * np.pi, 9)
+    for row, (title, sgn) in enumerate([('first sound: v_n and v_s in phase (pressure wave)', 1),
+                                        ('second sound: v_n and v_s opposite, j = 0 (temperature wave)', -1)]):
+        y0 = 1.6 - 2.0 * row
+        b.text(np.pi, y0 + 0.75, title, ha='center', fontsize=9)
+        for xi in xs:
+            v = np.sin(xi)
+            b.annotate('', xy=(xi + 0.45 * v, y0 + 0.25), xytext=(xi, y0 + 0.25),
+                       arrowprops=dict(arrowstyle='-|>', color=RED, lw=1.5))
+            b.annotate('', xy=(xi + 0.45 * v * sgn * (0.45 if sgn < 0 else 1), y0 - 0.25), xytext=(xi, y0 - 0.25),
+                       arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=1.5))
+        b.text(-0.5, y0 + 0.25, 'v_n', color=RED, fontsize=9, va='center')
+        b.text(-0.5, y0 - 0.25, 'v_s', color=BLUE, fontsize=9, va='center')
+    b.set_xlim(-0.8, 7.0); b.set_ylim(-1.2, 2.6); b.axis('off')
+    b.set_title('Two-fluid modes of helium II')
+    # panel 3: phonon-gas normal fraction
+    c = ax[2]
+    T = np.logspace(np.log10(0.1), np.log10(1.0), 200)
+    k = 1.380649e-23; hb = 1.054571817e-34; cs = 238.3; rho = 145.1
+    rn = 2 * np.pi ** 2 * k ** 4 * T ** 4 / (45 * hb ** 3 * cs ** 5)
+    c.loglog(T, rn / rho, color=GREEN, lw=2, label='phonons only, ~T^4')
+    c.plot(0.5, 7.6e-6, 'o', color=RED)
+    c.text(0.52, 4.5e-6, '0.5 K: 7.6e-6', color=RED, fontsize=9)
+    c.set_xlabel('T (K)'); c.set_ylabel('normal fraction rho_n / rho')
+    c.set_title('Phonon gas: u2 -> c/sqrt(3) = 137.6 m/s')
+    c.legend(loc='upper left', fontsize=9)
+    plt.tight_layout()
+    save('L3402-1-second-sound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
