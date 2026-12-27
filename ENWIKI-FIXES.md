@@ -6147,3 +6147,7 @@ Status: proposed, not yet edited.
 ## 1460. Lead(II) oxide
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1461. Stationary state
+- The section on orbitals says that for a one-electron molecule such as H2+ an orbital is "exactly the same" as the total stationary state. This holds only within the Born–Oppenheimer approximation (fixed nuclei), which the article mentions only later and only for many-electron molecules; the condition should be stated for H2+ too.
+- Status: proposed, not yet edited.

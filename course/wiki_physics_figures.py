@@ -65082,6 +65082,30 @@ def _l4434():
     plt.tight_layout()
     save('L4434-1-lead-oxide')
 
+@fig('L2321-1-stationary-state')
+def _l2321():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 1, 300); a = np.sqrt(2) * np.sin(np.pi * x); b = np.sqrt(2) * np.sin(2 * np.pi * x)
+    T = 3.666
+    for f, al in [(0, 1.0), (0.25, 0.6), (0.5, 0.35)]:
+        ax[0].plot(x, 0.5 * a ** 2 + 0.5 * b ** 2 + a * b * np.cos(2 * np.pi * f), color=BLUE, alpha=al, lw=2.2, label='superposition, t = %.2f fs' % (f * T))
+    ax[0].plot(x, a ** 2, color=RED, lw=2.5, ls='--', label='stationary state n = 1, any t')
+    ax[0].set_ylim(0, 5.6); ax[0].set_xlabel('x (nm)'); ax[0].set_ylabel('probability density (1/nm)'); ax[0].set_title('Electron in a 1 nm box'); ax[0].legend(fontsize=9)
+    t = np.linspace(0, 11, 400)
+    ax[1].plot(t, 0.5 - 16 / (9 * np.pi ** 2) * np.cos(2 * np.pi * t / T), color=BLUE, lw=2.5, label='superposition of n = 1 and n = 2')
+    ax[1].axhline(0.5, color=RED, ls='--', lw=2.5, label='stationary state')
+    ax[1].annotate('', (T, 0.72), (0, 0.72), arrowprops=dict(arrowstyle='<->')); ax[1].text(T / 2, 0.735, '3.67 fs', ha='center', fontsize=10)
+    ax[1].set_ylim(0.2, 0.95); ax[1].set_xlabel('time (fs)'); ax[1].set_ylabel('mean position (nm)'); ax[1].set_title('Only energy differences make things move'); ax[1].legend(fontsize=9)
+    lev = ['2p', '3p', '3d', '3s', '2s']; tau = [1.6e-9, 5.3e-9, 1.55e-8, 1.58e-7, 0.122]
+    ax[2].barh(range(5), tau, color=[RED, BLUE, BLUE, BLUE, GREEN], height=0.55, left=1e-17)
+    ax[2].set_xscale('log'); ax[2].set_xlim(1e-17, 1e4)
+    for i, (s, v) in enumerate(zip(lev, ['1.6 ns', '5.3 ns', '15.5 ns', '158 ns', '0.12 s'])): ax[2].text(tau[i] * 2, i, v, va='center', fontsize=10)
+    ax[2].axvline(4.06e-16, color='k', ls=':'); ax[2].text(6e-16, 4.45, 'one phase turn, 10.2 eV', fontsize=9)
+    ax[2].set_yticks(range(5)); ax[2].set_yticklabels(lev); ax[2].set_ylim(-0.6, 4.8)
+    ax[2].set_xlabel('lifetime (s)'); ax[2].set_title('Excited hydrogen: almost stationary')
+    plt.tight_layout()
+    save('L2321-1-stationary-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
