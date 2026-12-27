@@ -32,7 +32,7 @@
 כאשר $`\mathbb Z_p^\times`$ היא קבוצת השלמים ה-p-אדיים ההפיכים.
 
 - **נוסחת שיקוף**: $`\Gamma_p(x)\,\Gamma_p(1-x)=(-1)^{x_0}`$, כאשר $`x_0\in\{1,2,\dots,p\}`$ ו-$`x_0\equiv x\pmod p`$.
-- **ערך ב-$`\tfrac12`$**: מנוסחת השיקוף נובע שעבור $`p`$ אי-זוגי, $`\Gamma_p\left(\tfrac12\right)^2=-\left(\tfrac{-1}p\right)`$, כאשר $`\left(\tfrac{-1}p\right)`$ הוא [סימן לז'נדר](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%9E%D7%9F_%D7%9C%D7%96%27%D7%A0%D7%93%D7%A8). כלומר $`\Gamma_p(\tfrac12)^2=-1`$ אם $`p\equiv1\pmod4`$ ו-$`+1`$ אם $`p\equiv3\pmod4`$ – אנלוג p-אדי לשוויון $`\Gamma(\tfrac12)^2=\pi`$.
+- **ערך ב-$`\tfrac12`$**: מנוסחת השיקוף נובע שעבור $`p`$ אי-זוגי, $`\Gamma_p\left(\tfrac12\right)^2=-\left(\tfrac{-1}p\right)`$, כאשר $`\left(\tfrac{-1}p\right)`$ הוא [סימן לז'נדר](%D7%A1%D7%99%D7%9E%D7%9F%20%D7%9C%D7%96%27%D7%A0%D7%93%D7%A8.md). כלומר $`\Gamma_p(\tfrac12)^2=-1`$ אם $`p\equiv1\pmod4`$ ו-$`+1`$ אם $`p\equiv3\pmod4`$ – אנלוג p-אדי לשוויון $`\Gamma(\tfrac12)^2=\pi`$.
 - $`\Gamma_p(0)=1`$, $`\Gamma_p(1)=-1`$, $`\Gamma_p(2)=1`$.
 
 בדקנו את כל התכונות בחישוב מודולו חזקות גבוהות של $`p`$.

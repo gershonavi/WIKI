@@ -409,7 +409,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 
 ## ערכי ויקיפדיה בעברית
 
-**3079 ערכים**, מסודרים לפי נושא. כל ערך מופיע כאן פעם אחת, תחת הקטגוריה הראשית שלו; בדף הקטגוריות הוא יכול להופיע בכמה קטגוריות. כל ערך קיים פעמיים בקוד המקור: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/`.
+**3097 ערכים**, מסודרים לפי נושא. כל ערך מופיע כאן פעם אחת, תחת הקטגוריה הראשית שלו; בדף הקטגוריות הוא יכול להופיע בכמה קטגוריות. כל ערך קיים פעמיים בקוד המקור: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/`.
 
 אינדקסים נוספים: [קטגוריות וערכים לפי האלף-בית](CATEGORIES.md) · [ערכי המדעים](TERMS.md)
 
@@ -464,6 +464,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [חוק באר-למברט](pages/%D7%97%D7%95%D7%A7%20%D7%91%D7%90%D7%A8-%D7%9C%D7%9E%D7%91%D7%A8%D7%98.md) – Beer–Lambert law
 * [יציקת זכוכית מדויקת](pages/%D7%99%D7%A6%D7%99%D7%A7%D7%AA%20%D7%96%D7%9B%D7%95%D7%9B%D7%99%D7%AA%20%D7%9E%D7%93%D7%95%D7%99%D7%A7%D7%AA.md) – Precision glass moulding
 * [כבל סיב אופטי](pages/%D7%9B%D7%91%D7%9C%20%D7%A1%D7%99%D7%91%20%D7%90%D7%95%D7%A4%D7%98%D7%99.md) – Fiber-optic cable
+* [מהוד אופטי](pages/%D7%9E%D7%94%D7%95%D7%93%20%D7%90%D7%95%D7%A4%D7%98%D7%99.md) – Optical cavity
 * [מנסרה נפיצה](pages/%D7%9E%D7%A0%D7%A1%D7%A8%D7%94%20%D7%A0%D7%A4%D7%99%D7%A6%D7%94.md) – Dispersive prism
 * [מקדם בליעה](pages/%D7%9E%D7%A7%D7%93%D7%9D%20%D7%91%D7%9C%D7%99%D7%A2%D7%94.md) – ערך מקורי
 * [מקדם השבירה](pages/%D7%9E%D7%A7%D7%93%D7%9D%20%D7%94%D7%A9%D7%91%D7%99%D7%A8%D7%94.md) – Refractive index
@@ -517,6 +518,10 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [אטומים אקזוטיים](categories/%D7%90%D7%98%D7%95%D7%9E%D7%99%D7%9D%20%D7%90%D7%A7%D7%96%D7%95%D7%98%D7%99%D7%99%D7%9D.md)
 
 * [פוזיטרוניום](pages/%D7%A4%D7%95%D7%96%D7%99%D7%98%D7%A8%D7%95%D7%A0%D7%99%D7%95%D7%9D.md) – Positronium
+
+### [אטמוספירה](categories/%D7%90%D7%98%D7%9E%D7%95%D7%A1%D7%A4%D7%99%D7%A8%D7%94.md)
+
+* [טרופוספירה](pages/%D7%98%D7%A8%D7%95%D7%A4%D7%95%D7%A1%D7%A4%D7%99%D7%A8%D7%94.md) – Troposphere
 
 ### [איזוטופים](categories/%D7%90%D7%99%D7%96%D7%95%D7%98%D7%95%D7%A4%D7%99%D7%9D.md)
 
@@ -1247,6 +1252,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [גל מישורי סינוסי](pages/%D7%92%D7%9C%20%D7%9E%D7%99%D7%A9%D7%95%D7%A8%D7%99%20%D7%A1%D7%99%D7%A0%D7%95%D7%A1%D7%99.md) – Sinusoidal plane wave
 * [גל ריילי](pages/%D7%92%D7%9C%20%D7%A8%D7%99%D7%99%D7%9C%D7%99.md) – Rayleigh wave
 * [התפשטות גלים](pages/%D7%94%D7%AA%D7%A4%D7%A9%D7%98%D7%95%D7%AA%20%D7%92%D7%9C%D7%99%D7%9D.md) – Wave propagation
+* [מהירות פאזה](pages/%D7%9E%D7%94%D7%99%D7%A8%D7%95%D7%AA%20%D7%A4%D7%90%D7%96%D7%94.md) – Phase velocity
 * [מקדם החזרה](pages/%D7%9E%D7%A7%D7%93%D7%9D%20%D7%94%D7%97%D7%96%D7%A8%D7%94.md) – Reflection coefficient
 
 ### [גנרטורים חשמליים](categories/%D7%92%D7%A0%D7%A8%D7%98%D7%95%D7%A8%D7%99%D7%9D%20%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%99%D7%9D.md)
@@ -1607,6 +1613,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 
 ### [חבורות לי](categories/%D7%97%D7%91%D7%95%D7%A8%D7%95%D7%AA%20%D7%9C%D7%99.md)
 
+* [SU(3)](pages/SU%283%29.md) – Special unitary group
 * [העתקה מעריכית (תורת לי)](pages/%D7%94%D7%A2%D7%AA%D7%A7%D7%94%20%D7%9E%D7%A2%D7%A8%D7%99%D7%9B%D7%99%D7%AA%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%9C%D7%99%29.md) – Exponential map (Lie theory)
 * [חבורת לורנץ](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%9C%D7%95%D7%A8%D7%A0%D7%A5.md) – Lorentz group
 * [חבורת ספין](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%A1%D7%A4%D7%99%D7%9F.md) – Spin group
@@ -1649,6 +1656,10 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [חומר רך](categories/%D7%97%D7%95%D7%9E%D7%A8%20%D7%A8%D7%9A.md)
 
 * [מדע הפולימרים](pages/%D7%9E%D7%93%D7%A2%20%D7%94%D7%A4%D7%95%D7%9C%D7%99%D7%9E%D7%A8%D7%99%D7%9D.md) – Polymer science
+
+### [חומרים](categories/%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D.md)
+
+* [פרפין](pages/%D7%A4%D7%A8%D7%A4%D7%99%D7%9F.md) – Paraffin wax
 
 ### [חומרים גרעיניים](categories/%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D%20%D7%92%D7%A8%D7%A2%D7%99%D7%A0%D7%99%D7%99%D7%9D.md)
 
@@ -1779,6 +1790,10 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 
 * [טרנזיסטור דו-קוטבי](pages/%D7%98%D7%A8%D7%A0%D7%96%D7%99%D7%A1%D7%98%D7%95%D7%A8%20%D7%93%D7%95-%D7%A7%D7%95%D7%98%D7%91%D7%99.md) – Bipolar junction transistor
 
+### [יונוספירה](categories/%D7%99%D7%95%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%A8%D7%94.md)
+
+* [יונוסונדה](pages/%D7%99%D7%95%D7%A0%D7%95%D7%A1%D7%95%D7%A0%D7%93%D7%94.md) – Ionosonde
+
 ### [יחידות SI](categories/%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA%20SI.md)
 
 * [מול (יחידה)](pages/%D7%9E%D7%95%D7%9C%20%28%D7%99%D7%97%D7%99%D7%93%D7%94%29.md) – Mole (unit)
@@ -1787,6 +1802,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [יחידות SI נגזרות](categories/%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA%20SI%20%D7%A0%D7%92%D7%96%D7%A8%D7%95%D7%AA.md)
 
 * [סטרדיאן](pages/%D7%A1%D7%98%D7%A8%D7%93%D7%99%D7%90%D7%9F.md) – Steradian
+* [פסקל (יחידת מידה)](pages/%D7%A4%D7%A1%D7%A7%D7%9C%20%28%D7%99%D7%97%D7%99%D7%93%D7%AA%20%D7%9E%D7%99%D7%93%D7%94%29.md) – Pascal (unit)
 
 ### [יחידות מידה](categories/%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA%20%D7%9E%D7%99%D7%93%D7%94.md)
 
@@ -1971,6 +1987,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [לייזרים](categories/%D7%9C%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D.md)
 
 * [הגברת פולסים מצויצים](pages/%D7%94%D7%92%D7%91%D7%A8%D7%AA%20%D7%A4%D7%95%D7%9C%D7%A1%D7%99%D7%9D%20%D7%9E%D7%A6%D7%95%D7%99%D7%A6%D7%99%D7%9D.md) – Chirped pulse amplification
+* [לייזר Nd:YAG](pages/%D7%9C%D7%99%D7%99%D7%96%D7%A8%20Nd%3AYAG.md) – Nd:YAG laser
 * [פליטה ספונטנית מוגברת](pages/%D7%A4%D7%9C%D7%99%D7%98%D7%94%20%D7%A1%D7%A4%D7%95%D7%A0%D7%98%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%92%D7%91%D7%A8%D7%AA.md) – Amplified spontaneous emission
 * [תווך לייזר פעיל](pages/%D7%AA%D7%95%D7%95%D7%9A%20%D7%9C%D7%99%D7%99%D7%96%D7%A8%20%D7%A4%D7%A2%D7%99%D7%9C.md) – Active laser medium
 
@@ -2199,6 +2216,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [היפוך טמפרטורה](pages/%D7%94%D7%99%D7%A4%D7%95%D7%9A%20%D7%98%D7%9E%D7%A4%D7%A8%D7%98%D7%95%D7%A8%D7%94.md) – Inversion (meteorology)
 * [השכבה הסמוכה לקרקע](pages/%D7%94%D7%A9%D7%9B%D7%91%D7%94%20%D7%94%D7%A1%D7%9E%D7%95%D7%9B%D7%94%20%D7%9C%D7%A7%D7%A8%D7%A7%D7%A2.md) – ru:Приземный слой атмосферы (ערך מקורי)
 * [מחזור האינדקס](pages/%D7%9E%D7%97%D7%96%D7%95%D7%A8%20%D7%94%D7%90%D7%99%D7%A0%D7%93%D7%A7%D7%A1.md) – ru:Цикл индекса
+* [נקודת הטל](pages/%D7%A0%D7%A7%D7%95%D7%93%D7%AA%20%D7%94%D7%98%D7%9C.md) – Dew point
 * [שכבת הגבול האטמוספרית](pages/%D7%A9%D7%9B%D7%91%D7%AA%20%D7%94%D7%92%D7%91%D7%95%D7%9C%20%D7%94%D7%90%D7%98%D7%9E%D7%95%D7%A1%D7%A4%D7%A8%D7%99%D7%AA.md) – ru:Пограничный слой атмосферы (ערך מקורי)
 
 ### [מטאורולוגים](categories/%D7%9E%D7%98%D7%90%D7%95%D7%A8%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%9D.md)
@@ -2421,6 +2439,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [משוואת פאולי](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%A4%D7%90%D7%95%D7%9C%D7%99.md) – Pauli equation
 * [משוואת שרדינגר הנייחת החד-ממדית](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%A9%D7%A8%D7%93%D7%99%D7%A0%D7%92%D7%A8%20%D7%94%D7%A0%D7%99%D7%99%D7%97%D7%AA%20%D7%94%D7%97%D7%93-%D7%9E%D7%9E%D7%93%D7%99%D7%AA.md) – ru:Одномерное стационарное уравнение Шрёдингера (ערך מקורי)
 * [משפט ברגמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91%D7%A8%D7%92%D7%9E%D7%9F.md) – ru:Теорема Баргмана (ערך מקורי)
+* [משפט גליסון](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%92%D7%9C%D7%99%D7%A1%D7%95%D7%9F.md) – Gleason's theorem
 * [משפט ויגנר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%95%D7%99%D7%92%D7%A0%D7%A8.md) – Wigner's theorem
 * [משפט פוק–קרילוב](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%A7%E2%80%93%D7%A7%D7%A8%D7%99%D7%9C%D7%95%D7%91.md) – ru:Теорема Фока — Крылова (ערך מקורי)
 * [משרעת הסתברות](pages/%D7%9E%D7%A9%D7%A8%D7%A2%D7%AA%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA.md) – Probability amplitude
@@ -2448,6 +2467,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [צימוד jj](pages/%D7%A6%D7%99%D7%9E%D7%95%D7%93%20jj.md) – ru:JJ-связь (ערך מקורי)
 * [קוונטיזציה קנונית](pages/%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%96%D7%A6%D7%99%D7%94%20%D7%A7%D7%A0%D7%95%D7%A0%D7%99%D7%AA.md) – Canonical quantization
 * [קירוב האלקטרון הבודד](pages/%D7%A7%D7%99%D7%A8%D7%95%D7%91%20%D7%94%D7%90%D7%9C%D7%A7%D7%98%D7%A8%D7%95%D7%9F%20%D7%94%D7%91%D7%95%D7%93%D7%93.md) – ru:Одноэлектронное приближение (ערך מקורי)
+* [קריסת פונקציית הגל](pages/%D7%A7%D7%A8%D7%99%D7%A1%D7%AA%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%94%D7%92%D7%9C.md) – Wave function collapse
 * [רמות לנדאו](pages/%D7%A8%D7%9E%D7%95%D7%AA%20%D7%9C%D7%A0%D7%93%D7%90%D7%95.md)
 * [שיטת הווריאציה (מכניקת הקוונטים)](pages/%D7%A9%D7%99%D7%98%D7%AA%20%D7%94%D7%95%D7%95%D7%A8%D7%99%D7%90%D7%A6%D7%99%D7%94%20%28%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%9D%29.md) – Variational method (quantum mechanics)
 * [תאוריית משתנים חבויים מקומית](pages/%D7%AA%D7%90%D7%95%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%A9%D7%AA%D7%A0%D7%99%D7%9D%20%D7%97%D7%91%D7%95%D7%99%D7%99%D7%9D%20%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%AA.md) – Local hidden-variable theory
@@ -3900,11 +3920,13 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [חלקיק טעון](pages/%D7%97%D7%9C%D7%A7%D7%99%D7%A7%20%D7%98%D7%A2%D7%95%D7%9F.md) – Charged particle
 * [חתך פעולה (פיזיקה)](pages/%D7%97%D7%AA%D7%9A%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29.md) – Cross section (physics)
 * [יחס הסתעפות](pages/%D7%99%D7%97%D7%A1%20%D7%94%D7%A1%D7%AA%D7%A2%D7%A4%D7%95%D7%AA.md) – Branching fraction
+* [יצירת זוג](pages/%D7%99%D7%A6%D7%99%D7%A8%D7%AA%20%D7%96%D7%95%D7%92.md) – Pair production
 * [כיראליות (מושג כללי)](pages/%D7%9B%D7%99%D7%A8%D7%90%D7%9C%D7%99%D7%95%D7%AA%20%28%D7%9E%D7%95%D7%A9%D7%92%20%D7%9B%D7%9C%D7%9C%D7%99%29.md) – Chirality
 * [כיראליות (פיזיקה)](pages/%D7%9B%D7%99%D7%A8%D7%90%D7%9C%D7%99%D7%95%D7%AA%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29.md) – Chirality (physics)
 * [מאמרי שבירת הסימטריה ב-PRL משנת 1964](pages/%D7%9E%D7%90%D7%9E%D7%A8%D7%99%20%D7%A9%D7%91%D7%99%D7%A8%D7%AA%20%D7%94%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%94%20%D7%91-PRL%20%D7%9E%D7%A9%D7%A0%D7%AA%201964.md) – 1964 PRL symmetry breaking papers
 * [מודל כירלי](pages/%D7%9E%D7%95%D7%93%D7%9C%20%D7%9B%D7%99%D7%A8%D7%9C%D7%99.md) – Chiral model
 * [מטען (פיזיקה)](pages/%D7%9E%D7%98%D7%A2%D7%9F%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29.md) – Charge (physics)
+* [מטען צבע](pages/%D7%9E%D7%98%D7%A2%D7%9F%20%D7%A6%D7%91%D7%A2.md) – Color charge
 * [מטריצת קביבו–קובאיאשי–מסקאווה](pages/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA%20%D7%A7%D7%91%D7%99%D7%91%D7%95%E2%80%93%D7%A7%D7%95%D7%91%D7%90%D7%99%D7%90%D7%A9%D7%99%E2%80%93%D7%9E%D7%A1%D7%A7%D7%90%D7%95%D7%95%D7%94.md) – Cabibbo–Kobayashi–Maskawa matrix
 * [סקיילינג ביורקן](pages/%D7%A1%D7%A7%D7%99%D7%99%D7%9C%D7%99%D7%A0%D7%92%20%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%9F.md) – ru:Скейлинг Бьёркена (ערך מקורי)
 * [סקיילינג פיינמן](pages/%D7%A1%D7%A7%D7%99%D7%99%D7%9C%D7%99%D7%A0%D7%92%20%D7%A4%D7%99%D7%99%D7%A0%D7%9E%D7%9F.md) – ru:Скейлинг Фейнмана (ערך מקורי)
@@ -4028,6 +4050,8 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [פרמאביליות הריק](pages/%D7%A4%D7%A8%D7%9E%D7%90%D7%91%D7%99%D7%9C%D7%99%D7%95%D7%AA%20%D7%94%D7%A8%D7%99%D7%A7.md) – Vacuum permeability
 * [פרמיטיביות הריק](pages/%D7%A4%D7%A8%D7%9E%D7%99%D7%98%D7%99%D7%91%D7%99%D7%95%D7%AA%20%D7%94%D7%A8%D7%99%D7%A7.md) – Vacuum permittivity
 * [קבוע אבוגדרו](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%90%D7%91%D7%95%D7%92%D7%93%D7%A8%D7%95.md) – Avogadro constant
+* [קבוע בולצמן](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%91%D7%95%D7%9C%D7%A6%D7%9E%D7%9F.md) – Boltzmann constant
+* [קבוע הכבידה](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%94%D7%9B%D7%91%D7%99%D7%93%D7%94.md) – Gravitational constant
 * [קבוע פון קליצינג](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%95%D7%9F%20%D7%A7%D7%9C%D7%99%D7%A6%D7%99%D7%A0%D7%92.md) – ערך מקורי
 * [קבוע רידברג](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%A8%D7%99%D7%93%D7%91%D7%A8%D7%92.md) – Rydberg constant
 * [רשימת קבועים פיזיקליים](pages/%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%A7%D7%91%D7%95%D7%A2%D7%99%D7%9D%20%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%9C%D7%99%D7%99%D7%9D.md) – List of physical constants
@@ -4070,6 +4094,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [פונקציה יוצרת](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%99%D7%95%D7%A6%D7%A8%D7%AA.md) – Generating function
 * [קובייה מולטי-קסומה](pages/%D7%A7%D7%95%D7%91%D7%99%D7%99%D7%94%20%D7%9E%D7%95%D7%9C%D7%98%D7%99-%D7%A7%D7%A1%D7%95%D7%9E%D7%94.md) – Multimagic cube
 * [קוביית פיבונאצ'י](pages/%D7%A7%D7%95%D7%91%D7%99%D7%99%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99.md) – Fibonacci cube
+* [קומבינטוריקה אדיטיבית](pages/%D7%A7%D7%95%D7%9E%D7%91%D7%99%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A7%D7%94%20%D7%90%D7%93%D7%99%D7%98%D7%99%D7%91%D7%99%D7%AA.md) – Additive combinatorics
 
 ### [קומבינטוריקה חיבורית](categories/%D7%A7%D7%95%D7%9E%D7%91%D7%99%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%91%D7%95%D7%A8%D7%99%D7%AA.md)
 
@@ -4561,6 +4586,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [יחסיות הבו-זמניות](pages/%D7%99%D7%97%D7%A1%D7%99%D7%95%D7%AA%20%D7%94%D7%91%D7%95-%D7%96%D7%9E%D7%A0%D7%99%D7%95%D7%AA.md) – Relativity of simultaneity
 * [מרווח (תורת היחסות)](pages/%D7%9E%D7%A8%D7%95%D7%95%D7%97%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%99%D7%97%D7%A1%D7%95%D7%AA%29.md) – ערך מקורי
 * [מרחב מינקובסקי](pages/%D7%9E%D7%A8%D7%97%D7%91%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Minkowski spacetime
+* [פקטור לורנץ](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%20%D7%9C%D7%95%D7%A8%D7%A0%D7%A5.md) – Lorentz factor
 * [פרדוקס החלליות של בל](pages/%D7%A4%D7%A8%D7%93%D7%95%D7%A7%D7%A1%20%D7%94%D7%97%D7%9C%D7%9C%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%91%D7%9C.md) – Bell's spaceship paradox
 * [פרסציית תומאס](pages/%D7%A4%D7%A8%D7%A1%D7%A6%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9E%D7%90%D7%A1.md) – Thomas precession
 * [קווריאנטיות לורנץ](pages/%D7%A7%D7%95%D7%95%D7%A8%D7%99%D7%90%D7%A0%D7%98%D7%99%D7%95%D7%AA%20%D7%9C%D7%95%D7%A8%D7%A0%D7%A5.md) – Lorentz covariance
@@ -4600,6 +4626,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [מספר בינומי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99.md) – Binomial number
 * [משפט גודשטיין](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%92%D7%95%D7%93%D7%A9%D7%98%D7%99%D7%99%D7%9F.md) – Goodstein's theorem
 * [נפת טוראן](pages/%D7%A0%D7%A4%D7%AA%20%D7%98%D7%95%D7%A8%D7%90%D7%9F.md) – Turán sieve
+* [סימן לז'נדר](pages/%D7%A1%D7%99%D7%9E%D7%9F%20%D7%9C%D7%96%27%D7%A0%D7%93%D7%A8.md) – Legendre symbol
 * [סכום ברואר](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%91%D7%A8%D7%95%D7%90%D7%A8.md) – Brewer sum
 * [סכום דדקינד](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%93%D7%93%D7%A7%D7%99%D7%A0%D7%93.md) – Dedekind sum
 * [סכום ספרות](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Digit sum

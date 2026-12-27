@@ -51,7 +51,7 @@
 |-----------------------------|-----------|-------------------------------------|------------|----------------------------------|
 | [תדירות](https://he.wikipedia.org/wiki/%D7%AA%D7%93%D7%99%D7%A8%D7%95%D7%AA) | *f*       | [הרץ](https://he.wikipedia.org/wiki/%D7%94%D7%A8%D7%A5)               | Hz         | s<sup>−1</sup>                   |
 | [כוח](https://he.wikipedia.org/wiki/%D7%9B%D7%95%D7%97)       | *F*       | [ניוטון](%D7%A0%D7%99%D7%95%D7%98%D7%95%D7%9F%20%28%D7%99%D7%97%D7%99%D7%93%D7%94%29.md) | N          | kg⋅m⋅s<sup>−2</sup>              |
-| [לחץ](https://he.wikipedia.org/wiki/%D7%9C%D7%97%D7%A5)       | *p*       | [פסקל](https://he.wikipedia.org/wiki/%D7%A4%D7%A1%D7%A7%D7%9C_%28%D7%99%D7%97%D7%99%D7%93%D7%AA_%D7%9E%D7%99%D7%93%D7%94%29)     | Pa         | kg⋅m<sup>−1</sup>⋅s<sup>−2</sup> |
+| [לחץ](https://he.wikipedia.org/wiki/%D7%9C%D7%97%D7%A5)       | *p*       | [פסקל](%D7%A4%D7%A1%D7%A7%D7%9C%20%28%D7%99%D7%97%D7%99%D7%93%D7%AA%20%D7%9E%D7%99%D7%93%D7%94%29.md)     | Pa         | kg⋅m<sup>−1</sup>⋅s<sup>−2</sup> |
 | [אנרגיה](https://he.wikipedia.org/wiki/%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94) | *E*       | [ג'אול](https://he.wikipedia.org/wiki/%D7%92%27%D7%95%D7%9C)           | J          | kg⋅m<sup>2</sup>⋅s<sup>−2</sup>  |
 | [הספק](https://he.wikipedia.org/wiki/%D7%94%D7%A1%D7%A4%D7%A7)     | *P*       | [וואט](https://he.wikipedia.org/wiki/%D7%95%D7%95%D7%90%D7%98)             | W          | kg⋅m<sup>2</sup>⋅s<sup>−3</sup>  |
 
