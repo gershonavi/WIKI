@@ -1187,3 +1187,4 @@ import WikiPhysics.RutherfordScattering
 import WikiPhysics.DeHaasVanAlphen
 import WikiPhysics.QuantumInformation
 import WikiPhysics.XRayDiffraction
+import WikiPhysics.GlobalPositioningSystem
