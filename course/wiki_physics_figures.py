@@ -63220,6 +63220,19 @@ def _l3443():
     plt.tight_layout()
     save('L3443-1-sphaleron')
 
+@fig('H1009-1-fermion')
+def _h1009():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    x = np.linspace(0, 1, 200); X, Y = np.meshgrid(x, x); s = lambda n, q: np.sqrt(2) * np.sin(n * np.pi * q)
+    for a, sg, nm in ((ax[0], -1, 'Two fermions'), (ax[1], 1, 'Two bosons')):
+        P = (s(1, X) * s(2, Y) + sg * s(2, X) * s(1, Y)) ** 2 / 2
+        im = a.imshow(P, origin='lower', extent=(0, 1, 0, 1), cmap='Blues', vmin=0); a.plot([0, 1], [0, 1], color=RED, ls='--', lw=1.5)
+        a.text(.60, .53, 'same place', color=RED, rotation=45, ha='center', va='center', fontsize=9); a.set_xlabel('position of particle 1 / L'); a.set_ylabel('position of particle 2 / L'); a.set_title(nm); f_.colorbar(im, ax=a, shrink=.8, label='probability density')
+    c_ = ax[2]; z = np.linspace(-4, 4, 400); c_.plot(z, 1 / (np.exp(z) + 1), color=BLUE, lw=2.5, label='fermions'); c_.plot(z, np.exp(-z), color='k', ls='--', lw=1.5, label='Boltzmann'); zz = np.linspace(.2, 4, 200); c_.plot(zz, 1 / np.expm1(zz), color=RED, lw=2.5, label='bosons')
+    c_.axhline(1, color=GREY, ls=':'); c_.set_ylim(0, 3); c_.set_xlabel('(energy - chemical potential) / kT'); c_.set_ylabel('mean occupation'); c_.legend(); c_.set_title('How full is a state?')
+    plt.tight_layout()
+    save('H1009-1-fermion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
