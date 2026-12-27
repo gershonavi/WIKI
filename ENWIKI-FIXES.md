@@ -6013,3 +6013,7 @@ Status: proposed, not yet edited.
 ## 1429. Wave function collapse
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1430. Pascal (unit)
+- The remark that normal blood pressure corresponds to "the pressure of a water column of average human height" is unsourced and only roughly true (16 kPa is about 1.6 m of water, and only for the systolic value).
+- Status: proposed, not yet edited.

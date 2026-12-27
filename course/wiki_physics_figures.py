@@ -64325,6 +64325,28 @@ def _h1016():
     plt.tight_layout()
     save('H1016-1-wave-function-collapse')
 
+@fig('H3014-1-pascal-unit')
+def _h3014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={'width_ratios': [1.35, 1, 1]})
+    a = ax[0]
+    it = [('hearing threshold', 2e-5), ('94 dB sound', 1), ('Mars surface', 600), ('Everest summit', 3.3e4), ('sea level', 1.01325e5), ('car tyre (absolute)', 3.2e5),
+          ('Venus surface', 9.2e6), ('Mariana Trench', 1.1e8), ('steel breaks', 4e8), ("Young's modulus, steel", 2e11), ('Earth centre', 3.6e11)]
+    y = np.arange(len(it))
+    a.barh(y, [v for _, v in it], left=1e-6, color=[RED if n == 'sea level' else BLUE for n, _ in it], alpha=.75); a.set_xscale('log'); a.set_xlim(1e-6, 1e13)
+    a.set_yticks(y); a.set_yticklabels([n for n, _ in it]); a.set_xticks([1e-6, 1e-3, 1, 1e3, 1e6, 1e9, 1e12]); a.set_xticklabels(['1 uPa', '1 mPa', '1 Pa', '1 kPa', '1 MPa', '1 GPa', '1 TPa'], fontsize=9)
+    a.minorticks_off(); a.grid(axis='x', alpha=.3); a.set_title('Pressures and stresses')
+    b = ax[1]
+    d = np.linspace(0, 50, 50); b.plot((101.325 + .998 * 9.80665 * d), d, color=BLUE, lw=2.6)
+    for q in (0, 10, 20, 30, 40, 50): b.plot(101.325 + .998 * 9.80665 * q, q, 'o', color='k', ms=5); b.text(112 + .998 * 9.80665 * q, q - .6, f'{101.325 + .998*9.80665*q:.0f} kPa', fontsize=9)
+    b.set_ylim(53, -3); b.set_xlim(50, 750); b.set_xlabel('absolute pressure (kPa)'); b.set_ylabel('depth in fresh water (m)'); b.set_title('+98 kPa every 10 m')
+    c_ = ax[2]
+    A = np.logspace(-4.3, 0, 100); c_.loglog(A * 1e4, 600 / A / 1e3, color=BLUE, lw=2.4)
+    for s, n in [(1e-4, 'thin heel: 6 MPa'), (.03, 'two shoes: 20 kPa'), (.3, 'skis: 2 kPa')]:
+        c_.plot(s * 1e4, .6 / s, 'o', color=RED, ms=8); c_.text(s * 1e4 * (1.4 if s < .1 else .7), .6 / s * (1.15 if s < .1 else .45), n, fontsize=10, ha='left' if s < .1 else 'right')
+    c_.set_xlabel('contact area (cm^2)'); c_.set_ylabel('pressure (kPa)'); c_.set_title('The same 600 N')
+    plt.tight_layout()
+    save('H3014-1-pascal-unit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
