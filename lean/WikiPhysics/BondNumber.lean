@@ -47,7 +47,8 @@ theorem jurin_eq (rho g sigma r : ℝ) (hr : rho ≠ 0) (hg : g ≠ 0) (hrr : r 
   unfold lc2; field_simp
 
 theorem puddle_identity (θ : ℝ) : 1 - Real.cos θ = 2 * Real.sin (θ / 2) ^ 2 := by
-  have h1 := Real.cos_sq_half θ
+  have h1 := Real.cos_two_mul (θ / 2)
+  rw [show 2 * (θ / 2) = θ by ring] at h1
   have h2 := Real.sin_sq_add_cos_sq (θ / 2)
   linarith
 
