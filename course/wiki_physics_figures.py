@@ -61028,6 +61028,40 @@ def _l5422():
     plt.tight_layout()
     save('L5422-1-temperature-inversion')
 
+@fig('L3431-1-asymptotic-safety')
+def _l3431():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 10, 500)
+    a.plot(t, 0.6 / (1 + 0.6 * t), color=GREEN, lw=2, label='asymptotic freedom')
+    a.plot(t, 1 / (1 + (1 / 0.05 - 1) * np.exp(-t)), color=BLUE, lw=2, label='asymptotic safety')
+    y = 0.15 / (1 - 0.15 * t); y[(t > 6.3)] = np.nan
+    a.plot(t, y, color=RED, lw=2, label='Landau pole'); a.axhline(1, color='0.7', ls=':', lw=1); a.text(7.7, 1.04, 'fixed point', fontsize=9, color='0.4')
+    a.set_ylim(0, 1.8); a.set_xlabel('ln(energy)'); a.set_ylabel('coupling'); a.set_title('Three ultraviolet fates'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]
+    k = np.logspace(-2, 2, 400)
+    b.loglog(k, k ** 2, color='0.5', ls='--', lw=1.5, label='classical G k^2'); b.loglog(k, k ** 2 / (1 + k ** 2 / 0.707), color=BLUE, lw=2, label='with fixed point')
+    b.axhline(0.707, color=RED, ls=':', lw=1.2); b.text(0.012, 0.85, 'g* = 0.707', color=RED, fontsize=9)
+    b.plot(1, 1 / (1 + 1 / 0.707), 'o', color='k'); b.text(1.2, 0.24, 'Planck scale: 0.41', fontsize=9)
+    b.set_ylim(1e-4, 30); b.set_xlabel('k / Planck mass'); b.set_ylabel('g = G(k) k^2'); b.set_title('Gravity in the simplest model'); b.legend(fontsize=9, loc='lower right')
+    c = ax[2]
+    e = 0.1; G, Y = np.meshgrid(np.linspace(0, 0.09, 40), np.linspace(0, 0.05, 40))
+    dG = G ** 2 * (4 / 3 * e + 25 * G - 60.5 * Y); dY = Y * (13 * Y - 6 * G)
+    c.streamplot(G, Y, -dG, -dY, color='0.6', density=1.1, linewidth=0.8, arrowsize=0.9)
+    gs, ys = 26 / 57 * e, 4 / 19 * e
+    x = np.array([gs * 0.999, ys * 0.999]); P = [x.copy()]
+    B = np.array([[gs ** 2 * 25, -gs ** 2 * 60.5], [-6 * ys, 13 * ys]]); w, V = np.linalg.eig(B); v = V[:, np.argmin(w)]; v = v * np.sign(-v[0])
+    x = np.array([gs, ys]) + 1e-4 * v; P = [np.array([gs, ys]), x.copy()]
+    f = lambda z: -np.array([z[0] ** 2 * (4 / 3 * e + 25 * z[0] - 60.5 * z[1]), z[1] * (13 * z[1] - 6 * z[0])])
+    for _ in range(60000):
+        d = f(x); x = x + d * 2.0; P.append(x.copy())
+        if x[0] < 5e-4: break
+    P = np.array(P); c.plot(P[:, 0], P[:, 1], color=RED, lw=2.2, label='safe trajectory')
+    c.plot(gs, ys, 'o', color=BLUE, ms=9); c.text(gs + 0.002, ys - 0.004, 'UV fixed point', color=BLUE, fontsize=9); c.plot(0, 0, 'o', color=GREEN, ms=9)
+    c.set_xlabel('gauge coupling'); c.set_ylabel('Yukawa coupling'); c.set_title('Litim-Sannino, epsilon = 0.1 (arrows to low energy)'); c.legend(fontsize=9, loc='upper left'); c.set_xlim(-0.002, 0.09); c.set_ylim(-0.001, 0.05)
+    plt.tight_layout()
+    save('L3431-1-asymptotic-safety')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
