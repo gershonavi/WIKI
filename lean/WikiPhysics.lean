@@ -1292,3 +1292,4 @@ import WikiPhysics.CoefficientOfPerformance
 import WikiPhysics.LiftInducedDrag
 import WikiPhysics.YukawaCoupling
 import WikiPhysics.MottInsulator
+import WikiPhysics.FerromagneticResonance
