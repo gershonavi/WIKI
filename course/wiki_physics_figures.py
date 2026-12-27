@@ -59815,6 +59815,40 @@ def _l1117():
     plt.tight_layout()
     save('L1117-1-transmutation')
 
+@fig('L1118-1-qpc')
+def _l1118():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    x = np.linspace(-2, 2, 200); y = np.linspace(-1.6, 1.6, 200); X, Y = np.meshgrid(x, y)
+    V = -0.5 * (1.0 * X) ** 2 + 0.5 * (3.0 * Y) ** 2
+    cs = a.contourf(X, Y, V, levels=np.linspace(-2, 8, 21), cmap='Blues', extend='both')
+    a.contour(X, Y, V, levels=[1.5], colors=[RED], linewidths=2)
+    a.add_patch(Polygon([[-0.35, 1.6], [0.35, 1.6], [0.12, 0.95], [-0.12, 0.95]], fc='#c9a227', ec=INK))
+    a.add_patch(Polygon([[-0.35, -1.6], [0.35, -1.6], [0.12, -0.95], [-0.12, -0.95]], fc='#c9a227', ec=INK))
+    a.text(0.42, 1.38, 'gate', color='w'); a.text(0.42, -1.48, 'gate', color='w')
+    a.annotate('', (1.2, 0), (-1.2, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    a.text(-1.95, -0.05, 'electrons', color=RED, fontsize=9)
+    a.set_xlabel('along the channel x'); a.set_ylabel('across the channel y')
+    a.set_title('Saddle potential of the constriction')
+    b = ax[1]
+    E = np.linspace(0, 5.2, 800)
+    for r, col in ((3, BLUE), (1, GREEN), (0.4, RED)):
+        G = sum(1 / (1 + np.exp(np.clip(-2 * np.pi * r * (E - n - 0.5), -600, 600))) for n in range(40))
+        b.plot(E, G, color=col, lw=2, label=f'wy / wx = {r}')
+    b.set_yticks(range(6)); b.set_ylim(0, 5.3); b.grid(alpha=0.3)
+    b.set_xlabel('(E - V0) / (h-bar wy)'); b.set_ylabel('conductance (2e^2/h)')
+    b.set_title('Steps need a long, narrow saddle'); b.legend(fontsize=9)
+    c_ = ax[2]
+    B = np.linspace(0, 8, 1600); EF = 12.86
+    for w0, col in ((2.0, BLUE), (4.0, GREEN)):
+        w = np.sqrt(w0 ** 2 + (1.7278 * B) ** 2)
+        c_.plot(B, np.floor(EF / w + 0.5), color=col, lw=2, label=f'confinement {w0:.0f} meV')
+    c_.plot(B[60:], EF / (1.7278 * B[60:]) + 0.5, color='0.5', lw=1, ls='--', label='wide-sample (Landau level) limit')
+    c_.set_ylim(0, 8); c_.set_xlabel('magnetic field (T)'); c_.set_ylabel('occupied subbands N')
+    c_.set_title('Magnetic depopulation (GaAs, 12.9 meV)'); c_.legend(fontsize=9)
+    plt.tight_layout()
+    save('L1118-1-qpc')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

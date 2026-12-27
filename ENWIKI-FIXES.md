@@ -5349,3 +5349,7 @@ Status: proposed, not yet edited.
 - The history section says that Rutherford and Soddy in 1901 found thorium converting itself into radium; what they separated was "thorium X", which only later was identified as the isotope radium-224.
 - The article credits Blackett (1925) with the first artificial transmutation; Rutherford had already observed the protons from alpha particles on nitrogen (published 1919), and Blackett's cloud-chamber work identified the residual nucleus as oxygen-17. The wording could make this distinction explicit.
 - Status: proposed, not yet edited.
+
+## 1275. Quantum point contact
+- No errors found.
+- Status: proposed, not yet edited.
