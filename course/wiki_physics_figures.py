@@ -63120,6 +63120,35 @@ def _l5428():
     plt.tight_layout()
     save('L5428-1-pu239')
 
+@fig('H3007-1-quasiparticle')
+def _h3007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    q = np.linspace(-1.5, 1.5, 500)
+    a.plot(q, -2 * np.cos(np.pi * q), color='k', lw=2.4, label='band: -2 t cos(ka)')
+    s = np.linspace(-.42, .42, 100); a.plot(s, -2 + (np.pi * s) ** 2, '--', color=BLUE, lw=2, label='free particle, m* = +0.42 m_e')
+    a.plot(1 + s, 2 - (np.pi * s) ** 2, '--', color=RED, lw=2, label='m* = -0.42 m_e: use a hole')
+    a.plot(-1 + s, 2 - (np.pi * s) ** 2, '--', color=RED, lw=2)
+    a.axvspan(-1, 1, color='0.94', zorder=0); a.set_ylim(-2.4, 4.3); a.set_xlim(-1.5, 1.5)
+    a.set_xlabel('k a / pi'); a.set_ylabel('energy (eV)'); a.set_title('Effective mass = curvature of the band'); a.legend(fontsize=9, loc='upper center')
+    b = ax[1]
+    d = np.linspace(-25, 25, 400); g = 5
+    r = np.sqrt((d / 2) ** 2 + g * g)
+    b.plot(d, d, '--', color='0.5', lw=1.3, label='photon alone'); b.plot(d, 0 * d, ':', color='0.3', lw=1.6, label='exciton alone')
+    b.plot(d, d / 2 + r, color=RED, lw=2.4, label='upper polariton'); b.plot(d, d / 2 - r, color=BLUE, lw=2.4, label='lower polariton')
+    b.annotate('', (0, 5), (0, -5), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.8)); b.text(1, -3, '2 g = 10 meV', color=GREEN, fontsize=10)
+    b.set_xlabel('photon energy - exciton energy (meV)'); b.set_ylabel('energy - 1500 (meV)'); b.set_title('Mixed quasiparticles repel'); b.legend(fontsize=9)
+    c_ = ax[2]
+    T2 = np.linspace(0, 20, 50)
+    c_.plot(T2, .695 + .0482 * T2, color=BLUE, lw=2.4, label='copper: 0.695 + 0.048 T^2')
+    c_.plot(T2, .502 + .0482 * T2, '--', color='0.5', lw=1.8, label='free-electron value of the intercept')
+    c_.plot(0, .695, 'o', color=BLUE, ms=8, clip_on=False); c_.plot(0, .502, 's', color='0.5', ms=7, clip_on=False)
+    c_.annotate('', (.6, .695), (.6, .502), arrowprops=dict(arrowstyle='<->', color=RED)); c_.text(1, .585, 'm* / m = 1.38', color=RED, fontsize=10)
+    c_.set_xlim(0, 20); c_.set_ylim(0, 1.8); c_.set_xlabel('T^2 (K^2)'); c_.set_ylabel('C / T  (mJ / mol K^2)')
+    c_.set_title('Electrons and phonons add up'); c_.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('H3007-1-quasiparticle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

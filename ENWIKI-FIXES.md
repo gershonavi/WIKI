@@ -5810,3 +5810,7 @@ Status: proposed, not yet edited.
 ## 1380. Plutonium-239
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1381. Quasiparticle
+- The history section dates the start of Landau's quasiparticle theory to the 1930s, while the Fermi-liquid papers it cites are from 1957; the sentence should distinguish between the early idea of elementary excitations and the 1956-1958 theory.
+- Status: proposed, not yet edited.
