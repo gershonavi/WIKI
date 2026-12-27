@@ -52379,6 +52379,45 @@ def _l1018():
     plt.tight_layout()
     save('L1018-1-gravitational-lens')
 
+@fig('L1019-1-dielectric')
+def _l1019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(plt.Rectangle((0, 0), 0.3, 3, color='gray'))
+    a.add_patch(plt.Rectangle((3.7, 0), 0.3, 3, color='gray'))
+    a.add_patch(plt.Rectangle((1.0, 0.1), 2.0, 2.8, color='#dbe8f5'))
+    for y in np.linspace(0.3, 2.7, 7):
+        a.text(0.15, y, '+', color='white', ha='center', va='center', fontsize=11)
+        a.text(3.85, y, '-', color='white', ha='center', va='center', fontsize=13)
+        a.text(1.08, y, '-', color=BLUE, ha='center', va='center', fontsize=11)
+        a.text(2.92, y, '+', color=RED, ha='center', va='center', fontsize=11)
+        a.annotate('', xy=(0.95, y), xytext=(0.35, y), arrowprops=dict(arrowstyle='->', color='k', lw=1.5))
+        a.annotate('', xy=(3.65, y), xytext=(3.05, y), arrowprops=dict(arrowstyle='->', color='k', lw=1.5))
+        a.annotate('', xy=(2.45, y), xytext=(1.55, y), arrowprops=dict(arrowstyle='->', color='k', lw=0.8))
+    a.text(2.0, -0.3, 'dielectric: bound surface charges reduce E inside', ha='center', fontsize=9)
+    a.text(0.65, 3.1, 'E0', fontsize=10); a.text(1.9, 3.1, 'E0 / eps_r', fontsize=10); a.text(3.25, 3.1, 'E0', fontsize=10)
+    a.set_xlim(-0.2, 4.2); a.set_ylim(-0.6, 3.4); a.axis('off')
+    a.set_title('Polarized dielectric in a capacitor')
+    b = ax[1]
+    f = np.logspace(8, 12.5, 500)
+    tau = 8.27e-12; es, einf = 78.4, 5.2
+    x = 2 * np.pi * f * tau
+    e1 = einf + (es - einf) / (1 + x ** 2); e2 = (es - einf) * x / (1 + x ** 2)
+    b.semilogx(f / 1e9, e1, color=BLUE, lw=2, label="eps' (real part)")
+    b.semilogx(f / 1e9, e2, color=RED, lw=2, label="eps'' (loss)")
+    b.axvline(2.45, color='gray', ls=':'); b.text(2.6, 60, 'microwave oven\n2.45 GHz:\neps\' = 77.2\neps\'\' = 9.2', fontsize=8)
+    b.axvline(19.2, color='gray', ls='--'); b.text(21, 42, 'loss peak\n19.2 GHz', fontsize=8)
+    b.set_xlabel('frequency (GHz)'); b.set_ylabel('relative permittivity')
+    b.set_title('Debye relaxation of water (25 C, single Debye model)'); b.legend(fontsize=8, loc='center left')
+    c = ax[2]
+    c.plot(e1, e2, color=BLUE, lw=2, label='Debye: semicircle (Cole-Cole plot)')
+    c.plot([einf, es], [0, 0], 'ko')
+    c.plot((einf + es) / 2, (es - einf) / 2, 'o', color=RED); c.annotate('omega tau = 1', ((einf + es) / 2, (es - einf) / 2), textcoords='offset points', xytext=(5, 6), fontsize=8)
+    c.set_aspect('equal'); c.set_xlabel("eps'"); c.set_ylabel("eps''"); c.set_ylim(0, 45)
+    c.set_title('Cole-Cole diagram'); c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L1019-1-dielectric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

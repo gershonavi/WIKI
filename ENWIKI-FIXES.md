@@ -4610,3 +4610,8 @@ Status: proposed, not yet edited.
 - The JWST-ER1 lens is described as "approximately 17 billion light-years away" at z ≈ 2; this exceeds any light-travel distance at that redshift (about 10 billion light-years) and must be a comoving distance, which the text should say.
 - The same physicist is spelled "Khvolson" in the text and "Chwolson" in the references.
 - Status: proposed, not yet edited.
+
+## 1119. Dielectric
+- Dipolar polarization is said to lose its response near 10^11 Hz, labelled "microwave", while the list later in the article places the microwave region near 10^10 Hz; the two statements should be made consistent (for water the Debye relaxation is at about 2×10^10 Hz).
+- The attribution of the word "dielectric" to William Whewell carries a "dubious" tag.
+- Status: proposed, not yet edited.
