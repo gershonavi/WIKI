@@ -1328,3 +1328,4 @@ import WikiPhysics.TerminalVelocity
 import WikiPhysics.LISAMission
 import WikiPhysics.PorousMedium
 import WikiPhysics.OrrSommerfeld
+import WikiPhysics.TripleAlpha
