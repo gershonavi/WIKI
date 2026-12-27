@@ -59,7 +59,8 @@ theorem planck_exponents (a b d : ℝ) (hM : a - b = 0) (hL : 2 * a + 3 * b + d 
 /-- the columns of `ρ = (1,−3,0)`, `v = (0,1,−1)`, `D = (0,1,0)` (rows M, L, T) are independent -/
 theorem repeating_vars_independent :
     Matrix.det !![(1 : ℝ), 0, 0; -3, 1, 1; 0, -1, 0] = 1 := by
-  norm_num [Matrix.det_fin_three]
+  rw [Matrix.det_fin_three]
+  simp [Matrix.vecHead, Matrix.vecTail]
 
 /-- exponent vector of a product `F^f ρ^r v^w D^d μ^m`, rows M, L, T -/
 def dimM (f r w d m : ℝ) : ℝ := f + r + m
