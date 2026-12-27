@@ -59849,6 +59849,35 @@ def _l1118():
     plt.tight_layout()
     save('L1118-1-qpc')
 
+@fig('L5411-1-helicity')
+def _l5411():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.logspace(-2, 3, 400); b = x/np.sqrt(1+x**2)
+    P = 0.5*(1/(1+x**2))/(1+b)
+    a.loglog(x, P, color=BLUE, lw=2)
+    mp, mm, m_e = 139.57, 105.658, 0.511
+    for m, n, col, off in [(mm, 'muon from pion decay: 0.36', RED, (0.35, 0.02)), (m_e, 'electron from pion decay: 1.3e-5', GREEN, (0.012, 3e-6))]:
+        p = (mp**2-m**2)/(2*mp); X = p/m; B = X/np.sqrt(1+X**2); y = 0.5/(1+X**2)/(1+B)
+        a.plot(X, y, 'o', color=col, ms=8); a.annotate(n, (X, y), xytext=off if m == m_e else (0.012, 0.03), fontsize=9, color=col, arrowprops=dict(arrowstyle='->', color=col))
+    X = 1.422/0.511; a.plot(X, 0.0295, 'o', color=ORANGE); a.text(X*1.4, 0.035, '1 MeV beta electron: 0.029', fontsize=9, color=ORANGE)
+    a.set_ylim(1e-7, 2); a.set_xlabel('p / m'); a.set_ylabel('probability of the other helicity'); a.set_title('Left-chiral particle found right-handed')
+    a = ax[1]
+    a.plot([0, 0.6], [0.5, 0.5], color=RED, lw=2.5); a.plot([0.6, 1], [-0.5, -0.5], color=BLUE, lw=2.5)
+    v = np.linspace(0, 0.999, 300); a.plot(v, (0.6-v)/(1-0.6*v), color=INK, lw=1.6, ls='--', label='electron velocity seen by the observer (v / c)')
+    a.plot([], [], color=RED, lw=2.5, label='helicity +1/2'); a.plot([], [], color=BLUE, lw=2.5, label='helicity -1/2')
+    a.plot(0.8, -0.2/0.52, 'o', color=ORANGE); a.text(0.815, -0.36, '-0.385', fontsize=9, color=ORANGE)
+    a.axvline(0.6, color=GREY, ls=':'); a.axhline(0, color=GREY, lw=0.8); a.set_ylim(-1.05, 1.3)
+    a.set_xlabel('observer velocity (v / c)'); a.set_ylabel('helicity,  velocity'); a.legend(fontsize=8, loc='upper right'); a.set_title('Overtaking an electron of velocity 0.6c')
+    a = ax[2]
+    c_ = np.linspace(-1, 1, 200)
+    a.plot(c_, (1+c_)**2/4, color=RED, lw=2, label='same helicity: (1 + cos)^2 / 4')
+    a.plot(c_, (1-c_)**2/4, color=BLUE, lw=2, label='opposite helicity: (1 - cos)^2 / 4')
+    a.plot(c_, (1+c_**2)/2, color=INK, lw=2.2, label='sum: (1 + cos^2) / 2')
+    a.set_ylim(0, 1.35); a.set_xlabel('cos of scattering angle'); a.set_ylabel('relative rate'); a.legend(fontsize=9, loc='upper center'); a.set_title('e+ e- to mu+ mu-')
+    plt.tight_layout()
+    save('L5411-1-helicity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
