@@ -63486,6 +63486,21 @@ def _h2018():
     plt.tight_layout()
     save('H2018-1-divisor-function')
 
+@fig('L5429-1-jet')
+def _l5429():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; v = [21.7, 59, 69.26]; a.bar([0, 1, 2], v, color=[GREY, BLUE, RED], width=0.55)
+    for i, s in enumerate(['21.7', '59', '69.3']): a.text(i, v[i]+1.3, s, ha='center', fontsize=12)
+    a.set_xticks([0, 1, 2]); a.set_xticklabels(['1997', '2021', '2023']); a.set_ylim(0, 82); a.set_ylabel('fusion energy in one pulse (MJ)'); a.set_title('Tritium campaigns')
+    a = ax[1]; R = np.linspace(1.6, 4.6, 200); a.plot(R, 0.2*51/R, color=BLUE, lw=2.4); a.axvspan(2.01, 3.91, color=ORANGE, alpha=0.18); a.text(3.35, 5.6, 'plasma', color=ORANGE, fontsize=11, ha='center')
+    a.plot(2.96, 10.2/2.96, 'o', color=INK); a.text(3.02, 3.62, '3.45 T at 2.96 m', fontsize=10); a.set_ylim(0, 7); a.set_xlabel('distance from the axis (m)'); a.set_ylabel('toroidal field (T)'); a.set_title('Field of 51 million amperes')
+    a = ax[2]; T = np.array([5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50.]); sv = np.array([1.366e-23, 2.518e-23, 4.174e-23, 6.257e-23, 1.136e-22, 1.747e-22, 2.740e-22, 4.330e-22, 5.6e-22, 6.681e-22, 7.998e-22, 8.649e-22])
+    a.semilogy(T, 12*T**2/(sv*3520), color=RED, lw=2.4); a.fill_between(T, 12*T**2/(sv*3520), 1e23, color=RED, alpha=0.08); a.text(19, 1.4e22, 'self-sustained burning', fontsize=10, color=RED)
+    a.errorbar(28, 8.7e20, yerr=1.7e20, fmt='o', color=BLUE, capsize=4); a.text(29.3, 8.2e20, 'JET 1997', fontsize=10, color=BLUE)
+    a.set_ylim(3e20, 3e22); a.set_xlim(4, 50); a.set_xlabel('temperature (keV)'); a.set_ylabel('density x temperature x time\n(keV s / cubic metre)'); a.set_title('How far from ignition')
+    plt.tight_layout()
+    save('L5429-1-jet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

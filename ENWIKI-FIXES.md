@@ -5872,3 +5872,9 @@ Status: proposed, not yet edited.
 ## 1395. Divisor function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1396. Joint European Torus
+- The final record of October 2023 is given as 69.29 MJ; EUROfusion's announcement (8 February 2024) gives 69.26 MJ, from 0.21 mg of fuel.
+- The article says the 1991 tritium experiments ran on a 50–50 deuterium–tritium mixture. The first experiment of 9 November 1991 used about 10 % tritium, to limit activation; the first 50–50 shots in a tokamak were made on TFTR in December 1993.
+- For the 1997 record the article combines 16 MW with 24 MW of heating (Q = 0.67). The JET team's papers give 16.1 MW with about 25.7 MW of input power, Q ≈ 0.62.
+- Status: proposed, not yet edited.
