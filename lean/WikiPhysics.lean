@@ -1368,3 +1368,4 @@ import WikiPhysics.NeutronCapture
 import WikiPhysics.Ionosphere
 import WikiPhysics.Baroclinity
 import WikiPhysics.InelasticCollision
+import WikiPhysics.VisibleSpectrumBasics
