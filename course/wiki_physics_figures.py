@@ -56120,6 +56120,65 @@ def _l5301():
     plt.tight_layout()
     save('L5301-1-dimensional-analysis')
 
+@fig('L3304-1-einstein-notation')
+def _l3304():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    A = np.array([[1, 2], [3, 4]]); B = np.array([[5, 6], [7, 8]]); C = A @ B
+    def grid(M, x0, y0, hl=None, hlc=None, title=''):
+        for i in range(2):
+            for j in range(2):
+                fc = 'white'
+                if hl == ('row', i) or hl == ('col', j) or hl == ('cell', i, j):
+                    fc = hlc
+                a.add_patch(plt.Rectangle((x0 + j, y0 - i), 1, 1, fc=fc, ec='k'))
+                a.text(x0 + j + 0.5, y0 - i + 0.5, str(M[i, j]), ha='center', va='center', fontsize=12)
+        a.text(x0 + 1, y0 + 1.35, title, ha='center', fontsize=10)
+    grid(A, 0, 1, ('row', 0), '#cfe0fb', 'A (row i = 1)')
+    grid(B, 3, 1, ('col', 1), '#fbd0d0', 'B (column k = 2)')
+    grid(C, 6.5, 1, ('cell', 0, 1), '#d5efd5', 'C = AB')
+    a.text(2.5, 1.0, 'x', fontsize=16, ha='center', va='center')
+    a.text(5.75, 1.0, '=', fontsize=16, ha='center', va='center')
+    a.text(4.25, -1.6, 'C_12 = A_1j B_j2 = A_11 B_12 + A_12 B_22\n        = 1*6 + 2*8 = 22', ha='center', fontsize=10)
+    a.set_xlim(-0.5, 9); a.set_ylim(-2.4, 2.9); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Repeated index j is summed')
+    b = ax[1]
+    def eps(i, j, k):
+        return (i - j) * (j - k) * (k - i) / 2
+    for i in range(3):
+        x0 = i * 3.6
+        for j in range(3):
+            for k in range(3):
+                v = int(eps(i, j, k))
+                fc = {1: '#cfe0fb', -1: '#fbd0d0', 0: 'white'}[v]
+                b.add_patch(plt.Rectangle((x0 + k, 2 - j), 1, 1, fc=fc, ec='k'))
+                b.text(x0 + k + 0.5, 2 - j + 0.5, {1: '+1', -1: '-1', 0: '0'}[v], ha='center', va='center', fontsize=10)
+        b.text(x0 + 1.5, 3.3, 'i = %d' % (i + 1), ha='center', fontsize=10)
+    b.text(5.2, -0.8, 'rows: j = 1, 2, 3 (top to bottom); columns: k = 1, 2, 3', ha='center', fontsize=8)
+    b.text(5.2, -1.5, 'blue = even permutation of (1,2,3), red = odd, white = repeated index', ha='center', fontsize=8)
+    b.set_xlim(-0.3, 10.6); b.set_ylim(-2, 3.9); b.set_aspect('equal'); b.axis('off')
+    b.set_title('Levi-Civita symbol epsilon_ijk')
+    c = ax[2]
+    e1 = np.array([1, 0]); e2 = np.array([0, 1]); f1 = 2 * e1; f2 = e1 + e2
+    v = 3 * e1 + 2 * e2
+    xx, yy = np.meshgrid(np.linspace(-0.5, 4.5, 200), np.linspace(-0.5, 3.5, 200))
+    w = xx + 4 * yy
+    cs = c.contour(xx, yy, w, levels=np.arange(0, 16, 1), colors='lightgray', linewidths=0.8)
+    c.clabel(cs, levels=[0, 4, 8, 11, 12], fontsize=7, fmt='%d')
+    def arr(p, col, lab, off):
+        c.annotate('', xy=p, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=col, lw=2))
+        c.text(p[0] + off[0], p[1] + off[1], lab, color=col, fontsize=9)
+    arr(e1, 'k', 'e_1', (0.05, -0.3)); arr(e2, 'k', 'e_2', (-0.4, 0.05))
+    arr(f1, BLUE, "e'_1 = 2 e_1", (-0.3, -0.35)); arr(f2, BLUE, "e'_2 = e_1 + e_2", (0.05, 0.1))
+    arr(v, RED, 'v', (0.08, 0.05))
+    c.text(-0.4, 3.2, 'v = 3 e_1 + 2 e_2 = (1/2) e\'_1 + 2 e\'_2', fontsize=9, color=RED)
+    c.text(-0.4, 2.85, 'covector w: level lines w = x + 4y', fontsize=9, color='gray')
+    c.text(-0.4, 2.5, 'w_i v^i = 1*3 + 4*2 = 11 = 2*(1/2) + 5*2', fontsize=9)
+    c.set_xlim(-0.5, 4.5); c.set_ylim(-0.6, 3.5); c.set_aspect('equal')
+    c.set_title('Change of basis: w_i v^i is invariant')
+    plt.tight_layout()
+    save('L3304-1-einstein-notation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
