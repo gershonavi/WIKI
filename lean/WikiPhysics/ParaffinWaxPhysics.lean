@@ -10,6 +10,8 @@ import Mathlib
   quoted for nitrogen), M lies between 0.9 and 1.5, so a neutron with the mass of a proton is allowed and a massless
   quantum is not (`photon_excluded`).
 * `combustion`, `candle`, `hydrogen_density`, `storage`: the remaining numbers.
+* `freezing_time`: ρLd²/(2kΔT) for 1 cm of wax is between 68 and 69 minutes; `freezing_ode`: d/dx[ρLx²/2] = ρLx.
+* `carbon_dioxide`, `wick`, `chain`, `mean_free_path`: the added worked examples.
 -/
 
 namespace WikiPhysics.ParaffinWaxPhysics
@@ -60,6 +62,23 @@ theorem hydrogen_density :
   constructor <;> norm_num
 
 theorem storage : (47 : ℝ) < 200 / 4.19 ∧ (200 : ℝ) / 4.19 < 48 := by norm_num
+
+theorem freezing_time : (68 : ℝ) < 900 * 2e5 * 0.01 ^ 2 / (2 * 0.22 * 10) / 60 ∧
+    (900 : ℝ) * 2e5 * 0.01 ^ 2 / (2 * 0.22 * 10) / 60 < 69 := by constructor <;> norm_num
+
+theorem freezing_ode (a x : ℝ) : HasDerivAt (fun s => a * s ^ 2 / 2) (a * x) x := by
+  have h := ((hasDerivAt_pow 2 x).const_mul a).div_const 2
+  convert h using 1
+  norm_num; ring
+
+theorem carbon_dioxide : (3.11 : ℝ) < 25 * 44.01 / 352.7 ∧ (25 : ℝ) * 44.01 / 352.7 < 3.13 := by constructor <;> norm_num
+
+theorem wick : (0.37 : ℝ) < 2 * 0.028 / (770 * 9.81 * 20e-6) ∧ (2 : ℝ) * 0.028 / (770 * 9.81 * 20e-6) < 0.38 := by
+  constructor <;> norm_num
+
+theorem chain : (3.6 : ℝ) < 29 * 0.127 ∧ (29 : ℝ) * 0.127 < 3.7 := by constructor <;> norm_num
+
+theorem mean_free_path : (0.6 : ℝ) < 1 / (8e22 * 2e-23) ∧ (1 : ℝ) / (8e22 * 2e-23) < 0.63 := by constructor <;> norm_num
 
 end
 
