@@ -1339,3 +1339,4 @@ import WikiPhysics.VonKlitzingConstant
 import WikiPhysics.AntiunitaryOperator
 import WikiPhysics.Dissipation
 import WikiPhysics.SpacetimeInterval
+import WikiPhysics.AsymptoticSafety
