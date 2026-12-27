@@ -53206,6 +53206,66 @@ def _l3103():
     plt.tight_layout()
     save('L3103-1-shell-model')
 
+@fig('L4102-1-bond-number')
+def _l4102():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    theta_c = np.deg2rad(120)
+    def drop(b):
+        # Young-Laplace for a sessile drop, lengths in units of the capillary length.
+        # z downward from the apex; curvature 2/b + z.
+        ds = min(b, 1.0) / 400
+        x, z, ph = 1e-9, 0.0, 0.0
+        X, Z = [0.0], [0.0]
+        while ph < theta_c and len(X) < 200000:
+            def f(x, z, ph):
+                k2 = np.sin(ph) / x if x > 1e-6 else 1.0 / b
+                return np.cos(ph), np.sin(ph), 2.0 / b + z - k2
+            k1 = f(x, z, ph)
+            k2_ = f(x + ds / 2 * k1[0], z + ds / 2 * k1[1], ph + ds / 2 * k1[2])
+            k3 = f(x + ds / 2 * k2_[0], z + ds / 2 * k2_[1], ph + ds / 2 * k2_[2])
+            k4 = f(x + ds * k3[0], z + ds * k3[1], ph + ds * k3[2])
+            x += ds / 6 * (k1[0] + 2 * k2_[0] + 2 * k3[0] + k4[0])
+            z += ds / 6 * (k1[1] + 2 * k2_[1] + 2 * k3[1] + k4[1])
+            ph += ds / 6 * (k1[2] + 2 * k2_[2] + 2 * k3[2] + k4[2])
+            X.append(x); Z.append(z)
+        X, Z = np.array(X), np.array(Z)
+        return X, Z[-1] - Z
+    cols = [GREEN, BLUE, RED, 'k']
+    hs, rs = [], []
+    for b in np.geomspace(0.05, 3e5, 60):
+        X, H = drop(b)
+        rs.append(X[-1]); hs.append(H[0])
+    for b, col in zip([0.3, 1.0, 3.0, 12.0], cols):
+        X, H = drop(b)
+        R = X[-1]
+        ax[0].plot(np.r_[-X[::-1], X] / R, np.r_[H[::-1], H] / R, color=col, lw=2,
+                   label='base radius %.2f, Bo = %.2f' % (R, R * R))
+    ax[0].axhline(0, color='0.4', lw=1)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.6, 1.6); ax[0].set_ylim(-0.05, 1.9)
+    ax[0].set_xlabel('x / base radius'); ax[0].set_ylabel('height / base radius')
+    ax[0].set_title('Sessile drops, contact angle 120 deg', fontsize=10); ax[0].legend(fontsize=7, loc='upper right')
+    rs, hs = np.array(rs), np.array(hs)
+    ax[1].loglog(rs, hs, color=BLUE, lw=2, label='Young-Laplace (numerical)')
+    rr = np.geomspace(0.05, 15, 100)
+    ax[1].loglog(rr, rr * (1 - np.cos(theta_c)) / np.sin(theta_c), color=GREEN, ls='--', label='spherical cap (Bo << 1)')
+    ax[1].axhline(2 * np.sin(theta_c / 2), color=RED, ls='--', label='puddle 2 l_c sin(theta/2) (Bo >> 1)')
+    ax[1].set_xlabel('base radius / capillary length'); ax[1].set_ylabel('drop height / capillary length')
+    ax[1].set_title('Drop height: crossover at Bo ~ 1', fontsize=10); ax[1].legend(fontsize=8)
+    # capillary-gravity waves on deep water
+    g, sig, rho = 9.81, 0.0728, 998.0
+    lam = np.geomspace(1e-3, 1, 400); k = 2 * np.pi / lam
+    c = np.sqrt(g / k + sig * k / rho)
+    ax[2].loglog(lam * 1e3, c, color=BLUE, lw=2, label='c = sqrt(g/k + sigma k / rho)')
+    ax[2].loglog(lam * 1e3, np.sqrt(g / k), color='0.5', ls=':', label='gravity only')
+    ax[2].loglog(lam * 1e3, np.sqrt(sig * k / rho), color='0.5', ls='--', label='surface tension only')
+    lc = np.sqrt(sig / (rho * g))
+    ax[2].plot(2 * np.pi * lc * 1e3, (4 * g * sig / rho) ** 0.25, 'o', color=RED)
+    ax[2].text(2 * np.pi * lc * 1e3 * 1.15, 0.2, 'minimum 0.231 m/s\nat 17.1 mm', fontsize=8)
+    ax[2].set_ylim(0.1, 1.5); ax[2].set_xlabel('wavelength (mm)'); ax[2].set_ylabel('phase speed (m/s)')
+    ax[2].set_title('Water waves: Bo = (k l_c)^-2 = 1 at the minimum', fontsize=10); ax[2].legend(fontsize=8, loc='upper center')
+    plt.tight_layout()
+    save('L4102-1-bond-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
