@@ -5556,3 +5556,7 @@ Status: proposed, not yet edited.
 ## 1321. Analytic continuation
 - "Applications / prime zeta function": the text says the prime zeta function P(s) has a simple pole at s=1 because ζ(s) does. P(s) = Σ μ(n)/n · log ζ(ns), so the singularity at s=1 is logarithmic (P(s) ~ −log(s−1)), a branch point and not a pole.
 - Status: proposed, not yet edited.
+
+## 1322. Reduced mass
+- "See also" describes the chirp mass as a "relativistic equivalent" of the reduced mass. The chirp mass (m1 m2)^(3/5)/(m1+m2)^(1/5) is a different combination that sets the leading gravitational-wave signal; it does not reduce to the reduced mass in the non-relativistic limit.
+- Status: proposed, not yet edited.

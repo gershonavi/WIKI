@@ -61323,6 +61323,39 @@ def _h1001():
     plt.tight_layout()
     save('H1001-1-analytic-continuation')
 
+@fig('H2001-1-reduced-mass')
+def _h2001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.logspace(0, 4, 400)
+    a.semilogx(r, r / (1 + r), color=BLUE, lw=2)
+    for q, s, dx, dy in [(1, 'equal masses\n(positronium): 0.5', 1.3, .49), (8.88, 'muonic H: 0.899', 11, .86), (81.3, 'Earth-Moon: 0.988', 60, .935), (1836.15, 'H atom:\n0.99946', 900, .895)]:
+        a.plot(q, q / (1 + q), 'o', color=RED); a.text(dx, dy, s, fontsize=9)
+    a.axhline(1, color='0.6', ls=':', lw=1); a.set_ylim(.45, 1.03)
+    a.set_xlabel('mass ratio (heavy / light)'); a.set_ylabel('reduced mass / light mass')
+    a.set_title('Between one half and one light mass')
+    b = ax[1]
+    t = np.linspace(0, 2 * np.pi, 300); m1, m2 = 1., 3.
+    b.plot(.75 * np.cos(t), .75 * np.sin(t), color=BLUE, lw=1.8); b.plot(.25 * np.cos(t), .25 * np.sin(t), color=RED, lw=1.8)
+    b.plot(np.cos(t), np.sin(t), color='0.5', lw=1.3, ls='--')
+    p = .7; u = np.array([np.cos(p), np.sin(p)])
+    b.plot(*(.75 * u), 'o', color=BLUE, ms=9); b.plot(*(-.25 * u), 'o', color=RED, ms=14); b.plot(0, 0, 'k+', ms=10)
+    b.annotate('', xy=.75 * u, xytext=-.25 * u, arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.6))
+    b.text(.02, .27, 'r = r1 - r2', color=GREEN, fontsize=10, rotation=40)
+    b.text(.68, .5, 'm1 = 1', color=BLUE, fontsize=10); b.text(-.3, -.42, 'm2 = 3', color=RED, fontsize=10)
+    b.text(-1.0, 1.05, 'dashed: orbit of the relative vector r', color='0.35', fontsize=10)
+    b.set_aspect('equal'); b.set_xlim(-1.4, 1.4); b.set_ylim(-1.1, 1.2); b.axis('off'); b.set_title('Two orbits, one relative orbit')
+    c = ax[2]
+    lam = [656.1123, 656.4696, 656.2910, 656.2316]; lab = ['infinite mass\n656.112', 'H\n656.470', 'D\n656.291', 'T\n656.232']
+    for l, s, col, h in zip(lam, lab, ['0.5', BLUE, RED, GREEN], [1, 1, 1, 1]):
+        c.plot([l, l], [0, h], color=col, lw=3); c.text(l, 1.04, s, ha='center', fontsize=9, color=col)
+    c.annotate('', xy=(656.4696, .5), xytext=(656.2910, .5), arrowprops=dict(arrowstyle='<->', color='k'))
+    c.text(656.38, .54, '0.179 nm', ha='center', fontsize=10)
+    c.set_ylim(0, 1.3); c.set_xlim(656.05, 656.55); c.set_yticks([]); c.set_xlabel('vacuum wavelength of H-alpha (nm), Bohr formula')
+    c.set_title('The isotope shift that revealed deuterium'); c.ticklabel_format(useOffset=False)
+    plt.tight_layout()
+    save('H2001-1-reduced-mass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
