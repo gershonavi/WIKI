@@ -57408,6 +57408,65 @@ def _l1107():
     plt.tight_layout()
     save('L1107-1-scattering-length')
 
+@fig('L4405-1-zeilinger')
+def _l4405():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.3, 1, 1]})
+    a = ax[0]
+    ev = [(1945.4, 'Born, Ried im Innkreis', BLUE),
+          (1971, 'PhD Vienna (Rauch):\nneutron physics', BLUE),
+          (1979, 'Habilitation, TU Wien', BLUE),
+          (1989.5, 'GHZ states (with\nGreenberger and Horne)', GREEN),
+          (1990, 'Professor, Innsbruck', BLUE),
+          (1997, 'Quantum teleportation', GREEN),
+          (1998, 'Entanglement swapping;\nlocality-loophole Bell test', GREEN),
+          (1999, 'C60 interference;\nback to Vienna', GREEN),
+          (2004, 'Founding director, IQOQI', BLUE),
+          (2010, 'Wolf Prize', RED),
+          (2012, 'Teleportation over 144 km', GREEN),
+          (2013, 'President, Austrian\nAcademy (to 2022)', BLUE),
+          (2022, 'Nobel Prize', RED)]
+    a.axhline(0, color='k', lw=1.5)
+    for i, (y, s, col) in enumerate(ev):
+        h = (0.6 + (i // 2 % 4) * 1.0) * (1 if i % 2 == 0 else -1)
+        a.plot([y, y], [0, h], color=col, lw=1)
+        a.plot(y, 0, 'o', color=col)
+        a.text(y, h + (0.1 if h > 0 else -0.1), s, ha='center', va='bottom' if h > 0 else 'top', fontsize=7.2,
+               bbox=dict(boxstyle='round', fc='white', ec=col, lw=0.8))
+    a.set_xlim(1938, 2030); a.set_ylim(-5.4, 5.4); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Anton Zeilinger: career (blue), experiments (green), prizes (red)')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    th = np.linspace(0, 90, 400)
+    b.plot(th, -np.cos(np.radians(2 * th)), color=BLUE, label='quantum: E = -cos(2 theta)')
+    lin = -1 + th / 45.0
+    b.plot(th, lin, color=RED, ls='--', label='local hidden-variable model')
+    for t in [22.5, 67.5]:
+        b.axvline(t, color='gray', lw=0.6, ls=':')
+    b.text(24, -0.95, '22.5 deg', fontsize=8); b.text(69, -0.55, '67.5 deg', fontsize=8)
+    b.text(3, 0.75, 'CHSH: quantum S = 2 sqrt(2) = 2.83\nlocal bound S <= 2', fontsize=8.5,
+           bbox=dict(fc='white', ec='gray'))
+    b.set_xlabel('angle between polarizers theta (deg)'); b.set_ylabel('correlation E')
+    b.set_title('Bell test with entangled photons')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    lam = 6.626e-34 / (720 * 1.66054e-27 * 220)
+    dg, L = 100e-9, 1.25
+    sep = L * lam / dg * 1e6
+    x = np.linspace(-120, 120, 2000)
+    I = np.zeros_like(x)
+    for n in range(-4, 5):
+        env = np.sinc(n * 0.5) ** 2
+        w = 7.0 + 1.5 * abs(n)
+        I += env * np.exp(-((x - n * sep) ** 2) / (2 * w ** 2)) * 7.0 / w
+    c.plot(x, I / I.max(), color=BLUE)
+    c.annotate('', xy=(sep, 0.62), xytext=(0, 0.62), arrowprops=dict(arrowstyle='<->'))
+    c.text(sep / 2, 0.66, '%.0f um' % sep, ha='center', fontsize=9)
+    c.set_xlabel('position at detector (micrometres)'); c.set_ylabel('relative count rate')
+    c.set_title('C60 through a 100 nm grating (lambda = %.1f pm)' % (lam * 1e12))
+    plt.tight_layout()
+    save('L4405-1-zeilinger')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

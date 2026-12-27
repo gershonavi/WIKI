@@ -5091,3 +5091,8 @@ Status: proposed, not yet edited.
 ## 1223. Scattering length
 - The article states that the low-energy cross section is 4πa² without saying that this holds for distinguishable particles; for identical bosons the s-wave cross section at zero energy is 8πa² (and s-wave scattering vanishes for identical fermions in the same spin state), which matters for the cold-atom applications the article alludes to.
 - Status: proposed, not yet edited.
+
+## 1224. Anton Zeilinger
+- Wolf Prize in Physics: the infobox gives 2010 and the awards table gives 2012; the prize (shared with Aspect and Clauser) was awarded in 2010.
+- Canary Islands teleportation: the body gives 144 km while a cited reference title says 143 km; the text could note the rounding.
+- Status: proposed, not yet edited.
