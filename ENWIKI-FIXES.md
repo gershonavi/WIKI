@@ -4637,3 +4637,7 @@ Status: proposed, not yet edited.
 - ("Plasma frequency" redirects here.) The article says plasma oscillations occur "typically" in the ultraviolet; that holds for metals but not for plasmas in general, whose plasma frequencies range from kilohertz (solar wind) through megahertz (ionosphere) to the ultraviolet (metals). The general formula f_p ≈ 8.98 √n Hz (n in m⁻³) would make this clear.
 - The "Bohm–Gross" dispersion relation is a red link and is not written out (ω² = ω_p² + 3k²k_BT_e/m_e).
 - Status: proposed, not yet edited.
+
+## 1125. Fizeau experiment
+- No errors found.
+- Status: proposed, not yet edited.

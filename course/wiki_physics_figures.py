@@ -52635,6 +52635,40 @@ def _l2021():
     plt.tight_layout()
     save('L2021-1-plasma-frequency')
 
+@fig('L5018-1-fizeau-experiment')
+def _l5018():
+    from matplotlib.patches import Rectangle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(Rectangle((1, 2.6), 6, 0.5, fc='#cfe2ff', ec=INK))
+    a.add_patch(Rectangle((1, 0.9), 6, 0.5, fc='#cfe2ff', ec=INK))
+    a.annotate('', (6, 2.85), (2, 2.85), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a.annotate('', (2, 1.15), (6, 1.15), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a.text(4, 3.3, 'water flow', ha='center', fontsize=8, color=BLUE)
+    a.plot([0.3, 7.6, 7.6, 0.3], [2.75, 2.75, 1.25, 1.25], color=RED, lw=1.2, label='beam with the flow')
+    a.plot([0.3, 7.7, 7.7, 0.3], [2.95, 2.95, 1.05, 1.05], color=GREEN, lw=1.2, ls='--', label='beam against the flow')
+    a.text(7.8, 2.0, 'mirror', fontsize=8, rotation=90, va='center')
+    a.plot([7.9, 7.9], [0.8, 3.2], color=INK, lw=3)
+    a.text(0.0, 2.0, 'source / fringes', fontsize=8, rotation=90, va='center')
+    a.set_xlim(-0.5, 8.5); a.set_ylim(0.3, 3.8); a.axis('off'); a.legend(fontsize=8, loc='lower center')
+    a.set_title('Fizeau 1851: common-path interferometer')
+    a = ax[1]
+    n = np.linspace(1, 2.5, 300)
+    a.plot(n, 1 - 1/n**2, color=BLUE, lw=2, label='Fresnel / relativity: 1 - 1/n^2')
+    a.errorbar([1.333], [0.434], yerr=[0.02], fmt='s', color=RED, capsize=4, label='Michelson-Morley 1886, water')
+    a.plot([1.333], [0.48], 'o', color=ORANGE, label='Fizeau 1851, water (approx.)')
+    a.plot([1.0003], [0.0], 'D', color=GREEN, label='air: no drag observed')
+    a.set_xlabel('refractive index n'); a.set_ylabel('drag coefficient f'); a.set_title('Fresnel drag coefficient'); a.legend(fontsize=8)
+    a = ax[2]
+    labels = ['no drag', 'Fresnel', 'full drag', 'observed']
+    vals = [0.0, 0.207, 0.473, 0.23]
+    a.bar(labels, vals, color=[GREY, BLUE, ORANGE, RED])
+    for i, v_ in enumerate(vals):
+        a.text(i, v_ + 0.01, '%.2f' % v_, ha='center', fontsize=9)
+    a.set_ylabel('fringe shift'); a.set_title('Predicted vs observed (Fizeau, 1851)')
+    plt.tight_layout()
+    save('L5018-1-fizeau-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
