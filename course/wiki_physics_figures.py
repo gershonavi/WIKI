@@ -64567,6 +64567,26 @@ def _l2319():
     plt.tight_layout()
     save('L2319-1-conformal-symmetry')
 
+@fig('H2031-1-lux')
+def _h2031():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    items = [('starlight, overcast', 1e-4), ('full moon', .25), ('candle at 1 m', 1), ('street lighting', 30), ('living room', 100), ('office', 500), ('overcast day', 1e3), ('daylight, shade', 2e4), ('direct sun', 1e5)]
+    for i, (s, v) in enumerate(items): a.barh(i, np.log10(v) + 5, left=-5, color='goldenrod', height=.6); a.text(np.log10(v) + .15, i, f'{v:g}', va='center', fontsize=9.5)
+    a.set_yticks(range(9)); a.set_yticklabels([q[0] for q in items], fontsize=9.5); a.set_xlim(-5, 7); a.set_xlabel('log10 of the illuminance in lux'); a.axvspan(-5, -2, color=BLUE, alpha=.1); a.set_ylim(-.6, 9.5); a.text(-3.5, 8.95, 'no colour vision', ha='center', va='center', fontsize=9, color=BLUE); a.set_title('Nine orders of magnitude')
+    b = ax[1]
+    I = 800 / (4 * np.pi); r = np.linspace(.4, 4, 300); b.semilogy(r, I / r ** 2, color=BLUE, lw=2.3, label='directly below, height r')
+    d = np.linspace(0, 4, 200); b.semilogy(np.sqrt(4 + d ** 2)[d <= 3.46], (I * 2 / (4 + d ** 2) ** 1.5)[d <= 3.46], color=RED, lw=2.3, ls='--', label='table 2 m below, moving sideways')
+    b.plot([.5, 2, 2.5], [I / .25, I / 4, I * 2 / 2.5 ** 3], 'o', color='k'); b.text(.58, 262, '255 lx', fontsize=10); b.text(1.95, 19, '15.9 lx', fontsize=10); b.text(2.3, 5.3, '8.1 lx', fontsize=10)
+    b.set_xlabel('distance from the lamp (m)'); b.set_ylabel('illuminance (lux)'); b.legend(fontsize=9.5); b.set_title('An 800-lumen bulb')
+    c = ax[2]
+    l = np.array([400, 420, 440, 460, 480, 500, 510, 520, 530, 540, 555, 570, 580, 600, 620, 640, 650, 660, 680, 700]); V = np.array([.0004, .004, .023, .06, .139, .323, .503, .71, .862, .954, 1, .952, .87, .631, .381, .175, .107, .061, .017, .0041])
+    x = np.linspace(400, 700, 400); y = 683 * np.interp(x, l, V)
+    c.plot(x, y, color=GREEN, lw=2.3); c.plot([555, 650], [683, 73], 'o', color='k'); c.text(562, 690, '555 nm: 683 lm/W', fontsize=10); c.text(655, 85, '650 nm: 73', fontsize=10)
+    c.set_ylim(0, 760); c.set_xlabel('wavelength (nm)'); c.set_ylabel('lumens per watt of light'); c.set_title('The eye decides what counts')
+    plt.tight_layout()
+    save('H2031-1-lux')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
