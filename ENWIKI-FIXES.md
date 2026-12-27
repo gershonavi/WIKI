@@ -4991,7 +4991,7 @@ Status: proposed, not yet edited.
 - Status: proposed, not yet edited.
 
 ## 1202. Principal quantum number
-- No errors found.
+- The lead calls the azimuthal quantum number ℓ the "total angular momentum of the orbit"; ℓ labels the orbital angular momentum, while the total angular momentum (orbital plus spin) is labelled j. The later section describes ℓ correctly.
 - Status: proposed, not yet edited.
 
 ## 1203. Effective temperature
