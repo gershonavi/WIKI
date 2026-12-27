@@ -62964,6 +62964,33 @@ def _l4425():
     plt.tight_layout()
     save('L4425-1-exact-differential')
 
+@fig('H2012-1-solid-state-physics')
+def _h2012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    k = np.linspace(-2, 2, 800)
+    a.plot(k, np.abs(np.sin(np.pi * k / 2)), color=BLUE, lw=2.2)
+    kk = np.linspace(-.7, .7, 11); a.plot(kk, np.abs(np.pi * kk / 2), color=RED, ls='--', lw=1.4)
+    a.axvspan(-1, 1, color=BLUE, alpha=.08); a.text(0, 1.06, 'first Brillouin zone', ha='center', fontsize=9.5); a.text(-.72, .3, 'sound', color=RED, fontsize=10)
+    a.set_xticks([-2, -1, 0, 1, 2]); a.set_xticklabels(['-2pi/a', '-pi/a', '0', 'pi/a', '2pi/a']); a.set_ylim(0, 1.2)
+    a.set_xlabel('wave number k'); a.set_ylabel('frequency / maximum'); a.set_title('Vibrations of a chain of atoms')
+    b = ax[1]
+    V = .14; k = np.linspace(-1, 1, 401)
+    G = np.arange(-4, 5) * 2.
+    Es = np.array([np.linalg.eigvalsh(np.diag((q + G) ** 2) + V * (np.eye(9, k=1) + np.eye(9, k=-1))) for q in k])
+    for i, col in zip(range(3), [BLUE, GREEN, RED]): b.plot(k, Es[:, i], color=col, lw=2.2)
+    q = np.linspace(-2, 2, 400); b.plot(q[np.abs(q) <= 1], q[np.abs(q) <= 1] ** 2, color='0.5', ls='--', lw=1); b.plot(k, (np.abs(k) - 2) ** 2, color='0.5', ls='--', lw=1)
+    b.axhspan(Es[:, 0].max(), Es[:, 1].min(), color='gold', alpha=.4); b.text(0, 1.0, 'gap: no states here', ha='center', va='center', fontsize=10)
+    b.text(0, .22, 'band', ha='center', color=BLUE); b.text(0, 2.6, 'next band', ha='center', color=GREEN)
+    b.set_ylim(-.2, 4.4); b.set_xticks([-1, 0, 1]); b.set_xticklabels(['-pi/a', '0', 'pi/a']); b.set_xlabel('wave number k'); b.set_ylabel('energy (units of the free value at pi/a)'); b.set_title('A periodic potential opens gaps')
+    c = ax[2]
+    items = [('silver', 1.6e-8, BLUE), ('iron', 1e-7, BLUE), ('germanium', .5, GREEN), ('silicon (pure)', 2e3, GREEN), ('glass', 1e12, RED), ('fused quartz', 1e17, RED)]
+    for i, (s, v, col) in enumerate(items):
+        c.barh(i, np.log10(v) + 10, left=-10, color=col, height=.55); c.text(np.log10(v) + .3, i, f'{v:.0e}', va='center', fontsize=9)
+    c.set_yticks(range(6)); c.set_yticklabels([q[0] for q in items], fontsize=9); c.set_xlim(-10, 22); c.set_xlabel('log10 of resistivity (ohm m)'); c.set_title('Conductors, semiconductors, insulators')
+    plt.tight_layout()
+    save('H2012-1-solid-state-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
