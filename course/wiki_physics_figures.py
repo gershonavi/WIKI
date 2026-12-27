@@ -53694,6 +53694,66 @@ def _l4105():
     plt.tight_layout()
     save('L4105-1-quantum-information')
 
+@fig('L5106-1-x-ray-diffraction')
+def _l5106():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = 1.0; th = np.radians(25)
+    for j in range(4):
+        a.plot([-3, 3], [-j*d, -j*d], color=GREY, lw=1)
+        for x in np.arange(-3, 3.01, 0.75):
+            a.plot(x, -j*d, 'o', color=BLUE, ms=6)
+    L = 2.6
+    for j, col in [(0, RED), (1, GREEN)]:
+        x0 = -j*d/np.tan(th)*0 + j*d/np.tan(th)*0
+        px = j*d/np.tan(th)
+        py = -j*d
+        hx = 0 + (0 if j == 0 else 0)
+        # hit point for each ray: along same incoming direction offset
+        hitx = j*d/np.tan(th) - j*d/np.tan(th)
+        a.annotate('', (hitx, py), (hitx - L*np.cos(th), py + L*np.sin(th)), arrowprops=dict(arrowstyle='->', color=col, lw=1.8))
+        a.annotate('', (hitx + L*np.cos(th), py + L*np.sin(th)), (hitx, py), arrowprops=dict(arrowstyle='->', color=col, lw=1.8))
+    a.plot([0, -d*np.sin(th)*np.cos(th)], [-d, -d+d*np.sin(th)**2*0 + d*np.sin(th)*np.sin(th)*0], color='k', lw=0)
+    a.text(-2.9, 1.3, 'path difference = 2 d sin(theta)', fontsize=10)
+    a.text(0.1, -0.55, 'd', fontsize=12)
+    a.set_xlim(-3.2, 3.2); a.set_ylim(-3.5, 1.7); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Bragg reflection from lattice planes')
+    a = ax[1]
+    lam = 1.5406; aSi = 5.431
+    hkl = [(1,1,1), (2,2,0), (3,1,1), (4,0,0), (3,3,1), (4,2,2)]
+    I = [100, 55, 30, 6, 11, 12]
+    tt = np.linspace(20, 90, 3000)
+    y = np.zeros_like(tt)
+    for (h_, k_, l_), ii in zip(hkl, I):
+        dd = aSi/np.sqrt(h_**2+k_**2+l_**2)
+        t2 = 2*np.degrees(np.arcsin(lam/(2*dd)))
+        y += ii*np.exp(-((tt-t2)/0.12)**2)
+        a.text(t2, ii+4, '(%d%d%d)' % (h_, k_, l_), ha='center', fontsize=8)
+    a.plot(tt, y, color=BLUE, lw=1.5)
+    for (h_, k_, l_) in [(2,0,0), (2,2,2)]:
+        dd = aSi/np.sqrt(h_**2+k_**2+l_**2)
+        t2 = 2*np.degrees(np.arcsin(lam/(2*dd)))
+        a.axvline(t2, color=RED, ls=':', lw=1)
+        a.text(t2, 75, '(%d%d%d)\nforbidden' % (h_, k_, l_), color=RED, fontsize=8, ha='center')
+    a.set_xlabel('2 theta (degrees), Cu K-alpha'); a.set_ylabel('intensity (schematic)')
+    a.set_ylim(0, 115); a.set_title('Silicon powder pattern (positions from Bragg law)')
+    a = ax[2]
+    k = 1.0
+    t = np.linspace(0, 2*np.pi, 400)
+    a.plot(-k + k*np.cos(t), k*np.sin(t), color=GREEN, lw=1.5, label='Ewald sphere, radius 2 pi / lambda')
+    g = 0.42
+    for i in range(-6, 7):
+        for j in range(-6, 7):
+            x, yy = i*g, j*g
+            on = abs(np.hypot(x+k, yy) - k) < 0.03
+            a.plot(x, yy, 'o', color=RED if on else GREY, ms=6 if on else 3)
+    a.annotate('', (0, 0), (-k, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a.text(-0.7, 0.07, 'k', color=BLUE, fontsize=12)
+    a.set_xlim(-2.6, 1.2); a.set_ylim(-1.6, 1.6); a.set_aspect('equal')
+    a.set_title('Reciprocal lattice and Ewald sphere'); a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L5106-1-x-ray-diffraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

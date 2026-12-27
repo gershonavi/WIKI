@@ -4736,3 +4736,8 @@ Status: proposed, not yet edited.
 - Section "History" (1990s): Shor's algorithm is described as solving factoring, "a discrete logarithm problem". Integer factorization and the discrete logarithm are distinct problems; Shor's 1994 paper gives an efficient quantum algorithm for each (both reduce to period finding). The sentence should name them as two problems.
 - Section "History" (1970s): the scanning tunneling microscope is listed among developments of the 1970s; it was invented by Binnig and Rohrer in 1981.
 - Status: proposed, not yet edited.
+
+## 1148. X-ray diffraction
+- Section "Laue method": the text names the "Greninger chart", but the supporting reference gives the author as "Greilinger AB (1935)"; the author of "A back-reflection Laue method for determining crystal orientation" (Zeitschrift für Kristallographie, 1935) is A. B. Greninger, so the reference should read "Greninger AB".
+- Section "History": Walter Friedrich and Paul Knipping are called "two technicians"; Friedrich was a physicist with a doctorate (Sommerfeld's assistant) and Knipping a doctoral student of Röntgen, so "two technicians" misdescribes them ("two assistants" or "two physicists" would be accurate).
+- Status: proposed, not yet edited.
