@@ -474,7 +474,7 @@ def school_section():
 
 def academic_section():
     out = ['## קורסים אקדמיים מלאים', '',
-           'שלושה קורסים ברמת תואר, שכל אחד מהם בנוי כך שבסופו אפשר לקרוא מאמר מחקר בתחום, '
+           'ארבעה קורסים ברמת תואר, שכל אחד מהם בנוי כך שבסופו אפשר לקרוא מאמר מחקר בתחום, '
            'ולצידם קורס קצר בשיטות הוכחה. כל שיעור כולל דוגמאות פתורות ותרגילים עם פתרונות, '
            'ולכל דוגמה ולכל תרגיל יש איור משלו.', '']
     blocks = [
@@ -490,6 +490,10 @@ def academic_section():
          'משוואת שרדינגר, בורות פוטנציאל וחישוב נומרי של פונקציות גל, המתנד ההרמוני, סימון דיראק, אטום המימן, '
          'תורת ההפרעות, קוונטיזציה שנייה, מודל איזינג, תורת BCS, משוואת דיראק, מידע קוונטי, ואלגוריתמים קוונטיים: '
          'שור, גרובר, VQE ו-QAOA. לפני כל נושא — שיעור רקע מתמטי (מ1, מ2, ...).'),
+        ('P מול NP: סיבוכיות חישובית מההתחלה', 'COMPLEXITY.md', 'complexity.tsv',
+         'מהשאלה "מהי בעיה חישובית" ועד התוצאות של סתיו 2026: מכונות טיורינג, SAT ו-UNSAT, רזולוציה, NP-שלמות, '
+         'PSPACE, ספירה ומעגלים, המחסומים בפני הוכחה, אלגוריתמים מעריכיים והפרכת ETH. '
+         'השאלה האם P שווה ל-NP פתוחה, והקורס מסביר למה. לפני כל נושא: שיעור רקע (ר1, ר2, ...).'),
         ('שיטות הוכחה בתורת המספרים', 'PROOFS.md', 'proofs.tsv',
          'קורס קצר ומשלים: אינדוקציה, שלילה, שובך היונים, ירידה אינסופית ועוד — כל שיטה בשיעור משלה.'),
     ]
@@ -702,6 +706,59 @@ def write_quantum(local):
     open(os.path.join(ROOT, 'QUANTUM.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
+COMPLEXITY_PARTS = {'א': 'חלק א – יסודות: בעיות, אלגוריתמים ומכונות', 'ב': 'חלק ב – SAT ו-UNSAT',
+                    'ג': 'חלק ג – NP-שלמות', 'ד': 'חלק ד – המפה הרחבה: מקום, אקראיות, ספירה ומעגלים',
+                    'ה': 'חלק ה – למה זה קשה: המחסומים והחסמים הידועים',
+                    'ו': 'חלק ו – סיבוכיות עדינה: אלגוריתמים מעריכיים ו-ETH',
+                    'ז': 'חלק ז – סתיו 2026', 'ח': 'חלק ח – איפה עומדים היום'}
+
+
+def write_complexity(local):
+    path = os.path.join(ROOT, 'course', 'complexity.tsv')
+    if not os.path.exists(path):
+        return
+    lines = ['# קורס אקדמי: P מול NP — סיבוכיות חישובית מההתחלה ועד 2026', '',
+             'האם כל בעיה שקל לבדוק את הפתרון שלה היא גם בעיה שקל לפתור? זו שאלת P מול NP, אחת משבע בעיות המילניום '
+             'של מכון קליי. **השאלה פתוחה**: אין כיום הוכחה מקובלת לאף אחד מהכיוונים. הקורס מסביר מה בדיוק השאלה, מה כבר '
+             'הוכח סביבה, למה שיטות ההוכחה המוכרות אינן מספיקות, ומה התחדש בסתיו 2026.', '',
+             'הקורס מתחיל מידע של תיכון ואינו מניח רקע במדעי המחשב. כל כלי מתמטי נלמד ב**שיעור רקע** (ר1, ר2, ...) שמופיע '
+             'בדיוק לפני השיעור הראשון שמשתמש בו: קצב גדילה, לוגיקה, גרפים, הסתברות, פולינומים ומעגלים אריתמטיים.', '',
+             'החוט המרכזי הוא ההבדל בין **SAT** ל-**UNSAT**: כדי לשכנע שלנוסחה יש פתרון מספיק להראות אותו, אבל כדי לשכנע '
+             'שאין לה פתרון צריך הוכחה, ואיש אינו יודע אם תמיד קיימת הוכחה קצרה.', '',
+             'בכל שיעור יש הסבר, הוכחות מלאות, דוגמאות שעובדים עליהן ביד עם כל המספרים, איורים ותרגילים עם פתרונות מלאים. '
+             'תוצאות מ-2026 מוצגות עם שם המכריז, התאריך, מה נבדק ב-Lean ומה עדיין לא נבדק באופן עצמאי.', '',
+             'מקרא: ערכים בלי סימון נמצאים בוויקי הזה; ↗ – ערך קיים בוויקיפדיה העברית.', '']
+    rows = _tsv('complexity.tsv')
+    for key, name in COMPLEXITY_PARTS.items():
+        lines += ['## ' + name, '']
+        for part, num, title, lesson, arts in rows:
+            if part != key:
+                continue
+            kind = 'רקע' if num.startswith('ר') else 'יחידה'
+            lines += [f'### {kind} {num}: {title}', '']
+            if os.path.exists(os.path.join(ROOT, 'course', lesson)):
+                lines.append(f'**[שיעור {num}: {title}](course/{urllib.parse.quote(lesson)})**')
+            else:
+                lines.append(f'שיעור {num}: {title} (בכתיבה)')
+            lines.append('')
+            items = []
+            for a in arts.split('|'):
+                a = a.strip()
+                if not a:
+                    continue
+                if a.startswith('he:'):
+                    t = a[3:]
+                    items.append(f'[{t}](https://he.wikipedia.org/wiki/{urllib.parse.quote(t.replace(" ", "_"))}) ↗')
+                elif a in local:
+                    items.append(f'[{a}](pages/{urllib.parse.quote(a)}.md)')
+                else:
+                    items.append(f'{a} ⏳')
+            if items:
+                lines += ['ערכים: ' + ' · '.join(items), '']
+    lines += ['---', '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
+    open(os.path.join(ROOT, 'COMPLEXITY.md'), 'w', encoding='utf-8').write('\n'.join(lines))
+
+
 def write_bioinf(local):
     path = os.path.join(ROOT, 'course', 'bioinf.tsv')
     if not os.path.exists(path):
@@ -886,6 +943,7 @@ def main():
     write_course(local)
     write_bioinf(local)
     write_quantum(local)
+    write_complexity(local)
     write_proofs()
     write_school()
     write_terms()
