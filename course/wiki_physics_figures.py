@@ -60562,6 +60562,40 @@ def _l3428():
     plt.tight_layout()
     save('L3428-1-drude')
 
+@fig('L3421-1-critical-opalescence')
+def _l3421():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Tc = 304.13
+    a = ax[0]
+    dT = np.logspace(-4, 1, 200)
+    xi = 0.150 * (dT / Tc) ** -0.63
+    a.loglog(dT, xi, color=BLUE, lw=2)
+    a.axhspan(400, 700, color='gold', alpha=0.35); a.text(0.12, 480, 'visible light', fontsize=9)
+    for d in (1, 0.1, 0.001):
+        x = 0.150 * (d / Tc) ** -0.63
+        a.plot(d, x, 'o', color=RED); a.text(d * 1.25, x * 1.1, '%.3g nm' % x, fontsize=8)
+    a.set_xlabel('T - Tc (K)'); a.set_ylabel('correlation length xi (nm)')
+    a.set_title('CO2: xi = 0.150 nm x t^-0.63')
+    b = ax[1]
+    th = np.linspace(0.5, 180, 400); q = 4 * np.pi * 1.107 / 500 * np.sin(np.radians(th) / 2)
+    for x, c in [(5.5, GREEN), (49.7, BLUE), (212, RED)]:
+        b.semilogy(th, 1 / (1 + (q * x) ** 2), color=c, lw=2, label='xi = %g nm' % x)
+    b.axvline(90, color='0.6', ls=':', lw=1)
+    b.set_xlabel('scattering angle (deg), 500 nm'); b.set_ylabel('S(q) / S(0)')
+    b.set_title('Ornstein-Zernike: forward peak grows'); b.legend(fontsize=8)
+    c = ax[2]
+    dT = np.logspace(-3, 1, 300); t = dT / Tc
+    kap = 1 / (6 * 7.377e6 * t); kT = 1.380649e-23 * (Tc + dT); xi = 0.150 * t ** -0.63
+    for lam, col in [(450, BLUE), (550, GREEN), (650, RED)]:
+        t0 = 8 * np.pi ** 3 / 3 * kT * kap * 0.2432 ** 2 / (lam * 1e-9) ** 4
+        al = 2 * (2 * np.pi * 1.107 / lam * xi) ** 2
+        F = np.where(al < 1e-2, 8 / 3 * (1 - al), (2 * al ** 2 + 2 * al + 1) / al ** 3 * np.log1p(2 * al) - 2 * (1 + al) / al ** 2)
+        c.semilogx(dT, np.exp(-t0 * F / (8 / 3) * 0.01), color=col, lw=2, label='%d nm' % lam)
+    c.set_xlabel('T - Tc (K)'); c.set_ylabel('transmission of a 1 cm cell'); c.set_ylim(0, 1.02)
+    c.set_title('Transparent far away, milky near Tc'); c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3421-1-critical-opalescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
