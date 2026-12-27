@@ -1227,3 +1227,4 @@ import WikiPhysics.CrystalLattice
 import WikiPhysics.AbsorptionCoefficientOptics
 import WikiPhysics.FieldEmission
 import WikiPhysics.EinsteinNotation
+import WikiPhysics.MicrocanonicalEnsemble
