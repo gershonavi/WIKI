@@ -1371,3 +1371,4 @@ import WikiPhysics.InelasticCollision
 import WikiPhysics.VisibleSpectrumBasics
 import WikiPhysics.NuclearSpin
 import WikiPhysics.IdealSolution
+import WikiPhysics.BrillouinZone
