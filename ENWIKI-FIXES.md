@@ -5766,3 +5766,10 @@ Status: proposed, not yet edited.
 ## 1370. Curie temperature
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1371. Angular resolution
+- Interferometer example: the required precision of 145 nm is described as 0.25 times "the required image resolution". It is a quarter of the wavelength (0.25 × 580 nm = 145 nm), not of the angular resolution, and the wording should say so.
+- The single-telescope example (580 nm, 0.1 arcsecond, D = 1.2 m) uses θ ≈ λ/D, while the Rayleigh formula given earlier in the same article, θ = 1.22 λ/D, would require about 1.46 m. The example should state which formula it uses.
+- The microscope section gives 70° as the practical limit of the half-angle and a maximum numerical aperture of 1.45 in oil with n = 1.52; sin 70° × 1.52 = 1.43, so 1.45 already needs about 72.5°.
+- Dawes' limit is said to correspond to a 5% dip between the maxima and to a wavelength of 562 nm. At 562 nm the limit 4.56/D equals λ/D, and two equal Airy patterns separated by λ/D have a dip of only about 1.7%. The two statements are inconsistent and need a source.
+- Status: proposed, not yet edited.

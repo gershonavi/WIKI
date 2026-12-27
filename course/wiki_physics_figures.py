@@ -62807,6 +62807,35 @@ def _h1008():
     plt.tight_layout()
     save('H1008-1-curie-temperature')
 
+@fig('L2311-1-rayleigh')
+def _l2311():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    tau = (np.arange(400) + 0.5) * np.pi / 400
+    def airy(q):      # q in units of lambda / D
+        v = np.pi * np.abs(np.asarray(q, float)) + 1e-9
+        return (2 * np.cos(tau[None, :] - v[:, None] * np.sin(tau)[None, :]).mean(1) / v) ** 2
+    q = np.linspace(-3, 3, 800)
+    ax[0].plot(q, np.sinc(q) ** 2, color=RED, lw=1.8, ls='--', label='slit: first zero at 1')
+    ax[0].plot(q, airy(q), color=BLUE, lw=2.5, label='circular aperture: first zero at 1.22')
+    ax[0].plot([1.2197, -1.2197], [0, 0], 'o', color=BLUE); ax[0].plot([1, -1], [0, 0], 'o', color=RED)
+    ax[0].set_ylim(-0.03, 1.32); ax[0].set_xlabel('angle (units of wavelength / D)'); ax[0].set_ylabel('intensity')
+    ax[0].set_title('Image of one point'); ax[0].legend(fontsize=9, loc='upper center')
+    for s, col, lab in [(1.8, GREEN, 'separation 1.8: clearly two'), (1.2197, BLUE, '1.22: Rayleigh, 26% dip'), (1.0, RED, '1.00: Dawes, 2% dip')]:
+        ax[1].plot(q, airy(q - s / 2) + airy(q + s / 2), color=col, lw=2.2, label=lab)
+    ax[1].set_xlim(-2.5, 2.5); ax[1].set_ylim(0, 1.75); ax[1].set_xlabel('angle (units of wavelength / D)'); ax[1].set_ylabel('total intensity')
+    ax[1].set_title('Two equal points'); ax[1].legend(fontsize=9, loc='upper center')
+    D = np.logspace(-3, 8, 100); k = 1.22 * 206265
+    for lam, col, lab in [(550e-9, GREEN, 'visible, 550 nm'), (2.2e-6, RED, 'infrared, 2.2 um'), (1.3e-3, BLUE, 'radio, 1.3 mm')]:
+        ax[2].loglog(D, k * lam / D, color=col, lw=1.8, label=lab)
+    for d, lam, s, fx, fy in [(3e-3, 550e-9, 'eye', 1.6, 1.2), (0.2, 550e-9, '20 cm telescope', 1.6, 1.4), (2.4, 500e-9, 'Hubble', 0.04, 0.12), (39, 2.2e-6, '39 m telescope', 1.8, 1.4), (30, 1.3e-3, '30 m dish', 1.8, 1.8), (1.07e7, 1.3e-3 / 1.22, 'EHT', 1.6, 1.4)]:
+        ax[2].plot(d, k * lam / d, 'ko', ms=5); ax[2].text(d * fx, k * lam / d * fy, s, fontsize=9)
+    ax[2].axhline(60, color='gray', ls=':'); ax[2].text(1e4, 90, 'one arcminute', fontsize=9, color='gray')
+    ax[2].set_xlim(1e-3, 1e8); ax[2].set_ylim(1e-7, 1e4)
+    ax[2].set_xlabel('aperture or baseline (m)'); ax[2].set_ylabel('smallest angle (arcsec)')
+    ax[2].set_title('Rayleigh limit of real instruments'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L2311-1-rayleigh')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
