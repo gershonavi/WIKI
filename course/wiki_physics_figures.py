@@ -64119,6 +64119,22 @@ def _h3012():
     plt.tight_layout()
     save('H3012-1-phase-velocity')
 
+@fig('L1144-1-ndyag')
+def _l1144():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for e, t in [(0, '4I9/2 (ground)'), (2110, '4I11/2'), (11507, '4F3/2, lives 230 us')]: a.hlines(e, 0.2, 3.2, color='k', lw=2.5); a.text(3.3, e, t, va='center', fontsize=9)
+    a.axhspan(12200, 12700, xmin=0.04, xmax=0.63, color='0.75'); a.text(3.3, 12600, 'pump band', va='center', fontsize=9)
+    A = lambda x, y0, y1, c, ls='-': a.annotate('', (x, y1), (x, y0), arrowprops=dict(arrowstyle='-|>', color=c, lw=2.4, ls=ls))
+    A(0.7, 0, 12300, BLUE); a.text(0.8, 6000, 'pump\n808 nm', color=BLUE, fontsize=10); A(1.5, 12250, 11507, '0.4', ':'); A(2.3, 11507, 2110, RED); a.text(2.4, 6000, 'laser\n1064 nm', color=RED, fontsize=10); A(2.8, 2110, 0, '0.4', ':'); a.text(2.9, 1000, 'fast', fontsize=9, color='0.4')
+    a.set_xlim(0, 5); a.set_xticks([]); a.set_ylabel('energy (1/cm)'); a.set_title('Four levels of the neodymium ion')
+    b = ax[1]; E = np.linspace(0, 2600, 200); b.semilogy(E, np.exp(-E / 208.5), color='k', lw=2.2); b.semilogy(E, np.exp(-E / (208.5 * 400 / 300)), color=RED, ls='--', lw=1.6, label='400 K'); b.plot([], [], color='k', label='300 K')
+    for e, t, c in [(0.1, 'ruby 694 nm', '0.4'), (857, '946 nm line', GREEN), (2110, '1064 nm line', BLUE)]: b.plot(e, np.exp(-e / 208.5), 'o', color=c, ms=9); b.text(e + 70, np.exp(-e / 208.5) * 1.6 if e > 1 else 1.2, t, color=c, fontsize=10, ha='left')
+    b.set_ylim(3e-6, 3); b.set_xlabel('energy of the lower laser level (1/cm)'); b.set_ylabel('thermal population factor'); b.set_title('An empty lower level makes a low threshold'); b.legend(fontsize=9)
+    c = ax[2]; t = np.linspace(0, 1150, 300); c.plot(t, 1 - np.exp(-t / 230), color=BLUE, lw=2.4, label='stored energy / maximum'); c.plot(t[1:], (1 - np.exp(-t[1:] / 230)) / (t[1:] / 230), color=RED, ls='--', lw=2, label='share of pump energy kept')
+    c.plot(230, 1 - np.exp(-1), 'ko'); c.text(255, 0.56, 'one lifetime: 63%', fontsize=9); c.plot(690, 1 - np.exp(-3), 'ko'); c.text(700, 0.87, 'three: 95%', fontsize=9); c.set_ylim(0, 1.25); c.set_xlabel('pump time (microseconds)'); c.set_title('Storing energy for a Q-switched pulse'); c.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L1144-1-ndyag')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

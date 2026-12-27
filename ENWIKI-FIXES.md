@@ -5972,3 +5972,7 @@ Status: proposed, not yet edited.
 ## 1419. Phase velocity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1420. Nd:YAG laser
+- The table of properties gives the molecular weight of Y3Al5O12 as 596.7; the atomic masses give 593.6.
+- Status: proposed, not yet edited.
