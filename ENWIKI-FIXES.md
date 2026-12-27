@@ -5980,3 +5980,7 @@ Status: proposed, not yet edited.
 ## 1421. Color charge
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1422. Paraffin wax
+- Vaseline is listed among cosmetic uses of paraffin wax; Vaseline is petrolatum (petroleum jelly), a softer mixture that also contains liquid hydrocarbons.
+- Status: proposed, not yet edited.

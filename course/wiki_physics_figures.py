@@ -64154,6 +64154,29 @@ def _h1013():
     plt.tight_layout()
     save('H1013-1-color-charge')
 
+@fig('H2025-1-paraffin-wax')
+def _h2025():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    n = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30, 36, 40]; m = [-182, -183, -188, -138, -130, -95, -57, -30, -10, 6, 18, 28, 37, 54, 66, 76, 81]
+    nb = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30]; bp = [-161, -89, -42, 0, 36, 69, 126, 174, 216, 254, 287, 317, 343, 402, 450]
+    a.plot(nb, bp, 's-', color=RED, ms=4.5, label='boiling point (1 atm)'); a.plot(n, m, 'o-', color=BLUE, ms=5, label='melting point'); a.axvspan(20, 40, color='gold', alpha=.25); a.text(30, -120, 'paraffin wax', ha='center', fontsize=11)
+    a.axhline(20, color='0.6', ls=':', lw=1); a.text(.5, 30, '20 C', fontsize=9, color='0.4'); a.set_xlabel('number of carbon atoms'); a.set_ylabel('temperature (C)'); a.legend(fontsize=9.5, loc='upper left'); a.set_ylim(-200, 560); a.set_title('Longer chains hold together better')
+    b = ax[1]
+    A = [1, 2, 12, 16, 56, 207]; s = ['H', 'D', 'C', 'O', 'Fe', 'Pb']
+    def xi(q): return 1 if q == 1 else 1 + (q - 1) ** 2 / (2 * q) * np.log((q - 1) / (q + 1))
+    N = [np.log(2e6 / .025) / xi(q) for q in A]
+    b.bar(range(6), N, color=[RED] + [BLUE] * 5, width=.6); b.set_yscale('log'); b.set_xticks(range(6)); b.set_xticklabels(s)
+    for i, v in enumerate(N): b.text(i, v * 1.1, f'{v:.0f}', ha='center', fontsize=10.5)
+    b.set_ylim(5, 6000); b.set_ylabel('collisions from 2 MeV to 0.025 eV'); b.set_xlabel('nucleus of the moderator'); b.set_title('Why hydrogen stops neutrons')
+    c = ax[2]
+    Q = [0, 84, 94, 284, 294, 378]; T = [20, 53, 55.5, 58, 60, 98]
+    c.plot(Q, T, color=BLUE, lw=2.4, label='paraffin (solid - melting - liquid)'); c.plot([0, 327], [20, 98], color='0.5', ls='--', lw=1.8, label='water, no phase change')
+    c.annotate('', xy=(290, 50), xytext=(88, 50), arrowprops=dict(arrowstyle='<->', color=RED)); c.text(189, 43, 'melting: about 200 kJ', ha='center', color=RED, fontsize=10)
+    c.set_xlabel('heat added to 1 kg (kJ)'); c.set_ylabel('temperature (C)'); c.legend(fontsize=9.5, loc='upper left'); c.set_ylim(15, 118); c.set_title('Storing heat at a steady temperature')
+    plt.tight_layout()
+    save('H2025-1-paraffin-wax')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
