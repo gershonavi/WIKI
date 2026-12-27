@@ -5548,3 +5548,7 @@ Status: proposed, not yet edited.
 ## 1319. Abelian variety
 - In "Structure of the group of points", the case where n is not coprime to the characteristic is described as the n-torsion being a finite flat group scheme "of rank 2g". The rank (order) of the group scheme A[n] is n^(2g); 2g is the rank of the free Z/n-module in the coprime case.
 - Status: proposed, not yet edited.
+
+## 1320. Etendue
+- No errors found.
+- Status: proposed, not yet edited.

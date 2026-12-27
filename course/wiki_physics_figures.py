@@ -61268,6 +61268,31 @@ def _h2000():
     plt.tight_layout()
     save('H2000-1-abelian-variety')
 
+@fig('L3433-1-etendue')
+def _l3433():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    sq = np.array([[-1, 1, 1, -1, -1], [-0.1, -0.1, 0.1, 0.1, -0.1]], float)
+    f = 4.0
+    lens = np.array([[1, 0], [-1 / f, 1]]) @ np.array([[1, 3.0], [0, 1]]) @ sq
+    foc = np.array([[1, f], [0, 1]]) @ lens
+    for p, col, lab in [(sq, '0.5', 'source'), (lens, BLUE, 'just after a lens'), (foc, RED, 'at the focus')]:
+        a.fill(p[0], p[1], color=col, alpha=0.25); a.plot(p[0], p[1], color=col, lw=2, label=lab)
+    a.set_xlabel('position x'); a.set_ylabel('slope p'); a.set_ylim(-0.5, 0.62); a.set_title('Phase space: the area never changes'); a.legend(fontsize=9, loc='upper right')
+    b = ax[1]
+    al = np.logspace(-1, np.log10(90), 300); s2 = np.sin(np.radians(al)) ** 2
+    b.loglog(al, 1 / s2, color=BLUE, lw=2, label='target in air'); b.loglog(al, 2.25 / s2, color=GREEN, lw=2, ls='--', label='target in glass, n = 1.5')
+    b.plot(0.2665, 46240, 'o', color=RED); b.text(0.32, 6e4, 'sun: 46 240', color=RED, fontsize=9)
+    b.set_xlabel('acceptance half-angle (deg)'); b.set_ylabel('maximum concentration'); b.set_title('Concentration limit'); b.legend(fontsize=9)
+    c = ax[2]
+    D = np.logspace(1, 3.2, 300)
+    for na, col in [(0.12, GREEN), (0.22, BLUE), (0.5, RED)]:
+        c.loglog(D, np.minimum(100 * np.pi * (D / 2000) ** 2 * na ** 2, 100), color=col, lw=2, label='NA = %g' % na)
+    c.plot(200, 0.152, 'o', color='k'); c.text(60, 0.25, '0.15 %', fontsize=9)
+    c.set_xlabel('fibre core diameter (micrometre)'); c.set_ylabel('maximum coupled fraction (%)'); c.set_title('1 mm^2 LED into a fibre'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L3433-1-etendue')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
