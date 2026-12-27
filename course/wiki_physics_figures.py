@@ -63772,6 +63772,32 @@ def _h1012():
     plt.tight_layout()
     save('H1012-1-radio-astronomy')
 
+@fig('L4429-1-institute-of-physics')
+def _l4429():
+    fig_, a = plt.subplots(figsize=(14, 4.6))
+    a.plot([1874, 1932], [2, 2], color=BLUE, lw=5)
+    a.text(1876, 2.13, 'Physical Society of London (1874)', fontsize=10, color=BLUE)
+    a.plot([1918, 1932], [2.8, 2.8], color='#999999', lw=5)
+    a.text(1900, 2.93, 'Optical Society (merged 1932)', fontsize=10, color='#666666')
+    a.plot([1932, 1932], [2, 2.8], color='#999999', lw=2)
+    a.plot([1932, 1960], [2, 2], color=BLUE, lw=5)
+    a.text(1934, 2.13, 'Physical Society', fontsize=10, color=BLUE)
+    a.plot([1918, 1960], [1, 1], color=RED, lw=5)
+    a.text(1919, 0.72, 'Institute of Physics (1918)', fontsize=10, color=RED)
+    a.plot([1960, 1960], [1, 2], color=GREEN, lw=2)
+    a.plot([1960, 1970], [1.5, 1.5], color=GREEN, lw=5)
+    a.plot([1970, 2026], [1.5, 1.5], color=GREEN, lw=8)
+    a.text(1972, 1.62, 'Institute of Physics (Royal Charter 1970)', fontsize=10, color=GREEN)
+    a.text(1961.5, 1.2, '1960: Institute of Physics\nand the Physical Society', fontsize=9, color=GREEN, va='center')
+    for y, t in [(1988, 'Physics World'), (2018, "King's Cross\nheadquarters")]:
+        a.plot([y], [1.5], 'o', color='k'); a.text(y, 1.32, f'{y}\n{t}', ha='center', va='top', fontsize=9)
+    a.set_ylim(0.4, 3.3); a.set_xlim(1870, 2030); a.set_yticks([])
+    a.spines['left'].set_visible(False)
+    a.set_xlabel('year')
+    a.set_title('How three societies became one')
+    plt.tight_layout()
+    save('L4429-1-institute-of-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
