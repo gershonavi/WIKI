@@ -62902,6 +62902,27 @@ def _l3442():
     plt.tight_layout()
     save('L3442-1-chern-number')
 
+@fig('L1138-1-tribology')
+def _l1138():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; rng = np.random.default_rng(11); x = np.linspace(0, 100, 2000); y = np.zeros_like(x)
+    for q in range(1, 60): y += q ** -0.9 * np.cos(2 * np.pi * q * x / 100 + rng.uniform(0, 2 * np.pi))
+    y /= y.std(); d = np.sort(y)[int(0.955 * len(y))]
+    a.fill_between(x, -4, np.minimum(y, d), color=BLUE, alpha=0.45); a.fill_between(x, d, d + 2, color='0.75'); m = y >= d
+    a.fill_between(x, d - 0.12, d + 0.12, where=m, color=RED, zorder=4, step='mid'); a.text(50, d + 1, 'flat body', ha='center', va='center'); a.text(50, -3.2, 'rough body (heights exaggerated)', ha='center')
+    a.text(50, d + 2.2, 'red: real contact, a few percent here; far less in practice', ha='center', fontsize=9, color=RED); a.set_ylim(-4, d + 2.8); a.set_yticks([]); a.set_xlabel('position (micrometres)'); a.set_title('Only the summits touch')
+    b = ax[1]; from scipy.integrate import quad
+    ds = np.linspace(4, 0, 40); W = np.exp(-ds) * quad(lambda w: np.exp(-w) * w ** 1.5, 0, 50)[0]; A = np.exp(-ds) * quad(lambda w: np.exp(-w) * w, 0, 50)[0]
+    b.loglog(W, A / A[-1], color=RED, lw=2.4, label='rough surface: area ~ load'); b.loglog(W, (W / W[-1]) ** (2 / 3), color=BLUE, lw=2, ls='--', label='single elastic sphere: load^(2/3)')
+    b.set_xlabel('load (arb. units)'); b.set_ylabel('real contact area (relative)'); b.set_title('Many summits give a linear law'); b.legend(fontsize=9)
+    c = ax[2]; h = np.logspace(-9, -5, 500); pet = 2 * np.pi ** 2 * h * 1000; fr = 1 / (1 + (h / 1.2e-7) ** 2.2); mu = 0.12 * fr + pet
+    c.loglog(h, mu, color='k', lw=2.4); c.loglog(h[h > 3e-7], pet[h > 3e-7], color=BLUE, ls='--', lw=1.6, label='Petrov, R/c = 1000'); c.plot(1.25e-6, 2 * np.pi ** 2 * 1.25e-3, 'o', color=RED, ms=8, label='worked example: 0.025')
+    i = mu.argmin(); c.axvspan(1e-9, 4e-8, color=RED, alpha=0.1); c.axvspan(4e-8, h[i], color='0.5', alpha=0.12); c.axvspan(h[i], 1e-5, color=BLUE, alpha=0.1)
+    for xx, t in [(6e-9, 'boundary'), (1.5e-7, 'mixed'), (2.6e-6, 'full film')]: c.text(xx, 0.32, t, ha='center')
+    c.set_ylim(4e-3, 0.45); c.set_xlim(1e-9, 1e-5); c.set_xlabel('viscosity x speed / pressure'); c.set_ylabel('friction coefficient'); c.set_title('Stribeck curve (schematic)'); c.legend(fontsize=9, loc='lower left')
+    plt.tight_layout()
+    save('L1138-1-tribology')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

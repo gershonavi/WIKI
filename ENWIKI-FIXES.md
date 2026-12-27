@@ -5777,3 +5777,7 @@ Status: proposed, not yet edited.
 ## 1372. Exciton
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1373. Tribology
+- No errors found.
+- Status: proposed, not yet edited.
