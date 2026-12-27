@@ -56442,6 +56442,52 @@ def _l3305():
     plt.tight_layout()
     save('L3305-1-mott-transition')
 
+@fig('L2204-1-gravitational-redshift')
+def _l2204():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: exact Schwarzschild redshift vs weak-field
+    a = ax[0]
+    x = np.logspace(-11.5, np.log10(0.49), 400)   # compactness GM/(R c^2)
+    z_exact = 1 / np.sqrt(1 - 2 * x) - 1
+    a.loglog(x, z_exact, color=BLUE, lw=2, label='exact: (1 - 2GM/Rc^2)^(-1/2) - 1')
+    a.loglog(x, x, color=RED, lw=1.5, ls='--', label='weak field: z = GM/(R c^2)')
+    objs = [('Moon', 3.1e-11), ('Earth', 6.96e-10), ('Sun', 2.12e-6), ('Sirius B', 2.7e-4), ('neutron star', 0.172)]
+    for name, xv in objs:
+        zz = 1 / np.sqrt(1 - 2 * xv) - 1
+        a.plot(xv, zz, 'o', color=GREEN, ms=7, mec='k')
+        a.annotate(name, (xv, zz), textcoords='offset points', xytext=(6, -12), fontsize=8)
+    a.set_xlabel('compactness GM / (R c^2)'); a.set_ylabel('redshift z seen from infinity')
+    a.set_title('Light leaving the surface of a body'); a.legend(fontsize=8, loc='upper left')
+    # panel 2: measured / predicted
+    a = ax[1]
+    names = ['Pound-Rebka\n1960', 'Pound-Snider\n1965', 'Sun (Fe lines)\n2020', 'Sirius B\n(HST)']
+    val = [1.05, 0.999, 638 / 633.35, 80.4 / 80.0]
+    err = [0.10, 0.0076, 6 / 633.35, 4.8 / 80.0]
+    xx = np.arange(4)
+    a.errorbar(xx, val, yerr=err, fmt='o', color=BLUE, capsize=6, ms=8)
+    a.axhline(1, color=RED, ls='--', lw=1.5, label='general relativity')
+    a.axhline(0, color='gray', ls=':', lw=1.5, label='no redshift')
+    a.set_xticks(xx); a.set_xticklabels(names, fontsize=8)
+    a.set_ylim(-0.1, 1.3)
+    a.set_ylabel('measured / predicted shift')
+    a.set_title('Tests of the gravitational redshift'); a.legend(fontsize=8, loc='lower right')
+    # panel 3: satellite clock rate vs orbit radius
+    a = ax[2]
+    GMe = 3.986004418e14; Re = 6.371e6; c = 299792458.0
+    r = np.linspace(1.0, 7.0, 400) * Re
+    grav = GMe / c ** 2 * (1 / Re - 1 / r) * 86400e6
+    vel = -GMe / r / 2 / c ** 2 * 86400e6
+    a.plot(r / 1e3, grav, color=BLUE, lw=2, label='gravitational (higher potential): faster')
+    a.plot(r / 1e3, vel, color=RED, lw=2, label='orbital speed (time dilation): slower')
+    a.plot(r / 1e3, grav + vel, color='k', lw=2, label='net')
+    a.axvline(26560, color=GREEN, ls=':', lw=1.5)
+    a.text(26900, 20, 'GPS\n+38 us/day', fontsize=9, color=GREEN)
+    a.axhline(0, color='gray', lw=0.6)
+    a.set_xlabel('orbit radius (km)'); a.set_ylabel('clock gain vs ground (microseconds/day)')
+    a.set_title('Satellite clocks: redshift vs speed'); a.legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('L2204-1-gravitational-redshift')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
