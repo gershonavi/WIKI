@@ -5818,3 +5818,7 @@ Status: proposed, not yet edited.
 ## 1382. Generating function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1383. Standard atmosphere (unit)
+- In the conversion table the Torr row reads 101325/760 = 20265/172 N/m2 in the copy we read; the reduced fraction is 20265/152 (about 133.322 Pa).
+- Status: proposed, not yet edited.

@@ -63177,6 +63177,27 @@ def _h2014():
     plt.tight_layout()
     save('H2014-1-generating-function')
 
+@fig('H2015-1-standard-atmosphere')
+def _h2015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.bar([0], [.760], color='0.55', width=.5); a.bar([1], [10.33], color=BLUE, width=.5)
+    a.text(0, 1.0, 'mercury\n0.760 m', ha='center', fontsize=10); a.text(1, 10.55, 'water, 10.33 m', ha='center', fontsize=10)
+    a.set_xticks([]); a.set_xlim(-.6, 1.6); a.set_ylim(0, 11.6); a.set_ylabel('column height (m)'); a.set_title('One atmosphere holds up this much liquid')
+    b = ax[1]
+    h = np.linspace(0, 11, 200); p = (1 - .0065 * h * 1000 / 288.15) ** 5.25588
+    b.plot(h, p, color=BLUE, lw=2.2, label='standard atmosphere (cooling with height)'); b.plot(h, np.exp(-h / 8.4347), color='0.5', ls='--', lw=1.4, label='constant temperature')
+    for x, s, dx, dy in [(0, 'sea level', .3, .0), (.8, 'Jerusalem', .3, .02), (3.65, 'La Paz', .3, .02), (8.849, 'Everest', -.4, .1)]:
+        y = (1 - .0065 * x * 1000 / 288.15) ** 5.25588; b.plot(x, y, 'o', color=RED); b.text(x + dx, y + dy, f'{s}: {y:.2f}', fontsize=9.5)
+    b.set_ylim(0, 1.25); b.set_xlabel('altitude (km)'); b.set_ylabel('pressure (atm)'); b.legend(fontsize=9, loc='upper right'); b.set_title('Pressure falls with height')
+    c = ax[2]
+    items = [('Mars', .006), ('Everest', .31), ('car tyre (absolute)', 3.18), ('Venus', 91), ('diving cylinder', 200), ('Mariana Trench', 1070), ('diamond press', 5e4), ("Earth's centre", 3.6e6)]
+    for i, (s, v) in enumerate(items):
+        c.barh(i, np.log10(v), color=BLUE if v > 1 else RED, height=.55); c.text(np.log10(v) + (.15 if v > 1 else -.15), i, f'{v:g}', va='center', ha='left' if v > 1 else 'right', fontsize=9)
+    c.axvline(0, color='k', lw=1); c.set_yticks(range(8)); c.set_yticklabels([q[0] for q in items], fontsize=9); c.set_xlim(-3.6, 8.4); c.set_xlabel('log10 of pressure in atm'); c.set_title('Pressures compared with one atmosphere')
+    plt.tight_layout()
+    save('H2015-1-standard-atmosphere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
