@@ -56076,6 +56076,50 @@ def _l2202():
     plt.tight_layout()
     save('L2202-1-microcanonical')
 
+@fig('L5301-1-dimensional-analysis')
+def _l5301():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: pendulum period T = 2 pi sqrt(l/g)
+    a = ax[0]
+    l = np.logspace(-2, 2, 200)
+    for g, col, name in [(9.81, BLUE, 'Earth, g = 9.81 m/s^2'), (1.62, RED, 'Moon, g = 1.62 m/s^2')]:
+        a.loglog(l, 2 * np.pi * np.sqrt(l / g), color=col, lw=2, label=name)
+    a.plot([1], [2 * np.pi * np.sqrt(1 / 9.81)], 'o', color=INK)
+    a.annotate('l = 1 m: T = 2.006 s', (1, 2.006), xytext=(0.03, 4), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.text(3, 0.6, 'slope 1/2', fontsize=9, color=INK)
+    a.set_xlabel('pendulum length l (m)'); a.set_ylabel('period T (s)')
+    a.set_title('Pendulum: T = C sqrt(l / g), C = 2 pi')
+    a.legend(fontsize=8, loc='upper left'); a.grid(True, which='both', alpha=0.25)
+    # panel 2: Taylor blast wave R = (E t^2 / rho)^(1/5)
+    a = ax[1]
+    t = np.logspace(-4, -1, 200)
+    rho = 1.25
+    for E, col, name in [(1e12, GREEN, 'E = 1e12 J'), (1e14, BLUE, 'E = 1e14 J (about 24 kt TNT)'), (1e16, RED, 'E = 1e16 J')]:
+        a.loglog(t * 1e3, (E * t**2 / rho)**0.2, color=col, lw=2, label=name)
+    a.plot([25], [140], 's', color=INK)
+    a.annotate('R = 140 m at t = 25 ms', (25, 140), xytext=(0.13, 250), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.text(0.5, 9, 'slope 2/5', fontsize=9, color=INK)
+    a.set_xlabel('time after release t (ms)'); a.set_ylabel('shock radius R (m)')
+    a.set_title('Blast wave: R = C (E t^2 / rho)^(1/5), C = 1')
+    a.legend(fontsize=8, loc='lower right'); a.grid(True, which='both', alpha=0.25)
+    # panel 3: Kepler's third law with planetary data
+    a = ax[2]
+    names = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+    sa = np.array([0.387, 0.723, 1.0, 1.524, 5.203, 9.537, 19.19, 30.07])
+    T = np.array([0.241, 0.615, 1.0, 1.881, 11.86, 29.46, 84.01, 164.8])
+    aa = np.logspace(-0.6, 1.6, 100)
+    a.loglog(aa, aa**1.5, color=BLUE, lw=2, label='T = a^(3/2), constant fixed by Earth')
+    a.loglog(sa, T, 'o', color=RED, ms=7, label='planets (measured)')
+    for n_, x_, y_ in zip(names, sa, T):
+        a.annotate(n_, (x_, y_), xytext=(5, -10), textcoords='offset points', fontsize=8)
+    a.set_xlabel('semi-major axis a (AU)'); a.set_ylabel('orbital period T (years)')
+    a.set_title('Kepler: T = C sqrt(a^3 / GM)')
+    a.legend(fontsize=8, loc='upper left'); a.grid(True, which='both', alpha=0.25)
+    plt.tight_layout()
+    save('L5301-1-dimensional-analysis')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

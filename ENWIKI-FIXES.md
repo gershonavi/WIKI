@@ -4976,3 +4976,8 @@ Status: proposed, not yet edited.
 ## 1198. Microcanonical ensemble
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1199. Dimensional analysis
+- In the section on affine quantities (temperature) absolute zero is given as "−272.15 °C" in the sentence on the ambiguity of absolute temperatures; it should be −273.15 °C, as the article itself states elsewhere.
+- In the references, Macagno (1971) is cited with the page range "391–340", which is reversed or mistyped (the end page is smaller than the start page).
+- Status: proposed, not yet edited.
