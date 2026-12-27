@@ -57079,6 +57079,46 @@ def _l3403():
     plt.tight_layout()
     save('L3403-1-owens-illinois-timeline')
 
+@fig('L4402-1-coulomb-potential')
+def _l4402():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    H = 27.211
+    r = np.linspace(0.05, 20, 1000)
+    a.plot(r, -H / r, color=BLUE, label='U = -k e^2 / r')
+    a.plot(r, -H / r + H * 1 * 2 / (2 * r**2), color=RED, label='effective potential, l = 1')
+    pos = {1: (19.8, 0.4), 2: (19.8, 0.4), 3: (8.5, -1.3), 4: (19.8, 0.4)}
+    for n in range(1, 5):
+        E = -13.606 / n**2
+        a.axhline(E, color='gray', lw=0.8, ls='--')
+        x, dy = pos[n]
+        a.text(x, E + dy, 'n = %d: %.2f eV' % (n, E), ha='right', fontsize=8)
+    a.set_ylim(-30, 8); a.set_xlim(0, 20)
+    a.set_xlabel('r / a0'); a.set_ylabel('energy (eV)')
+    a.set_title('Electron in the field of a proton')
+    a.legend(fontsize=8, loc='lower right')
+    b = ax[1]
+    r = np.linspace(0.05, 8, 800)
+    b.plot(r, 1 / r, color=BLUE, label='Coulomb 1/r')
+    for lam, col in [(3, GREEN), (1, RED)]:
+        b.plot(r, np.exp(-r / lam) / r, color=col, label='screened, lambda = %g' % lam)
+    b.set_yscale('log'); b.set_ylim(1e-4, 20); b.set_xlim(0, 8)
+    b.set_xlabel('r (units of length)'); b.set_ylabel('potential (log scale)')
+    b.set_title('Coulomb vs screened (Debye / Yukawa)')
+    b.legend(fontsize=8)
+    c = ax[2]
+    th = np.linspace(5, 180, 500)
+    d = 2 * 79 * 1.43996448 / 5.0
+    ds = (d / 4) ** 2 / np.sin(np.radians(th) / 2) ** 4 / 100.0
+    c.semilogy(th, ds, color=BLUE, label='Rutherford, 5 MeV alpha on gold')
+    c.plot([90], [(d / 4) ** 2 * 4 / 100], 'o', color=RED)
+    c.annotate('90 deg: 5.2 b/sr', (90, 5.18), xytext=(105, 60), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('scattering angle (degrees)'); c.set_ylabel('dsigma/dOmega (barn / sr)')
+    c.set_title('Scattering in a Coulomb potential (d = 45.5 fm)')
+    c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4402-1-coulomb-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
