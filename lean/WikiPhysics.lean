@@ -1234,3 +1234,4 @@ import WikiPhysics.PrincipalQuantumNumber
 import WikiPhysics.EffectiveTemperature
 import WikiPhysics.MagneticMirror
 import WikiPhysics.GravitationalRedshift
+import WikiPhysics.MottTransition
