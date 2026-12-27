@@ -6183,3 +6183,7 @@ Status: proposed, not yet edited.
 ## 1469. Landau pole
 - The introduction says that lattice computations seem to confirm Landau's conclusion that the QED charge is completely screened, while the section on recent developments concludes that QED and φ⁴ have no Landau pole and are not trivial. The article should say that these are competing claims and that the second (large-coupling resummation) is not generally accepted; for φ⁴ in four dimensions triviality was proved by Aizenman and Duminil-Copin (2021).
 - Status: proposed, not yet edited.
+
+## 1470. Operator product expansion
+- No errors found.
+- Status: proposed, not yet edited.

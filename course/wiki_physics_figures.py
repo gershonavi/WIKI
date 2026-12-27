@@ -65305,6 +65305,32 @@ def _l2325():
     plt.tight_layout()
     save('L2325-1-landau-pole')
 
+@fig('L3444-1-ope')
+def _l3444():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0.04, 1.0, 400); s = 1 / (4 * np.pi ** 2 * x ** 2)
+    a.plot(x, s + 4 * np.cos(x), color=BLUE, lw=5, alpha=0.4, label='exact')
+    a.plot(x, s, color=RED, lw=2, label='identity only')
+    a.plot(x, s + 4, color=GREEN, lw=2, label='+ phi^2')
+    a.plot(x, s + 4 - 2 * x ** 2, 'k--', lw=1.5, label='+ second derivative')
+    a.set_ylim(0, 10); a.set_xlabel('separation x'); a.set_ylabel('< phi(x) phi(0) >'); a.legend(fontsize=9); a.set_title('Free field in a coherent state')
+    b = ax[1]
+    x = np.linspace(0, 0.95, 400)
+    b.plot(x, (1 - x) ** -0.25, color=BLUE, lw=5, alpha=0.4, label='exact: (1-x)^(-1/4)')
+    b.plot(x, 1 + 0 * x, color=RED, lw=2, label='identity')
+    b.plot(x, 1 + x / 4, color=GREEN, lw=2, label='+ energy operator, x/4')
+    b.plot(x, 1 + x / 4 + 5 * x ** 2 / 32, 'k--', lw=1.5, label='+ order x^2: 5/32')
+    b.set_ylim(0.95, 1.8); b.set_xlabel('cross-ratio x'); b.set_ylabel('x^(1/4) G(x)'); b.legend(fontsize=9); b.set_title('Ising spin four-point function')
+    c = ax[2]
+    Q = np.linspace(0.8, 4, 300); al = 4 * np.pi / (9 * np.log(Q ** 2 / 0.33 ** 2))
+    c.semilogy(Q, al / np.pi, color=BLUE, lw=2.5, label='perturbative, alpha_s/pi (one loop)')
+    c.semilogy(Q, 2 * np.pi ** 2 / 3 * 0.012 / Q ** 4, color=RED, lw=2.5, label='gluon condensate, 1/Q^4')
+    c.plot([1, 2], [0.07896, 0.004935], 'o', color='k'); c.text(1.06, 0.088, '0.079', fontsize=9); c.text(2.06, 0.0055, '0.005', fontsize=9)
+    c.set_xlabel('Q (GeV)'); c.set_ylabel('relative correction'); c.legend(fontsize=9); c.set_title('QCD: vacuum effects fade at short distance')
+    plt.tight_layout()
+    save('L3444-1-ope')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
