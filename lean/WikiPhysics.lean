@@ -1474,3 +1474,4 @@ import WikiPhysics.EmissionSpectrum
 import WikiPhysics.EmbeddingExamples
 import WikiPhysics.ScalarFieldArticle
 import WikiPhysics.HadronBasics
+import WikiPhysics.ColorTemperature
