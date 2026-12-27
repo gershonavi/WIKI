@@ -6206,3 +6206,7 @@ Status: proposed, not yet edited.
 ## 1474. ChIP sequencing
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1475. Photon energy
+- In the photosynthesis example a 700 nm photon is given as "approximately 2 electronvolts", about 75 times the thermal energy. The value is 1.77 eV (2.84 × 10⁻¹⁹ J), about 69 k_BT at 25 °C; rounding 1.77 to 2 is a 13 % error in an article about exact photon energies.
+- Status: proposed, not yet edited.

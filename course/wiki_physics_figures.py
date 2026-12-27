@@ -65424,6 +65424,22 @@ def _l2326():
     plt.tight_layout()
     save('L2326-1-composite-particle')
 
+@fig('L5433-1-photon-energy')
+def _l5433():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; l = np.logspace(-13, 2, 50); a.loglog(l, 1.239842e-6/l, color=INK, lw=2)
+    for x, n, c_ in [(3, 'FM radio', GREY), (0.12, 'microwave oven', GREY), (1e-5, 'heat radiation', ORANGE), (5.5e-7, 'visible', GREEN), (2.5e-7, 'ultraviolet', BLUE), (2e-11, 'medical X-rays', BLUE), (1e-12, 'gamma rays', RED)]:
+        a.plot(x, 1.239842e-6/x, 'o', color=c_, ms=8); a.text(x*2.5, 1.239842e-6/x*(0.45 if n == 'visible' else 1.5), n, fontsize=9)
+    a.axhline(0.0257, color=ORANGE, ls='--', lw=1.3); a.text(3e-13, 0.004, 'thermal energy, 25 C', fontsize=9, color=ORANGE); a.set_xlim(1e-13, 1e4); a.set_xlabel('wavelength (m)'); a.set_ylabel('photon energy (eV)'); a.set_title('Energy across the spectrum')
+    a = ax[1]; f = np.linspace(5.514, 10, 50); a.plot(f, 0.4135668*f-2.28, color=BLUE, lw=2.2); a.plot([4, 5.514], [0, 0], color=BLUE, lw=2.2)
+    for w, n in [(546.1, '546 nm: none'), (404.7, '405 nm: 0.78 V'), (365.0, '365 nm: 1.12 V')]:
+        x = 2997.92458/w; y = max(0, 0.4135668*x-2.28); a.plot(x, y, 'o', color=RED); a.text(x-0.12 if y > 0 else x-1.35, y+0.09, n, fontsize=9, ha='right' if y > 0 else 'left')
+    a.set_ylim(-0.1, 2); a.set_xlabel('light frequency (100 THz)'); a.set_ylabel('stopping voltage (V)'); a.set_title('Sodium: slope h/e')
+    a = ax[2]; w = np.linspace(300, 1400, 800); E = 1239.84/w; a.plot(w, np.where(E >= 1.12, 1.12/E*100, 0), color=RED, lw=2.4); a.axvline(1107, color=GREY, ls='--', lw=1); a.text(1120, 60, 'photons pass\nunused', fontsize=9)
+    a.plot(496, 44.8, 'o', color=INK); a.text(515, 38, 'green, 2.5 eV: 45%', fontsize=9); a.set_ylim(0, 108); a.set_xlabel('wavelength (nm)'); a.set_ylabel('usable share of the photon (%)'); a.set_title('Silicon solar cell, gap 1.12 eV')
+    plt.tight_layout()
+    save('L5433-1-photon-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
