@@ -1471,3 +1471,4 @@ import WikiPhysics.PlasmonBasics
 import WikiPhysics.AmorphousSolid
 import WikiPhysics.GravitationalTimeDilation
 import WikiPhysics.EmissionSpectrum
+import WikiPhysics.EmbeddingExamples
