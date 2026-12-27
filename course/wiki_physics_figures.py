@@ -65003,6 +65003,31 @@ def _l4435():
     plt.tight_layout()
     save('L4435-1-color-temperature')
 
+@fig('H3019-1-scalar-field')
+def _h3019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = np.linspace(-2.5, 2.5, 300); X, Y = np.meshgrid(g, g)
+    V = 1 / np.hypot(X + 1, Y) - 1 / np.hypot(X - 1, Y)
+    lev = [-3, -2, -1.2, -.7, -.35, -.12, .12, .35, .7, 1.2, 2, 3]
+    a = ax[0]
+    im = a.pcolormesh(X, Y, np.clip(V, -2.5, 2.5), cmap='RdBu_r', shading='auto', rasterized=True); a.contour(X, Y, V, levels=lev, colors='k', linewidths=.8, linestyles='-')
+    plt.colorbar(im, ax=a, fraction=.045); a.set_aspect('equal'); a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('One number at every point')
+    b = ax[1]
+    b.contour(X, Y, V, levels=lev, colors='0.55', linewidths=1, linestyles='-')
+    h_ = np.linspace(-2.3, 2.3, 15); P, Q = np.meshgrid(h_, h_)
+    r1, r2 = np.hypot(P + 1, Q) ** 3, np.hypot(P - 1, Q) ** 3
+    U, W = (P + 1) / r1 - (P - 1) / r2, Q / r1 - Q / r2; n = np.hypot(U, W)
+    b.quiver(P, Q, U / n, W / n, n ** .4, cmap='viridis', scale=24, width=.006)
+    b.plot(-1, 0, 'o', color=RED, ms=12); b.plot(1, 0, 'o', color=BLUE, ms=12)
+    b.set_aspect('equal'); b.set_xlabel('x'); b.set_ylabel('y'); b.set_title('Minus gradient: perpendicular to level lines')
+    d = ax[2]
+    x = np.linspace(0, 1, 400); c0 = [(1, 1.0), (3, .6), (7, .35)]
+    for t, col in [(0, 'k'), (.0008, BLUE), (.004, GREEN), (.02, RED)]:
+        T = 20 + 10 * sum(A * np.sin(np.pi * k * x) * np.exp(-(np.pi * k) ** 2 * t) for k, A in c0); d.plot(x, T, color=col, lw=2.2, label=f'D t = {t:g}')
+    d.set_xlabel('x'); d.set_ylabel('temperature'); d.set_title('Laplacian: compare with the neighbours'); d.legend(fontsize=9, ncol=4, loc='upper center', columnspacing=.8, handlelength=1.3); d.set_ylim(19.5, 34.5)
+    plt.tight_layout()
+    save('H3019-1-scalar-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6133,3 +6133,9 @@ Status: proposed, not yet edited.
 ## 1457. Color temperature
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1458. Scalar field
+- Charged pions are given in the text as an example of a scalar field, while a footnote says that they are pseudoscalar mesons; the text should say so directly.
+- The sentence on the Higgs field attributes the masses of leptons and of the massive vector bosons together to the Yukawa interaction; Yukawa couplings give the fermion masses, the W and Z masses come from the gauge coupling to the Higgs condensate.
+- The bullet about scalar fields in scalar-tensor theories appears twice.
+- Status: proposed, not yet edited.
