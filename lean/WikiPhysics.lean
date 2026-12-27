@@ -1452,3 +1452,4 @@ import WikiPhysics.DewPointBasics
 import WikiPhysics.FlavourPhysics
 import WikiPhysics.ConformalSymmetry
 import WikiPhysics.GravitationalConstantMeasurement
+import WikiPhysics.WaveFunctionCollapse
