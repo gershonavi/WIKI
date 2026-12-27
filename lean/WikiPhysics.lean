@@ -1449,3 +1449,4 @@ import WikiPhysics.OpticalCavity
 import WikiPhysics.GleasonTheorem
 import WikiPhysics.LegendreSymbolArticle
 import WikiPhysics.DewPointBasics
+import WikiPhysics.FlavourPhysics
