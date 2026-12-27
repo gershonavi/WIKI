@@ -56690,6 +56690,52 @@ def _l4400():
     plt.tight_layout()
     save('L4400-1-kronig')
 
+@fig('L5304-1-thermal-diffusivity')
+def _l5304():
+    from math import erf
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    verf = np.vectorize(erf)
+    # panel 1: sudden surface heating of steel
+    a = ax[0]
+    alpha = 1.88e-5
+    x = np.linspace(0, 0.06, 300)
+    for t, col in [(2.5, GREEN), (10, BLUE), (40, RED)]:
+        T = 220 + (20 - 220) * verf(x / (2 * np.sqrt(alpha * t)))
+        a.plot(x * 100, T, color=col, lw=2, label='t = %g s' % t)
+    a.plot([1.0], [141], 'o', color=INK)
+    a.annotate('1 cm, 10 s: 141 C', (1.0, 141), xytext=(2.0, 170), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlabel('depth x (cm)'); a.set_ylabel('temperature (C)')
+    a.set_title('Steel surface raised from 20 C to 220 C')
+    a.legend(fontsize=8, loc='upper right')
+    # panel 2: daily temperature wave in soil
+    a = ax[1]
+    alpha_s = 0.5e-6
+    w = 2 * np.pi / 86400
+    d = np.sqrt(2 * alpha_s / w)
+    z = np.linspace(0, 0.5, 300)
+    for hour, col in [(0, BLUE), (6, GREEN), (12, RED), (18, ORANGE)]:
+        T = 20 + 10 * np.exp(-z / d) * np.cos(w * hour * 3600 - z / d)
+        a.plot(T, z * 100, color=col, lw=1.8, label='t = %d h' % hour)
+    a.plot(20 + 10 * np.exp(-z / d), z * 100, '--', color=GREY, lw=1, label='envelope, d = 11.7 cm')
+    a.plot(20 - 10 * np.exp(-z / d), z * 100, '--', color=GREY, lw=1)
+    a.invert_yaxis()
+    a.set_xlabel('temperature (C)'); a.set_ylabel('depth (cm)')
+    a.set_title('Daily wave in soil, alpha = 0.5 mm^2/s')
+    a.legend(fontsize=8, loc='lower right')
+    # panel 3: laser flash rear-face rise
+    a = ax[2]
+    om = np.linspace(0.01, 8, 400)
+    V = 1 + 2 * sum((-1)**n * np.exp(-n**2 * om) for n in range(1, 60))
+    a.plot(om, V, color=BLUE, lw=2, label='rear face, insulated disc')
+    a.axhline(0.5, color=GREY, ls='--', lw=1)
+    a.axvline(1.37, color=RED, ls=':', lw=1.5, label='half rise at pi^2 alpha t / L^2 = 1.37')
+    a.set_xlabel('pi^2 alpha t / L^2'); a.set_ylabel('T(L, t) / T_max')
+    a.set_title('Flash method (Parker 1961)')
+    a.set_ylim(-0.02, 1.05); a.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L5304-1-thermal-diffusivity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

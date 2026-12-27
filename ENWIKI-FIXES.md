@@ -5030,3 +5030,11 @@ Status: proposed, not yet edited.
 - The student who extended the 1932 short-range-order theory is spelled both "Petersen" and "Peterson" in the article; one spelling should be used throughout (to verify against the 1933 papers).
 - The infobox lists United States citizenship, which the body text does not mention or source.
 - Status: proposed, not yet edited.
+
+## 1211. Thermal diffusivity
+- In the table, "Air (300 K)" is given as 19 mm²/s, while nitrogen at the same temperature is given as 22 mm²/s; standard tables (e.g. Incropera) give about 22.5 mm²/s for air at 300 K (k ≈ 0.0263 W/(m·K), ρ ≈ 1.16 kg/m³, c_p ≈ 1007 J/(kg·K)); 19 mm²/s corresponds to air at about 270 K.
+- In the table, Inconel 600 (3.428 mm²/s) is listed after stainless steel 310 (3.352 mm²/s), breaking the descending order of the table.
+- In the references, the Lide (1992) handbook is labelled "CDC Handbook"; it should be "CRC Handbook of Chemistry and Physics".
+- In the references, the Lienhard (2019) entry repeats the author name ("Lienhard, John H. Lienhard, John H.").
+- In the references, the Unsworth & Duarte citation gives Duarte's initials as "From. J." (should be F. J.), and the page range 891–893 conflicts with the bibcode, which points to page 981.
+- Status: proposed, not yet edited.
