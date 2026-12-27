@@ -55882,6 +55882,69 @@ def _l5300():
     plt.tight_layout()
     save('L5300-1-velocity-potential')
 
+@fig('L3303-1-field-emission')
+def _l3303():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb = 1.054571817e-34; me = 9.1093837e-31; q = 1.602176634e-19; kb = 1.380649e-23
+    phi = 4.5; c0 = 1.439964  # e^2/(4 pi eps0) in eV nm
+    def tr(y, x):
+        return ((y[1:] + y[:-1]) * np.diff(x)).sum() / 2
+    def G(W, F):
+        # WKB exponent through Schottky-Nordheim barrier; W in eV rel. vacuum, F in V/nm
+        top = -np.sqrt(c0 * F)
+        if W >= top:
+            return 0.0
+        # turning points of -F x - c0/(4x) = W  ->  F x^2 + W x + c0/4 = 0
+        disc = W * W - c0 * F
+        x1 = (-W - np.sqrt(disc)) / (2 * F); x2 = (-W + np.sqrt(disc)) / (2 * F)
+        xs = np.linspace(x1, x2, 400)[1:-1]
+        U = -F * xs - c0 / (4 * xs)
+        integ = tr(np.sqrt(np.clip(U - W, 0, None)), xs) * 1e-9
+        return 2 * np.sqrt(2 * me * q) / hb * integ
+    def J(F, T):
+        kT = kb * T / q
+        W = np.linspace(-phi - 2.5, 1.5, 500)
+        D = np.array([np.exp(-G(w, F)) for w in W])
+        x = -(W + phi) / kT
+        supply = np.where(x > 30, x, np.log1p(np.exp(np.minimum(x, 30))))
+        pre = q * me * (kb * T) / (2 * np.pi**2 * hb**3)
+        return pre * tr(D * supply, W * q)
+    a = ax[0]
+    Fs = np.linspace(0.3, 7, 30)
+    for T, col in [(300, BLUE), (1000, GREEN), (1500, '#e8b04a'), (2000, RED)]:
+        a.semilogy(Fs, [J(F, T) for F in Fs], color=col, lw=2, label='T = %d K' % T)
+    a.set_xlabel('surface field F (V/nm)'); a.set_ylabel('current density J (A/m^2)')
+    a.set_ylim(1e-6, 1e12); a.legend(fontsize=8, loc='lower right')
+    a.text(0.5, 3e9, 'cold field\nemission', fontsize=8); a.text(0.4, 1e-2, 'Schottky / thermionic', fontsize=8)
+    a.set_title('W-like emitter (phi = 4.5 eV): field and heat')
+    b = ax[1]
+    d = 0.23
+    e_ = np.linspace(-1.2, 0.5, 600)
+    for T, col in [(300, BLUE), (1000, GREEN), (1500, RED)]:
+        kT = 8.617333e-5 * T
+        j = np.exp(e_ / d) / (1 + np.exp(e_ / kT))
+        b.plot(e_, j / j.max(), color=col, lw=2, label='T = %d K' % T)
+    b.axvline(0, color='gray', ls=':')
+    b.text(0.02, 0.05, 'Fermi level', fontsize=8, color='gray')
+    b.set_xlabel('total energy relative to Fermi level (eV)'); b.set_ylabel('normalised emitted current')
+    b.legend(fontsize=8); b.set_title('Total-energy distribution, d = 0.23 eV')
+    c = ax[2]
+    r = np.logspace(1, 3, 200)  # nm
+    beta, R, k, F, Et = 1.5, 0.1, 5.0, 5.0, 0.2
+    M = R / (beta * r * 1e-9)
+    V = F * k * r
+    delta = 2 * beta * r * np.sqrt(Et / V)
+    c.loglog(r, delta, color=BLUE, lw=2, label='resolution 2 beta r sqrt(E_t / eV)')
+    c.set_xlabel('tip radius r (nm)'); c.set_ylabel('resolution on the tip (nm)', color=BLUE)
+    c.plot([100], [2 * beta * 100 * np.sqrt(Et / 2500)], 'o', color=BLUE)
+    c.text(12, 4.0, '2.7 nm at r = 100 nm,\nV = 2500 V', fontsize=8, color=BLUE)
+    c2 = c.twinx()
+    c2.loglog(r, M, color=RED, lw=2, ls='--')
+    c2.set_ylabel('magnification R / (beta r)', color=RED)
+    c.set_title('Field emission microscope (R = 10 cm)')
+    plt.tight_layout()
+    save('L3303-1-field-emission')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

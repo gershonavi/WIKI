@@ -4957,3 +4957,8 @@ Status: proposed, not yet edited.
 ## 1194. Velocity potential
 - In the section on irrotational flow the sentence reads "can be also be represented as the gradient of a scalar function"; the duplicated "be" should be removed ("can also be represented").
 - Status: proposed, not yet edited.
+
+## 1195. Field electron emission
+- In the history section the name Lauritsen is misspelled once as "Laurtisen".
+- The sphere-on-orthogonal-cone model is attributed to "Dyke, Trolan. Dolan and Barnes in 1953"; the full stop after "Trolan" should be a comma (the four authors are Dyke, Trolan, Dolan and Barnes).
+- Status: proposed, not yet edited.
