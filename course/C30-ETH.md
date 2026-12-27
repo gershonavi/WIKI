@@ -195,6 +195,8 @@ SETH עדינה בהרבה: היא מבחינה בין $`2^{0.99n}`$ ל-$`2^n`$.
 * ETH גוררת $`\mathrm P\ne\mathrm{NP}`$, לא להפך. הפרכת ETH אינה משנה את מצבה של P מול NP.
 * הרדוקציות נשארות, והן מפיצות כעת אלגוריתמים במקום קושי.
 
+**אימות ב-Lean:** בקובץ [PvsNPLimits.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PvsNPLimits.lean) נבדקו רק הקבועים של $`k=3`$. למת הדילול אינה נבדקת שם.
+
 **השיעור הקודם:** [יחידה 29: אלגוריתמים מעריכיים ל-k-SAT](C29-%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9E%D7%99%D7%9D-%D7%9E%D7%A2%D7%A8%D7%99%D7%9B%D7%99%D7%99%D7%9D.md) · **השיעור הבא:** [יחידה 31: סתיו 2026: הפרכת ETH](C31-%D7%94%D7%A4%D7%A8%D7%9B%D7%AA-ETH.md)
 
 **להעמקה:** [סיבוכיות זמן](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA_%D7%96%D7%9E%D7%9F) · [בעיית הספיקות](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%99%D7%A7%D7%95%D7%AA) · [NP-קשיות](https://he.wikipedia.org/wiki/NP-%D7%A7%D7%A9%D7%99%D7%95%D7%AA) · [תורת הסיבוכיות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA)

@@ -207,6 +207,8 @@ FP היא פונקציות שמחושבות על ידי מכונות על **בי
 * אם אין מחיר כזה, חוטים נחסכים, ואז אלכסון: $`V=1+V`$.
 * אין לכך השלכה ידועה על P מול NP, שנשארת פתוחה.
 
+**אימות ב-Lean:** בקובץ [PvsNPLimits.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PvsNPLimits.lean) נבדק רק החשבון של החיסכון, $`\frac{8k}{81}-\frac{4k}{81}`$. ההפרדה עצמה מפורמלת במאגרים של Anthropic ושל OpenAI, ולא הרצנו אותם.
+
 **השיעור הקודם:** [רקע ר6: מעגלים אריתמטיים, VP ו-VNP](CR06-%D7%9E%D7%A2%D7%92%D7%9C%D7%99%D7%9D-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%99%D7%9D.md) · **השיעור הבא:** [רקע ר7: רשתות מיון והזזת מידע](CR07-%D7%A8%D7%A9%D7%AA%D7%95%D7%AA-%D7%9E%D7%99%D7%95%D7%9F.md)
 
 **להעמקה:** [פרמננט (מתמטיקה)](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%9E%D7%A0%D7%A0%D7%98_%28%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94%29) · [מעגל המילטוני](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%92%D7%9C_%D7%94%D7%9E%D7%99%D7%9C%D7%98%D7%95%D7%A0%D7%99) · [דטרמיננטה](https://he.wikipedia.org/wiki/%D7%93%D7%98%D7%A8%D7%9E%D7%99%D7%A0%D7%A0%D7%98%D7%94) · [תורת הסיבוכיות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA)
