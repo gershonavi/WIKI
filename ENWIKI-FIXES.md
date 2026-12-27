@@ -5019,3 +5019,9 @@ Status: proposed, not yet edited.
 ## 1208. Energy condition
 - The article uses the name "strong energy condition" both for the observer-based condition on the tidal tensor and, in another place, for a trace condition, without reconciling the two; the trace energy condition is a separate (and now largely abandoned) condition.
 - Status: proposed, not yet edited.
+
+## 1209. Architectural acoustics
+- In the section on interior space acoustics the sentence "Sound reflections create standing waves that produce natural resonances" conflates the effects: standing waves (room modes) are the natural resonances of the enclosure, formed by interference of reflected waves; reflections do not "create" resonances that are separate from the standing waves.
+- The section on inter-space noise control ends with a paragraph on football stadium roofs that raise crowd noise by reverberation; this is interior (room) acoustics, not inter-space noise control, and belongs in the interior-acoustics section.
+- In the references, the ISBN given for Long (2006), "978-01239-8-258-2", is hyphenated incorrectly (the publisher prefix is 978-0-12-).
+- Status: proposed, not yet edited.

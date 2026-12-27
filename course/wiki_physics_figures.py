@@ -56531,6 +56531,59 @@ def _l1105():
     plt.tight_layout()
     save('L1105-1-energy-conditions')
 
+@fig('L5303-1-architectural-acoustics')
+def _l5303():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Sabine decay in the classroom
+    a = ax[0]
+    t = np.linspace(0, 2.5, 400)
+    for A, col, name in [(69.4, BLUE, 'acoustic ceiling: A = 69.4, T60 = 0.56 s'),
+                         (17.4, RED, 'plaster ceiling: A = 17.4, T60 = 2.22 s')]:
+        T60 = 0.161 * 240 / A
+        a.plot(t, -60 * t / T60, color=col, lw=2, label=name)
+        a.plot([T60], [-60], 'o', color=col)
+    a.axhline(-60, color=GREY, lw=1, ls='--')
+    a.text(1.0, -57, '60 dB below the initial level', fontsize=8, color=INK)
+    a.set_ylim(-80, 5); a.set_xlim(0, 2.5)
+    a.set_xlabel('time after the source stops (s)'); a.set_ylabel('sound level change (dB)')
+    a.set_title('Sabine decay, classroom V = 240 m^3')
+    a.legend(fontsize=8, loc='lower left')
+    # panel 2: mass law and a leak
+    a = ax[1]
+    f = np.logspace(np.log10(63), np.log10(4000), 200)
+    for m, col in [(10, GREEN), (100, BLUE), (400, ORANGE)]:
+        a.semilogx(f, 20 * np.log10(m * f) - 47, color=col, lw=2, label='mass law, m = %d kg/m^2' % m)
+    tw = 10**(-(20 * np.log10(100 * f) - 47) / 10)
+    tl_gap = 10 * np.log10(1 / (0.999 * tw + 0.001))
+    a.semilogx(f, tl_gap, '--', color=RED, lw=2, label='m = 100 with a 0.1 % open gap')
+    a.set_xlabel('frequency (Hz)'); a.set_ylabel('transmission loss (dB)')
+    a.set_title('Sound insulation: TL = 20 log10(m f) - 47')
+    a.set_ylim(0, 80); a.legend(fontsize=8, loc='upper left'); a.grid(True, which='both', alpha=0.25)
+    # panel 3: room modes of a 5 x 4 x 3 m room
+    a = ax[2]
+    c, L = 343.0, (5.0, 4.0, 3.0)
+    cols = {1: RED, 2: GREEN, 3: BLUE}
+    seen = set()
+    for nx in range(5):
+        for ny in range(5):
+            for nz in range(4):
+                if nx + ny + nz == 0:
+                    continue
+                fr = c / 2 * np.sqrt((nx / L[0])**2 + (ny / L[1])**2 + (nz / L[2])**2)
+                if fr > 120:
+                    continue
+                kind = (nx > 0) + (ny > 0) + (nz > 0)
+                lab = {1: 'axial', 2: 'tangential', 3: 'oblique'}[kind] if kind not in seen else None
+                seen.add(kind)
+                a.vlines(fr, 0, 4 - kind, color=cols[kind], lw=2, label=lab)
+    a.annotate('(1,0,0): 34.3 Hz', (34.3, 3), xytext=(5, 3.4), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlim(0, 125); a.set_ylim(0, 3.8); a.set_yticks([])
+    a.set_xlabel('mode frequency (Hz)')
+    a.set_title('Room modes, 5 x 4 x 3 m, below 120 Hz (21 modes)')
+    a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L5303-1-architectural-acoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
