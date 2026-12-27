@@ -59979,6 +59979,33 @@ def _l1120():
     plt.tight_layout()
     save('L1120-1-goldstone')
 
+@fig('L5413-1-current-algebra')
+def _l5413():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for i, (w, chi, ce, ex, ee, n) in enumerate([(0.160, 0.220, 0.005, 0.221, 0.006, 'isospin 0'), (-0.0456, -0.0444, 0.001, -0.0429, 0.0052, 'isospin 2')]):
+        a.plot(i-0.2, w, 's', color=BLUE, ms=9, label='current algebra (Weinberg 1966)' if i == 0 else None)
+        a.errorbar(i, chi, yerr=ce, fmt='D', color=GREEN, capsize=4, label='chiral perturbation theory' if i == 0 else None)
+        a.errorbar(i+0.2, ex, yerr=ee, fmt='o', color=RED, capsize=4, label='measured (NA48/2)' if i == 0 else None)
+    a.axhline(0, color=GREY, lw=0.8); a.set_xticks([0, 1]); a.set_xticklabels(['isospin 0', 'isospin 2']); a.set_xlim(-0.6, 1.6)
+    a.set_ylim(-0.08, 0.32); a.set_ylabel('s-wave scattering length  x  pion mass'); a.legend(fontsize=9); a.set_title('Pion-pion scattering')
+    a = ax[1]
+    for r in np.arange(-4.5, 5, 1):
+        a.plot([0.2, 0.8], [r, r], color=INK, lw=1.4)
+        a.plot(0.5, r, 'o', ms=10, mfc=BLUE if r < 0 else 'white', mec=BLUE)
+        a.text(0.05, r, '%.1f' % r, ha='right', va='center', fontsize=8)
+    for r, x in [(-0.5, 0.95), (-1.5, 1.25)]:
+        a.annotate('', (x, r+2), xytext=(x, r), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2)); a.plot([0.8, x], [r, r], color=RED, lw=0.8, ls=':'); a.plot([0.8, x], [r+2, r+2], color=RED, lw=0.8, ls=':')
+    a.axhline(0, color=GREY, ls='--', lw=1); a.text(1.5, 0.1, 'top of the Dirac sea', fontsize=9)
+    a.text(1.5, -2.6, 'raising by m = 2:\nexactly 2 allowed moves,\nso [J2, J-2] = 2', fontsize=10, color=RED)
+    a.set_xlim(-0.35, 2.8); a.set_ylim(-5, 5); a.set_xticks([]); a.set_ylabel('mode r (energy)'); a.set_title('Origin of the Schwinger term')
+    a = ax[2]; k = np.arange(1, 13)
+    for N, col in [(2, BLUE), (3, RED), (4, GREEN)]:
+        a.plot(k, k*(N*N-1)/(k+N), 'o-', color=col, label='SU(%d), dimension %d' % (N, N*N-1)); a.axhline(N*N-1, color=col, ls=':', lw=1)
+    a.set_xlabel('level k'); a.set_ylabel('central charge c'); a.set_ylim(0, 19); a.legend(fontsize=9, loc='upper left'); a.set_title('Sugawara construction')
+    plt.tight_layout()
+    save('L5413-1-current-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

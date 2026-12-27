@@ -5369,3 +5369,8 @@ Status: proposed, not yet edited.
 ## 1279. Goldstone boson
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1280. Current algebra
+- The external link to the Treiman-Jackiw-Gross lecture notes points to an unofficial book-download site (bookzz.org); it should be replaced by a publisher or library link.
+- The statement that current algebra is "an infinite dimensional extension of the Jordan map" has no explanation or citation in the article (the Jordan map is the finite bilinear construction M -> a_i^dagger M_ij a_j).
+- Status: proposed, not yet edited.
