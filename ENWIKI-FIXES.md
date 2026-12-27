@@ -6129,3 +6129,7 @@ Status: proposed, not yet edited.
 - The thin-film section speaks of "unoriented molecules" in polycrystalline silicon films; silicon films are not molecular, crystallites or grains are meant.
 - The reference to Pohl et al. (2002, Rev. Mod. Phys.) carries the DOI and bibcode of Anderson, Halperin and Varma (1972).
 - Status: proposed, not yet edited.
+
+## 1457. Color temperature
+- No errors found.
+- Status: proposed, not yet edited.

@@ -64962,6 +64962,47 @@ def _h3018():
     plt.tight_layout()
     save('H3018-1-amorphous-solid')
 
+@fig('L4435-1-color-temperature')
+def _l4435():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c2 = 1.438777e7
+    lam = np.linspace(380, 760, 400)
+    pl = lambda l, T: l**-5.0 / np.expm1(c2 / (l * T))
+    a = ax[0]
+    for T, c in [(2700, '#e8590c'), (4000, '#f2b705'), (6500, '#8a8a8a'), (12000, '#1c7ed6')]:
+        a.plot(lam, pl(lam, T) / pl(560, T), color=c, lw=2.2, label=f'{T} K')
+    a.set_ylim(0, 3); a.set_xlabel('wavelength (nm)'); a.set_ylabel('radiation relative to 560 nm')
+    a.set_title('Hotter black body: more blue, less red'); a.legend(fontsize=9, loc='upper center')
+    b = ax[1]
+    g = lambda x, m, s1, s2: np.exp(-0.5 * ((x - m) * np.where(x < m, s1, s2))**2)
+    L = np.linspace(360, 830, 941)
+    X = 1.056 * g(L, 599.8, 0.0264, 0.0323) + 0.362 * g(L, 442.0, 0.0624, 0.0374) - 0.065 * g(L, 501.1, 0.0490, 0.0382)
+    Y = 0.821 * g(L, 568.8, 0.0213, 0.0247) + 0.286 * g(L, 530.9, 0.0613, 0.0322)
+    Z = 1.217 * g(L, 437.0, 0.0845, 0.0278) + 0.681 * g(L, 459.0, 0.0385, 0.0725)
+    s = X + Y + Z; ok = (L > 425) & (L <= L[500 + np.argmax((X / s)[500:])])
+    b.plot((X / s)[ok], (Y / s)[ok], color='#bbbbbb'); b.plot([(X / s)[ok][0], (X / s)[ok][-1]], [(Y / s)[ok][0], (Y / s)[ok][-1]], color='#bbbbbb')
+    def xy(T):
+        p = pl(L, T); q = np.array([(p * X).sum(), (p * Y).sum(), (p * Z).sum()]); return q[0] / q.sum(), q[1] / q.sum()
+    P = np.array([xy(T) for T in np.geomspace(1000, 1e6, 200)])
+    b.plot(P[:, 0], P[:, 1], color='k', lw=2)
+    for T, dx, dy in [(1500, 0.03, -0.02), (2856, 0.0, 0.025), (4000, 0.01, -0.055), (6500, -0.10, 0.03), (10000, -0.12, 0.01)]:
+        x, y = xy(T); b.plot([x], [y], 'o', color=RED, ms=5); b.text(x + dx, y + dy, f'{T} K', fontsize=9)
+    x, y = xy(1e6); b.plot([x], [y], 's', color=BLUE); b.text(x - 0.02, y - 0.045, 'infinite temperature', fontsize=9, color=BLUE)
+    b.set_xlabel('x'); b.set_ylabel('y'); b.set_xlim(0, 0.8); b.set_ylim(0, 0.9); b.set_aspect('equal')
+    b.set_title('Path of the black body in the colour diagram')
+    c = ax[2]
+    T = np.linspace(1500, 12000, 300)
+    c.plot(T, 1e6 / T, color=BLUE, lw=2)
+    for t0, n in [(1850, 'candle'), (3200, 'studio lamp'), (5500, 'daylight film'), (10000, 'blue sky')]:
+        c.plot([t0], [1e6 / t0], 'o', color=RED); c.text(t0 + 180, 1e6 / t0 + 10, n, fontsize=9)
+    c.annotate('', (5500, 1e6 / 5500), (3200, 1e6 / 5500), arrowprops=dict(arrowstyle='<-', color='gray'))
+    c.annotate('', (3200, 1e6 / 5500), (3200, 1e6 / 3200), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    c.text(1650, 215, '131\nmired', fontsize=10, color=GREEN)
+    c.set_xlabel('colour temperature (K)'); c.set_ylabel('mired = 1,000,000 / T'); c.set_ylim(50, 620)
+    c.set_title('Equal steps in mired look equal')
+    plt.tight_layout()
+    save('L4435-1-color-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
