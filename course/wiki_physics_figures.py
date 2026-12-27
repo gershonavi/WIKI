@@ -53500,6 +53500,62 @@ def _l3106():
     plt.tight_layout()
     save('L3106-1-acoustic-attenuation')
 
+@fig('L5105-1-rutherford-scattering')
+def _l5105():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = 1.0
+    for bb, col in [(4, GREY), (2, GREY), (1, BLUE), (0.5, GREEN), (0.25, RED), (0.1, RED)]:
+        th = 2*np.arctan(d/(2*bb))
+        e = 1/np.sin(th/2)
+        p = bb**2*2/d
+        phi0 = np.arccos(-1/e)
+        ph = np.linspace(-phi0+0.02, phi0-0.02, 400)
+        r = p/(1+e*np.cos(ph))
+        ok = r < 12
+        # repulsive branch: r = p/(e cos(ph) - 1) with focus at nucleus
+        ph2 = np.linspace(-np.arccos(1/e)+0.01, np.arccos(1/e)-0.01, 400)
+        r2 = p/(e*np.cos(ph2)-1)
+        rot = (np.pi - th)/2
+        x = r2*np.cos(ph2); y = r2*np.sin(ph2)
+        X = -(x*np.cos(np.pi/2+0) ) 
+        ang = ph2 + np.pi/2 + th/2
+        Xp = r2*np.cos(ph2 - np.pi/2 - 0)  
+        # orient: symmetry axis pointing along direction at angle (pi+th)/2... use rotation so incoming from left at height b
+        alpha = np.pi/2 + th/2
+        xs = r2*np.cos(ph2 + alpha); ys = r2*np.sin(ph2 + alpha)
+        m = (np.abs(xs) < 8) & (np.abs(ys) < 6)
+        a.plot(xs[m], ys[m], color=col, lw=1.5)
+        a.text(-7.8, bb+0.1, 'b = %.2g d' % bb, fontsize=8, color=col)
+    a.plot(0, 0, 'o', color='k', ms=8)
+    a.set_xlim(-8, 8); a.set_ylim(-1, 6); a.set_aspect('equal')
+    a.set_xlabel('x / d'); a.set_ylabel('y / d'); a.set_title('Hyperbolic orbits, tan(theta/2) = d / 2b')
+    a = ax[1]
+    thd = np.logspace(np.log10(0.3), np.log10(180), 500)
+    th = np.radians(thd)
+    ru = 1/16/np.sin(th/2)**4
+    a.loglog(thd, ru, color=BLUE, lw=2, label='Rutherford: (d/4)^2 / sin^4(theta/2)')
+    g = np.exp(-(thd/0.8)**2)
+    g = g*ru[np.argmin(abs(thd-1.0))]/np.exp(-(1/0.8)**2)
+    m = g > 1e-6
+    a.loglog(thd[m], g[m], color=RED, ls='--', lw=2, label='many small deflections, rms 0.8 deg')
+    a.axvline(90, color=GREY, ls=':')
+    a.set_ylim(1e-2, 1e12)
+    a.set_xlabel('scattering angle (degrees)'); a.set_ylabel('d sigma / d Omega  (units of d^2)')
+    a.set_title('Single hard collision vs Thomson-like diffusion'); a.legend(fontsize=8)
+    a = ax[2]
+    M = np.linspace(10, 210, 300)
+    m = 4.0026; t = np.radians(170)
+    K = ((np.sqrt(M**2 - m**2*np.sin(t)**2) + m*np.cos(t))/(m+M))**2
+    a.plot(M, 2*K, color=GREEN, lw=2)
+    for MM, nm in [(28.0855, 'Si'), (196.97, 'Au')]:
+        KK = ((np.sqrt(MM**2 - m**2*np.sin(t)**2) + m*np.cos(t))/(m+MM))**2
+        a.plot(MM, 2*KK, 'o', color=RED); a.text(MM+4, 2*KK-0.07, '%s: %.3f MeV' % (nm, 2*KK), fontsize=9)
+    a.set_xlabel('target mass (u)'); a.set_ylabel('backscattered energy (MeV)')
+    a.set_title('RBS: 2 MeV He at 170 degrees')
+    plt.tight_layout()
+    save('L5105-1-rutherford-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
