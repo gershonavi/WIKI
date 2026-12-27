@@ -134,7 +134,7 @@
 
 **[שיעור 16: חיפוש מול הכרעה, משפט לדנר, ומה תהיה המשמעות](course/C16-%D7%9E%D7%94-%D7%94%D7%9E%D7%A9%D7%9E%D7%A2%D7%95%D7%AA.md)**
 
-ערכים: [NP-שלמות](https://he.wikipedia.org/wiki/NP-%D7%A9%D7%9C%D7%9E%D7%95%D7%AA) ↗ · [תורת הסיבוכיות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA) ↗
+ערכים: [בעיית P=NP](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_P%3DNP) ↗ · [NP-שלמות](https://he.wikipedia.org/wiki/NP-%D7%A9%D7%9C%D7%9E%D7%95%D7%AA) ↗
 
 ## חלק ד – המפה הרחבה: מקום, אקראיות, ספירה ומעגלים
 
@@ -142,17 +142,17 @@
 
 **[שיעור 17: מקום: PSPACE, משפט סביץ' ו-NL](course/C17-%D7%9E%D7%A7%D7%95%D7%9D.md)**
 
-ערכים: [סיבוכיות מקום](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA_%D7%9E%D7%A7%D7%95%D7%9D) ↗ · [PSPACE](https://he.wikipedia.org/wiki/PSPACE) ↗
+ערכים: [סיבוכיות מקום](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA_%D7%9E%D7%A7%D7%95%D7%9D) ↗ · [TQBF](https://he.wikipedia.org/wiki/TQBF) ↗ · [NL (סיבוכיות)](https://he.wikipedia.org/wiki/NL_%28%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%29) ↗
 
 ### יחידה 18: משפטי ההיררכיה וההיררכיה הפולינומית
 
-שיעור 18: משפטי ההיררכיה וההיררכיה הפולינומית (בכתיבה)
+**[שיעור 18: משפטי ההיררכיה וההיררכיה הפולינומית](course/C18-%D7%94%D7%99%D7%A8%D7%A8%D7%9B%D7%99%D7%95%D7%AA.md)**
 
-ערכים: [תורת הסיבוכיות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA) ↗
+ערכים: [ההיררכיה הפולינומית](https://he.wikipedia.org/wiki/%D7%94%D7%94%D7%99%D7%A8%D7%A8%D7%9B%D7%99%D7%94_%D7%94%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%AA) ↗ · [מחלקת סיבוכיות](https://he.wikipedia.org/wiki/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA_%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA) ↗
 
 ### רקע ר5: פולינומים ושדות סופיים
 
-שיעור ר5: פולינומים ושדות סופיים (בכתיבה)
+**[שיעור ר5: פולינומים ושדות סופיים](course/CR05-%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%9D-%D7%95%D7%A9%D7%93%D7%95%D7%AA-%D7%A1%D7%95%D7%A4%D7%99%D7%99%D7%9D.md)**
 
 ערכים: [פולינום](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%95%D7%9D) ↗ · [שדה סופי](https://he.wikipedia.org/wiki/%D7%A9%D7%93%D7%94_%D7%A1%D7%95%D7%A4%D7%99) ↗
 
@@ -312,7 +312,7 @@
 
 שיעור 40: איפה עומדים היום: טענה אחר טענה (בכתיבה)
 
-ערכים: [תורת הסיבוכיות](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA) ↗
+ערכים: [בעיית P=NP](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_P%3DNP) ↗
 
 ---
 <sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>

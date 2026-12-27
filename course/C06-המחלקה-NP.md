@@ -223,7 +223,7 @@ $`\mathrm P`$. יש $`2^{O(\log n)}=n^{O(1)}`$ עדים אפשריים, ואפש
 
 **השיעור הקודם:** [יחידה 5: SAT: צורת CNF והמרת צייטין](C05-SAT-%D7%95-CNF.md) · **השיעור הבא:** [יחידה 7: UNSAT: כשאין עד. המחלקה coNP ומערכות הוכחה](C07-UNSAT-%D7%95-coNP.md)
 
-**להעמקה:** [NP (מחלקת סיבוכיות)](https://he.wikipedia.org/wiki/NP_%28%D7%9E%D7%97%D7%9C%D7%A7%D7%AA_%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%29) · [מעגל המילטוני](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%92%D7%9C_%D7%94%D7%9E%D7%99%D7%9C%D7%98%D7%95%D7%A0%D7%99) · [אלגוריתם מילר-רבין](https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9D_%D7%9E%D7%99%D7%9C%D7%A8-%D7%A8%D7%91%D7%99%D7%9F) · [NP-שלמות](https://he.wikipedia.org/wiki/NP-%D7%A9%D7%9C%D7%9E%D7%95%D7%AA) · [סטיבן קוק](https://he.wikipedia.org/wiki/%D7%A1%D7%98%D7%99%D7%91%D7%9F_%D7%A7%D7%95%D7%A7)
+**להעמקה:** [בעיית P=NP](https://he.wikipedia.org/wiki/%D7%91%D7%A2%D7%99%D7%99%D7%AA_P%3DNP) · [NP (מחלקת סיבוכיות)](https://he.wikipedia.org/wiki/NP_%28%D7%9E%D7%97%D7%9C%D7%A7%D7%AA_%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%29) · [מעגל המילטוני](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%92%D7%9C_%D7%94%D7%9E%D7%99%D7%9C%D7%98%D7%95%D7%A0%D7%99) · [אלגוריתם מילר-רבין](https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9D_%D7%9E%D7%99%D7%9C%D7%A8-%D7%A8%D7%91%D7%99%D7%9F) · [NP-שלמות](https://he.wikipedia.org/wiki/NP-%D7%A9%D7%9C%D7%9E%D7%95%D7%AA) · [סטיבן קוק](https://he.wikipedia.org/wiki/%D7%A1%D7%98%D7%99%D7%91%D7%9F_%D7%A7%D7%95%D7%A7)
 
 ---
 <sub>חלק מ[הקורס P מול NP](../COMPLEXITY.md). התוכן מופץ ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>
