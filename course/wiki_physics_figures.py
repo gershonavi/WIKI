@@ -55486,6 +55486,72 @@ def _l4300():
     plt.tight_layout()
     save('L4300-1-matrix-exponential')
 
+@fig('L3301-1-crystal-defects')
+def _l3301():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    kB = 8.617333e-5
+    T = np.linspace(250, 1400, 400)
+    for E, col in [(0.67, GREEN), (1.0, BLUE), (1.28, RED)]:
+        a.semilogy(T, np.exp(-E / (kB * T)), color=col, lw=2, label='E_v = %.2f eV' % E)
+    a.plot([1000], [np.exp(-1.0 / (kB * 1000))], 'ko', ms=6)
+    a.annotate('1 eV, 1000 K:\n9.1e-6', xy=(1000, np.exp(-1.0 / (kB * 1000))), xytext=(620, 3e-4), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    a.set_xlabel('temperature (K)'); a.set_ylabel('equilibrium vacancy fraction n/N')
+    a.set_ylim(1e-22, 1e-2); a.legend(fontsize=8, loc='lower right')
+    a.set_title('Vacancy fraction exp(-E_v / kT)')
+    b = ax[1]
+    xs, ys = np.meshgrid(np.arange(9), np.arange(7))
+    xs = xs.ravel().astype(float); ys = ys.ravel().astype(float)
+    keep = np.ones(len(xs), bool)
+    def idx(x, y):
+        return int(y * 9 + x)
+    keep[idx(1, 5)] = False           # vacancy
+    keep[idx(6, 1)] = False           # Frenkel vacancy
+    b.scatter(xs[keep], ys[keep], s=170, color='#9ab', ec='k', zorder=2)
+    b.scatter([1], [5], s=170, facecolors='none', edgecolors='k', linestyles='--', zorder=2)
+    b.text(1, 6.45, 'vacancy', ha='center', fontsize=8)
+    b.scatter([4.5], [4.5], s=70, color=RED, ec='k', zorder=3)
+    b.text(4.5, 6.45, 'interstitial', ha='center', fontsize=8, color=RED)
+    b.annotate('', xy=(4.5, 4.62), xytext=(4.5, 6.3), arrowprops=dict(arrowstyle='->', color=RED))
+    b.scatter([7], [4], s=260, color=GREEN, ec='k', zorder=3)
+    b.text(7, 6.45, 'substitutional', ha='center', fontsize=8, color=GREEN)
+    b.annotate('', xy=(7, 4.3), xytext=(7, 6.3), arrowprops=dict(arrowstyle='->', color=GREEN))
+    b.scatter([6], [1], s=170, facecolors='none', edgecolors='k', linestyles='--', zorder=2)
+    b.scatter([5.5], [1.5], s=110, color=BLUE, ec='k', zorder=3)
+    b.annotate('', xy=(5.6, 1.4), xytext=(5.95, 1.05), arrowprops=dict(arrowstyle='->', color=BLUE))
+    b.text(5.8, -0.85, 'Frenkel pair', ha='center', fontsize=8, color=BLUE)
+    b.scatter([2], [1], s=170, color='#e8b04a', ec='k', zorder=3)
+    b.scatter([3], [1], s=170, color='#9ab', ec='k', zorder=3)
+    b.text(2.2, -0.85, 'antisite (ordered AB)', ha='center', fontsize=8, color='#b07800')
+    b.set_xlim(-0.8, 8.8); b.set_ylim(-1.3, 6.9); b.set_aspect('equal'); b.axis('off')
+    b.set_title('Point defects in a 2D lattice')
+    c = ax[2]
+    nu = 0.3; bb = 1.0
+    X, Y = np.meshgrid(np.arange(-6, 7), np.arange(-5, 6) + 0.5)
+    X = X.ravel().astype(float); Y = Y.ravel().astype(float)
+    th = np.arctan2(Y, X); r2 = X**2 + Y**2
+    ux = bb / (2 * np.pi) * (th + X * Y / (2 * (1 - nu) * r2))
+    uy = -bb / (2 * np.pi) * ((1 - 2 * nu) / (4 * (1 - nu)) * np.log(r2) + (X**2 - Y**2) / (4 * (1 - nu) * r2))
+    c.scatter(X + ux, Y + uy, s=40, color='#9ab', ec='k', zorder=2)
+    c.plot([0], [0], marker='$\\perp$', ms=18, color=RED)
+    path = np.array([[-3, 0.001], [-3, 3.5], [3, 3.5], [3, -2.5], [-3, -2.5], [-3, -0.001]], float)
+    P = []
+    for (x0, y0), (x1, y1) in zip(path[:-1], path[1:]):
+        for t in np.linspace(0, 1, 30):
+            P.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
+    P = np.array(P); th2 = np.arctan2(P[:, 1], P[:, 0]); rr = (P**2).sum(1)
+    px = P[:, 0] + bb / (2 * np.pi) * (th2 + P[:, 0] * P[:, 1] / (2 * (1 - nu) * rr))
+    py = P[:, 1] - bb / (2 * np.pi) * ((1 - 2 * nu) / (4 * (1 - nu)) * np.log(rr) + (P[:, 0]**2 - P[:, 1]**2) / (4 * (1 - nu) * rr))
+    c.plot(px, py, color=BLUE, lw=1.6)
+    c.annotate('', xy=(px[0], py[0]), xytext=(px[-1], py[-1]), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5, shrinkA=0, shrinkB=0))
+    c.text(-7.0, 1.9, 'closure\nfailure = b', fontsize=9, color=RED)
+    c.text(-1.2, 4.55, 'Burgers circuit', fontsize=9, color=BLUE)
+    c.set_xlim(-7, 7); c.set_ylim(-5.6, 5.6); c.set_aspect('equal'); c.axis('off')
+    c.set_title('Edge dislocation and Burgers circuit')
+    plt.tight_layout()
+    save('L3301-1-crystal-defects')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

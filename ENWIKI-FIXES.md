@@ -4925,3 +4925,8 @@ Status: proposed, not yet edited.
 ## 1187. Matrix exponential
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1188. Crystallographic defect
+- In the "Point defects" section the text says "These dislocations permit ionic transport through crystals"; the subject is point defects (vacancies and interstitials), not dislocations, which the article introduces later as line defects.
+- The article names Kröger–Vink notation as the usual way to specify point defects but gives neither the notation nor an example.
+- Status: proposed, not yet edited.
