@@ -62865,6 +62865,43 @@ def _h2011():
     plt.tight_layout()
     save('H2011-1-exciton')
 
+@fig('L3442-1-chern-number')
+def _l3442():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    sx = np.array([[0, 1], [1, 0]]); sy = np.array([[0, -1j], [1j, 0]]); sz = np.diag([1.0, -1.0])
+
+    def flux(m, N):
+        k = -np.pi + np.arange(N) * 2 * np.pi / N; U = np.zeros((N, N, 2), complex)
+        for i, p in enumerate(k):
+            for j, q in enumerate(k):
+                U[i, j] = np.linalg.eigh(np.sin(p) * sx + np.sin(q) * sy + (m + np.cos(p) + np.cos(q)) * sz)[1][:, 0]
+        l = lambda x, y: np.sum(x.conj() * y, axis=-1); A = np.roll(U, -1, 0); B = np.roll(U, -1, 1); D = np.roll(A, -1, 1)
+        return np.angle(l(U, A) * l(A, D) * l(D, B) * l(B, U))
+    a = ax[0]
+    N = 80; F = flux(1.0, N) / (2 * np.pi / N) ** 2; M = np.abs(F).max()
+    im = a.imshow(F.T, origin='lower', extent=(-np.pi, np.pi, -np.pi, np.pi), cmap='RdBu_r', vmin=-M, vmax=M); plt.colorbar(im, ax=a, fraction=0.046)
+    a.set_xlabel('kx'); a.set_ylabel('ky'); a.set_title('Berry curvature, m = 1: total / 2pi = 1')
+    b = ax[1]
+    m = np.linspace(-3, 3, 122); C = [round(flux(x, 14).sum() / (2 * np.pi)) for x in m]
+    b.plot(m, C, 'o', color=BLUE, ms=3.5, label='Chern number (14 x 14 grid)')
+    gap = [min(abs(x + 2), abs(x), abs(x - 2)) for x in m]; b.fill_between(m, 0, gap, color='0.6', alpha=0.35, label='gap / 2')
+    b.set_xlabel('m'); b.set_ylim(-1.3, 1.6); b.set_title('It jumps only where the gap closes'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    q = 3; E = []
+    for kx in np.linspace(0, 2 * np.pi / q, 25):
+        for ky in np.linspace(0, 2 * np.pi, 25):
+            H = np.diag([2 * np.cos(ky + 2 * np.pi * j / q) for j in range(q)]).astype(complex)
+            for j in range(q): H[j, (j + 1) % q] += np.exp(1j * kx); H[(j + 1) % q, j] += np.exp(-1j * kx)
+            E.append(np.linalg.eigvalsh(H))
+    E = np.array(E)
+    for j, (cc, col) in enumerate([(1, BLUE), (-2, RED), (1, BLUE)]):
+        lo, hi = E[:, j].min(), E[:, j].max(); c.fill_between([0, 1], lo, hi, color=col, alpha=0.5); c.text(0.5, (lo + hi) / 2, 'band C = %+d' % cc, ha='center', va='center', fontsize=10)
+    for j, t in [(0, 1), (1, -1)]:
+        c.text(0.5, (E[:, j].max() + E[:, j + 1].min()) / 2, 'gap: t = %+d' % t, ha='center', va='center', fontsize=9, color='0.3')
+    c.set_xticks([]); c.set_ylabel('energy / hopping'); c.set_title('Hofstadter bands, flux 1/3')
+    plt.tight_layout()
+    save('L3442-1-chern-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
