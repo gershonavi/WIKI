@@ -59365,6 +59365,61 @@ def _l5407():
     plt.tight_layout()
     save('L5407-1-internal-conversion')
 
+@fig('L4416-1-magnetic-domain')
+def _l4416():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = 2.1e-11
+    K = 4.8e4
+    D0 = np.sqrt(A / K) * 1e9
+    a = ax[0]
+    x = np.linspace(-120, 120, 600)
+    th = 2 * np.arctan(np.exp(x / D0))
+    a.plot(x, np.degrees(th), color=BLUE, label='rotation angle (deg)')
+    a.set_ylabel('magnetization angle (degrees)', color=BLUE)
+    a.set_xlabel('position across the wall (nm)')
+    w = np.pi * D0
+    a.axvspan(-w / 2, w / 2, color='gray', alpha=0.15)
+    a.text(-115, 120, 'grey band: wall width\npi sqrt(A/K) = 66 nm', ha='left', fontsize=8)
+    a2 = a.twinx()
+    a2.plot(x, 2 * K * np.sin(th) ** 2 / 1e3, color=RED, ls='--', label='energy density')
+    a2.set_ylabel('energy density (kJ/m^3)', color=RED)
+    a.set_title('Bloch wall in iron (A = 2.1e-11 J/m, K = 4.8e4 J/m^3)')
+    b = ax[1]
+    N = np.linspace(40, 900, 400)
+    k = 1.1e-4
+    b.plot(N, np.pi ** 2 / N, color=GREEN, label='exchange, pi^2 / N')
+    b.plot(N, k * N, color=RED, label='anisotropy, kappa N')
+    b.plot(N, np.pi ** 2 / N + k * N, color=BLUE, lw=2, label='total')
+    for n in [100, 200, 300, 400, 600]:
+        b.plot(n, np.pi ** 2 / n + k * n, 'o', color=BLUE, ms=4)
+    b.axvline(np.pi / np.sqrt(k), color='gray', ls=':')
+    b.text(310, 0.15, 'optimum N = 300', fontsize=9)
+    b.set_ylim(0, 0.2)
+    b.set_xlabel('number of atomic planes in the wall, N')
+    b.set_ylabel('wall energy (units of J S^2 / a^2)')
+    b.set_title('Kittel estimate: exchange vs anisotropy')
+    b.legend(fontsize=8)
+    d = ax[2]
+    mu0 = 1.25663706e-6
+    Ms = 1.71e6
+    sig = 4e-3
+    L = 1e-3
+    Dd = np.logspace(-7, -4.5, 300)
+    ems = 0.136 * mu0 * Ms ** 2 * Dd
+    ew = sig * L / Dd
+    d.loglog(Dd * 1e6, ems, color=GREEN, label='magnetostatic, ~ D')
+    d.loglog(Dd * 1e6, ew, color=RED, label='walls, ~ L / D')
+    d.loglog(Dd * 1e6, ems + ew, color=BLUE, lw=2, label='total')
+    Dopt = np.sqrt(sig * L / (0.136 * mu0 * Ms ** 2))
+    d.axvline(Dopt * 1e6, color='gray', ls=':')
+    d.text(Dopt * 1e6 * 1.2, 30, 'D = 2.8 um', fontsize=9)
+    d.set_xlabel('domain width D (um)')
+    d.set_ylabel('energy per unit surface (J/m^2)')
+    d.set_title('Stripe domains in a 1 mm iron slab')
+    d.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4416-1-magnetic-domain')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

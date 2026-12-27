@@ -5295,3 +5295,11 @@ Status: proposed, not yet edited.
 ## 1263. Internal conversion
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1264. Magnetic domain
+- The Zeeman energy is described as being "added to or subtracted from the magnetostatic energy"; it is a separate term (the interaction with an external field) in the Landau–Lifshitz energy.
+- The text repeatedly calls the elementary magnetic dipoles "molecules"; in ferromagnetic metals they are atomic moments (electron spins), not molecules.
+- Under magnetostriction the text says the dipoles change shape; it is the crystal lattice that deforms.
+- Closure domains are said to reduce the magnetostatic energy "to zero"; this holds only in the idealised picture, and the magnetoelastic cost of the closure domains is not mentioned there.
+- The number of atomic moments per domain ("typically 10^12–10^18") is tagged citation needed.
+- Status: proposed, not yet edited.
