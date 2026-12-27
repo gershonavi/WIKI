@@ -53342,6 +53342,53 @@ def _l5103():
     plt.tight_layout()
     save('L5103-1-chemical-vapor-deposition')
 
+@fig('L3105-1-path-integral')
+def _l3105():
+    rng = np.random.default_rng(3)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = 40
+    t = np.linspace(0, 1, N + 1)
+    xa, xb = 0.0, 1.0
+    xcl = xa + (xb - xa) * t
+    for k in range(25):
+        w = np.cumsum(rng.normal(0, 0.12, N + 1)); w -= w[0]
+        bridge = w - t * w[-1]
+        ax[0].plot(t, xcl + bridge, color='gray', lw=0.6, alpha=0.7)
+    ax[0].plot(t, xcl, color=RED, lw=2.5, label='classical path (stationary action)')
+    ax[0].plot([0, 1], [xa, xb], 'ko')
+    ax[0].set_xlabel('time t / T'); ax[0].set_ylabel('position x')
+    ax[0].set_title('Sum over all paths from (x_a, 0) to (x_b, T)')
+    ax[0].legend(fontsize=8, loc='upper left')
+
+    x1 = np.linspace(-1.5, 2.5, 3000)
+    for hb, col, lab in ((0.5, BLUE, 'S/hbar small (hbar = 0.5)'), (0.05, GREEN, 'S/hbar large (hbar = 0.05)')):
+        S = (x1 - xa)**2 + (xb - x1)**2
+        ax[1].plot(x1, np.cos(S / hb) + (1.5 if hb == 0.5 else -1.5), color=col, lw=1, label=lab)
+    ax[1].axvline(0.5, color=RED, ls='--', lw=1)
+    ax[1].text(0.55, 2.8, 'classical midpoint', color=RED, fontsize=8)
+    ax[1].set_xlabel('position of the path at t = T/2'); ax[1].set_yticks([])
+    ax[1].set_ylabel('Re exp(iS/hbar), offset')
+    ax[1].set_title('Stationary phase: only paths near the classical one survive')
+    ax[1].legend(fontsize=8, loc='lower left'); ax[1].set_ylim(-3.2, 3.4)
+
+    x = np.linspace(-6, 6, 401); dx = x[1] - x[0]
+    V = 0.5 * x**2
+    eps_list = np.array([1.5, 1.2, 1.0, 0.8, 0.6, 0.4, 0.3, 0.2, 0.1, 0.05])
+    E0 = []
+    for eps in eps_list:
+        K = np.sqrt(1 / (2 * np.pi * eps)) * np.exp(-(x[:, None] - x[None, :])**2 / (2 * eps)
+                                                    - eps * (V[:, None] + V[None, :]) / 2) * dx
+        lam = np.linalg.eigvalsh(K)[-1]
+        E0.append(-np.log(lam) / eps)
+    E0 = np.array(E0)
+    ax[2].plot(eps_list, E0, 'o-', color=BLUE, label='lattice path integral, -ln(lambda_max)/eps')
+    ax[2].axhline(0.5, color=RED, ls='--', label='exact E_0 = hbar omega / 2')
+    ax[2].set_xlabel('time step eps (units of 1/omega)'); ax[2].set_ylabel('ground-state energy (units of hbar omega)')
+    ax[2].set_title('Euclidean time slicing, harmonic oscillator')
+    ax[2].legend(fontsize=8, loc='lower left'); ax[2].grid(alpha=0.3); ax[2].set_xlim(0, 1.6)
+    plt.tight_layout()
+    save('L3105-1-path-integral')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
