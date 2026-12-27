@@ -62327,6 +62327,37 @@ def _h1004():
     plt.tight_layout()
     save('H1004-1-superposition')
 
+@fig('L2313-1-chapman')
+def _l2313():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    ev = [(1888, 'born in Eccles'), (1917, 'transport theory, thermal diffusion'), (1924, 'Imperial College'),
+          (1930, 'ozone layer mechanism'), (1940, 'Geomagnetism (with Bartels)'), (1946, 'Oxford'),
+          (1957, 'International Geophysical Year'), (1964, 'Copley Medal'), (1970, 'dies in Boulder')]
+    ax[0].plot([0, 0], [1885, 1973], color='gray', lw=2)
+    for y, s in ev:
+        ax[0].plot(0, y, 'o', color=RED if y in (1917, 1930) else BLUE, ms=7)
+        ax[0].text(0.08, y, '%d  %s' % (y, s), va='center', fontsize=10)
+    ax[0].set_xlim(-0.1, 1.2); ax[0].set_ylim(1973, 1885); ax[0].axis('off'); ax[0].set_title('Life and work')
+    r = np.linspace(5, 16, 300); mu0 = 4e-7 * np.pi
+    pm = 4 * (3.1e-5) ** 2 / (2 * mu0) / r ** 6 * 1e9
+    pw = 5e6 * 1.6726e-27 * 16e10 * 1e9
+    ax[1].semilogy(r, pm, color=BLUE, lw=2.5, label='compressed dipole field')
+    ax[1].axhline(pw, color=RED, lw=2, label='solar wind (5 protons/cm$^3$, 400 km/s)')
+    ax[1].axhline(10 * pw, color=RED, lw=1.5, ls='--', label='ten times stronger wind')
+    r0 = (2 * (3.1e-5) ** 2 / (mu0 * pw * 1e-9)) ** (1 / 6)
+    for f, s in [(1, '%.1f'), (10, '%.1f')]:
+        x = r0 / f ** (1 / 6); ax[1].plot(x, f * pw, 'ko', ms=6); ax[1].text(x + 0.2, f * pw * 1.25, s % x, fontsize=11)
+    ax[1].set_xlabel('distance from Earth (Earth radii)'); ax[1].set_ylabel('pressure (nPa)')
+    ax[1].set_title('Chapman-Ferraro balance'); ax[1].legend(fontsize=9)
+    n = np.arange(0, 11); P = np.array([[0.9, 0.1], [0.5, 0.5]])
+    d = [np.linalg.matrix_power(P, int(k))[0, 1] for k in n]; w = [np.linalg.matrix_power(P, int(k))[1, 1] for k in n]
+    ax[2].plot(n, w, 'o-', color=BLUE, lw=2, label='today wet'); ax[2].plot(n, d, 'o-', color=RED, lw=2, label='today dry')
+    ax[2].axhline(1 / 6, color='gray', ls=':'); ax[2].text(10, 0.185, 'long run: 1/6', ha='right', fontsize=10, color='gray')
+    ax[2].annotate('0.30', (2, 0.30), (2.4, 0.38), arrowprops=dict(arrowstyle='->')); ax[2].annotate('0.14', (2, 0.14), (2.4, 0.06), arrowprops=dict(arrowstyle='->'))
+    ax[2].set_xlabel('days ahead'); ax[2].set_ylabel('probability of rain'); ax[2].set_title('Chapman-Kolmogorov equation'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2313-1-chapman')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

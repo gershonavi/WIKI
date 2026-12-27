@@ -5697,3 +5697,7 @@ Status: proposed, not yet edited.
 ## 1353. Quantum superposition
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1354. Sydney Chapman (mathematician)
+- The succession table gives his tenure of the Beyer Chair in Manchester as 1924–1928, while the text says 1919–1924. The dates of 1924–1928 belong to his successor E. A. Milne; the table should read 1919–1924.
+- Status: proposed, not yet edited.
