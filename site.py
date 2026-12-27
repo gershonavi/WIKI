@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://gershonavi.github.io/WIKI/'
 REPO = 'https://github.com/gershonavi/WIKI'
 
-SITE_NAME = 'ויקי תורת המספרים בעברית'
+SITE_NAME = 'ויקי המדעים בעברית'
 
 MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>"""
