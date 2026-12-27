@@ -5485,3 +5485,7 @@ Status: proposed, not yet edited.
 ## 1305. Antiunitary operator
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1306. Dissipation
+- No errors found.
+- Status: proposed, not yet edited.

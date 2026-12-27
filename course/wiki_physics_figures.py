@@ -60819,6 +60819,33 @@ def _l3424():
     plt.tight_layout()
     save('L3424-1-antiunitary')
 
+@fig('L3429-1-dissipation')
+def _l3429():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    m, k, b = 1.0, 100.0, 1.0
+    t = np.linspace(0, 4, 4000); g = b / (2 * m); w = np.sqrt(k / m - g * g)
+    x = np.exp(-g * t) * (np.cos(w * t) + g / w * np.sin(w * t)); v = np.gradient(x, t)
+    E = 0.5 * m * v ** 2 + 0.5 * k * x ** 2
+    a.plot(t, E / E[1], color=BLUE, lw=2, label='total energy'); a.plot(t, np.exp(-b * t / m), color='k', lw=1, ls='--', label='exp(-b t / m)')
+    a.plot(t, 0.5 * m * v ** 2 / E[1], color=RED, lw=1, alpha=0.6, label='kinetic energy')
+    a.set_xlabel('time (s)'); a.set_ylabel('energy / initial energy'); a.set_title('Damped oscillator (b = 1 kg/s)'); a.legend(fontsize=9)
+    c = ax[1]
+    Tc = np.linspace(200, 600, 300); s = 1000 / Tc - 1000 / 600.0
+    c.plot(Tc, s, color=BLUE, lw=2, label='entropy produced (J/K)'); c.plot(300, 1.667, 'o', color='k'); c.text(310, 1.72, '300 K: 1.67 J/K,\nlost work 500 J', fontsize=9)
+    c.set_xlabel('temperature of the cold body (K)'); c.set_ylabel('entropy produced (J/K)'); c.set_title('1000 J leaving a 600 K body')
+    d = ax[2]
+    dx, C = 0.01, 0.5; X = np.arange(0, 2, dx); f0 = lambda y: np.exp(-(y - 0.4) ** 2 / (2 * 0.05 ** 2))
+    f = f0(X); h = f0(X)
+    for _ in range(200):
+        f = f - C * (f - np.roll(f, 1))
+        h = h - C / 2 * (np.roll(h, -1) - np.roll(h, 1)) + C * C / 2 * (np.roll(h, -1) - 2 * h + np.roll(h, 1))
+    d.plot(X, f0(X), color='0.75', lw=1.5, ls='--', label='start'); d.plot(X, f0(X - 1), color='0.5', lw=3, alpha=0.6, label='exact, t = 1')
+    d.plot(X, h, color=BLUE, lw=1.5, label='second order'); d.plot(X, f, color=RED, lw=2, label='first-order upwind')
+    d.set_xlabel('x'); d.set_ylabel('f'); d.set_title('Numerical dissipation'); d.legend(fontsize=8, loc='upper right'); d.set_ylim(-0.25, 1.3)
+    plt.tight_layout()
+    save('L3429-1-dissipation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
