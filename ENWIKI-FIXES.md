@@ -5746,3 +5746,7 @@ Status: proposed, not yet edited.
 ## 1365. Enthalpy
 - In the throttling example the constant-enthalpy path for nitrogen is described with a specific enthalpy of about 425 kJ/kg, while the accompanying table lists 430 kJ/kg for the same points; the values should be made consistent.
 - Status: proposed, not yet edited.
+
+## 1366. Magnetohydrodynamics
+- The article says that a metre-sized volume of seawater has a magnetic diffusion time "measured in milliseconds". With conductivity of about 5 S/m, mu0*sigma*L^2 is about 6 microseconds.
+- Status: proposed, not yet edited.

@@ -62666,6 +62666,38 @@ def _h2009():
     plt.tight_layout()
     save('H2009-1-enthalpy')
 
+@fig('H2010-1-magnetohydrodynamics')
+def _h2010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    y = np.linspace(-1, 1, 801)
+    for Ha, col in [(.01, '0.5'), (3, GREEN), (10, BLUE), (50, RED)]:
+        u = 1 - np.cosh(Ha * y) / np.cosh(Ha); a.plot(u / u.max(), y, color=col, lw=2, label='Ha = ' + ('0 (parabola)' if Ha < 1 else str(Ha)))
+    a.axhline(1, color='k', lw=4); a.axhline(-1, color='k', lw=4)
+    for x in (.15, .35, .55): a.annotate('', xy=(x, .55), xytext=(x, .25), arrowprops=dict(arrowstyle='->', color='0.6'))
+    a.text(.2, .1, 'magnetic field B', color='0.45', fontsize=9)
+    a.set_xlabel('velocity / maximum velocity'); a.set_ylabel('y / a'); a.legend(fontsize=9, loc='center left', bbox_to_anchor=(0, .22)); a.set_title('Hartmann flow between two plates')
+    b = ax[1]
+    z = np.linspace(0, 4 * np.pi, 500)
+    for x0 in (-1.6, 0, 1.6):
+        b.plot([0, 4 * np.pi], [x0, x0], color='0.8', lw=1, ls='--'); b.plot(z, x0 + .45 * np.sin(z), color=BLUE, lw=2)
+    for zz in np.arange(0, 4 * np.pi + .1, np.pi / 2):
+        s = np.sin(zz); b.plot(zz, .45 * s, 'o', color=RED, ms=6)
+        c0 = np.cos(zz)
+        if abs(c0) > .5: b.annotate('', xy=(zz, .45 * s - .55 * np.sign(c0)), xytext=(zz, .45 * s), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    b.annotate('', xy=(8.6, 2.6), xytext=(4, 2.6), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); b.text(4, 2.75, 'wave speed B / sqrt(mu0 rho)', color=GREEN, fontsize=10)
+    b.text(.1, -2.75, 'blue: field lines; red: fluid moving with the line', fontsize=9.5)
+    b.set_ylim(-3, 3.2); b.axis('off'); b.set_title('Alfven wave: a field line plucked like a string')
+    c = ax[2]
+    items = [('sea water in a pipe', 6.3e-6), ('liquid sodium experiment', 126), ("Earth's core", 1.45e3), ('solar corona', 1.3e11)]
+    for i, (s, v) in enumerate(items):
+        c.barh(i, np.log10(v), color=RED if v < 1 else BLUE, height=.5)
+        c.text(np.log10(v) + (.3 if v > 1 else -.3), i, f'{v:.0e}', va='center', ha='left' if v > 1 else 'right', fontsize=9)
+    c.axvline(0, color='k', lw=1); c.set_yticks(range(4)); c.set_yticklabels([s for s, _ in items], fontsize=9); c.set_xlim(-8, 14.5)
+    c.set_xlabel('log10 of the magnetic Reynolds number'); c.set_title('Does the fluid carry the field?')
+    plt.tight_layout()
+    save('H2010-1-magnetohydrodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
