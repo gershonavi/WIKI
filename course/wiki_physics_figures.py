@@ -63392,6 +63392,25 @@ def _h2016():
     plt.tight_layout()
     save('H2016-1-polylogarithm')
 
+@fig('L5427-1-semiclassical')
+def _l5427():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.logspace(-2, 1, 300); a.semilogx(x, x/np.expm1(x), color=BLUE, lw=2.4, label='Planck'); a.axhline(1, color=RED, ls='--', lw=1.8, label='classical (Rayleigh-Jeans)')
+    a.plot(5, 5/np.expm1(5), 'o', color=ORANGE); a.annotate('green light\nfrom the Sun', xy=(5, 0.034), xytext=(0.1, 0.42), fontsize=9, arrowprops=dict(arrowstyle='-', color=GREY)); a.text(0.011, 0.72, '1 GHz at 300 K lies far to the left', fontsize=9)
+    a.set_ylim(0, 1.15); a.set_xlabel('photon energy / thermal energy'); a.set_ylabel('mean energy / kT'); a.legend(fontsize=10, loc='lower left'); a.set_title('Small quanta look classical')
+    a = ax[1]; n = np.arange(4); sc = np.array([0.5463, 2.3636, 4.6705, 7.3148]); ex = np.array([0.6680, 2.3936, 4.6967, 7.3355])
+    X = np.linspace(-1.75, 1.75, 300); a.plot(X, X**4, color=GREY, lw=1.6)
+    for k in range(4):
+        w = ex[k]**0.25; a.plot([-w, w], [ex[k]]*2, color=INK, lw=2, label='exact' if k == 0 else None); a.plot([-w, w], [sc[k]]*2, color=RED, lw=1.6, ls='--', label='semiclassical' if k == 0 else None); a.text(w+0.12, ex[k]-0.05, ['18% off', '1.3%', '0.6%', '0.3%'][k], va='center', fontsize=9)
+    a.set_xlim(-2, 2.5); a.set_ylim(0, 9.3); a.set_xlabel('x'); a.set_ylabel('energy'); a.legend(fontsize=9, loc='upper center'); a.set_title('Levels in the potential V = x^4')
+    a = ax[2]; N = 10; q = np.linspace(-6, 6, 1500); h0 = np.pi**-0.25*np.exp(-q*q/2); h1 = np.sqrt(2)*q*h0
+    for k in range(1, N): h0, h1 = h1, np.sqrt(2/(k+1))*q*h1-np.sqrt(k/(k+1))*h0
+    A = np.sqrt(2*N+1); a.plot(q, h1**2, color=BLUE, lw=1.6, label='quantum, n = 10'); qq = np.linspace(-A*0.9985, A*0.9985, 900); a.plot(qq, 1/(np.pi*np.sqrt(A*A-qq*qq)), color=RED, lw=1.8, ls='--', label='classical')
+    for s in (-A, A): a.axvline(s, color=GREY, lw=0.9, ls=':')
+    a.set_ylim(0, 0.42); a.set_xlabel('position'); a.set_ylabel('probability density'); a.legend(fontsize=9, loc='upper center'); a.set_title('Slow at the edges: likely to be there')
+    plt.tight_layout()
+    save('L5427-1-semiclassical')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

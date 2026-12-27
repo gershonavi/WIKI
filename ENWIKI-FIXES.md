@@ -5856,3 +5856,7 @@ Status: proposed, not yet edited.
 ## 1391. Polylogarithm
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1392. Semiclassical physics
+- The article says the expansion in powers of Planck's constant gives classical physics at power 0 and "the first nontrivial approximation" at power −1. This is reversed: in the exponent iS/ħ (and in the loop expansion, ħ^(L−1)) the classical term is of order ħ^(−1), the semiclassical one-loop term is of order ħ^0, and later corrections carry positive powers.
+- Status: proposed, not yet edited.
