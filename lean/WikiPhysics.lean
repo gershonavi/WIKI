@@ -1218,3 +1218,4 @@ import WikiPhysics.MatrixExponential
 import WikiPhysics.YoungEquation
 import WikiPhysics.CrystalDefect
 import WikiPhysics.Compressibility
+import WikiPhysics.EventHorizonTelescope
