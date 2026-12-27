@@ -5560,3 +5560,7 @@ Status: proposed, not yet edited.
 ## 1322. Reduced mass
 - "See also" describes the chirp mass as a "relativistic equivalent" of the reduced mass. The chirp mass (m1 m2)^(3/5)/(m1+m2)^(1/5) is a different combination that sets the leading gravitational-wave signal; it does not reduce to the reduced mass in the non-relativistic limit.
 - Status: proposed, not yet edited.
+
+## 1323. George Zweig
+- No errors found.
+- Status: proposed, not yet edited.

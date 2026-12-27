@@ -61356,6 +61356,38 @@ def _h2001():
     plt.tight_layout()
     save('H2001-1-reduced-mass')
 
+@fig('L2308-1-zweig')
+def _l2308():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    ev = [(1937, 'born in Moscow'), (1959, 'B.Sc., Michigan'), (1964, 'aces (CERN); Ph.D., Caltech'),
+          (1975, 'cochlear (wavelet) transform'), (1981, 'MacArthur Fellowship'), (1996, 'National Academy of Sciences'),
+          (2003, 'Renaissance Technologies'), (2015, 'Sakurai Prize')]
+    ax[0].plot([0, 0], [1933, 2019], color='gray', lw=2)
+    for y, s in ev:
+        ax[0].plot(0, y, 'o', color=RED if y == 1964 else BLUE, ms=8)
+        ax[0].text(0.08, y, '%d  %s' % (y, s), va='center', fontsize=10)
+    ax[0].set_xlim(-0.1, 1.2); ax[0].set_ylim(2019, 1933); ax[0].axis('off')
+    ax[0].set_title('Life and work')
+    n = np.array([0, 0, 1, 2]); m = np.array([0.7753, 0.7827, 0.8936, 1.0195])
+    ax[1].plot([0, 2], [0.7753 ** 2, 1.0195 ** 2], color=RED, lw=1.5, label='ace model: equal steps in mass squared')
+    ax[1].plot(n, m ** 2, 'o', color=BLUE, ms=8, label='measured')
+    for x, y, s, dx, dy in [(0, m[0] ** 2, 'rho', -0.13, -0.022), (0, m[1] ** 2, 'omega', -0.05, 0.02), (1, m[2] ** 2, 'K*', 0.03, -0.035), (2, m[3] ** 2, 'phi', -0.12, 0.012)]:
+        ax[1].text(x + dx, y + dy, s, fontsize=11)
+    ax[1].set_xlim(-0.3, 2.3); ax[1].set_ylim(0.5, 1.15); ax[1].set_xticks([0, 1, 2])
+    ax[1].set_xlabel('number of strange constituents'); ax[1].set_ylabel('mass squared (GeV$^2$)')
+    ax[1].set_title('Vector mesons'); ax[1].legend(fontsize=9, loc='lower right')
+    x = np.arange(2)
+    r = (177 / 127) ** 3
+    ax[2].bar(x - 0.2, [100 / (1 + r), 100 * r / (1 + r)], 0.38, color='lightgray', edgecolor='gray', label='from momentum alone (p$^3$)')
+    ax[2].bar(x + 0.2, [83, 15], 0.38, color=BLUE, label='measured')
+    for xx, v in [(-0.2, 100 / (1 + r)), (0.8, 100 * r / (1 + r)), (0.2, 83), (1.2, 15)]:
+        ax[2].text(xx, v + 1.5, '%.0f%%' % v, ha='center', fontsize=10)
+    ax[2].set_xticks(x); ax[2].set_xticklabels(['K + anti-K', 'rho + pi (and 3 pi)'])
+    ax[2].set_ylim(0, 105); ax[2].set_ylabel('share of phi decays (%)')
+    ax[2].set_title('The phi puzzle'); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2308-1-zweig')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
