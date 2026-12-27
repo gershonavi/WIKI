@@ -1228,3 +1228,4 @@ import WikiPhysics.AbsorptionCoefficientOptics
 import WikiPhysics.FieldEmission
 import WikiPhysics.EinsteinNotation
 import WikiPhysics.MicrocanonicalEnsemble
+import WikiPhysics.ScalarCurvature
