@@ -64819,6 +64819,28 @@ def _l5430():
     plt.tight_layout()
     save('L5430-1-glass-transition')
 
+@fig('H2035-1-embedding')
+def _h2035():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = 2 ** (1 / 3); t = np.linspace(0, 2 * np.pi, 300); a.plot(r * np.cos(t), r * np.sin(t), color='0.75', ls='--', lw=1); a.axhline(0, color='0.8', lw=.9); a.axvline(0, color='0.8', lw=.9)
+    for k, col, s, dx, dy in [(0, RED, 'real: 1.26', -.45, .16), (1, BLUE, '-0.63 + 1.09 i', -.15, .16), (2, BLUE, '-0.63 - 1.09 i', -.15, -.3)]:
+        z = r * np.exp(2j * np.pi * k / 3); a.plot(z.real, z.imag, 'o', color=col, ms=10); a.text(z.real + dx, z.imag + dy, s, color=col, fontsize=10.5)
+        if k: a.plot([0, z.real], [0, z.imag], color=col, lw=1, alpha=.5)
+    a.set_xlim(-1.9, 1.9); a.set_ylim(-1.6, 1.6); a.set_aspect('equal'); a.set_xlabel('real part'); a.set_ylabel('imaginary part'); a.set_title('Three places to send the cube root of 2')
+    b = ax[1]
+    s = np.linspace(0, 1, 400); b.plot(-2.6 + (.15 + .8 * s) * np.cos(10 * s), (.15 + .8 * s) * np.sin(10 * s), color=GREEN, lw=2.4); b.text(-2.6, -1.45, 'embedding', ha='center', fontsize=11, color=GREEN)
+    u = np.linspace(-np.pi / 2, np.pi / 2 * .93, 300); X = np.cos(u) * 1.0; Y = np.sin(2 * u) * .8
+    b.plot(X - .45, Y, color='darkorange', lw=2.4); b.annotate('', xy=(X[-1] - .45, Y[-1]), xytext=(X[-12] - .45, Y[-12]), arrowprops=dict(arrowstyle='->', color='darkorange', lw=2.4)); b.plot(-.45, 0, 'o', color='darkorange', ms=7); b.text(0, -1.45, 'one-to-one,\nnot an embedding', ha='center', va='center', fontsize=10.5, color='darkorange')
+    v = np.linspace(0, 2 * np.pi, 300); b.plot(2.5 + np.sin(v), .8 * np.sin(2 * v), color=RED, lw=2.4); b.text(2.5, -1.45, 'crosses itself', ha='center', fontsize=11, color=RED)
+    b.set_xlim(-3.8, 3.7); b.set_ylim(-1.9, 1.5); b.set_aspect('equal'); b.axis('off'); b.set_title('Lines and segments in the plane')
+    c = ax[2]
+    P = np.array([[0, 0], [1, 0], [1, 1], [0, 1]]); c.plot(*np.vstack([P, P[0]]).T, color=BLUE, lw=2.4); c.plot([0, 1], [0, 1], color=RED, ls='--'); c.plot([1, 0], [0, 1], color=RED, ls='--')
+    for p, n, d in zip(P, 'ABCD', [(-.1, -.1), (.07, -.1), (.07, .05), (-.1, .05)]): c.plot(*p, 'o', color='k', ms=9); c.text(p[0] + d[0], p[1] + d[1], n, fontsize=13)
+    c.text(.5, -.1, '1', ha='center', color=BLUE, fontsize=12); c.text(.56, .43, 'wanted 2,\ngot 1.414', color=RED, fontsize=10.5); c.set_xlim(-.4, 1.5); c.set_ylim(-.3, 1.25); c.set_aspect('equal'); c.axis('off'); c.set_title('Ring road: distances 1, 1, 1, 1 and 2, 2')
+    plt.tight_layout()
+    save('H2035-1-embedding')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
