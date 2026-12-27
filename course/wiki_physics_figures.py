@@ -63758,6 +63758,20 @@ def _h3011():
     plt.tight_layout()
     save('H3011-1-steradian')
 
+@fig('H1012-1-radio-astronomy')
+def _h1012():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]; n = np.logspace(-1.5, 2, 200); a.loglog(n, 10 * n ** -.7, color=RED, lw=2.5, label='synchrotron, slope -0.7'); a.loglog(n, .02 * n ** 2, color=BLUE, lw=2.5, label='thermal body, slope +2'); a.loglog(n, 1.5 * n ** -.1, color=GREEN, lw=2, label='ionized gas, slope -0.1')
+    a.set_ylim(1e-3, 1e3); a.set_xlabel('frequency (GHz)'); a.set_ylabel('flux density (Jy)'); a.legend(fontsize=9); a.set_title('Spectra reveal the mechanism')
+    b = ax[1]; l = np.logspace(-3, 1, 100)
+    for D, nm, col in ((100, '100 m dish', RED), (3.64e4, '36 km array', ORANGE), (1.07e7, 'intercontinental', BLUE)): b.loglog(l * 100, 1.22 * l / D * 206265, color=col, lw=2.5, label=nm)
+    b.axhline(46, color=GREY, ls=':'); b.text(.12, 60, 'human eye', fontsize=9); b.axhline(.058, color=GREY, ls=':'); b.text(.12, .075, 'Hubble', fontsize=9); b.axvline(21, color='k', lw=.8, ls='--'); b.text(23, 2e-5, '21 cm', fontsize=9)
+    b.set_xlabel('wavelength (cm)'); b.set_ylabel('resolution (arcsec)'); b.legend(fontsize=9, loc='upper left'); b.set_ylim(1e-5, 1e6); b.set_title('Bigger baseline, finer detail')
+    c_ = ax[2]; t = np.linspace(-130, 130, 700); th = 43.3; c_.plot(t, np.cos(2 * np.pi * t / th), color=BLUE, lw=2.2, label='point source'); w = .7 * th; c_.plot(t, np.sinc(w / th) * np.cos(2 * np.pi * t / th), color=RED, lw=2.2, label='source 30 arcsec wide')
+    c_.set_ylim(-1.2, 1.6); c_.set_xlabel('angle on the sky (arcsec)'); c_.set_ylabel('product of the two signals'); c_.legend(fontsize=9, ncol=2, loc='upper center'); c_.set_title('Fringes: 1 km baseline at 21 cm')
+    plt.tight_layout()
+    save('H1012-1-radio-astronomy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
