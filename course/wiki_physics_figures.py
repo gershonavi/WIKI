@@ -58541,6 +58541,66 @@ def _l1112():
     plt.tight_layout()
     save('L1112-1-super-kamiokande')
 
+@fig('L4413-1-simon-stevin')
+def _l4413():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.3, 1, 1]})
+    a = ax[0]
+    ev = [(1548, 'Born (probably Bruges)', BLUE),
+          (1571, 'Leaves Bruges; clerk in Antwerp', BLUE),
+          (1577, 'City clerk, Bruges', BLUE),
+          (1583, 'Enrolls at Leiden University', BLUE),
+          (1585, 'De Thiende (decimals)', GREEN),
+          (1586, 'Statics, hydrostatics;\nDelft tower experiment', GREEN),
+          (1592, 'Director of water works', BLUE),
+          (1594, 'Fortification book', GREEN),
+          (1600, 'Land yacht ride', RED),
+          (1605, 'Wisconstighe\nGhedachtenissen', GREEN),
+          (1612, 'House in The Hague', BLUE),
+          (1620, 'Dies', BLUE)]
+    a.axhline(0, color='k', lw=1.5)
+    for i, (y, s, col) in enumerate(ev):
+        h = (0.6 + (i // 2 % 4) * 1.0) * (1 if i % 2 == 0 else -1)
+        a.plot([y, y], [0, h], color=col, lw=1)
+        a.plot(y, 0, 'o', color=col)
+        a.text(y, h + (0.1 if h > 0 else -0.1), s, ha='center', va='bottom' if h > 0 else 'top', fontsize=7.2,
+               bbox=dict(boxstyle='round', fc='white', ec=col, lw=0.8))
+    a.set_xlim(1540, 1628); a.set_ylim(-5.4, 5.4); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Simon Stevin (1548-1620)')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    A = np.array([0.0, 0.0]); B = np.array([np.sqrt(3), 0.0]); C = np.array([np.sqrt(3), 1.0])
+    b.fill([A[0], B[0], C[0]], [A[1], B[1], C[1]], color='0.85', ec='k')
+    for k in range(8):
+        p = A + (C - A) * (k + 0.5) / 8
+        n = np.array([-0.5, np.sqrt(3) / 2]) * 0.06
+        b.add_patch(plt.Circle(p + n, 0.06, color=BLUE))
+    for k in range(4):
+        p = B + (C - B) * (k + 0.5) / 4
+        b.add_patch(plt.Circle(p + np.array([0.06, 0]), 0.06, color=RED))
+    t = np.linspace(0, np.pi, 100)
+    xs = np.sqrt(3) / 2 + (np.sqrt(3) / 2 + 0.06) * np.cos(t)
+    ys = -0.05 - 0.45 * np.sin(t)
+    b.plot(xs, ys, color='gray', ls='--')
+    b.text(0.25, 0.55, '8 balls on length 2\n(30 deg slope)', color=BLUE, fontsize=8)
+    b.text(1.95, 0.45, '4 balls on\nlength 1\n(vertical)', color=RED, fontsize=8)
+    b.text(0.5, -0.65, 'symmetric hanging part: remove it', fontsize=8, color='gray')
+    b.set_aspect('equal'); b.axis('off'); b.set_xlim(-0.2, 2.6); b.set_ylim(-0.8, 1.3)
+    b.set_title('Wreath of spheres: 8 x sin 30 = 4 x sin 90')
+    c = ax[2]
+    shapes = [([0, 0, 1, 1], [0, 3, 3, 0], 'cylinder\n3.0 L'),
+              ([2.0, 1.6, 3.4, 3.0], [0, 3, 3, 0], 'widening\n> 3 L'),
+              ([4.7, 4.7, 5.05, 5.05, 5.35, 5.35, 5.7, 5.7], [0, 1, 1, 3, 3, 1, 1, 0], 'narrow neck\n~ 1.2 L')]
+    for xs, ys, lab in shapes:
+        c.fill(xs, ys, color=BLUE, alpha=0.4, ec='k')
+        c.text(np.mean(xs), -0.6, lab, ha='center', fontsize=8)
+    c.axhline(3, color='gray', ls=':', lw=0.8)
+    c.text(0, 3.25, 'same depth 30 cm, same base 100 cm^2:\nbottom pressure 2.94 kPa, force 29.4 N in all three', fontsize=8)
+    c.set_xlim(-0.3, 6); c.set_ylim(-1.2, 4.2); c.axis('off')
+    c.set_title('Hydrostatic paradox')
+    plt.tight_layout()
+    save('L4413-1-simon-stevin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

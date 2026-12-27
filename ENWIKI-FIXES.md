@@ -5208,3 +5208,8 @@ Status: proposed, not yet edited.
 - The tank dimensions are given as 39.3 m by 41.4 m in the infobox but as 39 m by 42 m in the detector section.
 - The start of SK-III is given as October 2006 in the text and July 2006 in the table, and the end of SK-IV as May 2018 in the text and June 2018 in the table.
 - Status: proposed, not yet edited.
+
+## 1247. Simon Stevin
+- Birth and death places are given as fact in the infobox (Bruges; The Hague) although the body says both are uncertain (death in Leiden or The Hague).
+- The works list includes both a 1585 L'arithmetique and a separate "Arithmetic" dated 1594 without reconciling them.
+- Status: proposed, not yet edited.
