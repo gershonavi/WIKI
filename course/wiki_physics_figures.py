@@ -64480,6 +64480,31 @@ def _l1147():
     plt.tight_layout()
     save('L1147-1-codata')
 
+@fig('L2318-1-quantum-formalism')
+def _l2318():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 180, 200); t = np.radians(th)
+    ax[0].plot(th, np.cos(t / 2) ** 2, color=BLUE, lw=2.5, label='P(+1)')
+    ax[0].plot(th, np.sin(t / 2) ** 2, color=RED, lw=2.5, label='P(-1)')
+    ax[0].plot([60, 60], [0.75, 0.25], 'ko', ms=6); ax[0].text(64, 0.76, '3/4', fontsize=11); ax[0].text(64, 0.2, '1/4', fontsize=11)
+    ax[0].axvline(60, color='gray', ls=':', lw=1); ax[0].set_xticks([0, 60, 120, 180])
+    ax[0].set_xlabel('angle between the spin and the axis (degrees)'); ax[0].set_ylabel('probability'); ax[0].set_title('Born rule for a spin 1/2'); ax[0].legend(fontsize=11, loc='center right')
+    ph = np.radians(30)
+    x, y, z = np.sin(t) * np.cos(ph), np.sin(t) * np.sin(ph), np.cos(t)
+    ax[1].plot(th, np.sqrt((1 - x ** 2) * (1 - y ** 2)), color=BLUE, lw=2.5, label='uncertainty product, azimuth 30 deg')
+    ax[1].plot(th, np.abs(z), color=GREEN, lw=1.8, ls='-.', label='uncertainty product, azimuth 0')
+    ax[1].fill_between(th, 0, np.abs(z), color=RED, alpha=0.18, label='forbidden: below |<sigma_z>|')
+    ax[1].set_xticks([0, 60, 120, 180]); ax[1].set_ylim(0, 1.35)
+    ax[1].set_xlabel('polar angle of the spin (degrees)'); ax[1].set_ylabel('product of the uncertainties of sigma_x, sigma_y')
+    ax[1].set_title('Uncertainty relation'); ax[1].legend(fontsize=9, loc='upper center')
+    p = np.linspace(1.3, 3, 200)
+    ax[2].plot(p, (3 ** p - 3 * 2 ** p + 3) / (3 * (2 ** p - 2)), color=BLUE, lw=2.5, label='probability = |amplitude|$^p$')
+    ax[2].axhspan(-0.02, 0.02, color=GREEN, alpha=0.3, label='allowed by experiment (our bar)')
+    ax[2].axhline(0, color='gray', lw=0.8); ax[2].plot(2, 0, 'ko', ms=7); ax[2].annotate('Born rule, p = 2', (2, 0), (2.1, -0.13), arrowprops=dict(arrowstyle='->'), fontsize=10)
+    ax[2].set_xlabel('exponent p'); ax[2].set_ylabel('three-slit term kappa'); ax[2].set_title('Why the square'); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2318-1-quantum-formalism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

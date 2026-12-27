@@ -6038,3 +6038,8 @@ Status: proposed, not yet edited.
 ## 1435. Committee on Data of the International Science Council
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1436. Mathematical formulation of quantum mechanics
+- The history section says that Planck derived the blackbody spectrum "in the 1890s"; the law and its derivation date from October–December 1900.
+- The Stone–von Neumann theorem is described with the phrase "finite-dimensional" Heisenberg relations. The canonical commutation relations have no finite-dimensional representation (the trace of a commutator vanishes); what is finite is the number of degrees of freedom, and the wording should say so.
+- Status: proposed, not yet edited.
