@@ -64608,6 +64608,21 @@ def _h2030():
     plt.tight_layout()
     save('H2030-1-world-line')
 
+@fig('L1150-1-corelle')
+def _l1150():
+    f_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [2.1, 1]}); a = ax[0]
+    for x0, x1, t, c in [(1991, 2000, 'Corning Consumer\nProducts', BLUE), (2000, 2018, 'World Kitchen', GREEN), (2018, 2021, 'Corelle\nBrands', RED), (2021, 2024, 'Instant\nBrands', '0.5'), (2024, 2027, 'Corelle\nBrands', RED)]:
+        a.add_patch(Rectangle((x0, 0.6), x1 - x0, 0.7, fc=c, alpha=0.4, ec='k')); a.text((x0 + x1) / 2, 0.95, t, ha='center', va='center', fontsize=8.5)
+    for x0, x1, t, c in [(1991, 1998, 'Corning Inc.', BLUE), (1998, 2017.3, 'Borden, then after 2002 reorganized', '0.7'), (2017.3, 2023.5, 'Cornell Capital', GREEN), (2023.5, 2027, 'Centre\nLane', RED)]:
+        a.add_patch(Rectangle((x0, -0.6), x1 - x0, 0.7, fc=c, alpha=0.4, ec='k')); a.text((x0 + x1) / 2, -0.25, t, ha='center', va='center', fontsize=8.5)
+    for x, t in [(2002.4, 'bankruptcy\nprotection 2002'), (2023.45, 'bankruptcy\nprotection 2023')]: a.vlines(x, -0.8, 1.6, color='k', ls='--', lw=1.4); a.text(x, 1.85, t, ha='center', va='center', fontsize=9)
+    a.text(1990.5, 0.95, 'name', ha='right', va='center'); a.text(1990.5, -0.25, 'owner', ha='right', va='center'); a.set_xlim(1986, 2028); a.set_ylim(-1.1, 2.3); a.set_yticks([]); a.set_xlabel('year'); a.set_title('Names and owners')
+    b = ax[1]; al = np.linspace(0.4, 10, 300); b.semilogy(al, 50e6 * 0.78 / (70e9 * al * 1e-6), color='k', lw=2.2)
+    for n, x, E, c in [('soda-lime: 62', 9, 70, RED), ('borosilicate: 185', 3.3, 64, BLUE), ('glass-ceramic: about 1000', 0.5, 80, GREEN)]: y = 50e6 * 0.78 / (E * 1e9 * x * 1e-6); b.plot(x, y, 'o', color=c, ms=9); b.text(x + 0.3 if x < 8 else x, y * 1.2, n, color=c, fontsize=10, ha='left' if x < 8 else 'center')
+    b.set_xlabel('thermal expansion (millionths per degree)'); b.set_ylabel('sudden temperature step (degrees)'); b.set_title('Thermal shock (50 MPa strength assumed)'); b.set_ylim(30, 2500)
+    plt.tight_layout()
+    save('L1150-1-corelle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
