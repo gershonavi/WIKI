@@ -1340,3 +1340,4 @@ import WikiPhysics.AntiunitaryOperator
 import WikiPhysics.Dissipation
 import WikiPhysics.SpacetimeInterval
 import WikiPhysics.AsymptoticSafety
+import WikiPhysics.QuadraticField
