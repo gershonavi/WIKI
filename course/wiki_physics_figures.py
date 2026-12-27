@@ -55239,6 +55239,43 @@ def _l1020():
     plt.tight_layout()
     save('L1020-1-reflection-coefficient')
 
+@fig('L1021-1-cpt')
+def _l1021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    labels = ['C', 'P', 'T', 'CP', 'CPT']
+    rows = ['electromagnetism', 'strong (theta = 0)', 'weak', 'all known physics']
+    M = np.array([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 0, 0.5, 0.5, 1], [0, 0, 0.5, 0.5, 1]])
+    a.imshow(M, cmap='RdYlGn', vmin=-0.6, vmax=1.6)
+    txt = {1: 'exact', 0: 'violated', 0.5: 'slightly\nviolated'}
+    for i in range(4):
+        for j in range(5):
+            a.text(j, i, txt[M[i, j]], ha='center', va='center', fontsize=8)
+    a.set_xticks(range(5)); a.set_xticklabels(labels); a.set_yticks(range(4)); a.set_yticklabels(rows, fontsize=8)
+    a.set_title('Which discrete symmetries hold')
+    b = ax[1]
+    tests = ['K0 vs anti-K0\nmass', 'p vs anti-p\nq/m (BASE)', 'H vs anti-H\n1S-2S (ALPHA)', 'e- vs e+\ng-factor']
+    vals = [6e-19, 1.6e-11, 2e-12, 2e-12]
+    b.bar(range(4), vals, color=[BLUE, GREEN, ORANGE, RED]); b.set_yscale('log')
+    for i, v in enumerate(vals):
+        b.text(i, v * 1.8, '%.1e' % v, ha='center', fontsize=8)
+    b.set_xticks(range(4)); b.set_xticklabels(tests, fontsize=8); b.set_ylim(1e-20, 1e-9)
+    b.set_ylabel('relative precision of particle = antiparticle (approx.)')
+    b.set_title('Experimental tests of CPT (approximate)')
+    c = ax[2]
+    th = np.linspace(0, 2 * np.pi, 9)[:-1]
+    for k, t0 in enumerate([0, np.pi / 2, np.pi]):
+        R = np.array([[np.cos(t0), -np.sin(t0)], [np.sin(t0), np.cos(t0)]])
+        p = R @ np.array([1.0, 0.4])
+        c.annotate('', xy=(p[0], p[1]), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color=[BLUE, GREEN, RED][k]))
+        c.text(p[0] * 1.12, p[1] * 1.12, ['theta = 0', 'theta = pi/2', 'theta = pi: (x, t) -> (-x, -t)'][k], fontsize=8, ha='center')
+    c.plot(np.cos(np.linspace(0, np.pi, 100)) * 1.077, np.sin(np.linspace(0, np.pi, 100)) * 1.077, color='gray', ls=':')
+    c.set_xlim(-1.8, 1.8); c.set_ylim(-0.9, 1.5); c.set_aspect('equal')
+    c.set_xlabel('x'); c.set_ylabel('Euclidean time t_E')
+    c.set_title('After Wick rotation, PT is a rotation by pi')
+    plt.tight_layout()
+    save('L1021-1-cpt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

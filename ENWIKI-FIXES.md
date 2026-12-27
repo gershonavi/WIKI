@@ -4902,3 +4902,9 @@ Status: proposed, not yet edited.
 - The two-port section's sentence "A reflection coefficient for each port in the same way ..." has no main verb, so its meaning is unclear.
 - The sentence "Reflection coefficient is used in feeder testing for reliability of medium" is vague and unsourced.
 - Status: proposed, not yet edited.
+
+## 1183. CPT symmetry
+- The text says that violations of T-symmetry "are often referred to as CP violations"; this conflates the two symmetries. CPT invariance makes CP violation equivalent to T violation, but the terms are not synonyms.
+- Lüders and Pauli's proofs are dated 1954 in the text while the Pauli reference is the 1955 volume.
+- Bell's middle name is spelled "Stewart" in the text and "Stuart" in one reference.
+- Status: proposed, not yet edited.
