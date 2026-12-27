@@ -60006,6 +60006,36 @@ def _l5413():
     plt.tight_layout()
     save('L5413-1-current-algebra')
 
+@fig('L1122-1-proton-radius')
+def _l1122():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]
+    D = [('CODATA 2010', 0.8775, 0.0051, '0.4'), ('Mainz 2010, scattering', 0.879, np.hypot(.005, .006), GREEN), ('muonic H 2010', 0.84184, np.hypot(.00036, .00056), RED),
+         ('muonic H 2013', 0.84087, np.hypot(.00026, .00029), RED), ('CODATA 2014', 0.8751, 0.0061, '0.4'), ('H 2S-4P, 2017', 0.8335, 0.0095, BLUE),
+         ('H 1S-3S, 2018', 0.877, 0.013, BLUE), ('H 2S-2P, 2019', 0.833, 0.010, BLUE), ('PRad 2019, scattering', 0.831, np.hypot(.007, .012), GREEN), ('CODATA 2022', 0.84075, 0.00064, '0.4')]
+    for i, (n, v, e_, c0) in enumerate(D[::-1]):
+        a.errorbar(v, i, xerr=e_, fmt='o', color=c0, capsize=3, ms=6)
+    a.set_yticks(range(len(D))); a.set_yticklabels([d[0] for d in D[::-1]], fontsize=9)
+    a.axvline(0.84087, color=RED, lw=1, ls=':'); a.set_xlabel('proton charge radius (fm)'); a.set_title('Measurements (1 sigma)')
+    b = ax[1]
+    r = np.linspace(0.80, 0.90, 200); E = 206.0668 - 5.2275 * r ** 2
+    b.plot(r, E, color='k', lw=2, label='206.0668 - 5.2275 r^2')
+    b.axhspan(202.3706 - 0.0023, 202.3706 + 0.0023, color=RED, alpha=0.6, label='measured (band = 1 sigma)')
+    b.axvspan(0.8775 - 0.0051, 0.8775 + 0.0051, color='0.75', alpha=0.7, label='CODATA 2010 radius')
+    b.plot([0.84087], [202.3706], 'o', color=RED, ms=8)
+    b.set_xlabel('proton radius (fm)'); b.set_ylabel('muonic hydrogen 2S-2P splitting (meV)'); b.set_title('Reading the radius off the Lamb shift'); b.legend(fontsize=8)
+    c_ = ax[2]
+    Q2 = np.linspace(0, 0.03, 200); h_ = 0.1973270
+    G = lambda r0: (1 + Q2 * (r0 / h_) ** 2 / 12) ** -2
+    ref = G(0.8409)
+    c_.plot(Q2, 0 * Q2, color=RED, lw=2, label='r = 0.841 fm'); c_.plot(Q2, (G(0.8775) / ref - 1) * 100, color='0.35', lw=2, label='r = 0.8775 fm')
+    c_.axvspan(0.0002, 0.0038, color=GREEN, alpha=0.2); c_.text(0.0003, -0.42, 'only\nPRad', fontsize=8)
+    c_.axvspan(0.0038, 0.03, color=BLUE, alpha=0.08); c_.text(0.012, -0.12, 'Mainz 2010 starts here', fontsize=8)
+    c_.set_xlabel('momentum transfer Q^2 (GeV^2)'); c_.set_ylabel('difference of G_E (percent)')
+    c_.set_title('Scattering must see a tiny difference'); c_.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L1122-1-proton-radius')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
