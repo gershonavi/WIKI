@@ -65134,6 +65134,30 @@ def _l2322():
     plt.tight_layout()
     save('L2322-1-gravitational-time-dilation')
 
+@fig('L2324-1-tests-of-gr')
+def _l2324():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    GM, c_ = 1.32712e20, 299792458.0
+    a = np.logspace(-0.6, 0.4, 200); A = a * 1.496e11
+    P = 2 * np.pi * np.sqrt(A ** 3 / GM); per = 3.15576e9 / P
+    ax[0].loglog(a, 6 * np.pi * GM / (A * c_ ** 2) * 206265 * per, color=BLUE, lw=2.3, label='general relativity, circular orbit')
+    for x, y, s in [(0.3871, 42.98, 'Mercury 42.98'), (0.7233, 8.625, 'Venus 8.62'), (1.0, 3.8387, 'Earth 3.84')]:
+        ax[0].plot(x, y, 'o', color=RED, ms=8); ax[0].text(x * 1.07, y * 1.1, s, fontsize=10)
+    ax[0].axhline(1, color='none'); ax[0].set_xlabel('distance from the Sun (au)'); ax[0].set_ylabel('perihelion advance (arcsec per century)')
+    ax[0].set_xticks([0.3, 0.5, 1, 2]); ax[0].set_xticklabels(['0.3', '0.5', '1', '2']); ax[0].xaxis.set_minor_formatter(plt.NullFormatter()); ax[0].set_title('Perihelion advance'); ax[0].legend(fontsize=9)
+    yr = [1919, 1971, 1979, 2003, 2009]; er = [0.2, 0.05, 2e-3, 2.3e-5, 1.2e-4]; nm = ['eclipse', 'radar to planets', 'Viking', 'Cassini', 'radio interferometry']
+    ax[1].semilogy(yr, er, 'o', color=BLUE, ms=8)
+    for x, y, s, d in zip(yr, er, nm, [2, -2, -2, -2, -2]): ax[1].text(x + d, y, s, fontsize=10, ha='left' if d > 0 else 'right', va='center')
+    ax[1].axhline(1, color=RED, ls='--'); ax[1].text(1916, 1.15, 'Newton: gamma = 0 (off by 1)', color=RED, fontsize=10, va='bottom')
+    ax[1].set_xlim(1912, 2017); ax[1].set_ylim(1e-5, 4); ax[1].set_xlabel('year'); ax[1].set_ylabel('uncertainty of gamma'); ax[1].set_title('Curvature of space: gamma = 1')
+    nm2 = ['Pound-Rebka, clocks', 'Mercury', 'light at the Sun', 'S2 at the galactic centre', 'surface of a pulsar', 'merging black holes', 'black-hole shadow']
+    v = [7e-10, 2.6e-8, 2.1e-6, 3.5e-4, 0.17, 0.3, 0.33]
+    ax[2].barh(range(7), v, left=1e-11, color=[BLUE] * 3 + [GREEN] + [RED] * 3, height=0.6); ax[2].set_xscale('log')
+    ax[2].set_yticks(range(7)); ax[2].set_yticklabels(nm2); ax[2].invert_yaxis(); ax[2].axvline(0.5, color='k', ls=':'); ax[2].text(0.35, -0.55, 'horizon', ha='right', fontsize=9)
+    ax[2].set_xlim(1e-11, 2); ax[2].set_xlabel('strength of the field, GM / (r c$^2$)'); ax[2].set_title('How strong a field has been tested')
+    plt.tight_layout()
+    save('L2324-1-tests-of-gr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
