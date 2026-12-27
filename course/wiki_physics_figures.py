@@ -57012,6 +57012,39 @@ def _l1106():
     plt.tight_layout()
     save('L1106-1-neutron-moderator')
 
+@fig('L2207-1-lagrangian-field')
+def _l2207():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: chain of masses -> continuous string
+    a = ax[0]
+    xs = np.linspace(0, 1, 400)
+    a.plot(xs, 0.3 * np.sin(2 * np.pi * xs), color=BLUE, lw=2, label='continuum field phi(x, t)')
+    for N, col, off in [(8, RED, -1.0), (24, GREEN, -2.0)]:
+        xi = np.linspace(0, 1, N + 1)
+        yi = 0.3 * np.sin(2 * np.pi * xi) + off
+        a.plot(xi, yi, '-', color='gray', lw=0.8)
+        a.plot(xi, yi, 'o', color=col, ms=5, label='%d masses, spacing a = 1/%d' % (N, N))
+    a.set_yticks([]); a.set_xlabel('position x')
+    a.set_title('Masses on springs become a field as a -> 0'); a.legend(fontsize=8, loc='upper right')
+    # panel 2: Klein-Gordon dispersion
+    a = ax[1]
+    k = np.linspace(0, 3, 300)
+    for m, col in [(0.0, BLUE), (0.5, GREEN), (1.0, RED)]:
+        a.plot(k, np.sqrt(k ** 2 + m ** 2), color=col, lw=2, label='m = %g' % m)
+    a.set_xlabel('wave number k (natural units)'); a.set_ylabel('frequency omega')
+    a.set_title('Klein-Gordon: omega^2 = k^2 + m^2'); a.legend(fontsize=8)
+    # panel 3: static field of a point source: Coulomb vs Yukawa
+    a = ax[2]
+    r = np.linspace(0.2, 6, 400)  # fm
+    rng_ = 197.327 / 139.57
+    a.semilogy(r, 1 / (4 * np.pi * r), color=BLUE, lw=2, label='massless field: 1/(4 pi r)')
+    a.semilogy(r, np.exp(-r / rng_) / (4 * np.pi * r), color=RED, lw=2, label='pion-mass field: exp(-r/1.414 fm)/(4 pi r)')
+    a.axvline(rng_, color='gray', ls=':', lw=1)
+    a.set_xlabel('distance r (fm)'); a.set_ylabel('static field / source strength')
+    a.set_title('Massive field: Yukawa range hbar/(m c)'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L2207-1-lagrangian-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

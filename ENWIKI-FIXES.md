@@ -5060,3 +5060,7 @@ Status: proposed, not yet edited.
 - The article says fission neutrons (about 2 MeV) move at "roughly 10%" of the speed of light; a 2 MeV neutron moves at about 6.5% of c (v = sqrt(2E/m_n) = 1.96e7 m/s).
 - The shares of reactors by moderator given in the text (light water about 75%, graphite about 20%, heavy water about 5%) do not match the article's own table (359, 25 and 29 reactors, i.e. about 86%, 6% and 7%), and the per-country counts listed for heavy-water reactors add up to more than the stated total of 29.
 - Status: proposed, not yet edited.
+
+## 1217. Lagrangian (field theory)
+- Section "Kaluza–Klein theory" (examples): the remark that "the 7-sphere was too small to contain the Standard Model" is out of place and garbled; the argument (Witten 1981) concerns 11-dimensional supergravity compactified on a 7-dimensional manifold: seven extra dimensions are the minimum whose isometry group can contain SU(3)×SU(2)×U(1), and the round 7-sphere's SO(8) does not contain it (and the resulting fermions are not chiral). It is not a statement about five-dimensional Kaluza–Klein theory.
+- Status: proposed, not yet edited.
