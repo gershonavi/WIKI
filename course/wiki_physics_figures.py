@@ -58823,6 +58823,57 @@ def _l3412():
     plt.tight_layout()
     save('L3412-1-particle-data-group')
 
+@fig('L1113-1-hunds-rules')
+def _l1113():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    levels = [(0.0, '3P', BLUE), (3.0, '1D', GREEN), (6.0, '1S', RED)]
+    a.hlines(4.0, 0.0, 1.0, color='k', lw=2); a.text(0.5, 4.2, 'configuration p^2', ha='center', fontsize=9)
+    for y, t, col in levels:
+        a.hlines(y + 1.0, 2.0, 3.0, color=col, lw=2); a.text(3.05, y + 1.0, t, va='center', fontsize=10, color=col)
+        a.plot([1.0, 2.0], [4.0, y + 1.0], color='gray', lw=0.6, ls=':')
+    js = [(0, -0.5), (1, 0.15), (2, 1.5)]
+    for J, dy in js:
+        a.hlines(1.0 + dy, 4.0, 5.0, color=BLUE, lw=2); a.text(5.05, 1.0 + dy, f'3P_{J}', va='center', fontsize=9)
+        a.plot([3.0, 4.0], [1.0, 1.0 + dy], color=BLUE, lw=0.6, ls=':')
+    a.text(4.5, -1.2, 'J = 0 lowest\n(shell < half full)', ha='center', fontsize=8)
+    a.text(2.5, -1.2, 'rule 1: max S', ha='center', fontsize=8)
+    a.set_xlim(-0.2, 6); a.set_ylim(-1.8, 7.8); a.axis('off')
+    a.set_title('Terms of p^2 (not to scale)')
+    b = ax[1]
+    from fractions import Fraction as Fr
+    def hund(l, n):
+        ml = list(range(l, -l - 1, -1))
+        ups = min(n, 2 * l + 1); downs = n - ups
+        S = Fr(ups - downs, 2); L = abs(sum(ml[:ups]) + sum(ml[:downs]))
+        J = abs(L - S) if n <= 2 * l + 1 else L + S
+        return S, L, J
+    n = np.arange(1, 10)
+    SLJ = [hund(2, k) for k in n]
+    b.plot(n, [float(x[0]) for x in SLJ], 'o-', color=RED, label='S')
+    b.plot(n, [x[1] for x in SLJ], 's-', color=BLUE, label='L')
+    b.plot(n, [float(x[2]) for x in SLJ], '^-', color=GREEN, label='J')
+    b.set_xlabel('number of d electrons n'); b.set_ylabel('quantum number')
+    b.set_title('Hund ground states of d^n'); b.legend(fontsize=9); b.set_xticks(n)
+    c = ax[2]
+    nf = np.arange(1, 14)
+    mus = []
+    for k in nf:
+        S, L, J = hund(3, k)
+        if J == 0:
+            mus.append(0.0); continue
+        g = 1 + (J * (J + 1) + S * (S + 1) - L * (L + 1)) / (2 * J * (J + 1))
+        mus.append(float(g) * np.sqrt(float(J * (J + 1))))
+    names = ['Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb']
+    c.bar(nf, mus, color=BLUE, alpha=0.8)
+    for k, m_, t in zip(nf, mus, names):
+        c.text(k, m_ + 0.2, t, ha='center', fontsize=8)
+    c.set_xticks(nf); c.set_xlabel('number of 4f electrons (trivalent ion)')
+    c.set_ylabel('mu_eff = g_J sqrt(J(J+1))  (Bohr magnetons)')
+    c.set_title('Lanthanide 3+ ions: Hund-rule moments'); c.set_ylim(0, 12)
+    plt.tight_layout()
+    save('L1113-1-hunds-rules')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

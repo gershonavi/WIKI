@@ -5238,3 +5238,7 @@ Status: proposed, not yet edited.
 ## 1252. Particle Data Group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1253. Hund's rules
+- No errors found.
+- Status: proposed, not yet edited.
