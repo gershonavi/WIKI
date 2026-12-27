@@ -6124,3 +6124,8 @@ Status: proposed, not yet edited.
 - The mass-loss rate of (7–9) × 10⁻¹⁴ M☉ per year given for the tip of the red-giant branch cannot be right: it is no larger than today's total rate, while Schröder and Smith (2008) have the Sun losing about a third of its mass on that branch, which needs rates of order 10⁻⁷ M☉ per year near the tip.
 - The "best estimate" 1.988475(92) × 10³⁰ kg rests on an older value of G; with GM☉ and CODATA 2018/2022 G = 6.67430(15) × 10⁻¹¹ the mass is 1.98841(4) × 10³⁰ kg.
 - Status: proposed, not yet edited.
+
+## 1456. Amorphous solid
+- The thin-film section speaks of "unoriented molecules" in polycrystalline silicon films; silicon films are not molecular, crystallites or grains are meant.
+- The reference to Pohl et al. (2002, Rev. Mod. Phys.) carries the DOI and bibcode of Anderson, Halperin and Varma (1972).
+- Status: proposed, not yet edited.

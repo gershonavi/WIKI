@@ -64926,6 +64926,42 @@ def _l5432():
     plt.tight_layout()
     save('L5432-1-solar-mass')
 
+@fig('H3018-1-amorphous-solid')
+def _h3018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(4)
+    n = 40
+    I, J = np.meshgrid(np.arange(n), np.arange(n)); X0 = np.c_[(I + .5 * (J % 2)).ravel(), (J * np.sqrt(3) / 2).ravel()]
+    L = np.array([n, n * np.sqrt(3) / 2]); N = len(X0)
+    rad = np.where(np.arange(N) % 2, .40, .56); Y = rng.random((N, 2)) * L
+    for _ in range(600):  # discs of two sizes, thrown at random, push each other apart
+        P_ = cKDTree(Y % L, boxsize=L).query_pairs(1.12, output_type='ndarray')
+        D = Y[P_[:, 0]] - Y[P_[:, 1]]; D -= L * np.round(D / L); R = np.sqrt((D ** 2).sum(1)) + 1e-9
+        ov = np.maximum(rad[P_[:, 0]] + rad[P_[:, 1]] - R, 0)[:, None] * D / R[:, None] * .3
+        np.add.at(Y, P_[:, 0], ov); np.add.at(Y, P_[:, 1], -ov)
+    Y %= L
+    a = ax[0]
+    for q in X0[(X0[:, 0] < 9) & (X0[:, 1] < 9)]: a.add_patch(Circle(q, .5, fc=BLUE, ec='k', alpha=.75))
+    for q, r in zip(Y, rad):
+        if q[0] < 9 and q[1] < 9: a.add_patch(Circle((q[0] + 11.5, q[1]), r, fc=RED if r < .5 else '#e58a8f', ec='k', alpha=.85))
+    a.text(4.3, 9.6, 'crystal', ha='center', fontsize=12, color=BLUE); a.text(16, 9.6, 'amorphous', ha='center', fontsize=12, color=RED)
+    a.set_xlim(-1, 21.3); a.set_ylim(-1, 11); a.set_aspect('equal'); a.axis('off'); a.set_title('Neighbours yes, repeating pattern no')
+    b = ax[1]
+    e_ = np.linspace(.5, 7, 261); mid = (e_[1:] + e_[:-1]) / 2; rho = len(X0) / L.prod()
+    for P, col, lab, off in [(X0 + rng.normal(0, .02, X0.shape), BLUE, 'crystal (shifted up by 3, clipped)', 3), (Y, RED, 'amorphous', 0)]:
+        D = P[:, None] - P[None]; D -= L * np.round(D / L); R = np.sqrt((D ** 2).sum(-1)); np.fill_diagonal(R, 99)
+        g = np.histogram(R, e_)[0] / (len(P) * rho * np.pi * (e_[1:] ** 2 - e_[:-1] ** 2)); b.plot(mid, np.minimum(g, 4) + off, color=col, lw=1.5, label=lab)
+    b.axhline(1, color='0.6', ls=':'); b.set_xlim(.5, 7); b.set_ylim(0, 8.3); b.set_xlabel('distance / neighbour distance'); b.set_ylabel('g(r)'); b.set_title('Pair distribution (2D model)'); b.legend(fontsize=9)
+    d = ax[2]
+    r = np.linspace(2, 4, 50); d.plot(r, 2.5 * r - 3, color='k', lw=2.4, label='constraints: r/2 + 2r - 3'); d.axhline(3, color=GREEN, lw=2, label='degrees of freedom: 3')
+    d.axvspan(2, 2.4, color=BLUE, alpha=.12); d.axvspan(2.4, 4, color=RED, alpha=.10); d.text(2.2, 6.2, 'floppy', ha='center', color=BLUE); d.text(3.2, 1.5, 'over-constrained', ha='center', color=RED)
+    for x, t in [(2.4, 'As2Se3: 2.4'), (8 / 3, 'GeSe2: 2.67'), (4, 'Si: 4')]:
+        d.plot(x, 2.5 * x - 3, 'o', color='k', ms=8); d.text(x + (.08 if x < 4 else -.08), 2.5 * x - 3 - .35, t, fontsize=10, ha='left' if x < 4 else 'right')
+    d.set_xlim(2, 4.05); d.set_ylim(1, 7.5); d.set_xlabel('mean number of bonds per atom, r'); d.set_ylabel('per atom'); d.set_title('Why some networks like to be glasses'); d.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('H3018-1-amorphous-solid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
