@@ -54943,6 +54943,45 @@ def _l2105():
     plt.tight_layout()
     save('L2105-1-capacitance')
 
+@fig('L1012-1-effective-field-theory')
+def _l1012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 0.95, 400)
+    exact = 1 / (1 - x ** 2)
+    a.plot(x, exact, color='k', lw=2.5, label='full theory: M^2 / (M^2 - q^2)')
+    for n, col in [(0, BLUE), (1, GREEN), (2, ORANGE), (4, RED)]:
+        approx = sum(x ** (2 * k) for k in range(n + 1))
+        a.plot(x, approx, color=col, lw=1.5, ls='--', label='EFT to order (q/M)^%d' % (2 * n))
+    a.axvline(0.3, color='gray', ls=':'); a.text(0.32, 2.6, 'q = 0.3 M:\norder-2 error 0.8%', fontsize=8)
+    a.set_ylim(0.9, 5); a.set_xlabel('momentum transfer q / M'); a.set_ylabel('amplitude x M^2 (arb.)')
+    a.set_title('Integrating out a heavy particle: expansion in q/M'); a.legend(fontsize=7.5, loc='upper left')
+    b = ax[1]
+    MW = 80.37
+    s = np.logspace(-1, 6, 400)  # GeV^2
+    b.loglog(np.sqrt(s), s, color=RED, lw=2, label='Fermi theory: sigma ~ G_F^2 s (grows forever)')
+    b.loglog(np.sqrt(s), s / (1 + s / MW ** 2), color=BLUE, lw=2, label='with W propagator (schematic)')
+    b.axvline(MW, color='gray', ls=':'); b.text(MW * 1.1, 1e-0, 'M_W = 80 GeV', fontsize=8)
+    b.axvline(300, color='gray', ls='--'); b.text(330, 1e3, 'unitarity bound of\nFermi theory ~ 300 GeV', fontsize=8)
+    b.set_xlabel('centre-of-mass energy sqrt(s) (GeV)'); b.set_ylabel('cross section (arb. units)')
+    b.set_title('Where the Fermi EFT breaks down'); b.legend(fontsize=7.5, loc='upper left')
+    c = ax[2]
+    scales = [(1.22e19, 'Planck mass: GR as an EFT'), (1.2e15, 'seesaw scale from m_nu ~ v^2/Lambda'),
+              (246, 'electroweak scale v: SMEFT below new physics'), (80.4, 'M_W: Fermi theory below'),
+              (4.2, 'b quark: HQET'), (1.16, '4 pi f_pi: chiral perturbation theory'),
+              (0.000511, 'electron mass: Euler-Heisenberg below'), (1e-8, 'atomic/phonon scales: BCS, Fermi liquid')]
+    ty = [1.22e19, 1.2e15, 1e7, 3e4, 1e2, 3e-1, 5.11e-4, 1e-8]
+    for (E, lab), yl in zip(scales, ty):
+        c.plot([0, 1], [E, E], color=BLUE, lw=1.5)
+        c.plot([1, 1.15], [E, yl], color='gray', lw=0.6)
+        c.text(1.2, yl, lab, va='center', fontsize=8)
+    c.set_yscale('log'); c.set_xlim(0, 4.2); c.set_xticks([]); c.set_ylim(1e-9, 1e20)
+    c.set_ylabel('energy scale (GeV)'); c.set_title('A tower of effective theories')
+    for sp in ['top', 'right', 'bottom']:
+        c.spines[sp].set_visible(False)
+    plt.tight_layout()
+    save('L1012-1-effective-field-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4874,3 +4874,7 @@ Status: proposed, not yet edited.
 ## 1176. Capacitance
 - Section "Stray capacitance" (Miller's theorem): the equivalent impedances are printed as "Z/1 − K" and "KZ/K − 1", which read as Z − K and KZ − 1; they should be Z/(1 − K) and KZ/(K − 1).
 - Status: proposed, not yet edited.
+
+## 1177. Effective field theory
+- Section on Fermi theory: the energy gap between early beta-decay experiments (below 10 MeV) and the W mass (about 80 GeV) is described as "over 3 orders of magnitude"; 80 GeV / 10 MeV = 8000, i.e. nearly four orders of magnitude.
+- Status: proposed, not yet edited.
