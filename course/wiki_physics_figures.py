@@ -53266,6 +53266,40 @@ def _l4102():
     plt.tight_layout()
     save('L4102-1-bond-number')
 
+@fig('L3104-1-fock')
+def _l3104():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.6), gridspec_kw={'width_ratios': [1, 1.3]})
+    ev = [(1898.97, 'born, St Petersburg'), (1916.5, 'Petrograd University; artillery officer'),
+          (1922, 'graduates'), (1926, 'relativistic wave equation'), (1930, 'Hartree-Fock method'),
+          (1932, 'Fock space; professor, Leningrad'), (1935, 'hidden SO(4) symmetry of hydrogen'),
+          (1937, 'proper-time Dirac equation'), (1939, 'academician'), (1947, 'Fock-Krylov theorem'),
+          (1955, 'Theory of Space, Time and Gravitation'), (1974.98, 'dies, Leningrad')]
+    for yr, txt in ev:
+        ax[0].plot([0], [yr], 'o', color=BLUE)
+        ax[0].text(0.06, yr, f'{int(yr)}  {txt}', va='center', fontsize=9)
+    ax[0].plot([0, 0], [1897, 1977], color='gray', lw=1, zorder=0)
+    ax[0].set_ylim(1977, 1896); ax[0].set_xlim(-0.15, 1.2); ax[0].axis('off')
+    ax[0].set_title('Timeline')
+    L = 'spdfg'
+    cols = [BLUE, RED, GREEN, 'purple', 'orange']
+    for n in range(1, 6):
+        En = -13.6057 / n**2
+        E = -n
+        x0 = 0
+        for l in range(n):
+            w = 2 * l + 1
+            ax[1].add_patch(plt.Rectangle((x0, E - 0.3), w, 0.6, color=cols[l], alpha=0.8))
+            if w >= 3 or n <= 2:
+                ax[1].text(x0 + w / 2, E, f'{n}{L[l]}', ha='center', va='center', fontsize=8, color='white')
+            x0 += w
+        ax[1].text(x0 + 0.4, E, f'n = {n}, E = {En:.2f} eV: {n * n} states = ' + ' + '.join(str(2 * l + 1) for l in range(n)),
+                   va='center', fontsize=9)
+    ax[1].set_xlim(0, 52); ax[1].set_ylim(-5.6, -0.4); ax[1].set_yticks([])
+    ax[1].set_xlabel('number of orbital states (spin not counted)'); ax[1].set_ylabel('levels n = 1 ... 5 (not to scale)')
+    ax[1].set_title('Hydrogen: degeneracy n^2 explained by Fock (1935) as SO(4) symmetry')
+    plt.tight_layout()
+    save('L3104-1-fock')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

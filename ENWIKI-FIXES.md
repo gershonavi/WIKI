@@ -4692,3 +4692,7 @@ Status: proposed, not yet edited.
 ## 1137. Eötvös number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1138. Vladimir Fock
+- No errors found.
+- Status: proposed, not yet edited.
