@@ -64440,6 +64440,32 @@ def _l4430():
     plt.tight_layout()
     save('L4430-1-gleason')
 
+@fig('H3017-1-flavour')
+def _h3017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    S = [('up-type quarks', [2.2e-3, 1.27, 172.6], ['u', 'c', 't'], RED, 'o'), ('down-type quarks', [4.7e-3, .093, 4.18], ['d', 's', 'b'], BLUE, 's'), ('charged leptons', [5.11e-4, .1057, 1.777], ['e', 'mu', 'tau'], GREEN, '^')]
+    for n, m, l, col, mk in S:
+        a.semilogy([1, 2, 3], m, mk + '--', color=col, ms=9, lw=1, label=n)
+        for i, (v, t) in enumerate(zip(m, l)): a.text(i + 1.08, v, t, fontsize=12, color=col, va='center')
+    a.set_xlim(.7, 3.5); a.set_xticks([1, 2, 3]); a.set_xlabel('generation'); a.set_ylabel('mass (GeV)'); a.set_title('Why these masses? The flavour puzzle'); a.legend(fontsize=9, loc='upper left'); a.set_ylim(2e-4, 3e3)
+    b = ax[1]
+    V = np.array([[.97367, .22431, .00382], [.221, .975, .0411], [.0086, .0415, 1.010]])
+    b.imshow(np.log10(V), cmap='Blues', vmin=-3.2, vmax=.4)
+    for i in range(3):
+        for j in range(3): b.text(j, i, f'{V[i, j]:.4g}', ha='center', va='center', fontsize=13, color='white' if V[i, j] > .1 else 'k')
+    b.set_xticks(range(3)); b.set_xticklabels(['d', 's', 'b'], fontsize=13); b.set_yticks(range(3)); b.set_yticklabels(['u', 'c', 't'], fontsize=13)
+    b.set_title('CKM matrix, measured |V|')
+    d = ax[2]
+    P = [('n', -.5, 0, 0), ('p', .5, 0, 1), ('Sigma-', -1, -1, -1), ('Sigma0, Lambda', 0, -1, 0), ('Sigma+', 1, -1, 1), ('Xi-', -.5, -2, -1), ('Xi0', .5, -2, 0)]
+    C = {-1: BLUE, 0: '0.45', 1: RED}
+    for q in (-1, 0, 1):
+        y = np.array([.6, -2.6]); x = q - (1 + y) / 2; d.plot(x, y, '--', color=C[q], lw=1.2, alpha=.7); d.text(x[1], -2.85, f'Q = {q:+d}' if q else 'Q = 0', color=C[q], ha='center', fontsize=10)
+    for n, i, s, q in P: d.plot(i, s, 'o', ms=13, color=C[q]); d.text(i, s + .2, n, ha='center', fontsize=11)
+    d.set_xlim(-1.9, 2.1); d.set_ylim(-3.05, .8); d.set_yticks([0, -1, -2]); d.set_xticks([-1, -.5, 0, .5, 1]); d.set_xlabel('isospin projection I3'); d.set_ylabel('strangeness S'); d.set_title('Light baryons: Q = I3 + (1 + S) / 2')
+    plt.tight_layout()
+    save('H3017-1-flavour')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6029,3 +6029,8 @@ Status: proposed, not yet edited.
 ## 1433. Gleason's theorem
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1434. Flavour (particle physics)
+- Weak isospin T3 is listed among the absolutely conserved charges next to electric charge, baryon number and lepton number; it is broken by the Higgs vacuum expectation value (only the combination Q = T3 + Y_W/2 survives), so it is not absolutely conserved.
+- The text says that the GIM mechanism "predicted the J/psi meson"; it predicted the charm quark, and the J/psi was then discovered experimentally as a charm-anticharm bound state.
+- Status: proposed, not yet edited.
