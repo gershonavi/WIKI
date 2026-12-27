@@ -1513,3 +1513,4 @@ import WikiPhysics.IonImplantation
 import WikiPhysics.AbsoluteZeroArticle
 import WikiPhysics.DilutionRefrigerator
 import WikiPhysics.OpticalLattice
+import WikiPhysics.ContactResistance
