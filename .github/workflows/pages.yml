@@ -3,7 +3,7 @@ name: Publish website (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['pages/**', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'LICENSE-CONTENT.md', 'site.py', 'site-static/**', '.github/workflows/pages.yml']
+    paths: ['pages/**', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'COMPLEXITY.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'LICENSE-CONTENT.md', 'site.py', 'site-static/**', 'site-assets/**', 'LINK-ALIASES.tsv', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # let a running deployment finish; only the newest waiting one is kept
 
 jobs:
   build:

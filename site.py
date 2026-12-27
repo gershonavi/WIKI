@@ -4,87 +4,28 @@
 Usage: python3 site.py OUTPUT_DIR
 Needs pandoc. Run build.py first. The site mirrors the repository layout:
 README.md -> index.html, COURSE.md -> COURSE.html, pages/X.md -> pages/X.html, course/X.md -> course/X.html.
-It also writes sitemap.xml and robots.txt, so search engines can find every page.
+The home page (index.html), ARTICLES.html (every article by subject), search.html and 404.html are generated here from
+README.md and CATEGORIES.md. The design lives in site-assets/ (style.css, site.js, fonts), copied to assets/.
+It also writes search-index.json, sitemap.xml and robots.txt.
 Files in site-static/ (for example a Google Search Console verification file) are copied as they are.
 """
-import html, os, re, shutil, subprocess, sys, urllib.parse
+import hashlib, html, json, os, re, shutil, subprocess, sys, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://gershonavi.github.io/WIKI/'
 REPO = 'https://github.com/gershonavi/WIKI'
 
-CSS = """
-body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.7;margin:0;color:#1f2328;background:#fff}
-header{background:#f6f8fa;border-bottom:1px solid #d0d7de;padding:.6em 1.2em}
-header a{margin-left:1.2em;font-weight:600;color:#0969da;text-decoration:none}
-main{max-width:52em;margin:0 auto;padding:1em 1.2em 3em}
-a{color:#0969da}
-img{max-width:100%;height:auto;display:block;margin:1em auto}
-pre,code{direction:ltr;font-family:ui-monospace,Consolas,monospace}
-pre{background:#f6f8fa;padding:.8em;overflow-x:auto}
-table{border-collapse:collapse;margin:1em 0}
-th,td{border:1px solid #d0d7de;padding:.3em .7em}
-blockquote{border-right:.25em solid #d0d7de;margin:0;padding:0 1em;color:#59636e}
-details{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:.4em .9em;margin:.8em 0}
-summary{cursor:pointer;font-weight:600}
-mjx-container[display="true"]{direction:ltr;overflow-x:auto;overflow-y:hidden}
-header{display:flex;flex-wrap:wrap;gap:.2em}
-.thm{border:1px solid #0969da;border-right:.35em solid #0969da;background:#f0f6ff;border-radius:6px;padding:.5em 1em;margin:1em 0}
-.pf1{border-right:.35em solid #1a7f37;background:#f4fbf6;padding:.4em 1em;margin:.8em 0;border-radius:4px}
-.pf2{border-right:.35em solid #bc4c00;background:#fff8f2;padding:.4em 1em;margin:.8em 0;border-radius:4px}
-.key{background:#fff3b0;padding:0 .2em;border-radius:3px}
-footer{border-top:1px solid #d0d7de;color:#59636e;font-size:.9em;padding:1em 1.2em;text-align:center}
-
-html{scroll-behavior:smooth}
-h1,h2,h3,h4,[id]{scroll-margin-top:4.2em}
-header{position:sticky;top:0;z-index:20;align-items:center;gap:.2em .4em;padding:.45em 1em;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-header>a,header summary{margin:0;padding:.3em .7em;border-radius:6px;font-weight:600;color:#0969da;text-decoration:none;font-size:.97em}
-header>a:hover,header summary:hover{background:#e7edf3}
-header details{background:none;border:0;padding:0;margin:0;position:relative}
-header summary{list-style:none;cursor:pointer;user-select:none}
-header summary::-webkit-details-marker{display:none}
-header summary::after{content:" ▾";font-size:.8em;color:#59636e}
-header details[open] summary{background:#e7edf3}
-header .drop{position:absolute;right:0;top:calc(100% + .3em);background:#fff;border:1px solid #d0d7de;border-radius:8px;box-shadow:0 8px 24px rgba(31,35,40,.15);padding:.5em;min-width:16em;z-index:30}
-header .drop a{margin:0;display:block;padding:.35em .7em;border-radius:5px;color:#1f2328;text-decoration:none;font-weight:500;white-space:nowrap}
-header .drop a:hover{background:#f0f6ff;color:#0969da}
-header .drop b{display:block;font-size:.78em;color:#59636e;padding:.5em .7em .1em;font-weight:600;letter-spacing:.02em}
-header .drop hr{border:0;border-top:1px solid #eaeef2;margin:.35em 0}
-header .gh{margin-right:auto;color:#59636e}
-body.hub main{max-width:68em}
-body.hub main>ul{columns:19em;column-gap:2.4em}
-body.hub main>ul li{break-inside:avoid}
-main h2{border-bottom:2px solid #d0d7de;padding-bottom:.25em;margin-top:2em}
-body.hub main h3{margin-top:1.6em}
-nav.sitemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:1em;margin:1.4em 0 2em}
-nav.sitemap .card{border:1px solid #d0d7de;border-radius:10px;padding:.8em 1em 1em;background:#fbfcfd}
-nav.sitemap .card.wide{grid-column:1/-1}
-nav.sitemap .card h4{margin:0 0 .6em;font-size:1.08em}
-nav.sitemap .card h4 a{color:#1f2328;text-decoration:none}
-nav.sitemap .card h4 a:hover{color:#0969da}
-nav.sitemap .card.c0{border-top:4px solid #1f6feb}
-nav.sitemap .card.c1{border-top:4px solid #1a7f37}
-nav.sitemap .card.c2{border-top:4px solid #bc4c00}
-nav.sitemap .card.c3{border-top:4px solid #8250df}
-nav.sitemap .chips{display:flex;flex-wrap:wrap;gap:.4em}
-nav.sitemap .row{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;margin:.15em 0 .55em}
-nav.sitemap .row>b{font-size:.86em;color:#59636e;font-weight:600;min-width:6.5em}
-nav.sitemap .chips a,nav.sitemap .row a{display:inline-flex;align-items:center;gap:.4em;padding:.22em .7em;border:1px solid #d0d7de;border-radius:999px;background:#fff;color:#1f2328;text-decoration:none;font-size:.9em;line-height:1.5}
-nav.sitemap .chips a:hover,nav.sitemap .row a:hover{border-color:#0969da;color:#0969da;background:#f0f6ff}
-nav.sitemap .chips span,nav.sitemap .row span{font-size:.8em;color:#59636e;background:#eef1f4;border-radius:999px;padding:0 .45em}
-a.totop{position:fixed;left:1.1em;bottom:1.1em;width:2.6em;height:2.6em;border-radius:50%;background:#0969da;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.15em;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.85;z-index:15}
-a.totop:hover{opacity:1}
-@media (max-width:40em){header .gh{display:none}header{padding:.35em .5em}header>a,header summary{padding:.3em .5em;font-size:.93em}header .drop{position:fixed;right:.5em;left:.5em;top:3.2em;min-width:0}header .drop a{white-space:normal}body.hub main>ul{columns:auto}}
-"""
+SITE_NAME = 'ויקי תורת המספרים בעברית'
 
 MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>"""
 
 
 def sources():
-    out = [('README.md', 'index.html')]
-    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'BIOINF.md', 'QUANTUM.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
+    out = []
+    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'BIOINF.md', 'QUANTUM.md', 'COMPLEXITY.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
         if os.path.exists(os.path.join(ROOT, f)):
             out.append((f, f[:-3] + '.html'))
     for d in ['pages', 'course', 'categories']:
@@ -142,167 +83,368 @@ def render(md):
     return r.stdout
 
 
-HUB_SKIP = {'LICENSE-CONTENT.html'}
-ROW_RULES = [  # (row title, label pattern, short chip text)
-    ('מתמטיקה', r'^(?:מתמטיקה לכיתה (\S+)|(גאומטריה) של המישור)$',
-     lambda m: 'כיתה ' + m.group(1) if m.group(1) else 'גאומטריה'),
-    ('ביוטכנולוגיה', r'^ביוטכנולוגיה לכיתה (\S+)$', lambda m: 'כיתה ' + m.group(1)),
-]
 TAG = re.compile(r'<[^>]+>')
+FIELDS = [  # subjects shown on the home page: field -> category names (a missing category is skipped)
+    ('מתמטיקה', ['תורת המספרים', 'מספרים ראשוניים', 'תורת המספרים האלגברית', 'תורת המספרים האנליטית', 'עקומים אליפטיים',
+                 'משוואות דיופנטיות', 'סדרות של מספרים שלמים', 'קומבינטוריקה', 'תורת החבורות', 'השערות מתמטיות']),
+    ('פיזיקה קלאסית', ['מכניקה קלאסית', 'אלקטרומגנטיות', 'אופטיקה', 'תרמודינמיקה', 'אקוסטיקה', 'דינמיקת זורמים',
+                       'מכניקה סטטיסטית', 'מגנטיות', 'אסטרופיזיקה', 'היסטוריה של הפיזיקה']),
+    ('פיזיקה מודרנית', ['מכניקת הקוונטים', 'תורת היחסות הפרטית', 'תורת היחסות הכללית', 'פיזיקה אטומית', 'פיזיקה גרעינית',
+                        'פיזיקת חלקיקים', 'פיזיקה של מצב מוצק', 'תורת השדות הקוונטית', 'מוליכים למחצה', 'קוסמולוגיה']),
+    ('ביולוגיה, כימיה וחישוב', ['ביולוגיה', 'ביוטכנולוגיה', 'גנומיקה', 'ביוכימיה', 'ביואינפורמטיקה', 'כימיה', 'מדע החומרים',
+                              'אלגוריתמים', 'מחשוב קוונטי', 'סטטיסטיקה']),
+]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
 
 
 def _plain(h):
     return html.unescape(TAG.sub('', h)).strip()
 
 
-def sitemap(body, dst):
-    """Cards of clickable topics built from the page's own headings (hub pages only)."""
-    heads = [(int(m.group(1)), m.group(2), _plain(m.group(3)), m.start(), m.end())
+def read(rel):
+    return open(os.path.join(ROOT, rel), encoding='utf-8').read()
+
+
+def href(path):
+    """repository path of a Markdown file -> URL-quoted path of its page"""
+    path = urllib.parse.unquote(path)
+    return urllib.parse.quote(path[:-3] + '.html' if path.endswith('.md') else path)
+
+
+# ---------- data read from README.md and CATEGORIES.md ----------
+
+def readme_section(name):
+    m = re.search(r'^## ' + re.escape(name) + r'[^\n]*\n(.*?)(?=^## |\Z)', read('README.md'), flags=re.S | re.M)
+    return m.group(1) if m else ''
+
+
+def courses(section):
+    """[(title, page, number of lessons, description)] from the '### [title](FILE.md) — N שיעורים' headings"""
+    out = []
+    for m in re.finditer(r'^### \[(.+?)\]\(([A-Z0-9]+)\.md\) — (\d+) שיעורים\n+([^\n#*]*)', readme_section(section), flags=re.M):
+        out.append((m.group(1), m.group(2) + '.html', int(m.group(3)), m.group(4).strip()))
+    return out
+
+
+def category_counts():
+    return {m.group(1): (href(m.group(2)), int(m.group(3)))
+            for m in re.finditer(r'^\* \[(.+?)\]\((categories/[^)]+\.md)\) \((\d+)\)', read('CATEGORIES.md'), flags=re.M)}
+
+
+# ---------- page parts ----------
+
+def menu(up):
+    math, bio = [], []
+    for title, url, n, _ in courses('תיכון'):
+        g = re.search(r'לכיתה (\S+?):?(?= |$)', title)
+        (bio if title.startswith('ביו') else math).append((f'כיתה {g.group(1)}' if g else title, url))
+    links = lambda items: ''.join(f'<a href="{up}{u}">{esc(t)}</a>' for t, u in items)
+    academic = [(t, u) for t, u, _, _ in courses('קורסים אקדמיים מלאים')]
+    return ('<nav class="menu" aria-label="ראשי">'
+            f'<details><summary>תיכון</summary><div class="drop"><b>מתמטיקה, 5 יחידות</b>{links(math)}<b>ביוטכנולוגיה</b>{links(bio)}'
+            f'<a href="{up}SCHOOL.html">כל שיעורי התיכון</a></div></details>'
+            f'<details><summary>אקדמיה</summary><div class="drop">{links(academic)}</div></details>'
+            f'<details><summary>ערכים</summary><div class="drop"><a href="{up}ARTICLES.html">לפי נושא</a>'
+            f'<a href="{up}CATEGORIES.html">קטגוריות ואינדקס א–ת</a><a href="{up}TERMS.html">ערכי המדעים</a></div></details></nav>')
+
+
+def search_form(up, full=False):
+    return (f'<form class="find" action="{up}search.html" role="search"{" data-full" if full else ""}>'
+            '<input type="search" name="q" autocomplete="off" aria-label="חיפוש שיעור או ערך" placeholder="חיפוש שיעור או ערך">'
+            '<button>חיפוש</button></form>')
+
+
+def toc(body, levels=3):
+    """nested list of the page's headings; '' when there are too few to be useful"""
+    heads = [(int(m.group(1)), m.group(2), re.sub(r'</?a\b[^>]*>', '', m.group(3)).strip())
              for m in re.finditer(r'<h([1-4]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, flags=re.S)]
+    if heads and heads[0][0] == 1:
+        heads = heads[1:]
     if len(heads) < 3:
-        return body
-    first = heads[0]
-    rest = heads[1:] if first[0] == 1 else heads
-    rest = [h for h in rest if not h[2].startswith('רישיון')]
-    if len(rest) < 2:
-        return body
-    top = min(h[0] for h in rest)
-    sub = top + 1
-
-    def count(i):
-        end = len(body)
-        for h in heads:
-            if h[3] > rest[i][3] and h[0] <= rest[i][0]:
-                end = h[3]
-                break
-        seg = body[rest[i][4]:end]
-        return len(re.findall(r'<li[ >]', seg))
-
-    def label(t):
-        t = re.sub(r'\s+—\s+\d+\s+שיעורים$', '', t)
-        t = re.sub(r'\s*\(\d+\)$', '', t)
-        t = t.replace(' (5 יח"ל)', '')
-        mm = re.match(r'^יחידה (\S+): (.+)$', t)
-        if mm:
-            return mm.group(1) + ' · ' + mm.group(2)
-        if ':' in t and len(t) > 34:
-            t = t.split(':')[0]
-        return t
-
-    def chip(i, text=None):
-        n = count(i)
-        badge = f'<span>{n}</span>' if n else ''
-        return f'<a href="#{rest[i][1]}">{html.escape(text or label(rest[i][2]))}{badge}</a>'
-
-    def chips_html(ids, card_title):
-        rows, loose = {}, []
-        for i in ids:
-            t = label(rest[i][2])
-            for name, rx, short in ROW_RULES:
-                mm = re.match(rx, t)
-                if mm:
-                    rows.setdefault(name, []).append(chip(i, short(mm)))
-                    break
-            else:
-                loose.append(chip(i))
-        if not rows:
-            return f'<div class="chips">{"".join(loose)}</div>'
-        outp = ''
-        for name, items in rows.items():
-            head = '' if (len(rows) == 1 and name == card_title) else f'<b>{name}</b>'
-            outp += f'<div class="row">{head}{"".join(items)}</div>'
-        if loose:
-            outp += f'<div class="chips">{"".join(loose)}</div>'
-        return outp
-
-    groups = []
-    for i, h in enumerate(rest):
-        if h[0] == top:
-            groups.append([i, []])
-        elif h[0] == sub and groups:
-            groups[-1][1].append(i)
-    cards = []
-    if not any(g[1] for g in groups):
-        chips = ''.join(chip(g[0]) for g in groups)
-        cards.append(f'<div class="card wide c0"><h4>בדף הזה</h4><div class="chips">{chips}</div></div>')
-    else:
-        for k, (gi, kids) in enumerate(groups):
-            title = html.escape(rest[gi][2])
-            wide = ' wide' if len(kids) > 14 else ''
-            inner = chips_html(kids, rest[gi][2]) if kids else ''
-            cards.append(f'<div class="card c{k % 4}{wide}"><h4><a href="#{rest[gi][1]}">{title}</a></h4>{inner}</div>')
-    nav = '<nav class="sitemap" aria-label="מפת הדף">' + ''.join(cards) + '</nav>\n'
-    pos = rest[0][3]
-    pre = body[:pos].rstrip()
-    if pre.endswith('<hr />'):
-        pos = len(pre) - len('<hr />')
-    return body[:pos] + nav + body[pos:]
+        return ''
+    tops = sorted({h[0] for h in heads})[:2]
+    if sum(h[0] in tops for h in heads) > 60:
+        tops = tops[:1]
+    heads = [h for h in heads if h[0] in tops]
+    if not 3 <= len(heads) <= 60:
+        return ''
+    out, inside = '<ul>', False
+    for k, (lv, hid, text) in enumerate(heads):
+        link = f'<a href="#{esc(hid)}">{text}</a>'
+        if lv == tops[0]:
+            out += ('</ul>' if inside else '') + ('</li>' if k else '') + f'<li>{link}'
+            inside = False
+        else:
+            if not k:
+                out += '<li>'
+            out += ('' if inside else '<ul>') + f'<li>{link}</li>'
+            inside = True
+    out += ('</ul>' if inside else '') + '</li></ul>'
+    return f'<nav class="toc" aria-label="תוכן הדף"><details><summary>בדף הזה</summary>{out}</details></nav>'
 
 
-def page(title, desc, body, url, depth, cls=''):
-    up = '../' * depth
+PAGER = re.compile(r'<p><strong>השיעור (?:הקודם|הבא):</strong>.*?</p>', re.S)
+
+
+def pager(body):
+    """the 'previous lesson · next lesson' line -> a two-sided bar"""
+    def bar(m):
+        t = m.group(0)
+        prev = re.search(r'<strong>השיעור הקודם:</strong>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', t, flags=re.S)
+        nxt = re.search(r'<strong>(השיעור הבא|הקורס הבא):</strong>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', t, flags=re.S)
+        if not nxt and prev and t.count('<a ') > 1:
+            return t          # another kind of line (back to the course and so on): leave as written
+        out = ''
+        if prev:
+            out += f'<a class="prev" href="{prev.group(1)}"><small>השיעור הקודם</small>{prev.group(2)}</a>'
+        if nxt:
+            out += f'<a class="next" href="{nxt.group(2)}"><small>{nxt.group(1)}</small>{nxt.group(3)}</a>'
+        return f'<nav class="pager" aria-label="מעבר בין שיעורים">{out}</nav>' if out else t
+    return PAGER.sub(bar, body)
+
+
+def crumb(md, dst):
+    if dst.startswith('course/'):
+        m = re.search(r'<sub>חלק מ[^\[]*\[([^\]]+)\]\(\.\./([A-Z0-9]+)\.md\)', md)
+        if m:
+            return f'<p class="crumb"><a href="../{m.group(2)}.html">{esc(m.group(1))}</a></p>', m.group(1)
+    if dst.startswith('pages/'):
+        m = re.search(r'^קטגוריות: \[([^\]]+)\]\(\.\./([^)]+)\)', md, flags=re.M)
+        if m:
+            return f'<p class="crumb"><a href="../{href(m.group(2))}">{esc(m.group(1))}</a></p>', m.group(1)
+    if dst.startswith('categories/'):
+        return '<p class="crumb"><a href="../CATEGORIES.html">קטגוריות</a></p>', ''
+    return '', ''
+
+
+def page(title, desc, main, url, up='', cls='', head='', aside='', big_search=False):
+    math = MATHJAX if 'class="math' in main or '\\(' in main or '\\[' in main else ''
+    full = title if title == SITE_NAME else f'{title} – {SITE_NAME}'
+    canon = f'<link rel="canonical" href="{url}">' if url else '<meta name="robots" content="noindex">'
+    shell = 'shell with-toc' if aside else 'shell'
     return f"""<!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-root="{up}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} – תורת המספרים בעברית</title>
-<meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}">
-<style>{CSS}</style>
-{MATHJAX}
+<title>{esc(full)}</title>
+<meta name="description" content="{esc(desc)}">
+{canon}
+<link rel="preload" href="{up}assets/fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/style.css?{VERSION}">
+<script defer src="{up}assets/site.js?{VERSION}"></script>
+{math}
 </head>
-<body{(' class="' + cls + '"') if cls else ''}>
-<header id="top"><a href="{up}index.html">דף הבית</a><details><summary>תיכון</summary><div class="drop"><a href="{up}SCHOOL.html">כל קורסי התיכון</a><hr><b>מתמטיקה (5 יח"ל)</b><a href="{up}GRADE9.html">כיתה ט</a><a href="{up}GRADE10.html">כיתה י</a><a href="{up}GRADE11.html">כיתה יא</a><a href="{up}GRADE12.html">כיתה יב</a><a href="{up}GEOMETRY.html">גאומטריה של המישור</a><hr><b>ביוטכנולוגיה</b><a href="{up}BIOTECH9.html">כיתה ט</a><a href="{up}BIOTECH10.html">כיתה י</a><a href="{up}BIOTECH11.html">כיתה יא</a><a href="{up}BIOTECH12.html">כיתה יב</a></div></details><details><summary>קורסים אקדמיים</summary><div class="drop"><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}BIOINF.html">ביואינפורמטיקה</a><a href="{up}QUANTUM.html">מכניקת הקוונטים ומחשוב קוונטי</a><a href="{up}PROOFS.html">שיטות הוכחה</a></div></details><details><summary>ערכים</summary><div class="drop"><a href="{up}index.html#ערכי-ויקיפדיה-בעברית">כל הערכים לפי נושא</a><a href="{up}CATEGORIES.html">קטגוריות ואינדקס א–ת</a><a href="{up}TERMS.html">ערכי המדעים</a></div></details><a class="gh" href="{REPO}">GitHub</a></header>
-<main>
-{body}
+<body class="{cls}">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top" id="top"><div class="bar"><a class="brand" href="{up}index.html">{SITE_NAME}</a>{menu_cached(up)}{'' if big_search else search_form(up)}</div></header>
+<div class="{shell}">
+{aside}
+<main id="main">
+{main}
 </main>
-<footer>מותר להעתיק ולשנות כל דבר באתר, בתנאי שמציינים את המקור: WIKI — gershonavi. הקורסים והאיורים ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY 4.0</a>; הערכים המתורגמים מוויקיפדיה ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY-SA 4.0</a>; הקוד ברישיון <a href="{REPO}/blob/main/LICENSE">MIT</a>.</footer>
-<a class="totop" href="#top" title="חזרה למעלה" aria-label="חזרה למעלה">&#8593;</a>
-<script>(function(){{var ds=document.querySelectorAll("header details");ds.forEach(function(d){{d.addEventListener("toggle",function(){{if(d.open)ds.forEach(function(o){{if(o!==d)o.removeAttribute("open")}})}})}});document.addEventListener("click",function(e){{ds.forEach(function(d){{if(!d.contains(e.target))d.removeAttribute("open")}})}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")ds.forEach(function(d){{d.removeAttribute("open")}})}});}})();</script>
+</div>
+<footer><div class="foot"><p>מותר להעתיק ולשנות כל דבר באתר, בתנאי שמציינים את המקור: WIKI — gershonavi. הקורסים והאיורים ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY 4.0</a>, הערכים שמבוססים על ויקיפדיה ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY-SA 4.0</a>, והקוד ברישיון <a href="{REPO}/blob/main/LICENSE">MIT</a>.</p><p><a href="{REPO}">קוד המקור ב-GitHub</a></p></div></footer>
 </body>
 </html>
 """
 
 
-def main(out):
+VERSION = ''
+_menus = {}
+
+
+def menu_cached(up):
+    if up not in _menus:
+        _menus[up] = menu(up)
+    return _menus[up]
+
+
+# ---------- generated pages ----------
+
+def home(n_articles):
+    week = {'math': {}, 'bio': {}}
+    extra = []
+    for title, url, n, desc in courses('תיכון'):
+        g = re.search(r'לכיתה (\S+?):?(?= |$)', title)
+        if g:
+            week['bio' if title.startswith('ביו') else 'math'][g.group(1)] = (url, n, desc)
+        else:
+            extra.append((title, url, n, desc))
+
+    def row(name, note, cells):
+        out = f'<div class="subject">{name}<small>{note}</small></div>'
+        for g in ('ט', 'י', 'יא', 'יב'):
+            if g in cells:
+                url, n, desc = cells[g]
+                out += f'<a href="{url}"><b>כיתה {g}</b><span>{esc(desc)}</span><small>{n} שיעורים</small></a>'
+            else:
+                out += '<div></div>'
+        return out
+    table = row('מתמטיקה', '5 יחידות לימוד', week['math'])
+    for title, url, n, desc in extra:
+        table += (f'<div class="subject">{esc(title.split(" ")[0])}<small>מהיסודות</small></div>'
+                  f'<a class="span" href="{url}"><b>{esc(title)}</b><span>{esc(desc)}</span><small>{n} שיעורים</small></a>')
+    table += row('ביוטכנולוגיה', 'מגמה', week['bio'])
+    degree = ''.join(f'<li><a href="{u}"><b>{esc(t)}</b><span>{esc(d)}</span><small>{n} שיעורים</small></a></li>'
+                     for t, u, n, d in courses('קורסים אקדמיים מלאים'))
+    cats, fields = category_counts(), ''
+    for name, items in FIELDS:
+        rows = ''.join(f'<li><a href="{cats[c][0]}">{esc(c)}</a><span>{cats[c][1]}</span></li>' for c in items if c in cats)
+        fields += f'<div><h3>{name}</h3><ul>{rows}</ul></div>'
+    return f"""<h1>שיעורים וערכים במתמטיקה ובמדעים</h1>
+<p class="lead">קורסים מלאים בעברית, מכיתה ט ועד רמת תואר, עם דוגמאות פתורות ותרגילים עם פתרונות. הכול פתוח וחינם.</p>
+{search_form('')}
+<section aria-labelledby="תיכון"><h2 id="תיכון">תיכון</h2>
+<div class="week">{table}</div></section>
+<section aria-labelledby="קורסים-אקדמיים-מלאים"><h2 id="קורסים-אקדמיים-מלאים">קורסים אקדמיים</h2>
+<ul class="degree">{degree}</ul></section>
+<section aria-labelledby="ערכי-ויקיפדיה-בעברית"><h2 id="ערכי-ויקיפדיה-בעברית">ערכים לפי נושא</h2>
+<p>{n_articles:,} ערכים אנציקלופדיים. אפשר לעיין גם ב<a href="ARTICLES.html">רשימה המלאה לפי נושא</a> או ב<a href="CATEGORIES.html">אינדקס א–ת</a>.</p>
+<div class="fields">{fields}</div></section>"""
+
+
+def letters(body):
+    """row of links to the alphabetical sections of CATEGORIES.md"""
+    items = re.findall(r'<h3 id="([^"]+)"[^>]*>([^<]{1,4})</h3>', body)
+    if len(items) < 10:
+        return body
+    nav = '<nav class="letters" aria-label="קפיצה לאות">' + ''.join(f'<a href="#{esc(i)}">{t}</a>' for i, t in items) + '</nav>'
+    return re.sub(r'(<h1[^>]*>.*?</h1>)', lambda m: m.group(1) + nav, body, count=1, flags=re.S)
+
+
+def image(m):
+    tag = re.sub(r'\s(?:width|height|align)="[^"]*"', '', m.group(0)).replace('<img ', '<img loading="lazy" ')
+    src = re.search(r'src="([^"]+)"', tag)
+    if src and re.search(r'img/[LX][^"/]*\.svg$', src.group(1)):      # wide multi-panel figures: open full size on click
+        return f'<a class="zoom" href="{src.group(1)}" title="פתיחת האיור בגודל מלא">{tag}</a>'
+    return tag
+
+
+WIDE = {'CATEGORIES.html', 'ARTICLES.html', 'TERMS.html'}
+
+
+def convert(job):
+    """one Markdown file -> (destination, html, search row)"""
+    src, dst, md = job
+    title, desc = title_and_description(md)
+    body = render(fix_links(fix_math(md), src))
+    up = '../' * dst.count('/')
+    line, note = crumb(md, dst)
+    kind = {'course': 0, 'pages': 1, 'categories': 3}.get(dst.split('/')[0], 2)
+    cls, aside = 'plain', ''
+    if kind == 0:
+        body = pager(body)
+        body = body.replace('<p><strong>מה נלמד:</strong>', '<p class="aim"><strong>מה נלמד:</strong>', 1)
+    if kind == 3:
+        cls = 'hub wide'
+    elif dst in WIDE:
+        cls = 'hub wide'
+        body = letters(body)
+    else:
+        aside = toc(body)
+        cls = ('hub ' if kind == 2 and dst != 'LICENSE-CONTENT.html' else '') + ('' if aside else 'plain')
+    # descriptions of figures: drop wiki math tags; size hints meant for GitHub are left to the stylesheet
+    body = re.sub(r'<img\b[^>]*?alt="[^"]*"', lambda m: re.sub(r'</?math>|&lt;/?math&gt;', '', m.group(0)), body)
+    body = re.sub(r'<img\b(?:[^>"]|"[^"]*")*>', image, body)
+    url = BASE + urllib.parse.quote(dst)
+    out = page(title, desc, line + body, url, up, cls.strip(), aside=aside)
+    name = re.sub(r'^קטגוריה: ', '', title)
+    return dst, out, [name, urllib.parse.quote(dst), kind, note, '']
+
+
+def other_names():
+    """search aliases: English titles (sources.tsv) and link aliases (LINK-ALIASES.tsv)"""
+    names = {}
+    for f, flip in (('sources.tsv', False), ('LINK-ALIASES.tsv', True)):
+        path = os.path.join(ROOT, f)
+        if not os.path.exists(path):
+            continue
+        for l in open(path, encoding='utf-8'):
+            p = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(p) < 2:
+                continue
+            he, other = (p[1], p[0]) if flip else (p[0], p[1])
+            other = '' if other.startswith('orig:') else other.replace('ruorig:', '').replace('ru:', '')
+            if other:
+                names.setdefault(he, []).append(other)
+    return names
+
+
+def commit_dates():
+    """{path: date of the last commit touching it}, in one pass over the history"""
+    dates, day = {}, None
+    try:
+        log = subprocess.run(['git', '-c', 'core.quotepath=off', 'log', '--format=@%cs', '--name-only'], cwd=ROOT,
+                             capture_output=True, text=True).stdout
+    except OSError:
+        return dates
+    for l in log.splitlines():
+        if l.startswith('@'):
+            day = l[1:]
+        elif l:
+            dates.setdefault(l, day)
+    return dates
+
+
+def main(out, only=None):
+    global VERSION
     if os.path.exists(out):
         shutil.rmtree(out)
-    os.makedirs(os.path.join(out, 'pages'))
-    os.makedirs(os.path.join(out, 'course'))
-    os.makedirs(os.path.join(out, 'categories'))
+    for d in ('pages', 'course', 'categories'):
+        os.makedirs(os.path.join(out, d))
+    assets = os.path.join(ROOT, 'site-assets')
+    shutil.copytree(assets, os.path.join(out, 'assets'))
     shutil.copytree(os.path.join(ROOT, 'course', 'img'), os.path.join(out, 'course', 'img'))
+    VERSION = hashlib.sha1(b''.join(open(os.path.join(assets, f), 'rb').read() for f in ('style.css', 'site.js'))).hexdigest()[:8]
     static = os.path.join(ROOT, 'site-static')
     if os.path.isdir(static):
         for f in os.listdir(static):
             shutil.copyfile(os.path.join(static, f), os.path.join(out, f))
-    urls = []
-    def last_changed(src):
-        """date of the last commit touching src (so the sitemap's lastmod is real, not the build date)"""
-        try:
-            return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', src], cwd=ROOT,
-                                  capture_output=True, text=True).stdout.strip() or None
-        except OSError:
-            return None
-    for src, dst in sources():
-        md = open(os.path.join(ROOT, src), encoding='utf-8').read()
-        title, desc = title_and_description(md)
-        md = fix_links(fix_math(md), src)
-        url = BASE + urllib.parse.quote(dst if dst != 'index.html' else '')
-        body = render(md)
-        hub = '/' not in dst and dst not in HUB_SKIP
-        if hub:
-            body = sitemap(body, dst)
-        cls = ('hub home' if dst == 'index.html' else 'hub') if hub else ''
-        open(os.path.join(out, dst), 'w', encoding='utf-8').write(page(title, desc, body, url, dst.count('/'), cls))
-        urls.append((url, last_changed(src)))
+    for up in ('', '../'):
+        menu_cached(up)
+
+    def write(dst, text):
+        with open(os.path.join(out, dst), 'w', encoding='utf-8') as f:
+            f.write(text)
+
+    jobs = [(s, d, read(s)) for s, d in sources() if only is None or only(d)]
+    everything = readme_section('ערכי ויקיפדיה בעברית')
+    if everything:
+        lists = everything[everything.index('### '):]
+        n = len([f for f in os.listdir(os.path.join(ROOT, 'pages')) if f.endswith('.md')])
+        jobs.append(('README.md', 'ARTICLES.html', f'# כל הערכים לפי נושא\n\n{n:,} ערכים. כל ערך מופיע פעם אחת, תחת הנושא הראשי שלו. '
+                     'ב[דף הקטגוריות](CATEGORIES.md) הוא יכול להופיע בכמה נושאים.\n\n<div class="dense">\n\n'
+                     + re.sub(r' – ru:', ' – ', re.sub(r'^### ', '## ', lists, flags=re.M)) + '\n\n</div>\n'))
+    names, index, urls, dates = other_names(), [], [], commit_dates()
     today = date.today().isoformat()
+    urls.append((BASE, dates.get('README.md') or today))
+    with ThreadPoolExecutor(max_workers=2 * (os.cpu_count() or 2)) as pool:
+        for (src, _, _), (dst, text, row) in zip(jobs, pool.map(convert, jobs)):
+            write(dst, text)
+            row[4] = ' '.join(names.get(os.path.basename(src)[:-3], [])) if dst.startswith('pages/') else ''
+            if dst != 'LICENSE-CONTENT.html':
+                index.append(row)
+            urls.append((BASE + urllib.parse.quote(dst), dates.get(src) or today))
+    n_articles = len([f for f in os.listdir(os.path.join(ROOT, 'pages')) if f.endswith('.md')])
+    write('index.html', page(SITE_NAME, 'קורסים מלאים בעברית במתמטיקה, בפיזיקה, בביוטכנולוגיה ובביואינפורמטיקה, מכיתה ט ועד רמת תואר, '
+                             'ואלפי ערכים אנציקלופדיים.', home(n_articles), BASE, '', 'home', big_search=True))
+    write('search.html', page('חיפוש', 'חיפוש בשיעורים ובערכים.', '<h1>חיפוש</h1>' + search_form('', True) +
+                              '<noscript><p>החיפוש דורש JavaScript. אפשר למצוא כל ערך גם ב<a href="CATEGORIES.html">אינדקס א–ת</a>.</p></noscript>'
+                              '<p id="results-count" role="status"></p><ul class="results" id="results"></ul>', '', '', 'plain search-page',
+                              big_search=True))
+    write('404.html', page('הדף לא נמצא', 'הדף לא נמצא.', '<h1>הדף לא נמצא</h1><p>ייתכן שהכתובת השתנתה. חפשו את השם של השיעור או הערך, '
+                           'או חזרו ל<a href="/WIKI/index.html">דף הבית</a>.</p>', '', '/WIKI/', 'plain'))
+    write('search-index.json', json.dumps(index, ensure_ascii=False, separators=(',', ':')))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'<url><loc>{html.escape(u)}</loc><lastmod>{d or today}</lastmod></url>' for u, d in urls]
+    sm += [f'<url><loc>{html.escape(u)}</loc><lastmod>{d}</lastmod></url>' for u, d in urls]
     sm.append('</urlset>')
-    open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
-    open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-    open(os.path.join(out, '.nojekyll'), 'w').close()
+    write('sitemap.xml', '\n'.join(sm) + '\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+    write('.nojekyll', '')
     print(f'built {len(urls)} pages into {out}')
 
 

@@ -151,7 +151,7 @@ J_\mu|0\rangle=k_\mu|\pi\rangle ,
 \partial_\mu J^\mu|0\rangle=k^\mu k_\mu|\pi\rangle=m_\pi^2|\pi\rangle=0 .
 ```
 
- לכן הפיונים האלה חסרי מסה, $`m_\pi^2=0`$, בהתאם ל[משפט גולדסטון](https://he.wikipedia.org/wiki/%D7%9E%D7%A9%D7%A4%D7%98_%D7%92%D7%95%D7%9C%D7%93%D7%A1%D7%98%D7%95%D7%9F).
+ לכן הפיונים האלה חסרי מסה, $`m_\pi^2=0`$, בהתאם ל[משפט גולדסטון](https://he.wikipedia.org/wiki/%D7%91%D7%95%D7%96%D7%95%D7%9F_%D7%92%D7%95%D7%9C%D7%93%D7%A1%D7%98%D7%95%D7%9F).
 
 אם מסתכלים על איבר מטריצת הפיזור, מקבלים
 
