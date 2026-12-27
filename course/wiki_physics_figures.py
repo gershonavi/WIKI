@@ -65373,6 +65373,18 @@ def _l3447():
     plt.tight_layout()
     save('L3447-1-griffith')
 
+@fig('H1021-1-conservation-law')
+def _h1021():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; t = np.linspace(0, 2, 400); K = .5 * np.sin(2 * np.pi * t) ** 2; U = .5 * np.cos(2 * np.pi * t) ** 2
+    a.plot(t, K, color=RED, lw=2.3, label='kinetic'); a.plot(t, U, color=BLUE, lw=2.3, label='elastic'); a.plot(t, K + U, color='k', lw=2.5, label='sum'); a.set_ylim(0, .72); a.legend(ncol=3, fontsize=9, loc='upper center'); a.set_xlabel('time (periods)'); a.set_ylabel('energy (units of k A^2)'); a.set_title('Two masses on a spring')
+    b = ax[1]; x = np.linspace(0, 10, 500)
+    for k, (c0, w, al) in enumerate(((1.8, .5, .8), (4.6, .8, .55), (8, 1.2, .35))): y = np.exp(-(x - c0) ** 2 / 2 / w ** 2) / w; b.fill_between(x, y, color=BLUE, alpha=al * .6); b.plot(x, y, color=BLUE, lw=1.5); b.text(c0, y.max() + .07, f't = {k}\narea 2.51', ha='center', fontsize=9)
+    b.annotate('', (7.4, 1.95), (4.4, 1.95), arrowprops=dict(arrowstyle='->', color=RED, lw=2)); b.text(5.9, 2.03, 'current', color=RED, ha='center'); b.set_ylim(0, 2.6); b.set_xlabel('position'); b.set_ylabel('density'); b.set_title('Drifting and spreading, total unchanged')
+    c_ = ax[2]; Q = .782; T = np.linspace(0, Q, 400); m = .511; E = T + m; p = np.sqrt(E * E - m * m); eta = 2 * np.pi / 137.036 * E / np.maximum(p, 1e-6); F = eta / (1 - np.exp(-eta)); S = F * p * E * (Q - T) ** 2; S /= S.max()
+    c_.plot(T, S, color=BLUE, lw=2.5, label='electrons from neutron decay'); c_.axvline(Q, color=RED, lw=2.5, ls='--', label='if only a proton and an electron came out'); c_.set_xlim(0, .9); c_.set_ylim(0, 1.45); c_.legend(fontsize=9, loc='upper left'); c_.set_xlabel('kinetic energy of the electron (MeV)'); c_.set_ylabel('relative number'); c_.set_title('The missing energy: a neutrino')
+    plt.tight_layout()
+    save('H1021-1-conservation-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

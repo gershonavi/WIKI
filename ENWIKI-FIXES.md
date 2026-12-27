@@ -6198,3 +6198,7 @@ Status: proposed, not yet edited.
 - The lead dates the first run of the Metropolitan-Vickers F.2 to 1941, while the section on the engine says that it first ran later in 1940. The two dates should be reconciled against a source.
 - The text dates the paper "The phenomenon of rupture and flow in solids" to 1920, but the reference list gives 1921 (read in 1920, published in 1921), and the title is "The Phenomena of Rupture and Flow in Solids".
 - Status: proposed, not yet edited.
+
+## 1473. Conservation law
+- Table of exact conservation laws: the row for colour charge gives 3 as the number of parameters of the SU(3) symmetry, and the row for weak isospin gives 1 for SU(2). The groups have 8 and 3 generators; the numbers of commuting (simultaneously measurable) charges are 2 and 1. The column should say what it counts and use one convention. To be checked against the live table before editing.
+- Status: proposed, not yet edited.
