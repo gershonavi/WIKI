@@ -60706,6 +60706,40 @@ def _l2306():
     plt.tight_layout()
     save('L2306-1-hydroxyapatite')
 
+@fig('L3423-1-ellipsometry')
+def _l3423():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ns, nf, lam = 3.882 - 0.019j, 1.457, 632.8
+
+    def ell(d, th):
+        s = np.sin(np.radians(th)); q = lambda e: np.sqrt(e - s * s + 0j)
+        e0, e1, e2 = 1.0, nf ** 2, ns ** 2
+        q0, q1, q2 = q(e0), q(e1), q(e2)
+        rs = lambda a, b: (a - b) / (a + b)
+        rp = lambda ea, qa, eb, qb: (eb * qa - ea * qb) / (eb * qa + ea * qb)
+        ph = np.exp(-2j * 2 * np.pi * d / lam * q1)
+        tot = lambda r1, r2: (r1 + r2 * ph) / (1 + r1 * r2 * ph)
+        r = tot(rp(e0, q0, e1, q1), rp(e1, q1, e2, q2)) / tot(rs(q0, q1), rs(q1, q2))
+        return np.degrees(np.arctan(np.abs(r))), np.degrees(np.angle(r)) % 360
+    a = ax[0]
+    th = np.linspace(20, 89, 600); p, d = ell(0.0, th)
+    a.plot(th, p, color=BLUE, lw=2, label='Psi'); a.plot(th, d, color=RED, lw=2, label='Delta')
+    a.axvline(75.55, color='0.5', ls=':', lw=1); a.text(60, 95, 'Brewster 75.6 deg', fontsize=8)
+    a.set_xlabel('angle of incidence (deg)'); a.set_ylabel('degrees'); a.set_title('Bare silicon at 632.8 nm'); a.legend(fontsize=9, loc='center left')
+    b = ax[1]
+    t = np.linspace(0, 20, 200); p, d = ell(t, 70.0)
+    b.plot(t, d, color=RED, lw=2, label='Delta'); b.plot(t, 179.23 - 2.8646 * t, color='0.5', ls='--', lw=1.2, label='Drude: -2.86 deg per nm')
+    b.plot(t, p, color=BLUE, lw=2, label='Psi')
+    b.set_xlabel('oxide thickness (nm), 70 deg'); b.set_ylabel('degrees'); b.set_title('Delta sees sub-nanometre films'); b.legend(fontsize=8, loc='center right')
+    c = ax[2]
+    t = np.linspace(0, 284.155, 1200); p, d = ell(t, 70.0)
+    c.plot(p, d, color=GREEN, lw=1.5)
+    for x in (0, 10, 50, 100, 150, 200, 250):
+        pp, dd = ell(float(x), 70.0); c.plot(pp, dd, 'o', color=BLUE, ms=4); c.text(pp + 1, dd + 4, '%d nm' % x, fontsize=8)
+    c.set_xlabel('Psi (deg)'); c.set_ylabel('Delta (deg)'); c.set_title('Closed path: period 284 nm'); c.set_xlim(0, 95)
+    plt.tight_layout()
+    save('L3423-1-ellipsometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

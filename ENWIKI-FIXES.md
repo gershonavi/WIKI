@@ -5472,3 +5472,7 @@ Status: proposed, not yet edited.
 - The bone mineral content is given once as "up to 50% by volume and 70% by weight" and once as "65 to 70% of the mass", while the embedded reference text speaks of about 50% of dry weight; the bases (wet mass, dry mass, volume) are not stated or reconciled.
 - A stray, unattributed sentence about bone inorganic matter and imperfect crystals sits in the reference list and belongs in the body text.
 - Status: proposed, not yet edited.
+
+## 1303. Ellipsometry
+- No errors found.
+- Status: proposed, not yet edited.
