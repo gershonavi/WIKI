@@ -60450,6 +60450,39 @@ def _l1124():
     plt.tight_layout()
     save('L1124-1-pound-rebka')
 
+@fig('L1125-1-macroscopic-quantum')
+def _l1125():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]
+    # triangular vortex lattice in a rotating bucket: 2000 per cm^2 at 1 rad/s -> 37 vortices in a small disc
+    pts = [(i + 0.5 * j, j * np.sqrt(3) / 2) for i in range(-6, 7) for j in range(-6, 7)]
+    pts = np.array([p for p in pts if np.hypot(*p) < 3.05])
+    s = 1.0
+    x = np.linspace(-3.8, 3.8, 260); X, Y = np.meshgrid(x, x)
+    ph = np.zeros_like(X)
+    for p in pts: ph += np.arctan2(Y - p[1], X - p[0])
+    ph = np.where(np.hypot(X, Y) < 3.7, np.mod(ph, 2 * np.pi), np.nan)
+    im = a.imshow(ph, extent=[-3.8, 3.8, -3.8, 3.8], origin='lower', cmap='twilight', alpha=0.85)
+    a.plot(pts[:, 0], pts[:, 1], 'o', color='w', mec='k', ms=5)
+    a.add_patch(Circle((0, 0), 3.7, fill=False, ec='k', lw=2)); a.axis('off')
+    plt.colorbar(im, ax=a, shrink=0.75, label='phase (rad)')
+    a.set_title(f'Rotating superfluid: {len(pts)} vortices,\nphase winds by 2 pi round each')
+    b = ax[1]
+    ph_ = np.linspace(-2.2, 2.2, 1000)
+    b.plot(ph_, ph_ , color='0.6', ls='--', lw=1, label='applied flux'); b.step(ph_, np.round(ph_), where='mid', color=BLUE, lw=2.2, label='trapped flux in a thick ring')
+    b2 = b.twinx(); b2.plot(ph_, np.abs(np.cos(np.pi * ph_)), color=RED, lw=1.8); b2.set_ylabel('SQUID critical current / 2 I0', color=RED); b2.set_ylim(-0.05, 2.6); b2.spines['right'].set_visible(True)
+    b.set_ylim(-3.6, 2.4); b.set_xlabel('applied flux / (h/2e)'); b.set_ylabel('flux in the ring / (h/2e)', color=BLUE)
+    b.set_title('Flux quantisation and SQUID interference'); b.legend(fontsize=8, loc='upper left')
+    c_ = ax[2]
+    T = np.logspace(-3, 0.5, 300)
+    for fr, col, lab in ((5e9, BLUE, '5 GHz (superconducting circuit)'), (6e9, GREEN, '6 GHz (mechanical resonator, 2010)'), (1e6, RED, '1 MHz (vibrating membrane)')):
+        c_.loglog(T, 1 / np.expm1(np.minimum(h * fr / (kB * T), 600)), color=col, lw=2, label=lab)
+    c_.axhline(1, color='0.5', ls=':', lw=1); c_.text(1.1e-3, 1.4, 'one quantum', fontsize=9); c_.axvline(0.025, color='0.7', lw=1); c_.text(0.027, 3e-5, '25 mK', fontsize=9)
+    c_.set_ylim(1e-6, 1e6); c_.set_xlabel('temperature (K)'); c_.set_ylabel('mean number of thermal quanta')
+    c_.set_title('When a macroscopic oscillator is quantum'); c_.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1125-1-macroscopic-quantum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

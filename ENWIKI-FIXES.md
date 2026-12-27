@@ -5437,3 +5437,7 @@ Status: proposed, not yet edited.
 ## 1294. Pound–Rebka experiment
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1295. Macroscopic quantum phenomena
+- No errors found.
+- Status: proposed, not yet edited.
