@@ -6234,3 +6234,7 @@ Status: proposed, not yet edited.
 ## 1481. High-electron-mobility transistor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1482. Friedmann equations
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.

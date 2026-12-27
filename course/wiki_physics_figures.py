@@ -65584,6 +65584,26 @@ def _l3446():
     plt.tight_layout()
     save('L3446-1-hemt')
 
+@fig('H1025-1-friedmann')
+def _h1025():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); TH = 14.443; a_ = np.linspace(1e-4, 3, 6000)
+    def model(Om, OL):
+        Ok = 1 - Om - OL; E2 = Om / a_ + Ok + OL * a_ ** 2; ok = E2 > 0; n = len(a_) if ok.all() else np.argmin(ok); y = 1 / np.sqrt(E2[:n]); t = np.concatenate([[0], np.cumsum((y[1:] + y[:-1]) / 2 * np.diff(a_[:n]))]) * TH; return t, a_[:n]
+    p = ax[0]
+    for Om, OL, c, l in ((.311, .689, BLUE, 'matter 0.31, dark energy 0.69'), (1, 0, GREEN, 'matter only, critical density'), (3, 0, RED, 'three times critical: recollapses')):
+        t, y = model(Om, OL); t0 = np.interp(1, y, t); T = t - t0
+        if Om > 2: T = np.concatenate([T, 2 * T[-1] - T[::-1]]); y = np.concatenate([y, y[::-1]])
+        p.plot(T, y, color=c, lw=2.5, label=l)
+    p.plot(0, 1, 'o', color='k'); p.text(.8, .88, 'today'); p.axhline(0, color='k', lw=.6); p.set_xlim(-15, 25); p.set_ylim(0, 3.4); p.legend(fontsize=9, loc='upper left'); p.set_xlabel('time from today (billion years)'); p.set_ylabel('scale factor a'); p.set_title('Three universes, same expansion rate today')
+    b = ax[1]; a = np.logspace(-6, 1, 300); R, M, L = 9.1e-5 / a ** 4, .311 / a ** 3, .689 + 0 * a
+    for y, c, l in ((R, RED, 'radiation'), (M, GREEN, 'matter'), (L, BLUE, 'dark energy')): b.loglog(a, y, color=c, lw=2.5, label=l)
+    b.axvline(1, color='k', ls=':'); b.set_ylim(1e-6, 1e22); b.legend(); b.set_xlabel('scale factor a'); b.set_ylabel('density / critical density today'); b.set_title('What dilutes, and how fast')
+    c_ = ax[2]; S = R + M + L; c_.stackplot(a, R / S, M / S, L / S, colors=[RED, GREEN, BLUE], alpha=.6); c_.set_xscale('log'); c_.set_xlim(1e-6, 10); c_.set_ylim(0, 1); c_.axvline(1, color='k', ls=':')
+    for x, y, s in ((1e-5, .5, 'radiation'), (2.5e-2, .5, 'matter'), (3.6, .55, 'dark\nenergy')): c_.text(x, y, s, ha='center', va='center', fontweight='bold')
+    c_.set_xlabel('scale factor a'); c_.set_ylabel('share of the total'); c_.set_title('Who is in charge?')
+    plt.tight_layout()
+    save('H1025-1-friedmann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
