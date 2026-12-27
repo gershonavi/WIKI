@@ -6230,3 +6230,7 @@ Status: proposed, not yet edited.
 ## 1480. Newtonian fluid
 - "Generalised (anisotropic) case": the text describes the off-diagonal components of a nine-element viscosity tensor as turbulent eddy viscosity and the diagonal ones as molecular viscosity. Eddy viscosity is a closure for averaged turbulent flow and not a property of an anisotropic Newtonian fluid; a linear relation between two second-rank tensors needs a fourth-rank tensor, as the article itself says earlier. To be checked against the cited source before editing.
 - Status: proposed, not yet edited.
+
+## 1481. High-electron-mobility transistor
+- No errors found.
+- Status: proposed, not yet edited.

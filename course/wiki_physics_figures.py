@@ -65559,6 +65559,31 @@ def _h1023():
     plt.tight_layout()
     save('H1023-1-newtonian-fluid')
 
+@fig('L3446-1-hemt')
+def _l3446():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x1 = np.linspace(-35, 0, 100); Ec1 = 0.23 + 0.0 + 0.00075 * (x1 + 0) ** 2 * 0.62 - 0.06
+    x2 = np.linspace(0, 60, 200); Ec2 = -0.06 + 0.22 * (1 - np.exp(-x2 / 18))
+    a.plot(x1, Ec1, color=BLUE, lw=2.5); a.plot(x2, Ec2, color=BLUE, lw=2.5); a.plot([0, 0], [Ec2[0], Ec1[-1]], color=BLUE, lw=2.5)
+    a.axhline(0, color='k', ls='--', lw=1); a.text(40, -0.035, 'Fermi level', fontsize=9)
+    m = Ec2 < 0; a.fill_between(x2[m], Ec2[m], 0, color=RED, alpha=0.5); a.annotate('2D electron gas', xy=(2.5, -0.02), xytext=(12, -0.11), color=RED, fontsize=10, arrowprops=dict(arrowstyle='->', color=RED))
+    for q in (-31, -26, -21, -16, -11): a.text(q, 0.1, '+', color=GREEN, fontsize=15, ha='center')
+    a.text(-21, 0.06, 'donors', color=GREEN, ha='center', fontsize=9); a.text(-14, 0.65, 'doped AlGaAs', ha='center'); a.text(30, 0.6, 'pure GaAs', ha='center'); a.axvspan(-45, -35, color='0.6'); a.text(-40, 0.3, 'gate', rotation=90, ha='center', va='center')
+    a.set_xlim(-45, 60); a.set_ylim(-0.15, 0.75); a.set_xlabel('depth (nm)'); a.set_ylabel('conduction band (eV)'); a.set_title('Electrons fall away from their donors')
+    b = ax[1]
+    T = np.logspace(0.3, np.log10(300), 300); ph = 9e3 * (300 / T) ** 2.3 ; ac = 6e6 * 4 / T
+    b.loglog(T, 1 / (1 / ph + 1 / (3.3e3 * (T / 100) ** 1.0 + 1.2e3)), color=RED, lw=2.5, label='doped bulk GaAs')
+    b.loglog(T, 1 / (1 / ph + 1 / ac + 1 / 1.0e7), color=BLUE, lw=2.5, label='modulation doped')
+    b.set_xlabel('temperature (K)'); b.set_ylabel('mobility (cm$^2$/V s)'); b.legend(fontsize=9); b.set_title('Mobility (schematic)')
+    c = ax[2]
+    L = np.logspace(np.log10(15), 3, 200)
+    for v, col in ((1e5, GREEN), (2e5, BLUE), (4e5, RED)): c.loglog(L, v / (2 * np.pi * L * 1e-9) / 1e9, color=col, lw=2.5, label=f'v = {v*100:.0e} cm/s')
+    c.plot(100, 318, 'o', color='k'); c.text(108, 350, '318 GHz', fontsize=9)
+    c.set_xlabel('gate length (nm)'); c.set_ylabel('cutoff frequency (GHz)'); c.legend(fontsize=9); c.set_title('Transit-time limit')
+    plt.tight_layout()
+    save('L3446-1-hemt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
