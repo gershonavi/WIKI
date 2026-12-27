@@ -56967,6 +56967,51 @@ def _l3401():
     plt.tight_layout()
     save('L3401-1-zinc-sulfide')
 
+@fig('L1106-1-neutron-moderator')
+def _l1106():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for A, col, name in [(1, BLUE, 'H (A = 1)'), (2, GREEN, 'D (A = 2)'), (12, RED, 'C (A = 12)')]:
+        al = ((A - 1) / (A + 1)) ** 2
+        x = [0, al, al, 1, 1, 1.05]
+        y = [0, 0, 1 / (1 - al), 1 / (1 - al), 0, 0]
+        a.plot(x, y, color=col, lw=2, label=f'{name}: alpha = {al:.3f}')
+    a.set_xlim(-0.02, 1.05); a.set_ylim(0, 3.8)
+    a.set_xlabel("E'/E after one elastic collision"); a.set_ylabel('probability density')
+    a.set_title('Isotropic CM scattering: uniform on [alpha, 1]'); a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    A = np.linspace(1.0001, 250, 4000)
+    xi = 1 + (A - 1) ** 2 / (2 * A) * np.log((A - 1) / (A + 1))
+    b.loglog(A, xi, color=BLUE, lw=2, label='exact xi(A)')
+    b.loglog(A, 2 / (A + 2 / 3.), 'k--', lw=1, label='approx. 2/(A + 2/3)')
+    pts = [(1, 1.0, 'H'), (2, 0.7253, 'D'), (4, 0.4253, 'He'), (9, 0.2066, 'Be'), (12, 0.1578, 'C'), (16, 0.1200, 'O'), (238, 0.00838, 'U-238')]
+    for Ai, x_, t in pts:
+        b.plot(Ai, x_, 'o', color=RED, ms=5); b.annotate(t, (Ai, x_), textcoords='offset points', xytext=(4, 4), fontsize=8)
+    b.set_xlabel('mass number A'); b.set_ylabel('mean log energy decrement xi', color=BLUE)
+    b.set_title('xi(A) and collisions 2 MeV -> 0.025 eV'); b.legend(fontsize=8, loc='lower left')
+    b2 = b.twinx()
+    b2.loglog(A, np.log(8e7) / xi, color=GREEN, lw=1.5)
+    b2.set_ylabel('number of collisions n = ln(8e7)/xi', color=GREEN)
+    c = ax[2]
+    rng = np.random.default_rng(7)
+    for A, col in [(1, BLUE), (2, GREEN), (12, RED)]:
+        al = ((A - 1) / (A + 1)) ** 2
+        xi1 = 1.0 if A == 1 else 1 + (A - 1) ** 2 / (2 * A) * np.log((A - 1) / (A + 1))
+        for k in range(4):
+            E = [2e6]
+            while E[-1] > 0.025 and len(E) < 200:
+                E.append(E[-1] * (al + (1 - al) * rng.random()))
+            c.semilogy(range(len(E)), E, color=col, lw=0.9, alpha=0.75, drawstyle='steps-post')
+        nn = np.arange(0, 140)
+        c.semilogy(nn, 2e6 * np.exp(-xi1 * nn), color=col, ls='--', lw=1.5,
+                   label=f'A = {A}: mean ln E drops by xi = {xi1:.3f} per collision')
+    c.axhline(0.025, color='gray', lw=1); c.text(60, 0.04, 'thermal, 0.025 eV', fontsize=8, color='gray')
+    c.set_xlim(0, 140); c.set_ylim(1e-3, 5e6)
+    c.set_xlabel('collision number'); c.set_ylabel('neutron energy (eV)')
+    c.set_title('Monte Carlo slowing down (target at rest)'); c.legend(fontsize=7.5, loc='upper right')
+    plt.tight_layout()
+    save('L1106-1-neutron-moderator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

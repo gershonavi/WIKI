@@ -5055,3 +5055,8 @@ Status: proposed, not yet edited.
 ## 1215. Zinc sulfide
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1216. Neutron moderator
+- The article says fission neutrons (about 2 MeV) move at "roughly 10%" of the speed of light; a 2 MeV neutron moves at about 6.5% of c (v = sqrt(2E/m_n) = 1.96e7 m/s).
+- The shares of reactors by moderator given in the text (light water about 75%, graphite about 20%, heavy water about 5%) do not match the article's own table (359, 25 and 29 reactors, i.e. about 86%, 6% and 7%), and the per-country counts listed for heavy-water reactors add up to more than the stated total of 29.
+- Status: proposed, not yet edited.
