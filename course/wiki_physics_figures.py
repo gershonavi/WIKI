@@ -60596,6 +60596,47 @@ def _l3421():
     plt.tight_layout()
     save('L3421-1-critical-opalescence')
 
+@fig('L3422-1-lyman-alpha-forest')
+def _l3422():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(7)
+    a = ax[0]
+    lam = np.linspace(395, 520, 9000); la = 121.567
+    cont = 1.0 + 2.2 * np.exp(-0.5 * ((lam - la * 4) / 3.2) ** 2) + 0.6 * np.exp(-0.5 * ((lam - la * 4) / 9) ** 2)
+    tau = np.zeros_like(lam)
+    for i in range(260):
+        zc = 2.2 + 0.79 * rng.random(); N = 10 ** (12.5 + rng.pareto(1.1) * 0.35); N = min(N, 10 ** 15.0)
+        b = rng.uniform(18, 40); l0 = la * (1 + zc); w = l0 * b / 299792.458
+        tau += 7.58e-8 * N / (b * 1e5) * np.exp(-((lam - l0) / w) ** 2)
+    a.plot(lam, cont, color='0.6', lw=1, ls='--', label='unabsorbed quasar')
+    a.plot(lam, cont * np.exp(-tau), color=BLUE, lw=0.6, label='simulated spectrum')
+    a.axvline(486.27, color=RED, ls=':', lw=1); a.text(494, 3.2, 'Ly-alpha emission\n486.3 nm (z = 3)', fontsize=8, color=RED)
+    a.set_xlabel('observed wavelength (nm)'); a.set_ylabel('flux (arbitrary)'); a.set_ylim(0, 4.3)
+    a.set_title('The forest lies blueward of the emission line'); a.legend(fontsize=8, loc='upper left')
+    c = ax[1]
+    v = np.linspace(-1500, 1500, 6001); b = 18.166
+    gam = 6.265e8; nu0 = 2.4661e15
+    aa = gam / (4 * np.pi) / (nu0 * b / 299792.458); u = v / b
+    for lN, col in [(13, GREEN), (16, BLUE), (20.3, RED)]:
+        H = np.exp(-u ** 2) + aa / np.sqrt(np.pi) / np.maximum(u ** 2, 9) * (np.abs(u) > 3)
+        t = 7.58e-8 * 10 ** lN / (b * 1e5) * H
+        c.plot(v, np.exp(-t), color=col, lw=2, label='N = 10^%g /cm2' % lN)
+    c.set_xlabel('velocity offset (km/s)'); c.set_ylabel('transmitted fraction')
+    c.set_title('Weak, saturated and damped lines'); c.legend(fontsize=8, loc='lower left'); c.set_ylim(-0.02, 1.05)
+    d = ax[2]
+    z = np.linspace(1.5, 7, 300)
+    K, nH = 1.3435e-7, 1.910e-7 * (1 + z) ** 3
+    H = 67.4 * np.sqrt(.315 * (1 + z) ** 3 + .685) / 3.0857e19
+    tau = K * nH / H * 4.2e-13 * 1.08 * nH / 1e-12
+    d.semilogy(z, tau, color=BLUE, lw=2, label='optical depth at mean density')
+    d.semilogy(z, np.exp(-tau), color=RED, lw=2, label='transmission')
+    d.plot(3, 0.914, 'o', color='k'); d.text(3.1, 0.55, '0.91', fontsize=9)
+    d.axvline(6, color='0.6', ls=':', lw=1); d.set_ylim(1e-6, 100)
+    d.set_xlabel('redshift z'); d.set_ylabel('optical depth / transmission'); d.set_title('Toward the Gunn-Peterson trough')
+    d.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L3422-1-lyman-alpha-forest')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
