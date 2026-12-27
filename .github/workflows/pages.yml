@@ -3,7 +3,7 @@ name: Publish website (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['pages/**', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'COMPLEXITY.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'LICENSE-CONTENT.md', 'site.py', 'site-static/**', 'site-assets/**', 'LINK-ALIASES.tsv', '.github/workflows/pages.yml']
+    paths: ['pages/**', 'wiki/**', 'build.py', 'sources.tsv', 'course/**', 'COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE*.md', 'GEOMETRY.md', 'BIOTECH*.md', 'BIOINF.md', 'QUANTUM.md', 'COMPLEXITY.md', 'TERMS.md', 'README.md', 'CATEGORIES.md', 'categories/**', 'LICENSE-CONTENT.md', 'site.py', 'site-static/**', 'site-assets/**', 'LINK-ALIASES.tsv', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,8 @@ jobs:
           fetch-depth: 0   # full history, for per-page lastmod dates in sitemap.xml
       - name: Install pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Generate the pages from wiki/ (new articles, lists, links)
+        run: python3 build.py
       - name: Build the site
         run: python3 site.py _site
       - uses: actions/upload-pages-artifact@v3
