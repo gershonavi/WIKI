@@ -5886,3 +5886,7 @@ Status: proposed, not yet edited.
 ## 1398. Compression (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1399. Unique factorization domain
+- No errors found.
+- Status: proposed, not yet edited.

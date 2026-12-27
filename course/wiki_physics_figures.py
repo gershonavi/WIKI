@@ -63563,6 +63563,30 @@ def _l4427():
     plt.tight_layout()
     save('L4427-1-compression')
 
+@fig('H2019-1-unique-factorization-domain')
+def _h2019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def tree(a, nodes, edges, x0):
+        for p, q in edges: a.plot([nodes[p][0] + x0, nodes[q][0] + x0], [nodes[p][1], nodes[q][1]], color='0.6', lw=1.3, zorder=1)
+        for k, (x, y, leaf) in nodes.items():
+            a.text(x + x0, y, k.split('_')[0], ha='center', va='center', fontsize=11, color='w', bbox=dict(boxstyle='circle,pad=.35', fc=RED if leaf else BLUE, ec='none'), zorder=2)
+    a = ax[0]
+    tree(a, {'360': (1.5, 4, 0), '36': (.7, 3, 0), '10': (2.3, 3, 0), '4': (.3, 2, 0), '9': (1.1, 2, 0), '2_a': (0, 1, 1), '2_b': (.45, 1, 1), '3_a': (.9, 1, 1), '3_b': (1.35, 1, 1), '2_c': (2.05, 2, 1), '5': (2.6, 2, 1)}, [('360', '36'), ('360', '10'), ('36', '4'), ('36', '9'), ('4', '2_a'), ('4', '2_b'), ('9', '3_a'), ('9', '3_b'), ('10', '2_c'), ('10', '5')], 0)
+    tree(a, {'360': (1.4, 4, 0), '8': (.5, 3, 0), '45': (2.1, 3, 0), '2_a': (.1, 2, 1), '4': (.75, 2, 0), '2_b': (.5, 1, 1), '2_c': (1.0, 1, 1), '5': (1.7, 2, 1), '9': (2.45, 2, 0), '3_a': (2.2, 1, 1), '3_b': (2.7, 1, 1)}, [('360', '8'), ('360', '45'), ('8', '2_a'), ('8', '4'), ('4', '2_b'), ('4', '2_c'), ('45', '5'), ('45', '9'), ('9', '3_a'), ('9', '3_b')], 3.4)
+    a.text(3.1, .2, 'both: 2 2 2 3 3 5', ha='center', fontsize=11, color=RED); a.set_xlim(-.3, 6.4); a.set_ylim(-.1, 4.5); a.axis('off'); a.set_title('Z: two routes, the same primes')
+    b = ax[1]
+    b.text(2, 3.5, '6  (norm 36)', ha='center', fontsize=12, color='w', bbox=dict(fc=BLUE, ec='none', pad=6))
+    for x, s in [(.3, '2\n(norm 4)'), (1.35, '3\n(norm 9)')]: b.text(x, 1.7, s, ha='center', fontsize=11, color='w', bbox=dict(fc=RED, ec='none', pad=6)); b.plot([2, x], [3.3, 2.15], color='0.6', zorder=0)
+    for x, s in [(2.65, '1 + sqrt(-5)\n(norm 6)'), (3.95, '1 - sqrt(-5)\n(norm 6)')]: b.text(x, 1.7, s, ha='center', fontsize=11, color='w', bbox=dict(fc=GREEN, ec='none', pad=6)); b.plot([2, x], [3.3, 2.15], color='0.6', zorder=0)
+    b.text(2.05, .65, 'a^2 + 5 b^2 is never 2 or 3,\nso none of the four can be split further', ha='center', fontsize=10.5); b.set_xlim(-.2, 4.6); b.set_ylim(.3, 4); b.axis('off'); b.set_title('Z[sqrt(-5)]: two different factorizations')
+    c = ax[2]
+    for i, (w, h, s, e, col) in enumerate([(6, 4.4, 'integral domains', 'Z[sqrt(-5)]', '0.85'), (4.9, 3.4, 'unique factorization', 'Z[x], F[x,y]', '#cfe3ff'), (3.8, 2.4, 'principal ideal domains', 'Z[(1+sqrt(-19))/2]', '#9cc4ff'), (2.7, 1.35, 'Euclidean domains', 'Z, Z[i], F[x]', '#5f9df7')]):
+        c.add_patch(plt.matplotlib.patches.FancyBboxPatch((3 - w / 2, 0 + i * .12), w, h, boxstyle='round,pad=.05', fc=col, ec='0.4'))
+        c.text(3, i * .12 + h - .22, s, ha='center', va='center', fontsize=10, fontweight='bold'); c.text(3, i * .12 + h - .55, 'e.g. ' + e, ha='center', va='center', fontsize=9.5)
+    c.set_xlim(-.2, 6.2); c.set_ylim(-.2, 4.7); c.axis('off'); c.set_title('Each class is strictly larger')
+    plt.tight_layout()
+    save('H2019-1-unique-factorization-domain')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
