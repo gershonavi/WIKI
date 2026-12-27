@@ -1416,3 +1416,4 @@ import WikiPhysics.MagneticMonopole
 import WikiPhysics.SpinPolarization
 import WikiPhysics.RingOfIntegersExamples
 import WikiPhysics.PolylogarithmValues
+import WikiPhysics.CompressionPhysics
