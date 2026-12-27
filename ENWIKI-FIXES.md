@@ -6059,3 +6059,7 @@ Status: proposed, not yet edited.
 ## 1440. Lux
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1441. World line
+- In the bibliography the Feynman papers of 1950 and 1951 have their page numbers and DOIs crossed (pages 108-128 with a DOI ending in 440, and pages 440-457 with one ending in 108).
+- Status: proposed, not yet edited.

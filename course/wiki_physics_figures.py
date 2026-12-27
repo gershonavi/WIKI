@@ -64587,6 +64587,27 @@ def _h2031():
     plt.tight_layout()
     save('H2031-1-lux')
 
+@fig('H2030-1-world-line')
+def _h2030():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 4, 200)
+    a.plot([0, 4], [0, 4], color='goldenrod', lw=2, label='light: 45 degrees'); a.plot([0, 0], [0, 4], color=BLUE, lw=2.4, label='at rest'); a.plot(.5 * t, t, color=GREEN, lw=2.4, label='constant speed 0.5 c'); a.plot(np.sqrt(1 + t ** 2) - 1, t, color=RED, lw=2.4, label='constant acceleration')
+    a.set_xlim(-.6, 4.2); a.set_ylim(0, 4.2); a.set_aspect('equal'); a.set_xlabel('x (light years)'); a.set_ylabel('c t (light years)'); a.legend(fontsize=9, loc='lower right'); a.set_title('Four world lines')
+    b = ax[1]
+    b.fill([0, 3, -3], [0, 3, 3], color=BLUE, alpha=.18); b.fill([0, 3, -3], [0, -3, -3], color=GREEN, alpha=.18); b.plot([-3, 3], [-3, 3], color='goldenrod', lw=2); b.plot([-3, 3], [3, -3], color='goldenrod', lw=2)
+    s = np.linspace(-3, 3, 200); b.plot(.55 * np.sin(1.1 * s), s, color=RED, lw=2.4); b.plot(0, 0, 'o', color='k', ms=8)
+    b.text(1.35, 2.4, 'future', color=BLUE, fontsize=11, ha='center'); b.text(1.4, -2.6, 'past', color=GREEN, fontsize=11, ha='center'); b.text(2.05, -.08, 'elsewhere:\nno causal link', ha='center', fontsize=10); b.text(-2.05, -.08, 'elsewhere', ha='center', fontsize=10); b.text(.15, .08, 'here, now', fontsize=9.5)
+    b.set_xlim(-3, 3); b.set_ylim(-3, 3); b.set_aspect('equal'); b.set_xlabel('x'); b.set_ylabel('c t'); b.set_title('A world line stays inside every light cone')
+    c = ax[2]
+    c.plot([0, 0], [0, 10], color=BLUE, lw=2.6); c.plot([0, 3, 0], [0, 5, 10], color=RED, lw=2.6)
+    for k in range(11): c.plot(0, k, 'o', color=BLUE, ms=5)
+    for k in range(5): c.plot(.75 * k, 1.25 * k, 'o', color=RED, ms=5); c.plot(3 - .75 * k, 5 + 1.25 * k, 'o', color=RED, ms=5)
+    c.plot([0, 5], [0, 5], color='goldenrod', lw=1.2, ls='--'); c.text(-.2, 5, 'stays home:\n10 years', color=BLUE, fontsize=11, ha='right', va='center'); c.text(3.2, 5.5, 'travels at 0.6 c:\n4 + 4 = 8 years', color=RED, fontsize=11); c.text(3.9, 3.4, 'light', color='goldenrod', fontsize=10)
+    c.set_xlim(-3, 7); c.set_ylim(-.3, 10.4); c.set_aspect('equal'); c.set_xlabel('x (light years)'); c.set_ylabel('c t (light years)'); c.set_title('Dots: one year of proper time')
+    plt.tight_layout()
+    save('H2030-1-world-line')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
