@@ -62059,6 +62059,31 @@ def _h1005():
     plt.tight_layout()
     save('H1005-1-ionosphere')
 
+@fig('L1133-1-capture')
+def _l1133():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; E = np.logspace(-3, 2, 6000)
+    def bw(E0, gn, gg, g):
+        G = gn * np.sqrt(E / E0); return g * 6.52e5 / E * G * gg / ((E - E0) ** 2 + (G + gg) ** 2 / 4)
+    a.loglog(E, bw(0.178, 0.65e-3, 0.113, 0.75), color=BLUE, lw=2, label='Cd-113 (resonance at 0.178 eV)')
+    a.loglog(E, bw(4.906, 15.2e-3, 0.124, 5 / 8), color=RED, lw=2, label='Au-197 (resonance at 4.9 eV)')
+    a.loglog(E, 3840 * np.sqrt(0.0253 / E), color=GREEN, lw=2, ls='--', label='B-10 (1/v law)')
+    a.plot([0.0253], [20600], 'o', color=BLUE); a.plot([0.0253], [98.65], 'o', color=RED); a.plot([0.0253], [3840], 'o', color=GREEN)
+    a.axvline(0.0253, color='0.6', ls=':'); a.text(0.022, 2e5, 'thermal, 0.0253 eV', fontsize=9, ha='right')
+    a.set_ylim(1e-3, 1e6); a.set_xlabel('neutron energy (eV)'); a.set_ylabel('capture cross-section (barn)'); a.set_title('Cross-section: 1/v law and resonances\n(single-level formula; dots: measured)'); a.legend(fontsize=8, loc='lower left')
+    b = ax[1]; T = 2.695; lam = np.log(2) / T; S = 3.016; t = np.linspace(0, 10, 300); b.plot(t, S * (1 - np.exp(-lam * t)), color=BLUE, lw=2.2, label='in the reactor')
+    t2 = np.linspace(10, 22, 300); b.plot(t2, S * (1 - np.exp(-lam * 10)) * np.exp(-lam * (t2 - 10)), color=RED, lw=2.2, label='after removal')
+    b.axhline(S, color='0.6', ls=':'); b.text(12, S + 0.05, 'saturation: 3.0 GBq', fontsize=9); b.plot([1, T], [S * (1 - np.exp(-lam)), S / 2], 'ko', ms=5)
+    b.annotate('1 day: 0.68', (1, 0.684), (2.4, 0.45), fontsize=9, arrowprops=dict(arrowstyle='-', color='0.5')); b.annotate('one half-life', (T, S / 2), (4, 1.25), fontsize=9, arrowprops=dict(arrowstyle='-', color='0.5'))
+    b.set_ylim(0, 3.4); b.set_xlabel('time (days)'); b.set_ylabel('activity of Au-198 (GBq)'); b.set_title('Activation of 1 mg of gold'); b.legend(fontsize=9, loc='lower right')
+    c = ax[2]; n = np.logspace(5, 27, 100); c.loglog(n, 1 / (n * 2.4e8 * 1e-25), color='k', lw=2.2)
+    c.axhspan(1e-2, 3e7, color='0.88'); c.text(2e5, 1e2, 'typical beta-decay times', fontsize=9)
+    c.plot(1e8, 1 / (1e8 * 2.4e-17), 'o', color=BLUE, ms=9); c.text(4e8, 1e9, 's-process: 13 years', color=BLUE, fontsize=10)
+    c.plot(1e24, 1 / (1e24 * 2.4e-17), 'o', color=RED, ms=9); c.text(1e13, 1e-8, 'r-process: 42 ns', color=RED, fontsize=10)
+    c.set_xlabel('neutron density (per cubic cm)'); c.set_ylabel('time between captures (s)'); c.set_title('Slow and fast capture in stars')
+    plt.tight_layout()
+    save('L1133-1-capture')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
