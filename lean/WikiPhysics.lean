@@ -1350,3 +1350,4 @@ import WikiPhysics.ReducedMassTwoBody
 import WikiPhysics.MuonArticle
 import WikiPhysics.JacobiIdentity
 import WikiPhysics.TensileStrength
+import WikiPhysics.Metamaterial
