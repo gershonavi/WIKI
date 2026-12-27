@@ -65766,6 +65766,25 @@ def _l3452():
     plt.tight_layout()
     save('L3452-1-mgb2')
 
+@fig('L3453-1-implant')
+def _l3453():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 1000, 800); G = lambda R, s, d=1e14: d / (np.sqrt(2 * np.pi) * s * 1e-7) * np.exp(-(x - R) ** 2 / (2 * s * s))
+    for E, R, s, c in ((30, 100, 37, GREEN), (100, 300, 70, BLUE), (200, 540, 93, RED)): a.semilogy(x, G(R, s), color=c, lw=2.5, label=f'{E} keV')
+    a.axhline(1e16, color='k', ls='--', lw=1); a.text(700, 1.25e16, 'background 1e16', fontsize=9); a.plot([51, 549], [1e16, 1e16], 'o', color='k')
+    a.set_ylim(1e14, 5e19); a.set_xlabel('depth (nm)'); a.set_ylabel('boron concentration (cm$^{-3}$)'); a.legend(fontsize=9); a.set_title('Energy sets the depth')
+    b = ax[1]
+    m = np.linspace(5, 130, 200); r = lambda m: np.sqrt(2 * m * 1.66054e-27 * 80e3 / 1.602177e-19) / 0.5 * 100
+    b.plot(m, r(m), color=BLUE, lw=2.5)
+    for q, n in ((10.013, '10B'), (11.009, '11B'), (30.97, '31P'), (49.0, '11BF2'), (74.92, '75As'), (120.9, '121Sb')): b.plot(q, r(q), 'o', color=RED); b.text(q + 2.5, r(q) - 2.5 - (1.5 if n == '10B' else -0.3), n, fontsize=9)
+    b.set_xlabel('ion mass (u)'); b.set_ylabel('orbit radius (cm), 80 kV, 0.5 T'); b.set_title('The magnet selects one ion')
+    c = ax[2]
+    for s, col, n in ((70, BLUE, 'as implanted'), (70.2, GREEN, '10 s at 1000 C'), (99.7, RED, '30 min at 1000 C')): c.plot(x, G(300, s) / 1e18, color=col, lw=4 if s == 70 else 2, ls='--' if s == 70.2 else '-', alpha=0.5 if s == 70 else 1, label=n)
+    c.set_xlim(0, 750); c.set_xlabel('depth (nm)'); c.set_ylabel('boron concentration (1e18 cm$^{-3}$)'); c.legend(fontsize=9); c.set_title('Annealing broadens the profile')
+    plt.tight_layout()
+    save('L3453-1-implant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

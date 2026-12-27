@@ -6267,3 +6267,7 @@ Status: proposed, not yet edited.
 ## 1489. Magnesium diboride
 - The text says that the compound was synthesised and its structure confirmed in 1953, but the paper cited for this (Jones and Marsh, J. Am. Chem. Soc.) is dated 1954.
 - Status: proposed, not yet edited.
+
+## 1490. Ion implantation
+- No errors found.
+- Status: proposed, not yet edited.
