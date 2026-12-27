@@ -5943,3 +5943,7 @@ Status: proposed, not yet edited.
 ## 1412. Physical quantity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1413. Electron cyclotron resonance
+- The statement that whole industries "would not exist" without ECR ion sources has no source and should be toned down or cited.
+- Status: proposed, not yet edited.

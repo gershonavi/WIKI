@@ -63925,6 +63925,38 @@ def _h2022():
     plt.tight_layout()
     save('H2022-1-physical-quantity')
 
+@fig('L2316-1-cyclotron-resonance')
+def _l2316():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 2.5, 500)
+    for w, col in [(0.3, 'gray'), (1, GREEN), (3, RED), (10, BLUE)]:
+        c = x * w
+        ax[0].plot(x, (1 + c ** 2 + w ** 2) / ((1 + c ** 2 - w ** 2) ** 2 + 4 * w ** 2), color=col, lw=2.2, label='omega tau = %g' % w)
+    ax[0].axvline(1, color='gray', ls=':', lw=1)
+    ax[0].set_xlabel('magnetic field / resonance field'); ax[0].set_ylabel('absorbed power (units of its B = 0 dc value)')
+    ax[0].set_ylim(0, 1); ax[0].set_title('Line shape, linear polarisation'); ax[0].legend(fontsize=9)
+    th = np.linspace(0, 90, 361); t = np.radians(th)
+    # field in the (110) plane: from [001] towards [110]
+    b = np.array([np.sin(t) / np.sqrt(2), np.sin(t) / np.sqrt(2), np.cos(t)])
+    ml, mt = 1.59, 0.0819
+    B0 = 2 * np.pi * 24e9 * 9.1093837e-31 / 1.602176634e-19
+    for v, col, lab, ls in [((1, 1, 1), BLUE, 'valley [111]', '-'), ((1, 1, -1), RED, 'valley [11-1]', '-'), ((1, -1, 1), GREEN, 'two valleys [1-11], [-111]', '--')]:
+        c2 = (np.array(v) @ b) ** 2 / 3
+        ax[1].plot(th, B0 / np.sqrt(c2 / mt ** 2 + (1 - c2) / (mt * ml)), color=col, lw=2.2, ls=ls, label=lab)
+    for a, s in [(0, '[001]'), (54.74, '[111]'), (90, '[110]')]:
+        ax[1].axvline(a, color='gray', ls=':', lw=1); ax[1].text(a + (1 if a < 80 else -1), 0.435, s, ha='left' if a < 80 else 'right', fontsize=10)
+    ax[1].set_ylim(0.04, 0.46); ax[1].set_xlabel('angle of the field from [001] (degrees)'); ax[1].set_ylabel('resonance field at 24 GHz (T)')
+    ax[1].set_title('Electrons in germanium'); ax[1].legend(fontsize=9, loc='upper center', bbox_to_anchor=(0.33, 0.93))
+    B = np.logspace(-5, 9, 50); k = 1.602176634e-19 / (2 * np.pi * 9.1093837e-31)
+    for m, col, lab, ls in [(1, BLUE, 'free electron', '-'), (0.067, GREEN, 'electron in GaAs', '--'), (1836.15, RED, 'proton', '-'), (500 * 1822.9, 'gray', 'ion of 500 Da', '-')]:
+        ax[2].loglog(B, k * B / m, color=col, lw=1.8, ls=ls, label=lab)
+    for bb, m, s, fx, fy, ha in [(5e-5, 1, "Earth's field", 3, 0.12, 'left'), (0.0875, 1, '2.45 GHz ion source', 3, 0.12, 'left'), (6.07, 1, 'ITER heating', 3, 0.12, 'left'), (3.2e8, 1, 'Hercules X-1', 0.6, 0.0006, 'right'), (7, 500 * 1822.9, 'FT-ICR', 4, 0.3, 'left')]:
+        ax[2].plot(bb, k * bb / m, 'ko', ms=5); ax[2].text(bb * fx, k * bb / m * fy, s, fontsize=9, ha=ha)
+    ax[2].set_xlim(1e-5, 1e9); ax[2].set_ylim(1, 1e21); ax[2].set_xlabel('magnetic field (T)'); ax[2].set_ylabel('cyclotron frequency (Hz)')
+    ax[2].set_title('From space to neutron stars'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2316-1-cyclotron-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
