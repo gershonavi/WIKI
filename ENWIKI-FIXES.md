@@ -5466,3 +5466,9 @@ Status: proposed, not yet edited.
 ## 1301. Beltrami flow
 - The article says that Beltrami flows cannot be planar or axisymmetric because vorticity is then perpendicular to velocity. For axisymmetric flows this holds only without swirl: with an azimuthal velocity component there are axisymmetric Beltrami flows, for example (0, J1(ar), J0(ar)) in cylindrical coordinates. The sentence should say "axisymmetric without swirl".
 - Status: proposed, not yet edited.
+
+## 1302. Hydroxyapatite
+- Section "Biological function" (or equivalent): "Dentin and enamel are about 70–80% HA" groups two very different tissues; mature tooth enamel is about 96% mineral by weight, while dentin is about 70%. The sentence should give the two values separately.
+- The bone mineral content is given once as "up to 50% by volume and 70% by weight" and once as "65 to 70% of the mass", while the embedded reference text speaks of about 50% of dry weight; the bases (wet mass, dry mass, volume) are not stated or reconciled.
+- A stray, unattributed sentence about bone inorganic matter and imperfect crystals sits in the reference list and belongs in the body text.
+- Status: proposed, not yet edited.

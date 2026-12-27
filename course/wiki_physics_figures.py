@@ -60671,6 +60671,41 @@ def _l1131():
     plt.tight_layout()
     save('L1131-1-beltrami')
 
+@fig('L2306-1-hydroxyapatite')
+def _l2306():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a, c, lam = 9.41, 6.88, 1.5406
+    hkls = [(0,0,2),(1,0,2),(2,1,0),(2,1,1),(1,1,2),(3,0,0),(2,0,2),(3,1,0),(2,2,2),(2,1,3),(0,0,4),(1,0,0),(1,1,1),(2,0,0)]
+    for i, (h, k, l) in enumerate(hkls):
+        inv = 4 / 3 * (h * h + h * k + k * k) / a ** 2 + l * l / c ** 2
+        d = 1 / np.sqrt(inv)
+        tt = 2 * np.degrees(np.arcsin(lam / (2 * d)))
+        hgt = 0.55 + 0.4 * ((i * 7) % 5) / 4
+        col = RED if (h, k, l) in [(0,0,2),(2,1,1)] else BLUE
+        ax[0].vlines(tt, 0, hgt, color=col, lw=2)
+        ax[0].text(tt, hgt + 0.02, '%d%d%d' % (h, k, l), rotation=90, fontsize=7, ha='center', va='bottom')
+    ax[0].set_xlim(10, 56); ax[0].set_ylim(0, 1.25); ax[0].set_yticks([])
+    ax[0].set_xlabel('2 theta (degrees), Cu K-alpha'); ax[0].set_title('Calculated powder XRD line positions')
+    tissues = ['bone', 'dentin', 'enamel']
+    mineral = np.array([65, 70, 96]); organic = np.array([25, 20, 1]); water = np.array([10, 10, 3])
+    ax[1].bar(tissues, mineral, color=BLUE, label='mineral (carbonated apatite)')
+    ax[1].bar(tissues, organic, bottom=mineral, color=GREEN, label='organic (collagen or enamel proteins)')
+    ax[1].bar(tissues, water, bottom=mineral + organic, color='lightgray', label='water')
+    for i, m in enumerate(mineral):
+        ax[1].text(i, m / 2, '%d%%' % m, color='white', ha='center', fontsize=10)
+    ax[1].set_ylim(0, 115); ax[1].set_ylabel('approximate share by weight (%)')
+    ax[1].set_title('Hard tissues: approximate composition'); ax[1].legend(fontsize=8, loc='upper left')
+    x = np.linspace(0, 1, 50)
+    aHA, aFA = 9.418, 9.367
+    ax[2].plot(x, aHA + (aFA - aHA) * x, color=RED, lw=2, label='Vegard interpolation for a')
+    ax[2].plot([0, 1], [aHA, aFA], 'o', color='k')
+    ax[2].text(0.02, aHA + 0.003, 'hydroxyapatite', fontsize=9); ax[2].text(0.68, aFA + 0.004, 'fluorapatite', fontsize=9)
+    ax[2].set_ylim(9.36, 9.43)
+    ax[2].set_xlabel('fraction of OH replaced by F'); ax[2].set_ylabel('lattice parameter a (angstrom)')
+    ax[2].set_title('Fluoride substitution shrinks the lattice'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L2306-1-hydroxyapatite')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
