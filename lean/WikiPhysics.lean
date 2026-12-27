@@ -1459,3 +1459,4 @@ import WikiPhysics.TroposphereLapseRate
 import WikiPhysics.EntropyProduction
 import WikiPhysics.PvsNPCrossing
 import WikiPhysics.ActinideActivity
+import WikiPhysics.RotatingFrame
