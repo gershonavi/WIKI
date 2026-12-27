@@ -5072,3 +5072,9 @@ Status: proposed, not yet edited.
 ## 1219. Mass diffusivity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1220. Single crystal
+- In the section on organic single crystals, "9,10-diphenylanthacene (DPA)" is misspelled; it should read "9,10-diphenylanthracene".
+- In the resistivity table, "Single-crystal Ag | 1.49 | 115.4%" is inconsistent with the IACS definition (100% = 1.7241 μΩ·cm) used for the other rows: 1.7241/1.49 = 115.7%.
+- In the section on metals, "catalytic chemistry, surface physics, electrons, and monochromators" lists "electrons" as if it were a field of study; the list is garbled.
+- Status: proposed, not yet edited.

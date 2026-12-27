@@ -57209,6 +57209,50 @@ def _l3404():
     plt.tight_layout()
     save('L3404-1-diffusion-coefficient')
 
+@fig('L5400-1-single-crystal')
+def _l5400():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    f = np.linspace(0, 0.95, 400)
+    for k, col, lab in [(0.1, RED, 'k = 0.1'), (0.35, BLUE, 'k = 0.35 (P in Si)'), (0.8, GREEN, 'k = 0.8 (B in Si)')]:
+        a.plot(f, k * (1 - f) ** (k - 1), color=col, lw=2, label=lab)
+    a.axhline(1, color=GREY, lw=0.8, ls='--')
+    a.plot([0, 0.5, 0.9], [0.35, 0.35 * 0.5 ** -0.65, 0.35 * 0.1 ** -0.65], 'o', color=INK, ms=5)
+    a.annotate('f = 0.9: Cs = 1.56 C0', (0.9, 1.563), xytext=(0.35, 1.9), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK, lw=0.8))
+    a.set_ylim(0, 2.6); a.set_xlim(0, 1)
+    a.set_xlabel('fraction solidified f'); a.set_ylabel('Cs / C0')
+    a.set_title('Scheil segregation along a pulled crystal')
+    a.legend(fontsize=8, loc='upper left')
+    a = ax[1]
+    names = ['SC Ag+3%Cu', 'SC Cu (proc.)', 'SC Ag', 'SC Cu', 'poly Ag wire', 'poly Cu wire']
+    rho = np.array([1.35, 1.472, 1.49, 1.52, 1.59, 1.67])
+    cols = [BLUE, BLUE, BLUE, BLUE, RED, RED]
+    y = np.arange(len(names))[::-1]
+    a.barh(y, rho, color=cols, height=0.6)
+    for yi, r in zip(y, rho):
+        a.text(r + 0.01, yi, '%.3g  (%.1f%% IACS)' % (r, 172.41 / r), va='center', fontsize=8)
+    a.axvline(1.7241, color=INK, ls='--', lw=1)
+    a.text(1.735, -0.45, '100% IACS', fontsize=8, ha='left')
+    a.set_yticks(y); a.set_yticklabels(names, fontsize=8)
+    a.set_xlim(1.2, 2.05); a.set_ylim(-0.8, 5.5)
+    a.set_xlabel('resistivity at 293 K (micro-ohm cm)')
+    a.set_title('Single crystals (blue) vs polycrystalline wire (red)')
+    a = ax[2]
+    d = np.logspace(0, 4, 200)
+    a.loglog(d, (d / 50.0) ** -2, color=BLUE, lw=2, label='Nabarro-Herring: rate ~ 1/d^2')
+    a.loglog(d, (d / 50.0) ** -3, color=RED, lw=2, label='Coble: rate ~ 1/d^3')
+    for x0 in [50, 5000]:
+        a.axvline(x0, color=GREY, lw=0.8, ls=':')
+    a.text(55, 1e4, 'd = 50 um', fontsize=8); a.text(5500, 1e2, 'd = 5 mm', fontsize=8, ha='right')
+    a.annotate('x 1e-4', (5000, 1e-4), xytext=(400, 1e-5), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle='->', color=BLUE))
+    a.annotate('x 1e-6', (5000, 1e-6), xytext=(300, 1e-7), fontsize=8, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    a.set_ylim(1e-8, 1e6); a.set_xlabel('grain size d (micrometres)'); a.set_ylabel('creep rate relative to d = 50 um')
+    a.set_title('Diffusional creep vanishes as grains grow')
+    a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L5400-1-single-crystal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
