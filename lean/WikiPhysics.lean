@@ -1172,3 +1172,4 @@ import WikiPhysics.NewtonUnit
 import WikiPhysics.TinDioxide
 import WikiPhysics.BoseEinsteinStatistics
 import WikiPhysics.TopologicalInsulator
+import WikiPhysics.OpticalLens
