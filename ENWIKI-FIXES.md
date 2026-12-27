@@ -4862,3 +4862,7 @@ Status: proposed, not yet edited.
 ## 1173. Wigner's theorem
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1174. Entropy (information theory)
+- No errors found.
+- Status: proposed, not yet edited.

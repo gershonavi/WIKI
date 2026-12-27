@@ -54809,6 +54809,42 @@ def _l4205():
     plt.tight_layout()
     save('L4205-1-wigner-theorem')
 
+@fig('L5204-1-information-entropy')
+def _l5204():
+    from math import comb, log2
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    p = np.linspace(1e-6, 1 - 1e-6, 400)
+    Hb = -p*np.log2(p) - (1 - p)*np.log2(1 - p)
+    a.plot(p, Hb, color=BLUE, lw=2, label='H_b(p) (bits)')
+    a.plot([0.7], [0.8813], 'o', color=RED, label='p = 0.7: 0.881 bit')
+    a.plot([0.5], [1.0], 'o', color=GREEN, label='fair coin: 1 bit')
+    a.set_xlabel('probability of heads p'); a.set_ylabel('entropy (bits)')
+    a.set_title('Binary entropy function'); a.legend(fontsize=8, loc='lower center')
+    a = ax[1]
+    q = np.linspace(0.001, 0.999, 300)
+    a.plot(q, -q*np.log2(q) - (1 - q)*np.log2(1 - q), color=INK, lw=2, label='H_b(k/n)')
+    for n, col in [(10, RED), (40, GREEN), (200, BLUE)]:
+        ks = np.arange(0, n + 1)
+        a.plot(ks/n, [log2(comb(n, int(k)))/n for k in ks], 'o-', ms=3, color=col, lw=1, label=f'log2 C(n,k) / n, n = {n}')
+    a.set_xlabel('fraction of ones k / n'); a.set_ylabel('bits per symbol')
+    a.set_title('Counting sequences: C(n,k) ~ 2^(n H_b)'); a.legend(fontsize=8, loc='lower center')
+    a = ax[2]
+    sym = ['A', 'B', 'C', 'D']
+    pr = np.array([0.70, 0.26, 0.02, 0.02])
+    surpr = -np.log2(pr)
+    code = [1, 2, 3, 3]
+    x = np.arange(4); w = 0.38
+    a.bar(x - w/2, surpr, w, color=BLUE, label='surprisal -log2 p (bits)')
+    a.bar(x + w/2, code, w, color=RED, label='code length: 0, 10, 110, 111')
+    for i in range(4):
+        a.text(i, max(surpr[i], code[i]) + 0.15, f'p = {pr[i]:.2f}', ha='center', fontsize=8)
+    a.set_xticks(x); a.set_xticklabels(sym)
+    a.set_ylabel('bits'); a.set_ylim(0, 6.6)
+    a.set_title('H = 1.091 bits, average code length 1.34 bits'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5204-1-information-entropy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
