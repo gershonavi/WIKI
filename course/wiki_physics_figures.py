@@ -62497,6 +62497,32 @@ def _h2008():
     plt.tight_layout()
     save('H2008-1-cherenkov-radiation')
 
+@fig('L3439-1-quantum-statistical-mechanics')
+def _l3439():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0.03, 3, 500); x = 1 / t
+    a.plot(t, x ** 2 * np.exp(-x) / (1 + np.exp(-x)) ** 2, color=RED, lw=2, label='two levels')
+    a.plot(t, x ** 2 * np.exp(-x) / (1 - np.exp(-x)) ** 2, color=BLUE, lw=2, label='harmonic oscillator')
+    a.axhline(1, color='0.6', ls=':', lw=1.2); a.text(2.0, 1.02, 'classical value', fontsize=9, color='0.4')
+    a.plot([0.4168, 1], [0.439, 0.1966], 'o', color='k'); a.text(0.47, 0.45, 'Schottky peak 0.439', fontsize=9)
+    a.set_xlabel('k T / level spacing'); a.set_ylabel('heat capacity / k'); a.set_ylim(0, 1.12); a.set_title('Heat capacity from discrete levels'); a.legend(fontsize=9, loc='center right')
+    b = ax[1]
+    T = np.linspace(100, 3000, 500); x = 3352 / T; R = 8.314463
+    b.plot(T, R * (3.5 + x ** 2 * np.exp(-x) / (1 - np.exp(-x)) ** 2), color=BLUE, lw=2, label='quantum: 7/2 R + vibration')
+    b.axhline(4.5 * R, color=RED, ls='--', lw=1.5, label='classical: 9/2 R = 37.4')
+    b.plot(300, 29.12, 'o', color=GREEN, ms=8, label='measured at 300 K: 29.12')
+    b.set_ylim(27, 39); b.set_xlabel('temperature (K)'); b.set_ylabel('C_P of nitrogen (J / mol K)'); b.set_title('Frozen vibration'); b.legend(fontsize=9, loc='center right')
+    c = ax[2]
+    c.bar(np.arange(3) - 0.2, [4, 3, 1], 0.4, color='0.6', label='number of states'); c2 = c.twinx()
+    c2.bar(np.arange(3) + 0.2, [0.5, 2 / 3, 0], 0.4, color=BLUE, label='probability of both together')
+    for i, (n, p) in enumerate([(4, '1/2'), (3, '2/3'), (1, '0')]):
+        c.text(i - 0.2, n + 0.06, str(n), ha='center'); c2.text(i + 0.2, [0.5, 2 / 3, 0][i] + 0.012, p, ha='center', color=BLUE)
+    c.set_xticks(range(3)); c.set_xticklabels(['distinguishable', 'bosons', 'fermions']); c.set_ylim(0, 5.4); c2.set_ylim(0, 1.08); c.set_ylabel('states'); c2.set_ylabel('probability', color=BLUE)
+    h1, l1 = c.get_legend_handles_labels(); h2, l2 = c2.get_legend_handles_labels(); c.legend(h1 + h2, l1 + l2, fontsize=9, loc='upper right'); c.set_title('Two particles in two states')
+    plt.tight_layout()
+    save('L3439-1-quantum-statistical-mechanics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

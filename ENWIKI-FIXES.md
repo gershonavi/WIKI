@@ -5721,3 +5721,7 @@ Status: proposed, not yet edited.
 ## 1359. Cherenkov radiation
 - "See also" describes Askaryan radiation as produced by "fast uncharged particles"; it is produced by the net negative charge excess of a particle shower in a dense dielectric.
 - Status: proposed, not yet edited.
+
+## 1360. Quantum statistical mechanics
+- No errors found.
+- Status: proposed, not yet edited.
