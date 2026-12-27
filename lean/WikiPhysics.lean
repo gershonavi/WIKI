@@ -1405,3 +1405,4 @@ import WikiPhysics.BosonStatisticsBasics
 import WikiPhysics.PvsNPLimits
 import WikiPhysics.Fermion
 import WikiPhysics.JointEuropeanTorus
+import WikiPhysics.SemiclassicalPhysics
