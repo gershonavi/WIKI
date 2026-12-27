@@ -63198,6 +63198,28 @@ def _h2015():
     plt.tight_layout()
     save('H2015-1-standard-atmosphere')
 
+@fig('L3443-1-sphaleron')
+def _l3443():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-0.4, 2.4, 500); V = 9.13 * np.sin(np.pi * x) ** 2
+    a.plot(x, V, color=BLUE, lw=2.5); a.plot([0, 1, 2], [0, 0, 0], 'o', color='k', ms=7); a.plot([0.5, 1.5], [9.13, 9.13], 'o', color=RED, ms=10)
+    a.annotate('', xy=(0.93, 1.2), xytext=(0.07, 1.2), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a.text(0.5, 1.5, 'tunnelling 1e-161', color=GREEN, ha='center', fontsize=9)
+    a.annotate('', xy=(1.0, 8.4), xytext=(0.0, 8.4), arrowprops=dict(arrowstyle='->', color=RED, lw=2, connectionstyle='arc3,rad=-0.95')); a.text(0.5, 12.1, 'thermal', color=RED, ha='center', fontsize=9)
+    a.text(1.55, 9.7, 'sphaleron', color=RED, fontsize=10); a.set_ylim(-0.8, 13.5); a.set_xlabel('Chern-Simons number'); a.set_ylabel('energy (TeV)'); a.set_title('Vacua and the barrier between them')
+    b = ax[1]
+    t = np.linspace(-0.6, 2 * np.pi + 0.6, 400); b.plot(np.degrees(t), 1 - np.cos(t), color=BLUE, lw=2.5)
+    b.plot([0, 360], [0, 0], 'o', color='k', ms=7); b.plot(180, 2, 'o', color=RED, ms=10); b.text(180, 2.12, 'inverted: static but unstable', ha='center', color=RED, fontsize=9)
+    b.set_ylim(-0.15, 2.4); b.set_xticks([0, 90, 180, 270, 360]); b.set_xlabel('pendulum angle (deg)'); b.set_ylabel('potential energy / (m g l)'); b.set_title('A pendulum has a sphaleron too')
+    c = ax[2]
+    T1 = np.logspace(np.log10(160), 14, 300); T2 = np.linspace(120, 160, 200); H = lambda T: 17.15 * T ** 2 / 1.22e19
+    c.loglog(T1, 7.94e-7 * T1 / H(T1), color=BLUE, lw=2.5)
+    g2 = np.minimum(np.exp(0.83 * T2 - 147.7), 7.94e-7); c.loglog(T2, g2 * T2 / H(T2), color=BLUE, lw=2.5)
+    c.axhline(1, color='k', lw=1, ls='--'); c.axvspan(131.7, 5.65e11, color=GREEN, alpha=0.12); c.text(3e6, 1e-3, 'in equilibrium', color=GREEN, ha='center', fontsize=10)
+    c.set_ylim(1e-6, 1e12); c.set_xlabel('temperature (GeV)'); c.set_ylabel('sphaleron rate / expansion rate'); c.set_title('When baryon number was not conserved')
+    plt.tight_layout()
+    save('L3443-1-sphaleron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
