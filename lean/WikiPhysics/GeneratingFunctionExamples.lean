@@ -16,6 +16,9 @@ import Mathlib
 * `squares_sum`: binomial form of 1² + … + n², checked for n = 3 and by the closed formula.
 
 No experimental axiom: this is pure mathematics.
+* `hanoi`: h₀ = 0, hₙ₊₁ = 2hₙ + 1 gives hₙ + 1 = 2ⁿ; `vandermonde_3`, `every_third`: the two small sums.
+* `bell_step`: B₄ = 15 from the recurrence; `compositions_4`: 1 + 3 + 3 + 1 = 2³.
+* `first_return`: the series 1 − x²/2 − x⁴/8 − x⁶/16 squares to 1 − x² up to x⁸.
 -/
 
 namespace WikiPhysics.GeneratingFunctionExamples
@@ -95,5 +98,22 @@ theorem derangement_ratio :
 
 theorem squares_sum (n : ℝ) :
     (n + 2) * (n + 1) * n / 6 + (n + 1) * n * (n - 1) / 6 = n * (n + 1) * (2 * n + 1) / 6 := by ring
+
+theorem hanoi (h : ℕ → ℕ) (h0 : h 0 = 0) (hs : ∀ n, h (n + 1) = 2 * h n + 1) (n : ℕ) : h n + 1 = 2 ^ n := by
+  induction n with
+  | zero => simp [h0]
+  | succ n ih => rw [hs, pow_succ, ← ih]; ring
+
+theorem vandermonde_3 : ∑ k ∈ Finset.range 4, Nat.choose 3 k * Nat.choose 3 (3 - k) = Nat.choose 6 3 := by decide
+
+theorem every_third : Nat.choose 6 0 + Nat.choose 6 3 + Nat.choose 6 6 = (2 ^ 6 + 1 + 1) / 3 := by decide
+
+theorem bell_step : Nat.choose 3 0 * 1 + Nat.choose 3 1 * 1 + Nat.choose 3 2 * 2 + Nat.choose 3 3 * 5 = 15 := by decide
+
+theorem compositions_4 : Nat.choose 3 0 + Nat.choose 3 1 + Nat.choose 3 2 + Nat.choose 3 3 = 2 ^ 3 := by decide
+
+theorem first_return (x : ℚ) : (1 - x ^ 2 / 2 - x ^ 4 / 8 - x ^ 6 / 16) ^ 2 =
+    1 - x ^ 2 + 5 / 64 * x ^ 8 + x ^ 10 / 64 + x ^ 12 / 256 := by ring
+
 
 end WikiPhysics.GeneratingFunctionExamples
