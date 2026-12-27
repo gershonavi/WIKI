@@ -64018,6 +64018,34 @@ def _h2023():
     plt.tight_layout()
     save('H2023-1-lorentz-factor')
 
+@fig('H2024-1-pair-production')
+def _h2024():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-3.2, 0, 300); a.plot(x, .16 * np.sin(9 * x), color='goldenrod', lw=2); a.plot(0, -.45, 'o', color='0.3', ms=17); a.text(0, -.95, 'nucleus takes\nthe momentum', ha='center', va='top', fontsize=9.5)
+    t = np.linspace(0, 2.0, 100)
+    a.plot(1.7 * np.sin(t), 1.7 * (1 - np.cos(t)), color=BLUE, lw=2.4); a.plot(1.5 * np.sin(t), -1.5 * (1 - np.cos(t)) , color=RED, lw=2.4)
+    a.text(1.75, 1.2, 'electron', color=BLUE, fontsize=11); a.text(1.6, -1.3, 'positron', color=RED, fontsize=11); a.text(-3.1, .35, 'photon, E > 1.022 MeV', fontsize=10.5, color='darkgoldenrod')
+    a.set_xlim(-3.3, 3.2); a.set_ylim(-2.4, 3); a.axis('off'); a.set_title('Pair production in a magnetic field')
+    b = ax[1]
+    E = np.logspace(-1, 2, 400); eps = E / .511; re2 = .0794079
+    KN = 2 * np.pi * re2 * ((1 + eps) / eps ** 2 * (2 * (1 + eps) / (1 + 2 * eps) - np.log(1 + 2 * eps) / eps) + np.log(1 + 2 * eps) / (2 * eps) - (1 + 3 * eps) / (1 + 2 * eps) ** 2)
+    comp = 82 * KN
+    pe = np.exp(np.interp(np.log(E), np.log([.1, .5, 1, 10, 100]), np.log([1.85e3, 29, 6.2, .31, .028])))
+    g = np.array([1.022, 1.25, 1.5, 2, 3, 4, 5, 6, 8, 10, 20, 50, 100]); pp = np.array([1e-4, .03, .17, .7, 3.2, 5.4, 7.1, 8.6, 11., 12.8, 19., 26., 31.])
+    p = np.interp(np.log(E), np.log(g), pp, left=np.nan)
+    b.loglog(E, pe, color=GREEN, lw=2, label='photoelectric'); b.loglog(E, comp, color=BLUE, lw=2, label='Compton'); b.loglog(E, p, color=RED, lw=2.4, label='pair production')
+    b.axvline(1.022, color='0.6', ls=':'); b.text(.98, 2e2, '1.022 MeV', rotation=90, ha='right', fontsize=9.5)
+    b.set_ylim(.1, 3e3); b.set_xlabel('photon energy (MeV)'); b.set_ylabel('cross section per lead atom (barn, approx.)'); b.legend(fontsize=9.5); b.set_title('How lead absorbs gamma rays')
+    c = ax[2]
+    x = np.linspace(400, 2800, 4000); f = lambda m, h, s=9: h * np.exp(-.5 * ((x - m) / s) ** 2)
+    y = f(2614.5, 1) + f(2103.5, .16) + f(1592.5, .22) + f(511, .5, 11) + .06 / (1 + np.exp((x - 2382) / 12)) + .02
+    c.semilogy(x, y, color=BLUE, lw=1.5)
+    for m, h, s in [(2614.5, 1.25, '2614.5\nfull energy'), (2103.5, .24, '2103.5\none 511 escapes'), (1592.5, .33, '1592.5\nboth escape'), (511, .7, '511\nannihilation')]: c.text(m, h, s, ha='center', va='bottom', fontsize=9.5)
+    c.set_ylim(.015, 6); c.set_xlim(380, 2850); c.set_xlabel('energy recorded in a germanium detector (keV)'); c.set_ylabel('counts (schematic)'); c.set_title('The positron mass read off a spectrum')
+    plt.tight_layout()
+    save('H2024-1-pair-production')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

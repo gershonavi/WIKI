@@ -5960,3 +5960,7 @@ Status: proposed, not yet edited.
 ## 1416. Lorentz factor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1417. Pair production
+- Pair production is introduced as creation of a pair "from a neutral boson"; the usual meanings also include photon-photon collisions and pair creation in a strong field, which the article mentions later, so the definition is too narrow.
+- Status: proposed, not yet edited.
