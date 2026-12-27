@@ -1191,3 +1191,4 @@ import WikiPhysics.GlobalPositioningSystem
 import WikiPhysics.Klystron
 import WikiPhysics.DiamondAnvilCell
 import WikiPhysics.StreamFunction
+import WikiPhysics.VectorCalculus
