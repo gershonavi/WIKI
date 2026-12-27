@@ -65185,6 +65185,40 @@ def _l5435():
     plt.tight_layout()
     save('L5435-1-fowler')
 
+@fig('L4436-1-singlet-state')
+def _l4436():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 180, 200)
+    a.plot(t, -np.cos(np.radians(t)), color=RED, lw=2, label='singlet: -cos(angle)')
+    a.plot(t, -1 + t / 90, color='gray', ls='--', lw=2, label='simple local model: straight line')
+    a.plot([45], [-np.sqrt(0.5)], 'o', color=RED); a.text(48, -0.80, '45°: -0.707', fontsize=9)
+    a.plot([45], [-0.5], 'o', color='gray'); a.text(12, -0.42, '45°: -0.5', fontsize=9)
+    a.axhline(0, color='k', lw=0.6)
+    a.set_xlabel('angle between the two measuring directions (degrees)'); a.set_ylabel('mean product of the results')
+    a.set_title('Opposite along every axis'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]
+    x = np.linspace(0, 2, 50)
+    b.plot(x, -0.75 * np.ones_like(x), color=RED, lw=2.5, label='singlet, S = 0')
+    for i, m in enumerate([1, 0, -1]):
+        b.plot(x, 0.25 - m * x, color=BLUE, lw=2, label='triplet, S = 1' if i == 0 else None)
+        b.text(2.03, 0.25 - m * 2 - 0.04, f'm = {m:+d}' if m else 'm = 0', fontsize=9, color=BLUE)
+    b.plot([1], [-0.75], 'ko'); b.text(0.55, -1.15, 'crossing at\nfield energy = J', fontsize=9)
+    b.annotate('', (0.06, 0.25), (0.06, -0.75), arrowprops=dict(arrowstyle='<->')); b.text(0.1, -0.3, 'J', fontsize=12)
+    b.set_xlim(0, 2.45); b.set_xlabel('magnetic field energy / J'); b.set_ylabel('energy / J')
+    b.set_title('Two spins with exchange coupling J'); b.legend(fontsize=9, loc='upper left')
+    c = ax[2]
+    v = [8032.5, 7985.25, 7989.46]
+    c.plot(range(3), v, 'o', color=BLUE, ms=8)
+    for i, s in enumerate(v):
+        c.text(i + 0.08, s + 1.2, f'{s:.1f}', fontsize=9)
+    c.errorbar([3], [7990.9], yerr=[1.7], fmt='s', color=RED, capsize=5); c.text(2.62, 7995, '7990.9 ± 1.7', fontsize=9, color=RED)
+    c.set_xticks(range(4)); c.set_xticklabels(['lowest\norder', '+ one loop', '+ logarithm', 'measured\n(1994)'])
+    c.set_xlim(-0.4, 3.6); c.set_ylim(7975, 8042); c.set_ylabel('decay rate (per microsecond)')
+    c.set_title('Singlet positronium decays into two photons')
+    plt.tight_layout()
+    save('L4436-1-singlet-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
