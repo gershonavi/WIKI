@@ -62641,6 +62641,31 @@ def _l3438():
     plt.tight_layout()
     save('L3438-1-local-equilibrium')
 
+@fig('H2009-1-enthalpy')
+def _h2009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.bar([0], [37.6], color=BLUE, width=.55); a.bar([0], [3.05], bottom=[37.6], color=RED, width=.55)
+    a.bar([1], [40.65], color=GREEN, width=.55)
+    a.text(0, 18, 'internal energy\n37.6 kJ', ha='center', color='w', fontsize=10); a.text(.31, 39.1, 'p dV: 3.05 kJ', va='center', color=RED, fontsize=9.5)
+    a.text(1, 18, 'enthalpy\n= heat supplied\n40.65 kJ', ha='center', color='w', fontsize=10)
+    a.set_xticks([0, 1]); a.set_xticklabels(['where it goes', 'total']); a.set_xlim(-.5, 1.5); a.set_ylim(0, 45); a.set_ylabel('kJ per mole'); a.set_title('Boiling one mole of water at 100 C')
+    b = ax[1]
+    for y, x0, x1, s in [(0, .05, .95, 'C + O2'), (-110.5, .5, .95, 'CO + 1/2 O2'), (-393.5, .05, .95, 'CO2')]:
+        b.plot([x0, x1], [y, y], color='k', lw=2.4); b.text(x1 - .01, y + 8, s, ha='right', fontsize=10)
+    ar = dict(arrowstyle='->', lw=2)
+    b.annotate('', xy=(.2, -393.5), xytext=(.2, 0), arrowprops=dict(color=BLUE, **ar)); b.text(.22, -210, '-393.5', color=BLUE, fontsize=11)
+    b.annotate('', xy=(.62, -110.5), xytext=(.62, 0), arrowprops=dict(color=RED, **ar)); b.text(.64, -62, '-110.5', color=RED, fontsize=11)
+    b.annotate('', xy=(.62, -393.5), xytext=(.62, -110.5), arrowprops=dict(color=GREEN, **ar)); b.text(.64, -260, '-283.0', color=GREEN, fontsize=11)
+    b.set_xticks([]); b.set_ylabel('enthalpy (kJ/mol)'); b.set_ylim(-425, 40); b.set_title("Hess's law: both routes give the same sum")
+    c = ax[2]
+    H = [0, 42, 376, 795, 3051, 3091]; T = [-20, 0, 0, 100, 100, 120]
+    c.plot(T, H, color=BLUE, lw=2.4); c.plot(T, H, 'o', color=BLUE, ms=5)
+    for x, y, s in [(4, 170, 'melting: 334'), (10, 800, 'heating water: 419'), (28, 1900, 'boiling: 2256')]: c.text(x, y, s, fontsize=10)
+    c.set_xlabel('temperature (C)'); c.set_ylabel('enthalpy above ice at -20 C (kJ/kg)'); c.set_title('One kilogram of water at 1 atm')
+    plt.tight_layout()
+    save('H2009-1-enthalpy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5742,3 +5742,7 @@ Status: proposed, not yet edited.
 ## 1364. Thermodynamic equilibrium
 - No errors found (section on local thermodynamic equilibrium).
 - Status: proposed, not yet edited.
+
+## 1365. Enthalpy
+- In the throttling example the constant-enthalpy path for nitrogen is described with a specific enthalpy of about 425 kJ/kg, while the accompanying table lists 430 kJ/kg for the same points; the values should be made consistent.
+- Status: proposed, not yet edited.
