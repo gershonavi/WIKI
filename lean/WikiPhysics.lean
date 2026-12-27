@@ -1485,3 +1485,4 @@ import WikiPhysics.SingletState
 import WikiPhysics.SnellsLaw
 import WikiPhysics.PhotonEnergy
 import WikiPhysics.BohmCriterion
+import WikiPhysics.SelfEnergy
