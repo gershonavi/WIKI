@@ -1,0 +1,80 @@
+ב[[תורת לי]], '''העתקה מעריכית''' (באנגלית: '''exponential map''') היא העתקה מה[[אלגברת לי]] <math>\mathfrak g</math> של [[חבורת לי]] <math>G</math> אל החבורה עצמה, <math>\exp:\mathfrak g\to G</math>. אלגברת לי היא ה[[מרחב משיק|מרחב המשיק]] לחבורה באיבר היחידה, כלומר אוסף "הכיוונים האינפיניטסימליים" שבהם אפשר לזוז מהיחידה, וההעתקה המעריכית הופכת כל כיוון כזה לאיבר סופי של החבורה, בכך שהיא "הולכת" בכיוון הזה במשך יחידת זמן אחת. ההעתקה מאפשרת לשחזר את מבנה החבורה, לפחות בסביבת היחידה, מתוך האלגברה, שהיא [[מרחב וקטורי]] ולכן קל בהרבה לעבוד איתה. במקרה של חבורות של מטריצות, ההעתקה המעריכית היא פשוט [[מטריצה מעריכית|האקספוננט של מטריצה]], <math>e^X = \sum_{k\ge0}X^k/k!</math>.
+
+בפיזיקה ההעתקה המעריכית נמצאת בכל מקום שבו מופיעה סימטריה רציפה. [[מטריצת סיבוב]] היא האקספוננט של [[מטריצת סיבוב אינפיניטסימלית|סיבוב אינפיניטסימלי]]; אופרטור ההתפתחות בזמן במכניקת הקוונטים הוא <math>e^{-iHt/\hbar}</math>, האקספוננט של ה[[המילטוניאן]]; [[טרנספורמציית לורנץ]] היא אקספוננט של "יוצר הבוסט"; ו[[ספינור|ספינורים]] מתהפכים בסימן בסיבוב של 360° משום שהאקספוננט ב-[[SU(2)]] של סיבוב בזווית <math>2\pi</math> הוא <math>-I</math>. בכל המקרים האלה, '''היוצרים''' (generators) של הסימטריה הם איברי האלגברה, והטרנספורמציות הסופיות הן האקספוננטים שלהם.
+
+[[קובץ:L3208-1-exponential-map.svg|ממוזער|900px|משמאל: המקרה הפשוט ביותר. החבורה <math>U(1)</math> היא מעגל היחידה במישור המרוכב, ואלגברת הלי שלה היא הישר המשיק לו בנקודה 1, הישר המדומה <math>i\mathbb R</math>. ההעתקה המעריכית <math>it\mapsto e^{it} = \cos t + i\sin t</math> "מלפפת" את הישר סביב המעגל: הנקודה <math>it</math> נשלחת לנקודה שנמצאת במרחק קשת <math>t</math> מ-1. באמצע: העקבה של <math>e^X</math> עבור <math>X</math> באלגברה <math>\mathfrak{sl}(2,\mathbb R)</math>, כפונקציה של <math>\delta = -\det X</math>. העקבה תמיד לפחות <math>-2</math>, ולכן המטריצה <math>\mathrm{diag}(-2,-1/2)</math>, שהיא איבר של <math>SL(2,\mathbb R)</math> עם עקבה <math>-2.5</math>, אינה אקספוננט של אף איבר באלגברה. מימין: עבור שתי מטריצות שאינן מתחלפות, <math>e^{tX}e^{tY}</math> (שחור) שונה מ-<math>e^{t(X+Y)}</math> (אדום); [[נוסחת בייקר–קמבל–האוסדורף]] עם האיבר <math>\tfrac12[X,Y]</math> (כחול) מתקנת את ההפרש בסדר השני ב-<math>t</math>.]]
+
+== הגדרה ==
+=== תת-חבורות חד-פרמטריות ===
+'''תת-חבורה חד-פרמטרית''' של <math>G</math> היא [[הומומורפיזם]] חלק <math>\gamma:\mathbb R\to G</math>, כלומר עקומה שמקיימת <math>\gamma(s+t) = \gamma(s)\gamma(t)</math> ו-<math>\gamma(0) = e</math>. לכל וקטור <math>X\in\mathfrak g</math> יש תת-חבורה חד-פרמטרית יחידה <math>\gamma_X</math> שוקטור המשיק שלה ביחידה הוא <math>X</math>, כלומר <math>\gamma_X'(0) = X</math>. מגדירים
+:<math>\exp(X) = \gamma_X(1).</math>
+את <math>\gamma_X</math> אפשר לבנות כ[[עקומה אינטגרלית]] של [[שדה וקטורי שמאלי-אינווריאנטי|השדה הווקטורי השמאלי-אינווריאנטי]] (או הימני-אינווריאנטי) שנוצר מ-<math>X</math>: פותרים את משוואת התנועה <math>\gamma'(t) = \gamma(t)\,X</math> (הכיוון <math>X</math> "מועבר" לכל נקודה בכפל משמאל) לזמן קצר, והפתרון מתרחב לכל <math>\mathbb R</math> בעזרת הכפל בחבורה. מההגדרה נובע מיד ש-<math>\gamma_{sX}(t) = \gamma_X(st)</math> (כי שתי העקומות הן תת-חבורות חד-פרמטריות עם אותו וקטור משיק <math>sX</math>), ולכן <math>\exp(tX) = \gamma_X(t)</math>: העקומה <math>t\mapsto\exp(tX)</math> היא תת-החבורה החד-פרמטרית עצמה.
+
+=== חבורות מטריצות ===
+אם <math>G</math> היא תת-חבורה סגורה של <math>GL(n,\mathbb R)</math> או <math>GL(n,\mathbb C)</math>, אלגברת הלי שלה היא אוסף מטריצות <math>X</math> כך ש-<math>e^{tX}\in G</math> לכל <math>t</math>, והמשוואה <math>\gamma' = \gamma X</math> עם <math>\gamma(0) = I</math> נפתרת על ידי
+:<math>\gamma(t) = e^{tX} = I + tX + \frac{t^2X^2}{2!} + \frac{t^3X^3}{3!} + \cdots</math>
+הטור מתכנס לכל מטריצה (בגלל <math>\|X^k\|\le\|X\|^k</math>, הוא נשלט על ידי הטור של <math>e^{\|X\|}</math>). גזירה איבר-איבר נותנת <math>\frac{d}{dt}e^{tX} = Xe^{tX} = e^{tX}X</math>, ולכן זהו אכן הפתרון. במקרה הזה ההעתקה המעריכית של תורת לי היא האקספוננט הרגיל של מטריצות.
+
+== דוגמאות מחושבות ==
+=== מעגל היחידה ו-SO(2) ===
+החבורה <math>U(1) = \{z\in\mathbb C: |z| = 1\}</math> היא [[חבורת המעגל]]. אלגברת הלי שלה היא <math>i\mathbb R</math>, וההעתקה המעריכית היא <math>\exp(it) = e^{it} = \cos t + i\sin t</math> ([[נוסחת אוילר]]). אותה חבורה, כמטריצות ממשיות, היא <math>SO(2)</math>, חבורת הסיבובים במישור. האלגברה שלה נפרשת על ידי
+:<math>J = \begin{pmatrix}0&-1\\1&0\end{pmatrix}, \qquad J^2 = -I.</math>
+'''חישוב האקספוננט.''' מכיוון ש-<math>J^2 = -I</math>, החזקות חוזרות במחזור של ארבע: <math>J^0 = I</math>, <math>J^1 = J</math>, <math>J^2 = -I</math>, <math>J^3 = -J</math>, <math>J^4 = I</math>. מפרידים בטור את החזקות הזוגיות והאי-זוגיות:
+:<math>e^{\theta J} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right)I + \left(\theta - \frac{\theta^3}{3!} + \cdots\right)J = \cos\theta\, I + \sin\theta\, J = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}.</math>
+'''דוגמה:''' עבור <math>\theta = \pi/2</math>, <math>e^{(\pi/2)J} = \begin{pmatrix}0&-1\\1&0\end{pmatrix} = J</math>: סיבוב ב-90°. ההעתקה מכסה את כל <math>SO(2)</math> אבל אינה חד-חד-ערכית: <math>\theta</math> ו-<math>\theta + 2\pi</math> נותנים אותו סיבוב. במובן זה <math>\exp:\mathbb R\to SO(2)</math> היא [[העתקת כיסוי|העתקת הכיסוי]] האוניברסלית של המעגל, כמו בתרשים משמאל.
+
+=== מטריצה נילפוטנטית ===
+עבור <math>N = \begin{pmatrix}0&1\\0&0\end{pmatrix}</math> מתקיים <math>N^2 = 0</math>, ולכן הטור נקטע אחרי שני איברים: <math>e^{tN} = I + tN = \begin{pmatrix}1&t\\0&1\end{pmatrix}</math>, [[העתקת גזירה|גזירה]] (shear). זו דוגמה לתופעה כללית: ב[[חבורה נילפוטנטית|חבורות נילפוטנטיות]] (כמו [[חבורת הייזנברג]]) הטור תמיד סופי, ו-<math>\exp</math> היא העתקה פולינומית.
+
+=== SU(2), קווטרניונים וספינורים ===
+החבורה <math>SU(2)</math> שקולה לחבורת ה[[קווטרניון|קווטרניונים]] בעלי נורמה 1, וההעתקה המעריכית שולחת קווטרניונים מדומים טהורים לקווטרניוני יחידה. במונחי [[מטריצות פאולי]] <math>\boldsymbol\sigma</math>, האלגברה <math>\mathfrak{su}(2)</math> מורכבת מהמטריצות <math>-\tfrac i2\theta\,\hat n\cdot\boldsymbol\sigma</math>, כאשר <math>\hat n</math> וקטור יחידה. מטריצות פאולי מקיימות <math>(\hat n\cdot\boldsymbol\sigma)^2 = I</math> לכל וקטור יחידה (כי <math>\sigma_i\sigma_j + \sigma_j\sigma_i = 2\delta_{ij}I</math>, ולכן <math>(\sum n_i\sigma_i)^2 = \sum n_i^2 I = I</math>). בדיוק כמו קודם, מפרידים לחזקות זוגיות ואי-זוגיות, הפעם עם <math>(-i)^2 = -1</math>:
+:<math>\exp\left(-\frac{i\theta}{2}\hat n\cdot\boldsymbol\sigma\right) = \cos\frac\theta2\,I - i\sin\frac\theta2\,\hat n\cdot\boldsymbol\sigma.</math>
+זו המטריצה שמסובבת [[ספינור]] בזווית <math>\theta</math> סביב <math>\hat n</math>. '''דוגמה:''' עבור <math>\theta = 2\pi</math>, <math>\cos\pi = -1</math> ו-<math>\sin\pi = 0</math>, ולכן הסיבוב "המלא" נותן <math>-I</math>: ספינור משנה סימן בסיבוב של 360°, וחוזר לעצמו רק אחרי 720°. במונחים גאומטריים, ההעתקה המעריכית שולחת כל ספרה ברדיוס <math>\theta/2</math> בקווטרניונים המדומים לספרה של קווטרניוני יחידה עם חלק ממשי <math>\cos(\theta/2)</math>, והספרה ברדיוס <math>\pi</math> כולה נשלחת לנקודה אחת, <math>-1</math>.
+
+=== SO(3) ונוסחת רודריגס ===
+סיבוב אינפיניטסימלי סביב וקטור יחידה <math>\hat n</math> מתואר במטריצה האנטי-סימטרית <math>K</math> שמקיימת <math>K\mathbf v = \hat n\times\mathbf v</math>. נחשב את חזקותיה: <math>K^2\mathbf v = \hat n\times(\hat n\times\mathbf v) = \hat n(\hat n\cdot\mathbf v) - \mathbf v</math>, ולכן <math>K^3\mathbf v = \hat n\times(\hat n(\hat n\cdot\mathbf v) - \mathbf v) = -\hat n\times\mathbf v</math>, כלומר <math>K^3 = -K</math>. מכאן <math>K^4 = -K^2</math>, <math>K^5 = K</math> וכן הלאה, וכל החזקות הן <math>\pm K</math> או <math>\pm K^2</math>. אוספים את המקדמים בטור:
+:<math>e^{\theta K} = I + \left(\theta - \frac{\theta^3}{3!} + \cdots\right)K + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \cdots\right)K^2 = I + \sin\theta\,K + (1-\cos\theta)K^2.</math>
+זו [[נוסחת הסיבוב של רודריגס]]. '''דוגמה:''' סיבוב ב-90° סביב ציר <math>z</math>: <math>\sin\theta = 1</math> ו-<math>1-\cos\theta = 1</math>. עבור <math>\mathbf v = (1,0,0)</math>: <math>K\mathbf v = \hat z\times\hat x = (0,1,0)</math> ו-<math>K^2\mathbf v = \hat z\times(0,1,0) = (-1,0,0)</math>. לכן <math>e^{\theta K}\mathbf v = (1,0,0) + (0,1,0) + (-1,0,0) = (0,1,0)</math>: ציר <math>x</math> עבר לציר <math>y</math>, כנדרש.
+
+== תכונות ==
+* '''חוק החזקות לאורך ישר:''' <math>\exp((s+t)X) = \exp(sX)\exp(tX)</math> ו-<math>\exp(-X) = \exp(X)^{-1}</math>. זה נובע מכך ש-<math>t\mapsto\exp(tX)</math> היא תת-חבורה חד-פרמטרית.
+* '''אין חוק חיבור כללי:''' <math>\exp(X+Y) = \exp(X)\exp(Y)</math> מתקיים כאשר <math>X</math> ו-<math>Y</math> מתחלפים, אך באופן כללי לא. את התיקון נותנת [[נוסחת בייקר–קמבל–האוסדורף]]: <math>\log(e^Xe^Y) = X + Y + \tfrac12[X,Y] + \tfrac1{12}([X,[X,Y]] + [Y,[Y,X]]) + \cdots</math>.
+* '''טבעיות:''' לכל [[הומומורפיזם של חבורות לי]] <math>\varphi:G\to H</math>, <math>\varphi(\exp X) = \exp(d\varphi(X))</math>, כאשר <math>d\varphi</math> הדיפרנציאל של <math>\varphi</math> ביחידה. במקרה הפרטי של ה[[הצגה צמודה|הצגה הצמודה]] מתקבל <math>\mathrm{Ad}(\exp X) = e^{\mathrm{ad}X}</math>, כלומר <math>e^XYe^{-X} = Y + [X,Y] + \tfrac1{2!}[X,[X,Y]] + \cdots</math>.
+* '''דטרמיננטה:''' עבור מטריצות, <math>\det(e^X) = e^{\operatorname{tr}X}</math>. לדוגמה, עבור <math>X = \mathrm{diag}(1,2)</math>, <math>e^X = \mathrm{diag}(e, e^2)</math> ו-<math>\det e^X = e^3 = e^{\operatorname{tr} X}</math>. מכאן שאיברי <math>\mathfrak{sl}(n)</math> (עקבה אפס) נשלחים ל-<math>SL(n)</math> (דטרמיננטה 1).
+* '''התמונה''' נמצאת תמיד ב[[רכיב קשירות|רכיב הקשירות]] של היחידה, כי <math>t\mapsto\exp(tX)</math> היא מסילה רציפה מ-<math>e</math>.
+* '''דיפאומורפיזם מקומי:''' ההעתקה חלקה, והדיפרנציאל שלה ב-0 הוא העתקת הזהות (תחת הזיהוי של המרחב המשיק ל-<math>\mathfrak g</math> בנקודה 0 עם <math>\mathfrak g</math>). לפי [[משפט הפונקציה ההפוכה]], היא מעתיקה סביבה של 0 ב-<math>\mathfrak g</math> באופן דיפאומורפי על סביבה של היחידה ב-<math>G</math>. בחירת בסיס ל-<math>\mathfrak g</math> נותנת אפוא קואורדינטות ליד היחידה, '''קואורדינטות מעריכיות''' (או נורמליות), ובהן פעולות החבורה [[פונקציה אנליטית|אנליטיות]]. בחבורה קשירה, כל איבר הוא מכפלה סופית של אקספוננטים, כי סביבת היחידה יוצרת את רכיב הקשירות.
+* '''הדיפרנציאל בנקודה כללית''' נתון בנוסחה <math>d\exp_X = d(L_{\exp X})_e\circ\frac{1-e^{-\mathrm{ad}X}}{\mathrm{ad}X}</math>, ומכאן שההעתקה אינה דיפאומורפיזם מקומי בנקודות שבהן ל-<math>\mathrm{ad}X</math> יש ערך עצמי מהצורה <math>2\pi ik</math>, <math>k\neq0</math>. למשל, ב-<math>SO(3)</math> כל הספרה של סיבובים בזווית <math>2\pi</math> נשלחת לזהות.
+
+=== דוגמה: אי-חילופיות ===
+ניקח <math>X = \begin{pmatrix}0&1\\0&0\end{pmatrix}</math> ו-<math>Y = \begin{pmatrix}0&0\\1&0\end{pmatrix}</math>. מכיוון ש-<math>X^2 = Y^2 = 0</math>, <math>e^X = \begin{pmatrix}1&1\\0&1\end{pmatrix}</math> ו-<math>e^Y = \begin{pmatrix}1&0\\1&1\end{pmatrix}</math>, והמכפלה היא
+:<math>e^Xe^Y = \begin{pmatrix}2&1\\1&1\end{pmatrix}, \qquad \operatorname{tr} = 3.</math>
+לעומת זאת, <math>X+Y = \begin{pmatrix}0&1\\1&0\end{pmatrix}</math> מקיים <math>(X+Y)^2 = I</math>, ולכן, כמו בחישוב של <math>SO(2)</math> אבל בלי סימני מינוס, <math>e^{X+Y} = \cosh1\cdot I + \sinh 1\cdot(X+Y)</math>, שעקבתו <math>2\cosh 1 = 3.086</math>. שתי המטריצות שונות. הקומוטטור הוא <math>[X,Y] = XY - YX = \mathrm{diag}(1,-1)</math>, ובתרשים מימין רואים שהאיבר <math>\tfrac12 t^2[X,Y]</math> בנוסחת בייקר–קמבל–האוסדורף מתקן את ההפרש בסדר <math>t^2</math>.
+
+== מתי ההעתקה על ==
+ההעתקה המעריכית אינה תמיד על, גם בחבורה קשירה. היא '''על''' כאשר <math>G</math> קשירה ו[[מרחב קומפקטי|קומפקטית]] (למשל <math>SO(n)</math>, <math>U(n)</math>, <math>SU(n)</math>), כאשר <math>G</math> קשירה ונילפוטנטית (למשל חבורה קשירה אבלית), וכאשר <math>G = GL(n,\mathbb C)</math>.
+
+=== הדוגמה של SL(2,ℝ) ===
+החבורה <math>SL(2,\mathbb R)</math> (מטריצות ממשיות 2×2 עם דטרמיננטה 1) קשירה, אבל ההעתקה המעריכית אליה אינה על. '''הוכחה.''' יהי <math>X</math> באלגברה <math>\mathfrak{sl}(2,\mathbb R)</math>, כלומר <math>X = \begin{pmatrix}a&b\\c&-a\end{pmatrix}</math> עם עקבה אפס. נחשב:
+:<math>X^2 = \begin{pmatrix}a^2+bc & ab - ba\\ ca - ac & bc + a^2\end{pmatrix} = (a^2+bc)\,I = \delta I, \qquad \delta = -\det X.</math>
+(זה מקרה פרטי של [[משפט קיילי–המילטון]].) כעת מפרידים בטור את החזקות הזוגיות, שהן <math>\delta^k I</math>, ואת האי-זוגיות, <math>\delta^k X</math>, ויש שלושה מקרים:
+* <math>\delta > 0</math>: <math>e^X = \cosh\sqrt\delta\, I + \frac{\sinh\sqrt\delta}{\sqrt\delta}X</math>, ועקבתה <math>2\cosh\sqrt\delta \ge 2</math>.
+* <math>\delta = 0</math>: <math>e^X = I + X</math>, ועקבתה 2.
+* <math>\delta < 0</math>: <math>e^X = \cos\sqrt{|\delta|}\, I + \frac{\sin\sqrt{|\delta|}}{\sqrt{|\delta|}}X</math>, ועקבתה <math>2\cos\sqrt{|\delta|} \ge -2</math>.
+בכל המקרים <math>\operatorname{tr}(e^X)\ge -2</math>. המטריצה <math>A = \mathrm{diag}(-2, -\tfrac12)</math> היא ב-<math>SL(2,\mathbb R)</math> (הדטרמיננטה <math>(-2)(-\tfrac12) = 1</math>), אבל העקבה שלה <math>-2.5 < -2</math>, ולכן היא אינה אקספוננט של אף איבר. באופן כללי, התמונה אינה כוללת מטריצות עם ערכים עצמיים ממשיים שליליים, פרט ל-<math>-I</math> (שהיא <math>e^{\pi J}</math>). המטריצה <math>A</math> היא עם זאת מכפלה של שני אקספוננטים, למשל <math>A = e^{\pi J}\cdot e^{H}</math> עם <math>H = \mathrm{diag}(\ln 2, -\ln 2)</math>, כפי שמובטח בחבורה קשירה.
+
+== השוואה להעתקה המעריכית של רימן ==
+ב[[גאומטריה רימנית]] יש גם "העתקה מעריכית": היא שולחת וקטור משיק <math>v</math> בנקודה <math>p</math> לנקודה שאליה מגיעה ה[[גאודזה]] היוצאת מ-<math>p</math> בכיוון <math>v</math> אחרי יחידת זמן. אם <math>G</math> קומפקטית, יש לה [[מטריקה רימנית]] שאינווריאנטית גם לכפל משמאל וגם לכפל מימין, והגאודזות שעוברות ביחידה הן בדיוק תת-החבורות החד-פרמטריות. אז שתי ההעתקות המעריכיות מתלכדות. באופן כללי אין מטריקה דו-צדדית כזו, והגאודזות של מטריקה שמאלית-אינווריאנטית אינן בהכרח תת-חבורות חד-פרמטריות, כך ששתי ההעתקות יכולות להיות שונות.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/ExponentialMapLie.lean ExponentialMapLie.lean]. אין בקובץ אקסיומה ניסיונית, כי זהו ערך מתמטי. הקובץ בודק, רכיב אחר רכיב, שלכל מטריצה 2×2 בעלת עקבה אפס X² = −det(X)·I, שהעקבות 2cos x ו-2cosh x חסומות מלמטה ב-−2, שהמטריצה diag(−2, −1/2) היא בעלת דטרמיננטה 1 ועקבה −5/2 < −2, את הסיבוב ב-90° כ-exp((π/2)J), שהחלק הסקלרי של סיבוב ספינורי ב-2π הוא cos π = −1, שהמכפלה e^X e^Y בדוגמת אי-החילופיות היא [[2,1],[1,1]] עם עקבה 3 בעוד ש-2cosh 1 > 3.08, ש-N² = 0 נותן e^{tN} = I + tN, ושעבור diag(1,2) מתקיים det(e^X) = e³ = e^{tr X}. נוסחת רודריגס ל-SO(3) נגזרת בערך אך אינה נבדקת בקובץ.
+
+== ראו גם ==
+* [[חבורת לי]]
+* [[אלגברת לי]]
+* [[מטריצה מעריכית]]
+* [[מטריצת סיבוב אינפיניטסימלית]]
+* [[הרחבה של אלגברת לי]]
+* [[נוסחת בייקר–קמבל–האוסדורף]]
+
+[[קטגוריה:חבורות לי]]
+[[קטגוריה:פיזיקה מתמטית]]

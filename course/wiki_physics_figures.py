@@ -54606,6 +54606,54 @@ def _l2103():
     plt.tight_layout()
     save('L2103-1-fermi-constant')
 
+@fig('L3208-1-exponential-map')
+def _l3208():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, 2 * np.pi, 400)
+    a.plot(np.cos(th), np.sin(th), color=BLUE, lw=2, label='group U(1): unit circle')
+    a.plot([1, 1], [-1.6, 1.6], color=RED, lw=2, label='Lie algebra: tangent line i R at 1')
+    for t in [0.5, 1.0, 1.5]:
+        a.plot([1], [t], 'o', color=RED, ms=4)
+        a.plot([np.cos(t)], [np.sin(t)], 'o', color=BLUE, ms=5)
+        a.annotate('', xy=(np.cos(t), np.sin(t)), xytext=(1, t),
+                   arrowprops=dict(arrowstyle='->', color='gray', lw=1, connectionstyle='arc3,rad=0.25'))
+        a.text(1.06, t, 'i %.1f' % t, fontsize=8, color=RED, va='center')
+    a.text(-0.95, 0.2, 'exp(i t) = cos t + i sin t', fontsize=9)
+    a.set_aspect('equal'); a.set_xlim(-1.5, 1.7); a.set_ylim(-1.7, 1.7)
+    a.legend(fontsize=8, loc='lower left'); a.set_title('exp wraps the line around the circle')
+    b = ax[1]
+    # traces of exp X for X in sl(2,R): delta = -det X
+    d = np.linspace(-60, 6, 2000)
+    tr = np.where(d > 0, 2 * np.cosh(np.sqrt(np.abs(d))), 2 * np.cos(np.sqrt(np.abs(d))))
+    b.plot(d, tr, color=BLUE, lw=2, label='trace(exp X), X in sl(2,R)')
+    b.axhline(-2, color=RED, ls='--', lw=1.4, label='trace = -2: lower bound')
+    b.plot([0], [-2.5], 's', color=RED); b.text(-58, -2.85, 'diag(-2, -1/2): trace -2.5, not exp of anything', fontsize=8, color=RED)
+    b.set_xlabel('delta = -det X  (X^2 = delta I)'); b.set_ylabel('trace of exp X')
+    b.set_title('SL(2,R): exp is not surjective'); b.legend(fontsize=8, loc='upper left'); b.set_ylim(-3.2, 12)
+    c = ax[2]
+    t = np.linspace(-1.5, 1.5, 300)
+    # BCH: compare entries of e^{tX} e^{tY} with e^{t(X+Y)} and with BCH 2nd order
+    p11 = 1 + t ** 2
+    e11 = np.cosh(t)
+    # second-order BCH: Z = t(X+Y) + t^2/2 [X,Y], [X,Y] = diag(1,-1)
+    from numpy.linalg import eigh
+    z11 = []
+    for ti in t:
+        Z = np.array([[ti ** 2 / 2, ti], [ti, -ti ** 2 / 2]])
+        w, U = eigh(Z)
+        E = U @ np.diag(np.exp(w)) @ U.T
+        z11.append(E[0, 0])
+    c.plot(t, p11, color='k', lw=2.2, label='(e^{tX} e^{tY})_11 = 1 + t^2')
+    c.plot(t, e11, color=RED, lw=1.8, ls='--', label='(e^{t(X+Y)})_11 = cosh t')
+    c.plot(t, z11, color=BLUE, lw=1.8, ls=':', label='BCH to 2nd order: exp(t(X+Y) + t^2 [X,Y]/2)')
+    c.plot(1, 2, 'ko'); c.text(1.03, 1.85, 't = 1: 2 vs 1.543', fontsize=8)
+    c.set_xlabel('t'); c.set_ylabel('upper-left matrix entry')
+    c.set_title('exp(X)exp(Y) != exp(X+Y) when [X,Y] != 0'); c.legend(fontsize=7, loc='upper center')
+    c.set_ylim(0.9, 3.6)
+    plt.tight_layout()
+    save('L3208-1-exponential-map')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

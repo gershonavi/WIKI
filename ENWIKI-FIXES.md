@@ -4841,3 +4841,8 @@ Status: proposed, not yet edited.
 ## 1168. Fermi's interaction
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1169. Exponential map (Lie theory)
+- The statement that a left-invariant metric's geodesics through the identity need not be one-parameter subgroups carries a "citation needed" tag.
+- The surjectivity section says the map may fail to be a local diffeomorphism at some points "for example from so(3) to SO(3)" without saying where; it would help to state that this happens at rotations by 2π (where ad X has eigenvalues ±2πi).
+- Status: proposed, not yet edited.
