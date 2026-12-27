@@ -14,6 +14,8 @@ import Mathlib
 * `conversions`: 90 km/h = 25 m/s and 1 g/cm³ = 1000 kg/m³.
 
 The radius of 130 m at 25 ms and the modern yield are literature values quoted from memory.
+* `planck_exponents`: the exponents of ħ, G, c for a length are uniquely 1/2, 1/2, −3/2; `planck_length`: its square.
+* `fuel`, `celsius_ratio`, `pendulum_error`, `ship_model`, `breathing`: the added worked examples.
 -/
 
 namespace WikiPhysics.PhysicalQuantityBasics
@@ -74,6 +76,24 @@ theorem density_error :
   constructor <;> linarith
 
 theorem conversions : (90 : ℝ) * 1000 / 3600 = 25 ∧ (1e-3 : ℝ) / (1e-2) ^ 3 = 1000 ∧ (200 : ℝ) / 25 = 8 := by norm_num
+
+theorem planck_exponents (a b d : ℝ) (hM : a - b = 0) (hL : 2 * a + 3 * b + d = 1) (hT : -a - 2 * b - d = 0) :
+    a = 1 / 2 ∧ b = 1 / 2 ∧ d = -3 / 2 := by
+  refine ⟨by linarith, by linarith, by linarith⟩
+
+theorem planck_length : (1.616e-35 : ℝ) ^ 2 < 1.0545718e-34 * 6.6743e-11 / 299792458 ^ 3 ∧
+    (1.0545718e-34 : ℝ) * 6.6743e-11 / 299792458 ^ 3 < 1.617e-35 ^ 2 := by constructor <;> norm_num
+
+theorem fuel : (6e-3 : ℝ) / 1e5 = 0.06 * 1e-6 := by norm_num
+
+theorem celsius_ratio : (1.035 : ℝ) < 293.15 / 283.15 ∧ (293.15 : ℝ) / 283.15 < 1.036 := by constructor <;> norm_num
+
+theorem pendulum_error : (0.0053 : ℝ) ^ 2 < 0.002 ^ 2 + (2 * (0.005 / 2.006)) ^ 2 ∧
+    (0.002 : ℝ) ^ 2 + (2 * (0.005 / 2.006)) ^ 2 < 0.0054 ^ 2 := by constructor <;> norm_num
+
+theorem ship_model : (10 : ℝ) / 5 = 2 ∧ (5 : ℝ) ^ 2 = 25 := by constructor <;> norm_num
+
+theorem breathing : (0.5 : ℝ) * 15 * 1440 = 10800 := by norm_num
 
 end
 
