@@ -65481,6 +65481,22 @@ def _h3022():
     plt.tight_layout()
     save('H3022-1-egyptian-fraction')
 
+@fig('L5434-1-bohm')
+def _l5434():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; X = np.linspace(0, 1.5, 300); a.plot(X, np.exp(-X), color=INK, lw=2.6, label='electrons')
+    for M, c_ in [(1.5, GREEN), (1.0, BLUE), (0.5, RED)]: a.plot(X, 1/np.sqrt(1+2*X/M**2), color=c_, lw=2, ls='-' if M >= 1 else '--', label=f'ions entering at {M} x sound speed')
+    a.set_xlabel('potential drop (e phi / kT)'); a.set_ylabel('density / density at the edge'); a.set_ylim(0, 1.05); a.legend(fontsize=9, loc='lower left', framealpha=1); a.set_title('Ions must thin out more slowly')
+    a = ax[1]; chi = [1e-3]; M = 1.05; n = 0; x = [0.0]; dx = 0.005
+    V = lambda c: M*M*(np.sqrt(1+2*c/M**2)-1)+np.exp(-c)-1
+    while chi[-1] < 4.68 and len(x) < 60000:
+        c0 = chi[-1]; k1 = np.sqrt(2*V(c0)); k2 = np.sqrt(2*V(c0+dx*k1)); chi.append(c0+dx*(k1+k2)/2); x.append(x[-1]+dx)
+    x = np.array(x)-x[-1]; chi = np.array(chi); a.plot(x, 1/np.sqrt(1+2*chi/M**2), color=BLUE, lw=2.2, label='ions'); a.plot(x, np.exp(-chi), color=INK, lw=2.2, label='electrons'); a.fill_between(x, np.exp(-chi), 1/np.sqrt(1+2*chi/M**2), color=ORANGE, alpha=0.3)
+    a.axvline(0, color=GREY, lw=5); a.set_xlim(-14, 0.3); a.set_ylim(0, 1.05); a.text(-4.6, 0.24, 'positive\ncharge', fontsize=10, ha='center'); a.text(-0.35, 0.95, 'wall', ha='right', fontsize=11); a.set_xlabel('distance (Debye lengths)'); a.set_ylabel('density / density at the edge'); a.legend(fontsize=10, loc='lower left'); a.set_title('Sheath at a floating argon wall')
+    a = ax[2]; V_ = np.logspace(1, 4, 100); a.loglog(V_, np.sqrt(2)/3*(2*V_)**0.75, color=BLUE, lw=2.4); a.plot(100/3, np.sqrt(2)/3*(200/3)**0.75, 'o', color=ORANGE); a.text(48, 7.2, '100 V, 3 eV:\n11 Debye lengths', fontsize=10); a.set_xlabel('voltage / electron temperature'); a.set_ylabel('sheath thickness (Debye lengths)'); a.set_title('Child law sheath')
+    plt.tight_layout()
+    save('L5434-1-bohm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

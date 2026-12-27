@@ -6214,3 +6214,7 @@ Status: proposed, not yet edited.
 ## 1476. Egyptian fraction
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1477. Debye sheath
+- No errors found.
+- Status: proposed, not yet edited.
