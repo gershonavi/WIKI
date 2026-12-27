@@ -53888,6 +53888,54 @@ def _l2100():
     plt.tight_layout()
     save('L2100-1-klystron')
 
+@fig('L4200-1-stream-function')
+def _l4200():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: uniform flow past a cylinder
+    U, a = 2.0, 0.5
+    x = np.linspace(-2, 2, 500); y = np.linspace(-1.5, 1.5, 400)
+    X, Y = np.meshgrid(x, y); R2 = X**2 + Y**2
+    psi = U * Y * (1 - a**2 / np.where(R2 < 1e-9, 1e-9, R2))
+    psi = np.where(R2 < a**2, np.nan, psi)
+    lev = np.arange(-3.0, 3.01, 0.25)
+    ax[0].contour(X, Y, psi, levels=lev, colors=BLUE, linewidths=1, linestyles='solid')
+    ax[0].contour(X, Y, psi, levels=[0], colors=RED, linewidths=2)
+    ax[0].add_patch(plt.Circle((0, 0), a, color='0.6'))
+    ax[0].plot([0], [1.0], 'o', color=GREEN)
+    ax[0].text(0.08, 1.05, 'psi = 1.5 m^2/s', color=GREEN, fontsize=9)
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x (m)'); ax[0].set_ylabel('y (m)')
+    ax[0].set_title('Flow past a cylinder: psi = U (r - a^2/r) sin(theta)\nlevels every 0.25 m^2/s (U = 2 m/s, a = 0.5 m)', fontsize=10)
+    # 2: plane Poiseuille flow, velocity and stream function
+    h, G, mu = 1e-3, 10.0, 1e-3
+    yy = np.linspace(-h, h, 300)
+    u = G / (2 * mu) * (h**2 - yy**2)
+    ps = G / (2 * mu) * (h**2 * yy - yy**3 / 3) + G * h**3 / (3 * mu)
+    ax[1].plot(u * 1e3, yy * 1e3, color=BLUE, lw=2, label='u(y) (mm/s)')
+    ax[1].plot(ps * 1e6, yy * 1e3, color=RED, lw=2, ls='--', label='psi(y) (mm^2/s)')
+    ax[1].axhline(0, color='0.7', lw=0.8)
+    ax[1].set_xlabel('u in mm/s ; psi in mm^2/s'); ax[1].set_ylabel('y (mm)')
+    ax[1].set_title('Channel (Poiseuille) flow: psi(h) - psi(-h) = 2 G h^3 / (3 mu)\n= 6.67 mm^2/s for G = 10 Pa/m, h = 1 mm, water', fontsize=10)
+    ax[1].legend(fontsize=8, loc='lower right')
+    # 3: Stokes stream function, creeping flow past a sphere
+    rr = np.linspace(0.0, 3.0, 400); zz = np.linspace(-3, 3, 500)
+    Z, S = np.meshgrid(zz, rr)        # S = cylindrical radius
+    Rs = np.sqrt(Z**2 + S**2); Rs = np.where(Rs < 1e-9, 1e-9, Rs)
+    sin2 = (S / Rs)**2
+    a = 1.0
+    psi_s = 0.5 * Rs**2 * sin2 * (1 - 1.5 * a / Rs + 0.5 * a**3 / Rs**3)
+    psi_p = 0.5 * Rs**2 * sin2 * (1 - a**3 / Rs**3)
+    psi_s = np.where(Rs < a, np.nan, psi_s); psi_p = np.where(Rs < a, np.nan, psi_p)
+    lev = [0.02, 0.1, 0.25, 0.5, 0.8, 1.2, 1.7, 2.3, 3.0]
+    ax[2].contour(Z, S, psi_s, levels=lev, colors=BLUE, linewidths=1.2)
+    ax[2].contour(Z, -S, psi_p, levels=lev, colors=RED, linewidths=1.2)
+    ax[2].add_patch(plt.Circle((0, 0), a, color='0.6'))
+    ax[2].text(-2.9, 3.15, 'Stokes (creeping) flow', color=BLUE, fontsize=9)
+    ax[2].text(-2.9, -3.4, 'potential flow', color=RED, fontsize=9)
+    ax[2].set_aspect('equal'); ax[2].set_ylim(-3.6, 3.6); ax[2].set_xlabel('z / a (flow direction)'); ax[2].set_ylabel('distance from axis / a')
+    ax[2].set_title('Stokes stream function around a sphere\n(same levels of psi / (U a^2) in both halves)', fontsize=10)
+    plt.tight_layout()
+    save('L4200-1-stream-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

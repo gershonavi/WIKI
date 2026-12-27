@@ -4762,3 +4762,7 @@ Status: proposed, not yet edited.
 - Section on variants/uses: the article says klystrons operate "up to hundreds of gigahertz", and the example cited for that range is the CloudSat extended-interaction klystron, but CloudSat's cloud profiling radar works at about 94 GHz, so the example does not support "hundreds of GHz".
 - Section "Gyroklystron": it says gyroklystrons were used "as traveling-wave tube signal amplifiers"; this conflates the gyroklystron with the gyro-TWT, and the cited source concerns gyrotron traveling-wave tubes.
 - Status: proposed, not yet edited.
+
+## 1152. Stream function
+- References: the Lagrange citation reads "Oevres de Lagrange"; the title is "Œuvres de Lagrange".
+- Status: proposed, not yet edited.
