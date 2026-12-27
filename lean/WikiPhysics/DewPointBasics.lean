@@ -10,6 +10,7 @@ import Mathlib
   20 °C) within 0.0015 per kelvin.
 * `cloud_base`: 1000/(9.8 − 1.8) = 125 m per degree.
 * `windows`: the three glass temperatures; `rule_of_thumb`: 17 and 23.
+* `vapour_density`, `air_conditioner`, `dew_yield`, `psychrometer`, `frost_point`: the added worked examples (logarithms entered as numbers).
 -/
 
 namespace WikiPhysics.DewPointBasics
@@ -51,6 +52,19 @@ theorem windows :
       (16.4 : ℝ) < 20 - 1.1 / 7.7 * 25 ∧ (20 : ℝ) - 1.1 / 7.7 * 25 < 16.5 := by norm_num
 
 theorem rule_of_thumb : (25 : ℝ) - (100 - 60) / 5 = 17 ∧ (35 : ℝ) - (100 - 40) / 5 = 23 := by norm_num
+
+theorem vapour_density : (0.0138 : ℝ) < 1900 / (461.5 * 298) ∧ (1900 : ℝ) / (461.5 * 298) < 0.0139 := by
+  constructor <;> norm_num
+
+theorem air_conditioner : (300 : ℝ) * 3.6 = 1080 ∧ (1.08 : ℝ) * 2.45e6 / 3600 = 735 := by constructor <;> norm_num
+
+theorem dew_yield : (60 : ℝ) * 36000 / 2.5e6 = 0.864 := by norm_num
+
+theorem psychrometer : |(22.6 : ℝ) - 0.00066 * 1013 * 5.5 - 18.9| < 0.05 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem frost_point : (-8.9 : ℝ) < 272.62 * (-0.756) / (22.46 + 0.756) ∧ (272.62 : ℝ) * (-0.756) / (22.46 + 0.756) < -8.8 := by
+  constructor <;> norm_num
 
 end
 
