@@ -63587,6 +63587,48 @@ def _h2019():
     plt.tight_layout()
     save('H2019-1-unique-factorization-domain')
 
+@fig('H3010-1-boolean-algebra')
+def _h3010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    cols = [(0, 0), (0, 1), (1, 1), (1, 0)]
+    for i, (y, z) in enumerate(cols):
+        a.text(i + .5, 2.12, f'{y}{z}', ha='center', fontsize=12)
+        for j, x in enumerate((0, 1)):
+            v = int(x + y + z >= 2)
+            a.add_patch(Rectangle((i, 1 - j), 1, 1, fc='#dbe9fb' if v else 'white', ec='k'))
+            a.text(i + .5, 1.5 - j, str(v), ha='center', va='center', fontsize=17, weight='bold' if v else 'normal')
+    for j, x in enumerate((0, 1)): a.text(-.15, 1.5 - j, str(x), ha='right', va='center', fontsize=12)
+    a.text(-.45, 2.12, 'x \\ yz', ha='center', fontsize=11)
+    for (x0, y0, w, h_, col, t, tx, ty) in [(2.1, .1, .8, 1.8, RED, 'yz', 2.5, 2.42), (1.14, .16, 1.72, .68, GREEN, 'xz', 1.3, -.22), (2.2, .24, 1.7, .55, BLUE, 'xy', 3.6, -.22)]:
+        a.add_patch(Rectangle((x0, y0), w, h_, fc='none', ec=col, lw=2.6)); a.text(tx, ty, t, color=col, fontsize=14, ha='center')
+    a.text(2, -.65, 'majority(x, y, z) = xy + xz + yz', ha='center', fontsize=12)
+    a.set_xlim(-.8, 4.3); a.set_ylim(-.9, 2.8); a.axis('off'); a.set_title('Karnaugh map')
+    b = ax[1]
+    def gate(x, y, t, col): b.add_patch(Rectangle((x, y), 1.1, .62, fc=col, ec='k', alpha=.35)); b.text(x + .55, y + .31, t, ha='center', va='center', fontsize=11)
+    gate(1.6, 3, 'XOR', BLUE); gate(4.6, 2.9, 'XOR', BLUE); gate(4.6, 1.5, 'AND', GREEN); gate(1.6, .5, 'AND', GREEN); gate(6.6, .9, 'OR', RED)
+    L = lambda xs, ys, v: (b.plot(xs, ys, color=RED if v else '0.45', lw=2.2 if v else 1.4))
+    L([0, 1.6], [3.45, 3.45], 1); L([0, 1.6], [3.12, 3.12], 1); L([.5, .5, 1.6], [3.45, .95, .95], 1); L([.9, .9, 1.6], [3.12, .65, .65], 1)
+    L([2.7, 4.6], [3.35, 3.35], 0); L([3.4, 3.4, 4.6], [3.35, 1.95, 1.95], 0)
+    L([0, 4.6], [2.3, 2.3], 0) if False else None
+    L([0, 3.9, 3.9, 4.6], [2.4, 2.4, 3.05, 3.05], 0); L([3.9, 3.9, 4.6], [2.4, 1.65, 1.65], 0)
+    L([5.7, 8.3], [3.21, 3.21], 0); L([5.7, 6.2, 6.2, 6.6], [1.81, 1.81, 1.35, 1.35], 0); L([2.7, 6.6], [.8, .8], 1) if False else L([2.7, 5.9, 5.9, 6.6], [.8, .8, 1.05, 1.05], 1); L([7.7, 8.3], [1.21, 1.21], 1)
+    for x, y in [(.5, 3.45), (.9, 3.12), (3.4, 3.35), (3.9, 2.4)]: b.plot(x, y, 'o', color='k', ms=5)
+    for y, t in [(3.5, 'a = 1'), (3.05, 'b = 1'), (2.4, 'c = 0')]: b.text(-.1, y, t, ha='right', va='center', fontsize=11)
+    b.text(8.4, 3.21, 'sum = 0', va='center', fontsize=11); b.text(8.4, 1.21, 'carry = 1', va='center', fontsize=11, color=RED)
+    b.set_xlim(-1.4, 10.4); b.set_ylim(0, 4.2); b.axis('off'); b.set_title('Full adder: 1 + 1 + 0 = 10 (binary)')
+    d = ax[2]
+    P = {1: (0, 0), 2: (-1, 1), 3: (0, 1), 5: (1, 1), 6: (-1, 2), 10: (0, 2), 15: (1, 2), 30: (0, 3)}
+    for m in P:
+        for n in P:
+            if n % m == 0 and n // m in (2, 3, 5): d.plot([P[m][0], P[n][0]], [P[m][1], P[n][1]], color={2: BLUE, 3: GREEN, 5: RED}[n // m], lw=2, zorder=1)
+    for m, (x, y) in P.items():
+        d.plot(x, y, 'o', ms=30, color='white', mec='k', zorder=2); d.text(x, y, str(m), ha='center', va='center', fontsize=13, zorder=3)
+    d.text(.3, 0, 'plays 0', va='center', fontsize=10); d.text(.3, 3, 'plays 1', va='center', fontsize=10); d.text(1.3, 1, 'atoms: 2, 3, 5', va='center', fontsize=10)
+    d.set_xlim(-1.6, 2.5); d.set_ylim(-.4, 3.5); d.axis('off'); d.set_title('Divisors of 30: a Boolean algebra')
+    plt.tight_layout()
+    save('H3010-1-boolean-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
