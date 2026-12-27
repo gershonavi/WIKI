@@ -53075,6 +53075,77 @@ def _l5102():
     plt.tight_layout()
     save('L5102-1-ultrasound')
 
+@fig('L3102-1-van-der-waals')
+def _l3102():
+    from scipy.optimize import fsolve
+    def p(v, T):
+        return 8 * T / (3 * v - 1) - 3 / v**2
+
+    def maxwell(T, guess):
+        def eqs(x):
+            vl, vg, ps = x
+            return [p(vl, T) - ps, p(vg, T) - ps,
+                    8 * T / 3 * np.log((3 * vg - 1) / (3 * vl - 1)) + 3 / vg - 3 / vl - ps * (vg - vl)]
+        return fsolve(eqs, guess)
+
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    v = np.linspace(0.45, 5, 800)
+    Ts = [1.2, 1.1, 1.0, 0.95, 0.9, 0.85]
+    cols = ['gray', GREEN, 'k', RED, BLUE, 'purple']
+    sol = []
+    g0 = [0.6034, 2.3488, 0.6470]
+    for rng in (np.linspace(0.9, 0.995, 60), np.linspace(0.9, 0.55, 60)):
+        g = list(g0)
+        for T in rng:
+            g = maxwell(T, g)
+            if g[1] - g[0] > 1e-3:
+                sol.append((T, *g))
+    t = 1e-4
+    sol.append((1 - t, 1 / (1 + 2 * np.sqrt(t)), 1 / (1 - 2 * np.sqrt(t)), 1.0 - 4 * t))
+    sol = np.array(sorted(sol))
+    for T, cc in zip(Ts, cols):
+        y = p(v, T)
+        if T < 1:
+            i = np.argmin(np.abs(sol[:, 0] - T)); _, vl, vg, ps = sol[i]
+            ax[0].plot(v, y, color=cc, lw=1, ls=':')
+            ax[0].plot(v[v <= vl], y[v <= vl], color=cc, lw=2, label=f'T_r = {T}')
+            ax[0].plot(v[v >= vg], y[v >= vg], color=cc, lw=2)
+            ax[0].plot([vl, vg], [ps, ps], color=cc, lw=2)
+            if T == 0.9:
+                m = (v > vl) & (v < vg)
+                ax[0].fill_between(v[m], y[m], ps, color=cc, alpha=0.2)
+        else:
+            ax[0].plot(v, y, color=cc, lw=2, label=f'T_r = {T}')
+    ax[0].plot(sol[:, 1], sol[:, 3], 'k--', lw=1); ax[0].plot(sol[:, 2], sol[:, 3], 'k--', lw=1, label='coexistence (binodal)')
+    ax[0].plot([1], [1], 'ko')
+    ax[0].set_xlim(0.4, 5); ax[0].set_ylim(0, 2)
+    ax[0].set_xlabel('reduced volume v / v_c'); ax[0].set_ylabel('reduced pressure p / p_c')
+    ax[0].set_title('Reduced isotherms and Maxwell equal-area rule')
+    ax[0].legend(fontsize=7, loc='upper right')
+    ax[1].plot(1 / sol[:, 1], sol[:, 0], color=BLUE, lw=2, label='liquid')
+    ax[1].plot(1 / sol[:, 2], sol[:, 0], color=RED, lw=2, label='vapour')
+    ax[1].plot([1], [1], 'ko')
+    tt = np.linspace(0.6, 0.999, 50)
+    ax[1].plot(1 + 2 * np.sqrt(1 - tt), tt, color='gray', ls=':', lw=1.5, label='near T_c: 1 +- 2 (1 - T_r)^(1/2)')
+    ax[1].plot(1 - 2 * np.sqrt(1 - tt), tt, color='gray', ls=':', lw=1.5)
+    ax[1].set_xlabel('reduced density rho / rho_c'); ax[1].set_ylabel('reduced temperature T / T_c')
+    ax[1].set_title('Coexistence curve of the van der Waals fluid')
+    ax[1].legend(fontsize=8, loc='lower center'); ax[1].set_xlim(0, 2.6); ax[1].grid(alpha=0.3)
+    R = 8.314462618; a = 0.3657; b = 4.285e-5
+    T = np.linspace(150, 2500, 400)
+    B = (b - a / (R * T)) * 1e6
+    ax[2].plot(T, B, color=BLUE, lw=2, label='B(T) = b - a / RT (CO2 constants)')
+    TB = a / (R * b); Ti = 2 * a / (R * b)
+    ax[2].axhline(0, color='k', lw=0.8)
+    ax[2].axvline(TB, color=GREEN, ls='--', lw=1); ax[2].text(TB + 20, -150, 'Boyle T = a/Rb = 1026 K', color=GREEN, fontsize=8)
+    ax[2].axvline(Ti, color=RED, ls='--', lw=1); ax[2].text(Ti - 20, -300, 'JT inversion 2a/Rb = 2053 K', color=RED, fontsize=8, ha='right')
+    ax[2].axvline(304.13, color='gray', ls=':', lw=1); ax[2].text(320, -500, 'T_c', fontsize=8)
+    ax[2].set_xlabel('temperature T (K)'); ax[2].set_ylabel('second virial coefficient B (cm^3/mol)')
+    ax[2].set_title('Second virial coefficient'); ax[2].legend(fontsize=8, loc='lower right'); ax[2].grid(alpha=0.3)
+    ax[2].set_ylim(-600, 60)
+    plt.tight_layout()
+    save('L3102-1-van-der-waals')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

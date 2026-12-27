@@ -4680,3 +4680,7 @@ Status: proposed, not yet edited.
 ## 1134. Ultrasound
 - Lead/Definition: "in air at atmospheric pressure, ultrasonic waves have wavelengths of 1.9 cm or less"; with the speed of sound in air (about 343 m/s at 20 °C, 331 m/s at 0 °C) the wavelength at 20 kHz is 1.7 cm (1.66 cm at 0 °C), so the bound should be about 1.7 cm.
 - Status: proposed, not yet edited.
+
+## 1135. Van der Waals equation
+- No errors found.
+- Status: proposed, not yet edited.
