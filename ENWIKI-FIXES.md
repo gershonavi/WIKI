@@ -6218,3 +6218,7 @@ Status: proposed, not yet edited.
 ## 1477. Debye sheath
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1478. Axial precession
+- The lunisolar precession is said to be "about 500 times greater" than the planetary precession, while the article also gives the planetary part as 0.47 arcseconds per year and calls it "more than a hundred times smaller". With 50.3 arcseconds per year the ratio is about 107; "500" should be corrected.
+- Status: proposed, not yet edited.

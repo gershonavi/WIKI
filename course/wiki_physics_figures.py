@@ -65497,6 +65497,30 @@ def _l5434():
     plt.tight_layout()
     save('L5434-1-bohm')
 
+@fig('L2327-1-axial-precession')
+def _l2327():
+    fig_ = plt.figure(figsize=(16, 5)); a = [fig_.add_subplot(131), fig_.add_subplot(132), fig_.add_subplot(133)]
+    def xy(lon, r): return -r * np.sin(np.radians(lon - 90)), r * np.cos(np.radians(lon - 90))
+    t = np.linspace(0, 360, 300); a[0].plot(*xy(t, 23.44), color=BLUE, lw=2)
+    for y in (-8000, -4000, 0, 4000, 8000, 12000):
+        lon = 90 - 50.29 * (y - 2000) / 3600; p = xy(lon, 23.44); a[0].plot(*p, 'o', color=BLUE, ms=5)
+        pl = xy(lon, 18.6); a[0].text(*pl, ('%d BC' % -y) if y < 0 else ('AD %d' % y if y else '1 BC'), ha='center', va='center', fontsize=9, color=BLUE)
+    for lon, r, s, m, dx, dy in [(88.6, 23.9, 'Polaris', 90, 1.5, 1.5), (157.5, 23.6, 'Thuban', 60, -1.5, 1), (285.3, 28.3, 'Vega', 160, 2, -1), (60.1, 25.3, 'gamma Cephei', 50, 1.5, 1), (133.3, 17.0, 'Kochab', 80, 1.2, -1.5)]:
+        p = xy(lon, r); a[0].scatter(*p, s=m, marker='*', color=RED, zorder=5); a[0].text(p[0] + dx, p[1] + dy, s, fontsize=10, ha='left' if dx > 0 else 'right')
+    a[0].plot(0, 0, 'k+', ms=10); a[0].text(0, -2.6, 'pole of the ecliptic', ha='center', fontsize=9)
+    a[0].set_aspect('equal'); a[0].set_xlim(-38, 38); a[0].set_ylim(-31, 31); a[0].axis('off'); a[0].set_title('Path of the north celestial pole')
+    m_ = np.linspace(0, 12, 400); s2 = 2 * np.sin(2 * np.pi * m_ / 12) ** 2 * 5.7
+    a[1].plot(m_, s2, color=RED, lw=2.5, label='torque at the moment'); a[1].axhline(5.7, color=BLUE, ls='--', lw=2, label='yearly mean')
+    a[1].fill_between(m_, 0, s2, color=RED, alpha=0.12); a[1].set_xticks([0, 3, 6, 9, 12]); a[1].set_xticklabels(['March\nequinox', 'June\nsolstice', 'September\nequinox', 'December\nsolstice', 'March\nequinox'])
+    a[1].set_ylim(0, 15); a[1].set_ylabel('torque of the Sun (10$^{21}$ N m)'); a[1].set_title('Always pushing the same way'); a[1].legend(fontsize=10)
+    yr = [150, 330, 900, 1270, 1543, 1687, 1895, 2006]; v = [36, 72, 54.5, 51, 50.2, 50, 50.26, 50.29]; nm = ['Ptolemy', 'Yu Xi', 'al-Battani', 'Maragheh', 'Copernicus', 'Newton', 'Newcomb', '']
+    a[2].plot(yr, v, 'o', color=BLUE, ms=8); a[2].axhline(50.29, color=RED, ls='--', label='modern value 50.29')
+    off = [(40, -0.5), (40, 0), (30, 1.4), (-60, 2.6), (-260, -3), (-60, 2.4), (-130, -3), (0, 0)]
+    for x, y, s, (dx, dy) in zip(yr, v, nm, off): a[2].text(x + dx, y + dy, s, fontsize=10)
+    a[2].set_ylim(30, 78); a[2].set_xlim(50, 2150); a[2].set_xlabel('year'); a[2].set_ylabel('precession (arcsec per year)'); a[2].set_title('Eighteen centuries of measurement'); a[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2327-1-axial-precession')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
