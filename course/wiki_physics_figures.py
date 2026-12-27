@@ -64135,6 +64135,25 @@ def _l1144():
     plt.tight_layout()
     save('L1144-1-ndyag')
 
+@fig('H1013-1-color-charge')
+def _h1013():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); s3 = np.sqrt(3)
+    a = ax[0]
+    for x, y, c, n in ((.5, .5 / s3, RED, 'red'), (-.5, .5 / s3, GREEN, 'green'), (0, -1 / s3, BLUE, 'blue')):
+        a.annotate('', (x * .93, y * .93), (0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2)); a.plot(x, y, 'o', color=c, ms=15); a.text(x, y + (.09 if y > 0 else -.13), n, ha='center', color=c)
+        a.plot(-x, -y, '^', color=c, ms=12, mfc='none', mew=2); a.text(-x, -y + (.09 if y < 0 else -.13), 'anti-' + n, ha='center', color=c)
+    a.axhline(0, color=GREY, lw=.7); a.axvline(0, color=GREY, lw=.7); a.set_xlim(-.85, .85); a.set_ylim(-.85, .85); a.set_aspect('equal'); a.set_xlabel('T3'); a.set_ylabel('T8'); a.set_title('Colours as charges in a plane')
+    b = ax[1]; N = np.arange(1, 6); G = 7.746 * (N / 3) ** 2; b.bar(N, G, color=[GREY, GREY, BLUE, GREY, GREY], width=.6)
+    b.axhspan(7.802 - .117, 7.802 + .117, color=RED, alpha=.5); b.text(.65, 8.3, 'measured 7.80 +- 0.12 eV', color=RED, fontsize=10)
+    for n, g in zip(N, G): b.text(n, g + .3 if n != 3 else g - 1.2, f'{g:.2f}', ha='center', color='w' if n == 3 else 'k')
+    b.set_xlabel('number of colours'); b.set_ylabel('neutral pion width (eV)'); b.set_title('The pion counts three colours')
+    c_ = ax[2]; E = [1.5, 3.7, 3.7, 10.5, 10.5, 30]
+    c_.plot(E, [2, 2, 10 / 3, 10 / 3, 11 / 3, 11 / 3], color=BLUE, lw=2.5, label='three colours'); c_.plot(E, [2 / 3, 2 / 3, 10 / 9, 10 / 9, 11 / 9, 11 / 9], color=RED, lw=2.5, ls='--', label='no colour')
+    for x, y, t in ((2.4, 2.12, 'u d s'), (6.3, 3.45, '+ c'), (18, 3.78, '+ b')): c_.text(x, y, t, ha='center')
+    c_.set_xscale('log'); c_.minorticks_off(); c_.set_xticks([2, 5, 10, 20, 30]); c_.set_xticklabels(['2', '5', '10', '20', '30']); c_.set_ylim(0, 4.5); c_.legend(loc='lower right'); c_.set_xlabel('collision energy (GeV)'); c_.set_ylabel('R'); c_.set_title('Hadrons / muon pairs (lowest order)')
+    plt.tight_layout()
+    save('H1013-1-color-charge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
