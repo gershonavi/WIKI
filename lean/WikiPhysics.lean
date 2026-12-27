@@ -1353,3 +1353,4 @@ import WikiPhysics.TensileStrength
 import WikiPhysics.Metamaterial
 import WikiPhysics.BandGap
 import WikiPhysics.DivergenceTheoremExamples
+import WikiPhysics.CondensedMatterPhysics
