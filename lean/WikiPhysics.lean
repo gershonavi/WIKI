@@ -1290,3 +1290,4 @@ import WikiPhysics.MagneticDomain
 import WikiPhysics.StatisticalEnsemble
 import WikiPhysics.CoefficientOfPerformance
 import WikiPhysics.LiftInducedDrag
+import WikiPhysics.YukawaCoupling
