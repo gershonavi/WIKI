@@ -1242,3 +1242,4 @@ import WikiPhysics.KinematicViscosity
 import WikiPhysics.ChromaticAberration
 import WikiPhysics.BeamEmittance
 import WikiPhysics.ThermalDiffusivity
+import WikiPhysics.ZincSulfide
