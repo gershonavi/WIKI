@@ -1462,3 +1462,4 @@ import WikiPhysics.ActinideActivity
 import WikiPhysics.RotatingFrame
 import WikiPhysics.PoincareGroup
 import WikiPhysics.LuxUnit
+import WikiPhysics.Quadrupole
