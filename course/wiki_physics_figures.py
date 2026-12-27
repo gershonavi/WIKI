@@ -65654,6 +65654,34 @@ def _l5436():
     plt.tight_layout()
     save('L5436-1-old-quantum')
 
+@fig('L3448-1-killing')
+def _l3448():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    sq = np.array([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], float) + [0.25, 0.25]
+    for dx, col, n, f in ((0, BLUE, 'rotation: Killing', lambda p: np.c_[-p[:, 1], p[:, 0]]), (3.4, RED, 'shear: not Killing', lambda p: np.c_[p[:, 1], 0 * p[:, 0]])):
+        g = np.array([[x, y] for x in np.linspace(-0.2, 1.7, 5) for y in np.linspace(-0.2, 1.7, 5)]); v = f(g)
+        a.quiver(g[:, 0] + dx, g[:, 1], v[:, 0], v[:, 1], color=col, alpha=0.35, scale=22, width=0.004)
+        a.plot(sq[:, 0] + dx, sq[:, 1], 'k--', lw=1.2)
+        if dx == 0: t = 0.3; q = sq @ np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]])
+        else: q = sq + 0.35 * f(sq)
+        a.plot(q[:, 0] + dx, q[:, 1], color=col, lw=2.5); a.text(dx + 0.7, 2.05, n, color=col, ha='center', fontsize=11)
+    a.set_aspect('equal'); a.set_ylim(-0.6, 2.4); a.set_xlim(-1, 5.8); a.axis('off'); a.set_title('A square carried along two fields')
+    b = ax[1]
+    t = np.linspace(0, 2 * np.pi, 200); b.plot(np.cos(t), np.sin(t), 'k', lw=1.5)
+    for la in (-60, -30, 0, 30, 60):
+        r, z = np.cos(np.radians(la)), np.sin(np.radians(la)); b.plot(r * np.cos(t), z + 0.18 * r * np.sin(t), color='0.8', lw=1)
+        b.annotate('', xy=(0.55 * r, z - 0.17 * r), xytext=(-0.3 * r, z - 0.17 * r), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.2)); b.text(1.12, z, f'latitude {la}: length {r:.2f}', fontsize=9, va='center')
+    b.plot([0, 0], [1, -1], 'o', color=RED); b.text(0.06, 1.05, 'zero at the poles', color=RED, fontsize=9)
+    b.set_aspect('equal'); b.set_xlim(-1.1, 2.6); b.set_ylim(-1.2, 1.25); b.axis('off'); b.set_title('Rotation field on a sphere')
+    c = ax[2]
+    r = np.linspace(2, 14, 500); f = 1 - 2 / r
+    c.plot(r, f, color=BLUE, lw=2.5, label='-(xi.xi) = 1 - 2M/r'); c.plot(r, np.sqrt(f), color=RED, lw=2.5, label='received / emitted frequency')
+    c.plot(3, np.sqrt(1 / 3), 'o', color='k'); c.text(3.2, 0.52, '0.577 at r = 3M', fontsize=9); c.axvline(2, color='k', ls='--', lw=1); c.text(2.15, 0.06, 'horizon', fontsize=9)
+    c.set_xlim(1.5, 14); c.set_ylim(0, 1.05); c.set_xlabel('r / M'); c.legend(fontsize=9, loc='lower right'); c.set_title('Time-translation vector near a black hole')
+    plt.tight_layout()
+    save('L3448-1-killing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
