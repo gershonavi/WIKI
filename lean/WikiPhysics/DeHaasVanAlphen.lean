@@ -21,7 +21,7 @@ import WikiPhysics.Basic
   `cu_free_electron_within_error_bar`: the free-electron estimate lies inside. Because the bar
   is wide, this only shows that a nearly spherical Fermi surface is consistent with the data,
   not that the free-electron model is accurate (the neck orbits show it is not).
-* **Not checked:** the Lifshitz–Kosevich formula itself, the value `X/sinh X ≈ 0.713`, the
+* **Not checked:** the Lifshitz–Kosevich formula itself, the value `X/sinh X ≈ 0.714`, the
   Dingle factor, and the magnetization curve of the figure (computed numerically).
 -/
 
