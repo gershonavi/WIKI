@@ -1232,3 +1232,4 @@ import WikiPhysics.ScalarCurvature
 import WikiPhysics.DimensionalAnalysis
 import WikiPhysics.PrincipalQuantumNumber
 import WikiPhysics.EffectiveTemperature
+import WikiPhysics.MagneticMirror
