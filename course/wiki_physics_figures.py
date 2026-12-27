@@ -61856,6 +61856,68 @@ def _h1003():
     plt.tight_layout()
     save('H1003-1-magnetization')
 
+@fig('L2309-1-degeneracy-pressure')
+def _l2309():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h_, me_, c_, kB_, mu_, G_ = 6.62607015e-34, 9.1093837e-31, 299792458.0, 1.380649e-23, 1.66053907e-27, 6.6743e-11
+    hb_, Ms_, Rs_ = h_ / 2 / np.pi, 1.98841e30, 6.957e8
+    P0 = np.pi * me_ ** 4 * c_ ** 5 / (3 * h_ ** 3)
+    def ff(x): return x * (2 * x * x - 3) * np.sqrt(1 + x * x) + 3 * np.arcsinh(x)
+    rho = np.logspace(7, 13, 300); n = rho / (2 * mu_)
+    x = hb_ * (3 * np.pi ** 2 * n) ** (1 / 3) / (me_ * c_)
+    pn = (3 * np.pi ** 2) ** (2 / 3) * hb_ ** 2 / (5 * me_) * n ** (5 / 3)
+    pr = (3 * np.pi ** 2) ** (1 / 3) * hb_ * c_ / 4 * n ** (4 / 3)
+    ax[0].loglog(rho / 1e3, P0 * ff(x), color=BLUE, lw=2.5, label='electrons, T = 0, exact')
+    ax[0].loglog(rho / 1e3, pn, color=RED, ls='--', lw=1.3, label='non-relativistic, slope 5/3')
+    ax[0].loglog(rho / 1e3, pr, color='gray', ls='--', lw=1.3, label='ultra-relativistic, slope 4/3')
+    ax[0].loglog(rho / 1e3, rho / (12 * mu_) * kB_ * 1e7, color=GREEN, lw=1.8, label='carbon ions at 10$^7$ K')
+    ax[0].set_xlabel('density (g/cm$^3$)'); ax[0].set_ylabel('pressure (Pa)')
+    ax[0].set_title('Pressure in white-dwarf matter'); ax[0].legend(fontsize=8, loc='upper left')
+    # finite temperature: chemical potential by bisection, energies in E_F, t = T/T_F
+    u = np.linspace(0, 1, 4001)[1:]
+    ts = np.linspace(0.03, 2, 60); pp = []
+    for t in ts:
+        E = u * (1 + 40 * t)
+        lo, hi = -40 * t - 5, 2.0
+        for _ in range(60):
+            m = 0.5 * (lo + hi)
+            N = 1.5 * np.trapezoid(np.sqrt(E) / (np.exp(np.clip((E - m) / t, -500, 500)) + 1), E)
+            lo, hi = (m, hi) if N < 1 else (lo, m)
+        U = 1.5 * np.trapezoid(E ** 1.5 / (np.exp(np.clip((E - m) / t, -500, 500)) + 1), E)
+        pp.append(2 / 3 * U)
+    ax[1].plot(np.r_[0, ts], np.r_[0.4, pp], color=BLUE, lw=2.5, label='Fermi gas')
+    ax[1].plot([0, 2], [0, 2], color=RED, lw=1.5, ls='--', label='classical gas, n k T')
+    ax[1].plot(0, 0.4, 'o', color=BLUE); ax[1].text(0.05, 0.62, '2/5 at T = 0', fontsize=9)
+    ax[1].set_xlabel('T / T_F'); ax[1].set_ylabel('pressure / (n E_F)')
+    ax[1].set_title('Cold does not mean zero pressure'); ax[1].legend(fontsize=9)
+    # white dwarf structure with the exact equation of state
+    A_ = 8 * np.pi * (me_ * c_) ** 3 / (3 * h_ ** 3) * 2 * mu_
+    MM, RR = [], []
+    for xc in np.logspace(-0.6, 1.7, 26):
+        def rhs(r, y):
+            xx = max(y[0], 0.0); d = A_ * xx ** 3
+            if xx <= 0: return np.array([0.0, 0.0])
+            return np.array([-G_ * y[1] * d / r ** 2 / (8 * P0 * xx ** 4 / np.sqrt(1 + xx * xx)), 4 * np.pi * r * r * d])
+        dr = 0.02 * np.sqrt(8 * P0 / (4 * np.pi * G_)) / A_ / np.sqrt(xc * np.sqrt(1 + xc * xc))
+        r = dr; y = np.array([xc, 4 / 3 * np.pi * r ** 3 * A_ * xc ** 3])
+        while y[0] > 0.01 * xc:
+            k1 = rhs(r, y)
+            if y[0] + dr / 2 * k1[0] <= 0: break
+            k2 = rhs(r + dr / 2, y + dr / 2 * k1); y = y + dr * k2; r += dr
+        MM.append(y[1] / Ms_); RR.append(r / 1e3)
+    ax[2].plot(MM, RR, color=BLUE, lw=2.5, label='exact equation of state')
+    m = np.linspace(0.12, 1.6, 100)
+    K = (3 * np.pi ** 2) ** (2 / 3) * hb_ ** 2 / (5 * me_) / (2 * mu_) ** (5 / 3)
+    ax[2].plot(m, K / (0.42422 * G_ * (m * Ms_) ** (1 / 3)) / 1e3, color=RED, ls='--', lw=1.5, label='non-relativistic')
+    for a, b, s, dy in [(1.018, 0.0081, 'Sirius B', -900), (0.573, 0.01308, '40 Eri B', 350), (0.592, 0.01232, 'Procyon B', -1000)]:
+        ax[2].plot(a, b * Rs_ / 1e3, 'ko', ms=6); ax[2].text(a - (0.33 if s == 'Sirius B' else -0.03), b * Rs_ / 1e3 + dy * (1 if s != 'Sirius B' else 0.6), s, fontsize=9)
+    ax[2].axvline(1.456, color='gray', ls=':'); ax[2].text(1.44, 14500, 'Chandrasekhar mass', rotation=90, ha='right', va='center', fontsize=9)
+    ax[2].set_xlim(0, 1.6); ax[2].set_ylim(0, 18000)
+    ax[2].set_xlabel('mass (solar masses)'); ax[2].set_ylabel('radius (km)')
+    ax[2].set_title('White dwarfs: heavier is smaller'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L2309-1-degeneracy-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

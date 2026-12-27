@@ -5631,3 +5631,7 @@ Status: proposed, not yet edited.
 ## 1337. Magnetization
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1338. Electron degeneracy pressure
+- The Fermi temperature of metals is given as "about 10,000 K" in the introduction and as about 10^6 K further down; the two disagree by a factor of 100. With the free-electron formula typical metals lie between about 2×10^4 K (caesium) and 1.7×10^5 K (beryllium); copper is at about 8×10^4 K. Both numbers should be replaced by "of order 10^4 to 10^5 K".
+- Status: proposed, not yet edited.
