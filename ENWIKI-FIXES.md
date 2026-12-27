@@ -5414,3 +5414,7 @@ Status: proposed, not yet edited.
 - The article says that in 1986 the company sold "its name" to Pilkington, and later that the business, as part of Pilkington, retained the LOF name until 2006; the first sentence should make clear that the glass business kept trading as Libbey-Owens-Ford while the seller took the name TRINOVA.
 - The move of the New England Glass Company from Massachusetts to Toledo is given without a date; it took place in 1888.
 - Status: proposed, not yet edited.
+
+## 1290. Henry Augustus Rowland
+- No errors found.
+- Status: proposed, not yet edited.

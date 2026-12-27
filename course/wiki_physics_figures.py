@@ -60263,6 +60263,34 @@ def _l5421():
     plt.tight_layout()
     save('L5421-1-libbey-owens-ford')
 
+@fig('L1132-1-rowland')
+def _l1132():
+    f_, ax = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.9, 1]})
+    a = ax[0]; a.hlines(0, 1846, 1903, color='k', lw=1)
+    for x0, x1, t, col, y in [(1865, 1870, 'Rensselaer\n(student)', GREEN, 0.5), (1872, 1875, 'Rensselaer\n(teacher)', GREEN, 0.5), (1875, 1876, '', RED, 0.5), (1876, 1901, 'Johns Hopkins University, first chair of physics', BLUE, 0.5)]:
+        a.add_patch(Rectangle((x0, y - 0.24), x1 - x0, 0.48, color=col, alpha=0.35)); a.text((x0 + x1) / 2, y, t, ha='center', va='center', fontsize=8)
+    for x, t, y in [(1848.9, 'born in\nHonesdale', 1.6), (1875.5, 'Berlin: moving charge\nacts as a current', 1.7), (1879, 'mechanical\nequivalent of heat', -1.4), (1882, 'concave\ngratings', 1.7), (1883, '"A Plea for\nPure Science"', -2.4),
+                    (1888, 'map of the\nsolar spectrum', 1.7), (1890, 'marriage;\nDraper Medal', -1.4), (1898, 'wavelength\ntables', 1.7), (1899, 'first president of\nthe APS', -2.4), (1901.3, 'died in\nBaltimore', -1.4)]:
+        a.vlines(x, 0, y * 0.82, color='gray', lw=1); a.plot(x, 0, 'o', color='k', ms=4); a.text(x, y, t, ha='center', va='center', fontsize=8)
+    a.set_xlim(1845, 1904); a.set_ylim(-3, 2.4); a.set_yticks([]); a.set_xlabel('year'); a.set_title('Henry Rowland: career and main work')
+    for sp in ('left', 'right', 'top'): a.spines[sp].set_visible(False)
+    b = ax[1]; R = 2.0; t = np.linspace(0, 2 * np.pi, 300)
+    b.plot(R / 2 + R / 2 * np.cos(t), R / 2 * np.sin(t), color='0.6', lw=1.3)
+    P = lambda th: np.array([R * np.cos(th) ** 2, R * np.cos(th) * np.sin(th)])
+    g = np.linspace(-0.16, 0.16, 60); b.plot(R - R * np.cos(g), R * np.sin(g), color='k', lw=5)
+    S = P(np.radians(35)); b.plot(*S, 's', color='k', ms=8); b.text(S[0] + 0.04, S[1] + 0.06, 'slit')
+    for th, col in ((-5, BLUE), (-12, GREEN), (-20, RED)):
+        Q = P(np.radians(th))
+        for h_ in (-0.13, 0.13):
+            G = np.array([R - R * np.cos(h_), R * np.sin(h_)])
+            b.plot([S[0], G[0]], [S[1], G[1]], color='0.75', lw=0.8); b.plot([G[0], Q[0]], [G[1], Q[1]], color=col, lw=1)
+        b.plot(*Q, 'o', color=col, ms=7)
+    b.text(-0.05, 0.42, 'concave\ngrating', ha='center', fontsize=9); b.text(2.04, -0.55, 'spectrum', fontsize=9)
+    b.text(1.0, -0.93, 'circle of diameter R', ha='center', fontsize=9, color='0.4')
+    b.set_aspect('equal'); b.axis('off'); b.set_xlim(-0.35, 2.45); b.set_ylim(-1.1, 1.15); b.set_title('Rowland circle: slit, grating and spectrum in focus')
+    plt.tight_layout()
+    save('L1132-1-rowland')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
