@@ -14,6 +14,9 @@ import Mathlib
 * `condensation_pressure`: 1.3415/2.6124 is about 0.5135 (the zeta values are entered as numbers).
 
 No experimental axiom: this is pure mathematics.
+* `deriv_order_minus_two`: z·d/dz[z(1+z)/(1−z)³] = z(1+4z+z²)/(1−z)⁴ (the step from order −2 to −3); `order_minus_three`: 26 at z = 1/2.
+* `landen_at_half`: Landen's identity at 1/2 gives −π²/12; `inversion_deriv`: the two derivatives add up to −ln x/x.
+* `near_one`: the arithmetic of the expansion at α = 0.01.
 -/
 
 namespace WikiPhysics.PolylogarithmValues
@@ -68,6 +71,37 @@ theorem bbp_two_terms :
 theorem stefan_boltzmann : 6 * (Real.pi ^ 4 / 90) = Real.pi ^ 4 / 15 := by ring
 
 theorem condensation_pressure : (0.5135 : ℝ) < 1.3415 / 2.6124 ∧ (1.3415 : ℝ) / 2.6124 < 0.5136 := by norm_num
+
+theorem deriv_order_minus_two (z : ℝ) (hz : 1 - z ≠ 0) :
+    HasDerivAt (fun t : ℝ => t * (1 + t) / (1 - t) ^ 3) ((1 + 4 * z + z ^ 2) / (1 - z) ^ 4) z := by
+  have hid := hasDerivAt_id z
+  have hn : HasDerivAt (fun t : ℝ => t * (1 + t)) (1 + 2 * z) z := by
+    have h := hid.mul (hid.const_add 1)
+    convert h using 1
+    simp only [id_eq]; ring
+  have hd : HasDerivAt (fun t : ℝ => (1 - t) ^ 3) (-(3 * (1 - z) ^ 2)) z := by
+    have h := (hid.const_sub 1).pow 3
+    convert h using 1
+    simp only [id_eq]; norm_num
+  have h := hn.div hd (pow_ne_zero 3 hz)
+  convert h using 1
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem order_minus_three : (1 / 2 : ℝ) * (1 + 4 * (1 / 2) + (1 / 2) ^ 2) / (1 - 1 / 2) ^ 4 = 26 := by norm_num
+
+theorem landen_at_half (l : ℝ) :
+    -(l ^ 2 / 2) - (Real.pi ^ 2 / 12 - l ^ 2 / 2) = -(Real.pi ^ 2 / 12) := by ring
+
+theorem inversion_deriv (x : ℝ) (hx : 0 < x) :
+    -(Real.log (1 + x) / x) + Real.log (1 + 1 / x) / x = -(Real.log x / x) := by
+  have h1 : 1 + 1 / x = (1 + x) / x := by
+    have := hx.ne'
+    first | (field_simp; done) | (field_simp; ring)
+  rw [h1, Real.log_div (by linarith) hx.ne']
+  ring
+
+theorem near_one : |(2.6124 : ℝ) - 3.5449 * 0.1 + 1.4604 * 0.01 - 2.2725| < 0.0001 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
