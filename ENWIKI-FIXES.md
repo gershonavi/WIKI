@@ -5405,3 +5405,7 @@ Status: proposed, not yet edited.
 - The recoil correction to the Mott cross section is described as an "inelastic scattering term"; Mott scattering is elastic, and the recoil factor E'/E is a kinematic correction to elastic scattering, not an inelastic term.
 - The Born approximation is described as "an extension of Mott scattering"; it is an approximation method used to derive the Mott formula, not an extension of it.
 - Status: proposed, not yet edited.
+
+## 1288. Walther Gerlach
+- The article says the 1922 experiment demonstrated spin quantization in a magnetic field; what it demonstrated at the time was space quantization (the electron spin was proposed only in 1925, and the result was connected with spin later). The wording could be made more precise.
+- Status: proposed, not yet edited.

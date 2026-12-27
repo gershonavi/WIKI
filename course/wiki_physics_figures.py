@@ -60218,6 +60218,27 @@ def _l3420():
     plt.tight_layout()
     save('L3420-1-mott-scattering')
 
+@fig('L1129-1-gerlach')
+def _l1129():
+    f_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [2.2, 1]})
+    a = ax[0]; a.hlines(0, 1885, 1982, color='k', lw=1)
+    for x0, x1, t, col, y in [(1908, 1917, 'Tuebingen', GREEN, 0.5), (1921, 1925, 'Frankfurt', RED, 0.5), (1925, 1929, 'Tuebingen', GREEN, -0.5),
+                              (1929, 1945, 'Munich (1929-45)', BLUE, 0.5), (1948, 1957, 'Munich (1948-57)', BLUE, 0.5)]:
+        a.add_patch(Rectangle((x0, y - 0.18), x1 - x0, 0.36, color=col, alpha=0.35)); a.text((x0 + x1) / 2, y, t, ha='center', va='center', fontsize=8)
+    for x, t, y in [(1889, 'born in\nBiebrich', 1.6), (1912, 'doctorate under\nPaschen', 1.6), (1922, 'Stern-Gerlach\nexperiment', 2.6), (1943, 'head of physics and\nnuclear research', 1.6),
+                    (1945.5, 'Farm Hall', -1.5), (1949, 'first president,\nFraunhofer Society', 2.6), (1957, 'Goettingen\nManifesto', -1.5), (1970, 'Order of\nMerit', 1.6), (1979, 'died in\nMunich', -1.5)]:
+        a.vlines(x, 0, y * 0.8, color='gray', lw=1); a.plot(x, 0, 'o', color='k', ms=4); a.text(x, y, t, ha='center', va='center', fontsize=8)
+    a.set_xlim(1884, 1984); a.set_ylim(-2.2, 3.2); a.set_yticks([]); a.set_xlabel('year'); a.set_title('Walther Gerlach: posts and events')
+    for sp in ('left', 'right', 'top'): a.spines[sp].set_visible(False)
+    b = ax[1]; z = np.linspace(-0.3, 0.3, 600); s = 0.025; d = 0.105
+    g = lambda c0: np.exp(-(z - c0) ** 2 / (2 * s * s)) / (s * np.sqrt(2 * np.pi))
+    cl = np.mean([g(u) for u in np.linspace(-d, d, 201)], axis=0)
+    b.fill_between(z, cl, color='0.8'); b.plot(z, cl, color='0.4', lw=1.5, label='classical: any orientation')
+    b.plot(z, 0.5 * (g(d) + g(-d)), color=RED, lw=2.2, label='observed pattern: two lines'); b.plot(z, 0.5 * g(0), color=BLUE, ls='--', lw=1.3, label='no field (scaled by 1/2)')
+    b.set_xlabel('deflection on the plate (mm)'); b.set_ylabel('density of silver (arb. units)'); b.set_title('Silver beam after the magnet (model)'); b.legend(fontsize=8); b.set_ylim(0, 13)
+    plt.tight_layout()
+    save('L1129-1-gerlach')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
