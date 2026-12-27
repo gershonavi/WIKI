@@ -5605,3 +5605,9 @@ Status: proposed, not yet edited.
 - Veselago's theoretical paper is dated 1967 in the text and 1968 in the cited reference: 1967 is the Russian original and 1968 the English translation; the text should say so.
 - The text says that Pendry "demonstrated" the split-ring array in 1999; the 1999 paper is a theoretical proposal, and the experimental demonstration is Smith et al. (2000).
 - Status: proposed, not yet edited.
+
+## 1333. Infrasound
+- The baleen whale range is given as 10 Hz to 31 kHz in a section on infrasound; only the lower end of that range is infrasonic, which the text could make clear.
+- The US limit of 150 dB overall and the "maximum overall" of 120 dB in the adjacent table (from an unlabelled source) are presented without explaining that they come from different standards.
+- The title of Tandy's paper is given in two forms ("Ghosts in the Machine" and "The Ghost in the Machine").
+- Status: proposed, not yet edited.

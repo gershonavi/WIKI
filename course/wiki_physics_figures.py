@@ -61685,6 +61685,51 @@ def _h3000():
     plt.tight_layout()
     save('H3000-1-metamaterial')
 
+@fig('L4419-1-infrasound')
+def _l4419():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    f = np.logspace(-2, 5, 400)
+    A = 1.4007e-11
+    adB = A * f ** 2 * 8.686 * 1000
+    a.loglog(f, adB, color=BLUE, label='classical absorption (viscosity + heat conduction)')
+    a.axvspan(1e-2, 20, color=GREEN, alpha=0.15, label='infrasound (< 20 Hz)')
+    a.axvspan(2e4, 1e5, color=RED, alpha=0.12, label='ultrasound (> 20 kHz)')
+    a.axhline(1, color='gray', ls=':', lw=1)
+    a.text(0.02, 2, '1 dB per km', fontsize=8, color='gray')
+    a.set_xlabel('frequency (Hz)')
+    a.set_ylabel('attenuation (dB/km)')
+    a.set_title('Absorption grows as f^2: infrasound travels far')
+    a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    z = np.linspace(0, 120, 500)
+    T = np.interp(z, [0, 11, 20, 32, 47, 51, 71, 85, 100, 120], [288, 217, 217, 229, 271, 271, 214, 187, 200, 360])
+    c = np.sqrt(1.4 * 8.314 * T / 0.02896)
+    wind = 50 * np.exp(-((z - 55) / 12) ** 2)
+    b.plot(c, z, color=BLUE, label='sound speed (standard atmosphere)')
+    b.plot(c + wind, z, color=RED, ls='--', label='effective speed with 50 m/s jet at 55 km')
+    b.axvline(c[0], color='gray', ls=':', lw=1)
+    b.text(c[0] + 2, 3, 'ground value 340 m/s', fontsize=8)
+    b.set_xlabel('sound speed (m/s)')
+    b.set_ylabel('altitude (km)')
+    b.set_title('Ducts: rays return where c_eff exceeds the ground value')
+    b.legend(fontsize=8, loc='upper left')
+    d = ax[2]
+    freqs = np.logspace(0, np.log10(200), 200)
+    thr = np.interp(np.log10(freqs), np.log10([1, 4, 10, 20, 50, 100, 200]), [125, 107, 95, 79, 44, 27, 15])
+    d.semilogx(freqs, thr, color=BLUE, label='approximate human hearing threshold')
+    d.axvline(20, color='gray', ls=':')
+    d.text(21, 110, '20 Hz', fontsize=8)
+    d.plot([25], [117], 's', color=RED)
+    d.text(27, 119, 'elephant call\n15-35 Hz, 117 dB', fontsize=8, color=RED)
+    d.set_xlim(1, 200)
+    d.set_xlabel('frequency (Hz)')
+    d.set_ylabel('sound pressure level (dB re 20 uPa)')
+    d.set_title('Hearing threshold rises steeply below 20 Hz')
+    d.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L4419-1-infrasound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
