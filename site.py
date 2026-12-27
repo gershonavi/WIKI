@@ -63,7 +63,7 @@ def fix_links(md, src):
 
 def title_and_description(md):
     m = re.search(r'^# (.+)$', md, flags=re.M)
-    title = m.group(1).strip() if m else 'תורת המספרים בעברית'
+    title = m.group(1).strip() if m else SITE_NAME
     body = re.sub(r'^#.*$', '', md, flags=re.M)
     for para in re.split(r'\n\s*\n', body):
         t = para.strip()
