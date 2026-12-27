@@ -61233,6 +61233,41 @@ def _l1128():
     plt.tight_layout()
     save('L1128-1-interval')
 
+@fig('H2000-1-abelian-variety')
+def _h2000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-1, 3.2, 1200); y = np.sqrt(np.clip(x ** 3 + 1, 0, None))
+    a.plot(x, y, color=BLUE, lw=2); a.plot(x, -y, color=BLUE, lw=2)
+    xx = np.array([-2.2, 3.0]); a.plot(xx, xx + 1, color='0.5', lw=1.3, ls='--')
+    for px, py, s, dx, dy in [(0, 1, 'P = (0, 1)', -1.75, .35), (2, 3, 'Q = (2, 3)', -1.85, .25), (-1, 0, 'P + Q = (-1, 0)', -1.4, -1.25)]:
+        a.plot(px, py, 'o', color=RED, ms=7); a.text(px + dx, py + dy, s, fontsize=10)
+    a.axhline(0, color='0.8', lw=.8); a.set_xlim(-2.4, 3.2); a.set_ylim(-5, 5)
+    a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('Dimension 1: addition on y^2 = x^3 + 1')
+    b = ax[1]
+    w1, w2 = np.array([1, 0.]), np.array([.32, .95])
+    for i in range(3):
+        b.plot(*np.array([i * w1, i * w1 + 2 * w2]).T, color='0.7', lw=1)
+        b.plot(*np.array([i * w2, i * w2 + 2 * w1]).T, color='0.7', lw=1)
+    cell = np.array([0 * w1, w1, w1 + w2, w2]); b.fill(*cell.T, color=BLUE, alpha=.15)
+    for i in range(3):
+        for j in range(3):
+            p = (i * w1 + j * w2) / 3
+            b.plot(*p, 'o', color=RED if i + j else 'k', ms=7)
+    b.text(-.06, -.12, '0', fontsize=11); b.text(1.0, -.12, '1', fontsize=11); b.text(.2, .97, 'tau', fontsize=11)
+    b.annotate('', xy=w2 * .5 + w1 * 1.0, xytext=w2 * .5, arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.5))
+    b.text(.42, .52, 'glued', color=GREEN, fontsize=10)
+    b.set_aspect('equal'); b.axis('off'); b.set_title('Complex torus and its 9 points of 3-torsion')
+    c = ax[2]
+    g = np.arange(1, 7)
+    c.plot(g, g ** 2, 'o-', color='0.5', label='complex tori: g^2')
+    c.plot(g, g * (g + 1) / 2, 's-', color=BLUE, label='principally polarized: g(g+1)/2')
+    c.plot(g, np.where(g > 1, 3 * g - 3, 1), '^-', color=RED, label='curves (Jacobians): 3g - 3')
+    c.set_xlabel('dimension g'); c.set_ylabel('number of complex parameters'); c.legend(fontsize=9)
+    c.set_title('Most tori are not algebraic')
+    plt.tight_layout()
+    save('H2000-1-abelian-variety')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
