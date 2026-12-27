@@ -1192,3 +1192,4 @@ import WikiPhysics.Klystron
 import WikiPhysics.DiamondAnvilCell
 import WikiPhysics.StreamFunction
 import WikiPhysics.VectorCalculus
+import WikiPhysics.ConservationOfEnergy
