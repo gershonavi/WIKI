@@ -52934,6 +52934,44 @@ def _l3101():
     plt.tight_layout()
     save('L3101-1-topological-insulator')
 
+@fig('L5101-1-rigid-rotor')
+def _l5101():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = 10.59
+    a = ax[0]
+    for J in range(6):
+        E = B*J*(J+1)
+        a.hlines(E, 0, 1, color=BLUE, lw=2)
+        a.text(1.05, E, 'J=%d  (g=%d)' % (J, 2*J+1), va='center', fontsize=9)
+        if J < 5:
+            a.annotate('', (0.2+0.12*J, B*(J+1)*(J+2)), (0.2+0.12*J, E),
+                       arrowprops=dict(arrowstyle='->', color=RED, lw=1.3))
+    a.set_xlim(0, 1.6); a.set_xticks([])
+    a.set_ylabel('E / hc (cm^-1)'); a.set_title('HCl rigid-rotor levels, B = 10.59 cm^-1')
+    a = ax[1]
+    kT = 208.5
+    J = np.arange(0, 13)
+    pop = (2*J+1)*np.exp(-B*J*(J+1)/kT)
+    lines = 2*B*(J+1)
+    a.vlines(lines, 0, pop/pop.max(), color=BLUE, lw=3, label='lines J -> J+1 at 2B(J+1)')
+    Jc = np.linspace(0, 12, 300)
+    pc = (2*Jc+1)*np.exp(-B*Jc*(Jc+1)/kT)
+    a.plot(2*B*(Jc+1), pc/pop.max(), color=GREY, ls='--', lw=1, label='(2J+1) exp(-BJ(J+1)/kT), 300 K')
+    jm = np.sqrt(kT/(2*B))-0.5
+    a.axvline(2*B*(jm+1), color=RED, ls=':', label='J_max = 2.64')
+    a.set_xlabel('wavenumber (cm^-1)'); a.set_ylabel('relative intensity (population only)')
+    a.set_title('Pure rotational absorption spectrum'); a.legend(fontsize=8)
+    a = ax[2]
+    Jr = np.arange(0, 31)
+    D = 5.3e-4
+    rig = B*Jr*(Jr+1)
+    a.plot(Jr, 100*D*(Jr*(Jr+1))**2/rig.clip(1e-9), 'o-', color=GREEN, ms=4)
+    a.plot([10], [100*D*110**2/(B*110)], 'o', color=RED, ms=8, label='J = 10: 0.55 %')
+    a.set_xlabel('J'); a.set_ylabel('D J^2 (J+1)^2 / (B J (J+1))  (%)')
+    a.set_title('Centrifugal distortion correction, HCl'); a.legend(fontsize=9)
+    plt.tight_layout()
+    save('L5101-1-rigid-rotor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

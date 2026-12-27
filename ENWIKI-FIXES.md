@@ -4668,3 +4668,7 @@ Status: proposed, not yet edited.
 ## 1131. Topological insulator
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1132. Rigid rotor
+- References section: the citations to articles in ''Science'' (Gimzewski et al., 1998) and ''ChemPhysChem'' (Waldmann et al., 2012) are labelled "(in German)", but both journals publish in English and the cited articles are in English.
+- Status: proposed, not yet edited.
