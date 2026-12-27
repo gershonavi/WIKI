@@ -1332,3 +1332,4 @@ import WikiPhysics.TripleAlpha
 import WikiPhysics.SpecificEnergy
 import WikiPhysics.NeutralCurrent
 import WikiPhysics.TemperatureInversion
+import WikiPhysics.PureState
