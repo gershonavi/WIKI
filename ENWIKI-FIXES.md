@@ -4908,3 +4908,7 @@ Status: proposed, not yet edited.
 - Lüders and Pauli's proofs are dated 1954 in the text while the Pauli reference is the 1955 volume.
 - Bell's middle name is spelled "Stewart" in the text and "Stuart" in one reference.
 - Status: proposed, not yet edited.
+
+## 1184. Tesla (unit)
+- The article states that the 2019 SI revision shifted the tesla's definition "by about 106.67 parts in 10⁹". This figure belongs to the change of the 1990 conventional electrical units (for example the conventional volt, ΔV/V ≈ 1.067×10⁻⁷), not to the tesla; after 2019 the magnetic constant μ₀ differs from 4π×10⁻⁷ N/A² only by about 1×10⁻¹⁰ relative (CODATA 2022: 1.25663706127(20)×10⁻⁶).
+- Status: proposed, not yet edited.

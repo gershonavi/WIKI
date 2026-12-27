@@ -55276,6 +55276,40 @@ def _l1021():
     plt.tight_layout()
     save('L1021-1-cpt')
 
+@fig('L1022-1-tesla')
+def _l1022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.3, 1, 1]})
+    a = ax[0]
+    items = [(45e-6, "Earth's surface (25-65 uT)"), (5e-3, 'refrigerator magnet'), (0.3, 'sunspot'),
+             (1.5, 'MRI scanner (1.5-3 T)'), (8, 'LHC dipole magnets'), (20, 'MIT/CFS fusion magnet'),
+             (45, 'record continuous field'), (97.4, 'non-destructive pulsed magnet'), (100, 'white dwarf'),
+             (1200, 'flux compression (~100 us)'), (4.41e9, 'Schwinger field m^2 c^2 / (e hbar)'), (1e11, 'magnetar (up to ~1e11 T)')]
+    for i, (B, lab) in enumerate(items):
+        a.plot([B], [i], 'o', color=BLUE)
+        a.text(B * 2.2, i, lab, va='center', fontsize=8)
+    a.set_xscale('log'); a.set_xlim(1e-6, 1e17); a.set_yticks([]); a.set_xlabel('magnetic flux density B (T)')
+    a.set_title('Magnetic fields from Earth to magnetars')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    B = np.logspace(-5, 2, 200)
+    for g, col, lab in [(27.99e9, RED, 'electron cyclotron / ESR: 27.99 GHz/T'), (42.577478e6, BLUE, 'proton NMR: 42.58 MHz/T'),
+                        (10.7084e6, GREEN, 'carbon-13 NMR: 10.71 MHz/T')]:
+        b.loglog(B, g * B, color=col, lw=2, label=lab)
+    for BB in [1.5, 3]:
+        b.plot(BB, 42.577478e6 * BB, 'ko'); b.annotate('MRI %.1f T: %.1f MHz' % (BB, 42.577478 * BB), (BB, 42.577478e6 * BB), textcoords='offset points', xytext=(-110, 6), fontsize=8)
+    b.plot(50e-6, 42.577478e6 * 50e-6, 'ks'); b.annotate("Earth's field: 2.1 kHz", (50e-6, 2129), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    b.set_xlabel('B (T)'); b.set_ylabel('frequency (Hz)'); b.set_title('Resonance frequencies are proportional to B'); b.legend(fontsize=7.5, loc='upper left')
+    c = ax[2]
+    mu0 = 1.25663706127e-6
+    Bs = np.logspace(-2, 2.5, 200)
+    c.loglog(Bs, Bs ** 2 / (2 * mu0), color=GREEN, lw=2, label='energy density = magnetic pressure B^2 / (2 mu0)')
+    c.axhline(101325, color='gray', ls=':'); c.text(0.012, 1.4e5, '1 atm', fontsize=8)
+    c.plot(1, 1 / (2 * mu0), 'ko'); c.annotate('1 T: 3.98e5 J/m^3 = 3.9 atm', (1, 1 / (2 * mu0)), textcoords='offset points', xytext=(8, -14), fontsize=8)
+    c.set_xlabel('B (T)'); c.set_ylabel('J/m^3 = Pa'); c.set_title('Energy stored in a magnetic field'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1022-1-tesla')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
