@@ -4846,3 +4846,7 @@ Status: proposed, not yet edited.
 - The statement that a left-invariant metric's geodesics through the identity need not be one-parameter subgroups carries a "citation needed" tag.
 - The surjectivity section says the map may fail to be a local diffeomorphism at some points "for example from so(3) to SO(3)" without saying where; it would help to state that this happens at rotations by 2π (where ad X has eigenvalues ±2πi).
 - Status: proposed, not yet edited.
+
+## 1170. Instanton
+- The article states without qualification that the condensation of instantons explains the noise-induced chaotic phase known as self-organized criticality; this is a claim of one research programme (the supersymmetric theory of stochastic dynamics) and is presented as established fact, without attribution.
+- Status: proposed, not yet edited.

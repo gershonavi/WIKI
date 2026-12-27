@@ -54654,6 +54654,42 @@ def _l3208():
     plt.tight_layout()
     save('L3208-1-exponential-map')
 
+@fig('L5203-1-instanton')
+def _l5203():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-1.6, 1.6, 400)
+    V = (x**2 - 1)**2
+    a.plot(x, V, color=BLUE, lw=2, label='V(x) = lambda (x^2 - a^2)^2')
+    a.plot(x, -V, color=RED, lw=2, label='Euclidean: -V(x)')
+    xp = np.linspace(-0.97, 0.9, 100)
+    a.plot(xp, -(xp**2 - 1)**2 - 0.06, color=GREEN, lw=2.5, ls='--')
+    a.annotate('', xy=(0.97, -0.07), xytext=(0.88, -0.13), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.5))
+    a.text(0, -1.3, 'instanton: rolls on -V from one top to the other', ha='center', fontsize=8, color=GREEN)
+    a.axhline(0, color=INK, lw=0.6)
+    a.set_ylim(-1.5, 1.5); a.set_xlabel('x / a'); a.set_ylabel('energy')
+    a.set_title('Double well and inverted potential'); a.legend(fontsize=8, loc='upper center')
+    a = ax[1]
+    tau = np.linspace(-6, 6, 400)
+    a.plot(tau, np.tanh(tau/2), color=BLUE, lw=2, label='instanton x / a = tanh(omega tau / 2)')
+    a.plot(tau, -np.tanh(tau/2), color=RED, lw=1.5, ls='--', label='anti-instanton')
+    dens = (1/np.cosh(tau/2))**4
+    a.fill_between(tau, 0, dens*0.9, color=GREEN, alpha=0.25, label='action density (scaled)')
+    a.set_xlabel('Euclidean time omega tau'); a.set_ylabel('x / a')
+    a.set_title('Kink in imaginary time'); a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    S0 = np.array([5, 8, 10, 15, 20])
+    num = np.array([3.1533e-2, 2.2642e-3, 3.5459e-4, 3.0491e-6, 2.4119e-8])
+    s = np.linspace(4, 21, 200)
+    lead = 2*np.sqrt(6*s/np.pi)*np.exp(-s)
+    a.semilogy(s, lead, color=BLUE, lw=2, label='instanton: 2 sqrt(6 S0 / pi) exp(-S0)')
+    a.semilogy(s, lead*(1 - 71/(72*s)), color=GREEN, lw=1.5, ls='--', label='with first correction')
+    a.semilogy(S0, num, 'o', color=RED, label='numerical diagonalization')
+    a.set_xlabel('instanton action S0 / hbar'); a.set_ylabel('splitting E1 - E0 (units of hbar omega)')
+    a.set_title('Tunnel splitting of the double well'); a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L5203-1-instanton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
