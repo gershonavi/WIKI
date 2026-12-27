@@ -64505,6 +64505,20 @@ def _l2318():
     plt.tight_layout()
     save('L2318-1-quantum-formalism')
 
+@fig('L1149-1-corning')
+def _l1149():
+    f_, ax = plt.subplots(1, 2, figsize=(16, 4.6), gridspec_kw={'width_ratios': [2.4, 1]}); a = ax[0]; a.hlines(0, 1785, 2028, color='k', lw=1)
+    a.add_patch(Rectangle((1880, -0.18), 35, 0.36, color=BLUE, alpha=0.4)); a.text(1897, -0.65, 'peak of cut glass\n1880-1915', ha='center', va='center', fontsize=9, color=BLUE)
+    for x, y, t in [(1796, 1.4, 'first\nsettlement'), (1848, 1.4, 'village'), (1890, 1.4, 'city'), (1912, 2.4, 'train wreck,\n39 killed'), (1950, 1.4, 'largest\npopulation'), (1972, -1.6, 'flood after\nHurricane Agnes,\n18 killed'), (1995, 1.4, 'council-manager\ngovernment'), (2020, -1.6, 'census:\n10,551')]:
+        a.vlines(x, 0, y * 0.78, color='0.7', lw=1, zorder=0); a.plot(x, 0, 'o', color=RED if 'killed' in t else 'k', ms=6); a.text(x, y, t, ha='center', va='center', fontsize=9)
+    a.set_ylim(-2.4, 3); a.set_yticks([]); a.set_xlabel('year'); a.set_title('Corning, New York')
+    for s in ('left', 'right', 'top'): a.spines[s].set_visible(False)
+    b = ax[1]; v = [17684, 11183, 10551]; b.bar(['1950', '2010', '2020'], v, color=[BLUE, '0.6', '0.6'], width=0.6)
+    for i, q in enumerate(v): b.text(i, q + 250, format(q, ','), ha='center')
+    b.set_ylim(0, 20000); b.set_ylabel('population'); b.set_title('Population of the city')
+    plt.tight_layout()
+    save('L1149-1-corning')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
