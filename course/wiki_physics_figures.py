@@ -60846,6 +60846,31 @@ def _l3429():
     plt.tight_layout()
     save('L3429-1-dissipation')
 
+@fig('L3425-1-pure-state')
+def _l3425():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.linspace(0, 1, 400); p = (1 + r) / 2; m = np.clip((1 - r) / 2, 1e-15, 1)
+    a.plot(r, (1 + r ** 2) / 2, color=BLUE, lw=2, label='purity (1 + r^2)/2')
+    a.plot(r, -p * np.log2(p) - m * np.log2(m), color=RED, lw=2, label='von Neumann entropy (bits)')
+    a.plot(np.sqrt(0.72), 0.86, 'o', color='k'); a.text(0.6, 0.9, 'example: 0.86', fontsize=9, ha='center')
+    a.set_xlabel('length of the Bloch vector r'); a.set_title('Qubit: pure on the surface, mixed inside'); a.legend(fontsize=8, loc='lower left'); a.set_ylim(0, 1.05)
+    b = ax[1]
+    al = np.linspace(0, 90, 400); t = np.radians(al)
+    b.plot(al, np.ones_like(al), color='0.4', lw=2, ls='--', label='purity of the pair')
+    b.plot(al, np.cos(t) ** 4 + np.sin(t) ** 4, color=BLUE, lw=2, label='purity of one qubit')
+    for x, y in [(30, 0.625), (45, 0.5)]:
+        b.plot(x, y, 'o', color=RED); b.text(x + 2, y - 0.03, '%g' % y, fontsize=9)
+    b.set_xlabel('angle alpha (deg)'); b.set_ylabel('purity'); b.set_title('Parts of an entangled pure pair'); b.legend(fontsize=8, loc='lower right'); b.set_ylim(0.3, 1.08)
+    c = ax[2]
+    T = np.logspace(-2, 2.6, 400); x = 6.62607e-34 * 5e9 / (2 * 1.380649e-23 * T)
+    c.semilogx(T, (1 + np.tanh(x) ** 2) / 2, color=GREEN, lw=2)
+    c.axvline(0.02, color=BLUE, ls=':', lw=1.2); c.text(0.022, 0.62, '20 mK', color=BLUE, fontsize=9)
+    c.axvline(300, color=RED, ls=':', lw=1.2); c.text(110, 0.62, '300 K', color=RED, fontsize=9)
+    c.set_xlabel('temperature (K)'); c.set_ylabel('purity'); c.set_title('Thermal state of a 5 GHz qubit')
+    plt.tight_layout()
+    save('L3425-1-pure-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
