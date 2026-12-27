@@ -61494,6 +61494,33 @@ def _l3434():
     plt.tight_layout()
     save('L3434-1-jacobi-identity')
 
+@fig('L3435-1-tensile-strength')
+def _l3435():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    e = np.linspace(1e-4, 0.5, 600); s = 530 * e ** 0.25; E = np.exp(e) - 1; eng = s * np.exp(-e)
+    m = e <= 0.25
+    a.plot(100 * E, s, color=RED, lw=2, label='true stress')
+    a.plot(100 * E[m], eng[m], color=BLUE, lw=2, label='engineering stress')
+    a.plot(100 * E[~m], eng[~m], color=BLUE, lw=2, ls='--', label='engineering, if necking were uniform')
+    a.plot(28.4, 291.9, 'o', color='k'); a.text(27, 215, 'UTS = 292 MPa\nnecking starts', fontsize=9)
+    a.set_xlabel('engineering strain (%)'); a.set_ylabel('stress (MPa)'); a.set_ylim(0, 480); a.set_title('Power-law steel: K = 530 MPa, n = 0.25'); a.legend(fontsize=8, loc='lower right')
+    b = ax[1]
+    c = np.logspace(-9, -4, 300)
+    b.loglog(c * 1e6, np.sqrt(2 * 70e9 / (np.pi * c)) / 1e6, color=BLUE, lw=2)
+    for x, y, t in [(1, 211, '1 um: 211 MPa'), (10, 66.8, '10 um: 67 MPa'), (0.004, 3338, '4 nm: 3340 MPa')]:
+        b.plot(x, y, 'o', color=RED); b.text(x * 1.4, y * 1.12, t, fontsize=9)
+    b.set_xlabel('crack half-length (micrometre)'); b.set_ylabel('fracture stress (MPa)'); b.set_title('Griffith: glass is as strong as its worst crack')
+    d = ax[2]
+    M = [('concrete', 2.7, 3.5), ('copper', 8.92, 220), ('Al 6061-T6', 2.7, 300), ('A36 steel', 7.8, 475), ('4130 steel', 7.85, 1110), ('spider silk', 1.3, 1000), ('Kevlar', 1.44, 2960), ('E-glass fibre', 2.57, 3450), ('carbon fibre', 1.79, 7000)]
+    r = np.array([0.9, 14])
+    for L in (1, 10, 100): d.loglog(r, L * 1e3 * r * 1e3 * 9.81 / 1e6, color='0.8', lw=1); d.text(0.93, L * 9.81 * 0.93 * 1.15, '%d km' % L, color='0.5', fontsize=8, rotation=14)
+    for n, x, y in M: d.plot(x, y, 'o', color=GREEN); d.text(x * 1.07, y * 0.93, n, fontsize=8.5)
+    d.set_xlim(0.9, 16); d.set_ylim(1, 2e4); d.set_xticks([1, 2, 5, 10]); d.set_xticklabels(['1', '2', '5', '10'])
+    d.set_xlabel('density (g/cm3)'); d.set_ylabel('tensile strength (MPa)'); d.set_title('Strength against weight')
+    plt.tight_layout()
+    save('L3435-1-tensile-strength')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
