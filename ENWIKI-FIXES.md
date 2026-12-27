@@ -5669,3 +5669,7 @@ Status: proposed, not yet edited.
 ## 1346. Visible spectrum
 - The upper limit of perception under optimal conditions is given as 1100 nm, while the detailed text and the cited experiments give 1050 nm and 1064 nm; the values should be reconciled.
 - Status: proposed, not yet edited.
+
+## 1347. Baroclinity
+- The laboratory-annulus reference to Nadiga and Aurnou carries the year 2015, but the paper "A Tabletop Demonstration of Atmospheric Dynamics: Baroclinic Instability" appeared in Oceanography 21(4), 2008, as its DOI (10.5670/oceanog.2008.24) shows; the year should be 2008.
+- Status: proposed, not yet edited.

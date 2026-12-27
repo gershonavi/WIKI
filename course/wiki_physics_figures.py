@@ -62144,6 +62144,27 @@ def _h2006():
     plt.tight_layout()
     save('H2006-1-visible-spectrum')
 
+@fig('L5424-1-baroclinity')
+def _l5424():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(0, 10, 200)
+    for k in range(6): a.plot(x, 1+1.5*k+0.02*(k+1)*(x-5), color=BLUE, lw=1.8, label='equal pressure' if k == 0 else None)
+    for k in range(-3, 12): a.plot(x, 1.3*k+4-0.55*x, color=RED, lw=1.5, ls='--', label='equal density' if k == 0 else None)
+    a.set_xlim(0, 10); a.set_ylim(0, 11.5); a.text(0.3, 0.25, 'cool, dense', fontsize=10, bbox=dict(fc='white', ec='none')); a.text(7.2, 0.25, 'warm, light', fontsize=10, bbox=dict(fc='white', ec='none'))
+    th = np.linspace(np.radians(200), np.radians(-20), 50)
+    a.annotate('', xy=(7.2, 6.8), xytext=(7.2, 3.6), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2.6)); a.annotate('', xy=(2.8, 3.6), xytext=(2.8, 6.8), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2.6))
+    a.annotate('', xy=(3.2, 7.4), xytext=(6.8, 7.4), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2.6)); a.annotate('', xy=(6.8, 3.0), xytext=(3.2, 3.0), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2.6))
+    a.set_xticks([]); a.set_yticks([]); a.set_xlabel('horizontal'); a.set_ylabel('height'); a.legend(fontsize=9, loc="upper right", framealpha=1); a.set_title("Crossing surfaces make the fluid turn")
+    a = ax[1]; t = np.linspace(0, 4, 300); ac = 2.4465e-3; tau = 2400
+    a.plot(t, ac*t*3600, color=GREY, ls='--', lw=2, label='no friction'); a.plot(t, ac*tau*(1-np.exp(-t*3600/tau)), color=BLUE, lw=2.4, label='friction time 40 min')
+    a.axhline(ac*tau, color=ORANGE, lw=1, ls=':'); a.text(2.6, 5.1, '5.9 m/s', fontsize=10, color=ORANGE); a.plot(1, ac*3600, 'o', color=INK); a.text(1.1, 8.3, '8.8 m/s after 1 h', fontsize=9)
+    a.set_ylim(0, 16); a.set_xlabel('time (hours)'); a.set_ylabel('mean speed along the loop (m/s)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Sea breeze, land 5 K warmer')
+    a = ax[2]; z = np.linspace(0, 10, 50); a.plot(3.773*z, z, color=RED, lw=2.4)
+    for zz in range(1, 11, 1): a.annotate('', xy=(3.773*zz, zz), xytext=(0, zz), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=1.3))
+    a.text(25, 9.0, '38 m/s at 10 km', fontsize=10, ha='right', bbox=dict(fc='white', ec='none')); a.set_xlim(0, 44); a.set_ylim(0, 10.8); a.set_xlabel('westerly wind (m/s)'); a.set_ylabel('height (km)'); a.set_title('Thermal wind, 30 K over 3000 km')
+    plt.tight_layout()
+    save('L5424-1-baroclinity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
