@@ -1469,3 +1469,4 @@ import WikiPhysics.CobaltSixty
 import WikiPhysics.ValenceBandBasics
 import WikiPhysics.PlasmonBasics
 import WikiPhysics.AmorphousSolid
+import WikiPhysics.GravitationalTimeDilation
