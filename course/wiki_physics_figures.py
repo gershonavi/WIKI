@@ -55827,6 +55827,61 @@ def _l2201():
     plt.tight_layout()
     save('L2201-1-absorption-coefficient')
 
+@fig('L5300-1-velocity-potential')
+def _l5300():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: flow past a cylinder, equipotentials and streamlines
+    a = ax[0]
+    g = np.linspace(-3, 3, 400)
+    X, Y = np.meshgrid(g, g)
+    R2 = X**2 + Y**2
+    Rs = np.where(R2 < 1, np.nan, R2)
+    PHI = X * (1 + 1 / Rs)
+    PSI = Y * (1 - 1 / Rs)
+    a.contour(X, Y, PHI, levels=np.linspace(-6, 6, 25), colors=BLUE, linewidths=0.9, linestyles='solid')
+    a.contour(X, Y, PSI, levels=np.linspace(-3, 3, 21), colors=RED, linewidths=0.9, linestyles='solid')
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.fill(np.cos(t), np.sin(t), color='#cfd8e3', ec=INK, lw=1.5, zorder=5)
+    a.plot([], [], color=BLUE, label='equipotentials (phi = const)')
+    a.plot([], [], color=RED, label='streamlines (psi = const)')
+    a.set_aspect('equal'); a.set_xlim(-3, 3); a.set_ylim(-3, 3)
+    a.set_xlabel('x / a'); a.set_ylabel('y / a')
+    a.set_title('Potential flow past a cylinder')
+    a.legend(fontsize=8, loc='lower right', framealpha=0.9)
+    # panel 2: surface speed and pressure coefficient
+    a = ax[1]
+    th = np.linspace(0, 180, 361)
+    s = np.sin(np.radians(th))
+    a.plot(th, 2 * s, color=BLUE, lw=2, label='surface speed |v| / U = 2 |sin theta|')
+    a.plot(th, 1 - 4 * s**2, color=RED, lw=2, label='Cp = 1 - 4 sin^2 theta')
+    a.axhline(0, color=GREY, lw=0.8)
+    for x0, y0, txt, xt, yt in [(180, 1, 'front stagnation, Cp = 1', 118, 1.55), (90, -3, 'side, Cp = -3', 105, -2.6),
+                                (150, 0, 'Cp = 0 at 150 deg', 120, -0.9)]:
+        a.plot([x0], [y0], 'o', color=INK, ms=5)
+        a.annotate(txt, (x0, y0), xytext=(xt, yt), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK, lw=0.8))
+    a.set_xlim(0, 180); a.set_xticks([0, 30, 60, 90, 120, 150, 180])
+    a.set_xlabel('theta (deg), 0 = rear, 180 = front'); a.set_ylabel('dimensionless')
+    a.set_title('Surface speed and pressure (zero drag)')
+    a.legend(fontsize=8, loc='lower left')
+    # panel 3: dispersion relation of water waves
+    a = ax[2]
+    k = np.linspace(1e-3, 0.3, 400)
+    gg = 9.81
+    for h, col in [(2, RED), (10, GREEN), (50, BLUE)]:
+        a.plot(k, np.sqrt(gg * k * np.tanh(k * h)), color=col, lw=2, label='depth h = %d m' % h)
+    a.plot(k, np.sqrt(gg * k), '--', color=INK, lw=1.2, label='deep water: omega^2 = g k')
+    a.plot(k, k * np.sqrt(gg * 2), ':', color=RED, lw=1.5, label='shallow, h = 2 m: omega = k sqrt(g h)')
+    k0 = 2 * np.pi / 100
+    a.plot([k0], [np.sqrt(gg * k0)], 'o', color=INK)
+    a.annotate('100 m wave, T = 8.0 s', (k0, np.sqrt(gg * k0)), xytext=(k0 + 0.03, 0.55), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_ylim(0, 1.8); a.set_xlim(0, 0.3)
+    a.set_xlabel('wavenumber k (1/m)'); a.set_ylabel('angular frequency omega (1/s)')
+    a.set_title('Water waves: omega^2 = g k tanh(k h)')
+    a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5300-1-velocity-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

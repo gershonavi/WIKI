@@ -4953,3 +4953,7 @@ Status: proposed, not yet edited.
 - The article states that "according to CPT symmetry, the matrix for antineutrinos is identical to the matrix for neutrinos". Antineutrino propagation involves the complex conjugate U* (this is what makes CP violation through δ observable); CPT relates P(ν_α→ν_β) to P(ν̄_β→ν̄_α), not the two matrices to each other.
 - The δ entry and its range are printed without a separator ("169° 246°"), so the reader cannot tell what interval is meant.
 - Status: proposed, not yet edited.
+
+## 1194. Velocity potential
+- In the section on irrotational flow the sentence reads "can be also be represented as the gradient of a scalar function"; the duplicated "be" should be removed ("can also be represented").
+- Status: proposed, not yet edited.
