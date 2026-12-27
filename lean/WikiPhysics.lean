@@ -1376,3 +1376,4 @@ import WikiPhysics.ZeroPointEnergy
 import WikiPhysics.DynamicalSystemExamples
 import WikiPhysics.QuantumSuperposition
 import WikiPhysics.ChargeConservation
+import WikiPhysics.TsirelsonBound
