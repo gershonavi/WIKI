@@ -1428,3 +1428,4 @@ import WikiPhysics.TheoryOfEverything
 import WikiPhysics.UniqueFactorizationExamples
 import WikiPhysics.Steradian
 import WikiPhysics.IntensityPhysicsBasics
+import WikiPhysics.DeSitterUniverse
