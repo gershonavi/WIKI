@@ -12,6 +12,9 @@ import Mathlib
 * `silver_633`: 18/17 lies between 1.028² and 1.030².
 
 The aluminium and silver data are rounded literature values.
+* `aluminium_density`: 3·2700/0.02698·N_A ≈ 1.81·10²⁹.
+* `loss_function`: the imaginary part of −1/ε in the Drude model, as an identity between real rational functions.
+* `prism`, `skin_depth`, `finite_q`: the added worked examples.
 -/
 
 namespace WikiPhysics.PlasmonBasics
@@ -72,6 +75,26 @@ theorem sphere_condition (w wp : ℝ) (hw : w ≠ 0) (h : wp ^ 2 = 3 * w ^ 2) : 
   rw [h, mul_div_assoc, div_self hw2]; norm_num
 
 theorem silver_633 : (1.028 : ℝ) ^ 2 < 18 / 17 ∧ (18 : ℝ) / 17 < 1.030 ^ 2 := by norm_num
+
+theorem aluminium_density : (1.80e29 : ℝ) < 3 * (2700 / 0.02698) * 6.022e23 ∧
+    (3 : ℝ) * (2700 / 0.02698) * 6.022e23 < 1.82e29 := by constructor <;> norm_num
+
+/-- With D = (w² − p²)² + g²w² the Drude ε = 1 − p²/(w² + i g w) gives −1/ε = −(w² + i g w)/(w² − p² + i g w); its imaginary part. -/
+theorem loss_function (w p g : ℝ) (hD : (w ^ 2 - p ^ 2) ^ 2 + (g * w) ^ 2 ≠ 0) :
+    -((g * w) * (w ^ 2 - p ^ 2) - w ^ 2 * (g * w)) / ((w ^ 2 - p ^ 2) ^ 2 + (g * w) ^ 2) =
+      p ^ 2 * g * w / ((w ^ 2 - p ^ 2) ^ 2 + (g * w) ^ 2) := by
+  congr 1
+  ring
+
+theorem prism : (0.679 : ℝ) < 1.029 / 1.515 ∧ (1.029 : ℝ) / 1.515 < 0.680 ∧ |(1.029 : ℝ) ^ 2 - 18 / 17| < 0.0001 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem skin_depth : (12e-9 : ℝ) < 2.998e8 / 2.40e16 ∧ (2.998e8 : ℝ) / 2.40e16 < 13e-9 := by
+  constructor <;> norm_num
+
+theorem finite_q : (16.6 : ℝ) ^ 2 < 15.8 ^ 2 + 0.6 * 6.68 ^ 2 ∧ (15.8 : ℝ) ^ 2 + 0.6 * 6.68 ^ 2 < 16.7 ^ 2 := by
+  constructor <;> norm_num
 
 end
 
