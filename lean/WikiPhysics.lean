@@ -1424,3 +1424,4 @@ import WikiPhysics.BooleanAlgebraArticle
 import WikiPhysics.SolarMass
 import WikiPhysics.TensorField
 import WikiPhysics.RadioAstronomy
+import WikiPhysics.TheoryOfEverything
