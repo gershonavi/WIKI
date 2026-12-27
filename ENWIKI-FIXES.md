@@ -4624,3 +4624,7 @@ Status: proposed, not yet edited.
 - References [7] and [8] are identical (duplicate citation).
 - A wikilink in the applications section pointing "nucleus" to the article on hydrons (chemistry) is the wrong target; it should point to the atomic nucleus (or proton).
 - Status: proposed, not yet edited.
+
+## 1122. Cross section (physics)
+- No errors found.
+- Status: proposed, not yet edited.

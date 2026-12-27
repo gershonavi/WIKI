@@ -52536,6 +52536,36 @@ def _l4013():
     plt.tight_layout()
     save('L4013-1-penning-trap')
 
+@fig('L3009-1-cross-section')
+def _l3009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.radians(np.linspace(5, 180, 400))
+    A = 227.5 / (4 * 5.0)  # fm
+    ds = A**2 / np.sin(th / 2)**4 / 100  # barn per sr
+    ax[0].semilogy(np.degrees(th), ds, color=BLUE, lw=2, label='Rutherford, 5 MeV alpha on gold')
+    ax[0].plot([90], [5.18], 'ko'); ax[0].text(95, 7, '90 deg: 5.18 b/sr', fontsize=8)
+    ax[0].set_xlabel('scattering angle (deg)'); ax[0].set_ylabel('d sigma / d Omega (barn / sr)')
+    ax[0].set_title('Differential cross section: 1 / sin^4(theta/2)'); ax[0].legend(fontsize=8)
+    rs = np.linspace(88, 94.5, 600)
+    M, G, Gee, Gh = 91.1876, 2.4952, 0.08391, 1.7444
+    s = rs**2
+    sig = 12 * np.pi * Gee * Gh / M**2 * s * G**2 / ((s - M**2)**2 + s**2 * G**2 / M**2) / G**2 * 0.3893794e6
+    ax[1].plot(rs, sig, color=RED, lw=2, label='Breit-Wigner, no photon radiation')
+    ax[1].plot([M], [41.50], 'ko'); ax[1].text(M + 0.25, 41.0, 'peak 41.50 nb', fontsize=8)
+    ax[1].axvspan(M - G / 2, M + G / 2, color=GREY, alpha=0.15); ax[1].text(M - 1.1, 5, 'full width 2.495 GeV', fontsize=8)
+    ax[1].set_xlabel('collision energy sqrt(s) (GeV)'); ax[1].set_ylabel('sigma(e+ e- -> hadrons) (nb)')
+    ax[1].set_title('Z resonance'); ax[1].legend(fontsize=8, loc='upper left'); ax[1].set_ylim(0, 48)
+    x = np.linspace(0, 5, 300)
+    mu = 0.806
+    ax[2].plot(x, np.exp(-mu * x), color=BLUE, lw=2, label='I / I0 = exp(-n sigma x), sigma = 24.4 b per atom')
+    for k in [1, 2, 3]:
+        ax[2].plot([k * 0.860], [0.5**k], 'o', color=RED, ms=5)
+    ax[2].text(0.95, 0.52, 'half-value layer 0.86 cm', fontsize=8, color=RED)
+    ax[2].set_xlabel('lead thickness x (cm)'); ax[2].set_ylabel('transmitted fraction')
+    ax[2].set_title('1 MeV gamma rays in lead'); ax[2].legend(fontsize=8); ax[2].set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('L3009-1-cross-section')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
