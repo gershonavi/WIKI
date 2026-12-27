@@ -1225,3 +1225,4 @@ import WikiPhysics.CoherentState
 import WikiPhysics.VelocityPotential
 import WikiPhysics.CrystalLattice
 import WikiPhysics.AbsorptionCoefficientOptics
+import WikiPhysics.FieldEmission
