@@ -1318,3 +1318,4 @@ import WikiPhysics.BravaisLattice
 import WikiPhysics.PoundRebka
 import WikiPhysics.TightBinding
 import WikiPhysics.MacroscopicQuantumPhenomena
+import WikiPhysics.CriticalOpalescence
