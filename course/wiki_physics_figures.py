@@ -61779,6 +61779,31 @@ def _l4421():
     plt.tight_layout()
     save('L4421-1-pyroelectricity')
 
+@fig('H1002-1-band-gap')
+def _h1002():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; h2 = 0.0381; G = 2 * np.pi / 0.5; U = 0.25
+    k = np.linspace(-G, G, 1201); kr = np.where(k > 0, k - G, k + G)
+    e1, e2 = h2 * k ** 2, h2 * kr ** 2; m, d = (e1 + e2) / 2, np.sqrt(((e1 - e2) / 2) ** 2 + U ** 2)
+    x = k / G * 2
+    lo = np.where(np.abs(x) < 1, m - d, np.nan); hi = np.where(np.abs(x) > 1, m + d, np.nan)
+    a.plot(x, e1, color='k', ls=':', lw=1.3, label='free electron'); a.plot(x, lo, color=BLUE, lw=2.5, label='lower band'); a.plot(x, hi, color=RED, lw=2.5, label='upper band')
+    a.axhspan(1.254, 1.754, color=GREY, alpha=0.3); a.text(0, 1.5, 'gap 0.5 eV', ha='center', va='center')
+    for v in (-1, 1): a.axvline(v, color=GREY, lw=0.8, ls='--')
+    a.set_xlim(-1.6, 1.6); a.set_ylim(0, 4); a.set_xlabel('wave number (units of pi/a)'); a.set_ylabel('energy (eV)'); a.legend(fontsize=9, loc='upper center'); a.set_title('A periodic potential opens a gap')
+    b = ax[1]; T = np.linspace(250, 1000, 300); kB = 8.617e-5
+    for nm, N, E0, al, be, col in (('Ge', 1.0e19 * 0.72, .7437, 4.774e-4, 235, GREEN), ('Si', 2.98e19, 1.17, 4.73e-4, 636, BLUE), ('GaAs', 2.1e18, 1.519, 5.405e-4, 204, RED)):
+        E = E0 - al * T ** 2 / (T + be); b.semilogy(1000 / T, N * (T / 300) ** 1.5 * np.exp(-E / (2 * kB * T)), color=col, lw=2.5, label=nm)
+    b.axvline(1000 / 300, color=GREY, ls=':', lw=1); b.text(3.36, 3e17, '300 K', fontsize=9); b.set_ylim(1e3, 1e19)
+    b.set_xlabel('1000 / temperature (1/K)'); b.set_ylabel('intrinsic carriers per cubic cm'); b.legend(); b.set_title('Carriers excited across the gap')
+    c_ = ax[2]; mats = [('PbS', .41), ('Ge', .66), ('Si', 1.12), ('GaAs', 1.42), ('Cu2O', 2.1), ('CdS', 2.42), ('GaN', 3.4), ('diamond', 5.5), ('AlN', 6.0), ('SiO2', 9.0)]
+    c_.barh(range(len(mats)), [m_[1] for m_ in mats], color=BLUE); c_.set_yticks(range(len(mats))); c_.set_yticklabels([m_[0] for m_ in mats])
+    c_.axvspan(1.65, 3.1, color='#ffd54a', alpha=0.45, zorder=0); c_.text(3.2, 0.0, 'visible photons', fontsize=9, va='center')
+    for i, m_ in enumerate(mats): c_.text(m_[1] + 0.12, i, f'{1239.84 / m_[1]:.0f} nm', va='center', fontsize=9) if i > 0 else None
+    c_.set_xlim(0, 10.8); c_.set_xlabel('band gap (eV)'); c_.set_title('Gap and longest absorbed wavelength')
+    plt.tight_layout()
+    save('H1002-1-band-gap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

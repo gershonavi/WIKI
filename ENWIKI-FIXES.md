@@ -5617,3 +5617,7 @@ Status: proposed, not yet edited.
 - The definition of the pyroelectric coefficient is given only as a formula image, and no typical numerical values (for example for LiTaO3, TGS or PZT) are given, although the units are stated.
 - The quoted energy-harvesting efficiencies (about 50% of Carnot, and 84–92%) are theoretical or single-group results excluding system losses; the text could state this more clearly where the numbers are given.
 - Status: proposed, not yet edited.
+
+## 1335. Band gap
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.
