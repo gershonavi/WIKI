@@ -5126,3 +5126,9 @@ Status: proposed, not yet edited.
 - The sentence "The family tomb was lifted on 15 November 1999" is unclear ("lifted" presumably means that the grave was cleared or exhumed).
 - The sentence "This theory, however, is considered to be refuted." (on the emission theory) is unsourced; a reference such as de Sitter (1913) or a modern review of tests of the second postulate should be added.
 - Status: proposed, not yet edited.
+
+## 1231. Detailed balance
+- Section "Entropy increase": entropy growth for all Markov processes is attributed in part to Shannon (1948), a communication-theory paper that does not prove an H-theorem for Markov processes; the attribution needs a better source.
+- Section "Dissipation in systems with detailed balance" (Lorentz objection): the text first presents Lorentz's 1887 claim that detailed balance fails for polyatomic collisions as if it were accepted, and only later says (Cercignani and Lampis, 1981) that Lorentz was wrong; the paragraph should state clearly that the objection was refuted.
+- Section "Reversibility and detailed balance for Markov chains": two "[clarification needed]" tags remain unresolved (macroscopic detailed balance with shared microscopic events; splitting discrete states into degenerate substates).
+- Status: proposed, not yet edited.

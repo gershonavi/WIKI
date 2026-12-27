@@ -57763,6 +57763,48 @@ def _l5402():
     plt.tight_layout()
     save('L5402-1-walther-ritz')
 
+@fig('L2300-1-detailed-balance')
+def _l2300():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = np.array([[1/2, 1/3, 1/6], [1/2, 1/4, 1/4], [1/2, 1/2, 0]])
+    Q = np.array([[1/3, 1/2, 1/6], [1/6, 1/3, 1/2], [1/2, 1/6, 1/3]])
+    piP = np.array([1/2, 1/3, 1/6]); piQ = np.ones(3) / 3
+    N = 12
+    pP = [np.array([0, 0, 1.0])]; pQ = [np.array([0, 0, 1.0])]
+    for n in range(N):
+        pP.append(pP[-1] @ P); pQ.append(pQ[-1] @ Q)
+    pP = np.array(pP); pQ = np.array(pQ); n = np.arange(N + 1)
+    ax[0].plot(n, pP[:, 1] - 1/3, 'o-', color=BLUE, lw=2, label='Metropolis chain (detailed balance), ratio -1/4 per step')
+    ax[0].plot(n, pQ[:, 1] - 1/3, 's-', color=RED, lw=2, label='cyclic chain (net current 1/9), period 4')
+    ax[0].set_yscale('symlog', linthresh=1e-5); ax[0].axhline(0, color='gray', lw=0.5)
+    ax[0].set_xlabel('step n'); ax[0].set_ylabel('p_2(n) - pi_2  (symmetric log scale)')
+    ax[0].set_title('Approach to the stationary state, from state 3'); ax[0].legend(fontsize=8)
+    def D(p, pi):
+        m = p > 0
+        return np.sum(p[m] * np.log(p[m] / pi[m]))
+    dP = [D(p, piP) for p in pP]; dQ = [D(p, piQ) for p in pQ]
+    ax[1].semilogy(n, np.maximum(dP, 1e-18), 'o-', color=BLUE, lw=2, label='Metropolis chain')
+    ax[1].semilogy(n, np.maximum(dQ, 1e-18), 's-', color=RED, lw=2, label='cyclic chain')
+    ax[1].set_ylim(1e-14, 3)
+    ax[1].set_xlabel('step n'); ax[1].set_ylabel('relative entropy D(p_n || pi)')
+    ax[1].set_title('H-theorem: D decreases in both chains'); ax[1].legend(fontsize=8)
+    rng = np.random.default_rng(1)
+    kT = 0.3; U = lambda x: (x ** 2 - 1) ** 2
+    x = 0.0; xs = np.empty(200000)
+    steps = rng.uniform(-0.8, 0.8, xs.size); us = rng.random(xs.size)
+    for k in range(xs.size):
+        y = x + steps[k]
+        if us[k] < np.exp(-(U(y) - U(x)) / kT):
+            x = y
+        xs[k] = x
+    g = np.linspace(-2, 2, 400); w = np.exp(-U(g) / kT); w /= np.trapezoid(w, g)
+    ax[2].hist(xs, bins=80, range=(-2, 2), density=True, color=GREEN, alpha=0.6, label='Metropolis samples (2e5 steps)')
+    ax[2].plot(g, w, color='k', lw=2, label='exact Boltzmann, U = (x^2-1)^2, kT = 0.3')
+    ax[2].set_xlabel('x'); ax[2].set_ylabel('probability density')
+    ax[2].set_title('Detailed balance makes the sampler exact'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2300-1-detailed-balance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
