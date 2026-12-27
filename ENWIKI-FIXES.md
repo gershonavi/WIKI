@@ -4755,7 +4755,7 @@ Status: proposed, not yet edited.
 - The text says laser heating was introduced "only 8 years after" the first cell of 1957–58 (i.e. about 1966), but the first laser-heating system it cites is Ming and Bassett, 1974.
 - The anvil mass "1/8 to 1/3 carat (25 to 70 mg)": 1/3 carat is about 67 mg (1 carat = 200 mg), not 70 mg.
 - The reference for ice X is dated "July 1986" while its volume and year (273, 1996) belong to 1996.
-- The gas-loading media table contains stray text ("Daphne 7474"), and one citation has a malformed page range ("434–442–230").
+- One citation has a malformed page range ("434–442–230"). (An earlier note calling "Daphne 7474" stray text was wrong: it is a real pressure-transmitting oil.)
 - Status: proposed, not yet edited.
 
 ## 1151. Klystron
