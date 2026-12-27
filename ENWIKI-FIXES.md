@@ -5390,3 +5390,8 @@ Status: proposed, not yet edited.
 ## 1284. Shapiro time delay
 - The section on calculating the delay presents the effect as a special case of gravitational time dilation, while the later explanation of the factor of two says that time dilation gives only half of the delay and the stretching of space the other half; the first statement should be corrected to agree with the second.
 - Status: proposed, not yet edited.
+
+## 1285. Casimir element
+- Racah's theorem is stated as "the dimension of the center of its universal enveloping algebra is equal to its rank". As a vector space the center is infinite-dimensional; the correct statement is that the number of algebraically independent generators of the center equals the rank.
+- In the SO(3) example the article says that two irreducible representations of "a Lie algebra" are equivalent if and only if their Casimir elements have the same eigenvalue. This holds for so(3), but not in general: the 3 and the conjugate 3 of su(3) have the same quadratic Casimir (4/3) and are inequivalent; all independent Casimir elements are needed.
+- Status: proposed, not yet edited.

@@ -60121,6 +60121,29 @@ def _l5414():
     plt.tight_layout()
     save('L5414-1-shapiro-delay')
 
+@fig('L5415-1-casimir-operator')
+def _l5415():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    reps = [('1', 0, 0), ('3', 1, 0), ('3bar', 0, 1), ('8', 1, 1), ('6', 2, 0), ('6bar', 0, 2), ('15', 2, 1), ('10', 3, 0), ('27', 2, 2)]
+    v = [(p*p+q*q+p*q)/3+p+q for _, p, q in reps]
+    a.bar(range(len(reps)), v, color=[GREEN if p == q else (BLUE if p > q else RED) for _, p, q in reps])
+    for i, y in enumerate(v): a.text(i, y+0.1, ['0', '4/3', '4/3', '3', '10/3', '10/3', '16/3', '6', '8'][i], ha='center', fontsize=9)
+    a.set_xticks(range(len(reps))); a.set_xticklabels([r[0] for r in reps]); a.set_xlabel('SU(3) representation (dimension)'); a.set_ylabel('quadratic Casimir'); a.set_ylim(0, 9)
+    a.set_title('Quadratic Casimir of SU(3)')
+    a = ax[1]
+    a.errorbar(1.30, 2.89, xerr=0.09, yerr=0.21, fmt='o', color=RED, capsize=4, label='measured at LEP')
+    for N, col in [(2, GREY), (3, BLUE), (4, GREY)]:
+        x, y = (N*N-1)/(2*N), N; a.plot(x, y, 's', color=col, ms=9); a.text(x+0.05, y-0.17, 'SU(%d)' % N, fontsize=10, color=col)
+    a.set_xlim(0.4, 2.3); a.set_ylim(1.5, 4.6); a.set_xlabel('C_F (quark)'); a.set_ylabel('C_A (gluon)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Colour factors')
+    a = ax[2]
+    for J in range(5):
+        E = J*(J+1); a.plot([0, 1], [E, E], color=INK, lw=2); a.text(1.03, E, 'J = %d,  E = %d B' % (J, E), va='center', fontsize=9)
+        if J: a.annotate('', (0.18*J, (J-1)*J), xytext=(0.18*J, E), arrowprops=dict(arrowstyle='-|>', color=RED, lw=1.6)); a.text(0.18*J+0.02, J*J, ['115.27', '230.54', '345.80', '461.04'][J-1], fontsize=8, color=RED)
+    a.set_xlim(-0.05, 1.6); a.set_xticks([]); a.set_ylabel('energy / B'); a.set_title('Rotation of CO (lines in GHz)')
+    plt.tight_layout()
+    save('L5415-1-casimir-operator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
