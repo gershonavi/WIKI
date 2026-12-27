@@ -16,7 +16,7 @@ Exact (Bohr model):
 Experiment and inputs:
 * `Rinf`: Rydberg constant, published bar `10973731.568157 ± 0.000012` m⁻¹ (CODATA, quoted from memory).
 * `mpme`: proton-to-electron mass ratio, published bar `1836.15267343 ± 0.00000011` (CODATA, from memory).
-* `lyman_limit_value`: `1/R_H = (1 + mₑ/m_p)/R∞ ∈ (91.1763, 91.1764)` nm; `rinf_inverse`:
+* `lyman_limit_value`: `1/R_H = (1 + mₑ/m_p)/R∞ ∈ (91.17633, 91.17634)` nm; `rinf_inverse`:
   `1/R∞ ∈ (91.1267, 91.1268)` nm (so the limit is `1/R_H`, not `1/R∞`).
 * `lya_bohr_value`: `(4/3)/R_H ∈ (121.5684, 121.5685)` nm.
 * `lya_meas`: the measured Lyman-α wavelength. The bar `[121.566, 121.568]` nm is **ours**, built
@@ -69,7 +69,7 @@ theorem inv_mpme_bounds : 1 / (1836.15267354 : ℝ) ≤ 1 / mpme ∧ 1 / mpme �
   · exact one_div_le_one_div_of_le (by linarith) a2
   · exact one_div_le_one_div_of_le (by norm_num) a1
 
-theorem lyman_limit_value : (91.1763 : ℝ) < lymanLimit ∧ lymanLimit < 91.1764 := by
+theorem lyman_limit_value : (91.17633 : ℝ) < lymanLimit ∧ lymanLimit < 91.17634 := by
   obtain ⟨r1, r2⟩ := Rinf_bar
   obtain ⟨i1, i2⟩ := inv_mpme_bounds
   have hR : 0 < Rinf := by linarith
