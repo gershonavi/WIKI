@@ -6067,3 +6067,7 @@ Status: proposed, not yet edited.
 ## 1442. Corelle Brands
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1443. Rotating reference frame
+- No errors found.
+- Status: proposed, not yet edited.

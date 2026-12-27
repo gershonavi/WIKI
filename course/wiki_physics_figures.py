@@ -64623,6 +64623,46 @@ def _l1150():
     plt.tight_layout()
     save('L1150-1-corelle')
 
+@fig('L4432-1-rotating-frame')
+def _l4432():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2.0, 300); w = 1.5
+    x, y = -1 + t, 0.25 * np.ones_like(t)
+    xr = x * np.cos(w * t) + y * np.sin(w * t); yr = -x * np.sin(w * t) + y * np.cos(w * t)
+    a.add_patch(plt.Circle((0, 0), 1.05, fill=False, color='gray'))
+    a.plot(x, y, color=BLUE, lw=2, label='seen from outside: straight line')
+    a.plot(xr, yr, color=RED, lw=2, label='seen from the turntable: curved')
+    a.plot([x[0]], [y[0]], 'ko')
+    a.annotate('', (0.35, 1.2), (-0.35, 1.2), arrowprops=dict(arrowstyle='<|-', connectionstyle='arc3,rad=-0.25', color='gray'))
+    a.set_aspect('equal'); a.set_xlim(-1.4, 1.4); a.set_ylim(-1.25, 1.95); a.axis('off')
+    a.legend(fontsize=9, loc='upper center'); a.set_title('One free puck, two descriptions')
+    b = ax[1]
+    h = np.linspace(0, 180, 200); g = 9.81; W = 7.2921e-5
+    T = np.sqrt(2 * h / g)
+    b.plot(h, 1e3 * W * g * T**3 / 3, color=BLUE, lw=2, label='theory with the Coriolis force')
+    b.plot(h, 1e3 * W * g * T**3 / 2, color='gray', ls='--', label='naive speed-difference argument')
+    c1, c2, c3 = np.cos(np.radians([50.92, 42.31, 53.57]))
+    b.errorbar([158.5], [28.4 / c1], yerr=[4 / c1], fmt='o', color=RED, capsize=4, label='Reich 1831')
+    b.errorbar([23], [1.49 / c2], yerr=[0.15 / c2], fmt='s', color=GREEN, capsize=4, label='Hall 1903')
+    b.plot([76], [9.0 / c3], '^', color='#aa7711', label='Benzenberg 1802')
+    b.set_xlabel('height of fall (m)'); b.set_ylabel('eastward deflection / cos(latitude)  (mm)')
+    b.set_title('Falling bodies land to the east'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    GM = 3.986004e14
+    r = np.linspace(1.5e7, 9e7, 400)
+    c.plot(r / 1e6, (-GM / r) / 1e6, color='gray', ls='--', label='gravity')
+    c.plot(r / 1e6, (-0.5 * W**2 * r**2) / 1e6, color=GREEN, ls='--', label='centrifugal')
+    c.plot(r / 1e6, (-GM / r - 0.5 * W**2 * r**2) / 1e6, color=BLUE, lw=2, label='sum')
+    r0 = (GM / W**2)**(1 / 3)
+    c.plot([r0 / 1e6], [(-GM / r0 - 0.5 * W**2 * r0**2) / 1e6], 'o', color=RED)
+    c.annotate('geostationary orbit\n42,164 km', (r0 / 1e6, -14.3), (30, -7.5), arrowprops=dict(arrowstyle='->'), fontsize=9)
+    c.set_xlabel('distance from the centre of the Earth (1000 km)'); c.set_ylabel('potential (MJ/kg)')
+    c.set_title("Effective potential in the Earth's rotating frame"); c.legend(fontsize=9, loc='lower right')
+    c.set_ylim(-30, 0)
+    plt.tight_layout()
+    save('L4432-1-rotating-frame')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
