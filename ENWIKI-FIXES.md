@@ -4769,7 +4769,6 @@ Status: proposed, not yet edited.
 
 ## 1153. Conservation of energy
 - The text says William Rankine first used the phrase "law of the conservation of energy" in 1850, but the source cited for it is his 1853 paper; the date and the citation should agree.
-- The text dates the review of vis viva by Lavoisier and Laplace to 1783, while the memoir it cites is dated 1780.
 - The sentence that conservation of energy and conservation of mass "are one (equivalent) law" is stated without qualification, while the later sections say total energy is not well defined in general relativity and cosmology; it should be qualified.
 - Status: proposed, not yet edited.
 
