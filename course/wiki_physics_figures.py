@@ -55037,6 +55037,57 @@ def _l5205():
     plt.tight_layout()
     save('L5205-1-scintillation-counter')
 
+@fig('L3300-1-planck')
+def _l3300():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h = 6.62607015e-34; k = 1.380649e-23; c = 299792458.0; T = 2.7255
+    nu = np.logspace(np.log10(10e9), np.log10(1200e9), 600)
+    I = 2 * h * nu**3 / c**2 / (np.exp(h * nu / (k * T)) - 1) / 1e-20  # MJy/sr
+    a = ax[0]
+    a.plot(nu / 1e9, I, color='k', lw=2)
+    lfi = [30, 44, 70]; hfi = [100, 143, 217, 353, 545, 857]
+    for f in lfi:
+        a.axvspan(f * 0.9, f * 1.1, color=BLUE, alpha=0.25)
+    for f in hfi:
+        a.axvspan(f * 0.835, f * 1.165, color=RED, alpha=0.2)
+    a.axvline(160.2, color=GREEN, ls='--', lw=1.2)
+    a.annotate('peak 160 GHz', xy=(160.2, 384), xytext=(40, 400), color=GREEN, fontsize=8, arrowprops=dict(arrowstyle='->', color=GREEN))
+    a.annotate('tSZ null 217 GHz', xy=(217, 300), xytext=(330, 380), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a.text(24, 20, 'LFI bands', color=BLUE, fontsize=9)
+    a.text(420, 250, 'HFI bands', color=RED, fontsize=9)
+    a.set_xscale('log'); a.set_xlim(10, 1200); a.set_ylim(0, 420)
+    a.set_xlabel('frequency (GHz)'); a.set_ylabel('specific intensity (MJy/sr)')
+    a.set_title('Nine Planck bands on the CMB spectrum')
+    a.text(11, 300, 'CMB blackbody\nT = 2.7255 K', fontsize=8)
+    b = ax[1]
+    fr = np.array(lfi + hfi, float)
+    fw = np.array([33, 24, 14, 10, 7.1, 5.0, 5.0, 5.0, 5.0])
+    ff = np.logspace(np.log10(25), np.log10(1000), 200)
+    diff = 1.22 * (c / (ff * 1e9)) / 1.5 * 10800 / np.pi
+    b.plot(ff, diff, color='gray', lw=1.5, ls='--', label='diffraction 1.22 lambda/D, D = 1.5 m')
+    b.plot(fr[:3], fw[:3], 'o', color=BLUE, ms=8, label='LFI beam FWHM')
+    b.plot(fr[3:], fw[3:], 's', color=RED, ms=8, label='HFI beam FWHM')
+    b.set_xscale('log'); b.set_yscale('log')
+    b.set_xlabel('frequency (GHz)'); b.set_ylabel('beam FWHM (arcmin)')
+    b.set_title('Angular resolution of the nine bands')
+    b.legend(fontsize=8)
+    cc = ax[2]
+    lab = ['WMAP 9-yr', 'Planck 2013', 'Planck 2015', 'Planck 2018', 'SH0ES 2022\n(Cepheids + SNe Ia)']
+    val = [70.0, 67.80, 67.8, 67.36, 73.04]
+    err = [2.2, 0.77, 0.9, 0.54, 1.04]
+    col = ['gray', BLUE, BLUE, BLUE, RED]
+    for i in range(5):
+        cc.errorbar(val[i], -i, xerr=err[i], fmt='o', color=col[i], capsize=4, ms=7)
+        cc.text(val[i], -i + 0.22, '%.2f +/- %.2f' % (val[i], err[i]), ha='center', fontsize=8)
+    cc.axvspan(67.36 - 0.54, 67.36 + 0.54, color=BLUE, alpha=0.12)
+    cc.axvspan(73.04 - 1.04, 73.04 + 1.04, color=RED, alpha=0.12)
+    cc.set_yticks(range(0, -5, -1)); cc.set_yticklabels(lab, fontsize=8)
+    cc.set_xlim(63, 77); cc.set_ylim(-4.6, 0.6)
+    cc.set_xlabel('H0 (km/s/Mpc)')
+    cc.set_title('Hubble constant: CMB vs local ladder')
+    plt.tight_layout()
+    save('L3300-1-planck')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

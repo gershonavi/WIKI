@@ -4882,3 +4882,9 @@ Status: proposed, not yet edited.
 ## 1178. Scintillation counter
 - The section on detection materials lists "plastics (often containing anthracene)"; plastic scintillators are polymer bases (polystyrene, polyvinyltoluene) with dissolved fluors such as PPO and POPOP, while anthracene is used as a pure organic crystal, so the parenthetical is misleading.
 - Status: proposed, not yet edited.
+
+## 1179. Planck (spacecraft)
+- The LFI section says the instrument covers "the microwave to infrared regions of the electromagnetic spectrum"; its three bands (30, 44 and 70 GHz, wavelengths 4–10 mm) are entirely in the microwave range.
+- The article says that in January 2012 "the HFI exhausted its supply of liquid helium", while elsewhere it correctly says that the helium-3 of the dilution refrigerator was exhausted; the dilution cooler's helium-3 and helium-4 were stored as high-pressure gas, so "liquid helium" is inaccurate.
+- The infobox gives the final duration as "4 years, 5 months, 8 days", but launch (14 May 2009) to the last command (23 October 2013) is 4 years, 5 months and 9 days.
+- Status: proposed, not yet edited.
