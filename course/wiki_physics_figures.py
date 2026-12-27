@@ -56622,6 +56622,74 @@ def _l2205():
     plt.tight_layout()
     save('L2205-1-kinematic-viscosity')
 
+@fig('L4400-1-kronig')
+def _l4400():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.3, 1, 1]})
+    a = ax[0]
+    ev = [(1904.2, 'Born in Dresden', BLUE),
+          (1925.0, 'Jan 1925: proposes electron spin;\nPhD Columbia', RED),
+          (1926.5, 'Dispersion relation\n(Kramers-Kronig)', GREEN),
+          (1927.3, 'Symmetric top (with Rabi);\nreturns to Europe', BLUE),
+          (1931.2, 'Kronig-Penney model;\nX-ray fine-structure theory', GREEN),
+          (1939.0, 'Professor, TH Delft', BLUE),
+          (1946.0, 'Royal Netherlands Academy', BLUE),
+          (1959.0, 'Rector of Delft 1959-62', BLUE),
+          (1962.0, 'Max Planck Medal', RED),
+          (1969.0, 'Retires', BLUE),
+          (1995.9, 'Dies in Zeist', BLUE)]
+    a.axhline(0, color='k', lw=1.5)
+    for i, (y, s, col) in enumerate(ev):
+        h = (1 + (i % 3) * 1.1) * (1 if i % 2 == 0 else -1)
+        a.plot([y, y], [0, h], color=col, lw=1)
+        a.plot(y, 0, 'o', color=col)
+        a.text(y, h + (0.12 if h > 0 else -0.12), s, ha='center', va='bottom' if h > 0 else 'top', fontsize=7.5,
+               bbox=dict(boxstyle='round', fc='white', ec=col, lw=0.8))
+    a.set_xlim(1898, 2002); a.set_ylim(-4.6, 4.6); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Ralph Kronig (1904-1995)')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    P = 3 * np.pi / 2
+    x = np.linspace(1e-3, 4 * np.pi, 4000)
+    f = np.cos(x) + P * np.sin(x) / x
+    b.axhspan(-1, 1, color='0.88')
+    b.plot(x / np.pi, f, color='k', lw=1.4, label='cos(qa) + P sin(qa)/(qa)')
+    allowed = np.abs(f) <= 1
+    yb = np.where(allowed, -3.6, np.nan)
+    b.plot(x / np.pi, yb, color=BLUE, lw=6, solid_capstyle='butt', label='allowed bands')
+    b.axhline(1, color='gray', lw=0.6, ls='--'); b.axhline(-1, color='gray', lw=0.6, ls='--')
+    b.set_ylim(-4, 6); b.set_xlim(0, 4)
+    b.set_xlabel('qa / pi   (energy grows as (qa)^2)'); b.set_ylabel('right-hand side')
+    b.set_title('Kronig-Penney (Dirac comb), P = 3 pi / 2')
+    b.legend(fontsize=8, loc='upper right')
+    c = ax[2]
+    w0, g = 1.0, 0.15
+    w = np.linspace(0.01, 2.5, 600)
+    chi = 1.0 / (w0**2 - w**2 - 1j * g * w)
+    c.plot(w, chi.imag, color=RED, label='Im chi (absorption)')
+    c.plot(w, chi.real, color=BLUE, label='Re chi (dispersion)')
+    # Kramers-Kronig reconstruction of Re chi from Im chi on a fine grid
+    L = 200.0
+    wp = np.linspace(1e-5, L, 800001)
+    dw = wp[1] - wp[0]
+    gfun = lambda u: u * (1.0 / (w0**2 - u**2 - 1j * g * u)).imag
+    gp = gfun(wp)
+    ws = np.linspace(0.1, 2.4, 24)
+    rec = []
+    for wi in ws:
+        den = wp**2 - wi**2
+        den[np.abs(den) < 1e-12] = 1e-12
+        reg = (gp - gfun(wi)) / den
+        val = np.sum(reg) * dw + gfun(wi) * np.log((L - wi) / (L + wi)) / (2 * wi)
+        rec.append(2 / np.pi * val)
+    c.plot(ws, rec, 'o', color='k', ms=4, label='Re chi from Kramers-Kronig')
+    c.axhline(0, color='gray', lw=0.6)
+    c.set_xlabel('frequency / omega_0'); c.set_ylabel('susceptibility (arb. units)')
+    c.set_title('Kramers-Kronig: Lorentz oscillator')
+    c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4400-1-kronig')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

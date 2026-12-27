@@ -5025,3 +5025,8 @@ Status: proposed, not yet edited.
 - The section on inter-space noise control ends with a paragraph on football stadium roofs that raise crowd noise by reverberation; this is interior (room) acoustics, not inter-space noise control, and belongs in the interior-acoustics section.
 - In the references, the ISBN given for Long (2006), "978-01239-8-258-2", is hyphenated incorrectly (the publisher prefix is 978-0-12-).
 - Status: proposed, not yet edited.
+
+## 1210. Ralph Kronig
+- The student who extended the 1932 short-range-order theory is spelled both "Petersen" and "Peterson" in the article; one spelling should be used throughout (to verify against the 1933 papers).
+- The infobox lists United States citizenship, which the body text does not mention or source.
+- Status: proposed, not yet edited.
