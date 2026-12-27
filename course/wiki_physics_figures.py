@@ -62726,6 +62726,28 @@ def _l3441():
     plt.tight_layout()
     save('L3441-1-connection')
 
+@fig('L1137-1-ybco')
+def _l1137():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={'width_ratios': [1, 1.15, 1.15]})
+    a = ax[0]; CU, O, BA, Y = '#c46a1b', RED, GREEN, '0.45'
+    z = {'chain0': 0, 'BaO1': 1.85, 'p1': 4.15, 'Y': 5.84, 'p2': 7.53, 'BaO2': 9.83, 'chain1': 11.68}; b = 3.89
+    def at(x, y, c, s): a.scatter([x], [y], s=s, color=c, edgecolors='k', linewidths=0.6, zorder=3)
+    for k in ('chain0', 'chain1'): a.plot([0, b], [z[k]] * 2, color=CU, lw=2, zorder=1); at(0, z[k], CU, 90); at(b, z[k], CU, 90); at(b / 2, z[k], O, 60)
+    for k, d in (('p1', 0.27), ('p2', -0.27)): a.plot([0, b / 2, b], [z[k], z[k] + d, z[k]], color=BLUE, lw=5, alpha=0.4, zorder=1); at(0, z[k], CU, 90); at(b, z[k], CU, 90); at(b / 2, z[k] + d, O, 60)
+    for k in ('BaO1', 'BaO2'): at(0, z[k], O, 60); at(b, z[k], O, 60); at(b / 2, z[k] + (0.35 if k == 'BaO1' else -0.35), BA, 260)
+    at(b / 2, z['Y'], Y, 200)
+    for k, t in [('chain0', 'CuO chain'), ('BaO1', 'BaO'), ('p1', 'CuO2 plane'), ('Y', 'Y'), ('p2', 'CuO2 plane'), ('BaO2', 'BaO'), ('chain1', 'CuO chain')]: a.text(b + 0.7, z[k], t, va='center', fontsize=9)
+    a.annotate('', (-0.9, 0), (-0.9, 11.68), arrowprops=dict(arrowstyle='<->')); a.text(-1.15, 5.84, 'c = 11.68 A', rotation=90, va='center', ha='right', fontsize=9)
+    a.set_xlim(-2.4, 8); a.set_ylim(-0.8, 12.6); a.axis('off'); a.set_title('Unit cell, layer by layer')
+    c = ax[1]; p = np.linspace(0.05, 0.27, 300); T = 93 * (1 - 82.6 * (p - 0.16) ** 2); c.plot(p, T, color=BLUE, lw=2.4); c.fill_between(p, 0, np.maximum(T, 0), color=BLUE, alpha=0.12)
+    c.axhline(77.4, color=RED, ls='--'); c.text(0.235, 79, 'liquid nitrogen 77 K', color=RED, fontsize=9, ha='center'); c.plot([0.16, 0.10], [93, 65.3], 'ko'); c.text(0.16, 95, 'O 6.93: 93 K', ha='center', fontsize=9); c.text(0.096, 66, '65 K', ha='right', fontsize=9)
+    c.text(0.16, 35, 'superconductor', ha='center', color=BLUE); c.text(0.022, 18, 'antiferro-\nmagnetic\ninsulator', ha='center', fontsize=9); c.set_xlim(0, 0.28); c.set_ylim(0, 105); c.set_xlabel('holes per planar copper atom'); c.set_ylabel('transition temperature (K)'); c.set_title('Oxygen content sets the transition')
+    d = ax[2]; t = np.linspace(0, 40, 200); d.fill_between(t, np.exp(-t / 3), np.exp(-t / 5), color=BLUE, alpha=0.3, label='exp(-angle / 3 to 5 degrees)'); d.plot(t, np.exp(-t / 4), color=BLUE, lw=2)
+    d.set_yscale('log'); d.set_ylim(1e-5, 1.5); d.set_xlabel('misorientation of two grains (degrees)'); d.set_ylabel('critical current, relative'); d.set_title('Grain boundaries block the current'); d.legend(fontsize=9, loc='lower left')
+    e = d.inset_axes([0.55, 0.62, 0.42, 0.34]); u = np.linspace(1.5, 12, 100); e.plot(u, 3.85 / (2 * np.sin(np.radians(u) / 2)), color=RED, lw=1.8); e.axhline(20, color='0.5', ls=':'); e.set_xlabel('degrees', fontsize=8); e.set_ylabel('defect spacing (A)', fontsize=8); e.tick_params(labelsize=7)
+    plt.tight_layout()
+    save('L1137-1-ybco')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

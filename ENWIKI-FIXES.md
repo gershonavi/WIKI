@@ -5754,3 +5754,7 @@ Status: proposed, not yet edited.
 ## 1367. Connection (mathematics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1368. Yttrium barium copper oxide
+- The critical temperature is given as 93 K in the lead and as 95 K at optimum oxygen content further down; the two figures should be reconciled.
+- Status: proposed, not yet edited.
