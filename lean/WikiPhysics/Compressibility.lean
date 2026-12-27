@@ -33,9 +33,7 @@ theorem ideal_isothermal (a p : ℝ) (ha : a ≠ 0) (hp : p ≠ 0) :
     HasDerivAt (fun q => a / q) (-a / p ^ 2) p ∧ -(1 / (a / p)) * (-a / p ^ 2) = 1 / p := by
   constructor
   · have h := (hasDerivAt_inv hp).const_mul a
-    convert h using 1
-    · ext q; simp [div_eq_mul_inv]
-    · ring
+    convert h using 1 <;> first | ring | (ext q; simp [div_eq_mul_inv])
   · first | (field_simp; ring) | field_simp
 
 theorem ideal_adiabatic (V p γ : ℝ) (hV : V ≠ 0) (hp : p ≠ 0) (hg : γ ≠ 0) :
@@ -80,7 +78,7 @@ theorem n2_virial : (-6.7e-4 : ℝ) < (3.87e-5 - 0.137 / (8.314 * 300)) * (10132
   norm_num
 
 /-- the speed of sound from the adiabatic compressibility -/
-def cTheory : ℝ := 1 / Real.sqrt (997.05 * 4.4775e-10)
+noncomputable def cTheory : ℝ := 1 / Real.sqrt (997.05 * 4.4775e-10)
 
 theorem cTheory_bounds : (1496 : ℝ) < cTheory ∧ cTheory < 1497.5 := by
   have hx : (0 : ℝ) < 997.05 * 4.4775e-10 := by norm_num
