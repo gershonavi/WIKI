@@ -63878,6 +63878,32 @@ def _l4428():
     plt.tight_layout()
     save('L4428-1-sound-intensity')
 
+@fig('H2021-1-excited-state')
+def _h2021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n in range(1, 8):
+        E = -13.6057 / n ** 2; a.plot([.1, .9], [E, E], color='k', lw=1.8 if n < 5 else .8)
+        if n < 5: a.text(.92, E - (.12 if n > 2 else 0), f'n = {n}: {E:.2f}', va='center' if n < 3 else ('bottom' if n == 4 else 'top'), fontsize=9.5)
+    a.axhspan(0, 1, color=RED, alpha=.2); a.text(.5, .5, 'ionized', ha='center', va='center', color=RED, fontsize=10)
+    a.annotate('', xy=(.2, -3.4), xytext=(.2, -13.6), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.4)); a.text(.22, -8.5, 'excitation\n10.2 eV', color=GREEN, fontsize=10)
+    for i, n in enumerate((2, 3, 4)): a.annotate('', xy=(.5 + .07 * i, -13.6), xytext=(.5 + .07 * i, -13.6057 / n ** 2), arrowprops=dict(arrowstyle='->', color='purple', lw=1.5))
+    for i, n in enumerate((3, 4)): a.annotate('', xy=(.75 + .07 * i, -3.4), xytext=(.75 + .07 * i, -13.6057 / n ** 2), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a.text(.47, -11.8, 'Lyman (UV)', color='purple', fontsize=9.5, ha='left', bbox=dict(color='w', pad=1)); a.text(.66, -4.4, 'Balmer (visible)', color=RED, fontsize=9.5)
+    a.set_xlim(.05, 1.3); a.set_ylim(-14.6, 1); a.set_xticks([]); a.set_ylabel('energy (eV)'); a.set_title('Hydrogen: the ladder of excited states')
+    b = ax[1]
+    t = np.linspace(0, 70, 300); b.plot(t, 100 * np.exp(-t / 16.2), color=BLUE, lw=2.2)
+    rng = np.random.default_rng(3); T = rng.exponential(16.2, 200); tt = np.linspace(0, 70, 200); b.step(tt, [100 * np.mean(T > q) for q in tt], color='0.55', lw=1, label='simulation, 200 atoms')
+    b.plot([10, 16.2], [100 * np.exp(-10 / 16.2), 100 / np.e], 'o', color=RED); b.text(11, 56, '54% after 10 ns', fontsize=10); b.text(17.5, 38, '1/e after 16.2 ns', fontsize=10)
+    b.set_xlabel('time (ns)'); b.set_ylabel('atoms still excited (%)'); b.legend(fontsize=9.5); b.set_title('Sodium yellow level: random decay, exact average')
+    c = ax[2]
+    T = np.linspace(500, 20000, 400); k = 8.617333e-5
+    for E, g, col, s in [(2.104, 3, 'goldenrod', 'sodium, 2.10 eV'), (10.199, 4, BLUE, 'hydrogen, 10.2 eV')]: c.semilogy(T, g * np.exp(-E / k / T), color=col, lw=2.2, label=s)
+    c.plot(2000, 1.5e-5, 'o', color='k'); c.text(2500, 5e-6, 'flame', fontsize=10); c.plot(5772, 4.98e-9, 'o', color='k'); c.text(6300, 2e-9, 'surface of the Sun: 5e-9', fontsize=10)
+    c.set_ylim(1e-14, 10); c.set_xlabel('temperature (K)'); c.set_ylabel('N(excited) / N(ground)'); c.legend(fontsize=9.5, loc='lower right'); c.set_title('Thermal excitation (Boltzmann)')
+    plt.tight_layout()
+    save('H2021-1-excited-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

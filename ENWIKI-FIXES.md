@@ -5935,3 +5935,7 @@ Status: proposed, not yet edited.
 ## 1410. Sound intensity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1411. Excited state
+- The article says that the temperature of a group of particles indicates its level of excitation; this holds only in thermal equilibrium (a discharge lamp has strongly excited atoms in a lukewarm gas), so the qualification should be added.
+- Status: proposed, not yet edited.
