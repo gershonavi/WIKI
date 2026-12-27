@@ -58043,6 +58043,48 @@ def _l4409():
     plt.tight_layout()
     save('L4409-1-schottky-barrier')
 
+@fig('L3408-1-magnon')
+def _l3408():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(-np.pi, np.pi, 400)
+    a.plot(th, 2 * (1 - np.cos(th)), color=BLUE, lw=2, label='ferromagnet: 2(1 - cos ka)')
+    a.plot(th, th ** 2, color=BLUE, lw=1, ls='--', label='small k: (ka)^2  (D k^2)')
+    a.plot(th, 2 * np.abs(np.sin(th)), color=RED, lw=2, label='antiferromagnet: 2|sin ka|')
+    kk = np.array([0, np.pi / 2, np.pi, -np.pi / 2])
+    a.plot(kk, 2 * (1 - np.cos(kk)), 'o', color='k', ms=7, label='ring of N = 4 spins')
+    a.set_ylim(0, 4.6); a.set_xlim(-np.pi, np.pi)
+    a.set_xticks([-np.pi, -np.pi / 2, 0, np.pi / 2, np.pi]); a.set_xticklabels(['-pi', '-pi/2', '0', 'pi/2', 'pi'])
+    a.set_xlabel('ka'); a.set_ylabel('magnon energy / (JS)')
+    a.set_title('Spin-wave dispersion of a chain'); a.legend(fontsize=8, loc='upper center')
+    b = ax[1]
+    n = np.arange(13); ka = np.pi / 6
+    phi = ka * n
+    for i in n:
+        dx = 0.42 * np.cos(phi[i]); dy = 0.42 * np.sin(phi[i])
+        b.add_patch(plt.matplotlib.patches.Ellipse((i, 1.0), 0.84, 0.25, fill=False, color='0.75', lw=0.8))
+        b.annotate('', xy=(i + dx, 1.0 + 0.125 * np.sin(phi[i]) / 1.0 * 1.0 + 0.0), xytext=(i, 0),
+                   arrowprops=dict(arrowstyle='-|>', color=GREEN if np.sin(phi[i]) >= 0 else '0.35', lw=1.8))
+        b.plot(i, 0, 'ko', ms=4)
+    xs = np.linspace(0, 12, 300)
+    b.plot(xs + 0.42 * np.cos(ka * xs) * 0 + 0.42 * np.cos(ka * xs), 1.0 + 0.125 * np.sin(ka * xs), ':', color=RED, lw=1)
+    b.text(6, -0.45, 'each spin precesses on a cone; phase advances by ka = pi/6 per site', ha='center', fontsize=8)
+    b.text(0, 1.45, 'one wavelength = 12 sites', fontsize=8, color=RED)
+    b.set_xlim(-1, 13.2); b.set_ylim(-0.7, 1.7); b.axis('off')
+    b.set_title('A spin wave (one magnon spread over the chain)')
+    c = ax[2]
+    T = np.linspace(0, 400, 300)
+    kT = T * 1.380649e-23 / 1.602176634e-19 * 1000
+    x = kT / (4 * np.pi * 280.0)
+    n_m = 2.612 * x ** 1.5
+    rho = 2 / 2.8665 ** 3
+    c.plot(T, 100 * 2 * n_m / (rho * 2.22), color=GREEN, lw=2, label='Bloch law, D = 280 meV A^2')
+    c.plot(300, 1.745, 'o', color=RED); c.text(205, 1.85, '300 K: 1.75 %', color=RED, fontsize=9)
+    c.set_xlabel('temperature T (K)'); c.set_ylabel('magnetization drop dM/M (%)')
+    c.set_title('Iron: M(0) - M(T) grows as T^(3/2)'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3408-1-magnon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

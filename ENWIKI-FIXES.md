@@ -5155,3 +5155,7 @@ Status: proposed, not yet edited.
 - The thermionic-emission and triangular-barrier tunneling expressions are marked "citation needed" and the attribution of the correct thermionic interpretation to Bethe has no date or reference (Bethe, 1942).
 - The phrase "pin the center of the band gap to the Fermi level" is loose: pinning fixes the Fermi level at an interface charge-neutrality level, which is not in general the gap centre.
 - Status: proposed, not yet edited.
+
+## 1237. Magnon
+- No errors found.
+- Status: proposed, not yet edited.
