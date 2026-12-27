@@ -56488,6 +56488,49 @@ def _l2204():
     plt.tight_layout()
     save('L2204-1-gravitational-redshift')
 
+@fig('L1105-1-energy-conditions')
+def _l1105():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    rho = np.linspace(-1.5, 1.5, 400); P = np.linspace(-1.5, 1.5, 400)
+    R_, P_ = np.meshgrid(rho, P)
+    nec = R_ + P_ >= 0
+    wec = nec & (R_ >= 0)
+    sec = nec & (R_ + 3 * P_ >= 0)
+    dec = R_ >= np.abs(P_)
+    a.contourf(R_, P_, nec.astype(float), levels=[0.5, 1.5], colors=[BLUE], alpha=0.12)
+    a.contourf(R_, P_, wec.astype(float), levels=[0.5, 1.5], colors=[GREEN], alpha=0.15)
+    a.contourf(R_, P_, sec.astype(float), levels=[0.5, 1.5], colors=[RED], alpha=0.15)
+    a.contourf(R_, P_, dec.astype(float), levels=[0.5, 1.5], colors=['k'], alpha=0.12)
+    a.plot(rho, -rho, color=BLUE, lw=1.5, label='NEC boundary: rho + p = 0')
+    a.plot(rho, -rho / 3, color=RED, lw=1.5, label='SEC boundary: rho + 3p = 0')
+    a.plot(rho, rho, 'k--', lw=1, label='DEC boundary: p = rho')
+    a.axvline(0, color=GREEN, lw=1.5, label='WEC boundary: rho = 0')
+    pts = [(1, 0, 'dust'), (1, 1 / 3., 'radiation'), (1, -1, 'Lambda'), (1, 1, 'stiff'), (1, -1.3, 'phantom')]
+    for x, y, t in pts:
+        a.plot(x, y, 'o', color='k', ms=5); a.text(x + 0.05, y + 0.05, t, fontsize=8)
+    a.set_xlim(-1.5, 1.5); a.set_ylim(-1.5, 1.5); a.set_xlabel('energy density rho'); a.set_ylabel('pressure p (c = 1)')
+    a.set_title('Perfect fluid: where each condition holds'); a.legend(fontsize=7, loc='upper left')
+    b = ax[1]
+    hbar_c = 6.62607015e-34 * 299792458 / (2 * np.pi)
+    d = np.logspace(-8, -5, 100)
+    b.loglog(d * 1e6, np.pi ** 2 * hbar_c / (720 * d ** 4), color=RED, lw=2, label='|energy density| = pi^2 hbar c / (720 d^4)  (J/m^3, negative)')
+    b.loglog(d * 1e6, np.pi ** 2 * hbar_c / (240 * d ** 4), color=BLUE, lw=2, label='|pressure| = pi^2 hbar c / (240 d^4)  (Pa, attractive)')
+    b.plot(1, np.pi ** 2 * hbar_c / 720 / 1e-24, 'ko'); b.annotate('1 um: -4.3e-4 J/m^3', (1, 4.33e-4), textcoords='offset points', xytext=(6, 6), fontsize=8)
+    b.set_xlabel('plate separation d (micrometre)'); b.set_ylabel('magnitude')
+    b.set_title('Casimir effect: negative energy density'); b.legend(fontsize=7.5)
+    c = ax[2]
+    z = np.linspace(0, 3, 300); Om, OL = 0.31, 0.69
+    q = (Om * (1 + z) ** 3 / 2 - OL) / (Om * (1 + z) ** 3 + OL)
+    c.plot(z, q, color=GREEN, lw=2)
+    c.axhline(0, color='gray', lw=1); c.axvline((2 * OL / Om) ** (1 / 3.) - 1, color=RED, ls=':')
+    c.text(0.7, -0.45, 'transition z = 0.645', color=RED, fontsize=8)
+    c.text(1.6, 0.25, 'decelerating: total rho + 3p > 0', fontsize=8); c.text(0.05, -0.6, 'accelerating:\nSEC violated', fontsize=8)
+    c.set_xlabel('redshift z'); c.set_ylabel('deceleration parameter q')
+    c.set_title('LCDM (Om = 0.31): acceleration = SEC violation')
+    plt.tight_layout()
+    save('L1105-1-energy-conditions')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

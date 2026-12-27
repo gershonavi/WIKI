@@ -5015,3 +5015,7 @@ Status: proposed, not yet edited.
 ## 1207. Gravitational redshift
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1208. Energy condition
+- The article uses the name "strong energy condition" both for the observer-based condition on the tidal tensor and, in another place, for a trace condition, without reconciling the two; the trace energy condition is a separate (and now largely abandoned) condition.
+- Status: proposed, not yet edited.
