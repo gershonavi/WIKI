@@ -1458,3 +1458,4 @@ import WikiPhysics.CODATAAdjustment
 import WikiPhysics.TroposphereLapseRate
 import WikiPhysics.EntropyProduction
 import WikiPhysics.PvsNPCrossing
+import WikiPhysics.ActinideActivity
