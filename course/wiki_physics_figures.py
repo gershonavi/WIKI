@@ -58683,6 +58683,62 @@ def _l4412():
     plt.tight_layout()
     save('L4412-1-einstein-hilbert-action')
 
+@fig('L5405-1-numerical-relativity')
+def _l5405():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-6, 6, 2001)
+    psi = 1 + 1 / (2 * np.abs(x + 2)) + 1 / (2 * np.abs(x - 2))
+    a.plot(x, psi, color=BLUE, lw=2, label='psi = 1 + m1/2r1 + m2/2r2')
+    xf = np.where(np.abs(x) > 3, x, np.nan)
+    a.plot(xf, 1 + 1 / np.abs(xf), '--', color=RED, lw=1.2, label='far field: 1 + M/2r, M = 2')
+    a.axhline(1, color=GREY, lw=0.8, ls=':')
+    a.plot([0], [1.5], 'o', color=INK); a.annotate('midpoint: psi = 1.5', (0, 1.5), xytext=(-1.6, 3.2), fontsize=8,
+                                                arrowprops=dict(arrowstyle='->', color=INK))
+    for p in (-2, 2):
+        a.axvline(p, color=GREY, lw=0.6)
+    a.text(-2, 4.65, 'puncture 1', ha='center', fontsize=8); a.text(2, 4.65, 'puncture 2', ha='center', fontsize=8)
+    a.set_ylim(0.8, 5); a.set_xlim(-6, 6)
+    a.set_xlabel('position on axis (units of m1 = m2 = 1)'); a.set_ylabel('conformal factor psi')
+    a.set_title('Brill-Lindquist data: two black holes')
+    a.legend(fontsize=8, loc='center right')
+    # convergence test: leapfrog for u_tt = u_xx on [0,1] periodic, sin(2 pi x) standing wave
+    a = ax[1]
+    errs, hs = [], []
+    for N in [20, 40, 80, 160, 320]:
+        h = 1.0 / N; C = 0.5; dt = C * h
+        xg = np.arange(N) * h
+        T = 0.6; nst = int(round(T / dt))
+        u0 = np.sin(2 * np.pi * xg)
+        u1 = np.sin(2 * np.pi * xg) * np.cos(2 * np.pi * dt)
+        for n in range(nst - 1):
+            u2 = 2 * u1 - u0 + C ** 2 * (np.roll(u1, -1) - 2 * u1 + np.roll(u1, 1))
+            u0, u1 = u1, u2
+        exact = np.sin(2 * np.pi * xg) * np.cos(2 * np.pi * nst * dt)
+        errs.append(np.max(np.abs(u1 - exact))); hs.append(h)
+    hs = np.array(hs); errs = np.array(errs)
+    a.loglog(hs, errs, 'o-', color=BLUE, lw=2, label='measured error (leapfrog)')
+    a.loglog(hs, errs[0] * (hs / hs[0]) ** 2, '--', color=RED, label='slope 2 reference')
+    a.set_xlabel('grid spacing h'); a.set_ylabel('max error at t = 0.6')
+    a.set_title('Convergence test: error ~ h^2, Q = 4')
+    a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    N = 100; h = 1.0 / N
+    xg = np.arange(N) * h
+    for C, col in [(0.9, BLUE), (1.05, RED)]:
+        u0 = np.exp(-((xg - 0.5) / 0.05) ** 2); u1 = u0.copy()
+        amp = []
+        for n in range(120):
+            u2 = 2 * u1 - u0 + C ** 2 * (np.roll(u1, -1) - 2 * u1 + np.roll(u1, 1))
+            u0, u1 = u1, u2
+            amp.append(np.max(np.abs(u1)))
+        a.semilogy(range(1, 121), amp, color=col, lw=2, label='Courant number C = %.2f' % C)
+    a.set_xlabel('time step'); a.set_ylabel('max |u|')
+    a.set_title('CFL condition for the wave equation')
+    a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5405-1-numerical-relativity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5223,3 +5223,9 @@ Status: proposed, not yet edited.
 - The statement that the Palatini formulation "makes it possible to include fermionic matter fields" is vague; fermions are usually coupled through the tetrad (vierbein) formalism, and the text does not say how the Palatini form helps.
 - The history says only that Hilbert proposed the action "in 1915"; the date (20 November 1915) and the priority discussion are missing.
 - Status: proposed, not yet edited.
+
+## 1250. Numerical relativity
+- The sentence "the collision of black holes is the most energetic single event in the Universe" is an unhedged superlative without a source; the peak gravitational-wave luminosity of a binary black hole merger is very large, but the claim needs qualification and a citation.
+- The sentence "All previous attempts to numerically integrate in supercomputers the Hilbert-Einstein equations ... led to software failure before a single orbit was completed" uses the unusual name "Hilbert-Einstein equations" (the field equations are normally called the Einstein field equations; the Einstein–Hilbert name refers to the action).
+- The "free evolution" versus "constrained evolution" distinction carries a "[clarification needed]" tag and is not explained.
+- Status: proposed, not yet edited.
