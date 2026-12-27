@@ -1490,3 +1490,4 @@ import WikiPhysics.ChIPSeq
 import WikiPhysics.LandauPole
 import WikiPhysics.OperatorProductExpansion
 import WikiPhysics.CompositeParticle
+import WikiPhysics.EgyptianFraction
