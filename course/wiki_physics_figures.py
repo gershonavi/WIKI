@@ -63072,6 +63072,37 @@ def _l1139():
     plt.tight_layout()
     save('L1139-1-majorana')
 
+@fig('L2314-1-abraham')
+def _l2314():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    ev = [(1875, 'born in Danzig'), (1897, 'doctorate with Planck, Berlin'), (1900, 'Goettingen'),
+          (1902, 'rigid electron'), (1905, 'Theorie der Elektrizitaet, vol. 2'), (1909, 'Milan; momentum of light in matter'),
+          (1912, 'theory of gravitation'), (1914, 'returns to Germany'), (1922, 'dies in Munich')]
+    ypos = [1875, 1896, 1899, 1902, 1905.1, 1908.6, 1911.8, 1915, 1922]
+    ax[0].plot([0, 0], [1873, 1924], color='gray', lw=2)
+    for (y, s), yy in zip(ev, ypos):
+        ax[0].plot(0, y, 'o', color=RED if y in (1902, 1909, 1912) else BLUE, ms=6)
+        ax[0].text(0.08, yy, '%d  %s' % (y, s), va='center', fontsize=10)
+    ax[0].set_xlim(-0.1, 1.2); ax[0].set_ylim(1924, 1873); ax[0].axis('off'); ax[0].set_title('Life and work')
+    b = np.linspace(0.02, 0.97, 300)
+    A = 3 / (4 * b ** 2) * ((1 + b ** 2) / (2 * b) * np.log((1 + b) / (1 - b)) - 1)
+    ax[1].plot(b, 1 / np.sqrt(1 - b ** 2), color=BLUE, lw=2.5, label='Lorentz and Einstein')
+    ax[1].plot(b, (1 - b ** 2) ** (-1 / 3), color=GREEN, lw=1.8, ls='-.', label='Bucherer and Langevin')
+    ax[1].plot(b, A, color=RED, lw=2.5, ls='--', label='Abraham, rigid sphere')
+    for x, y1, y2 in [(0.5, 1.120, 1.155), (0.9, 1.816, 2.294)]:
+        ax[1].plot([x, x], [y1, y2], 'ko', ms=5)
+    ax[1].set_ylim(0.9, 4); ax[1].set_xlabel('v / c'); ax[1].set_ylabel('transverse mass / rest mass')
+    ax[1].set_title('Three electron models'); ax[1].legend(fontsize=10, loc='upper left')
+    n = np.linspace(1, 2.5, 50)
+    ax[2].plot(n, n, color=BLUE, lw=2.5, label='Minkowski: n'); ax[2].plot(n, 1 / n, color=RED, lw=2.5, label='Abraham: 1/n')
+    for x, s in [(1.33, 'water'), (1.52, 'glass'), (2.42, 'diamond')]:
+        ax[2].plot([x, x], [1 / x, x], 'o:', color='gray', ms=5); ax[2].text(x, 0.2, s, ha='center', fontsize=10)
+    ax[2].axhline(1, color='gray', lw=0.8); ax[2].set_ylim(0, 2.7)
+    ax[2].set_xlabel('refractive index n'); ax[2].set_ylabel('photon momentum / momentum in vacuum')
+    ax[2].set_title('Light inside matter'); ax[2].legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('L2314-1-abraham')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

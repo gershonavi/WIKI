@@ -5802,3 +5802,7 @@ Status: proposed, not yet edited.
 ## 1378. Majorana equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1379. Max Abraham
+- The infobox gives the University of Chicago as his 1909 workplace, while the text (and the MacTutor biography) say the University of Illinois. The infobox should be corrected to Illinois.
+- Status: proposed, not yet edited.
