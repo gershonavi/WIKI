@@ -6238,3 +6238,7 @@ Status: proposed, not yet edited.
 ## 1482. Friedmann equations
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1483. High pressure
+- The article says silicate perovskite is thought to form half of the Earth's bulk. The commonly quoted figure (also in the English article "Silicate perovskite") is about 38 % of the Earth's volume (up to 93 % of the lower mantle). Check the source and align the two articles.
+- Status: proposed, not yet edited.

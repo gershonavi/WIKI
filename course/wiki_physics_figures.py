@@ -65604,6 +65604,41 @@ def _h1025():
     plt.tight_layout()
     save('H1025-1-friedmann')
 
+@fig('L4437-1-high-pressure')
+def _l4437():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    names = ['atmosphere', 'deepest ocean', 'graphite = diamond (cold)', 'large-volume press', 'core-mantle boundary',
+             "Earth's centre", 'diamond anvils (record)', 'strong shock waves']
+    p = [1.013e-4, 0.11, 1.54, 35, 136, 364, 1000, 1e5]
+    a.barh(range(len(p)), np.log10(np.array(p)) + 5, left=-5, color=[BLUE] * 3 + [RED] + [GREEN] * 2 + [RED] * 2, height=0.6)
+    for i, s in enumerate(names):
+        a.text(-4.8, i + 0.33, s, fontsize=8.5, va='bottom')
+    a.set_ylim(-0.6, len(p) + 0.1); a.set_yticks([])
+    a.set_xticks(range(-4, 6, 2)); a.set_xticklabels(['0.1 MPa', '10 MPa', '1 GPa', '100 GPa', '10 TPa'], fontsize=8.5)
+    a.set_title('Nine powers of ten in pressure')
+    b = ax[1]
+    G = 6.674e-11; M = 5.972e24; R = 6.371e6; Rc = 3.48e6; rc = 1.099e4; rm = 4.446e3
+    r = np.linspace(0, R, 400); k = 4 / 3 * np.pi * G
+    rho = M / (4 / 3 * np.pi * R**3)
+    b.plot((R - r) / 1e6, k * rho**2 * (R**2 - r**2) / 2 / 1e9, color='gray', ls='--', label='uniform density')
+    def pm_(x): return k * rm * ((rc - rm) * Rc**3 * (1 / x - 1 / R) + rm * (R**2 - x**2) / 2)
+    p2 = np.where(r > Rc, pm_(np.maximum(r, Rc)), pm_(Rc) + k * rc**2 * (Rc**2 - np.minimum(r, Rc)**2) / 2)
+    b.plot((R - r) / 1e6, p2 / 1e9, color=BLUE, lw=2, label='two layers: mantle + core')
+    b.plot([0, 0.67, 2.891, 5.15, 6.371], [0, 23.8, 135.8, 328.9, 363.9], 'o', color=RED, label='seismic Earth model (PREM)')
+    b.axvline(2.891, color='k', lw=0.6, ls=':'); b.text(2.95, 12, 'core begins', fontsize=9)
+    b.set_xlabel('depth (thousands of km)'); b.set_ylabel('pressure (GPa)'); b.legend(fontsize=9); b.set_title('Pressure inside the Earth')
+    c = ax[2]
+    P = np.linspace(0, 140, 300)
+    c.plot(P, 1 - P / 160, color='gray', ls='--', label='constant stiffness')
+    c.plot(P, (1 + 4 * P / 160)**(-0.25), color=BLUE, lw=2, label='stiffness grows with pressure (Murnaghan)')
+    c.plot([136], [4.4**-0.25], 'o', color=BLUE); c.text(112, 0.735, '0.69', fontsize=10, color=BLUE)
+    c.plot([136], [0.15], 'o', color='gray'); c.text(118, 0.12, '0.15', fontsize=10, color='gray')
+    c.set_xlabel('pressure (GPa)'); c.set_ylabel('volume / initial volume'); c.set_ylim(0, 1.05)
+    c.legend(fontsize=9, loc='lower left'); c.set_title('Solids get stiffer as they are squeezed')
+    plt.tight_layout()
+    save('L4437-1-high-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
