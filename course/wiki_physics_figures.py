@@ -63233,6 +63233,44 @@ def _h1009():
     plt.tight_layout()
     save('H1009-1-fermion')
 
+@fig('H3008-1-photonic-crystal')
+def _h3008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    n1, n2 = 1.45, 2.3
+    a = ax[0]
+    w = np.linspace(0, 2, 6000); phi = np.pi / 2 * w
+    rho = .5 * (n1 / n2 + n2 / n1)
+    C = np.cos(phi) ** 2 - rho * np.sin(phi) ** 2
+    q = np.where(np.abs(C) <= 1, np.arccos(np.clip(C, -1, 1)), np.nan) / np.pi
+    a.plot(q, w, color=BLUE, lw=2.4); a.plot(-q, w, color=BLUE, lw=2.4)
+    lo, hi = 1 - .1456, 1 + .1456
+    a.axhspan(lo, hi, color=RED, alpha=.18); a.text(0, 1, 'gap: 29% of the centre frequency', ha='center', va='center', color=RED, fontsize=10)
+    a.set_xlim(-1, 1); a.set_ylim(0, 2); a.set_xlabel('q a / pi'); a.set_ylabel('frequency / centre frequency'); a.set_title('Quarter-wave stack: allowed waves')
+    b = ax[1]
+    lam = np.linspace(380, 800, 1500); l0 = 550.
+    def refl(N):
+        out = []
+        for L in lam:
+            d = np.pi / 2 * l0 / L
+            def lay(n): return np.array([[np.cos(d), 1j * np.sin(d) / n], [1j * n * np.sin(d), np.cos(d)]])
+            P = np.linalg.matrix_power(lay(n2) @ lay(n1), N)
+            B, Cc = P @ np.array([1, 1.5])
+            r = (B - Cc) / (B + Cc); out.append(abs(r) ** 2)
+        return np.array(out)
+    for N, col in [(3, GREEN), (5, BLUE), (10, RED)]: b.plot(lam, refl(N), color=col, lw=2, label=f'{N} pairs')
+    b.axvspan(550 / hi, 550 / lo, color='0.9', zorder=0); b.set_xlabel('wavelength (nm)'); b.set_ylabel('reflectance'); b.set_ylim(0, 1.18)
+    b.set_xlim(380, 800); b.set_title('Mirror from transparent layers (550 nm)'); b.legend(fontsize=9, loc='upper right', ncol=3)
+    d_ = ax[2]
+    th = np.linspace(0, 75, 200); lam_ = 2 * 204.1 * np.sqrt(1.8158 - np.sin(np.radians(th)) ** 2)
+    from matplotlib.colors import hsv_to_rgb
+    def rgb(L): return hsv_to_rgb([np.clip((620 - L) / (620 - 440) * .68, 0, .75), .85, .85])
+    for i in range(len(th) - 1): d_.plot(th[i:i + 2], lam_[i:i + 2], color=rgb(lam_[i]), lw=6, solid_capstyle='round')
+    for t in (0, 45): 
+        v = 2 * 204.1 * np.sqrt(1.8158 - np.sin(np.radians(t)) ** 2); d_.plot(t, v, 'o', color='k', clip_on=False); d_.text(t + 2, v + 6, f'{t} deg: {v:.0f} nm', fontsize=10)
+    d_.set_xlim(0, 75); d_.set_ylim(400, 580); d_.set_xlabel('viewing angle (deg)'); d_.set_ylabel('reflected wavelength (nm)'); d_.set_title('Artificial opal, 250 nm silica spheres')
+    plt.tight_layout()
+    save('H3008-1-photonic-crystal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
