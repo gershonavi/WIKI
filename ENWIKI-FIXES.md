@@ -5332,3 +5332,7 @@ Status: proposed, not yet edited.
 - The Mott criterion is given without its formula and variables in the rendered text, while four different values of the constant (2.0, 2.78, 4.0, 4.2) are listed.
 - One reference spells the author's name "Tojura" while the text cites "Tokura".
 - Status: proposed, not yet edited.
+
+## 1271. Ferromagnetic resonance
+- No errors found.
+- Status: proposed, not yet edited.

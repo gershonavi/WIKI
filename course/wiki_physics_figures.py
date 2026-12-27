@@ -59651,6 +59651,43 @@ def _l4417():
     plt.tight_layout()
     save('L4417-1-mott-insulator')
 
+@fig('L3418-1-ferromagnetic-resonance')
+def _l3418():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g2 = 28.0
+    Ms = 1.0
+    a = ax[0]
+    H = np.linspace(0, 1.6, 500)
+    a.plot(H, g2 * H, color=GREEN, lw=2, label='sphere: f = (gamma/2pi) mu0 H')
+    a.plot(H, g2 * np.sqrt(H * (H + Ms)), color=BLUE, lw=2, label='film, field in plane: sqrt(H (H + M))')
+    Hp = H[H > Ms]
+    a.plot(Hp, g2 * (Hp - Ms), color=RED, lw=2, label='film, field normal: H - M')
+    a.plot(0.1, g2 * np.sqrt(0.11), 'o', color='k'); a.text(0.13, 7.0, '0.1 T: 9.29 GHz', fontsize=8)
+    a.axhline(10, color='0.6', ls=':', lw=1)
+    a.set_xlabel('applied field mu0 H (T)'); a.set_ylabel('resonance frequency (GHz)')
+    a.set_title('Kittel formula, permalloy (mu0 M = 1.0 T)'); a.legend(fontsize=8, loc='upper left')
+    a.set_ylim(0, 50)
+    b = ax[1]
+    h = np.linspace(-6, 6, 600)
+    lor = 1 / (1 + h ** 2)
+    b.plot(h, lor, color=BLUE, lw=2, label='absorption (Lorentzian)')
+    b.plot(h, -2 * h / (1 + h ** 2) ** 2, color=RED, lw=2, label='field-modulated signal: dP/dH')
+    b.annotate('', xy=(-1, 0.5), xytext=(1, 0.5), arrowprops=dict(arrowstyle='<->', color='k'))
+    b.text(-1.3, 0.42, 'FWHM = 2 alpha omega/gamma', fontsize=8)
+    b.axhline(0, color='0.7', lw=0.8)
+    b.set_xlabel('(H - H_res) / half-width'); b.set_ylabel('signal (arb.)')
+    b.set_title('Line shape seen in a field sweep'); b.legend(fontsize=8, loc='lower left')
+    c = ax[2]
+    f = np.linspace(1, 40, 200)
+    for alpha, dH0, col, lab in [(0.008, 0.5, BLUE, 'permalloy, alpha = 0.008'), (3e-5, 0.01, RED, 'YIG, alpha = 3e-5')]:
+        c.semilogy(f, dH0 + 1000 * 2 * alpha * f / g2, color=col, lw=2, label=lab)
+    c.plot(10, 0.5 + 5.71, 'o', color='k'); c.text(11, 4.0, '10 GHz: 2 alpha f/(gamma/2pi) = 5.7 mT', fontsize=8)
+    c.plot(10, 0.01 + 0.0214, 'o', color='k'); c.text(11, 0.022, '10 GHz: 0.021 mT', fontsize=8)
+    c.set_xlabel('frequency (GHz)'); c.set_ylabel('linewidth mu0 dH (mT)')
+    c.set_title('Damping from the slope of linewidth vs f'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3418-1-ferromagnetic-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
