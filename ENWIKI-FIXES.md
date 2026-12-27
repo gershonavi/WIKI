@@ -4731,3 +4731,8 @@ Status: proposed, not yet edited.
 ## 1146. De Haas–van Alphen effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1147. Quantum information
+- Section "History" (1990s): Shor's algorithm is described as solving factoring, "a discrete logarithm problem". Integer factorization and the discrete logarithm are distinct problems; Shor's 1994 paper gives an efficient quantum algorithm for each (both reduce to period finding). The sentence should name them as two problems.
+- Section "History" (1970s): the scanning tunneling microscope is listed among developments of the 1970s; it was invented by Binnig and Rohrer in 1981.
+- Status: proposed, not yet edited.

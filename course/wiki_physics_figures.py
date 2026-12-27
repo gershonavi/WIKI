@@ -53660,6 +53660,40 @@ def _l3107():
     plt.tight_layout()
     save('L3107-1-dhva')
 
+@fig('L4105-1-quantum-information')
+def _l4105():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def h2(p):
+        p = np.clip(p, 1e-12, 1 - 1e-12)
+        return -p * np.log2(p) - (1 - p) * np.log2(1 - p)
+    th = np.linspace(0, np.pi, 400)   # Bloch angle between the two pure states
+    ov = np.abs(np.cos(th / 2))
+    chi = h2((1 + ov) / 2)
+    ax[0].plot(np.degrees(th), np.ones_like(th), color='0.5', ls='--', label='Shannon entropy of the preparation (1 bit)')
+    ax[0].plot(np.degrees(th), chi, color=BLUE, lw=2, label='Holevo quantity = S(rho)')
+    ax[0].plot(90, h2((1 + np.cos(np.pi / 4)) / 2), 'o', color=RED)
+    ax[0].text(95, 0.55, '|0> and |+>: 0.60 bit', fontsize=8, color=RED)
+    ax[0].set_xlabel('angle between the two states on the Bloch sphere (deg)')
+    ax[0].set_ylabel('bits'); ax[0].set_ylim(0, 1.1)
+    ax[0].set_title('Equal mixture of two pure states', fontsize=10); ax[0].legend(fontsize=8, loc='lower right')
+    # Grover
+    N = 64; t = np.arcsin(1 / np.sqrt(N)); k = np.arange(0, 26)
+    ax[1].plot(k, np.sin((2 * k + 1) * t)**2, 'o-', color=BLUE, lw=1.5, ms=4, label='Grover, N = 64')
+    ax[1].plot(k, np.minimum((k + 1) / N, 1), color=RED, lw=1.5, label='classical search, k + 1 queries')
+    kopt = int(np.floor(np.pi / (4 * t)))
+    ax[1].axvline(kopt, color='0.6', ls=':'); ax[1].text(kopt + 0.3, 0.05, 'k = %d ~ (pi/4) sqrt(N)' % kopt, fontsize=8)
+    ax[1].set_xlabel('number of oracle queries k'); ax[1].set_ylabel('success probability')
+    ax[1].set_title('Amplitude amplification', fontsize=10); ax[1].legend(fontsize=8, loc='upper right')
+    # 3-qubit bit-flip code
+    p = np.geomspace(1e-4, 0.5, 300)
+    ax[2].loglog(p, p, color='0.5', ls='--', label='unprotected qubit: p')
+    ax[2].loglog(p, 3 * p**2 - 2 * p**3, color=BLUE, lw=2, label='3-qubit code: 3p^2 - 2p^3')
+    ax[2].plot(0.01, 3e-4 - 2e-6, 'o', color=RED); ax[2].text(0.012, 1.6e-4, 'p = 0.01: 2.98e-4', fontsize=8, color=RED)
+    ax[2].set_xlabel('physical flip probability p'); ax[2].set_ylabel('logical error probability')
+    ax[2].set_title('Bit-flip repetition code', fontsize=10); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L4105-1-quantum-information')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
