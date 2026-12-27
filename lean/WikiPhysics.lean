@@ -1455,3 +1455,4 @@ import WikiPhysics.GravitationalConstantMeasurement
 import WikiPhysics.WaveFunctionCollapse
 import WikiPhysics.QuantumFormalism
 import WikiPhysics.CODATAAdjustment
+import WikiPhysics.TroposphereLapseRate
