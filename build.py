@@ -397,6 +397,9 @@ def fix_links(md, local):
         if m.group(1) is not None:
             return repl(_M(m.group(1), m.group(2)))
         return repl(_M(m.group(3), m.group(4)))
+    # links inside raw HTML (tables that pandoc could not turn into Markdown)
+    md = re.sub(r'<a href="([^"]+)" title="wikilink">',
+                lambda m: '<a href="' + repl(_M('', html.unescape(m.group(1))))[3:-1] + '">', md)
     return re.sub(r'\[([^\]]*)\]\((\S+) "wikilink"\)|\[([^\]]*)\]\(([^)\s]+)\)', either, md)
 
 
