@@ -123,8 +123,8 @@ theorem jeans_core :
   have h2 := Real.pi_lt_d4
   have hp : 0 < 4 * Real.pi * rho := by unfold rho mH; positivity
   constructor
-  · rw [lt_div_iff₀ hp]; unfold Msun kB G mH rho; norm_num; nlinarith
-  · rw [div_lt_iff₀ hp]; unfold Msun kB G mH rho; norm_num; nlinarith
+  · rw [lt_div_iff₀ hp]; unfold Msun kB G rho; unfold mH; norm_num; nlinarith
+  · rw [div_lt_iff₀ hp]; unfold Msun kB G rho; unfold mH; norm_num; nlinarith
 
 /-- t_ff² = 3π/(32 G ρ); t_ff between 3.3 × 10⁵ and 3.4 × 10⁵ years. -/
 theorem freefall_core :
