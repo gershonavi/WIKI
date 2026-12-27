@@ -5307,3 +5307,9 @@ Status: proposed, not yet edited.
 ## 1265. Magnetic anisotropy
 - The last sentence of the introductory paragraph of the single-domain ferromagnet section ("Anti particle reactions can cause essential electron positron relationships to break down ...") is about antimatter, has no citation and has nothing to do with magnetic anisotropy; it should be removed.
 - Status: proposed, not yet edited.
+
+## 1266. Statistical ensemble (mathematical physics)
+- Section "Physical considerations": the quotation from Gibbs is dated 1903 in the text, but it is cited to his Collected Works (1928) and comes from ''Elementary Principles in Statistical Mechanics'' (1902); the date in the text should be 1902.
+- Section on the main ensembles: the claim that all ensembles give identical observables in the thermodynamic limit "due to Legendre transforms" is stated without explanation; the equivalence rests on the relative fluctuations of the non-fixed quantities vanishing as N^(-1/2) (a sharply peaked distribution), with the Legendre transform being the consequence, not the reason.
+- Footnote on overcounting: the entropy shift of k log 2 per object for the quaternion (double-cover) description is stated without derivation or source.
+- Status: proposed, not yet edited.

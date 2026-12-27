@@ -59452,6 +59452,42 @@ def _l5408():
     plt.tight_layout()
     save('L5408-1-magnetic-anisotropy')
 
+@fig('L2305-1-statistical-ensemble')
+def _l2305():
+    from math import lgamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2 * np.pi, 400)
+    for E, al in [(0.5, 0.5), (1.0, 1.0), (2.0, 0.5)]:
+        ax[0].plot(np.sqrt(2 * E) * np.cos(th), np.sqrt(2 * E) * np.sin(th), color=BLUE, lw=2 if E == 1 else 1, alpha=al)
+    rng = np.random.default_rng(0)
+    x = rng.normal(0, 1, 600); p = rng.normal(0, 1, 600)
+    ax[0].plot(x, p, '.', color=RED, ms=3, alpha=0.6, label='canonical, kT = 1')
+    ax[0].plot([], [], color=BLUE, lw=2, label='microcanonical shell, E = 1 (and 0.5, 2)')
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-3.5, 3.5); ax[0].set_ylim(-3.5, 3.5)
+    ax[0].set_xlabel('x (units with m = omega = 1)'); ax[0].set_ylabel('p')
+    ax[0].set_title('Ensembles in phase space: harmonic oscillator'); ax[0].legend(fontsize=7, loc='upper right')
+    e = np.linspace(0.01, 3.5, 600)
+    for N, col in [(10, GREEN), (100, BLUE), (1000, RED)]:
+        k = 1.5 * N
+        logpdf = (k - 1) * np.log(N * e) - N * e - np.array([lgamma(k)] * len(e)) + np.log(N)
+        ax[1].plot(e, np.exp(logpdf), color=col, lw=2, label='N = %d, relative width %.3f' % (N, np.sqrt(2 / (3 * N))))
+    ax[1].axvline(1.5, color='gray', ls=':')
+    ax[1].set_xlabel('energy per molecule E/N (units of kT)'); ax[1].set_ylabel('probability density')
+    ax[1].set_title('Canonical energy distribution, ideal gas'); ax[1].legend(fontsize=8)
+    t = np.linspace(0.05, 3, 300)
+    ax[2].plot(t, 1 / (np.exp(1 / t) + 1), color='k', lw=2, label='canonical: 1/(exp(eps/kT) + 1)')
+    for N, col, mk in [(10, RED, 's'), (100, BLUE, 'o')]:
+        lnO = lambda n: lgamma(N + 1) - lgamma(n + 1) - lgamma(N - n + 1)
+        ns = np.arange(1, N // 2)
+        beta = np.array([(lnO(n - 1) - lnO(n + 1)) / 2 for n in ns])
+        T = -1 / beta
+        ax[2].plot(T, ns / N, mk, color=col, ms=4, label='microcanonical, N = %d' % N)
+    ax[2].set_xlim(0, 3); ax[2].set_ylim(0, 0.5)
+    ax[2].set_xlabel('kT / eps'); ax[2].set_ylabel('fraction excited n/N')
+    ax[2].set_title('Two-level systems: ensembles agree'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2305-1-statistical-ensemble')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
