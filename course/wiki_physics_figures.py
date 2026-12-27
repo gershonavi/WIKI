@@ -65682,6 +65682,27 @@ def _l3448():
     plt.tight_layout()
     save('L3448-1-killing')
 
+@fig('L3451-1-ergosphere')
+def _l3451():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; s = 0.9
+    th = np.linspace(0, 2 * np.pi, 600); rp = 1 + np.sqrt(1 - s * s); rE = 1 + np.sqrt(1 - s * s * np.cos(th) ** 2)
+    X = lambda r: (np.sqrt(r ** 2 + s * s) * np.sin(th), r * np.cos(th))
+    a.fill(*X(rE), color='#ffd54f', alpha=0.8, label='ergosphere'); a.fill(*X(rp), color='k', label='inside the horizon'); a.plot(*X(rE), color=RED, lw=2, label='static limit')
+    a.annotate('', xy=(0.25, 2.35), xytext=(-0.25, 2.35), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2, connectionstyle='arc3,rad=-0.6')); a.plot([0, 0], [1.5, 2.6], color=BLUE, lw=1, ls='--')
+    a.set_aspect('equal'); a.set_xlim(-2.7, 2.7); a.set_ylim(-2.7, 2.75); a.legend(fontsize=8, loc='lower right'); a.set_xlabel('x / M'); a.set_ylabel('z / M'); a.set_title('Meridional section, a = 0.9 M')
+    b = ax[1]
+    r = np.linspace(rp, 5, 600); gp = r ** 2 + s * s + 2 * s * s / r; w = 2 * s / r / gp; D = np.sqrt(np.clip(r * r - 2 * r + s * s, 0, None)) / gp
+    b.fill_between(r, w - D, w + D, color=BLUE, alpha=0.2); b.plot(r, w + D, color=BLUE, lw=2, label='light, with the spin'); b.plot(r, w - D, color=RED, lw=2, label='light, against the spin'); b.plot(r, w, 'k--', lw=1.5, label='zero angular momentum')
+    b.axhline(0, color='k', lw=0.8); b.axvspan(rp, 2, color='#ffd54f', alpha=0.4); b.axvline(rp, color='k', lw=2); b.plot([1.6, 1.6], [0.1626, 0.3508], 'o', color='k', ms=5)
+    b.set_xlim(1.2, 5); b.set_xlabel('r / M'); b.set_ylabel('angular velocity x M'); b.legend(fontsize=9); b.set_title('Allowed rotation rates (equator)')
+    c = ax[2]
+    r = np.linspace(1, 3, 300); g = 50 * (np.sqrt(2 / r) - 1); c.plot(r, g, color=GREEN, lw=2.5); c.axhline(0, color='k', lw=0.8); c.axvline(2, color=RED, lw=1.5, ls='--'); c.text(2.03, 17, 'static limit', color=RED, fontsize=9)
+    for q, n in ((1.0, 'horizon a = M: 20.7%'), (1.436, 'horizon a = 0.9 M: 9.0%'), (1.742, 'horizon a = 0.67 M: 3.6%')): c.plot(q, 50 * (np.sqrt(2 / q) - 1), 'o', color='k'); c.text(q + 0.04, 50 * (np.sqrt(2 / q) - 1) + 0.5, n, fontsize=9)
+    c.set_xlabel('radius of the split, r / M'); c.set_ylabel('largest energy gain (%)'); c.set_title('Energy gain from one split')
+    plt.tight_layout()
+    save('L3451-1-ergosphere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

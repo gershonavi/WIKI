@@ -6251,3 +6251,7 @@ Status: proposed, not yet edited.
 ## 1485. Killing vector field
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1486. Ergosphere
+- No errors found.
+- Status: proposed, not yet edited.
