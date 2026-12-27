@@ -60517,6 +60517,28 @@ def _l1130():
     plt.tight_layout()
     save('L1130-1-susy-qm')
 
+@fig('L3427-1-fokker')
+def _l3427():
+    fig_, ax = plt.subplots(1, 2, figsize=(14, 4.8))
+    a = ax[0]
+    x = np.linspace(-3, 3.4, 600)
+    for t, col in [(0.02, '0.55'), (0.3, GREEN), (1.0, BLUE), (5.0, RED)]:
+        m = 2 * np.exp(-t); s2 = 0.5 * (1 - np.exp(-2 * t))
+        a.plot(x, np.exp(-(x - m) ** 2 / (2 * s2)) / np.sqrt(2 * np.pi * s2), color=col, lw=2, label='t = %g' % t)
+    a.set_xlabel('x'); a.set_ylabel('probability density P(x, t)'); a.legend(fontsize=9)
+    a.set_title('Fokker-Planck: drift -x and diffusion D = 0.5')
+    b = ax[1]
+    just = 1200 * np.log2(np.array([3 / 2, 5 / 4, 7 / 4]))
+    pos = np.arange(3)
+    for N, col, off in [(12, RED, -0.18), (31, BLUE, 0.18)]:
+        st = 1200 / N; dev = np.round(just / st) * st - just
+        b.bar(pos + off, dev, 0.34, color=col, label='%d equal steps' % N)
+        for p, d in zip(pos, dev): b.text(p + off, d + (0.9 if d > 0 else -2.4), '%+.1f' % d, ha='center', fontsize=9)
+    b.axhline(0, color='k', lw=0.8); b.set_xticks(pos); b.set_xticklabels(['fifth 3:2', 'major third 5:4', 'natural seventh 7:4'])
+    b.set_ylabel('deviation from the pure interval (cents)'); b.set_ylim(-10, 37); b.set_title('Why 31 notes per octave'); b.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L3427-1-fokker')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
