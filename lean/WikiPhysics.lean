@@ -1315,3 +1315,4 @@ import WikiPhysics.ProtonRadiusPuzzle
 import WikiPhysics.SeesawMechanism
 import WikiPhysics.CriticalPhenomena
 import WikiPhysics.BravaisLattice
+import WikiPhysics.PoundRebka
