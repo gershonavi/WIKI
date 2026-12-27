@@ -54982,6 +54982,61 @@ def _l1012():
     plt.tight_layout()
     save('L1012-1-effective-field-theory')
 
+@fig('L5205-1-scintillation-counter')
+def _l5205():
+    from matplotlib.patches import Rectangle, FancyArrowPatch
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(Rectangle((0, 1), 2, 2, color='#cfe2ff', ec=INK))
+    a.text(1, 2, 'scintillator\n(NaI(Tl))', ha='center', va='center', fontsize=9)
+    a.add_patch(Rectangle((2, 1.3), 0.25, 1.4, color='#ffe0b3', ec=INK))
+    a.text(2.12, 3.0, 'photocathode', ha='center', fontsize=8, rotation=0)
+    a.add_patch(Rectangle((2.25, 1.3), 5.2, 1.4, fill=False, ec=INK))
+    xs = np.linspace(2.8, 6.6, 8)
+    for i, x0 in enumerate(xs):
+        y0 = 1.45 if i % 2 == 0 else 2.25
+        a.add_patch(Rectangle((x0, y0), 0.35, 0.3, color='#bbbbbb', ec=INK))
+    a.add_patch(Rectangle((7.0, 1.6), 0.25, 0.8, color='#888888', ec=INK))
+    a.text(7.15, 1.05, 'anode', ha='center', fontsize=8)
+    a.text(4.7, 3.0, 'dynodes (gain ~ delta^n)', ha='center', fontsize=8)
+    a.annotate('', xy=(0.9, 2.3), xytext=(-1.2, 3.6), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.text(-1.2, 3.75, 'gamma ray', color=RED, fontsize=9)
+    for ang in np.linspace(-0.5, 0.5, 5):
+        a.annotate('', xy=(2.0, 2.0 + ang), xytext=(0.95, 2.3), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1))
+    a.annotate('', xy=(8.6, 2.0), xytext=(7.3, 2.0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a.text(8.0, 2.25, 'pulse', color=GREEN, fontsize=9)
+    a.set_xlim(-1.5, 9); a.set_ylim(0.5, 4.2); a.axis('off')
+    a.set_title('Scintillator + photomultiplier tube')
+    a = ax[1]
+    E = np.linspace(5, 800, 1200)
+    def g(x, mu, fw):
+        s = fw/2.355
+        return np.exp(-0.5*((x - mu)/s)**2)
+    Ec = 477.3; E0 = 661.7
+    T = np.linspace(0, Ec, 400)
+    eps = E0/511.0
+    s = T/E0
+    kn = 2 + s**2/(eps**2*(1 - s)**2) + s/(1 - s)*(s - 2/eps)
+    comp = np.interp(E, T, kn, right=0)
+    comp = np.convolve(comp, np.ones(40)/40, mode='same')
+    spec = 0.35*comp/comp.max() + 1.0*g(E, E0, 0.07*E0) + 0.12*g(E, 184, 40) + 0.25*g(E, 32, 12)
+    a.plot(E, spec, color=BLUE, lw=2)
+    for x0, lab in [(E0, 'photopeak 662 keV'), (Ec, 'Compton edge 477 keV'), (184, 'backscatter 184 keV'), (32, 'Ba K X-rays 32 keV')]:
+        a.axvline(x0, color=INK, ls=':', lw=0.8)
+        a.text(x0 + 5, 1.02 if x0 > 600 else 0.6, lab, fontsize=8, rotation=90, va='bottom')
+    a.set_xlabel('pulse height (keV equivalent)'); a.set_ylabel('counts (arb.)')
+    a.set_title('Cs-137 in NaI(Tl): schematic spectrum'); a.set_ylim(0, 1.5)
+    a = ax[2]
+    n = np.logspace(2, 6.5, 300); tau = 5e-6
+    a.loglog(n, n, color=INK, lw=1, ls=':', label='ideal m = n')
+    a.loglog(n, n/(1 + n*tau), color=BLUE, lw=2, label='non-paralyzable m = n/(1 + n tau)')
+    a.loglog(n, n*np.exp(-n*tau), color=RED, lw=2, label='paralyzable m = n exp(-n tau)')
+    a.set_ylim(1e2, 1e6)
+    a.set_xlabel('true rate n (1/s)'); a.set_ylabel('measured rate m (1/s)')
+    a.set_title('Dead time, tau = 5 microseconds'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5205-1-scintillation-counter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4878,3 +4878,7 @@ Status: proposed, not yet edited.
 ## 1177. Effective field theory
 - Section on Fermi theory: the energy gap between early beta-decay experiments (below 10 MeV) and the W mass (about 80 GeV) is described as "over 3 orders of magnitude"; 80 GeV / 10 MeV = 8000, i.e. nearly four orders of magnitude.
 - Status: proposed, not yet edited.
+
+## 1178. Scintillation counter
+- The section on detection materials lists "plastics (often containing anthracene)"; plastic scintillators are polymer bases (polystyrene, polyvinyltoluene) with dissolved fluors such as PPO and POPOP, while anthracene is used as a pure organic crystal, so the parenthetical is misleading.
+- Status: proposed, not yet edited.
