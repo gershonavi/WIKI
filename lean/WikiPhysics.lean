@@ -1336,3 +1336,4 @@ import WikiPhysics.PureState
 import WikiPhysics.ThomasPrecession
 import WikiPhysics.Pyroelectricity
 import WikiPhysics.VonKlitzingConstant
+import WikiPhysics.AntiunitaryOperator
