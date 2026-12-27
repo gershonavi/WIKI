@@ -1305,3 +1305,4 @@ import WikiPhysics.CurrentAlgebra
 import WikiPhysics.NuclearTransmutation
 import WikiPhysics.MottScattering
 import WikiPhysics.QuantumPointContact
+import WikiPhysics.JerkPhysics
