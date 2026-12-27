@@ -5952,3 +5952,7 @@ Status: proposed, not yet edited.
 - The text says that in classical mechanics the net work exerted by a particle "is a state function"; this holds only for conservative forces, in general mechanical work depends on the path.
 - One passage calls the convention "work done by the system is positive" the one preferred in physics, while a later passage says that most physics textbooks have adopted the opposite convention; the two should be reconciled.
 - Status: proposed, not yet edited.
+
+## 1415. Carl-Gustaf Rossby
+- The article makes Rossby founding director of the Swedish Meteorological and Hydrological Institute in 1947; the SMHI existed before that (it continues the office he had joined in 1921), and what he founded in 1947 was the Institute of Meteorology at Stockholm.
+- Status: proposed, not yet edited.

@@ -63979,6 +63979,22 @@ def _h3013():
     plt.tight_layout()
     save('H3013-1-thermodynamic-work')
 
+@fig('L1146-1-rossby')
+def _l1146():
+    f_, ax = plt.subplots(1, 2, figsize=(16, 5), gridspec_kw={'width_ratios': [1.7, 1]}); a = ax[0]; a.hlines(0, 1896, 1960, color='k', lw=1)
+    for x0, x1, t, c, y in [(1921, 1925.5, 'Stockholm', GREEN, 0.55), (1925.5, 1928, 'Wash.', BLUE, 0.55), (1928, 1939, 'MIT', RED, 0.55), (1931, 1957, 'Woods Hole (research associate)', '0.5', -0.55), (1940, 1957, 'Chicago', BLUE, 0.55), (1947, 1957, 'Stockholm institute', GREEN, 1.05)]:
+        a.add_patch(Rectangle((x0, y - 0.2), x1 - x0, 0.4, color=c, alpha=0.35)); a.text((x0 + x1) / 2, y, t, ha='center', va='center', fontsize=8.5)
+    for x, y, t in [(1898.99, 1.9, 'born in\nStockholm'), (1919, 1.9, 'Bergen, with\nBjerknes'), (1925, -1.6, 'to the\nUnited States'), (1939, 1.9, 'long-wave paper;\nUS citizen'), (1947, -1.6, 'founds the\nStockholm institute'), (1956.96, 2.6, 'cover of\nTime'), (1957.63, -1.6, 'died in\nStockholm')]:
+        a.vlines(x, 0, y * 0.83, color='0.7', lw=1, zorder=0); a.plot(x, 0, 'ko', ms=4); a.text(x, y, t, ha='center', va='center', fontsize=8.5)
+    a.set_xlim(1894, 1962); a.set_ylim(-2.2, 3.1); a.set_yticks([]); a.set_xlabel('year'); a.set_title('Carl-Gustaf Rossby: posts and events')
+    for s in ('left', 'right', 'top'): a.spines[s].set_visible(False)
+    b = ax[1]; L = np.linspace(500, 9000, 300) * 1e3
+    for p, c in [(30, RED), (45, BLUE), (60, GREEN)]: be = 2 * 7.292e-5 * np.cos(np.radians(p)) / 6.371e6; b.plot(L / 1e3, 15 - be * L ** 2 / (4 * np.pi ** 2), color=c, lw=2.2, label='latitude %d' % p)
+    b.axhline(0, color='k', lw=1); b.plot(4000, 8.4, 'o', color=BLUE); b.text(4150, 9.1, '8.4 m/s', fontsize=9); b.plot(6050, 0, 'o', color=BLUE); b.text(6150, 1.0, 'stationary', fontsize=9)
+    b.set_ylim(-20, 17); b.set_xlabel('wavelength (km)'); b.set_ylabel('eastward speed of the wave (m/s)'); b.set_title("Rossby's formula, westerly wind 15 m/s"); b.legend(fontsize=9, loc='lower left')
+    plt.tight_layout()
+    save('L1146-1-rossby')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
