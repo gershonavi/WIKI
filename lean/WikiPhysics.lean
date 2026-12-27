@@ -1413,3 +1413,4 @@ import WikiPhysics.WetBulb
 import WikiPhysics.Sphaleron
 import WikiPhysics.GlassTransitionTemperature
 import WikiPhysics.MagneticMonopole
+import WikiPhysics.SpinPolarization
