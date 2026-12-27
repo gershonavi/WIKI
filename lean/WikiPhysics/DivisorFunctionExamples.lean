@@ -14,6 +14,8 @@ import Mathlib
 * `recover_factors`: p, q from pq and σ.
 
 Robin's theorem, Grönwall's theorem and the modular-form proof are quoted, not proved. No experimental axiom.
+* `amicable`: 220 and 284; `aliquot_12`: 12 → 16 → 15 → 9 → 4 → 3 → 1; `twenty_four_divisors`: 360, 420 and 480 have 24 divisors.
+* `abundancy_12`: the sum of the reciprocals of the divisors of 12 is 28/12; `sigma_phi`: σ + φ = 2(n+1) for n = pq.
 -/
 
 namespace WikiPhysics.DivisorFunctionExamples
@@ -64,5 +66,17 @@ theorem recover_factors (p q : ℤ) (h1 : p * q = 91) (h2 : p + q = 112 - 91 - 1
   have : q = 20 - p := by linarith
   rw [this] at h1
   linear_combination -h1
+
+theorem amicable : sig 1 220 - 220 = 284 ∧ sig 1 284 - 284 = 220 := by decide +kernel
+
+theorem aliquot_12 : sig 1 12 - 12 = 16 ∧ sig 1 16 - 16 = 15 ∧ sig 1 15 - 15 = 9 ∧ sig 1 9 - 9 = 4 ∧ sig 1 4 - 4 = 3 ∧
+    sig 1 3 - 3 = 1 := by decide +kernel
+
+theorem twenty_four_divisors : tau 360 = 24 ∧ tau 420 = 24 ∧ tau 480 = 24 := by decide +kernel
+
+theorem abundancy_12 : (1 : ℚ) + 1 / 2 + 1 / 3 + 1 / 4 + 1 / 6 + 1 / 12 = 28 / 12 := by norm_num
+
+theorem sigma_phi (p q : ℤ) : (p + 1) * (q + 1) + (p - 1) * (q - 1) = 2 * (p * q + 1) := by ring
+
 
 end WikiPhysics.DivisorFunctionExamples
