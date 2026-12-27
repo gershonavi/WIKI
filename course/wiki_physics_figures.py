@@ -55730,6 +55730,58 @@ def _l1101():
     plt.tight_layout()
     save('L1101-1-compressibility')
 
+@fig('L3302-1-pmns')
+def _l3302():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    d = np.pi / 180
+    t12, t13, t23, dl = 33.41 * d, 8.54 * d, 49.1 * d, 197 * d
+    s12, c12, s13, c13, s23, c23 = np.sin(t12), np.cos(t12), np.sin(t13), np.cos(t13), np.sin(t23), np.cos(t23)
+    e = np.exp(1j * dl)
+    U = np.array([[c12 * c13, s12 * c13, s13 / e],
+                  [-s12 * c23 - c12 * s23 * s13 * e, c12 * c23 - s12 * s23 * s13 * e, s23 * c13],
+                  [s12 * s23 - c12 * c23 * s13 * e, -c12 * s23 - s12 * c23 * s13 * e, c23 * c13]])
+    P = np.abs(U) ** 2
+    a = ax[0]
+    cols = [RED, BLUE, GREEN]; names = ['nu_e', 'nu_mu', 'nu_tau']
+    left = np.zeros(3)
+    for al in range(3):
+        a.barh([0, 1, 2], P[al], left=left, color=cols[al], label=names[al] + ' fraction')
+        for i in range(3):
+            if P[al, i] > 0.05:
+                a.text(left[i] + P[al, i] / 2, i, '%.3f' % P[al, i], ha='center', va='center', color='w', fontsize=9)
+        left += P[al]
+    a.set_yticks([0, 1, 2]); a.set_yticklabels(['nu_1', 'nu_2', 'nu_3'])
+    a.set_xlim(0, 1); a.set_xlabel('flavour content |U_ai|^2')
+    a.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.15), ncol=3)
+    a.set_title('Flavour make-up of the mass states')
+    b = ax[1]
+    L = np.logspace(-1, 2.6, 800)
+    E = 0.004
+    D31 = 1.267 * 2.5e-3 * L / E; D21 = 1.267 * 7.41e-5 * L / E
+    pee = 1 - (4 * s13**2 * c13**2) * np.sin(D31)**2 - c13**4 * (4 * s12**2 * c12**2) * np.sin(D21)**2
+    b.semilogx(L, pee, color=BLUE, lw=1.4)
+    b.axvline(1.65, color=RED, ls='--'); b.text(1.75, 0.25, 'Daya Bay far\n1.65 km', color=RED, fontsize=8)
+    b.axvline(180, color=GREEN, ls='--'); b.text(60, 0.25, 'KamLAND\n~180 km', color=GREEN, fontsize=8)
+    b.set_ylim(0, 1.05); b.set_xlabel('baseline L (km), E = 4 MeV')
+    b.set_ylabel('survival probability P(anti-nu_e -> anti-nu_e)')
+    b.set_title('Reactor antineutrino survival (vacuum)')
+    c = ax[2]
+    x = np.arange(3); w = 0.27
+    ckm = [13.04, 2.38, 0.201]; pm = [33.41, 49.1, 8.54]; tbm = [35.26, 45.0, 0.0]
+    c.bar(x - w, ckm, w, color='gray', label='CKM (quarks)')
+    c.bar(x, pm, w, color=BLUE, label='PMNS (NuFIT 5.2)')
+    c.bar(x + w, tbm, w, color=GREEN, alpha=0.6, label='tribimaximal ansatz')
+    for i in range(3):
+        c.text(x[i] - w, ckm[i] + 0.8, '%g' % ckm[i], ha='center', fontsize=7)
+        c.text(x[i], pm[i] + 0.8, '%g' % pm[i], ha='center', fontsize=7)
+        c.text(x[i] + w, tbm[i] + 0.8, '%g' % tbm[i], ha='center', fontsize=7)
+    c.set_xticks(x); c.set_xticklabels(['theta_12', 'theta_23', 'theta_13'])
+    c.set_ylabel('mixing angle (degrees)'); c.set_ylim(0, 58)
+    c.legend(fontsize=8, loc='upper right')
+    c.set_title('Lepton vs quark mixing angles')
+    plt.tight_layout()
+    save('L3302-1-pmns')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

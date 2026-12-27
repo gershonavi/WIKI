@@ -4948,3 +4948,8 @@ Status: proposed, not yet edited.
 - The table of values is headed "vertical, drained compressibilities", a heading that fits soils and rocks, but it also lists liquids such as water, mercury, alcohol and glycerine, for which "drained" has no meaning.
 - The hypersonic-flow passage speaks of "an initial 30 gram moles of air", which is confusing; it presumably means about 30 grams (roughly one mole) of air.
 - Status: proposed, not yet edited.
+
+## 1193. Pontecorvo–Maki–Nakagawa–Sakata matrix
+- The article states that "according to CPT symmetry, the matrix for antineutrinos is identical to the matrix for neutrinos". Antineutrino propagation involves the complex conjugate U* (this is what makes CP violation through δ observable); CPT relates P(ν_α→ν_β) to P(ν̄_β→ν̄_α), not the two matrices to each other.
+- The δ entry and its range are printed without a separator ("169° 246°"), so the reader cannot tell what interval is meant.
+- Status: proposed, not yet edited.
