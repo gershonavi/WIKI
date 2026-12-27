@@ -5189,3 +5189,7 @@ Status: proposed, not yet edited.
 - References: Callaway is spelled "Calloway" in one reference and "Callaway" elsewhere.
 - The Higgs-sector paragraph appeals to "the previous section" for the non-triviality of the Higgs sector, which that section does not establish.
 - Status: proposed, not yet edited.
+
+## 1243. Leonard Susskind
+- No errors found.
+- Status: proposed, not yet edited.

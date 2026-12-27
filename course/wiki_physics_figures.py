@@ -58352,6 +58352,44 @@ def _l4410():
     plt.tight_layout()
     save('L4410-1-quantum-triviality')
 
+@fig('L1111-1-susskind')
+def _l1111():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [2.2, 1]})
+    a = ax[0]
+    a.hlines(0, 1938, 2026, color='k', lw=1)
+    periods = [(1940, 1962, 'Bronx; CCNY B.S. 1962', GREEN, 0.55), (1962, 1965, 'Cornell PhD', GREEN, -0.55),
+               (1966, 1979, 'Yeshiva University', BLUE, 0.55), (1979, 2026, 'Stanford (from 1979)', BLUE, -0.55)]
+    for x0, x1, t, col, y in periods:
+        a.add_patch(plt.Rectangle((x0, y - 0.18 if y > 0 else y - 0.18), x1 - x0, 0.36, color=col, alpha=0.35))
+        a.text((x0 + x1) / 2, y, t, ha='center', va='center', fontsize=8)
+    events = [(1969, 'string interpretation\nof Veneziano model', 1.5), (1975, 'Kogut-Susskind\nlattice fermions', 2.4),
+              (1993, 'black hole\ncomplementarity', 1.5), (1995, '"The World as\na Hologram"', 2.4),
+              (1997, 'BFSS matrix\nmodel', 3.2), (2003, 'string\nlandscape', 1.5), (2005, 'The Cosmic\nLandscape', -1.6),
+              (2008, 'The Black\nHole War', -2.5), (1998, 'Sakurai Prize', -1.6), (2018, 'Oskar Klein\nMedal', -1.6),
+              (2023, 'Dirac Medal\n(ICTP)', -2.5), (2013, 'Theoretical\nMinimum books', -3.3)]
+    for x, t, y in events:
+        col = RED if y > 0 else 'gray'
+        a.vlines(x, 0, y * 0.8, color=col, lw=1)
+        a.plot(x, 0, 'o', color=col, ms=4)
+        a.text(x, y, t, ha='center', va='center', fontsize=7.5)
+    a.text(1940, 0.15, 'born 1940', fontsize=8)
+    a.set_xlim(1937, 2027); a.set_ylim(-3.9, 3.9); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Leonard Susskind: career and main contributions')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    M2 = np.linspace(0, 4.3, 100)
+    b.plot(M2, 0.9 * M2 + 0.5, color=BLUE, lw=2, label="J = alpha' M^2 + alpha_0, alpha' = 0.9 GeV^-2")
+    pts = [(0.775 ** 2, 1, 'rho'), (1.318 ** 2, 2, 'a2'), (1.689 ** 2, 3, 'rho3'), (2.01 ** 2, 4, 'a4')]
+    for m2, J, t in pts:
+        b.plot(m2, J, 'o', color=RED)
+        b.annotate(t, (m2, J), textcoords='offset points', xytext=(5, -10), fontsize=8)
+    b.set_xlabel('mass squared M^2 (GeV^2)'); b.set_ylabel('spin J')
+    b.set_title('Regge trajectory = rotating string'); b.legend(fontsize=8, loc='upper left')
+    b.set_xlim(0, 4.3); b.set_ylim(0, 4.8)
+    plt.tight_layout()
+    save('L1111-1-susskind')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
