@@ -1435,3 +1435,4 @@ import WikiPhysics.ThermodynamicWork
 import WikiPhysics.ExcitedStateBasics
 import WikiPhysics.PhysicalQuantityBasics
 import WikiPhysics.ColorCharge
+import WikiPhysics.PhaseVelocity
