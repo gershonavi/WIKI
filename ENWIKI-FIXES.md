@@ -5588,3 +5588,7 @@ Status: proposed, not yet edited.
 ## 1328. Divergence theorem
 - The history section says that Lagrange "discovered" the theorem in 1762, while the accompanying footnote says that he treated only a special case; the wording should say that he used a special case.
 - Status: proposed, not yet edited.
+
+## 1329. Entire function
+- No errors found.
+- Status: proposed, not yet edited.

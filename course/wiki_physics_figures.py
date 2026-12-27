@@ -61562,6 +61562,34 @@ def _h2002():
     plt.tight_layout()
     save('H2002-1-divergence-theorem')
 
+@fig('H2003-1-entire-function')
+def _h2003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-3.4, 3.4, 1000)
+    a.plot(x, np.sin(np.pi * x) / np.pi, color='k', lw=2.6, alpha=.75, label='sin(pi x)/pi')
+    for N, col in [(1, RED), (3, GREEN), (20, BLUE)]:
+        p = x.copy()
+        for n in range(1, N + 1): p = p * (1 - x ** 2 / n ** 2)
+        a.plot(x, p, color=col, lw=1.5, ls='--' if N < 20 else '-', label=f'{N} pair{"s" if N > 1 else ""} of zeros')
+    a.axhline(0, color='0.8', lw=.8); a.set_ylim(-1, 1); a.set_xlabel('x'); a.legend(fontsize=9, loc='lower right')
+    a.set_title('Built from its zeros: x prod(1 - x^2/n^2)')
+    b = ax[1]
+    r = np.logspace(.3, 2, 200)
+    b.loglog(r, r ** 2, color=RED, lw=2, label='exp(z^2): order 2')
+    b.loglog(r, r, color=BLUE, lw=2, label='exp(z): order 1')
+    b.loglog(r, np.log(np.cosh(np.sqrt(r))), color=GREEN, lw=2, label='cos(sqrt z): order 1/2')
+    b.loglog(r, np.log(1 + r ** 5), color='0.5', lw=1.5, ls='--', label='polynomial 1 + z^5: order 0')
+    b.set_xlabel('radius r'); b.set_ylabel('ln M(r)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Slope = order of growth'); b.set_ylim(.3, 1e5)
+    c = ax[2]
+    r = np.linspace(.6, 10.5, 1000)
+    c.step(r, 2 * np.floor(r), where='post', color=BLUE, lw=2, label='zeros of sin(pi z)/(pi z) in |z| <= r')
+    R = np.e * r
+    c.plot(r, np.pi * R - np.log(2 * np.pi * R), color=RED, lw=2, label='Jensen bound: ln M(e r)')
+    c.set_xlabel('radius r'); c.set_ylabel('count'); c.legend(fontsize=9, loc='upper left'); c.set_title('Many zeros force fast growth')
+    plt.tight_layout()
+    save('H2003-1-entire-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
