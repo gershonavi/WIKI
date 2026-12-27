@@ -1322,3 +1322,4 @@ import WikiPhysics.CriticalOpalescence
 import WikiPhysics.SupersymmetricQM
 import WikiPhysics.LymanAlphaForest
 import WikiPhysics.BeltramiFlow
+import WikiPhysics.PvsNPReductions
