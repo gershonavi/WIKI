@@ -57467,6 +57467,44 @@ def _l4405():
     plt.tight_layout()
     save('L4405-1-zeilinger')
 
+@fig('L4404-1-bipolar-transistor')
+def _l4404():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 1, 300)
+    for WL, col in [(0.01, BLUE), (0.5, GREEN), (2.0, RED)]:
+        prof = np.sinh(WL * (1 - x)) / np.sinh(WL)
+        a.plot(x, prof, color=col, label='W / L = %g' % WL)
+    a.set_xlabel('position in base, x / W  (emitter at 0, collector at 1)')
+    a.set_ylabel('excess electron density / n(0)')
+    a.set_title('Minority carriers in the base (npn)')
+    a.legend(fontsize=8)
+    b = ax[1]
+    VT, VA, beta = 0.02585, 50.0, 100
+    vce = np.linspace(0, 10, 500)
+    for IB in [2, 4, 6, 8, 10]:
+        ic = beta * IB * 1e-3 * (1 + vce / VA) * (1 - np.exp(-vce / 0.06))
+        b.plot(vce, ic, color=BLUE)
+        b.text(10.1, ic[-1], 'IB = %d uA' % IB, fontsize=7.5, va='center')
+    b.axvspan(0, 0.25, color='0.9')
+    b.text(0.3, 1.35, 'saturation', fontsize=8)
+    b.set_xlim(0, 11.8); b.set_ylim(0, 1.45)
+    b.set_xlabel('V_CE (V)'); b.set_ylabel('I_C (mA)')
+    b.set_title('Output characteristics, beta = 100, V_A = 50 V')
+    c = ax[2]
+    IS = 3.2e-16
+    vbe = np.linspace(0.5, 0.85, 300)
+    c.semilogy(vbe, IS * np.exp(vbe / VT) * 1e3, color=BLUE, label='I_C = I_S exp(V_BE / V_T)')
+    c.plot([0.744], [1.0], 'o', color=RED)
+    c.annotate('1 mA at 0.744 V', (0.744, 1.0), xytext=(0.56, 10), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    c.annotate('', xy=(0.744 + 0.0595, 10.0), xytext=(0.744, 1.0), arrowprops=dict(arrowstyle='->', color=GREEN))
+    c.text(0.775, 1.6, '+59.5 mV: x10', color=GREEN, fontsize=9)
+    c.set_xlabel('V_BE (V)'); c.set_ylabel('I_C (mA)')
+    c.set_title('Exponential transfer characteristic (300 K)')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L4404-1-bipolar-transistor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

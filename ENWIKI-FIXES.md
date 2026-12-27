@@ -5096,3 +5096,8 @@ Status: proposed, not yet edited.
 - Wolf Prize in Physics: the infobox gives 2010 and the awards table gives 2012; the prize (shared with Aspect and Clauser) was awarded in 2010.
 - Canary Islands teleportation: the body gives 144 km while a cited reference title says 143 km; the text could note the rounding.
 - Status: proposed, not yet edited.
+
+## 1225. Bipolar junction transistor
+- Current gain: the gain section says beta is "typically greater than 50" for small-signal transistors, while the operation section says "usually 100 or more"; the two statements should be reconciled.
+- Structure: the claim that the collector is about ten times more lightly doped than the base is cited to a reference that does not appear to support it (no page given).
+- Status: proposed, not yet edited.
