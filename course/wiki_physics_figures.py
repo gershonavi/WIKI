@@ -62084,6 +62084,29 @@ def _l1133():
     plt.tight_layout()
     save('L1133-1-capture')
 
+@fig('L1134-1-rashba')
+def _l1134():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k0, ER = 0.052, 0.1; A = ER / k0 ** 2; al = 2 * ER / k0
+    a = ax[0]; k = np.linspace(-0.16, 0.16, 801)
+    a.plot(k, 1e3 * (A * k ** 2 + al * k), color=RED, lw=2.2, label='spin along one sense'); a.plot(k, 1e3 * (A * k ** 2 - al * k), color=BLUE, lw=2.2, label='spin along the other')
+    a.plot(k, 1e3 * A * k ** 2, color='0.6', ls='--', lw=1.3, label='without the effect'); a.set_ylim(-140, 300); a.axhline(0, color='0.85', lw=0.8, zorder=0)
+    a.annotate('', (k0, -100), (0, -100), arrowprops=dict(arrowstyle='<->')); a.text(k0 / 2, -122, 'k0', ha='center', fontsize=10)
+    a.annotate('', (0.0, -100), (0.0, 0), arrowprops=dict(arrowstyle='<->')); a.text(-0.004, -55, 'E_R', ha='right', fontsize=10)
+    a.set_xlabel('momentum (1/angstrom)'); a.set_ylabel('energy (meV)'); a.set_title('Two shifted bands (numbers of BiTeI)'); a.legend(fontsize=8, loc='upper center')
+    b = ax[1]; E = 0.12; kp = -k0 + np.sqrt((E + ER) / A); km = k0 + np.sqrt((E + ER) / A); t = np.linspace(0, 2 * np.pi, 200)
+    for r, c, s in [(kp, RED, 1), (km, BLUE, -1)]:
+        b.plot(r * np.cos(t), r * np.sin(t), color=c, lw=2)
+        n = 12 if s > 0 else 18; p = np.arange(n) * 2 * np.pi / n
+        b.quiver(r * np.cos(p), r * np.sin(p), s * np.sin(p), -s * np.cos(p), color=c, scale=16, width=0.007, zorder=3, pivot='mid')
+    b.set_aspect('equal'); b.set_xlim(-0.16, 0.16); b.set_ylim(-0.16, 0.16); b.set_xlabel('kx (1/angstrom)'); b.set_ylabel('ky (1/angstrom)'); b.set_title('Fermi circles and spin direction')
+    c = ax[2]; B = 0.03
+    s = np.sqrt((al * k) ** 2 + B ** 2); c.plot(k, 1e3 * (A * k ** 2 + s), color=RED, lw=2.2); c.plot(k, 1e3 * (A * k ** 2 - s), color=BLUE, lw=2.2)
+    c.axhspan(-30, 30, color=GREEN, alpha=0.2); c.text(0.0, 0, 'gap 2B: one pair of states', ha='center', va='center', fontsize=9)
+    c.set_ylim(-140, 300); c.set_xlabel('momentum (1/angstrom)'); c.set_ylabel('energy (meV)'); c.set_title('One dimension, with a magnetic field (B = 30 meV)')
+    plt.tight_layout()
+    save('L1134-1-rashba')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

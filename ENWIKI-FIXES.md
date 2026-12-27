@@ -5661,3 +5661,7 @@ Status: proposed, not yet edited.
 ## 1344. Neutron capture
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1345. Rashba effect
+- No errors found.
+- Status: proposed, not yet edited.
