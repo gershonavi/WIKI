@@ -8,6 +8,10 @@ on:
     paths: ['lean/**']
   workflow_dispatch:
 
+concurrency:   # on main only the newest waiting run is kept: every module was already built on check/run before it got here
+  group: lean-${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest

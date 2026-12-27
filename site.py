@@ -42,7 +42,32 @@ def fix_math(md):
     return md
 
 
+_own = {}
+
+
+def own_articles():
+    """{title: page} of our articles, also under their link aliases"""
+    if not _own:
+        for f in os.listdir(os.path.join(ROOT, 'pages')):
+            if f.endswith('.md'):
+                _own[f[:-3]] = f[:-3]
+        path = os.path.join(ROOT, 'LINK-ALIASES.tsv')
+        for l in open(path, encoding='utf-8') if os.path.exists(path) else ():
+            p = l.rstrip('\n').split('\t')
+            if len(p) == 2 and p[1] in _own:
+                _own.setdefault(p[0], p[1])
+    return _own
+
+
 def fix_links(md, src):
+    up = '../' * src.count('/')
+
+    def ours(m):
+        """a link to Hebrew Wikipedia whose article we have ourselves -> our article"""
+        t = own_articles().get(urllib.parse.unquote(m.group(1)).replace('_', ' '))
+        return f']({up}pages/{urllib.parse.quote(t)}.md)' if t else m.group(0)
+    md = re.sub(r'\]\(https://he\.wikipedia\.org/wiki/([^)\s#]+)\)(?: ↗)?', ours, md)
+
     def rel(m):
         target = m.group(2)
         if re.match(r'[a-z]+:', target) or target.startswith('#'):
