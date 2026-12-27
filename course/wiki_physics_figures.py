@@ -61835,6 +61835,27 @@ def _h3002():
     plt.tight_layout()
     save('H3002-1-condensed-matter')
 
+@fig('H1003-1-magnetization')
+def _h1003():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; r = np.linspace(-6, 6, 400)
+    a.plot(r, np.tanh(0.6717 * r), color=BLUE, lw=2.5, label='two-level spins'); a.plot(r, 0.6717 * r, color='k', ls='--', lw=1.3, label="Curie's law")
+    a.plot(1, np.tanh(0.6717), 'o', color=RED); a.annotate('1 T at 1 K: 58.6 %', (1, np.tanh(.6717)), (1.5, 0.25), color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    a.set_ylim(-1.2, 1.2); a.axhline(0, color=GREY, lw=.8); a.axvline(0, color=GREY, lw=.8)
+    a.set_xlabel('field / temperature (T/K)'); a.set_ylabel('magnetization / saturation'); a.legend(loc='upper left', fontsize=9); a.set_title('Paramagnet')
+    b = ax[1]; m = np.linspace(1e-4, 0.99999, 2000); t = m / np.arctanh(m)
+    b.plot(t, m, color=BLUE, lw=2.5); b.plot([1, 1.4], [0, 0], color=BLUE, lw=2.5); b.plot(0.5, 0.9575, 'o', color=RED); b.annotate('0.9575', (0.5, 0.9575), (0.42, 0.82), color=RED)
+    b.axvline(1, color=GREY, ls=':'); b.text(1.03, 0.6, 'no spontaneous\nmagnetization', fontsize=10); b.text(0.2, 0.4, 'ordered', fontsize=11)
+    b.set_ylim(0, 1.08); b.set_xlim(0, 1.4); b.set_xlabel('temperature / Curie temperature'); b.set_ylabel('magnetization / saturation'); b.set_title('Ferromagnet (mean field)')
+    c_ = ax[2]; z = np.linspace(-3, 3, 800); L, R = 1, .5
+    u = z + .5; B = 0.6 * (u / np.sqrt(u ** 2 + R ** 2) - (u - L) / np.sqrt((u - L) ** 2 + R ** 2))
+    M = np.where(np.abs(z) < .5, 1.2, 0)
+    c_.plot(z, B, color=BLUE, lw=2.5, label='B'); c_.plot(z, B - M, color=RED, lw=2, label='mu0 H'); c_.plot(z, M, color=GREEN, lw=1.6, ls='--', label='mu0 M')
+    c_.axvspan(-.5, .5, color=GREY, alpha=.2); c_.axhline(0, color='k', lw=.7); c_.plot([.5, 1.5], [.5367, .0454], 'o', color='k'); c_.text(.6, .54, '0.537 T'); c_.text(1.5, .1, '0.045 T')
+    c_.set_xlabel('position on the axis (cm)'); c_.set_ylabel('tesla'); c_.legend(fontsize=9); c_.set_title('Cylindrical permanent magnet')
+    plt.tight_layout()
+    save('H1003-1-magnetization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
