@@ -57672,6 +57672,53 @@ def _l4406():
     plt.tight_layout()
     save('L4406-1-adiabatic-invariant')
 
+@fig('L3407-1-stellarator')
+def _l3407():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    R0, r = 3.0, 1.0
+    th = np.linspace(0, 2 * np.pi, 200)
+    a.plot(R0 + r * np.cos(th), r * np.sin(th), 'k', lw=1.5)
+    a.axvline(0, color='0.5', lw=1, ls='-.'); a.text(0.05, 1.45, 'torus axis', fontsize=8, color='0.4')
+    for R in np.linspace(2.15, 3.85, 6):
+        a.text(R, -1.35, '.', ha='center', fontsize=14)
+    a.text(R0, -1.7, 'B into page, B ~ 1/R (stronger inside)', ha='center', fontsize=8)
+    a.annotate('', xy=(R0 - 0.3, 0.75), xytext=(R0 - 0.3, 0.15), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    a.text(R0 - 0.25, 0.45, 'ions', color=RED, fontsize=9)
+    a.annotate('', xy=(R0 + 0.3, -0.75), xytext=(R0 + 0.3, -0.15), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2))
+    a.text(R0 + 0.35, -0.45, 'electrons', color=BLUE, fontsize=9)
+    a.text(R0 - 0.1, 0.85, '+ + +', color=RED, fontsize=10); a.text(R0 - 0.1, -0.95, '- - -', color=BLUE, fontsize=10)
+    a.annotate('', xy=(R0, -0.55), xytext=(R0, 0.55), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=1.5))
+    a.text(R0 - 0.55, -0.1, 'E', color=GREEN, fontsize=10)
+    a.annotate('', xy=(R0 + 1.6, 0), xytext=(R0 + 0.9, 0), arrowprops=dict(arrowstyle='-|>', color='k', lw=2))
+    a.text(R0 + 1.0, 0.15, 'E x B: whole\nplasma moves out', fontsize=8)
+    a.set_xlim(-0.2, 5.2); a.set_ylim(-1.9, 1.7); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Simple torus: drifts separate charge')
+    b = ax[1]
+    for k, (iota, col, n, lab) in enumerate([(0.375, RED, 8, 'iota = 3/8: closes after 8 transits'),
+                                             ((np.sqrt(5) - 1) / 2 * 0.6, BLUE, 300, 'irrational iota: fills a surface')]):
+        rr = 0.5 + 0.35 * k
+        ang = 2 * np.pi * iota * np.arange(n)
+        b.plot(rr * np.cos(ang), rr * np.sin(ang), 'o', color=col, ms=5 if k == 0 else 2, label=lab)
+        if k == 0:
+            for i in range(3):
+                b.annotate('%d' % i, (rr * np.cos(ang[i]) * 1.25, rr * np.sin(ang[i]) * 1.25), color=col, fontsize=8,
+                           ha='center', va='center')
+    b.set_aspect('equal'); b.set_xlim(-1.3, 1.3); b.set_ylim(-1.3, 1.5)
+    b.set_xlabel('poloidal cross-section, x'); b.set_ylabel('y')
+    b.set_title('Rotational transform: field-line puncture points')
+    b.legend(fontsize=8, loc='upper center')
+    c = ax[2]
+    mod = np.linspace(0, 0.3, 200)
+    c.plot(100 * mod, 100 * np.sqrt(1 - (1 - mod) / (1 + mod)), color=GREEN, lw=2)
+    c.plot(5, 30.9, 'o', color=RED)
+    c.text(6, 27, '+/-5 %: 30.9 % trapped', color=RED, fontsize=9)
+    c.set_xlabel('modulation of |B| along a field line (+/- %)')
+    c.set_ylabel('trapped fraction (%)')
+    c.set_title('Magnetic-mirror trapping: sqrt(1 - Bmin/Bmax)')
+    plt.tight_layout()
+    save('L3407-1-stellarator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

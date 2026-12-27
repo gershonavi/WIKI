@@ -5115,3 +5115,8 @@ Status: proposed, not yet edited.
 ## 1228. Adiabatic invariant
 - The text describes the "Rayleigh-Lorentz pendulum" in a link but does not explain the attribution to Rayleigh, and the Solvay conference at which Lorentz raised it is not dated (1911).
 - Status: proposed, not yet edited.
+
+## 1229. Stellarator
+- Fermi's estimate of the self-sustaining D-T temperature is given as "about 50 million" degrees Celsius in one place and 50000000 K in another; the units should be made consistent.
+- A reference cited for Spitzer's work on Bohm diffusion gives the impossible page range "659–651".
+- Status: proposed, not yet edited.
