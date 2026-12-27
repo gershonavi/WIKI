@@ -1273,3 +1273,4 @@ import WikiPhysics.KelvinHelmholtzInstability
 import WikiPhysics.EinsteinHilbertAction
 import WikiPhysics.NumericalRelativity
 import WikiPhysics.ElectromagneticWaveEquation
+import WikiPhysics.HundsRules
