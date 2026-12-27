@@ -1499,3 +1499,4 @@ import WikiPhysics.OldQuantumTheory
 import WikiPhysics.FriedmannEquations
 import WikiPhysics.HighPressurePhysics
 import WikiPhysics.SemiconductorFabrication
+import WikiPhysics.KillingVector
