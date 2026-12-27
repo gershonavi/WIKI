@@ -60068,6 +60068,39 @@ def _l1121():
     plt.tight_layout()
     save('L1121-1-seesaw')
 
+@fig('L1123-1-critical')
+def _l1123():
+    f_ = plt.figure(figsize=(16, 5))
+    gs = f_.add_gridspec(2, 5, width_ratios=[1.6, 1.6, 0.8, 0.8, 0.02], wspace=0.4, hspace=0.3)
+    a = f_.add_subplot(gs[:, 0])
+    t = np.linspace(0.01, 0.99999, 900); Tc = 2 / np.log(1 + np.sqrt(2))
+    M2 = (1 - np.sinh(2 / (t * Tc)) ** -4.0) ** 0.125
+    m = np.ones_like(t)
+    for _ in range(4000): m = np.tanh(m / t)
+    a.plot(t, M2, color=BLUE, lw=2.2, label='2D Ising, exact (beta = 1/8)'); a.plot(t, m, color=RED, lw=2.2, ls='--', label='mean field (beta = 1/2)')
+    a.plot([1, 1.3], [0, 0], color='k', lw=2); a.set_ylim(-0.02, 1.08)
+    a.set_xlabel('T / Tc'); a.set_ylabel('magnetisation'); a.set_title('Order parameter'); a.legend(fontsize=8, loc='lower left')
+    b = f_.add_subplot(gs[:, 1])
+    e_ = np.logspace(-4, -0.7, 200)
+    T = Tc * (1 + e_); K = 1 / T
+    xi2 = 1 / (-np.log(np.tanh(K)) - 2 * K)
+    b.loglog(e_, xi2, color=BLUE, lw=2.2, label='2D Ising, exact (nu = 1)')
+    b.loglog(e_, 0.5 * e_ ** -0.63, color=GREEN, lw=2.2, label='3D Ising (nu = 0.630)')
+    b.loglog(e_, e_ ** -0.5, color=RED, lw=2.2, ls='--', label='mean field (nu = 1/2)')
+    b.set_xlabel('(T - Tc) / Tc'); b.set_ylabel('correlation length (lattice units)'); b.set_title('Diverging correlation length'); b.legend(fontsize=8)
+    rng = np.random.default_rng(3); L = 128
+    ii, jj = np.indices((L, L)); masks = [(ii + jj) % 2 == 0, (ii + jj) % 2 == 1]
+    for q, (r, lab) in enumerate(((0.9, 'T = 0.90 Tc'), (1.0, 'T = Tc'), (1.1, 'T = 1.10 Tc'), (1.6, 'T = 1.60 Tc'))):
+        s = np.ones((L, L), int) if r < 1 else rng.choice([-1, 1], (L, L)); bt = 1 / (r * Tc)
+        for _ in range(2500 if r == 1.0 else 600):
+            for mk in masks:
+                h_ = np.roll(s, 1, 0) + np.roll(s, -1, 0) + np.roll(s, 1, 1) + np.roll(s, -1, 1)
+                p = 1 / (1 + np.exp(-2 * bt * h_)); new = np.where(rng.random((L, L)) < p, 1, -1)
+                s = np.where(mk, new, s)
+        c_ = f_.add_subplot(gs[q // 2, 2 + q % 2]); c_.imshow(s, cmap='Blues', vmin=-1.3, vmax=1, interpolation='nearest')
+        c_.set_xticks([]); c_.set_yticks([]); c_.set_title(lab, fontsize=10)
+    save('L1123-1-critical')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

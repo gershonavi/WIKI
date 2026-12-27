@@ -5382,3 +5382,7 @@ Status: proposed, not yet edited.
 ## 1282. Seesaw mechanism
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1283. Critical phenomena
+- No errors found.
+- Status: proposed, not yet edited.
