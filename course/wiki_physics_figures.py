@@ -62420,6 +62420,32 @@ def _l4423():
     plt.tight_layout()
     save('L4423-1-tsirelson-bound')
 
+@fig('L1136-1-pwr')
+def _l1136():
+    from matplotlib.patches import FancyBboxPatch
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.45, 1, 1]})
+    a = ax[0]; a.set_xlim(0, 13); a.set_ylim(0, 9); a.axis('off'); a.set_title('Two separate loops')
+    def box(x, y, w, h, t, c): a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.05,rounding_size=0.25', fc=c, ec='k', lw=1.2, alpha=0.9)); a.text(x + w / 2, y + h / 2, t, ha='center', va='center', fontsize=9)
+    def path(p, c): 
+        for (x0, y0), (x1, y1) in zip(p[:-1], p[1:]): a.plot([x0, x1], [y0, y1], color=c, lw=3, solid_capstyle='round', zorder=0)
+        a.annotate('', p[-1], p[-2], arrowprops=dict(arrowstyle='-|>', color=c, lw=3))
+    box(0.5, 2.5, 1.8, 3.2, 'core', '#fde0a8'); box(3.0, 6.9, 1.5, 1.6, 'pressur-\nizer\n345 C', '#e6e6e6'); box(5.2, 2.0, 1.8, 4.2, 'steam\ngenerator', '#e6e6e6'); box(9.3, 5.9, 1.9, 1.3, 'turbine', '#d7ead7'); box(9.3, 1.3, 1.9, 1.2, 'condenser', '#d5e4f7')
+    path([(2.35, 5.2), (5.15, 5.2)], RED); path([(5.15, 2.9), (2.35, 2.9)], BLUE); a.plot([3.75, 3.75], [5.2, 6.85], color=RED, lw=2, zorder=0)
+    path([(6.1, 6.25), (6.1, 6.55), (9.25, 6.55)], '0.5'); path([(10.25, 5.85), (10.25, 2.55)], '0.5'); path([(9.25, 1.9), (8.0, 1.9), (8.0, 3.0), (7.05, 3.0)], BLUE)
+    a.text(3.75, 4.75, '315 C', color=RED, ha='center', fontsize=10); a.text(3.75, 3.1, '275 C', color=BLUE, ha='center', fontsize=10); a.text(3.75, 3.95, 'primary loop\n155 bar, liquid', ha='center', va='center', fontsize=9)
+    a.text(7.7, 6.8, 'steam 275 C, 62 bar', ha='center', fontsize=9); a.text(8.6, 4.2, 'secondary loop', ha='center', fontsize=9); a.text(3.75, 2.3, 'pump', ha='center', fontsize=9)
+    b = ax[1]; R = np.linspace(0.6, 10, 400); bb = 0.86
+    for ppm, c in [(0, BLUE), (1000, GREEN), (2500, RED)]:
+        aa = (0.664 + 767 * ppm * 1e-6 * 18 / 10.8) / 23.05; k = np.exp(-bb / R) / (1 + aa * R); b.plot(R, k, color=c, lw=2.2, label='%d ppm boron' % ppm); i = k.argmax(); b.plot(R[i], k[i], 'o', color=c)
+    b.axvline(2, color='k', ls='--', lw=1.2); b.text(2.1, 0.86, 'operating point', fontsize=9); b.annotate('', (0.75, 0.82), (1.95, 0.82), arrowprops=dict(arrowstyle='->', lw=1.5)); b.text(2.1, 0.81, 'water lost: p f falls', fontsize=9)
+    b.set_ylim(0.2, 0.9); b.set_xlabel('water molecules per uranium atom'); b.set_ylabel('p f (relative multiplication)'); b.set_title('Under-moderated by design\n(two-factor model)'); b.legend(fontsize=8, loc='lower right')
+    c = ax[2]; T = np.linspace(180, 373.9, 300); TK = T + 273.15; P = 220.64 * np.exp(-4745 * (1 / TK - 1 / 647.1)); c.plot(T, P, color='k', lw=2.2, label='boiling curve (two-point estimate)')
+    c.fill_between(T, P, 240, color=BLUE, alpha=0.12); c.text(205, 100, 'liquid', color=BLUE, fontsize=12); c.text(335, 40, 'steam', color='0.4', fontsize=12)
+    c.plot([275, 315], [155, 155], color=RED, lw=5, solid_capstyle='butt', label='water in the core'); c.plot(345, 155, 's', color=GREEN, ms=9, label='pressurizer'); c.plot(275, 61, '^', color='0.4', ms=9, label='secondary steam'); c.plot(373.9, 220.6, 'ko')
+    c.text(369, 226, 'critical point', ha='right', fontsize=9); c.set_ylim(0, 240); c.set_xlabel('temperature (C)'); c.set_ylabel('pressure (bar)'); c.set_title('Hot, but not boiling'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1136-1-pwr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
