@@ -63904,6 +63904,27 @@ def _h2021():
     plt.tight_layout()
     save('H2021-1-excited-state')
 
+@fig('H2022-1-physical-quantity')
+def _h2022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    u = [(1e-3, 'millimetre', 2000), (1e-2, 'centimetre', 200), (.3048, 'foot', 6.5617), (1, 'metre', 2)]
+    x = np.logspace(-3.4, .4, 50); a.loglog(x, 2 / x, color='0.6', lw=1.4)
+    for s, nme, v in u: a.plot(s, v, 'o', color=BLUE, ms=9); a.text(s * 1.25, v * 1.15, f'{v:g} {nme}{"s" if nme != "foot" else " (feet)"}', fontsize=10)
+    a.set_xlim(3e-4, 30); a.set_xlabel('size of the unit (m)'); a.set_ylabel('numerical value'); a.set_title('One door, four numbers: value x unit is constant')
+    b = ax[1]
+    for t, l, s in [(1e-23, 1.7e-15, 'proton'), (1.5e-16, 1e-10, 'atom'), (1e-3, 1.2e-2, 'bee wing beat'), (.8, 1.7, 'human heartbeat'), (8.64e4, 1.27e7, 'Earth, one day'), (3.16e7, 3e11, "Earth's orbit, one year"), (7e15, 1e21, 'Milky Way rotation')]:
+        b.loglog(t, l, 'o', color=GREEN, ms=7); b.text(t * 6, l * .8, s, fontsize=9.5, va='center')
+    t = np.logspace(-25, 18, 10); b.loglog(t, 3e8 * t, color=RED, lw=1.2, ls='--'); b.text(1e-17, 3e-5, 'speed of light', color=RED, fontsize=9.5, rotation=43)
+    b.set_xlim(1e-25, 1e25); b.set_ylim(1e-17, 1e25); b.set_xlabel('time (s)'); b.set_ylabel('length (m)'); b.set_title('Quantities span dozens of orders')
+    c = ax[2]
+    t = np.array([.24, .52, 1.08, 1.93, 3.26, 4.61, 15, 25, 62]) * 1e-3; R = np.array([19.9, 28.2, 38.9, 48.7, 59, 67.3, 106.5, 130, 185.])
+    c.loglog(t * 1e3, R, 'o', color=RED, ms=7, label='fireball radius (data analysed by Taylor)')
+    x = np.logspace(-1, 2, 50); c.loglog(x, (8.5e13 / 1.2) ** .2 * (x * 1e-3) ** .4, color=BLUE, lw=2, label='R = (E/rho)^(1/5) t^(2/5), E = 20 kt')
+    c.set_xlabel('time (ms)'); c.set_ylabel('radius (m)'); c.legend(fontsize=9); c.set_title('Dimensional analysis measures a bomb')
+    plt.tight_layout()
+    save('H2022-1-physical-quantity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
