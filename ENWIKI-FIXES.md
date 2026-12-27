@@ -5279,3 +5279,9 @@ Status: proposed, not yet edited.
 - The autocorrelation paragraph gives the time scale as "below 1ps (sec)", a garbled unit.
 - The paragraph on the forward/backward ratio for Gaussian-beam excitation appears twice verbatim.
 - Status: proposed, not yet edited.
+
+## 1261. Sonoluminescence
+- The article gives the peak power of a flash as about 1–10 megawatts (with a horsepower conversion); a flash of order 10^5–10^6 photons of a few eV lasting about 100 ps carries of order milliwatts, so the unit appears to be wrong (mW rather than MW).
+- The title of Frenzel and Schultes' 1934 paper, "Luminescenz im ultraschallbeschickten Wasser", is rendered as referring to "ultra-hot water"; it means water treated with ultrasound.
+- The temperatures quoted in different sections (about 10,000 K, 12,000 K, 20,000 K and over 100,000 K) are not reconciled, and the 100,000 K claim is attributed to a paper on time-resolved spectra in sulfuric acid.
+- Status: proposed, not yet edited.

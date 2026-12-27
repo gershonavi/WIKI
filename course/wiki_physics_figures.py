@@ -59239,6 +59239,59 @@ def _l2304():
     plt.tight_layout()
     save('L2304-1-radiation-shielding')
 
+@fig('L1114-1-sonoluminescence')
+def _l1114():
+    from scipy.integrate import solve_ivp, quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rho = 998.0; sig = 0.0725; mu = 1.0e-3; p0 = 101325.0
+    R0 = 4.5e-6; Pa = 1.35 * p0; f = 26.5e3; w = 2 * np.pi * f
+    h = R0 / 8.86; gam = 5 / 3.
+    pg0 = p0 + 2 * sig / R0
+    cl = 1481.0
+    def rhs(t, y):
+        # Keller-Miksis (compressible liquid, includes acoustic radiation damping)
+        R, V = y
+        pB = pg0 * ((R0 ** 3 - h ** 3) / (R ** 3 - h ** 3)) ** gam
+        dpB = -3 * gam * pB * R ** 2 * V / (R ** 3 - h ** 3)
+        pl = pB - 2 * sig / R - 4 * mu * V / R
+        dpl = dpB + 2 * sig * V / R ** 2
+        pinf = p0 - Pa * np.sin(w * t)
+        dpinf = -Pa * w * np.cos(w * t)
+        rhsv = (1 + V / cl) * (pl - pinf) / rho + R / (rho * cl) * (dpl - dpinf) - 1.5 * (1 - V / (3 * cl)) * V * V
+        acc = rhsv / ((1 - V / cl) * R + 4 * mu / (rho * cl))
+        return [V, acc]
+    sol = solve_ivp(rhs, [0, 1.0 / f], [R0, 0.0], method='LSODA', rtol=1e-9, atol=1e-14, max_step=2e-8)
+    a = ax[0]
+    a.plot(sol.t * 1e6, sol.y[0] * 1e6, color=BLUE, lw=1.8, label='bubble radius R(t)')
+    a2 = a.twinx()
+    tt = np.linspace(0, 1 / f, 400)
+    a2.plot(tt * 1e6, (p0 - Pa * np.sin(w * tt)) / p0, color=RED, lw=1, ls='--')
+    a2.set_ylabel('far-field pressure (atm)', color=RED)
+    a.set_xlabel('time (microseconds)'); a.set_ylabel('radius (micrometres)', color=BLUE)
+    a.set_title('Single argon bubble (Keller-Miksis form of RP), 26.5 kHz'); a.legend(fontsize=8, loc='upper left')
+    b = ax[1]
+    x = np.linspace(1, 1e-3, 600)
+    I = np.array([quad(lambda s: s ** 1.5 / np.sqrt(1 - s ** 3), xi, 1, limit=200)[0] for xi in x])
+    t = np.sqrt(1.5) * I  # in units of R0 sqrt(rho/dp)
+    b.plot(t, x, color=BLUE, lw=2, label='R / R0')
+    b.plot(t, np.sqrt(2 / 3. * (1 / x ** 3 - 1)) / 10, color=GREEN, lw=1.5, ls='--', label='wall speed / 10 (units sqrt(dp/rho))')
+    b.axvline(0.915, color=RED, ls=':', lw=1); b.text(0.6, 0.9, 't_c = 0.915 R0 sqrt(rho/dp)', fontsize=8, color=RED)
+    b.set_ylim(0, 1.05); b.set_xlim(0, 0.95)
+    b.set_xlabel('time / (R0 sqrt(rho/dp))'); b.set_ylabel('dimensionless')
+    b.set_title('Rayleigh collapse of an empty cavity'); b.legend(fontsize=8, loc='lower left')
+    c = ax[2]
+    lam = np.linspace(100e-9, 1000e-9, 500)
+    hh = 6.62607015e-34; cc = 299792458.0; kk = 1.380649e-23
+    for T, col in [(5000, RED), (10000, GREEN), (20000, BLUE)]:
+        Bl = 2 * hh * cc ** 2 / lam ** 5 / (np.exp(hh * cc / (lam * kk * T)) - 1)
+        c.plot(lam * 1e9, Bl / Bl.max(), color=col, lw=2, label=f'T = {T} K, peak {2.898e-3 / T * 1e9:.0f} nm')
+    c.axvspan(380, 750, color='gold', alpha=0.15); c.text(450, 0.05, 'visible', fontsize=9)
+    c.axvspan(100, 200, color='gray', alpha=0.15); c.text(105, 0.9, 'absorbed\nby water', fontsize=8)
+    c.set_xlabel('wavelength (nm)'); c.set_ylabel('blackbody spectral radiance (normalised)')
+    c.set_title('Why the spectrum rises into the UV'); c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L1114-1-sonoluminescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
