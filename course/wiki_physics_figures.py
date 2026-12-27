@@ -62375,6 +62375,51 @@ def _l5426():
     plt.tight_layout()
     save('L5426-1-charge-conservation')
 
+@fig('L4423-1-tsirelson-bound')
+def _l4423():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, 90, 400)
+    r = np.radians(th)
+    S = 3 * np.cos(r) - np.cos(3 * r)
+    a.plot(th, S, color=BLUE, lw=2, label='S = 3 cos(x) - cos(3x)')
+    a.axhline(2, color=GREEN, ls='--', label='local bound 2')
+    a.axhline(2 * np.sqrt(2), color=RED, ls='--', label='Tsirelson bound 2.828')
+    a.axhline(4, color='gray', ls=':', label='algebraic bound 4')
+    a.plot([45], [2 * np.sqrt(2)], 'o', color=RED)
+    a.set_xlabel('angle x between neighbouring directions (degrees)')
+    a.set_ylabel('CHSH value S')
+    a.set_ylim(-0.2, 4.3)
+    a.set_title('The quantum value touches the bound at 45 degrees')
+    a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+    b.fill([4, 0, -4, 0], [0, 4, 0, -4], color='#dddddd', label='no-signalling')
+    t = np.linspace(0, 2 * np.pi, 400)
+    q = 2 * np.sqrt(2)
+    b.fill(q * np.cos(t), q * np.sin(t), color=BLUE, alpha=0.45, label='quantum (radius 2.828)')
+    b.fill([2, -2, -2, 2], [2, 2, -2, -2], color=GREEN, alpha=0.6, label='local (square)')
+    b.plot([4], [0], 'k^'); b.text(3.05, 0.25, 'PR box', fontsize=8)
+    b.plot([q], [0], 'o', color=RED)
+    b.set_aspect('equal'); b.set_xlim(-4.6, 4.6); b.set_ylim(-4.6, 5.6)
+    b.set_xlabel("S"); b.set_ylabel("S' (roles of the settings exchanged)")
+    b.set_title('Three nested sets of correlations')
+    b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    names = ['Aspect et al.\n1982', 'Hensen et al.\n2015', 'Poh et al.\n2015']
+    v = [2.697, 2.42, 2.82759]; e = [0.015, 0.20, 0.00051]
+    c.errorbar(range(3), v, yerr=e, fmt='o', color=BLUE, capsize=5)
+    for i in range(3):
+        c.text(i + 0.07, v[i] - 0.07, str(v[i]), fontsize=9)
+    c.axhline(2, color=GREEN, ls='--'); c.axhline(q, color=RED, ls='--')
+    c.text(-0.4, 2.02, 'local bound', fontsize=8, color=GREEN)
+    c.text(-0.4, q + 0.02, 'Tsirelson bound', fontsize=8, color=RED)
+    c.set_xticks(range(3)); c.set_xticklabels(names)
+    c.set_xlim(-0.5, 2.6); c.set_ylim(1.9, 3.0)
+    c.set_ylabel('measured S')
+    c.set_title('Experiments: above 2, never above 2.828')
+    plt.tight_layout()
+    save('L4423-1-tsirelson-bound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

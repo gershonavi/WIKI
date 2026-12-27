@@ -5705,3 +5705,7 @@ Status: proposed, not yet edited.
 ## 1355. Charge conservation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1356. Tsirelson's bound
+- No errors found.
+- Status: proposed, not yet edited.
