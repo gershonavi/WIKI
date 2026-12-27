@@ -59012,6 +59012,69 @@ def _l3413():
     plt.tight_layout()
     save('L3413-1-rare-earth-elements')
 
+@fig('L4414-1-optical-tweezers')
+def _l4414():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c = 2.99792458e8
+    kT = 1.380649e-23 * 298
+    n = 1.33
+    m = 1.57 / 1.33
+    K = (m * m - 1) / (m * m + 2)
+    P = 0.1
+    w0 = 0.5e-6
+    r = 50e-9
+    I0 = 2 * P / (np.pi * w0 ** 2)
+    a = ax[0]
+    rho = np.linspace(-1.2e-6, 1.2e-6, 600)
+    dI = -I0 * 4 * rho / w0 ** 2 * np.exp(-2 * rho ** 2 / w0 ** 2)
+    F = 2 * np.pi * n * r ** 3 * K * dI / c
+    U0 = 2 * np.pi * n * r ** 3 * K * I0 / c
+    kap = 4 * U0 / w0 ** 2
+    a.plot(rho * 1e9, F * 1e12, color=BLUE, label='gradient force (Gaussian beam)')
+    a.plot(rho * 1e9, -kap * rho * 1e12, color=RED, ls='--', label='Hooke law, k = 1.6e-3 pN/nm')
+    a.axhline(0, color='gray', lw=0.6)
+    a.set_ylim(-0.4, 0.4)
+    a.set_xlabel('bead displacement from beam axis (nm)')
+    a.set_ylabel('restoring force (pN)')
+    a.set_title('Rayleigh bead, r = 50 nm, P = 100 mW')
+    a.legend(fontsize=8, loc='upper right')
+    b = ax[1]
+    eta = 0.89e-3
+    R = 0.5e-6
+    gam = 6 * np.pi * eta * R
+    kap2 = 5e-5
+    fc = kap2 / (2 * np.pi * gam)
+    f = np.logspace(0, 5, 400)
+    S = kT / (np.pi ** 2 * gam * (fc ** 2 + f ** 2))
+    b.loglog(f, S * 1e18, color=BLUE, label='Lorentzian spectrum')
+    b.loglog(f, kT / (np.pi ** 2 * gam * f ** 2) * 1e18, color=GREEN, ls=':', label='free diffusion, 1/f^2')
+    b.axvline(fc, color=RED, ls='--', lw=1)
+    b.text(fc * 1.15, 3e-3, 'corner frequency\n949 Hz', color=RED, fontsize=9)
+    b.set_ylim(1e-5, 1)
+    b.set_xlabel('frequency (Hz)')
+    b.set_ylabel('position PSD (nm^2 / Hz)')
+    b.set_title('Calibration: bead r = 0.5 um, k = 0.05 pN/nm')
+    b.legend(fontsize=8, loc='lower left')
+    d = ax[2]
+    rr = np.logspace(np.log10(5e-9), np.log10(150e-9), 200)
+    depth = 2 * np.pi * n * rr ** 3 * K * I0 / c / kT
+    d.loglog(rr * 1e9, depth, color=BLUE, label='trap depth U0 / kT (grows as r^3)')
+    kk = 2 * np.pi * n / 1.064e-6
+    sig = 8 * np.pi / 3 * kk ** 4 * rr ** 6 * K ** 2
+    Fs = n * sig * I0 / c
+    Fg = 2 * np.pi * n * rr ** 3 * K * (2 * np.exp(-0.5) * I0 / w0) / c
+    d.loglog(rr * 1e9, Fg / Fs, color=GREEN, label='max gradient / scattering force')
+    d.axhline(10, color=RED, ls='--', lw=1, label='rule of thumb: depth > 10 kT')
+    d.axhline(1, color='gray', lw=0.8)
+    d.plot([50], [25.0], 'o', color=RED)
+    d.annotate('r = 50 nm: 25 kT', (50, 25), xytext=(9, 300), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    d.set_xlabel('bead radius (nm)')
+    d.set_ylabel('dimensionless')
+    d.set_title('Rayleigh regime, polystyrene in water, 1064 nm')
+    d.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L4414-1-optical-tweezers')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
