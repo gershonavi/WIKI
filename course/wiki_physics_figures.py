@@ -56584,6 +56584,44 @@ def _l5303():
     plt.tight_layout()
     save('L5303-1-architectural-acoustics')
 
+@fig('L2205-1-kinematic-viscosity')
+def _l2205():
+    from math import erfc
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Stokes' first problem in water
+    a = ax[0]
+    nu = 1.0e-6
+    y = np.linspace(0, 8e-3, 400)
+    for t, col in [(0.1, GREEN), (1.0, BLUE), (10.0, RED)]:
+        u = np.array([erfc(v / (2 * np.sqrt(nu * t))) for v in y])
+        a.plot(u, y * 1e3, color=col, lw=2, label='t = %g s' % t)
+    a.set_xlabel('u / U'); a.set_ylabel('distance from plate y (mm)')
+    a.set_title('Plate started impulsively in water: u = U erfc(y / 2 sqrt(nu t))')
+    a.legend(fontsize=8)
+    # panel 2: temperature dependence
+    a = ax[1]
+    T = np.linspace(275, 370, 200)
+    mu_w = 2.414e-5 * 10 ** (247.8 / (T - 140.0))
+    rho_w = 1000.0 * (1 - (T - 277.13) ** 2 / 2.0e5)
+    a.semilogy(T - 273.15, mu_w / rho_w * 1e6, color=BLUE, lw=2, label='water (liquid)')
+    Ta = np.linspace(200, 400, 200)
+    mu_a = 1.716e-5 * (Ta / 273.15) ** 1.5 * (273.15 + 110.4) / (Ta + 110.4)
+    rho_a = 101325.0 / (287.05 * Ta)
+    a.semilogy(Ta - 273.15, mu_a / rho_a * 1e6, color=RED, lw=2, label='air at 1 atm')
+    a.set_xlabel('temperature (C)'); a.set_ylabel('kinematic viscosity (mm^2/s = cSt)')
+    a.set_title('Liquids thin out, gases thicken when heated'); a.legend(fontsize=8)
+    # panel 3: typical values
+    a = ax[2]
+    names = ['mercury', 'water', 'ethanol', 'air', 'olive oil', 'glycerol', 'honey']
+    vals = [1.15e-7, 1.0e-6, 1.5e-6, 1.5e-5, 8e-5, 1.2e-3, 7e-3]
+    cols = [GREEN, BLUE, BLUE, RED, GREEN, GREEN, GREEN]
+    a.barh(names, vals, color=cols)
+    a.set_xscale('log')
+    a.set_xlabel('kinematic viscosity at about 20 C (m^2/s), approximate')
+    a.set_title('Typical values span five orders of magnitude')
+    plt.tight_layout()
+    save('L2205-1-kinematic-viscosity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
