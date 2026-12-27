@@ -1298,3 +1298,4 @@ import WikiPhysics.Helicity
 import WikiPhysics.IntegrableSystem
 import WikiPhysics.Hydroxyapatite
 import WikiPhysics.RiemannTensor
+import WikiPhysics.RayleighWave
