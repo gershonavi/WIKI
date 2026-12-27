@@ -62285,6 +62285,31 @@ def _l5425():
     plt.tight_layout()
     save('L5425-1-nuclear-spin')
 
+@fig('L2312-1-mermin')
+def _l2312():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    ev = [(1935, 'born in New Haven'), (1961, 'Ph.D., Harvard'), (1964, 'Cornell'), (1966.8, '1966  Mermin-Wagner theorem'),
+          (1976, 'Solid State Physics (with Ashcroft)'), (1981, "Mermin's device"), (1990, 'three-particle GHZ argument'),
+          (2006, 'retires from Cornell'), (2012, 'joins the QBist view')]
+    ax[0].plot([0, 0], [1932, 2016], color='gray', lw=2)
+    for y, s in ev:
+        ax[0].plot(0, y, 'o', color=RED if y in (1981, 1990) else BLUE, ms=7)
+        ax[0].text(0.08, y + (0.9 if s[:4] == '1966' else (-0.6 if y == 1964 else (-1.4 if y == 1961 else 0))), s if s[:4] == '1966' else '%d  %s' % (y, s), va='center', fontsize=10)
+    ax[0].set_xlim(-0.1, 1.2); ax[0].set_ylim(2016, 1932); ax[0].axis('off'); ax[0].set_title('Life and work')
+    b = ax[1].bar([0, 1, 2], [100, 100 / 3, 25], color=['lightgray', RED, BLUE], edgecolor='gray', width=0.6)
+    for x, v in zip([0, 1, 2], [100, 100 / 3, 25]):
+        ax[1].text(x, v + 1.5, '%.0f%%' % v, ha='center', fontsize=11)
+    ax[1].set_xticks([0, 1, 2]); ax[1].set_xticklabels(['instructions\nRRR or GGG', 'instructions\nlike RRG', 'quantum\nmechanics'])
+    ax[1].axhline(100 / 3, color=RED, ls=':'); ax[1].text(2.42, 35, 'least possible with instructions', color=RED, fontsize=9, ha='right')
+    ax[1].set_ylim(0, 112); ax[1].set_ylabel('same colour, switches different (%)'); ax[1].set_title("Mermin's device")
+    n = np.arange(2, 11)
+    ax[2].semilogy(n, 2.0 ** (n - 1), 'o-', color=BLUE, lw=2, label='quantum: 2$^{n-1}$')
+    ax[2].semilogy(n, 2.0 ** (n // 2), 's--', color=RED, lw=2, label='local hidden variables')
+    ax[2].annotate('n = 3: 4 against 2', (3, 4), (2.1, 25), arrowprops=dict(arrowstyle='->'), fontsize=10)
+    ax[2].set_xlabel('number of particles n'); ax[2].set_ylabel('largest value of the Mermin combination'); ax[2].set_title("Mermin's inequality"); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2312-1-mermin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

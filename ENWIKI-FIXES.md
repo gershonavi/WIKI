@@ -5689,3 +5689,7 @@ Status: proposed, not yet edited.
 ## 1351. Spin quantum number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1352. N. David Mermin
+- The introduction's count of "3 books" comes from a 2003 bibliography and is out of date; the article's own list has six books, three of them published after 2003 (2005, 2007, 2016). The count should be dated ("as of 2003") or removed.
+- Status: proposed, not yet edited.
