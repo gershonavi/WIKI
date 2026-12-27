@@ -6222,3 +6222,7 @@ Status: proposed, not yet edited.
 ## 1478. Axial precession
 - The lunisolar precession is said to be "about 500 times greater" than the planetary precession, while the article also gives the planetary part as 0.47 arcseconds per year and calls it "more than a hundred times smaller". With 50.3 arcseconds per year the ratio is about 107; "500" should be corrected.
 - Status: proposed, not yet edited.
+
+## 1479. Cosmological constant problem
+- The Planck 2015 vacuum density is given as 5.3566×10⁻¹⁰ J/m³ = 3.35 GeV/m³; dividing by 1.602177×10⁻¹⁰ J/GeV gives 3.343, so the last figure should read 3.34 GeV/m³.
+- Status: proposed, not yet edited.

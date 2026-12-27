@@ -65521,6 +65521,30 @@ def _l2327():
     plt.tight_layout()
     save('L2327-1-axial-precession')
 
+@fig('L3445-1-vacuum')
+def _l3445():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    L = np.logspace(-13, 20, 200); obs = 2.5e-47
+    a.loglog(L, L ** 4 / (16 * np.pi ** 2), color=BLUE, lw=2.5); a.axhline(obs, color=RED, lw=2)
+    a.text(1e2, 1e-52, 'observed: 2.5e-47', color=RED, fontsize=10, ha='center')
+    for E, n, dx in [(1.22e19, 'Planck', 0.0008), (1e3, '1 TeV', 0.0008), (5.11e-4, 'electron mass', 0.0000003), (3e-9, 'visible light', 0.000001)]:
+        r = E ** 4 / (16 * np.pi ** 2); a.plot(E, r, 'o', color='k', ms=6); a.text(E * 0.3, r * 3, n, ha='right', fontsize=9)
+    a.plot(7.94e-12, obs, 'o', color=GREEN, ms=9); a.text(3e-11, 1e-58, '8 meV', color=GREEN, fontsize=10)
+    a.set_ylim(1e-62, 1e84); a.set_xlim(1e-16, 1e21); a.set_xlabel('cutoff energy (GeV)'); a.set_ylabel('vacuum energy density (GeV^4)'); a.set_title('Predicted vacuum energy')
+    b = ax[1]
+    n = ['visible-light cutoff', 'electron-mass cutoff', 'QCD transition', 'top quark, dim. reg.', 'Higgs potential', '1 TeV cutoff', 'Planck cutoff']; v = [10.3, 31.2, 43, 53.9, 54.7, 56.4, 120.7]
+    b.barh(n, v, color=[BLUE, BLUE, GREEN, GREEN, GREEN, BLUE, RED])
+    for i, w in enumerate(v): b.text(w + 1, i, f'{w:g}', va='center', fontsize=9)
+    b.set_xlim(0, 138); b.set_xlabel('orders of magnitude above observation'); b.set_title('How large is the mismatch?')
+    c = ax[2]
+    s = np.logspace(-4, 1, 300)
+    c.loglog(s, 0.3153 / s ** 3, color=BLUE, lw=2.5, label='matter'); c.loglog(s, 9.2e-5 / s ** 4, color=GREEN, lw=2, label='radiation'); c.loglog(s, 0 * s + 0.6847, color=RED, lw=2.5, label='vacuum')
+    c.axvline(1, color='k', lw=1, ls='--'); c.text(1.1, 1e9, 'today', fontsize=9); c.plot(0.772, 0.6847, 'o', color='k')
+    c.set_ylim(1e-4, 1e13); c.set_xlabel('scale factor a'); c.set_ylabel('density / critical density today'); c.legend(fontsize=9); c.set_title('The cosmic coincidence')
+    plt.tight_layout()
+    save('L3445-1-vacuum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
