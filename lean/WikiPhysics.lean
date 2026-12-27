@@ -1386,3 +1386,4 @@ import WikiPhysics.YBCO
 import WikiPhysics.CurieTemperature
 import WikiPhysics.Caesium137
 import WikiPhysics.SolidAngle
+import WikiPhysics.Tribology
