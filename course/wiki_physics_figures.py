@@ -58497,6 +58497,50 @@ def _l3410():
     plt.tight_layout()
     save('L3410-1-neutron-diffraction')
 
+@fig('L1112-1-super-kamiokande')
+def _l1112():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(plt.Rectangle((-39.3 / 2, 0), 39.3, 41.4, fill=False, lw=2, color='k'))
+    a.add_patch(plt.Rectangle((-33.8 / 2, (41.4 - 36.2) / 2), 33.8, 36.2, color=BLUE, alpha=0.15, lw=1.5, ec=BLUE))
+    a.add_patch(plt.Rectangle((-33.8 / 2 + 2, (41.4 - 36.2) / 2 + 2), 33.8 - 4, 36.2 - 4, fill=False, ls='--', color=GREEN, lw=1.5))
+    a.text(0, 16.5, 'fiducial volume\n~22.5 kt\n(2 m inside ID)', ha='center', fontsize=9, color=GREEN)
+    a.text(0, 30.5, 'inner detector: 33.8 m x 36.2 m\n11,146 PMTs (50 cm)', ha='center', fontsize=8, color=BLUE)
+    a.text(0, 0.6, 'outer detector: 1,885 PMTs (20 cm)', ha='center', fontsize=8)
+    a.annotate('', xy=(-39.3 / 2, -2), xytext=(39.3 / 2, -2), arrowprops=dict(arrowstyle='<->'))
+    a.text(0, -4.5, '39.3 m', ha='center', fontsize=9)
+    a.annotate('', xy=(22, 0), xytext=(22, 41.4), arrowprops=dict(arrowstyle='<->'))
+    a.text(23, 20, '41.4 m', fontsize=9, rotation=90, va='center')
+    a.set_xlim(-25, 27); a.set_ylim(-6, 44); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Super-K tank: 50,220 t of ultrapure water')
+    b = ax[1]
+    n = 1.33
+    for m, col, name in [(0.511, BLUE, 'electron'), (105.66, RED, 'muon')]:
+        pth = m / np.sqrt(n ** 2 - 1)
+        p = np.logspace(np.log10(pth * 1.0001), np.log10(pth * 60), 400)
+        beta = p / np.sqrt(p ** 2 + m ** 2)
+        th = np.degrees(np.arccos(1 / (n * beta)))
+        b.semilogx(p, th, color=col, lw=2, label=f'{name}: threshold p = {pth:.3g} MeV/c')
+    b.axhline(np.degrees(np.arccos(1 / n)), color='gray', ls='--', lw=1)
+    b.text(0.6, 42.5, 'beta -> 1: 41.2 deg', fontsize=8, color='gray')
+    b.set_xlabel('momentum p (MeV/c)'); b.set_ylabel('Cherenkov angle (degrees)')
+    b.set_title('Cherenkov angle in water (n = 1.33)'); b.legend(fontsize=8, loc='lower right'); b.set_ylim(0, 47)
+    c = ax[2]
+    LE = np.logspace(0, 5, 3000)
+    dm2 = 2.5e-3
+    P = 1 - np.sin(1.27 * dm2 * LE) ** 2
+    c.semilogx(LE, P, color=BLUE, lw=0.8, alpha=0.6, label='sharp L/E')
+    # smear over 30% spread in L/E
+    Ps = 1 - 0.5 * (1 - np.exp(-0.5 * (2 * 1.27 * dm2 * LE * 0.3) ** 2) * np.cos(2 * 1.27 * dm2 * LE))
+    c.semilogx(LE, Ps, color=RED, lw=2, label='averaged over a 30% spread')
+    c.axvline(15, color=GREEN, ls=':', lw=1.5); c.text(17, 0.08, 'down-going\nL = 15 km, E = 1 GeV', fontsize=8, color=GREEN)
+    c.axvline(12800, color=GREEN, ls=':', lw=1.5); c.text(1400, 0.08, 'up-going\nL = 12,800 km', fontsize=8, color=GREEN)
+    c.set_xlabel('L/E (km/GeV)'); c.set_ylabel('survival probability P(nu_mu -> nu_mu)')
+    c.set_title('Atmospheric nu_mu, full mixing, dm^2 = 2.5e-3 eV^2'); c.legend(fontsize=8, loc='center left')
+    c.set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('L1112-1-super-kamiokande')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

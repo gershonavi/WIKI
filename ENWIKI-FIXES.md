@@ -5203,3 +5203,8 @@ Status: proposed, not yet edited.
 ## 1245. Neutron diffraction
 - The article states that lithium atoms are "almost opaque" to X-rays; the opposite is true: lithium, with three electrons, scatters X-rays very weakly, which is why neutrons are used to locate it.
 - Status: proposed, not yet edited.
+
+## 1246. Super-Kamiokande
+- The tank dimensions are given as 39.3 m by 41.4 m in the infobox but as 39 m by 42 m in the detector section.
+- The start of SK-III is given as October 2006 in the text and July 2006 in the table, and the end of SK-IV as May 2018 in the text and June 2018 in the table.
+- Status: proposed, not yet edited.
