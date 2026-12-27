@@ -1465,3 +1465,4 @@ import WikiPhysics.LuxUnit
 import WikiPhysics.Quadrupole
 import WikiPhysics.WorldLineBasics
 import WikiPhysics.Mechanics
+import WikiPhysics.CobaltSixty
