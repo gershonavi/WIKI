@@ -5519,3 +5519,7 @@ Status: proposed, not yet edited.
 - The article says that accelerators with the energies needed to observe the Z exchange "were not available until 1983", although neutral currents were discovered in 1973 in neutrino scattering; the 1983 date refers to the direct production of the W and Z bosons, and the sentence should say so.
 - The caption or text contains the misspelling "reounts" (recounts).
 - Status: proposed, not yet edited.
+
+## 1313. Inversion (meteorology)
+- The description of normal conditions explains the decrease of temperature with height by saying that air at lower pressure is cooler "according to the ideal gas law". The ideal gas law alone does not fix the temperature; the decrease follows from adiabatic expansion of rising air (first law plus hydrostatic balance), so the first law or the adiabatic lapse rate should be named as the reason.
+- Status: proposed, not yet edited.

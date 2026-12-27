@@ -61009,6 +61009,25 @@ def _l5420():
     plt.tight_layout()
     save('L5420-1-neutral-current')
 
+@fig('L5422-1-temperature-inversion')
+def _l5422():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; z = np.linspace(0, 400, 401)
+    T = np.where(z < 100, 7+0.05*z, 12-0.0065*(z-100))
+    a.plot(T, z, color=RED, lw=2.4, label='night with inversion'); a.plot(14-0.0065*z, z, color=BLUE, lw=2, label='normal, -6.5 K/km')
+    zz = np.linspace(0, 50.2, 10); a.plot(10-0.00976*zz, zz, color=INK, ls='--', lw=1.8, label='warm air rising from the ground')
+    a.plot(10-0.00976*50.2, 50.2, 'o', color=ORANGE); a.text(9.75, 58, 'stops at 50 m', fontsize=9, ha='right')
+    a.axhspan(0, 100, color=GREY, alpha=0.15); a.set_xlim(6, 15.5); a.set_ylim(-15, 540); a.set_xlabel('temperature (C)'); a.set_ylabel('height (m)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Temperature profiles')
+    a = ax[1]; H = np.linspace(60, 2000, 400); a.plot(H, 36000/H, color=RED, lw=2.2)
+    for h_, n in [(100, '360 at 100 m'), (1500, '24 at 1500 m')]: a.plot(h_, 36000/h_, 'o', color=INK); a.text(h_+50, 36000/h_+12, n, fontsize=9, ha='left' if h_ < 500 else 'center')
+    a.set_xlabel('height of the mixed layer (m)'); a.set_ylabel('concentration (micrograms / m3)'); a.set_ylim(0, 620); a.set_title('Box model: same emission, 10 hours')
+    a = ax[2]; g = np.linspace(-8.5, 60, 500); a.semilogy(g, 3/((g+9.76)*1e-3), color=BLUE, lw=2.2)
+    for x, n in [(-6.5, 'normal: 920 m'), (50, 'inversion: 50 m')]: y = 3/((x+9.76)*1e-3); a.plot(x, y, 'o', color=ORANGE); a.text(x+2, y*1.15, n, fontsize=9, ha='left' if x < 0 else 'center')
+    a.axvspan(0, 60, color=RED, alpha=0.08); a.text(22, 1500, 'inversion', fontsize=10, color=RED); a.axvline(0, color=GREY, lw=0.8)
+    a.set_ylim(20, 3000); a.set_xlabel('temperature gradient (K / km)'); a.set_ylabel('rise of air 3 K too warm (m)'); a.set_title('How far warm air rises')
+    plt.tight_layout()
+    save('L5422-1-temperature-inversion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
