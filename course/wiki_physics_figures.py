@@ -60740,6 +60740,28 @@ def _l3423():
     plt.tight_layout()
     save('L3423-1-ellipsometry')
 
+@fig('L5416-1-specific-energy')
+def _l5416():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    it = [('water, 100 m fall', 981, GREY), ('steel flywheel limit', 6.4e4, GREY), ('water, 50 K warmer', 2.1e5, GREY), ('Li-ion cell', 0.9e6, BLUE), ('TNT', 4.184e6, RED), ('glucose', 1.56e7, GREEN), ('low Earth orbit', 3.32e7, INK), ('gasoline (octane)', 4.79e7, RED), ('hydrogen', 1.418e8, RED), ('comet impact, 72 km/s', 2.59e9, INK), ('U-235 fission', 8.3e13, ORANGE), ('D-T fusion', 3.4e14, ORANGE), ('annihilation, c^2', 9e16, ORANGE)]
+    a.barh(range(len(it)), [np.log10(v)-2 for _, v, _ in it], left=2, color=[q for *_, q in it])
+    a.set_yticks(range(len(it))); a.set_yticklabels([n for n, *_ in it], fontsize=9); a.set_xticks(range(2, 19, 2)); a.set_xticklabels(['1e%d' % k for k in range(2, 19, 2)], fontsize=9)
+    a.set_xlabel('specific energy (J/kg)'); a.set_title('Fourteen orders of magnitude')
+    a = ax[1]
+    pts = [('Li-ion cell', 0.9, 2.4), ('ethanol', 26.8, 21.2), ('gasoline', 43, 32), ('liquid hydrogen', 119.9, 8.5), ('hydrogen, 700 bar', 119.9, 4.8), ('liquid methane', 50, 21), ('coal', 30, 40), ('aluminium', 31, 83.8)]
+    for n, x, y in pts:
+        a.loglog(x, y, 'o', color=RED if 'hydrogen' in n else BLUE, ms=8); L = x > 60 or n == 'ethanol'; a.text(x*(0.88 if L else 1.12), y, n, fontsize=9, ha='right' if L else 'left', va='center')
+    a.set_xlim(0.5, 250); a.set_ylim(1.5, 200); a.set_xlabel('per mass (MJ/kg)'); a.set_ylabel('per volume (GJ/m3)'); a.set_title('Mass versus volume')
+    a = ax[2]; v = np.logspace(-1, 2, 100)
+    a.loglog(v, 0.5*v**2, color=BLUE, lw=2)
+    for n, x in [('airliner', 0.25), ('rifle bullet', 0.9), ('space station', 7.67), ('escape velocity', 11.2), ('comet', 72)]:
+        a.plot(x, 0.5*x*x, 'o', color=ORANGE); a.text(x*1.25, 0.5*x*x*(0.38 if x < 11 else 0.62), n, fontsize=9)
+    a.axhline(4.184, color=RED, ls='--', lw=1.2); a.text(0.11, 5, 'TNT', fontsize=9, color=RED); a.axhline(47.9, xmax=0.55, color=GREEN, ls='--', lw=1.2); a.text(0.11, 57, 'gasoline', fontsize=9, color=GREEN)
+    a.set_xlim(0.1, 300); a.set_xlabel('speed (km/s)'); a.set_ylabel('v^2 / 2 (MJ/kg)'); a.set_title('Kinetic energy per mass')
+    plt.tight_layout()
+    save('L5416-1-specific-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
