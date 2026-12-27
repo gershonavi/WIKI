@@ -1303,3 +1303,4 @@ import WikiPhysics.NusseltNumber
 import WikiPhysics.Psychoacoustics
 import WikiPhysics.CurrentAlgebra
 import WikiPhysics.NuclearTransmutation
+import WikiPhysics.MottScattering
