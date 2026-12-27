@@ -1431,3 +1431,4 @@ import WikiPhysics.IntensityPhysicsBasics
 import WikiPhysics.DeSitterUniverse
 import WikiPhysics.SoundIntensity
 import WikiPhysics.CyclotronResonance
+import WikiPhysics.ThermodynamicWork
