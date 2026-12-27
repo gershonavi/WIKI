@@ -13,6 +13,8 @@ import Mathlib
 * `rydberg_atom`, `photon_15`, `metastable_ratio`: the remaining numbers.
 
 The Boltzmann ratios were computed numerically and are not checked here.
+* `available_energy`: ½mv² − (mv)²/(2(m+M)) = M/(m+M)·½mv²; `saturation`: N₁s = N₂(1+s) gives N₂ = (N₁+N₂)·s/(1+2s) < 1/2.
+* `einstein_A`: ω³e²z²/(3πε₀ħc³) for hydrogen 2p→1s is between 6.2·10⁸ and 6.3·10⁸ s⁻¹; `recoil`: hydrogen and Fe-57.
 -/
 
 namespace WikiPhysics.ExcitedStateBasics
@@ -64,6 +66,32 @@ theorem photon_15 : |(15 : ℝ) - 13.6057 - 1.4| < 0.01 := by rw [abs_lt]; const
 
 theorem metastable_ratio : (7.5e7 : ℝ) < 0.122 / 1.596e-9 ∧ (0.122 : ℝ) / 1.596e-9 < 7.7e7 := by
   constructor <;> norm_num
+
+theorem available_energy (m M v : ℝ) (h : m + M ≠ 0) :
+    1 / 2 * m * v ^ 2 - (m * v) ^ 2 / (2 * (m + M)) = M / (m + M) * (1 / 2 * m * v ^ 2) := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem saturation (N₁ N₂ s : ℝ) (hs : 0 < s) (h : N₁ * s = N₂ * (1 + s)) :
+    N₂ = (N₁ + N₂) * (s / (1 + 2 * s)) ∧ s / (1 + 2 * s) < 1 / 2 := by
+  have h1 : 0 < 1 + 2 * s := by linarith
+  constructor
+  · rw [mul_div_assoc', eq_div_iff h1.ne']; linear_combination -h
+  · rw [div_lt_div_iff₀ h1 (by norm_num)]; linarith
+
+theorem einstein_A :
+    (6.2e8 : ℝ) < 1.5497e16 ^ 3 * (1.602177e-19 * (0.74494 * 5.29177e-11)) ^ 2 /
+      (3 * Real.pi * 8.854188e-12 * 1.0545718e-34 * 2.99792458e8 ^ 3) ∧
+    1.5497e16 ^ 3 * (1.602177e-19 * (0.74494 * 5.29177e-11)) ^ 2 /
+      (3 * Real.pi * 8.854188e-12 * 1.0545718e-34 * 2.99792458e8 ^ 3) < (6.3e8 : ℝ) := by
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; norm_num; linarith
+  · rw [div_lt_iff₀ (by positivity)]; norm_num; linarith
+
+theorem recoil : (5.5e-8 : ℝ) < 10.2 ^ 2 / (2 * 9.388e8) ∧ (10.2 : ℝ) ^ 2 / (2 * 9.388e8) < 5.6e-8 ∧
+    (1.9e-3 : ℝ) < 14400 ^ 2 / (2 * 57 * 9.31494e8) ∧ (14400 : ℝ) ^ 2 / (2 * 57 * 9.31494e8) < 2.0e-3 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 end
 
