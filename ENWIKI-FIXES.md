@@ -5790,3 +5790,7 @@ Status: proposed, not yet edited.
 - The free-electron paragraph credits the Drude-Sommerfeld model to "contributions from Velagapudi Saket Subbarao"; this name has no connection with the model and looks like vandalism. It should be removed.
 - The section "Modern research topics" ends with "include:" and no items follow; the list should be restored.
 - Status: proposed, not yet edited.
+
+## 1376. Boson
+- No errors found.
+- Status: proposed, not yet edited.

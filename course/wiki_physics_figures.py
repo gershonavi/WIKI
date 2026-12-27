@@ -62991,6 +62991,34 @@ def _h2012():
     plt.tight_layout()
     save('H2012-1-solid-state-physics')
 
+@fig('H2013-1-boson')
+def _h2013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    def box(x, y, L, R, cols):
+        for q in (0, 1): a.add_patch(plt.Rectangle((x + q * .62, y), .56, .5, fill=False, ec='0.4', lw=1.4))
+        i = 0
+        for q, m in ((0, L), (1, R)):
+            for j in range(m):
+                a.plot(x + q * .62 + (.28 if m == 1 else .16 + .24 * j), y + .25, 'o', color=cols[i], ms=11); i += 1
+    for y, s, conf in [(2.3, 'classical: 4 ways', [(2, 0, 0), (1, 1, 0), (1, 1, 1), (0, 2, 0)]), (1.15, 'bosons: 3 ways', [(2, 0, 0), (1, 1, 0), (0, 2, 0)]), (0, 'fermions: 1 way', [(1, 1, 0)])]:
+        a.text(0, y + .62, s, fontsize=10.5)
+        for i, (l, r, sw) in enumerate(conf):
+            c = [RED, BLUE] if 'classical' in s else ([GREEN] * 2 if 'bos' in s else ['0.3'] * 2)
+            box(i * 1.45, y, l, r, c[::-1] if sw else c)
+    a.set_xlim(-.1, 5.8); a.set_ylim(-.2, 3.2); a.axis('off'); a.set_title('Two particles, two states')
+    b = ax[1]
+    x = np.linspace(.12, 4, 400); y = np.linspace(-3, 4, 500)
+    b.plot(x, 1 / np.expm1(x), color=GREEN, lw=2.2, label='bosons'); b.plot(y, 1 / (np.exp(y) + 1), color='0.3', lw=2.2, label='fermions'); z = y[y > -1.6]; b.plot(z, np.exp(-z), color=RED, lw=1.4, ls='--', label='classical (Boltzmann)')
+    b.axhline(1, color='0.7', ls=':'); b.axvline(0, color='0.7', ls=':'); b.set_ylim(0, 5); b.legend(fontsize=9.5)
+    b.set_xlabel('(energy - chemical potential) / kT'); b.set_ylabel('mean number in the state'); b.set_title('One sign in the denominator')
+    c = ax[2]
+    t = np.linspace(0, 1, 300); c.plot(t, 1 - t ** 1.5, color=GREEN, lw=2.2); c.plot([1, 1.4], [0, 0], color=GREEN, lw=2.2)
+    c.plot(.5, 1 - .5 ** 1.5, 'o', color=RED); c.text(.53, .66, '65% at half of T_c', fontsize=10)
+    c.set_xlabel('T / T_c'); c.set_ylabel('fraction in the ground state'); c.set_ylim(-.03, 1.05); c.set_title('Bose-Einstein condensation (ideal gas)')
+    plt.tight_layout()
+    save('H2013-1-boson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
