@@ -4791,3 +4791,8 @@ Status: proposed, not yet edited.
 ## 1157. Microstate (statistical mechanics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1158. Lambda-CDM model
+- The table lists Ω_b h² = 0.0224 and Ω_c h² = 0.120 (sum 0.1424) next to Ω_m h² = 0.1428 without explaining the difference; it is the massive-neutrino contribution (Σm_ν = 0.06 eV gives Ω_ν h² ≈ 0.0006), which should be stated.
+- The text says the DES and Planck dark-energy fractions are "more than 68.3%", but the DES value quoted (0.669 ± 0.038) is below 68.3%; the wording should be corrected.
+- Status: proposed, not yet edited.

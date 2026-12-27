@@ -54136,6 +54136,53 @@ def _l4201():
     plt.tight_layout()
     save('L4201-1-microstates')
 
+@fig('L3204-1-lambda-cdm')
+def _l3204():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Om, OL, Orad = 0.3153, 0.6847, 4.18e-5 / 0.674 ** 2
+    a_ = ax[0]
+    a = np.logspace(-6, 1, 500)
+    a_.loglog(a, Orad * a ** -4, color=RED, lw=2, label='radiation  ~ a^-4')
+    a_.loglog(a, Om * a ** -3, color=BLUE, lw=2, label='matter (CDM + baryons)  ~ a^-3')
+    a_.loglog(a, OL * np.ones_like(a), color=GREEN, lw=2, label='cosmological constant  ~ const')
+    aeq = Orad / Om; aml = (Om / OL) ** (1 / 3)
+    a_.axvline(aeq, color='gray', ls=':', lw=1); a_.text(aeq * 1.3, 1e16, 'z = 3400', fontsize=8)
+    a_.axvline(aml, color='gray', ls=':', lw=1); a_.text(aml * 1.3, 1e16, 'z = 0.30', fontsize=8)
+    a_.axvline(1, color='k', lw=0.8); a_.text(1.2, 1e-2, 'today', fontsize=8)
+    a_.set_xlabel('scale factor a'); a_.set_ylabel('density / critical density today')
+    a_.set_title('Energy densities in Lambda-CDM'); a_.legend(fontsize=8, loc='lower left'); a_.set_ylim(1e-3, 1e20)
+    b = ax[1]
+    tH = 977.8 / 67.4
+    aa = np.linspace(1e-4, 2.5, 4000)
+    def age(Om_, OL_):
+        H = np.sqrt(Om_ * aa ** -3 + OL_)
+        integ = 1 / (aa * H)
+        t = np.concatenate([[0], np.cumsum(0.5 * (integ[1:] + integ[:-1]) * np.diff(aa))])
+        return t * tH
+    t1 = age(Om, OL); t2 = age(1.0, 0.0)
+    b.plot(t1, aa, color=BLUE, lw=2, label='Lambda-CDM (Om = 0.315)')
+    b.plot(t2, aa, color=RED, lw=2, ls='--', label='matter only (Om = 1)')
+    t0 = np.interp(1, aa, t1); t0e = np.interp(1, aa, t2)
+    b.plot(t0, 1, 'o', color=BLUE); b.text(t0 + 0.5, 0.9, 'age %.2f Gyr' % t0, fontsize=8, color=BLUE)
+    b.plot(t0e, 1, 'o', color=RED); b.text(t0e + 0.5, 1.05, 'age %.2f Gyr' % t0e, fontsize=8, color=RED)
+    b.axhline(1, color='k', lw=0.6)
+    b.set_xlim(0, 25); b.set_ylim(0, 2.5)
+    b.set_xlabel('cosmic time (Gyr)'); b.set_ylabel('scale factor a'); b.set_title('Expansion history, H0 = 67.4')
+    b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    z = np.linspace(0, 3, 300)
+    Hz = 67.4 * np.sqrt(Om * (1 + z) ** 3 + OL)
+    c.plot(z, Hz / (1 + z), color=BLUE, lw=2, label='da/dt = H(z) / (1+z)  [km/s/Mpc]')
+    zt = (2 * OL / Om) ** (1 / 3) - 1
+    c.axvline(zt, color='gray', ls=':'); c.text(zt + 0.05, 66, 'acceleration begins\nz = 0.63', fontsize=8)
+    c.errorbar([0.0], [67.4], yerr=[0.5], fmt='s', color=BLUE, capsize=4, label='Planck 2018 (LCDM fit): 67.4 +- 0.5')
+    c.errorbar([0.05], [73.04], yerr=[1.04], fmt='o', color=RED, capsize=4, label='SH0ES 2022 (distance ladder): 73.0 +- 1.0')
+    c.set_xlabel('redshift z'); c.set_ylabel('expansion speed (km/s/Mpc)')
+    c.set_title('Deceleration, then acceleration; the H0 tension'); c.legend(fontsize=8, loc='upper center')
+    c.set_ylim(55, 85)
+    plt.tight_layout()
+    save('L3204-1-lambda-cdm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
