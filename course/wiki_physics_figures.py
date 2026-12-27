@@ -60932,6 +60932,44 @@ def _l5417():
     plt.tight_layout()
     save('L5417-1-orr-sommerfeld')
 
+@fig('L2307-1-terminal-velocity')
+def _l2307():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g, vt = 9.81, 55.0
+    t = np.linspace(0, 25, 500)
+    ax[0].plot(t, np.tanh(g * t / vt), color=BLUE, lw=2, label='dropped from rest: tanh(g t / v_t)')
+    c0 = np.arctanh(1 / 2.0)
+    ax[0].plot(t, 1 / np.tanh(g * t / vt + c0), color=RED, lw=2, ls='--', label='thrown down at 2 v_t: coth(g t / v_t + c)')
+    ax[0].plot(t, np.minimum(g * t / vt, 1.3), color='gray', lw=1, ls=':', label='no drag: v = g t')
+    for f in [0.5, 0.9, 0.99]:
+        tf = vt / g * np.arctanh(f)
+        ax[0].plot(tf, f, 'o', color=BLUE); ax[0].text(tf + 0.4, f - 0.07, '%d%% at %.1f s' % (round(f * 100), tf), fontsize=8)
+    ax[0].set_ylim(0, 2.05); ax[0].set_xlim(0, 25)
+    ax[0].set_xlabel('time (s)'); ax[0].set_ylabel('v / v_t  (v_t = 55 m/s)')
+    ax[0].set_title('Approach to terminal velocity'); ax[0].legend(fontsize=8, loc='upper right')
+    mu, rw, ra = 1.81e-5, 1000.0, 1.2
+    d = np.logspace(-6, -2.2, 300)
+    vs = (rw - ra) * g * d ** 2 / (18 * mu)
+    vq = np.sqrt(8 / 3 * (d / 2) * rw * g / (ra * 0.5))
+    ax[1].loglog(d * 1e3, vs, color=GREEN, lw=2, label='Stokes law (viscous drag)')
+    ax[1].loglog(d * 1e3, vq, color=RED, lw=2, label='quadratic drag, C_d = 0.5')
+    dd = np.array([0.1, 0.5, 1.0, 2.0, 3.0, 4.0, 5.0])
+    vv = np.array([0.27, 2.06, 4.03, 6.49, 8.06, 8.83, 9.09])
+    ax[1].loglog(dd, vv, 'ko', ms=5, label='measured, approx. (Gunn and Kinzer 1949)')
+    ax[1].set_ylim(1e-4, 50); ax[1].set_xlim(1e-3, 7)
+    ax[1].set_xlabel('drop diameter (mm)'); ax[1].set_ylabel('terminal velocity (m/s)')
+    ax[1].set_title('Water drops falling in air'); ax[1].legend(fontsize=8, loc='upper left')
+    v_eff = np.minimum(vs, vq)
+    Re = ra * v_eff * d / mu
+    ax[2].loglog(d * 1e3, Re, color=BLUE, lw=2, label='Re with the smaller of the two estimates')
+    ax[2].axhline(1, color='gray', ls=':'); ax[2].text(1.2e-3, 1.4, 'Re = 1: Stokes law valid below', fontsize=8)
+    ax[2].axhline(1000, color='gray', ls=':'); ax[2].text(1.2e-3, 1400, 'Re ~ 1000: quadratic drag', fontsize=8)
+    ax[2].set_xlim(1e-3, 7)
+    ax[2].set_xlabel('drop diameter (mm)'); ax[2].set_ylabel('Reynolds number at v_t')
+    ax[2].set_title('Which drag law applies'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2307-1-terminal-velocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

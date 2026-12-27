@@ -5502,3 +5502,9 @@ Status: proposed, not yet edited.
 - In the reference list the title of Sommerfeld's 1908 paper appears with "hydrodynamische" instead of "hydrodynamischen" ("Ein Beitrag zur hydrodynamischen Erklärung der turbulenten Flüssigkeitsbewegungen").
 - The sentence that the nonlinear theory "has gained immense popularity" has no source and is not neutral in tone.
 - Status: proposed, not yet edited.
+
+## 1310. Terminal velocity
+- Section "Examples": Baumgartner's peak speed is given as 380 m/s and, in parentheses, "approximately 1,200 ft/s"; 380 m/s is about 1,250 ft/s (1,200 ft/s is about 366 m/s), so the conversion should be corrected.
+- The Huang reference is cited in the text with the year 1999, while the reference list gives 1998.
+- The speeds of about 90 m/s (limbs pulled in) and about 150 m/s (head-down competition skydivers) carry "citation needed" tags and have no source.
+- Status: proposed, not yet edited.
