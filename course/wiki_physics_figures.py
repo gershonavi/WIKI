@@ -63798,6 +63798,31 @@ def _l4429():
     plt.tight_layout()
     save('L4429-1-institute-of-physics')
 
+@fig('L2317-1-metre-convention')
+def _l2317():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    ev = [(1799, 'platinum metre in the Archives'), (1867, 'geodesists ask for a new standard'), (1875, 'Metre Convention, 17 states'),
+          (1889, 'first CGPM: metre bar and kilogram'), (1921, 'extended to all of physics'), (1960, 'SI; krypton wavelength'),
+          (1983, 'metre from the speed of light'), (1999, 'mutual recognition agreement'), (2019, 'units from constants of nature')]
+    yp = [1799, 1864, 1875, 1889, 1921, 1960, 1981, 1999, 2019]
+    ax[0].plot([0, 0], [1795, 2023], color='gray', lw=2)
+    for (y, s), p in zip(ev, yp):
+        ax[0].plot(0, y, 'o', color=RED if y == 1875 else BLUE, ms=7); ax[0].text(0.08, p, '%d  %s' % (y, s), va='center', fontsize=10)
+    ax[0].set_xlim(-0.1, 1.2); ax[0].set_ylim(2023, 1795); ax[0].axis('off'); ax[0].set_title('From artefacts to constants')
+    ax[1].plot([1875, 1900, 1950, 2001, 2024], [17, 21, 32, 49, 64], 'o-', color=BLUE, lw=2.2)
+    for x, y in zip([1875, 1900, 1950, 2001, 2024], [17, 21, 32, 49, 64]):
+        ax[1].text(x - 2, y + 2.5, str(y), ha='right', fontsize=11)
+    ax[1].set_ylim(0, 75); ax[1].set_xlim(1862, 2030); ax[1].set_xlabel('year'); ax[1].set_ylabel('member states'); ax[1].set_title('States party to the Convention')
+    v = [2e-4, 1e-7, 4e-9]
+    ax[2].bar([0, 1, 2], v, color=[RED, BLUE, GREEN], width=0.6)
+    ax[2].set_yscale('log'); ax[2].set_ylim(1e-10, 1e-2)
+    for x, y, s in zip([0, 1, 2], v, ['2e-4', '1e-7', '4e-9']): ax[2].text(x, y * 1.4, s, ha='center', fontsize=11)
+    ax[2].text(3, 2e-10, 'exact by\ndefinition', ha='center', fontsize=11)
+    ax[2].set_xticks([0, 1, 2, 3]); ax[2].set_xticklabels(['1799\nquarter\nmeridian', '1889\nplatinum-\niridium bar', '1960\nkrypton-86\nwavelength', '1983\nspeed of\nlight'])
+    ax[2].set_xlim(-0.5, 3.5); ax[2].set_ylabel('relative error, approximate'); ax[2].set_title('How good each metre was')
+    plt.tight_layout()
+    save('L2317-1-metre-convention')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
