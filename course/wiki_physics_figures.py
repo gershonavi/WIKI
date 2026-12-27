@@ -63501,6 +63501,25 @@ def _l5429():
     plt.tight_layout()
     save('L5429-1-jet')
 
+@fig('H1010-1-magnetic-monopole')
+def _h1010():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    g = np.linspace(-2, 2, 200); X, Y = np.meshgrid(g, g)
+    def pole(x0, y0, q): r = ((X - x0) ** 2 + (Y - y0) ** 2 + .01) ** 1.5; return q * (X - x0) / r, q * (Y - y0) / r
+    a = ax[0]; u1, v1 = pole(0, .5, 1); u2, v2 = pole(0, -.5, -1); U, V = u1 + u2, v1 + v2
+    ins = (np.abs(X) < .25) & (np.abs(Y) < .5); V = np.where(ins, 6, V); U = np.where(ins, 0, U)
+    a.streamplot(X, Y, U, V, color=GREY, density=1.1, linewidth=1.1); a.add_patch(plt.Rectangle((-.25, 0), .5, .5, color=RED, zorder=3)); a.add_patch(plt.Rectangle((-.25, -.5), .5, .5, color=BLUE, zorder=3))
+    a.text(0, .25, 'N', color='w', ha='center', va='center', fontsize=14, zorder=4); a.text(0, -.25, 'S', color='w', ha='center', va='center', fontsize=14, zorder=4); a.set_title('Bar magnet: every line closes')
+    b = ax[1]
+    for t in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+        b.annotate('', (1.8 * np.cos(t), 1.8 * np.sin(t)), (.25 * np.cos(t), .25 * np.sin(t)), arrowprops=dict(arrowstyle='->', color=GREY, lw=1.4))
+    b.add_patch(plt.Circle((0, 0), .25, color=RED)); b.text(0, 0, 'N', color='w', ha='center', va='center', fontsize=14); b.set_title('Monopole: lines only leave')
+    for q in (a, b): q.set_xlim(-2, 2); q.set_ylim(-2, 2); q.set_aspect('equal'); q.set_xticks([]); q.set_yticks([])
+    c_ = ax[2]; z = np.linspace(-6, 6, 500); c_.plot(z, (1 + z / np.sqrt(1 + z * z)) / 2, color=RED, lw=2.5, label='monopole'); c_.plot(z, .45 / (1 + z * z) ** 1.5, color=BLUE, lw=2.5, label='small magnet')
+    c_.axhline(0, color='k', lw=.7); c_.axhline(1, color=GREY, ls=':'); c_.text(-5.9, 1.03, 'h/e = two flux quanta', fontsize=10); c_.set_ylim(-.1, 1.25); c_.set_xlabel('position along the axis (loop radii)'); c_.set_ylabel('induced current x L / (h/e)'); c_.legend(loc='center left'); c_.set_title('Superconducting loop detector')
+    plt.tight_layout()
+    save('H1010-1-magnetic-monopole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
