@@ -539,7 +539,7 @@ def write_terms():
                 bycat.setdefault(c, []).append((title, [x for x in cats if x not in SCIENCE_CATS]))
     order = [c for c in ('ביולוגיה', 'כימיה', 'פיזיקה', 'מדע') if c in bycat]
     total = len({t for c in bycat for t, _ in bycat[c]})
-    lines = ['# ויקי מדעים', '',
+    lines = ['# ערכי המדעים לתיכון', '',
              f'ערכים בביולוגיה, בכימיה ובפיזיקה שאין להם ערך נפרד בוויקיפדיה העברית, ושנדרשים ב[קורסי התיכון](SCHOOL.md). '
              f'כרגע {total} ערכים.', '',
              'כל ערך נכתב בקוד ויקי תקני עם הפניות, בדיוק כמו שאר [הערכים באתר](README.md): '
