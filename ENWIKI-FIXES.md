@@ -4696,3 +4696,8 @@ Status: proposed, not yet edited.
 ## 1138. Vladimir Fock
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1139. Chemical vapor deposition
+- Section "Graphene" (Quartz tubing and chamber): quartz is described as inert "regardless of the conditions"; this is overstated, since fused silica is attacked by hydrofluoric acid and hot alkaline solutions and reacts with some metals and gases at high temperature; "under typical graphene-growth conditions" would be accurate.
+- Section "Types": hot-filament CVD is said to be "more commonly" called initiated CVD; initiated CVD (iCVD) is a distinct polymer-deposition technique that uses a hot filament to decompose an added initiator, not a common synonym for HFCVD/Cat-CVD.
+- Status: proposed, not yet edited.

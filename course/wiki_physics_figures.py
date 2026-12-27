@@ -53300,6 +53300,48 @@ def _l3104():
     plt.tight_layout()
     save('L3104-1-fock')
 
+@fig('L5103-1-chemical-vapor-deposition')
+def _l5103():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    kB = 8.617e-5
+    T = np.linspace(700, 1400, 300)
+    Ea = 1.7
+    ks = 3e8*np.exp(-Ea/(kB*T))
+    hg = 2.0*(T/1000)**1.5
+    F = hg*ks/(hg+ks)
+    a.semilogy(1000/T, F, color=BLUE, lw=2.5, label='growth rate  h k / (h + k)')
+    a.semilogy(1000/T, ks, color=RED, ls='--', label='surface reaction k_s (Arrhenius)')
+    a.semilogy(1000/T, hg, color=GREEN, ls='--', label='gas transport h_g')
+    a.set_ylim(1e-3, 20)
+    a.text(1.25, 2e-3, 'reaction-limited', fontsize=9)
+    a.text(0.72, 4.5, 'transport-limited', fontsize=9)
+    a.set_xlabel('1000 / T  (1/K)'); a.set_ylabel('flux / C_g  (arb. units)')
+    a.set_title('Grove model: two growth regimes'); a.legend(fontsize=8, loc='lower left')
+    a = ax[1]
+    hgv = 1.0
+    k = np.logspace(-3, 3, 300)
+    a.semilogx(k, hgv*k/(hgv+k), color=BLUE, lw=2)
+    for kk in [0.01, 1, 100]:
+        a.plot(kk, kk/(1+kk), 'o', color=RED)
+        a.text(kk*1.3, kk/(1+kk)-0.06, '%.4g' % (kk/(1+kk)), fontsize=9)
+    a.axhline(1, color=GREY, ls=':')
+    a.set_xlabel('k_s / h_g'); a.set_ylabel('F / (h_g C_g)')
+    a.set_title('Series "resistances": 1/F = 1/h_g + 1/k_s')
+    a = ax[2]
+    p = np.logspace(-6, 5.1, 300)
+    l = 1.380649e-23*900/(np.sqrt(2)*np.pi*(4e-10)**2*p)
+    a.loglog(p, l, color=BLUE, lw=2)
+    for pp, lab in [(101325, 'APCVD 0.17 um'), (50, 'LPCVD 0.35 mm'), (1e-6, 'UHVCVD 17 km')]:
+        ll = 1.380649e-23*900/(np.sqrt(2)*np.pi*(4e-10)**2*pp)
+        a.plot(pp, ll, 'o', color=RED)
+        a.text(pp*1.5, ll*1.5, lab, fontsize=9)
+    a.axhline(1e-6, color=GREEN, ls='--', label='1 um trench width')
+    a.set_xlabel('pressure (Pa)'); a.set_ylabel('mean free path (m), d = 0.4 nm, 900 K')
+    a.set_title('Mean free path vs pressure'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5103-1-chemical-vapor-deposition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
