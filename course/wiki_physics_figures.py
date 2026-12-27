@@ -64861,6 +64861,40 @@ def _h2034():
     plt.tight_layout()
     save('H2034-1-hadron')
 
+@fig('L4433-1-cobalt-60')
+def _l4433():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([0, 3], [2.823, 2.823], color='k', lw=3); a.text(0.0, 2.9, 'Co-60   5+   (5.27 years)', fontsize=10)
+    for E, l in [(2.506, '4+   2.506'), (1.333, '2+   1.333'), (0, '0+   Ni-60, stable')]:
+        a.plot([4, 8], [E, E], color='k', lw=3); a.text(8.15, E - 0.05, l, fontsize=10)
+    a.annotate('', (4, 2.506), (3, 2.823), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2))
+    a.text(-0.1, 2.12, 'beta, up to\n0.318 MeV\n99.9 %', color=BLUE, fontsize=9)
+    a.annotate('', (4, 1.333), (2.6, 2.823), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=0.8, ls='--'))
+    a.text(1.4, 1.35, 'beta, 0.1 %', color=BLUE, fontsize=9)
+    a.annotate('', (5.6, 1.333), (5.6, 2.506), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.5)); a.text(5.75, 1.85, '1.173 MeV', color=RED, fontsize=10)
+    a.annotate('', (6.4, 0), (6.4, 1.333), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.5)); a.text(6.55, 0.6, '1.333 MeV', color=RED, fontsize=10)
+    a.set_xlim(-0.2, 11.5); a.set_ylim(-0.25, 3.2); a.set_xticks([]); a.set_ylabel('energy (MeV)')
+    a.set_title('Decay scheme: two gamma rays per decay')
+    b = ax[1]
+    t = np.linspace(0, 30, 300); T = 5.2714
+    b.plot(t, 100 * 0.5**(t / T), color=BLUE, lw=2)
+    for k in range(1, 5):
+        b.plot([k * T], [100 * 0.5**k], 'o', color=RED); b.text(k * T + 0.5, 100 * 0.5**k + 1.5, f'{100*0.5**k:.3g} %', fontsize=9)
+    b.set_xlabel('time (years)'); b.set_ylabel('remaining activity (%)'); b.set_ylim(0, 105)
+    b.set_title('Half-life 5.271 years: 12 % lost every year')
+    c = ax[2]
+    x = np.linspace(0, 40, 200)
+    for tv, n, col in [(4.0, 'lead', RED), (6.9, 'steel', BLUE)]:
+        c.semilogy(x, 10**(-x / tv), color=col, lw=2, label=f'{n}: factor 10 per {tv} cm')
+    c.semilogy(x, 0.5**(x / 13), color=GREEN, lw=2, label='water: factor 2 per 13 cm')
+    c.axhline(1e-6, color='gray', ls=':'); c.text(0.5, 1.4e-6, 'one millionth', fontsize=9)
+    c.plot([24], [1e-6], 'o', color=RED); c.text(24.5, 3.2e-7, '24 cm lead', fontsize=9, color=RED)
+    c.set_ylim(1e-7, 2); c.set_xlabel('thickness (cm)'); c.set_ylabel('transmitted fraction')
+    c.set_title('Shielding of the gamma rays'); c.legend(fontsize=8.5, loc='lower left', bbox_to_anchor=(0, 0.2))
+    plt.tight_layout()
+    save('L4433-1-cobalt-60')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
