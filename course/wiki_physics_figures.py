@@ -56243,6 +56243,57 @@ def _l1104():
     plt.tight_layout()
     save('L1104-1-principal-quantum-number')
 
+@fig('L5302-1-effective-temperature')
+def _l5302():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h, kB, cc = 6.62607015e-34, 1.380649e-23, 299792458.0
+    # panel 1: Planck spectra
+    a = ax[0]
+    lam = np.linspace(50e-9, 3000e-9, 600)
+    for T, col in [(3500, RED), (5772, ORANGE), (10000, BLUE)]:
+        B = 2 * np.pi * h * cc**2 / lam**5 / (np.exp(h * cc / (lam * kB * T)) - 1)
+        a.plot(lam * 1e9, B * 1e-9 / 1e6, color=col, lw=2, label='T = %d K' % T)
+        lm = 2.897771955e-3 / T
+        Bm = 2 * np.pi * h * cc**2 / lm**5 / (np.exp(h * cc / (lm * kB * T)) - 1)
+        a.plot([lm * 1e9], [Bm * 1e-15], 'o', color=col, ms=5)
+    a.axvspan(380, 750, color='#f2e6ff', alpha=0.6, label='visible band')
+    a.set_yscale('log'); a.set_ylim(1e-4, 5); a.set_xlim(50, 3000)
+    a.set_xlabel('wavelength (nm)'); a.set_ylabel('spectral exitance (MW m^-2 nm^-1)')
+    a.set_title('Blackbody spectra; dots = Wien peak')
+    a.text(560, 0.12, 'Sun: peak at 502 nm', fontsize=8, color=INK)
+    a.legend(fontsize=8, loc='lower right')
+    # panel 2: Eddington grey atmosphere
+    a = ax[1]
+    tau = np.logspace(-3, 1, 300)
+    a.semilogx(tau, (0.75 * (tau + 2 / 3))**0.25, color=BLUE, lw=2, label='Eddington: T^4 = (3/4) Teff^4 (tau + 2/3)')
+    a.axhline(1, color=GREY, lw=1, ls='--')
+    a.axhline(2**-0.25, color=RED, lw=1, ls=':', label='surface, Eddington: 2^(-1/4) = 0.841')
+    a.axhline((3**0.5 / 4)**0.25, color=GREEN, lw=1, ls=':', label='surface, exact (Hopf): 0.811')
+    a.plot([2 / 3], [1], 'o', color=INK)
+    a.annotate('T = Teff at tau = 2/3', (2 / 3, 1), xytext=(0.004, 1.2), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=INK))
+    a.set_xlabel('optical depth tau'); a.set_ylabel('T / Teff')
+    a.set_title('Grey stellar atmosphere'); a.set_ylim(0.75, 1.65)
+    a.legend(fontsize=8, loc='upper left')
+    # panel 3: planetary equilibrium temperature
+    a = ax[2]
+    D = np.logspace(-0.6, 1.6, 200)
+    T0 = 5772 * np.sqrt(6.957e8 / (2 * 1.495978707e11))
+    a.loglog(D, T0 / np.sqrt(D), color=RED, lw=2, label='albedo 0')
+    a.loglog(D, T0 / np.sqrt(D) * 0.7**0.25, color=BLUE, lw=2, label='albedo 0.3')
+    pl = [('Mercury', 0.387), ('Venus', 0.723), ('Earth', 1.0), ('Mars', 1.524), ('Jupiter', 5.203),
+          ('Saturn', 9.537), ('Uranus', 19.19), ('Neptune', 30.07)]
+    for n_, d_ in pl:
+        a.plot([d_], [T0 / np.sqrt(d_) * 0.7**0.25], 'o', color=BLUE, ms=4)
+        a.annotate(n_, (d_, T0 / np.sqrt(d_) * 0.7**0.25), xytext=(4, -11), textcoords='offset points', fontsize=7)
+    a.plot([1.0], [288], '*', color=GREEN, ms=12, label='Earth surface, measured (288 K)')
+    a.plot([5.203], [124.4], 's', color=ORANGE, ms=7, label='Jupiter Teff, measured (124 K)')
+    a.set_xlabel('distance from the Sun (AU)'); a.set_ylabel('temperature (K)')
+    a.set_title('Planetary equilibrium temperature')
+    a.legend(fontsize=8, loc='upper right'); a.grid(True, which='both', alpha=0.25)
+    plt.tight_layout()
+    save('L5302-1-effective-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
