@@ -18,8 +18,8 @@ import WikiPhysics.Basic
 * **Partition function of the oscillator:** `geometric_trace`:
   `e^{−x/2}/(1 − e^{−x}) = 1/(e^{x/2} − e^{−x/2}) = 1/(2 sinh(x/2))`, which identifies the
   Euclidean trace with `Σ e^{−(n+1/2)x}` and so the levels `ħω(n + 1/2)`.
-* **Numbers:** a 1 g mass moved 1 cm in 1 s has `S/ħ ∈ (4.74, 4.75) × 10²⁶`; an electron
-  moved 1 µm in 1 ns has `S/ħ ∈ (4.31, 4.33)` (CODATA bar on `m_e` from `Basic`); the
+* **Numbers:** a 1 g mass moved 1 cm in 1 s has `S = m d²/(2T) = 5 × 10⁻⁸ J s` and `S/ħ ∈ (4.74, 4.75) × 10²⁶`; an electron
+  moved 1 µm in 1 ns has `S = m_e · 5 × 10⁻⁴` and `S/ħ ∈ (4.31, 4.33)` (CODATA bar on `m_e` from `Basic`); the
   Aharonov–Bohm phase of one flux quantum `h/e` is `e (h/e)/ħ = 2π`.
 * **No experimental axiom.** The path integral is a reformulation of quantum mechanics that is
   equivalent to the Schrödinger equation; it predicts nothing that the Schrödinger equation
@@ -37,8 +37,8 @@ theorem complete_square (a b xa xb x1 : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (x1 - xa) ^ 2 / a + (xb - x1) ^ 2 / b
       = (a + b) / (a * b) * (x1 - (b * xa + a * xb) / (a + b)) ^ 2 + (xb - xa) ^ 2 / (a + b) := by
   have hab : 0 < a + b := by linarith
-  field_simp
-  ring
+  have hab' : a + b ≠ 0 := hab.ne'
+  first | (field_simp; ring) | field_simp
 
 theorem prefactor_compose (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     sqrt (1 / (2 * π * a)) * sqrt (1 / (2 * π * b)) * sqrt (2 * π * a * b / (a + b))
@@ -47,8 +47,7 @@ theorem prefactor_compose (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   have hab : 0 < a + b := by linarith
   rw [← sqrt_mul (by positivity), ← sqrt_mul (by positivity)]
   congr 1
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 def xcl (xa xb ω T t : ℝ) : ℝ := (xa * sin (ω * (T - t)) + xb * sin (ω * t)) / sin (ω * T)
 
@@ -81,7 +80,9 @@ theorem geometric_trace (x : ℝ) (hx : 0 < x) :
   have e1 : exp (-x) = exp (-(x / 2)) * exp (-(x / 2)) := by
     rw [← exp_add]; ring_nf
   have e2 : exp (x / 2) * exp (-(x / 2)) = 1 := by rw [← exp_add]; simp
-  have hlt : exp (-x) < 1 := by rw [exp_lt_one]; linarith
+  have hlt : exp (-x) < 1 := by
+    have := exp_lt_exp.mpr (show -x < 0 by linarith)
+    simpa using this
   have hpos : 0 < exp (-(x / 2)) := exp_pos _
   have hgt : exp (-(x / 2)) < exp (x / 2) := exp_lt_exp.mpr (by linarith)
   have d1 : 1 - exp (-x) ≠ 0 := by linarith
@@ -92,36 +93,38 @@ theorem geometric_trace (x : ℝ) (hx : 0 < x) :
 
 def hbar : ℝ := h / (2 * π)
 
-lemma hbar_bounds : (1.0545e-34 : ℝ) < hbar ∧ hbar < 1.0546e-34 := by
+lemma hbar_bounds : (1.0545e-34 : ℝ) < hbar ∧ hbar < 1.0547e-34 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have hp := Real.pi_pos
   unfold hbar h
   constructor
-  · rw [lt_div_iff₀ (by positivity)]; nlinarith
-  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+  · rw [lt_div_iff₀ (by positivity)]; linarith
+  · rw [div_lt_iff₀ (by positivity)]; linarith
 
-theorem macroscopic_action : (4.74e26 : ℝ) < 1e-3 * (1e-2) ^ 2 / (2 * 1) / hbar ∧
-    1e-3 * (1e-2) ^ 2 / (2 * 1) / hbar < 4.75e26 := by
+theorem macroscopic_action_value : (1e-3 : ℝ) * (1e-2) ^ 2 / (2 * 1) = 5e-8 := by norm_num
+
+theorem macroscopic_action : (4.74e26 : ℝ) < 5e-8 / hbar ∧ 5e-8 / hbar < 4.75e26 := by
   obtain ⟨h1, h2⟩ := hbar_bounds
   have hp : 0 < hbar := by linarith
   constructor
-  · rw [lt_div_iff₀ hp]; nlinarith
-  · rw [div_lt_iff₀ hp]; nlinarith
+  · rw [lt_div_iff₀ hp]; linarith
+  · rw [div_lt_iff₀ hp]; linarith
 
-theorem electron_action : (4.31 : ℝ) < m_e * (1e-6) ^ 2 / (2 * 1e-9) / hbar ∧
-    m_e * (1e-6) ^ 2 / (2 * 1e-9) / hbar < 4.33 := by
+theorem electron_action_value : (1e-6 : ℝ) ^ 2 / (2 * 1e-9) = 5e-4 := by norm_num
+
+theorem electron_action : (4.31 : ℝ) < m_e * 5e-4 / hbar ∧ m_e * 5e-4 / hbar < 4.33 := by
   obtain ⟨h1, h2⟩ := hbar_bounds
   obtain ⟨m1, m2⟩ := m_e_bar
   have hp : 0 < hbar := by linarith
   constructor
-  · rw [lt_div_iff₀ hp]; nlinarith
-  · rw [div_lt_iff₀ hp]; nlinarith
+  · rw [lt_div_iff₀ hp]; linarith
+  · rw [div_lt_iff₀ hp]; linarith
 
 theorem aharonov_bohm_flux_quantum : e * (h / e) / hbar = 2 * π := by
   unfold hbar h e
   have hp := Real.pi_pos
-  field_simp
+  first | (field_simp; ring) | field_simp
 
 end
 
