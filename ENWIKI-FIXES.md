@@ -5087,3 +5087,7 @@ Status: proposed, not yet edited.
 ## 1222. Stability theory
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1223. Scattering length
+- The article states that the low-energy cross section is 4πa² without saying that this holds for distinguishable particles; for identical bosons the s-wave cross section at zero energy is 8πa² (and s-wave scattering vanishes for identical fermions in the same spin state), which matters for the cold-atom applications the article alludes to.
+- Status: proposed, not yet edited.

@@ -57347,6 +57347,67 @@ def _l3405():
     plt.tight_layout()
     save('L3405-1-stability-theory')
 
+@fig('L1107-1-scattering-length')
+def _l1107():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0.01, 5.0, 4000)
+    aR = 1 - np.tan(x) / x
+    aR[np.abs(aR) > 12] = np.nan
+    a.plot(x, aR, color=BLUE, lw=2, label='a/R = 1 - tan(K0 R)/(K0 R)')
+    for n in [0.5, 1.5]:
+        a.axvline(n * np.pi, color='gray', ls=':', lw=1)
+    a.axhline(0, color='k', lw=0.8); a.axhline(1, color='gray', ls='--', lw=0.8)
+    a.text(0.5 * np.pi + 0.05, 8.5, '1st bound state\nappears', fontsize=8)
+    a.text(1.5 * np.pi + 0.05, 8.5, '2nd bound state', fontsize=8)
+    a.plot([np.pi / 4, 3 * np.pi / 4], [1 - 4 / np.pi, 1 + 4 / (3 * np.pi)], 'o', color=RED)
+    a.annotate('pi/4: -0.273', (np.pi / 4, 1 - 4 / np.pi), textcoords='offset points', xytext=(5, -14), fontsize=8)
+    a.annotate('3pi/4: 1.424', (3 * np.pi / 4, 1 + 4 / (3 * np.pi)), textcoords='offset points', xytext=(5, 6), fontsize=8)
+    a.set_ylim(-12, 12); a.set_xlim(0, 5)
+    a.set_xlabel('well strength K0 R'); a.set_ylabel('scattering length a / R')
+    a.set_title('Attractive square well'); a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+    r = np.linspace(0, 3, 400)
+    # hard sphere R = 1
+    u_hs = np.where(r < 1, 0, r - 1)
+    b.plot(r, u_hs, color=BLUE, lw=2, label='hard sphere: a = R')
+    # weak attractive well K0R = pi/4
+    K = np.pi / 4
+    aw = 1 - np.tan(K) / K
+    A_ = (1 - aw) / np.sin(K)
+    u_w = np.where(r < 1, A_ * np.sin(K * r), r - aw)
+    b.plot(r, u_w, color=GREEN, lw=2, label='well, K0R = pi/4: a = -0.27 R')
+    b.plot([aw, 1], [0, 1 - aw], color=GREEN, ls='--', lw=1)
+    # well with bound state K0R = 3pi/4
+    K = 3 * np.pi / 4
+    ab = 1 - np.tan(K) / K
+    A_ = (1 - ab) / np.sin(K)
+    u_b = np.where(r < 1, A_ * np.sin(K * r), r - ab)
+    b.plot(r, u_b, color=RED, lw=2, label='well, K0R = 3pi/4: a = +1.42 R')
+    b.plot([1, ab], [1 - ab, 0], color=RED, ls='--', lw=1)
+    b.axvline(1, color='gray', ls=':', lw=1); b.axhline(0, color='k', lw=0.8)
+    b.text(1.02, 2.3, 'r = R', fontsize=8, color='gray')
+    b.set_xlabel('r / R'); b.set_ylabel('u(r) at zero energy (arb.)')
+    b.set_title('Outside: u = C (r - a); a = zero crossing'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    hc = 197.3269804; m = 939.565
+    as_, rs, at, rt = -23.748, 2.75, 5.419, 1.753
+    E = np.logspace(-3, 7.3, 400)  # eV, lab
+    k2 = m * (E * 1e-6) / (2 * hc ** 2)  # fm^-2
+    sig_s = 4 * np.pi / (k2 + (-1 / as_ + 0.5 * rs * k2) ** 2)
+    sig_t = 4 * np.pi / (k2 + (-1 / at + 0.5 * rt * k2) ** 2)
+    sig = (0.25 * sig_s + 0.75 * sig_t) / 100
+    c.loglog(E, sig, color=BLUE, lw=2, label='total (1/4 singlet + 3/4 triplet)')
+    c.loglog(E, 0.25 * sig_s / 100, color=RED, lw=1, ls='--', label='singlet part')
+    c.loglog(E, 0.75 * sig_t / 100, color=GREEN, lw=1, ls='--', label='triplet part')
+    c.axhline(np.pi * (as_ ** 2 + 3 * at ** 2) / 100, color='gray', ls=':', lw=1)
+    c.text(2e-3, 23, 'pi (a_s^2 + 3 a_t^2) = 20.5 b', fontsize=8)
+    c.set_xlabel('neutron lab energy (eV)'); c.set_ylabel('cross section (barn)')
+    c.set_ylim(0.3, 60)
+    c.set_title('Free n-p scattering, effective-range approx.'); c.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L1107-1-scattering-length')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
