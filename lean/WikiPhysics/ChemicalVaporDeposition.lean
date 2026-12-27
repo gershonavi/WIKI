@@ -151,7 +151,7 @@ theorem molSi_bounds : 5.85e-3 < molSi ∧ molSi < 5.87e-3 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   unfold molSi
-  constructor <;> nlinarith
+  constructor <;> norm_num <;> linarith
 
 theorem silane_mass : 0.18 < molSi * 32.12 ∧ molSi * 32.12 < 0.19 := by
   obtain ⟨a, b⟩ := molSi_bounds
