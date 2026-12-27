@@ -56400,6 +56400,48 @@ def _l4303():
     plt.tight_layout()
     save('L4303-1-refractive-index')
 
+@fig('L3305-1-mott-transition')
+def _l3305():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def E0(l):
+        N = 1500; R = 50.0; h = R / N; r = np.arange(1, N + 1) * h
+        V = -np.exp(-r / l) / r
+        H = np.diag(1 / h**2 + V) + np.diag(-0.5 / h**2 * np.ones(N - 1), 1) + np.diag(-0.5 / h**2 * np.ones(N - 1), -1)
+        w = np.linalg.eigvalsh(H)
+        return min(w[0], 0.0)
+    a = ax[0]
+    ls = np.concatenate([np.linspace(0.75, 1.6, 18), np.linspace(1.7, 8, 14)])
+    Es = np.array([E0(l) for l in ls])
+    a.plot(ls, -Es / 0.5, 'o-', color=BLUE, ms=4, label='numerical (finite differences)')
+    a.axvline(0.840, color=RED, ls='--')
+    a.text(0.9, 0.85, 'bound state disappears\nat lambda = 0.84 a*', color=RED, fontsize=8)
+    a.axhline(1, color='gray', ls=':'); a.text(5.5, 0.93, 'unscreened: 1 Ry*', color='gray', fontsize=8)
+    a.set_xlabel('screening length lambda / a*'); a.set_ylabel('binding energy (units of Ry*)')
+    a.set_ylim(0, 1.05); a.legend(fontsize=8, loc='lower right')
+    a.set_title('Screened (Yukawa) donor: binding vs screening')
+    b = ax[1]
+    ast = np.logspace(-1, 2, 100)  # nm
+    for cst, col, lab in [(0.25, GREEN, 'Mott, lambda_TF = a*: 0.25'), (0.26, 'k', 'empirical: 0.26'), (0.36, RED, 'Yukawa threshold: 0.36')]:
+        nc = (cst / (ast * 1e-7))**3
+        b.loglog(ast, nc, color=col, lw=1.6, label=lab)
+    b.plot([2.06], [3.7e18], 's', color=BLUE, ms=8)
+    b.text(2.4, 6e18, 'Si:P (measured n_c,\nhydrogenic a* = 2.06 nm)', fontsize=8, color=BLUE)
+    b.set_xlabel('effective Bohr radius a* (nm)'); b.set_ylabel('critical density n_c (cm^-3)')
+    b.legend(fontsize=8, loc='lower left'); b.set_title('Mott criterion n_c^(1/3) a* = const')
+    c = ax[2]
+    u = np.linspace(0, 2, 400)
+    Z = np.where(u < 1, 1 - u**2, 0)
+    gap = np.where(u > 1, u - 1, 0)
+    c.plot(u, Z, color=BLUE, lw=2, label='quasiparticle weight Z (Brinkman-Rice)')
+    c.plot(u, gap, color=RED, lw=2, label='Mott gap (U - W) / W')
+    c.axvline(1, color='gray', ls=':')
+    c.text(0.25, 0.3, 'correlated metal', fontsize=9); c.text(1.25, 0.6, 'Mott insulator', fontsize=9)
+    c.plot([0.5], [0.75], 'o', color=BLUE); c.text(0.53, 0.8, 'Z = 0.75, m*/m = 4/3', fontsize=8, color=BLUE)
+    c.set_xlabel('U / U_c'); c.set_ylabel('Z   or   gap / W'); c.set_ylim(0, 1.1)
+    c.legend(fontsize=8, loc='upper right'); c.set_title('Hubbard model: two sides of the transition')
+    plt.tight_layout()
+    save('L3305-1-mott-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -5006,3 +5006,8 @@ Status: proposed, not yet edited.
 ## 1205. Refractive index
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1206. Mott transition
+- The lead defines the transition as going "from a metal to an insulator", while the later summary describes "a change in a material's behavior from insulating to metallic"; the transition can be crossed in either direction and the two statements should be reconciled.
+- The semiconductor section explains the transition by saying that higher dopant concentrations "create internal stresses" that act like pressure and lower the ionization energy; the standard mechanism (Mott's own argument) is screening of the donor potential by the carriers and overlap of the donor wavefunctions, not internal stress.
+- Status: proposed, not yet edited.
