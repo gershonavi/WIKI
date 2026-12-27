@@ -63366,6 +63366,32 @@ def _h2017():
     plt.tight_layout()
     save('H2017-1-ring-of-integers')
 
+@fig('H2016-1-polylogarithm')
+def _h2016():
+    from mpmath import polylog as PL
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-1.5, .999, 220)
+    a.plot(x[x < .8], x[x < .8] / (1 - x[x < .8]), color='0.5', lw=1.6, label='order 0: z/(1-z)'); a.plot(x[x < .985], -np.log(1 - x[x < .985]), color=RED, lw=2, label='order 1: -ln(1-z)')
+    for s, col in [(2, BLUE), (3, GREEN)]: a.plot(x, [float(PL(s, q).real) for q in x], color=col, lw=2, label=f'order {s}')
+    a.plot(1, np.pi ** 2 / 6, 'o', color=BLUE); a.text(.05, 1.95, 'zeta(2) = 1.645', fontsize=9, color=BLUE)
+    a.plot(1, 1.2020569, 'o', color=GREEN); a.text(1.03, 1.05, '1.202', fontsize=9, color=GREEN); a.set_ylim(-1.3, 3.5); a.set_xlim(-1.5, 1.35)
+    a.axhline(0, color='0.8', lw=.8); a.axvline(0, color='0.8', lw=.8); a.set_xlabel('z'); a.set_ylabel('Li_s(z)'); a.legend(fontsize=9, loc='upper left'); a.set_title('From rational function to zeta')
+    b = ax[1]
+    n = np.arange(1, 61); d = np.cumsum(.9 ** n / n ** 2); t = np.cumsum(.1 ** n / n ** 2)
+    ex = float(PL(2, .9)); r = np.pi ** 2 / 6 - np.log(.9) * np.log(.1) - t
+    b.semilogy(n, np.abs(ex - d), 'o', ms=3.5, color=BLUE, label='direct series at 0.9'); e2 = np.abs(ex - r); b.semilogy(n[:12], np.maximum(e2[:12], 1e-16), 's', ms=5, color=RED, label="Euler's reflection + series at 0.1")
+    b.axhline(1e-6, color='0.6', ls=':'); b.set_ylim(1e-15, 1); b.set_xlabel('number of terms'); b.set_ylabel('error of Li_2(0.9)'); b.legend(fontsize=9); b.set_title('An identity saves work')
+    c = ax[2]
+    z = np.concatenate([np.linspace(.001, .95, 60), 1 - np.logspace(-1.4, -6, 40)])
+    n32 = np.array([float(PL(1.5, q).real) for q in z]); p52 = np.array([float(PL(2.5, q).real) for q in z])
+    c.plot(n32, p52 / n32, color=BLUE, lw=2.2, label='ideal Bose gas'); f = np.logspace(-2, .9, 60)
+    n3 = np.array([float(-PL(1.5, -q).real) for q in f]); p3 = np.array([float(-PL(2.5, -q).real) for q in f]); c.plot(n3, p3 / n3, color=RED, lw=2, label='ideal Fermi gas (one spin state)')
+    c.plot([2.612, 4], [.5135, 1.34149 / 4], color=BLUE, lw=2.2, ls='--'); c.plot(2.612, .5135, 'o', color='k'); c.text(2.2, .60, 'condensation:\n2.612, 0.514', fontsize=9.5)
+    c.axhline(1, color='0.6', ls=':'); c.set_xlim(0, 4); c.set_ylim(.2, 1.6); c.set_xlabel('density x (thermal wavelength)^3 = Li_{3/2}'); c.set_ylabel('p / (n k T)'); c.legend(fontsize=9, loc='upper left'); c.set_title('Quantum gases are polylogarithms')
+    plt.tight_layout()
+    save('H2016-1-polylogarithm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

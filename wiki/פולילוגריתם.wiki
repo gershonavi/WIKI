@@ -1,0 +1,120 @@
+ב[[מתמטיקה]], '''פולילוגריתם''' (באנגלית: '''Polylogarithm''') מסדר <math>s</math> הוא הפונקציה שמוגדרת על ידי הטור
+:<math>\operatorname{Li}_s(z)=\sum_{k=1}^\infty\frac{z^k}{k^s}=z+\frac{z^2}{2^s}+\frac{z^3}{3^s}+\cdots\qquad(|z|<1).</math>
+ל-<math>s=1</math> זה ה[[לוגריתם]] המוכר: <math>\operatorname{Li}_1(z)=-\ln(1-z)</math>. מכאן השם: זו משפחה שלמה של פונקציות, שהלוגריתם הוא אחת מהן. מצד אחר, ב-<math>z=1</math> מתקבלת [[פונקציית זטא של רימן]], <math>\operatorname{Li}_s(1)=\zeta(s)</math>. הפולילוגריתם מחבר אפוא בין שני עולמות: פונקציות אלמנטריות בקצה אחד וזטא בקצה השני.
+
+הוא מופיע במקומות רבים: ב[[מכניקה סטטיסטית]] הוא נותן את הלחץ והצפיפות של גז [[בוזון|בוזונים]] או [[פרמיון|פרמיונים]]; ב[[תורת השדות הקוונטית]] הוא תוצאה של חישובי [[דיאגרמת פיינמן|דיאגרמות פיינמן]]; ובגאומטריה הדילוגריתם (<math>s=2</math>) מודד נפחים במרחב היפרבולי. אין לבלבל בינו לבין חזקה של לוגריתם, <math>(\ln n)^c</math>, שגם לה קוראים לעתים "פולילוגריתמית" במדעי המחשב.
+
+[[קובץ:H2016-1-polylogarithm.svg|ממוזער|900px|משמאל: הפולילוגריתם על הציר הממשי לסדרים שונים. סדר 0 הוא פונקציה רציונלית, סדר 1 לוגריתם, וסדרים גבוהים מתקרבים לישר. מעל 1 הערך ב-z=1 סופי ושווה לזטא. באמצע: שיפור ההתכנסות. לחישוב הדילוגריתם ב-0.9 הטור הישיר דורש עשרות איברים, ואחרי נוסחת השיקוף של אוילר מספיקים מעטים. מימין: משוואת המצב של גז בוזונים אידאלי, שנכתבת בפולילוגריתמים.]]
+
+== הסדרים הפשוטים ==
+=== הכלל שמחבר בין סדרים ===
+נגזור את הטור איבר איבר ונכפול ב-<math>z</math>: <math>z\frac d{dz}\frac{z^k}{k^s}=\frac{z^k}{k^{s-1}}</math>. לכן
+:<math>z\,\frac{d}{dz}\operatorname{Li}_s(z)=\operatorname{Li}_{s-1}(z),\qquad \operatorname{Li}_{s+1}(z)=\int_0^z\frac{\operatorname{Li}_s(t)}t\,dt .</math>
+גזירה מורידה את הסדר ואינטגרציה מעלה אותו.
+
+=== מלמעלה למטה ===
+נתחיל מ-<math>\operatorname{Li}_1(z)=-\ln(1-z)</math> ונגזור:
+* <math>\operatorname{Li}_0(z)=z\cdot\frac1{1-z}=\frac z{1-z}</math>, הטור ההנדסי.
+* <math>\operatorname{Li}_{-1}(z)=z\cdot\frac1{(1-z)^2}=\frac z{(1-z)^2}</math>.
+* <math>\operatorname{Li}_{-2}(z)=\frac{z(1+z)}{(1-z)^3}</math>.
+לכל סדר שלם לא חיובי מתקבלת [[פונקציה רציונלית]]. '''דוגמה:''' <math>\sum_{k\ge1}\frac{k^2}{2^k}=\operatorname{Li}_{-2}(\tfrac12)=\frac{\frac12\cdot\frac32}{1/8}=6</math>.
+
+לסדרים 2 (הדילוגריתם) ומעלה אין ביטוי אלמנטרי.
+
+== הדילוגריתם ==
+:<math>\operatorname{Li}_2(z)=\sum_{k=1}^\infty\frac{z^k}{k^2}=-\int_0^z\frac{\ln(1-t)}t\,dt .</math>
+הטור מתכנס גם ב-<math>z=1</math>, ושם <math>\operatorname{Li}_2(1)=\zeta(2)=\frac{\pi^2}6</math> ([[בעיית בזל]]).
+
+=== נוסחת השיקוף של אוילר ===
+:<math>\operatorname{Li}_2(z)+\operatorname{Li}_2(1-z)=\frac{\pi^2}6-\ln z\,\ln(1-z).</math>
+'''הוכחה.'''
+# נגזור את אגף שמאל: <math>-\frac{\ln(1-z)}z+\frac{\ln z}{1-z}</math>.
+# נגזור את אגף ימין: <math>-\left(\frac{\ln(1-z)}z-\frac{\ln z}{1-z}\right)</math>. אותו ביטוי.
+# לכן ההפרש קבוע. כש-<math>z\to0</math>: <math>\operatorname{Li}_2(0)+\operatorname{Li}_2(1)=\frac{\pi^2}6</math>, ו-<math>\ln z\ln(1-z)\approx-z\ln z\to0</math>. הקבוע אפס. <math>\blacksquare</math>
+
+'''הצבה <math>z=\frac12</math>:''' <math>2\operatorname{Li}_2(\tfrac12)=\frac{\pi^2}6-\ln^22</math>, ולכן
+:<math>\operatorname{Li}_2\left(\tfrac12\right)=\frac{\pi^2}{12}-\frac{\ln^22}2=0.822467-0.240227=0.582240 .</math>
+'''בדיקה בטור:''' הסכומים החלקיים הם <math>0.5,\;0.5625,\;0.5764,\;0.5803,\;0.5815,\dots</math>, ואחרי עשרה איברים <math>0.582234</math>. מה שנותר קטן מ-<math>\frac{2^{-10}}{11^2}=8\times10^{-6}</math>, והכול מתיישב.
+
+=== למה זה שימושי בחישוב ===
+ב-<math>z=0.9</math> הטור הישיר איטי: האיבר ה-<math>k</math> הוא <math>0.9^k/k^2</math>, ולשש ספרות צריך כ-70 איברים. לפי השיקוף מחשבים את <math>\operatorname{Li}_2(0.1)=0.1+0.0025+0.000111+\cdots=0.102618</math> עם חמישה איברים, ו
+:<math>\operatorname{Li}_2(0.9)=1.644934-\ln0.9\,\ln0.1-0.102618=1.644934-0.242602-0.102618=1.29971 .</math>
+
+=== ערכים ידועים ===
+רק במספר קטן של נקודות יש לדילוגריתם ביטוי סגור:
+{| class="wikitable"
+! <math>z</math> !! <math>\operatorname{Li}_2(z)</math>
+|-
+| <math>1</math> || <math>\pi^2/6</math>
+|-
+| <math>-1</math> || <math>-\pi^2/12</math>
+|-
+| <math>1/2</math> || <math>\pi^2/12-\frac12\ln^22</math>
+|-
+| <math>1/\varphi=0.618</math> || <math>\pi^2/10-\ln^2\varphi=0.75540</math>
+|-
+| <math>1/\varphi^2=0.382</math> || <math>\pi^2/15-\ln^2\varphi=0.42641</math>
+|}
+כאן <math>\varphi</math> הוא [[יחס הזהב]]. שתי השורות האחרונות מתחברות: <math>1-\frac1\varphi=\frac1{\varphi^2}</math>, ונוסחת השיקוף נותנת <math>\frac{\pi^2}{10}+\frac{\pi^2}{15}=\frac{\pi^2}6</math>, ו-<math>\ln\frac1\varphi\ln\frac1{\varphi^2}=2\ln^2\varphi</math>.
+
+=== זהות חמשת האיברים ===
+כמו שהלוגריתם מקיים <math>\ln xy=\ln x+\ln y</math>, הדילוגריתם מקיים זהות יסודית אחת, שגילו ספנס, אבל ואחרים. בגרסה של רוג'רס, <math>L(x)=\operatorname{Li}_2(x)+\frac12\ln x\ln(1-x)</math>:
+:<math>L(x)+L(y)=L(xy)+L\left(\frac{x(1-y)}{1-xy}\right)+L\left(\frac{y(1-x)}{1-xy}\right).</math>
+כל הזהויות האחרות, גם של אוילר, הן מקרים שלה.
+
+'''נפח היפרבולי.''' פונקציית בלוך–ויגנר <math>D(z)=\operatorname{Im}\operatorname{Li}_2(z)+\arg(1-z)\ln|z|</math> נותנת את הנפח של ארבעון אידאלי (שקודקודיו באינסוף) ב[[גאומטריה היפרבולית|מרחב היפרבולי]]. הנפח המרבי מתקבל ב-<math>z=e^{i\pi/3}</math> והוא 1.01494.
+
+== תכונות לכל סדר ==
+=== נוסחת הכפל ===
+:<math>\operatorname{Li}_s(z)+\operatorname{Li}_s(-z)=2^{1-s}\operatorname{Li}_s(z^2).</math>
+'''הסבר:''' בסכום האיברים האי-זוגיים מתבטלים והזוגיים מוכפלים: <math>2\sum_m\frac{z^{2m}}{(2m)^s}=2^{1-s}\sum_m\frac{(z^2)^m}{m^s}</math>. ב-<math>z=1</math> זה נותן <math>\operatorname{Li}_s(-1)=(2^{1-s}-1)\zeta(s)=-\eta(s)</math>, [[פונקציית אטא של דיריכלה]]. ל-<math>s=2</math>: <math>-\frac12\cdot\frac{\pi^2}6=-\frac{\pi^2}{12}</math>.
+
+=== המשכה והתנהגות בחתך ===
+הטור מתכנס רק ב-<math>|z|<1</math>, אבל ל-<math>\operatorname{Re}s>0</math> האינטגרל
+:<math>\operatorname{Li}_s(z)=\frac z{\Gamma(s)}\int_0^\infty\frac{t^{s-1}}{e^t-z}\,dt</math>
+מוגדר לכל <math>z</math> מחוץ לקרן <math>[1,\infty)</math> ונותן [[המשכה אנליטית]]. '''גזירה:''' <math>\frac z{e^t-z}=\frac{ze^{-t}}{1-ze^{-t}}=\sum_{k\ge1}z^ke^{-kt}</math>, ו-<math>\int_0^\infty t^{s-1}e^{-kt}dt=\frac{\Gamma(s)}{k^s}</math> לפי ההגדרה של [[פונקציית גמא]].
+
+על הקרן הפונקציה קופצת. ל-<math>x>1</math> ההפרש בין שני צדי החתך הוא <math>\frac{2\pi i(\ln x)^{s-1}}{\Gamma(s)}</math>. ל-<math>s=1</math> זה <math>2\pi i</math>, הקפיצה המוכרת של הלוגריתם. הקפה של <math>z=1</math> מוסיפה אפוא ל-<math>\operatorname{Li}_2</math> כפולה של <math>2\pi i\ln z</math>, שהיא עצמה רב-ערכית סביב 0. ההקפות סביב שתי הנקודות אינן מתחלפות, והן יוצרות את [[חבורת הייזנברג]].
+
+=== ארגומנט גדול ===
+'''היפוך:''' <math>\operatorname{Li}_2(-x)+\operatorname{Li}_2(-1/x)=-\frac{\pi^2}6-\frac12\ln^2x</math> ל-<math>x>0</math>. ל-<math>x</math> גדול האיבר השני זניח, ולכן <math>\operatorname{Li}_2(-x)\approx-\frac12\ln^2x-\frac{\pi^2}6</math>. באופן כללי <math>-\operatorname{Li}_s(-e^\mu)\approx\frac{\mu^s}{\Gamma(s+1)}</math>: בפיזיקה זה הגבול של [[אנרגיית פרמי|גז פרמי]] קר.
+
+== בפיזיקה: גזים קוונטיים ==
+מספר החלקיקים ליחידת נפח בגז אידאלי עם פוטנציאל כימי <math>\mu</math> הוא האינטגרל של [[סטטיסטיקת בוז–איינשטיין|התפלגות בוז–איינשטיין]] על צפיפות המצבים, <math>\propto\int\frac{\sqrt\varepsilon\,d\varepsilon}{e^{(\varepsilon-\mu)/k_BT}-1}</math>. נציב <math>t=\varepsilon/k_BT</math> ו-<math>z=e^{\mu/k_BT}</math>, ומתקבל בדיוק האינטגרל שלמעלה עם <math>s=\frac32</math>:
+:<math>n\lambda^3=\operatorname{Li}_{3/2}(z),\qquad \frac{p\lambda^3}{k_BT}=\operatorname{Li}_{5/2}(z),\qquad \lambda=\frac h{\sqrt{2\pi mk_BT}} .</math>
+לפרמיונים (לכל מצב ספין) מחליפים ל-<math>-\operatorname{Li}_s(-z)</math>.
+
+'''[[עיבוי בוז–איינשטיין]].''' <math>\operatorname{Li}_{3/2}(z)</math> עולה עד <math>z=1</math>, ושם ערכה סופי: <math>\zeta(\tfrac32)=2.612</math>. לכן אי אפשר להכניס למצבים המעוררים יותר מ-<math>2.612/\lambda^3</math> חלקיקים ליחידת נפח, והשאר מתעבים. בשני ממדים <math>s=1</math>, הלוגריתם מתבדר ב-<math>z=1</math>, ואין עיבוי. כל ההבדל בין המקרים הוא בסדר של הפולילוגריתם.
+
+'''לחץ בנקודת העיבוי:''' <math>\frac p{nk_BT}=\frac{\zeta(5/2)}{\zeta(3/2)}=\frac{1.3415}{2.6124}=0.514</math>: חצי מהלחץ של גז קלאסי.
+
+'''קרינת גוף שחור:''' האינטגרל <math>\int_0^\infty\frac{t^3}{e^t-1}dt=\Gamma(4)\operatorname{Li}_4(1)=6\cdot\frac{\pi^4}{90}=\frac{\pi^4}{15}</math> נותן את הקבוע ב[[חוק סטפן-בולצמן]].
+
+== בתורת המספרים ==
+מאחר שערכי זטא הם ערכים של פולילוגריתם ב-1, חקר ערכים אחרים שלו קשור לשאלות עמוקות. קשרים לינאריים בין פולילוגריתמים בחזקות של מספר אחד נקראים "סולמות" (לואין). ב-1995 נמצאה כך נוסחת ביילי–בורויין–פלאף, שהיא צירוף של טורים מסוג פולילוגריתם עם <math>z=\frac1{16}</math>:
+:<math>\pi=\sum_{k=0}^\infty\frac1{16^k}\left(\frac4{8k+1}-\frac2{8k+4}-\frac1{8k+5}-\frac1{8k+6}\right).</math>
+האיבר הראשון לבדו הוא <math>4-\frac12-\frac15-\frac16=3.1333</math>, והשני מוסיף <math>\frac1{16}\left(\frac49-\frac16-\frac1{13}-\frac1{14}\right)=0.0081</math>, יחד 3.1414. מאחר שהבסיס 16, אפשר לחשב ספרה הקסדצימלית רחוקה של <math>\pi</math> בלי לחשב את אלה שלפניה.
+
+== היסטוריה ==
+[[גוטפריד וילהלם לייבניץ|לייבניץ]] כתב את הטור של הדילוגריתם במכתב מ-1696. ג'ון לנדן (1760) ו[[לאונרד אוילר|אוילר]] (1768) מצאו את הזהויות הראשונות. ויליאם ספנס פרסם ב-1809 מחקר שיטתי, [[נילס הנריק אבל|אבל]] השאיר כתב יד מ-1826 עם זהות חמשת האיברים, וקרל יוהאן היל טבע ב-1828 את השם. דון זגייר כתב שהדילוגריתם הוא אולי הפונקציה היחידה במתמטיקה עם חוש הומור.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PolylogarithmValues.lean PolylogarithmValues.lean]. בקובץ מוכחים: שהביטוי הסגור <math>\frac{\pi^2}{12}-\frac{\ln^22}2</math> נמצא בין הסכום החלקי העשירי של הטור ב-<math>z=\frac12</math> לבין אותו סכום ועוד חסם השארית; הנגזרת של <math>-\ln(1-z)</math>; <math>\operatorname{Li}_{-2}(\frac12)=6</math> מתוך הביטוי הסגור; ההתאמה בין שני ערכי יחס הזהב לנוסחת השיקוף; הערך ב-<math>-1</math>; שני האיברים הראשונים של נוסחת ביילי–בורויין–פלאף; <math>\pi^4/15</math>; והיחס 0.5135 בנקודת העיבוי (ערכי זטא הוצבו כמספרים). הזהויות הכלליות מוכחות או מצוטטות בערך, ואינן מאומתות בקובץ. אין אקסיומה ניסיונית.
+
+== ראו גם ==
+* [[פונקציית זטא של רימן]]
+* [[לוגריתם]]
+* [[פונקציית קלאוזן]]
+* [[פונקציית אטא של דיריכלה]]
+* [[עיבוי בוז–איינשטיין]]
+* [[פונקציית גמא]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* L. Lewin, ''Polylogarithms and Associated Functions'', North-Holland, 1981
+* D. Zagier, ''The dilogarithm function'', in: Frontiers in Number Theory, Physics, and Geometry II, Springer, 2007
+* D. Bailey, P. Borwein, S. Plouffe, ''On the rapid computation of various polylogarithmic constants'', Mathematics of Computation '''66''' (1997), 903–913
+</div>
+
+[[קטגוריה:פונקציות מיוחדות]]
+[[קטגוריה:פונקציות זטא]]
