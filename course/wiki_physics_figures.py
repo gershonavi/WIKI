@@ -61937,6 +61937,37 @@ def _l5423():
     plt.tight_layout()
     save('L5423-1-jpsi')
 
+@fig('H2004-1-avogadro-constant')
+def _h2004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    NA = 6.02214076
+    rows = [('Perrin, grains in water\n(our calculation: 6.83)', 6.826 / NA, .10), ('natural silicon crystal\n(6.0222)', 6.02224 / NA, 2e-4),
+            ('F / e\n(6.02214)', 1.0, 1e-7), ('silicon-28 spheres, 2011\n(6.02214082)', 6.02214082 / NA, 3e-8)]
+    for i, (s, v, e) in enumerate(rows):
+        a.errorbar(v, 3 - i, xerr=e, fmt='o', color=RED if i == 0 else BLUE, capsize=4, ms=7)
+        a.text(.70, 3 - i, s, va='center', fontsize=9)
+    a.axvline(1, color=GREEN, lw=1.2, ls='--'); a.set_xlim(.69, 1.27); a.set_ylim(-.6, 3.6); a.set_yticks([])
+    a.set_xlabel('result / defined value'); a.set_title('Four roads to one number (units 1e23 / mol)')
+    b = ax[1]
+    h = np.linspace(0, 120, 200)
+    b.plot(h, 100 * .5 ** (h / 30), color=BLUE, lw=2, label='halves every 30 micrometres')
+    b.plot([0, 30, 60, 90], [100, 47, 22.6, 12], 'o', color=RED, ms=7, label="Perrin's counts (100, 47, 22.6, 12)")
+    b.set_xlabel('height in the droplet (micrometres)'); b.set_ylabel('concentration of grains (relative)')
+    b.set_title('An atmosphere in a droplet'); b.legend(fontsize=9)
+    c = ax[2]
+    items = [('air in 1 cm^3', 2.46e19), ('drop of water', 1.67e21), ('one breath', 1.23e22), ('1 mole', 6.022e23), ('glass of water', 8.36e24), ('stars in the observable\nuniverse (rough)', 1e23)]
+    items.sort(key=lambda q: q[1])
+    for i, (s, v) in enumerate(items):
+        c.barh(i, v / 1e17, left=1e17, color='0.7' if 'stars' in s else (GREEN if 'mole' in s else BLUE), height=.55)
+        c.text(v * 1.5, i, f'{v:.2g}', va='center', fontsize=9)
+    c.set_xscale('log'); c.set_xlim(1e17, 1e27); c.set_yticks(range(len(items))); c.set_yticklabels([q[0] for q in items], fontsize=9)
+    c.set_xlabel('number'); c.set_title('Molecules in everyday amounts')
+    for i, (s, v) in enumerate(items):
+        c.patches[i].set_width(v - 1e17)
+    plt.tight_layout()
+    save('H2004-1-avogadro-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

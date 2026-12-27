@@ -5640,3 +5640,7 @@ Status: proposed, not yet edited.
 - The infobox gives the decay width as 92.9 keV while the text gives 93.2 ± 2.1 keV; the two disagree with each other, and the current PDG average (2025) is 92.6 ± 1.7 keV. The infobox and the text should both quote the current value with its uncertainty.
 - The stated mean lifetime of 7.2 × 10⁻²¹ s does not follow from either quoted width: ħ/Γ is 7.1 × 10⁻²¹ s for Γ = 92.6–93.2 keV.
 - Status: proposed, not yet edited.
+
+## 1340. Avogadro constant
+- The reference to the Braggs' X-ray diffraction paper carries the date 1997; the paper is from 1913 (1997 is not the date of the work).
+- Status: proposed, not yet edited.
