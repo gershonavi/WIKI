@@ -57,6 +57,7 @@ def fix_links(md, src):
             if os.path.basename(path) == 'README.html':
                 path = path[:-11] + 'index.html'
         return f'{m.group(1)}({path}{"#" + frag if frag else ""})'
+    md = re.sub(r'(<a href=")([^":#]+)\.md((?:#[^"]*)?")', r'\1\2.html\3', md)     # links inside raw HTML tables
     return re.sub(r'(\]\s?)\(([^)\s]+)\)', rel, md)
 
 
