@@ -58265,6 +58265,47 @@ def _l3409():
     plt.tight_layout()
     save('L3409-1-exterior-algebra')
 
+@fig('L1110-1-dhva')
+def _l1110():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    F = 60.0; ms = 0.3; T = 1.5; TD = 0.5
+    def M(B):
+        s = 0 * B
+        for p in (1, 2, 3):
+            X = 14.69 * p * ms * T / B
+            RT = X / np.sinh(X)
+            RD = np.exp(-14.69 * p * ms * TD / B)
+            s += -RT * RD * np.sin(2 * np.pi * p * (F / B - 0.5) + np.pi / 4) / p ** 1.5
+        return s
+    B = np.linspace(2, 12, 6000)
+    a = ax[0]
+    a.plot(B, M(B), color=BLUE, lw=1)
+    a.set_xlabel('magnetic field B (T)'); a.set_ylabel('oscillatory magnetization (arb.)')
+    a.set_title('dHvA oscillations vs B (F = 60 T, m* = 0.3 m_e)')
+    b = ax[1]
+    invB = 1 / B
+    b.plot(invB, M(B), color=BLUE, lw=1)
+    x0 = 1 / 8.0
+    for k in range(4):
+        b.axvline(x0 + k / F, color=RED, ls=':', lw=1)
+    b.annotate('', xy=(x0 + 1 / F, 0.62), xytext=(x0, 0.62), arrowprops=dict(arrowstyle='<->', color=RED))
+    b.text(x0 + 0.1 / F, 0.68, 'period 1/F = 0.0167 1/T', color=RED, fontsize=8)
+    b.set_xlabel('1/B (1/T)'); b.set_ylabel('oscillatory magnetization (arb.)')
+    b.set_title('Same signal vs 1/B: strictly periodic'); b.set_ylim(-0.8, 0.8)
+    c = ax[2]
+    Tt = np.linspace(0.01, 8, 400)
+    for m_, col in [(0.5, GREEN), (1.0, BLUE), (2.0, RED)]:
+        X = 14.69 * m_ * Tt / 10
+        c.plot(Tt, X / np.sinh(X), color=col, lw=2, label=f'm* = {m_} m_e')
+    c.axvline(4.2, color='gray', ls=':', lw=1); c.text(4.3, 0.85, 'liquid He, 4.2 K', fontsize=8, color='gray')
+    c.plot([1, 4.2], [0.714, 0.0258], 'ko', ms=4)
+    c.annotate('0.71', (1, 0.714), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    c.annotate('0.026', (4.2, 0.0258), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    c.set_xlabel('temperature T (K)'); c.set_ylabel('thermal damping R_T = X / sinh X')
+    c.set_title('Lifshitz-Kosevich thermal factor at B = 10 T'); c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1110-1-dhva')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
