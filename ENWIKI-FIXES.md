@@ -4921,3 +4921,7 @@ Status: proposed, not yet edited.
 - Section "Explanation and derivation": the statement that the inverse of the Rydberg constant equals the Lyman limit holds only for the infinite-mass constant R∞ in an idealised atom; 1/R∞ = 91.127 nm, whereas the hydrogen Lyman limit (91.1753 nm in the article's own table) corresponds to 1/R_H with the reduced-mass constant R_H = R∞/(1 + mₑ/m_p). The text should say R_H.
 - Section "History": it says that Bohr's model explained the hydrogen lines "in 1914"; Bohr published the model in 1913 (Philosophical Magazine 26, 1), and Lyman's 1914 measurements confirmed the predicted series.
 - Status: proposed, not yet edited.
+
+## 1187. Matrix exponential
+- No errors found.
+- Status: proposed, not yet edited.

@@ -1,0 +1,251 @@
+ב[[מתמטיקה]], '''אקספוננט של מטריצה''' (או '''האקספוננט המטריציוני''', באנגלית: matrix exponential) הוא הפונקציה שמתאימה ל[[מטריצה ריבועית]] <math>X</math>, ממשית או מרוכבת, את המטריצה
+:<math>e^X = \exp(X) = \sum_{k=0}^{\infty} \frac{X^k}{k!} = I + X + \frac{X^2}{2!} + \frac{X^3}{3!} + \cdots</math>
+זו אותה [[טור חזקות|סדרת החזקות]] שמגדירה את ה[[פונקציה מעריכית|פונקציה המעריכית]] של מספר, כשבמקום חזקות של מספר מופיעות חזקות של מטריצה, ובמקום 1 מופיעה [[מטריצת היחידה]] <math>I</math>. הטור מתכנס לכל מטריצה, והתוצאה היא תמיד מטריצה [[מטריצה הפיכה|הפיכה]].
+
+האקספוננט המטריציוני הוא הכלי שפותר [[מערכת משוואות דיפרנציאליות|מערכות של משוואות דיפרנציאליות]] ליניאריות עם מקדמים קבועים: הפתרון של <math>\dot{\mathbf{y}} = A\mathbf{y}</math> הוא <math>\mathbf{y}(t) = e^{At}\mathbf{y}(0)</math>. בפיזיקה הוא מופיע בכל מקום שבו טרנספורמציה סופית נבנית מצעדים אינפיניטסימליים: [[מטריצת סיבוב|סיבוב]] בזווית סופית הוא האקספוננט של [[מטריצת סיבוב אינפיניטסימלית|יוצר הסיבוב]], [[העתק זוויתי]] מתואר באמצעותו, [[אופרטור התפתחות בזמן|אופרטור ההתפתחות בזמן]] ב[[מכניקת הקוונטים]] הוא <math>e^{-iHt/\hbar}</math>, ו[[טרנספורמציית לורנץ|טרנספורמציות לורנץ]] הן אקספוננטים של יוצרי הסיבובים וההאצות. בתורת [[חבורת לי|חבורות לי]] האקספוננט המטריציוני הוא [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]] מ[[אלגברת לי|אלגברת הלי]] אל החבורה.
+
+ההבדל העיקרי בין האקספוננט של מטריצה לאקספוננט של מספר הוא ש[[כפל מטריצות]] אינו [[קומוטטיביות|חילופי]]. לכן הזהות המוכרת <math>e^{X+Y} = e^X e^Y</math> נכונה רק כש-<math>X</math> ו-<math>Y</math> מתחלפות, ובמקרה הכללי מתקנים אותה בעזרת [[נוסחת בייקר–קמפבל–האוסדורף]] או [[נוסחת המכפלה של לי]]. הערך מפתח את ההגדרה ואת התכונות, גוזר את הנוסחאות הסגורות למקרים החשובים (מטריצות [[מטריצה נילפוטנטית|נילפוטנטיות]], [[מטריצה אלכסונית|אלכסוניות]] ו-2×2 כלליות), ומחשב ביד דוגמה מלאה לכל רעיון.
+
+[[קובץ:L4300-1-matrix-exponential.svg|ממוזער|900px|משמאל: השגיאה בקירוב <math>e^{X+Y}</math> על ידי מכפלה של <math>n</math> זוגות גורמים, עבור <math>X = \begin{pmatrix}0&1\\0&0\end{pmatrix}</math> ו-<math>Y = X^T</math>, שאינן מתחלפות. בנוסחת לי–טרוטר (כחול) השגיאה קטנה כמו <math>1/n</math>: היא 0.573 כש-n = 1 ו-0.0059 כש-n = 100. בפיצול הסימטרי של סטראנג (אדום) היא קטנה כמו <math>1/n^2</math>. באמצע: עיגול של מצבים התחלתיים ב[[מרחב פאזה|מרחב הפאזה]] (מקום, מהירות) שמוזז על ידי <math>e^{At}</math> בזמנים 0 עד 3. אצל [[מתנד הרמוני|המתנד ההרמוני]] (כחול) העיגול מסתובב ושטחו נשמר, כי <math>\det e^{At} = e^{t\,\mathrm{tr}A} = 1</math>. ב[[ריסון קריטי]] (אדום) העיגול נמעך אל הראשית ושטחו קטן כמו <math>e^{-2t}</math>; הכוכב הוא המצב <math>(2/e, -1/e)</math> שמחושב בערך עבור t = 1. מימין: השגיאה של סכום חלקי של טור טיילור של סיבוב בזווית <math>\theta</math>. כשהזווית גדולה, האיברים <math>\theta^k/k!</math> גדלים מאוד לפני שהם קטנים, השגיאה מגיעה לגבנון של <math>10^{7}</math> עבור <math>\theta = 20</math>, ושגיאות העיגול שנצברות בגבנון משאירות רצפה של כ-<math>10^{-8}</math>. זו הסיבה שאין מחשבים אקספוננט מטריציוני בסיכום ישיר של הטור.]]
+
+== הגדרה והתכנסות ==
+
+=== הגדרה ===
+תהי <math>X</math> מטריצה ריבועית מסדר <math>n\times n</math> עם מקדמים ממשיים או מרוכבים. מגדירים <math>X^0 = I</math>, <math>X^1 = X</math>, <math>X^2 = XX</math> וכן הלאה, ואת האקספוננט כסכום הטור
+:<math>e^X = \sum_{k=0}^{\infty} \frac{X^k}{k!}.</math>
+את הטור יש לקרוא רכיב אחר רכיב: הרכיב <math>(i,j)</math> של <math>e^X</math> הוא סכום הטור המספרי שאיבריו הם הרכיבים <math>(i,j)</math> של <math>X^k/k!</math>. צריך להראות שכל <math>n^2</math> הטורים האלה מתכנסים.
+
+=== מדוע הטור מתכנס ===
+הכלי הוא [[נורמת מטריצה|נורמה של מטריצות]] בעלת תכונת התת-כפליות, <math>\|AB\| \le \|A\|\,\|B\|</math>. דוגמה לנורמה כזו היא [[נורמת אופרטור|נורמת האופרטור]] <math>\|A\| = \max_{\|\mathbf{v}\|=1}\|A\mathbf{v}\|</math>. הצעדים:
+
+'''צעד 1, חסם על חזקה.''' מהפעלה חוזרת של התת-כפליות מקבלים <math>\|X^k\| = \|X\cdot X^{k-1}\| \le \|X\|\,\|X^{k-1}\| \le \cdots \le \|X\|^k</math>.
+
+'''צעד 2, השוואה לטור מספרי.''' לכן
+:<math>\sum_{k=0}^{\infty}\left\|\frac{X^k}{k!}\right\| \le \sum_{k=0}^{\infty}\frac{\|X\|^k}{k!} = e^{\|X\|} < \infty.</math>
+הטור של הנורמות חסום על ידי הטור המעריכי הרגיל של המספר <math>\|X\|</math>, שמתכנס לכל מספר. כלומר טור המטריצות [[התכנסות בהחלט|מתכנס בהחלט]].
+
+'''צעד 3, שלמות.''' מרחב המטריצות <math>n\times n</math> הוא מרחב נורמי ממימד סופי ולכן [[מרחב מטרי שלם|שלם]], ובמרחב שלם טור שמתכנס בהחלט מתכנס. בנוסף, כל רכיב של מטריצה חסום בערכו המוחלט על ידי נורמת האופרטור שלה, ולכן גם כל אחד מ-<math>n^2</math> הטורים המספריים מתכנס בהחלט.
+
+מאותו חישוב יוצא החסם השימושי <math>\|e^X\| \le e^{\|X\|}</math>. ההתכנסות היא אחידה על כל קבוצה חסומה של מטריצות, ולכן <math>e^X</math> היא פונקציה [[פונקציה רציפה|רציפה]] (ואף [[פונקציה אנליטית|אנליטית]]) של רכיבי <math>X</math>.
+
+=== דוגמה 1: מטריצה נילפוטנטית ===
+תהי <math>N = \begin{pmatrix}0&1\\0&0\end{pmatrix}</math>. כופלים:
+:<math>N^2 = \begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix} = \begin{pmatrix}0\cdot 0+1\cdot 0 & 0\cdot 1+1\cdot 0\\ 0 & 0\end{pmatrix} = \begin{pmatrix}0&0\\0&0\end{pmatrix}.</math>
+מכאן שכל החזקות מהשנייה והלאה מתאפסות, והטור נקטע אחרי שני איברים:
+:<math>e^{N} = I + N = \begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad e^{tN} = I + tN = \begin{pmatrix}1&t\\0&1\end{pmatrix}.</math>
+זו מטריצת "גזירה" (shear) שמזיזה כל נקודה במישור אופקית במרחק שווה לגובה שלה כפול <math>t</math>. כל מטריצה נילפוטנטית, כלומר כזו שעבורה <math>N^m = 0</math> לאיזה <math>m</math>, נותנת טור סופי, ו-<math>e^N</math> הוא [[פולינום]] ב-<math>N</math>.
+
+=== דוגמה 2: מטריצה אלכסונית ===
+חזקה של מטריצה אלכסונית היא המטריצה האלכסונית של החזקות: <math>\mathrm{diag}(a,b)^k = \mathrm{diag}(a^k,b^k)</math>. לכן בכל רכיב אלכסוני מופיע הטור המעריכי הרגיל:
+:<math>\exp\begin{pmatrix}a&0\\0&b\end{pmatrix} = \begin{pmatrix}\sum_k a^k/k! & 0\\ 0 & \sum_k b^k/k!\end{pmatrix} = \begin{pmatrix}e^a&0\\0&e^b\end{pmatrix}.</math>
+למשל <math>\exp(\mathrm{diag}(1,2)) = \mathrm{diag}(e, e^2) \approx \mathrm{diag}(2.718,\ 7.389)</math>. שימו לב שהאקספוננט פועל על המטריצה כולה, ולא רכיב רכיב: האקספוננט של <math>N</math> בדוגמה 1 אינו המטריצה <math>\begin{pmatrix}e^0&e^1\\e^0&e^0\end{pmatrix}</math>. רק במטריצה אלכסונית שתי הפעולות נותנות תוצאה דומה, ואפילו שם האפסים שמחוץ לאלכסון נשארים אפסים ואינם הופכים ל-<math>e^0 = 1</math>.
+
+== תכונות בסיסיות ==
+יהיו <math>X, Y</math> מטריצות <math>n\times n</math>, <math>a, b</math> מספרים ו-<math>P</math> מטריצה הפיכה. כל התכונות הבאות נובעות ישירות מהטור.
+
+# <math>e^{0} = I</math>: בטור נשאר רק האיבר <math>X^0 = I</math>.
+# <math>e^{X^T} = (e^X)^T</math> ו-<math>e^{X^*} = (e^X)^*</math>: [[מטריצה משוחלפת|השחלוף]] וה[[צמוד הרמיטי|צמוד ההרמיטי]] הם פעולות ליניאריות ורציפות, ומקיימים <math>(X^k)^T = (X^T)^k</math>, ולכן אפשר להעביר אותם לתוך הטור.
+# <math>e^{PXP^{-1}} = Pe^XP^{-1}</math>: מתקיים <math>(PXP^{-1})^k = PXP^{-1}PXP^{-1}\cdots PXP^{-1} = PX^kP^{-1}</math>, כי כל זוג <math>P^{-1}P</math> פנימי מצטמצם ל-<math>I</math>. מוציאים את <math>P</math> משמאל ואת <math>P^{-1}</math> מימין מכל איבר בטור. תכונה זו היא הבסיס לחישוב באמצעות [[לכסון מטריצות|לכסון]].
+# אם <math>XY = YX</math> אז <math>e^{X+Y} = e^Xe^Y</math> (ההוכחה בהמשך).
+# <math>e^{aX}e^{bX} = e^{(a+b)X}</math>, ובפרט <math>e^Xe^{-X} = I</math>: מקרה פרטי של התכונה הקודמת, כי <math>aX</math> ו-<math>bX</math> מתחלפות. לכן <math>e^X</math> תמיד הפיכה, וההופכית שלה היא <math>e^{-X}</math>.
+# <math>\frac{d}{dt}e^{tX} = Xe^{tX} = e^{tX}X</math> (ההוכחה בהמשך).
+# <math>\det(e^X) = e^{\operatorname{tr}X}</math> ([[נוסחת יעקובי]]; ההוכחה בהמשך).
+# אם <math>X</math> [[מטריצה סימטרית|סימטרית]] אז <math>e^X</math> סימטרית ו[[מטריצה מוגדרת חיובית|מוגדרת חיובית]]; אם <math>X</math> [[מטריצה אנטי-סימטרית|אנטי-סימטרית]] (<math>X^T = -X</math>) אז <math>e^X</math> [[מטריצה אורתוגונלית|אורתוגונלית]]; אם <math>X</math> [[מטריצה הרמיטית|הרמיטית]] אז <math>e^{iX}</math> [[מטריצה אוניטרית|אוניטרית]].
+
+הוכחת התכונה האחרונה למקרה האנטי-סימטרי: לפי תכונה 2, <math>(e^X)^Te^X = e^{X^T}e^X = e^{-X}e^X = I</math>, כאשר במעבר האחרון השתמשנו בכך ש-<math>-X</math> ו-<math>X</math> מתחלפות. המקרה ההרמיטי זהה: <math>(e^{iX})^* = e^{-iX^*} = e^{-iX}</math>, ולכן <math>(e^{iX})^*e^{iX} = I</math>. בנוסף <math>\det e^X = e^{\operatorname{tr}X} = e^0 = 1</math> במקרה האנטי-סימטרי, כי האלכסון של מטריצה אנטי-סימטרית ממשית הוא אפס. לכן האקספוננט של מטריצה אנטי-סימטרית ממשית הוא [[סיבוב]] (אורתוגונלית עם דטרמיננטה 1) ולא שיקוף.
+
+=== מטריצות מתחלפות: e^(X+Y) = e^X e^Y ===
+'''צעד 1, נוסחת הבינום.''' כש-<math>XY = YX</math> אפשר לסדר מחדש כל מכפלה של <math>X</math>-ים ו-<math>Y</math>-ים, ולכן [[הבינום של ניוטון|נוסחת הבינום]] חלה:
+:<math>(X+Y)^m = \sum_{k=0}^{m}\binom{m}{k}X^kY^{m-k}.</math>
+בלי חילופיות היא נכשלת כבר ב-<math>m=2</math>: <math>(X+Y)^2 = X^2 + XY + YX + Y^2</math>, ו-<math>XY+YX</math> שונה מ-<math>2XY</math>.
+
+'''צעד 2, הצבה.'''
+:<math>e^{X+Y} = \sum_{m=0}^{\infty}\frac{1}{m!}\sum_{k=0}^{m}\frac{m!}{k!\,(m-k)!}X^kY^{m-k} = \sum_{m=0}^{\infty}\sum_{k=0}^{m}\frac{X^k}{k!}\cdot\frac{Y^{m-k}}{(m-k)!}.</math>
+
+'''צעד 3, מכפלת קושי.''' הביטוי האחרון הוא בדיוק [[מכפלת קושי]] של שני הטורים <math>\sum_k X^k/k!</math> ו-<math>\sum_j Y^j/j!</math>: אוספים את כל הזוגות <math>(k, j)</math> עם <math>k+j = m</math>. מכיוון ששני הטורים מתכנסים בהחלט, מכפלת קושי שלהם מתכנסת למכפלת הסכומים, ולכן <math>e^{X+Y} = e^Xe^Y</math>.
+
+=== דוגמה 3: מטריצות שאינן מתחלפות ===
+ניקח <math>X = \begin{pmatrix}0&1\\0&0\end{pmatrix}</math> ו-<math>Y = X^T = \begin{pmatrix}0&0\\1&0\end{pmatrix}</math>. שתיהן נילפוטנטיות, ולפי דוגמה 1
+:<math>e^Xe^Y = (I+X)(I+Y) = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix} = \begin{pmatrix}1\cdot1+1\cdot1 & 1\cdot0+1\cdot1\\ 0\cdot1+1\cdot1 & 0\cdot0+1\cdot1\end{pmatrix} = \begin{pmatrix}2&1\\1&1\end{pmatrix}.</math>
+מצד שני, הסכום <math>J = X+Y = \begin{pmatrix}0&1\\1&0\end{pmatrix}</math> מקיים <math>J^2 = I</math>. לכן החזקות הזוגיות של <math>J</math> הן <math>I</math> והאי-זוגיות הן <math>J</math>, והטור מתפצל לשני טורים מספריים מוכרים:
+:<math>e^{J} = \left(1 + \tfrac{1}{2!} + \tfrac{1}{4!} + \cdots\right)I + \left(1 + \tfrac{1}{3!} + \tfrac{1}{5!}+\cdots\right)J = \cosh(1)\,I + \sinh(1)\,J \approx \begin{pmatrix}1.5431&1.1752\\1.1752&1.5431\end{pmatrix}.</math>
+התוצאות שונות: <math>e^{X+Y} \ne e^Xe^Y</math>. הסיבה היא שהמטריצות אינן מתחלפות: <math>XY = \begin{pmatrix}1&0\\0&0\end{pmatrix}</math> ואילו <math>YX = \begin{pmatrix}0&0\\0&1\end{pmatrix}</math>, ולכן ה[[קומוטטור]] הוא <math>[X,Y] = XY - YX = \begin{pmatrix}1&0\\0&-1\end{pmatrix} \ne 0</math>. נשים לב שגם הדטרמיננטות מסכימות: <math>\det(e^Xe^Y) = 2-1 = 1</math> ו-<math>\det e^{J} = \cosh^2 1 - \sinh^2 1 = 1</math>, בהתאם לנוסחת יעקובי, כי העקבות של <math>X</math>, של <math>Y</math> ושל <math>J</math> כולן אפס. ההבדל הוא במטריצות עצמן, לא בדטרמיננטה.
+
+== נגזרת ומשוואות דיפרנציאליות ליניאריות ==
+
+=== הנגזרת של e^(tX) ===
+מכיוון שטור חזקות מתכנס בהחלט ובאופן אחיד בכל קטע חסום, מותר לגזור אותו איבר איבר:
+:<math>\frac{d}{dt}e^{tX} = \frac{d}{dt}\sum_{k=0}^\infty \frac{t^kX^k}{k!} = \sum_{k=1}^\infty \frac{k\,t^{k-1}X^k}{k!} = X\sum_{k=1}^\infty \frac{t^{k-1}X^{k-1}}{(k-1)!} = X e^{tX}.</math>
+בצעד השלישי הוצאנו גורם <math>X</math> משמאל וצמצמנו <math>k/k! = 1/(k-1)!</math>. אפשר היה להוציא את <math>X</math> גם מימין, ולכן <math>Xe^{tX} = e^{tX}X</math>: <math>X</math> מתחלפת עם האקספוננט של עצמה. המשפחה <math>t\mapsto e^{tX}</math> היא '''תת-חבורה חד-פרמטרית''': <math>e^{sX}e^{tX} = e^{(s+t)X}</math>, והווקטור המשיק שלה ב-<math>t=0</math> הוא <math>X</math>.
+
+=== מערכת הומוגנית ===
+נתונה המערכת <math>\dot{\mathbf{y}}(t) = A\mathbf{y}(t)</math> עם תנאי התחלה <math>\mathbf{y}(0) = \mathbf{y}_0</math>, כאשר <math>A</math> מטריצה קבועה. לפי הנגזרת שחישבנו, <math>\mathbf{y}(t) = e^{At}\mathbf{y}_0</math> מקיים את המשוואה, ו-<math>e^{0}\mathbf{y}_0 = \mathbf{y}_0</math>. הפתרון גם יחיד: אם <math>\mathbf{z}(t)</math> פתרון כלשהו, נגזור את <math>e^{-At}\mathbf{z}(t)</math> לפי כלל המכפלה:
+:<math>\frac{d}{dt}\left(e^{-At}\mathbf{z}\right) = -Ae^{-At}\mathbf{z} + e^{-At}A\mathbf{z} = 0,</math>
+כי <math>A</math> מתחלפת עם <math>e^{-At}</math>. לכן <math>e^{-At}\mathbf{z}(t)</math> קבוע ושווה לערכו ב-<math>t=0</math>, כלומר <math>\mathbf{z}(t) = e^{At}\mathbf{y}_0</math>. המטריצה <math>e^{At}</math> נקראת [[מטריצה יסודית|מטריצת הפתרונות היסודית]] או '''המפיץ''' (propagator) של המערכת.
+
+=== מערכת לא הומוגנית ===
+עבור <math>\dot{\mathbf{y}} = A\mathbf{y} + \mathbf{b}(t)</math> משתמשים ב<nowiki/>[[גורם אינטגרציה]] <math>e^{-At}</math>, כמו במשוואה סקלרית: כופלים את שני האגפים ב-<math>e^{-At}</math>, ומקבלים
+:<math>\frac{d}{dt}\left(e^{-At}\mathbf{y}\right) = e^{-At}\left(\dot{\mathbf{y}} - A\mathbf{y}\right) = e^{-At}\mathbf{b}(t).</math>
+מבצעים אינטגרל מ-0 עד <math>t</math> וכופלים ב-<math>e^{At}</math>:
+:<math>\mathbf{y}(t) = e^{At}\mathbf{y}_0 + \int_0^t e^{A(t-s)}\mathbf{b}(s)\,ds.</math>
+זו '''נוסחת דוהאמל''' (או [[וריאציית הפרמטרים]]): התרומה של הכוח החיצוני ברגע <math>s</math> מתפשטת אל הרגע <math>t</math> בעזרת אותו מפיץ <math>e^{A(t-s)}</math>.
+
+=== דוגמה 4: המתנד ההרמוני ===
+המשוואה <math>\ddot{x} = -\omega^2x</math> של [[מתנד הרמוני]] היא מערכת מסדר ראשון במשתנים <math>(x, v)</math>, כאשר <math>v = \dot x</math>:
+:<math>\frac{d}{dt}\begin{pmatrix}x\\v\end{pmatrix} = A\begin{pmatrix}x\\v\end{pmatrix},\qquad A = \begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}.</math>
+'''צעד 1:''' <math>A^2 = \begin{pmatrix}0\cdot0+1\cdot(-\omega^2) & 0\\ 0 & -\omega^2\end{pmatrix} = -\omega^2 I</math>.
+
+'''צעד 2:''' לכן <math>(At)^{2m} = (-1)^m(\omega t)^{2m}I</math> ו-<math>(At)^{2m+1} = (-1)^m(\omega t)^{2m}\,At</math>.
+
+'''צעד 3:''' מפצלים את הטור לחזקות זוגיות ואי-זוגיות ומזהים את טורי [[קוסינוס]] ו[[סינוס]]:
+:<math>e^{At} = \sum_m\frac{(-1)^m(\omega t)^{2m}}{(2m)!}I + \frac{1}{\omega}\sum_m\frac{(-1)^m(\omega t)^{2m+1}}{(2m+1)!}A = \cos(\omega t)\,I + \frac{\sin(\omega t)}{\omega}A = \begin{pmatrix}\cos\omega t & \frac{\sin\omega t}{\omega}\\ -\omega\sin\omega t & \cos\omega t\end{pmatrix}.</math>
+'''מספרים:''' עם <math>\omega = 2</math> לשנייה, <math>x(0) = 1</math>, <math>v(0)=0</math> ו-<math>t = 0.5</math> שניות, <math>\omega t = 1</math> ו-
+:<math>x(0.5) = \cos 1 \approx 0.5403,\qquad v(0.5) = -2\sin 1 \approx -1.6829.</math>
+בדיקה: האנרגיה פרופורציונית ל-<math>v^2 + \omega^2x^2 = 2.8323 + 4\cdot 0.2919 = 4.000</math>, כמו ברגע ההתחלה (<math>0 + 4\cdot 1 = 4</math>). הדטרמיננטה של המפיץ היא <math>\cos^2\omega t + \sin^2\omega t = 1</math>, ולכן שטח של כל אזור במרחב הפאזה נשמר, כפי שדורש [[משפט ליוביל (מכניקה המילטונית)|משפט ליוביל]] (האיור, באמצע, בכחול).
+
+=== דוגמה 5: ריסון קריטי ומטריצה שאינה ניתנת ללכסון ===
+עבור [[מתנד הרמוני מרוסן]] <math>\ddot x + 2\gamma\dot x + \omega_0^2x = 0</math> עם <math>\omega_0 = \gamma = 1</math> ([[ריסון קריטי]]), המטריצה היא <math>A = \begin{pmatrix}0&1\\-1&-2\end{pmatrix}</math>. לפולינום האופייני <math>\lambda^2 + 2\lambda + 1 = (\lambda+1)^2</math> יש שורש כפול <math>\lambda = -1</math>, ויש רק וקטור עצמי אחד, ולכן <math>A</math> אינה ניתנת ללכסון.
+
+'''צעד 1, פירוק.''' כותבים <math>A = -I + B</math> עם <math>B = A + I = \begin{pmatrix}1&1\\-1&-1\end{pmatrix}</math>.
+
+'''צעד 2, נילפוטנטיות.''' <math>B^2 = \begin{pmatrix}1-1 & 1-1\\ -1+1 & -1+1\end{pmatrix} = 0</math>.
+
+'''צעד 3, חילופיות.''' <math>-I</math> מתחלפת עם כל מטריצה, ולכן <math>e^{At} = e^{-t I}e^{tB} = e^{-t}(I + tB) = e^{-t}\begin{pmatrix}1+t & t\\ -t & 1-t\end{pmatrix}</math>.
+
+'''מספרים:''' מ-<math>x(0)=1</math>, <math>v(0)=0</math> מקבלים <math>x(t) = e^{-t}(1+t)</math> ו-<math>v(t) = -te^{-t}</math>. ב-<math>t = 1</math>: <math>x = 2/e \approx 0.7358</math> ו-<math>v = -1/e \approx -0.3679</math> (הכוכב באיור). הגורם <math>t</math> שמופיע ליד <math>e^{-t}</math> הוא סימן ההיכר של [[צורת ז'ורדן|בלוק ז'ורדן]]: בכל מטריצה שאינה ניתנת ללכסון האקספוננט מכיל פולינומים ב-<math>t</math> כפול אקספוננטים. כאן <math>\det e^{At} = e^{-2t}\left[(1+t)(1-t)+t^2\right] = e^{-2t} = e^{t\,\mathrm{tr}A}</math>, ולכן שטחים במרחב הפאזה מתכווצים (האיור, באמצע, באדום).
+
+== הדטרמיננטה: נוסחת יעקובי ==
+'''טענה:''' <math>\det(e^X) = e^{\operatorname{tr}X}</math>.
+
+'''צעד 1, פונקציה של t.''' נגדיר <math>f(t) = \det(e^{tX})</math>. מכפליות הדטרמיננטה ותכונת תת-החבורה נותנות <math>f(t+h) = \det(e^{tX}e^{hX}) = f(t)\,f(h)</math>.
+
+'''צעד 2, h קטן.''' <math>e^{hX} = I + hX + O(h^2)</math>. כשמפתחים את <math>\det(I + hX)</math>, האיברים מסדר ראשון ב-<math>h</math> באים רק ממכפלת האיברים האלכסוניים <math>\prod_i(1 + hX_{ii})</math>, ולכן <math>\det(I + hX + O(h^2)) = 1 + h\operatorname{tr}X + O(h^2)</math>.
+
+'''צעד 3, משוואה דיפרנציאלית.''' <math>f'(t) = \lim_{h\to0}\frac{f(t)f(h) - f(t)}{h} = f(t)\operatorname{tr}X</math>, עם <math>f(0) = 1</math>. הפתרון היחיד הוא <math>f(t) = e^{t\operatorname{tr}X}</math>, ובפרט עבור <math>t = 1</math> מקבלים את הטענה.
+
+'''מסקנות:''' הדטרמיננטה של <math>e^X</math> אף פעם אינה אפס, ולכן <math>e^X</math> הפיכה; ואם <math>X</math> ממשית אז <math>\det e^X > 0</math>. מכאן שמטריצה ממשית עם דטרמיננטה שלילית, כמו שיקוף, אינה אקספוננט של אף מטריצה ממשית.
+
+'''דוגמה 6.''' עבור <math>A = \begin{pmatrix}1&2\\0&3\end{pmatrix}</math>, עם ערכים עצמיים 1 ו-3, מקבלים (בשיטה של הסעיף הבא) <math>e^A = \begin{pmatrix}e & e^3 - e\\ 0 & e^3\end{pmatrix} \approx \begin{pmatrix}2.718 & 17.367\\ 0 & 20.086\end{pmatrix}</math>. הדטרמיננטה היא <math>e\cdot e^3 = e^4 \approx 54.60</math>, ואכן <math>\operatorname{tr}A = 4</math>.
+
+== שיטות חישוב ==
+
+=== לכסון ===
+אם <math>A = PDP^{-1}</math> עם <math>D = \mathrm{diag}(\lambda_1,\ldots,\lambda_n)</math>, אז לפי תכונה 3 ודוגמה 2, <math>e^A = P\,\mathrm{diag}(e^{\lambda_1},\ldots,e^{\lambda_n})\,P^{-1}</math>.
+
+'''דוגמה 7.''' <math>A = \begin{pmatrix}2&1\\1&2\end{pmatrix}</math>.
+* '''ערכים עצמיים:''' <math>\det(A - \lambda I) = (2-\lambda)^2 - 1 = 0</math>, ולכן <math>\lambda = 3</math> ו-<math>\lambda = 1</math>.
+* '''וקטורים עצמיים:''' <math>(1,1)</math> עבור 3 ו-<math>(1,-1)</math> עבור 1. לכן <math>P = \begin{pmatrix}1&1\\1&-1\end{pmatrix}</math> ו-<math>P^{-1} = \tfrac12 P</math>.
+* '''הרכבה:'''
+:<math>e^A = \begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}e^3&0\\0&e\end{pmatrix}\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix} = \frac12\begin{pmatrix}e^3+e & e^3-e\\ e^3-e & e^3+e\end{pmatrix} \approx \begin{pmatrix}11.402 & 8.684\\ 8.684 & 11.402\end{pmatrix}.</math>
+
+=== מטריצה 2×2 כללית: נוסחת סילבסטר ===
+את כל הדוגמאות שלמעלה אפשר לאחד בנוסחה אחת, שנובעת מ[[משפט קיילי–המילטון]].
+
+'''צעד 1, הפרדת העקבה.''' כותבים <math>A = sI + B</math> עם <math>s = \tfrac12\operatorname{tr}A</math>. אז <math>B</math> בעלת עקבה אפס, ו-<math>sI</math> מתחלפת עם <math>B</math>, ולכן <math>e^{A} = e^{s}e^{B}</math>.
+
+'''צעד 2, קיילי–המילטון.''' למטריצה <math>2\times2</math> בעלת עקבה אפס, <math>B = \begin{pmatrix}p&q\\r&-p\end{pmatrix}</math>, חישוב ישיר נותן <math>B^2 = (p^2+qr)I = -\det(B)\,I</math>. נסמן <math>\Delta = -\det B</math>.
+
+'''צעד 3, פיצול הטור.''' כמו בדוגמאות 3 ו-4, <math>B^{2m} = \Delta^m I</math> ו-<math>B^{2m+1} = \Delta^m B</math>. אם <math>\Delta > 0</math>, נסמן <math>\mu = \sqrt\Delta</math>, ונקבל
+:<math>e^{A} = e^{s}\left[\cosh(\mu)\,I + \frac{\sinh\mu}{\mu}\,B\right].</math>
+אם <math>\Delta < 0</math>, עם <math>\nu = \sqrt{-\Delta}</math>, הפונקציות ההיפרבוליות הופכות לטריגונומטריות: <math>e^A = e^s\left[\cos(\nu)I + \frac{\sin\nu}{\nu}B\right]</math>. אם <math>\Delta = 0</math>, <math>B</math> נילפוטנטית ו-<math>e^A = e^s(I + B)</math>.
+
+'''בדיקה על דוגמה 7:''' <math>s = 2</math>, <math>B = \begin{pmatrix}0&1\\1&0\end{pmatrix}</math>, <math>\Delta = 1</math>. לכן <math>e^A = e^2(\cosh 1\cdot I + \sinh 1\cdot B)</math>, והרכיב האלכסוני הוא <math>e^2\cosh 1 = e^2\cdot\frac{e + e^{-1}}{2} = \frac{e^3 + e}{2} \approx 7.389\cdot 1.5431 \approx 11.402</math>, כמו בלכסון. '''בדיקה על דוגמה 6:''' <math>s = 2</math>, <math>B = \begin{pmatrix}-1&2\\0&1\end{pmatrix}</math>, <math>\Delta = 1</math>, והרכיב <math>(1,2)</math> הוא <math>e^2\sinh(1)\cdot 2 = e^3 - e</math>. '''בדיקה על דוגמה 5:''' <math>s = -t</math>, <math>\Delta = 0</math>, ומתקבלת שוב <math>e^{-t}(I + tB)</math>.
+
+ההכללה לכל סדר <math>n</math> היא [[נוסחת סילבסטר]] (או שיטת לגראנז'–סילבסטר): לפי קיילי–המילטון, <math>e^{tA}</math> הוא פולינום ב-<math>A</math> ממעלה <math>n-1</math> לכל היותר, שמקדמיו נקבעים מכך שהפולינום צריך להתלכד עם <math>e^{t\lambda}</math> על הערכים העצמיים (ועם הנגזרות שלו על ערכים עצמיים מרובים).
+
+=== צורת ז'ורדן ===
+כל מטריצה מרוכבת דומה ל[[צורת ז'ורדן]] שלה, שהיא סכום ישר של בלוקים <math>J = \lambda I + N</math>, כאשר <math>N</math> היא מטריצת ההזזה הנילפוטנטית בגודל הבלוק <math>m</math>. מכיוון ש-<math>\lambda I</math> ו-<math>N</math> מתחלפות,
+:<math>e^{tJ} = e^{\lambda t}\left(I + tN + \frac{t^2N^2}{2!} + \cdots + \frac{t^{m-1}N^{m-1}}{(m-1)!}\right).</math>
+דוגמה 5 היא המקרה <math>m = 2</math>. לכן הרכיבים של <math>e^{At}</math> הם תמיד צירופים של <math>t^je^{\lambda t}</math>, כאשר <math>j</math> קטן מגודל בלוק ז'ורדן המתאים. שיטה קרובה היא [[פירוק ז'ורדן–שבלה]] <math>A = S + N</math>, שבו <math>S</math> ניתנת ללכסון, <math>N</math> נילפוטנטית והן מתחלפות, ולכן <math>e^A = e^Se^N</math>.
+
+=== הטלות ===
+אם <math>P^2 = P</math> ([[הטלה (אלגברה ליניארית)|הטלה]]) אז <math>P^k = P</math> לכל <math>k \ge 1</math>, ולכן
+:<math>e^{tP} = I + \left(t + \frac{t^2}{2!} + \cdots\right)P = I + (e^t - 1)P.</math>
+לדוגמה, עבור ההטלה <math>P = \mathrm{diag}(1, 0)</math> מתקבל <math>e^{P} = \mathrm{diag}(e, 1)</math>, כפי שגם דוגמה 2 נותנת.
+
+=== חישוב נומרי ===
+סיכום ישיר של טור טיילור הוא שיטה גרועה כשהנורמה של המטריצה גדולה: האיברים <math>\|X\|^k/k!</math> גדלים מאוד לפני שהם קטנים, ושגיאת העיגול היחסית של האיברים הגדולים נשארת בתוצאה, שיכולה להיות קטנה מאוד (האיור, מימין). המאמר הקלאסי של מולר ו-ואן לואן, "תשע-עשרה דרכים מפוקפקות לחשב את האקספוננט של מטריצה" (1978, ומהדורה מעודכנת ב-2003), סקר את השיטות ואת כשליהן. השיטה המקובלת כיום, שבה משתמשות MATLAB, ‏GNU Octave, ‏R ו-SciPy, היא '''הקטנה והעלאה בריבוע''' (scaling and squaring) עם [[קירוב פאדה]]:
+# מחלקים את המטריצה ב-<math>2^s</math> כך שהנורמה של <math>X/2^s</math> תהיה קטנה מ-1 בערך;
+# מקרבים את <math>e^{X/2^s}</math> על ידי קירוב פאדה, מנה של שני פולינומים ב-<math>X/2^s</math>, שמדויק מאוד לארגומנט קטן;
+# מעלים בריבוע <math>s</math> פעמים, לפי <math>e^X = \left(e^{X/2^s}\right)^{2^s}</math>.
+הצעד השלישי מבוסס על התכונה <math>e^{aX}e^{bX} = e^{(a+b)X}</math>, שחלה כי <math>X</math> מתחלפת עם עצמה.
+
+== סיבובים ומכניקת הקוונטים ==
+
+=== סיבוב במישור ===
+יוצר הסיבוב במישור הוא <math>G = \begin{pmatrix}0&-1\\1&0\end{pmatrix}</math>, והוא מקיים <math>G^2 = -I</math>. כמו בדוגמה 4,
+:<math>e^{\theta G} = \cos\theta\,I + \sin\theta\,G = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}.</math>
+זו בדיוק מטריצת הסיבוב בזווית <math>\theta</math>, ובכך היא מקבילה של [[נוסחת אוילר]] <math>e^{i\theta} = \cos\theta + i\sin\theta</math>: המטריצה <math>G</math> ממלאת את תפקיד היחידה המדומה <math>i</math>. סיבוב "אינפיניטסימלי" <math>I + \varepsilon G</math> שמופעל <math>n</math> פעמים עם <math>\varepsilon = \theta/n</math> נותן <math>(I + \theta G/n)^n</math>, שמתכנס ל-<math>e^{\theta G}</math> כש-<math>n\to\infty</math>, כמו <math>(1 + x/n)^n \to e^x</math>.
+
+=== סיבוב במרחב: נוסחת רודריגס ===
+סיבוב סביב ציר שכיוונו וקטור יחידה <math>\hat{\mathbf{n}} = (n_x, n_y, n_z)</math> נוצר על ידי המטריצה האנטי-סימטרית
+:<math>K = \begin{pmatrix}0 & -n_z & n_y\\ n_z & 0 & -n_x\\ -n_y & n_x & 0\end{pmatrix},\qquad K\mathbf{v} = \hat{\mathbf{n}}\times\mathbf{v}.</math>
+'''צעד 1:''' בעזרת זהות [[מכפלה וקטורית משולשת|המכפלה הווקטורית המשולשת]], <math>K^2\mathbf{v} = \hat{\mathbf n}\times(\hat{\mathbf n}\times\mathbf v) = \hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v) - \mathbf v</math>, ולכן <math>K^3\mathbf v = \hat{\mathbf n}\times\left[\hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v) - \mathbf v\right] = -K\mathbf v</math>. כלומר <math>K^3 = -K</math>.
+
+'''צעד 2:''' מכאן <math>K^{2m+1} = (-1)^mK</math> ו-<math>K^{2m} = (-1)^{m-1}K^2</math> עבור <math>m\ge1</math>. מקבצים את הטור:
+:<math>e^{\theta K} = I + \left(\theta - \frac{\theta^3}{3!} + \cdots\right)K + \left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \cdots\right)K^2 = I + \sin\theta\,K + (1-\cos\theta)\,K^2.</math>
+זו [[נוסחת הסיבוב של רודריגס]].
+
+'''דוגמה 8.''' סיבוב ברבע סיבוב (<math>\theta = \pi/2</math>) סביב ציר <math>z</math>: <math>K = \begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}</math>, <math>K^2 = \mathrm{diag}(-1,-1,0)</math>, ו-
+:<math>e^{(\pi/2)K} = I + K + K^2 = \begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}.</math>
+המטריצה שולחת את <math>\hat x</math> ל-<math>\hat y</math> ואת <math>\hat y</math> ל-<math>-\hat x</math>, ומשאירה את <math>\hat z</math> במקומו, כמצופה מסיבוב ב-90 מעלות נגד כיוון השעון סביב <math>z</math>.
+
+=== אופרטור ההתפתחות בזמן ===
+ב[[מכניקת הקוונטים]], [[משוואת שרדינגר]] <math>i\hbar\,\frac{d}{dt}|\psi\rangle = H|\psi\rangle</math> עם [[המילטוניאן]] שאינו תלוי בזמן היא מערכת ליניארית עם המטריצה <math>A = -iH/\hbar</math>, ולכן <math>|\psi(t)\rangle = e^{-iHt/\hbar}|\psi(0)\rangle</math>. מכיוון ש-<math>H</math> הרמיטית, אופרטור ההתפתחות אוניטרי, וזה מבטיח שימור של ההסתברות הכוללת.
+
+'''דוגמה 9.''' עבור [[מטריצות פאולי|מטריצת פאולי]] <math>\sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}</math>, שמקיימת <math>\sigma_x^2 = I</math>, הפיצול לחזקות זוגיות ואי-זוגיות נותן <math>e^{-i\theta\sigma_x} = \cos\theta\,I - i\sin\theta\,\sigma_x</math>. עבור <math>\theta = \pi/2</math> מתקבל <math>-i\sigma_x</math>, שהופך ספין "למעלה" לספין "למטה" (עד כדי פאזה). זו הפעולה של פולס <math>\pi</math> ב[[תהודה מגנטית גרעינית|תהודה מגנטית]].
+
+== מטריצות שאינן מתחלפות: לי–טרוטר ובייקר–קמפבל–האוסדורף ==
+
+=== נוסחת המכפלה של לי ===
+גם כש-<math>X</math> ו-<math>Y</math> אינן מתחלפות מתקיים
+:<math>e^{X+Y} = \lim_{n\to\infty}\left(e^{X/n}e^{Y/n}\right)^n.</math>
+'''הסבר:''' לפי הפיתוח <math>e^{X/n}e^{Y/n} = I + \frac{X+Y}{n} + \frac{X^2 + 2XY + Y^2}{2n^2} + O(n^{-3})</math>, ואילו <math>e^{(X+Y)/n} = I + \frac{X+Y}{n} + \frac{X^2 + XY + YX + Y^2}{2n^2} + O(n^{-3})</math>. ההפרש בכל גורם הוא <math>\frac{[X,Y]}{2n^2} + O(n^{-3})</math>. כשמכפילים <math>n</math> גורמים, השגיאות מצטברות לשגיאה מסדר <math>n\cdot n^{-2} = 1/n</math>, שהולכת לאפס. הפיצול הסימטרי של סטראנג, <math>\left(e^{X/2n}e^{Y/n}e^{X/2n}\right)^n</math>, מבטל את השגיאה מסדר <math>n^{-2}</math> בכל גורם, ולכן שגיאתו הכוללת קטנה כמו <math>1/n^2</math> (האיור, משמאל). זה הבסיס לשיטות [[פירוק סוזוקי–טרוטר|טרוטר–סוזוקי]] בסימולציות קוונטיות.
+
+'''דוגמה 10, n = 2 בדוגמה 3.''' <math>e^{X/2} = \begin{pmatrix}1&\frac12\\0&1\end{pmatrix}</math> ו-<math>e^{Y/2} = \begin{pmatrix}1&0\\\frac12&1\end{pmatrix}</math>, ולכן
+:<math>e^{X/2}e^{Y/2} = \begin{pmatrix}1+\frac14 & \frac12\\ \frac12 & 1\end{pmatrix},\qquad \left(e^{X/2}e^{Y/2}\right)^2 = \begin{pmatrix}\frac{25}{16}+\frac14 & \frac58+\frac12\\ \frac58+\frac12 & \frac14+1\end{pmatrix} = \begin{pmatrix}1.8125&1.125\\1.125&1.25\end{pmatrix}.</math>
+בהשוואה לערך המדויק <math>\begin{pmatrix}1.5431&1.1752\\1.1752&1.5431\end{pmatrix}</math> הקירוב עם <math>n = 2</math> קרוב יותר מ-<math>e^Xe^Y = \begin{pmatrix}2&1\\1&1\end{pmatrix}</math> (המקרה <math>n=1</math>), ועם <math>n = 100</math> הרכיבים הם <math>1.5490, 1.1752, 1.5372</math>.
+
+=== נוסחת בייקר–קמפבל–האוסדורף ===
+עבור <math>X</math> ו-<math>Y</math> קטנות מספיק, [[נוסחת בייקר–קמפבל–האוסדורף]] נותנת מטריצה <math>Z</math> עם <math>e^Xe^Y = e^Z</math>:
+:<math>Z = X + Y + \frac12[X,Y] + \frac1{12}\big([X,[X,Y]] + [Y,[Y,X]]\big) + \cdots</math>
+כל האיברים מעבר ל-<math>X+Y</math> הם קומוטטורים, ולכן <math>Z</math> נקבע כולו על ידי מבנה [[אלגברת לי]] שנוצרת מ-<math>X</math> ו-<math>Y</math>. האיבר <math>\tfrac12[X,Y]</math> נגזר מהשוואת הסדר השני: <math>e^Xe^Y = I + X + Y + \tfrac12(X^2 + 2XY + Y^2) + \cdots</math>, ו-<math>e^Z = I + Z + \tfrac12Z^2+\cdots</math>; אם <math>Z = X + Y + W</math> עם <math>W</math> מסדר שני, אז <math>\tfrac12(X+Y)^2 + W = \tfrac12(X^2 + 2XY + Y^2)</math>, ולכן <math>W = \tfrac12(XY - YX)</math>. מקרה פרטי חשוב: אם <math>[X,Y]</math> מתחלף עם <math>X</math> ועם <math>Y</math> (כמו ב[[יחסי החילוף הקנוניים]] של מקום ותנע), הטור נקטע ומתקבלת הנוסחה המדויקת <math>e^Xe^Y = e^{X+Y+\frac12[X,Y]}</math>, שמשמשת בתיאור [[מצב קוהרנטי|מצבים קוהרנטיים]].
+
+=== אי-שוויון גולדן–תומפסון ===
+עבור מטריצות הרמיטיות <math>A, B</math> מתקיים [[אי-שוויון גולדן–תומפסון]] <math>\operatorname{tr}e^{A+B} \le \operatorname{tr}\left(e^Ae^B\right)</math>, עם שוויון כשהן מתחלפות. האי-שוויון חשוב ב[[מכניקה סטטיסטית|מכניקה סטטיסטית]] קוונטית, כי <math>\operatorname{tr}e^{-\beta H}</math> היא [[פונקציית החלוקה]]. '''דוגמה 11:''' <math>A = \mathrm{diag}(1, 0)</math>, <math>B = \begin{pmatrix}0&1\\1&0\end{pmatrix}</math>. הערכים העצמיים של <math>A + B = \begin{pmatrix}1&1\\1&0\end{pmatrix}</math> הם <math>(1\pm\sqrt5)/2</math>, כלומר 1.618 ו-‎−0.618, ולכן <math>\operatorname{tr}e^{A+B} = e^{1.618} + e^{-0.618} \approx 5.043 + 0.539 = 5.582</math>. מצד שני, <math>e^A = \mathrm{diag}(e, 1)</math> ו-<math>e^B = \cosh 1\cdot I + \sinh 1\cdot B</math>, ולכן <math>\operatorname{tr}(e^Ae^B) = e\cosh 1 + \cosh 1 = (e+1)\cosh 1 \approx 5.738</math>. אכן <math>5.582 \le 5.738</math>.
+
+== התמרת לפלס והרזולבנטה ==
+עבור <math>\operatorname{Re}s</math> גדול מהחלק הממשי של כל הערכים העצמיים של <math>A</math>,
+:<math>\int_0^\infty e^{-st}e^{At}\,dt = (sI - A)^{-1}.</math>
+'''גזירה:''' מכיוון ש-<math>sI</math> מתחלפת עם <math>A</math>, <math>e^{-st}e^{At} = e^{(A - sI)t}</math>, וזו נגזרת של <math>(A - sI)^{-1}e^{(A - sI)t}</math>. האינטגרל הוא <math>(A-sI)^{-1}\left[e^{(A-sI)t}\right]_0^\infty = (A - sI)^{-1}(0 - I) = (sI - A)^{-1}</math>, כי <math>e^{(A-sI)t}\to0</math> כשכל הערכים העצמיים של <math>A - sI</math> בעלי חלק ממשי שלילי. כך [[התמרת לפלס]] הופכת את חישוב האקספוננט לחישוב של מטריצה הופכית, וזו הדרך המקובלת ב[[תורת הבקרה]].
+
+'''דוגמה 12, המתנד.''' עבור <math>A = \begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}</math>, <math>sI - A = \begin{pmatrix}s&-1\\\omega^2&s\end{pmatrix}</math>. כפל ישיר נותן <math>\begin{pmatrix}s&-1\\\omega^2&s\end{pmatrix}\begin{pmatrix}s&1\\-\omega^2&s\end{pmatrix} = (s^2+\omega^2)I</math>, ולכן
+:<math>(sI-A)^{-1} = \frac{1}{s^2+\omega^2}\begin{pmatrix}s&1\\-\omega^2&s\end{pmatrix}.</math>
+ההתמרות ההפוכות של <math>s/(s^2+\omega^2)</math> ושל <math>1/(s^2+\omega^2)</math> הן <math>\cos\omega t</math> ו-<math>\sin(\omega t)/\omega</math>, ומתקבל שוב המפיץ של דוגמה 4.
+
+== ההעתקה המעריכית ותורת לי ==
+ההעתקה <math>X\mapsto e^X</math> מעבירה את מרחב המטריצות <math>\mathfrak{gl}(n)</math> אל [[החבורה הליניארית הכללית]] <math>GL(n)</math>. היא מעבירה מטריצות בעלות עקבה אפס אל [[החבורה הליניארית המיוחדת]], מטריצות אנטי-סימטריות אל [[חבורת הסיבובים|חבורת הסיבובים]] <math>SO(n)</math>, ומטריצות אנטי-הרמיטיות אל [[חבורה אוניטרית|החבורה האוניטרית]]. זו הדוגמה הקונקרטית של [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]] מאלגברת לי אל חבורת לי: האלגברה היא אוסף "הכיוונים האינפיניטסימליים" (ה[[מטריצת סיבוב אינפיניטסימלית|יוצרים]]), והאקספוננט בונה מהם את הטרנספורמציות הסופיות.
+
+'''על (סוריקטיביות).''' מעל המרוכבים, כל מטריצה הפיכה היא אקספוננט של מטריצה כלשהי: מספיק לבדוק זאת לבלוק ז'ורדן <math>\lambda(I + N')</math> עם <math>\lambda\ne0</math>, ולוקחים <math>\log\lambda\cdot I + \log(I + N')</math>, כאשר טור הלוגריתם של <math>I + N'</math> סופי כי <math>N'</math> נילפוטנטית. מעל הממשיים זה לא נכון: מעבר למטריצות עם דטרמיננטה שלילית, גם <math>M = \begin{pmatrix}-1&1\\0&-1\end{pmatrix}</math>, שהדטרמיננטה שלה 1, אינה אקספוננט של מטריצה ממשית. '''נימוק:''' אם <math>e^B = M</math>, כל ערך עצמי <math>\mu</math> של <math>B</math> מקיים <math>e^\mu = -1</math>, ולכן <math>\mu = i\pi(2k+1)</math> אינו ממשי. ל-<math>B</math> ממשית ערכים עצמיים לא ממשיים מופיעים בזוגות צמודים <math>\mu, \bar\mu</math>, ששונים זה מזה, ולכן <math>B</math> ניתנת ללכסון, וגם <math>e^B</math> ניתנת ללכסון. אבל <math>M</math> היא בלוק ז'ורדן שאינו ניתן ללכסון, סתירה.
+
+'''נגזרת של האקספוננט.''' כשהמטריצה עצמה תלויה בפרמטר, <math>X = X(t)</math>, ו-<math>X'</math> אינה מתחלפת עם <math>X</math>, הנגזרת אינה <math>X'e^X</math> אלא
+:<math>\frac{d}{dt}e^{X(t)} = \int_0^1 e^{\alpha X}\,X'\,e^{(1-\alpha)X}\,d\alpha.</math>
+כש-<math>X'</math> מתחלפת עם <math>X</math>, האינטגרנד אינו תלוי ב-<math>\alpha</math> ומתקבל <math>X'e^X</math>. מסיבה דומה, למערכת <math>\dot{\mathbf y} = A(t)\mathbf y</math> עם מטריצה משתנה הפתרון אינו <math>e^{\int A\,dt}</math> אלא אם המטריצות <math>A(t)</math> מתחלפות זו עם זו בזמנים שונים; במקרה הכללי משתמשים ב[[פיתוח מגנוס]] או ב[[אקספוננט סדור בזמן]].
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/MatrixExponential.lean MatrixExponential.lean]. בקובץ אין אקסיומה ניסיונית: האקספוננט של מטריצה הוא מתמטיקה טהורה, והערך אינו מצטט ערך מדוד. מוכחות בו הזהויות המטריציוניות שעליהן נשענות כל הנוסחאות הסגורות בערך: <math>N^2 = 0</math> למטריצת הגזירה, <math>G^2 = -I</math> ליוצר הסיבוב, <math>J^2 = I</math>, <math>(A+I)^2 = 0</math> בריסון קריטי, <math>A^2 = -\omega^2 I</math> במתנד, משפט קיילי–המילטון למטריצה 2×2 בעלת עקבה אפס, <math>K^3 = -K</math> ורבע הסיבוב <math>I + K + K^2</math> בנוסחת רודריגס. כן מוכחים: <math>e^Xe^Y = \begin{pmatrix}2&1\\1&1\end{pmatrix}</math>, הקומוטטור <math>\mathrm{diag}(1,-1)</math>, מכפלת לי–טרוטר עם n = 2, הלכסון של <math>\begin{pmatrix}2&1\\1&2\end{pmatrix}</math>, הזהות <math>e^2\cosh 1 = (e^3+e)/2</math> והחסם <math>11.40 < (e^3+e)/2 < 11.41</math>, הדטרמיננטה <math>e^{a+b}</math> של אקספוננט משולש עליון, <math>\det e^{At} = 1</math> למתנד, הרזולבנטה של המתנד, והערך <math>2/e</math> בין 0.7357 ל-0.7358 בריסון הקריטי. התכנסות הטור, נוסחת יעקובי הכללית, נוסחת המכפלה של לי ונוסחת BCH כגבולות, אי-שוויון גולדן–תומפסון והאיור אינם מנוסחים בקובץ.
+
+== ראו גם ==
+* [[פונקציה מעריכית]]
+* [[מטריצת סיבוב אינפיניטסימלית]]
+* [[העתק זוויתי]]
+* [[נוסחת בייקר–קמפבל–האוסדורף]]
+* [[צורת ז'ורדן]]
+* [[משפט קיילי–המילטון]]
+* [[חבורת לי]]
+* [[אופרטור התפתחות בזמן]]
+
+[[קטגוריה:אלגברה ליניארית]]
+[[קטגוריה:מטריצות]]
+[[קטגוריה:חבורות לי]]
+[[קטגוריה:משוואות דיפרנציאליות רגילות]]

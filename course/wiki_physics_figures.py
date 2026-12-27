@@ -55423,6 +55423,69 @@ def _l2106():
     plt.tight_layout()
     save('L2106-1-lyman')
 
+@fig('L4300-1-matrix-exponential')
+def _l4300():
+    def expm(M, terms=60):
+        # scaling and squaring with a Taylor core (good enough for a figure)
+        nrm = np.abs(M).sum(axis=1).max()
+        s = max(0, int(np.ceil(np.log2(max(nrm, 1e-16)))) + 1)
+        Ms = M / 2.0**s
+        E = np.eye(len(M)); T = np.eye(len(M))
+        for k in range(1, terms):
+            T = T @ Ms / k; E = E + T
+        for _ in range(s):
+            E = E @ E
+        return E
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # 1: Lie-Trotter and Strang splitting errors
+    X = np.array([[0., 1.], [0., 0.]]); Y = X.T
+    exact = expm(X + Y)
+    ns = np.unique(np.logspace(0, 3, 25).astype(int))
+    e1, e2 = [], []
+    for n in ns:
+        L = np.linalg.matrix_power(expm(X / n) @ expm(Y / n), n)
+        S = np.linalg.matrix_power(expm(X / (2 * n)) @ expm(Y / n) @ expm(X / (2 * n)), n)
+        e1.append(np.linalg.norm(L - exact, 2)); e2.append(np.linalg.norm(S - exact, 2))
+    ax[0].loglog(ns, e1, 'o-', color=BLUE, ms=4, label='Lie-Trotter (e^{X/n} e^{Y/n})^n')
+    ax[0].loglog(ns, e2, 's-', color=RED, ms=4, label='Strang (e^{X/2n} e^{Y/n} e^{X/2n})^n')
+    ax[0].loglog(ns, 0.57 / ns, ':', color='0.4', label='slope -1')
+    ax[0].loglog(ns, 0.2 / ns**2, '--', color='0.4', label='slope -2')
+    ax[0].set_xlabel('number of factors n'); ax[0].set_ylabel('spectral-norm error')
+    ax[0].set_title('Splitting e^(X+Y) for X = [[0,1],[0,0]], Y = X^T\n(n = 1: error 0.573, n = 100: 0.0059)', fontsize=10)
+    ax[0].legend(fontsize=8)
+    # 2: phase-space flow of x'' = -x and of critical damping
+    th = np.linspace(0, 2 * np.pi, 200)
+    circ = np.vstack([1.0 + 0.25 * np.cos(th), 0.25 * np.sin(th)])
+    A1 = np.array([[0., 1.], [-1., 0.]]); A2 = np.array([[0., 1.], [-1., -2.]])
+    for t, a in zip([0, 0.75, 1.5, 2.25, 3.0], [1, .8, .6, .45, .35]):
+        P1 = expm(A1 * t) @ circ; P2 = expm(A2 * t) @ circ
+        ax[1].fill(P1[0], P1[1], color=BLUE, alpha=0.25 * a); ax[1].plot(P1[0], P1[1], color=BLUE, lw=1)
+        ax[1].fill(P2[0], P2[1], color=RED, alpha=0.25 * a); ax[1].plot(P2[0], P2[1], color=RED, lw=1)
+    tt = np.linspace(0, 6, 300)
+    ax[1].plot(np.cos(tt), -np.sin(tt), color=BLUE, lw=0.6, ls=':')
+    xc = np.exp(-tt) * (1 + tt); vc = -tt * np.exp(-tt)
+    ax[1].plot(xc, vc, color=RED, lw=0.6, ls=':')
+    ax[1].plot([2 / np.e], [-1 / np.e], 'k*', ms=10)
+    ax[1].annotate('(2/e, -1/e) at t = 1', xy=(2 / np.e, -1 / np.e), xytext=(-0.2, -0.45), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    ax[1].set_aspect('equal'); ax[1].set_xlabel('position x'); ax[1].set_ylabel('velocity v')
+    ax[1].set_title('A disc of initial states moved by e^(At), t = 0 ... 3\nblue: oscillator (area kept, det = 1); red: critical damping (det = e^(-2t))', fontsize=10)
+    # 3: truncated Taylor series for a large rotation generator
+    for theta, col in [(2.0, GREEN), (10.0, BLUE), (20.0, RED)]:
+        G = np.array([[0., -theta], [theta, 0.]])
+        R = np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]])
+        E = np.eye(2); T = np.eye(2); errs = []; Ks = np.arange(0, 80)
+        for k in Ks:
+            if k > 0:
+                T = T @ G / k; E = E + T
+            errs.append(max(np.linalg.norm(E - R, 2), 1e-17))
+        ax[2].semilogy(Ks, errs, color=col, lw=2, label='theta = %g' % theta)
+    ax[2].axhline(1.0, color='0.6', lw=0.8)
+    ax[2].set_xlabel('number of Taylor terms kept'); ax[2].set_ylabel('error of partial sum')
+    ax[2].set_title('Partial sums of e^(theta G), G = [[0,-1],[1,0]]\nthe error first grows like theta^k / k! before it falls', fontsize=10)
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4300-1-matrix-exponential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
