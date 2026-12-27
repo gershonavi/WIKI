@@ -5733,3 +5733,8 @@ Status: proposed, not yet edited.
 ## 1362. Theta function
 - The reference to Yi (2004) is listed twice with the same DOI, and a visible "ISBN / Date incompatibility" template error remains in the reference list.
 - Status: proposed, not yet edited.
+
+## 1363. Inelastic collision
+- The remark on ballistic pendulums says that these problems "obey the conservation of kinetic energy only when the block swings to its largest angle". Kinetic energy is not conserved during the swing; it is converted into potential energy. What is conserved after the impact is the mechanical energy (kinetic plus potential), and the kinetic energy is lost in the impact itself. The sentence should be rewritten.
+- The closing remark that for e different from 1 the total energy is not conserved should say "total kinetic energy"; the total energy is always conserved.
+- Status: proposed, not yet edited.

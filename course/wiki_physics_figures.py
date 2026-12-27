@@ -62584,6 +62584,39 @@ def _h3005():
     plt.tight_layout()
     save('H3005-1-theta-function')
 
+@fig('L2310-1-inelastic')
+def _l2310():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e_ = np.linspace(0, 1, 50)
+    ax[0].plot(e_, 2 - 3 * e_, color=BLUE, lw=2.5, label='v1 (2 kg, came in at 5 m/s)')
+    ax[0].plot(e_, 2 + 2 * e_, color=RED, lw=2.5, label='v2 (3 kg, was at rest)')
+    ax[0].axhline(2, color='gray', ls=':'); ax[0].text(0.62, 2.12, 'centre of mass: 2 m/s', fontsize=9)
+    for x in (0, 0.5, 1):
+        ax[0].plot([x, x], [2 - 3 * x, 2 + 2 * x], 'ko', ms=5)
+    ax[0].set_xlabel('coefficient of restitution e'); ax[0].set_ylabel('velocity after the collision (m/s)')
+    ax[0].set_title('From sticking (e = 0) to elastic (e = 1)'); ax[0].legend(fontsize=9, loc='lower left')
+    r = np.logspace(-2.3, 2.3, 200)
+    for ee, col in [(0, RED), (0.5, GREEN), (0.8, BLUE), (1, 'gray')]:
+        ax[1].semilogx(r, 100 * (1 - ee ** 2) * r / (1 + r), color=col, lw=2.2, label='e = %g' % ee)
+    for x, s, dx, dy in [(0.01, 'hammer on nail', 0.55, 6), (1, 'two equal cars', 1.25, -5), (100, 'hammer on anvil', 0.13, -14)]:
+        ax[1].plot(x, 100 * x / (1 + x), 'ko', ms=6); ax[1].text(x * dx, 100 * x / (1 + x) + dy, s, fontsize=9)
+    ax[1].set_xlabel('target mass / projectile mass'); ax[1].set_ylabel('kinetic energy lost (%)')
+    ax[1].set_title('Target at rest: how much is lost'); ax[1].legend(fontsize=9, loc='center left'); ax[1].set_ylim(-3, 105)
+    g, ec = 9.81, 0.8
+    t0 = np.sqrt(2 / g); T, Y = list(np.linspace(0, t0, 40)), list(1 - 0.5 * g * np.linspace(0, t0, 40) ** 2)
+    t = t0
+    for k in range(1, 40):
+        v = ec ** k * np.sqrt(2 * g); d = 2 * v / g; s = np.linspace(0, d, 40)
+        T += list(t + s); Y += list(v * s - 0.5 * g * s ** 2); t += d
+    ax[2].plot(T, Y, color=BLUE, lw=2)
+    tt = np.linspace(0, 9 * t0, 100)
+    ax[2].axvline(9 * t0, color=RED, ls='--'); ax[2].text(9 * t0 - 0.07, 0.6, 'all bounces done at %.2f s' % (9 * t0), rotation=90, ha='right', va='center', color=RED, fontsize=9)
+    ax[2].set_xlim(0, 4.6); ax[2].set_ylim(0, 1.05)
+    ax[2].set_xlabel('time (s)'); ax[2].set_ylabel('height (m)')
+    ax[2].set_title('Ball dropped from 1 m, e = 0.8')
+    plt.tight_layout()
+    save('L2310-1-inelastic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
