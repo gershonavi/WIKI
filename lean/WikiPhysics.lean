@@ -1447,3 +1447,4 @@ import WikiPhysics.BoltzmannConstant
 import WikiPhysics.PascalUnit
 import WikiPhysics.OpticalCavity
 import WikiPhysics.GleasonTheorem
+import WikiPhysics.LegendreSymbolArticle
