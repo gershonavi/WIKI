@@ -63730,6 +63730,34 @@ def _h1011():
     plt.tight_layout()
     save('H1011-1-crystallography')
 
+@fig('H3011-1-steradian')
+def _h3011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.arccos(1 - 1 / (2 * np.pi)); p = np.linspace(-t, t, 100)
+    a.add_patch(Circle((0, 0), 1, fc='none', ec='k', lw=1.5))
+    a.fill(np.r_[0, np.sin(p)], np.r_[0, np.cos(p)], color=BLUE, alpha=.15); a.plot(np.sin(p), np.cos(p), color=BLUE, lw=5)
+    for s in (1, -1): a.plot([0, s * np.sin(t)], [0, np.cos(t)], color='k', lw=1.2)
+    q = np.linspace(-t, t, 60); a.plot(.35 * np.sin(q), .35 * np.cos(q), color=RED, lw=1.8); a.text(0, .42, '65.5 deg', color=RED, ha='center', fontsize=11)
+    a.plot([-np.sin(t), np.sin(t)], [np.cos(t)] * 2, '--', color=GREEN, lw=1.2); a.text(.62, .85, 'h = 0.159 r', color=GREEN, fontsize=11)
+    a.text(0, 1.08, 'cap area = r^2', color=BLUE, ha='center', fontsize=12); a.text(-.42, .3, 'r', fontsize=12)
+    a.set_xlim(-1.15, 1.35); a.set_ylim(-1.1, 1.25); a.set_aspect('equal'); a.axis('off'); a.set_title('A cone of one steradian')
+    b = ax[1]
+    it = [('1 square degree', 3.0462e-4), ('10 msr detector', .01), ('1 steradian', 1), ('octant (cube corner)', np.pi / 2), ('half sphere', 2 * np.pi), ('whole sphere', 4 * np.pi)]
+    y = np.arange(len(it)); v = np.array([x[1] for x in it]) / 4 / np.pi * 100
+    b.barh(y, v, left=1e-3, color=[RED if n == '1 steradian' else BLUE for n, _ in it], alpha=.75); b.set_xscale('log'); b.set_xlim(1e-3, 1500)
+    b.set_yticks(y); b.set_yticklabels([n for n, _ in it])
+    for i, w in enumerate(v): b.text(w * 1.3 + 1e-3, i, f'{w:.3g}%', va='center', fontsize=10)
+    b.set_xlabel('percent of all directions'); b.set_title('Share of the sphere')
+    d = ax[2]
+    O = np.logspace(-2, np.log10(4 * np.pi), 200)
+    d.loglog(O, 1000 / O, color=BLUE, lw=2.4)
+    for o, s in [(4 * np.pi, 'all directions: 79.6 cd'), (1, '1 sr: 1000 cd'), (.1, '0.1 sr: 10 000 cd')]:
+        d.plot(o, 1000 / o, 'o', color='k'); d.text(o * (.62 if o > 5 else 1.25), 1000 / o * (.95 if o > 5 else 1.1), s, fontsize=10, ha='right' if o > 5 else 'left')
+    d.set_xlabel('solid angle of the beam (sr)'); d.set_ylabel('luminous intensity (cd)'); d.set_title('1000 lumens, focused')
+    plt.tight_layout()
+    save('H3011-1-steradian')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
