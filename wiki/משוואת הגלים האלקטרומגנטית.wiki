@@ -1,0 +1,139 @@
+'''משוואת הגלים האלקטרומגנטית''' היא [[משוואה דיפרנציאלית חלקית]] מסדר שני שמתארת את ההתפשטות של [[גל אלקטרומגנטי|גלים אלקטרומגנטיים]] — [[אור]], [[גלי רדיו]], [[קרינת רנטגן]] וכל שאר ה[[ספקטרום אלקטרומגנטי|ספקטרום]] — בריק או בתווך. זו הצורה התלת-ממדית של [[משוואת הגלים]]. בתווך הומוגני וללא מטענים וזרמים היא נכתבת, עבור [[שדה חשמלי|השדה החשמלי]] <math>\mathbf E</math> ועבור [[שדה מגנטי|השדה המגנטי]] <math>\mathbf B</math>:
+:<math>\nabla^2\mathbf E-\frac{1}{v_{ph}^2}\frac{\partial^2\mathbf E}{\partial t^2}=0,\qquad \nabla^2\mathbf B-\frac{1}{v_{ph}^2}\frac{\partial^2\mathbf B}{\partial t^2}=0,\qquad v_{ph}=\frac{1}{\sqrt{\mu\varepsilon}},</math>
+כאשר <math>\nabla^2</math> הוא [[אופרטור לפלס]], <math>\mu</math> ה[[פרמאביליות מגנטית|פרמאביליות]] ו-<math>\varepsilon</math> ה[[פרמיטיביות]] של התווך, ו-<math>v_{ph}</math> [[מהירות פאזה|מהירות הפאזה]]. בריק <math>v_{ph}=c=1/\sqrt{\mu_0\varepsilon_0}=299\,792\,458</math> מטר לשנייה, [[מהירות האור]].
+
+המשוואה נגזרת מ[[משוואות מקסוול]], והגזירה שלה ב-1865 הייתה אחד מרגעי השיא של הפיזיקה במאה ה-19: [[ג'יימס קלרק מקסוול]] מצא שהשדות החשמלי והמגנטי יכולים להתקדם כגל, חישב את מהירות הגל ממדידות חשמליות ומגנטיות בלבד, וגילה שהיא שווה למהירות האור שנמדדה באופטיקה. כך התברר שאור הוא גל אלקטרומגנטי. הפתרונות של המשוואה '''רוחביים''': השדות החשמלי והמגנטי ניצבים לכיוון ההתקדמות וזה לזה.
+
+הערך גוזר את המשוואה צעד אחר צעד, מוודא שגל מישורי פותר אותה, מחשב דוגמאות מספריות (מהירות האור מ-<math>\mu_0</math> ו-<math>\varepsilon_0</math>, השדות באלומת לייזר ובאור השמש, עומק החדירה במי ים), ומציג את הצורה היחסותית, את הפוטנציאלים המעוכבים ואת המשוואה בחומר.
+
+[[קובץ:L3411-1-em-wave-equation.svg|ממוזער|900px|משמאל: גל מישורי מונוכרומטי. השדה החשמלי (אדום, בכיוון x) והשדה המגנטי (כחול, מוכפל ב-c, בכיוון y) נמצאים באותה פאזה, ושניהם ניצבים לכיוון ההתקדמות z. באמצע: פתרון של ד'אלמבר, <math>f(z-ct)</math> — פולס שמתקדם בלי לשנות את צורתו, 0.2998 מטר בכל ננו-שנייה. מימין: במוליך הגל דועך, ועומק החדירה <math>\sqrt{2/\omega\mu\sigma}</math> קטן עם התדירות. במי ים, בתדירות 10 קילו-הרץ, הוא כ-2.5 מטר.]]
+
+== מקור המשוואה ==
+מקסוול הגיע למשוואה בשלבים. ב-1861, במאמר "[[על קווי כוח פיזיקליים]]", הוסיף ל[[חוק אמפר]] איבר חדש, [[זרם העתקה|זרם ההעתקה]], בעזרת מודל מכני של מערבולות באתר. במאמר "[[תאוריה דינמית של השדה האלקטרומגנטי]]" (1865) השתמש באיבר הזה ישירות, בלי המודל המכני. בחלק השישי של המאמר, "תאוריה אלקטרומגנטית של האור", צירף את זרם ההעתקה ליתר המשוואות וקיבל משוואת גלים שמהירותה שווה למהירות האור. הוא סיכם שההתאמה בין התוצאות מראה שאור ומגנטיות הם תופעות של אותו חומר, ושאור הוא הפרעה אלקטרומגנטית שמתפשטת לפי חוקי האלקטרומגנטיות.
+
+הגזירה המקורית של מקסוול נעשתה ברכיבים ובפוטנציאלים. בהוראה המודרנית מחליפים אותה בגזירה קצרה, ששילבה בין חוק אמפר המתוקן ל[[חוק פאראדיי]] בכתיב הווקטורי של [[אוליבר הוויסייד]], והיא מוצגת להלן. את קיום הגלים אישר בניסוי [[היינריך הרץ]] ב-1887.
+
+== גזירה בריק ==
+בריק, ללא מטענים וזרמים, משוואות מקסוול הן:
+:<math>\nabla\cdot\mathbf E=0,\qquad \nabla\cdot\mathbf B=0,\qquad \nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\qquad \nabla\times\mathbf B=\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}.</math>
+שתי האחרונות מצמדות את השדות: שינוי בזמן של אחד יוצר רוטור של האחר. הרעיון הוא להפעיל רוטור פעם נוספת ולהפריד ביניהם.
+
+'''צעד 1 — רוטור של חוק פאראדיי.'''
+:<math>\nabla\times(\nabla\times\mathbf E)=-\nabla\times\frac{\partial\mathbf B}{\partial t}=-\frac{\partial}{\partial t}(\nabla\times\mathbf B).</math>
+החלפנו את סדר הגזירה במקום ובזמן, שמותר עבור שדות חלקים.
+
+'''צעד 2 — הצבת חוק אמפר–מקסוול.''' באגף ימין <math>\nabla\times\mathbf B=\mu_0\varepsilon_0\,\partial\mathbf E/\partial t</math>, ולכן
+:<math>\nabla\times(\nabla\times\mathbf E)=-\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}.</math>
+כאן בדיוק נכנס זרם ההעתקה. בלעדיו, אגף ימין היה אפס, ולא היה גל.
+
+'''צעד 3 — זהות הרוטור הכפול.''' לכל שדה וקטורי <math>\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E</math>. אפשר לבדוק זאת ברכיב x: הרכיב <math>x</math> של <math>\nabla\times(\nabla\times\mathbf E)</math> הוא <math>\partial_y(\partial_xE_y-\partial_yE_x)-\partial_z(\partial_zE_x-\partial_xE_z)</math>; מוסיפים ומחסרים <math>\partial_x^2E_x</math> ומקבלים <math>\partial_x(\partial_xE_x+\partial_yE_y+\partial_zE_z)-(\partial_x^2+\partial_y^2+\partial_z^2)E_x</math>.
+
+'''צעד 4 — חוק גאוס.''' בריק <math>\nabla\cdot\mathbf E=0</math>, ולכן האיבר הראשון נעלם. נשאר:
+:<math>\nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2}.</math>
+'''צעד 5 — אותו דבר לשדה המגנטי.''' רוטור של חוק אמפר–מקסוול, הצבת חוק פאראדיי ו-<math>\nabla\cdot\mathbf B=0</math> נותנים <math>\nabla^2\mathbf B=\mu_0\varepsilon_0\,\partial^2\mathbf B/\partial t^2</math>.
+
+השוואה למשוואת הגלים הכללית, <math>\nabla^2u=v^{-2}\partial^2u/\partial t^2</math>, מראה שהגל מתקדם במהירות
+:<math>c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}.</math>
+
+'''דוגמה: מהירות האור משני קבועים.''' עם הערכים של [[CODATA]] 2018, <math>\mu_0=1.25663706212\times10^{-6}</math> N/A² ו-<math>\varepsilon_0=8.8541878128\times10^{-12}</math> F/m:
+:<math>\mu_0\varepsilon_0=1.11265\times10^{-17}\ \text{s}^2/\text{m}^2,\qquad c=\frac{1}{\sqrt{1.11265\times10^{-17}}}=2.99792\times10^{8}\ \text{m/s}.</math>
+מקסוול עשה חישוב דומה עם היחס בין יחידות המטען האלקטרוסטטיות והאלקטרומגנטיות שמדדו [[וילהלם וובר|וובר]] וקולראוש ב-1856, וקיבל ערך קרוב למהירות האור שמדד [[ארמן פיזו|פיזו]]. כיום היחס הפוך: מאז [[הגדרה מחדש של יחידות SI ב-2019|הגדרת היחידות מחדש ב-2019]], <math>c</math> מוגדר במדויק, ו-<math>\mu_0</math> הוא גודל נמדד (<math>\mu_0/4\pi\times10^{-7}=1.00000000055</math>), ו-<math>\varepsilon_0=1/(\mu_0c^2)</math> נגזר ממנו. ראו [[פרמאביליות הריק]] ו[[פרמיטיביות הריק]].
+
+== פתרונות המשוואה ההומוגנית ==
+=== פתרון ד'אלמבר בממד אחד ===
+אם השדה תלוי רק ב-<math>z</math> וב-<math>t</math>, המשוואה היא <math>\partial_z^2E=c^{-2}\partial_t^2E</math>. כל פונקציה מהצורה <math>E=f(z-ct)+g(z+ct)</math> פותרת אותה: לפי [[כלל השרשרת]], <math>\partial_z^2f(z-ct)=f''</math> ו-<math>\partial_t^2f(z-ct)=c^2f''</math>. האיבר <math>f(z-ct)</math> הוא צורה שמתקדמת ימינה במהירות <math>c</math> בלי להשתנות (ראו האיור), ו-<math>g(z+ct)</math> מתקדמת שמאלה. בריק אין [[נפיצה (פיזיקה)|נפיצה]]: פולס קצר, המורכב מתדירויות רבות, שומר על צורתו.
+
+=== גל מישורי מונוכרומטי ===
+הפתרון הבסיסי הוא גל [[סינוס]]י בתדירות אחת:
+:<math>\mathbf E(\mathbf r,t)=\mathbf E_0\cos(\mathbf k\cdot\mathbf r-\omega t),</math>
+עם [[וקטור גל]] <math>\mathbf k</math> ו[[תדירות זוויתית]] <math>\omega=2\pi f</math>. נבדוק את התנאים לכך שזה פתרון, בכיוון <math>\mathbf k=k\hat z</math>.
+
+'''צעד 1 — הגזירות.''' <math>\partial_z\cos(kz-\omega t)=-k\sin(kz-\omega t)</math> ו-<math>\partial_z^2\cos(kz-\omega t)=-k^2\cos(kz-\omega t)</math>. באותו אופן <math>\partial_t^2\cos(kz-\omega t)=-\omega^2\cos(kz-\omega t)</math>.
+
+'''צעד 2 — הצבה.''' <math>-k^2\cos-c^{-2}(-\omega^2\cos)=0</math>, כלומר
+:<math>\omega=ck\qquad\text{or}\qquad \lambda f=c .</math>
+זה '''יחס הנפיצה''' בריק. מהירות הפאזה <math>\omega/k</math> ומהירות החבורה <math>d\omega/dk</math> שוות שתיהן ל-<math>c</math>.
+
+'''צעד 3 — רוחביות.''' משוואת הגלים לבדה מתירה כל כיוון של <math>\mathbf E_0</math>, אבל חוק גאוס <math>\nabla\cdot\mathbf E=0</math> נותן <math>-\mathbf k\cdot\mathbf E_0\sin(\cdots)=0</math>, כלומר <math>\mathbf E_0\perp\mathbf k</math>. בריק אין גל אלקטרומגנטי אורכי.
+
+'''צעד 4 — השדה המגנטי.''' נבחר <math>\mathbf E=E_0\hat x\cos(kz-\omega t)</math>. רכיב y של הרוטור הוא <math>(\nabla\times\mathbf E)_y=\partial_zE_x-\partial_xE_z=\partial_zE_x</math>, ולכן חוק פאראדיי נותן <math>\partial_tB_y=-\partial_zE_x=E_0k\sin(kz-\omega t)</math>. אינטגרציה בזמן נותנת <math>B_y=(E_0k/\omega)\cos(kz-\omega t)=(E_0/c)\cos(kz-\omega t)</math>. (בדיקה: <math>\partial_tB_y=(E_0/c)\,\omega\sin(kz-\omega t)=E_0k\sin(kz-\omega t)</math>, כי <math>\omega/c=k</math>.) כלומר:
+:<math>\mathbf B=\frac1c\hat{\mathbf k}\times\mathbf E,\qquad B_0=\frac{E_0}{c}.</math>
+השדות באותה פאזה, ניצבים זה לזה, ו-<math>\mathbf E\times\mathbf B</math> מצביע בכיוון ההתקדמות.
+
+'''דוגמה: מצביע לייזר ירוק.''' עבור <math>\lambda=532</math> ננומטר:
+* <math>f=c/\lambda=2.998\times10^8/532\times10^{-9}=5.635\times10^{14}</math> הרץ.
+* <math>k=2\pi/\lambda=1.181\times10^7</math> רדיאן למטר.
+* אם משרעת השדה החשמלי היא <math>E_0=100</math> V/m, אז <math>B_0=E_0/c=3.34\times10^{-7}</math> טסלה — קטן פי מאה בערך מהשדה המגנטי של כדור הארץ.
+* העוצמה הממוצעת (ממוצע [[וקטור פוינטינג]]) היא <math>I=\tfrac12c\varepsilon_0E_0^2=\tfrac12\times2.998\times10^8\times8.854\times10^{-12}\times10^4=13.3</math> W/m².
+
+'''דוגמה: אור השמש.''' מחוץ לאטמוספירה עוצמת אור השמש היא כ-1361 W/m². אם נתייחס אליו כגל מונוכרומטי שקול, <math>E_0=\sqrt{2I/c\varepsilon_0}=\sqrt{2\times1361/(2.998\times10^8\times8.854\times10^{-12})}\approx1012</math> V/m, ו-<math>B_0\approx3.4</math> מיקרו-טסלה. השדות של אור יומיומי חלשים בהרבה מהשדות שבתוך אטום (כ-<math>5\times10^{11}</math> V/m), ולכן אופטיקה רגילה היא ליניארית.
+
+=== קיטוב ===
+מאחר ש-<math>\mathbf E_0</math> ניצב ל-<math>\mathbf k</math>, יש לו שני רכיבים בלתי תלויים, ולכן לכל <math>\mathbf k</math> יש שני מצבי [[קיטוב]]. בגל עם <math>\mathbf E=E_0(\hat x\cos\phi+\hat y\sin\phi)\cos(kz-\omega t)</math> הקיטוב '''קווי'''. אם שני הרכיבים מוזזים ברבע מחזור, <math>\mathbf E=E_0[\hat x\cos(kz-\omega t)+\hat y\sin(kz-\omega t)]</math>, קצה הווקטור מסתובב במעגל: קיטוב '''מעגלי'''. במקרה הכללי הקיטוב אליפטי. שני מצבי הקיטוב הם המקור לגורם 2 בספירת המצבים ב[[קרינת גוף שחור]].
+
+=== פירוק ספקטרלי ופירוק לקטבים ===
+המשוואה ליניארית, ולכן סכום של פתרונות הוא פתרון. כל פתרון בריק אפשר לכתוב כסופרפוזיציה של גלים מישוריים ([[התמרת פורייה]]):
+:<math>\mathbf E(\mathbf r,t)=\int\frac{d^3k}{(2\pi)^3}\left[\tilde{\mathbf E}(\mathbf k)\,e^{i(\mathbf k\cdot\mathbf r-\omega_kt)}+\text{c.c.}\right],\qquad \omega_k=c|\mathbf k|,\quad \mathbf k\cdot\tilde{\mathbf E}=0 .</math>
+גלים אמיתיים מוגבלים במקום ובזמן, ולכן הם תמיד צירוף של תדירויות רבות. עבור קרינה ממקור מקומי, כמו [[אנטנה]] או גרעין שפולט [[קרינת גמא]], נוח יותר פירוק לגלים כדוריים, ב[[פירוק לקטבים]] (multipole expansion) עם [[הרמוניות כדוריות]] ו[[פונקציות הנקל כדוריות]]. הפירוק נעשה על <math>\mathbf r\cdot\mathbf E</math> ו-<math>\mathbf r\cdot\mathbf B</math>, משום שעבור שדה שהדיברגנץ שלו אפס <math>\nabla^2(\mathbf r\cdot\mathbf F)=\mathbf r\cdot(\nabla^2\mathbf F)+2\nabla\cdot\mathbf F=\mathbf r\cdot(\nabla^2\mathbf F)</math>, ולכן גם הם מקיימים את [[משוואת הלמהולץ]].
+
+== המשוואה עם מקורות: פוטנציאלים מעוכבים ==
+כשיש מטענים וזרמים, נוח לעבוד עם [[פוטנציאל חשמלי|הפוטנציאל הסקלרי]] <math>\varphi</math> ו[[פוטנציאל וקטורי מגנטי|הפוטנציאל הווקטורי]] <math>\mathbf A</math>, עם <math>\mathbf B=\nabla\times\mathbf A</math> ו-<math>\mathbf E=-\nabla\varphi-\partial_t\mathbf A</math>. אז שתי משוואות מקסוול ההומוגניות מתקיימות אוטומטית.
+
+'''צעד 1.''' מחוק גאוס, <math>\nabla\cdot\mathbf E=\rho/\varepsilon_0</math>: <math>-\nabla^2\varphi-\partial_t(\nabla\cdot\mathbf A)=\rho/\varepsilon_0</math>.
+
+'''צעד 2.''' מחוק אמפר–מקסוול, עם זהות הרוטור הכפול: <math>\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A=\mu_0\mathbf J-c^{-2}\partial_t\nabla\varphi-c^{-2}\partial_t^2\mathbf A</math>.
+
+'''צעד 3 — כיול לורנץ.''' לפוטנציאלים יש חופש [[סימטריית כיול|כיול]], ומותר לבחור <math>\nabla\cdot\mathbf A+c^{-2}\partial_t\varphi=0</math> ([[כיול לורנץ]]). עם הבחירה הזו האיברים המעורבים מתבטלים, ומתקבלות שתי משוואות גלים לא הומוגניות נפרדות:
+:<math>\nabla^2\varphi-\frac{1}{c^2}\frac{\partial^2\varphi}{\partial t^2}=-\frac{\rho}{\varepsilon_0},\qquad \nabla^2\mathbf A-\frac{1}{c^2}\frac{\partial^2\mathbf A}{\partial t^2}=-\mu_0\mathbf J .</math>
+
+'''צעד 4 — הפתרון.''' הפתרון הסיבתי (שבו התוצאה באה אחרי הסיבה) הוא '''הפוטנציאל המעוכב''':
+:<math>\varphi(\mathbf r,t)=\frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\mathbf r',t_r)}{|\mathbf r-\mathbf r'|}d^3r',\qquad t_r=t-\frac{|\mathbf r-\mathbf r'|}{c},</math>
+ובאופן דומה עבור <math>\mathbf A</math> עם <math>\mu_0\mathbf J/4\pi</math>. זה בדיוק [[חוק קולון]], אלא שהמטען נלקח ב"זמן המעוכב" <math>t_r</math>: ההשפעה מגיעה במהירות האור. דוגמה: שינוי בזרם במרחק מטר אחד מורגש אחרי <math>1/c=3.34</math> ננו-שניות — הסיבה שבמעגלים מהירים אורך החוטים חשוב. מהפוטנציאלים המעוכבים נגזרים [[פוטנציאלי ליינארד–ויכרט]] של מטען נקודתי נע ו[[נוסחת לרמור]] לקרינה של מטען מואץ.
+
+== הצורה היחסותית ==
+בכתיב של [[תורת היחסות הפרטית]], הפוטנציאלים מתאחדים ל[[ארבע-פוטנציאל]] <math>A^\mu=(\varphi/c,\mathbf A)</math>, והמקורות ל[[ארבע-זרם]] <math>J^\mu=(c\rho,\mathbf J)</math>. כיול לורנץ הוא <math>\partial_\mu A^\mu=0</math>, ושתי המשוואות שלמעלה הן משוואה אחת:
+:<math>\Box A^\mu=-\mu_0J^\mu,\qquad \Box\equiv\nabla^2-\frac{1}{c^2}\frac{\partial^2}{\partial t^2}=-\partial_\nu\partial^\nu</math>
+(בחתימה <math>(+,-,-,-)</math>). [[אופרטור ד'אלמבר]] <math>\Box</math> אינווריאנטי תחת [[טרנספורמציית לורנץ|טרנספורמציות לורנץ]], ולכן המשוואה נראית אותו דבר בכל מערכת ייחוס אינרציאלית, ומהירות הגל, <math>c</math>, זהה בכולן. ההבחנה הזו — שמשוואות מקסוול אינן אינווריאנטיות תחת [[טרנספורמציית גלילאו|טרנספורמציות גלילאו]] — הייתה מנקודות המוצא של תורת היחסות.
+
+'''הגזירה.''' משוואות מקסוול הלא הומוגניות הן <math>\partial_\mu F^{\mu\nu}=\mu_0J^\nu</math>, עם <math>F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu</math>. הצבה נותנת <math>\partial_\mu\partial^\mu A^\nu-\partial^\nu(\partial_\mu A^\mu)=\mu_0J^\nu</math>. בכיול לורנץ האיבר השני נעלם, ונשאר <math>\partial_\mu\partial^\mu A^\nu=\mu_0J^\nu</math>, שהוא <math>\Box A^\nu=-\mu_0J^\nu</math>.
+
+'''מרחב-זמן עקום.''' ב[[תורת היחסות הכללית]] הנגזרות הופכות ל[[נגזרת קווריאנטית|נגזרות קווריאנטיות]], וכשמחליפים את סדר הגזירה מופיע איבר של [[טנזור ריצ'י]]: <math>A^{\alpha;\beta}{}_{;\beta}-R^\alpha{}_\beta A^\beta=-\mu_0J^\alpha</math>, עם תנאי כיול לורנץ מוכלל <math>A^\mu{}_{;\mu}=0</math>. העקמומיות גורמת, למשל, ל[[עדשה כבידתית|כפיפת אור]] ליד מסות.
+
+== משוואת הגלים בחומר ==
+=== מבודד ליניארי ===
+בתווך הומוגני, איזוטרופי וליניארי מחליפים <math>\mu_0\to\mu=\mu_r\mu_0</math> ו-<math>\varepsilon_0\to\varepsilon=\varepsilon_r\varepsilon_0</math>, והמהירות היא
+:<math>v=\frac{1}{\sqrt{\mu\varepsilon}}=\frac{c}{n},\qquad n=\sqrt{\varepsilon_r\mu_r},</math>
+כאשר <math>n</math> הוא [[מקדם שבירה|מקדם השבירה]]. ברוב החומרים השקופים <math>\mu_r\approx1</math>, ולכן <math>n\approx\sqrt{\varepsilon_r}</math> ([[יחס מקסוול]]). היחס הזה מתקיים רק אם משתמשים ב-<math>\varepsilon_r</math> בתדירות של הגל. דוגמה: למים יש <math>\varepsilon_r\approx80</math> בתדירויות נמוכות, ולכן <math>\sqrt{80}\approx8.9</math>, אבל מקדם השבירה האופטי שלהם הוא 1.33. ההבדל נובע מכך שהמולקולות הקוטביות אינן מספיקות להסתובב בתדירות של אור. זו [[נפיצה (אופטיקה)|נפיצה]]: <math>\varepsilon</math> תלוי בתדירות, ולכן גם המהירות.
+
+לגל מונוכרומטי <math>\mathbf E(\mathbf r)e^{-i\omega t}</math> המשוואה הופכת ל[[משוואת הלמהולץ]]:
+:<math>\nabla^2\mathbf E+k^2\mathbf E=0,\qquad k=\omega\sqrt{\mu\varepsilon}=\frac{n\omega}{c}.</math>
+שימו לב שבתווך <math>k=n\omega/c</math>, ולא <math>\omega/c</math> כמו בריק.
+
+=== מוליך: גלים מרוסנים ===
+במוליך עם [[מוליכות חשמלית|מוליכות]] <math>\sigma</math> נוסף זרם <math>\mathbf J=\sigma\mathbf E</math>, וחוק אמפר–מקסוול הוא <math>\nabla\times\mathbf B=\mu\sigma\mathbf E+\mu\varepsilon\,\partial_t\mathbf E</math>. אותה גזירה נותנת
+:<math>\nabla^2\mathbf E=\mu\sigma\frac{\partial\mathbf E}{\partial t}+\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2},</math>
+[[משוואת הטלגרף]]. האיבר של הנגזרת הראשונה גורם לריסון. במוליך טוב (<math>\sigma\gg\omega\varepsilon</math>) הוא שולט, ולגל <math>e^{i(kz-\omega t)}</math> מתקבל <math>k^2=i\omega\mu\sigma</math>, כלומר <math>k=(1+i)/\delta</math> עם '''עומק החדירה''' ([[אפקט העור|עומק העור]])
+:<math>\delta=\sqrt{\frac{2}{\omega\mu\sigma}}.</math>
+השדה דועך פי <math>e</math> לאורך <math>\delta</math>. (הגזירה: <math>\sqrt i=(1+i)/\sqrt2</math>, ולכן <math>k=\sqrt{\omega\mu\sigma}\,(1+i)/\sqrt2</math>.)
+
+'''דוגמה: תקשורת עם צוללות.''' במי ים <math>\sigma\approx4</math> S/m. בתדירות 10 קילו-הרץ:
+:<math>\delta=\sqrt{\frac{2}{2\pi\times10^4\times4\pi\times10^{-7}\times4}}=\sqrt{\frac{62.5}{\pi^2}}\approx2.5\ \text{m}.</math>
+בעומק של עשרה מטרים האות נחלש פי <math>e^{4}\approx55</math> בשדה. לכן משדרים לצוללות בתדירויות נמוכות מאוד (VLF ו-ELF), שבהן <math>\delta</math> גדול יותר. בנחושת (<math>\sigma=5.8\times10^7</math> S/m), באותה תדירות, עומק החדירה הוא כ-0.66 מילימטר בלבד.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/ElectromagneticWaveEquation.lean ElectromagneticWaveEquation.lean]. בקובץ מוכחים: הנגזרות הראשונה והשנייה של <math>\cos(kz-\omega t)</math> לפי המקום והזמן; שגל מישורי פותר את משוואת הגלים כאשר <math>\omega=ck</math>; שעם <math>B_y=(E_0/c)\cos(kz-\omega t)</math> מתקיים חוק פאראדיי, כלומר <math>B_0=E_0/c</math>; ש-<math>1/\sqrt{\mu_0\varepsilon_0}</math> עם ערכי CODATA 2018 נמצא בין 299,792,450 ל-299,792,470 מטר לשנייה; את התדירות, השדה המגנטי והעוצמה בדוגמת הלייזר הירוק; את משרעת השדה החשמלי של אור השמש (בין 1012 ל-1013 V/m); שעומק החדירה במי ים ב-10 קילו-הרץ הוא <math>\sqrt{62.5/\pi^2}</math>, בין 2.51 ל-2.52 מטר; ואת זמן העיכוב של 3.34 ננו-שניות למטר. אין בקובץ אקסיומה ניסיונית: <math>c</math> מדויק ב-SI, ו-<math>\mu_0</math> ו-<math>\varepsilon_0</math> כתובים כהגדרות עם ספרות CODATA 2018 (אי-הוודאות הזעירה שלהם אינה נכללת); עוצמת השמש ומוליכות מי הים הם ערכים נומינליים.
+
+== ראו גם ==
+* [[משוואות מקסוול]]
+* [[משוואת הגלים]]
+* [[משוואת הגלים האקוסטית]]
+* [[גל אלקטרומגנטי]]
+* [[על קווי כוח פיזיקליים]]
+* [[פרמאביליות הריק]]
+* [[פרמיטיביות הריק]]
+* [[משוואת הלמהולץ]]
+* [[פוטנציאל מעוכב]]
+
+[[קטגוריה:אלקטרומגנטיות]]
+[[קטגוריה:משוואות דיפרנציאליות חלקיות]]
+[[קטגוריה:גלים]]

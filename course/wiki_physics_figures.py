@@ -58739,6 +58739,47 @@ def _l5405():
     plt.tight_layout()
     save('L5405-1-numerical-relativity')
 
+@fig('L3411-1-em-wave-equation')
+def _l3411():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    z = np.linspace(0, 2, 400)
+    E = np.cos(2 * np.pi * z); B = np.cos(2 * np.pi * z)
+    a.plot(z, E, 0 * z, color=RED, lw=2, label='E (along x)')
+    a.plot(z, 0 * z, B, color=BLUE, lw=2, label='cB (along y)')
+    for zi in np.linspace(0, 2, 33):
+        ei = np.cos(2 * np.pi * zi)
+        a.plot([zi, zi], [0, ei], [0, 0], color=RED, lw=0.6, alpha=0.6)
+        a.plot([zi, zi], [0, 0], [0, ei], color=BLUE, lw=0.6, alpha=0.6)
+    a.plot(z, 0 * z, 0 * z, 'k', lw=0.8)
+    a.quiver(2.0, 0, 0, 0.35, 0, 0, color='k', lw=1.5); a.text(2.15, 0, 0.1, 'k')
+    a.set_xlabel('z (wavelengths)'); a.set_ylabel('x'); a.set_zlabel('y')
+    a.set_title('Plane wave: E, B and k mutually perpendicular'); a.legend(fontsize=8, loc='upper left')
+    b = fig_.add_subplot(1, 3, 2)
+    c0 = 0.299792458  # m per ns
+    zz = np.linspace(-0.5, 2.0, 1000)
+    def f(u):
+        return np.exp(-(u / 0.12) ** 2) * np.cos(2 * np.pi * u / 0.1)
+    for t, col in [(0, BLUE), (2, GREEN), (4, RED)]:
+        b.plot(zz, f(zz - c0 * t), color=col, lw=1.4, label='t = %d ns' % t)
+        b.annotate('', xy=(c0 * t, 1.12), xytext=(c0 * t, 1.35), arrowprops=dict(arrowstyle='->', color=col))
+    b.text(0.6, -1.35, 'f(z - ct): shape unchanged, 0.2998 m per ns', fontsize=9, ha='center')
+    b.set_ylim(-1.5, 1.5); b.set_xlabel('z (m)'); b.set_ylabel('E_x / E_0')
+    b.set_title("d'Alembert solution: a pulse moving at c"); b.legend(fontsize=8, loc='upper right')
+    c = fig_.add_subplot(1, 3, 3)
+    fr = np.logspace(1, 8, 300)
+    mu0 = 4e-7 * np.pi
+    for sig, col, lab, fmax in [(4.0, BLUE, 'sea water, 4 S/m', 1e8), (0.01, GREEN, 'wet soil, 0.01 S/m', 1e6),
+                                (5.8e7, RED, 'copper, 5.8e7 S/m', 1e8)]:
+        ff = fr[fr <= fmax]
+        c.loglog(ff, np.sqrt(2 / (2 * np.pi * ff * mu0 * sig)), color=col, lw=2, label=lab)
+    c.plot(1e4, 2.516, 'o', color='k'); c.text(1.4e4, 3.2, '10 kHz: 2.5 m', fontsize=9)
+    c.set_xlabel('frequency (Hz)'); c.set_ylabel('skin depth (m)')
+    c.set_title('Conductors: damped waves, depth sqrt(2/(omega mu sigma))'); c.legend(fontsize=8)
+    c.grid(alpha=0.3, which='both')
+    plt.tight_layout()
+    save('L3411-1-em-wave-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

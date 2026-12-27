@@ -5229,3 +5229,8 @@ Status: proposed, not yet edited.
 - The sentence "All previous attempts to numerically integrate in supercomputers the Hilbert-Einstein equations ... led to software failure before a single orbit was completed" uses the unusual name "Hilbert-Einstein equations" (the field equations are normally called the Einstein field equations; the Einstein–Hilbert name refers to the action).
 - The "free evolution" versus "constrained evolution" distinction carries a "[clarification needed]" tag and is not explained.
 - Status: proposed, not yet edited.
+
+## 1251. Electromagnetic wave equation
+- In the section on wave equations in matter, the Helmholtz equation is given with k = ω/c "as given above", but that relation holds only in vacuum; in a medium it should be k = ω√(με) = nω/c.
+- The "Origin" section cites an "1864 paper titled Electromagnetic Theory of Light"; this is Part VI of "A Dynamical Theory of the Electromagnetic Field" (read December 1864, published 1865), not a separate paper, and the inline citation points to the same 1865 source.
+- Status: proposed, not yet edited.
