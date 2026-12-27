@@ -54537,6 +54537,45 @@ def _l4203():
     plt.tight_layout()
     save('L4203-1-charge-density-wave')
 
+@fig('L4204-1-oak-ridge')
+def _l4204():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.5, 1]})
+    ev = [(1943, 'Clinton Laboratories; X-10 Graphite Reactor'),
+          (1945, 'promethium identified'),
+          (1946, 'first medical isotopes shipped'),
+          (1947, 'Union Carbide; renamed ORNL'),
+          (1950, 'School of Reactor Technology'),
+          (1955, 'A. Weinberg director (to 1973)'),
+          (1965, 'HFIR critical'),
+          (1966, 'Molten-Salt Reactor Experiment (1966-69)'),
+          (1971, 'ORMAK tokamak'),
+          (1987, 'older reactors shut for review'),
+          (2000, 'UT-Battelle takes over'),
+          (2006, 'Spallation Neutron Source'),
+          (2010, 'Bk-249 from HFIR used for element 117'),
+          (2022, 'Frontier: first exascale computer')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        yy = n - i
+        ax[0].plot([y, 2026], [yy, yy], color='0.85', lw=0.8)
+        ax[0].plot(y, yy, 'o', color=BLUE, ms=6)
+        ax[0].text(2028, yy, '%d  %s' % (y, t), va='center', fontsize=8.5)
+    ax[0].set_xlim(1938, 2095); ax[0].set_ylim(0.3, n + 0.7); ax[0].set_yticks([])
+    ax[0].set_xticks([1940, 1960, 1980, 2000, 2020])
+    ax[0].spines['left'].set_visible(False); ax[0].set_xlabel('year')
+    ax[0].set_title('Oak Ridge National Laboratory: selected milestones', fontsize=10)
+    yrs = [1995, 2009, 2012, 2018, 2022]
+    pf = [0.154, 2.3, 17.59, 122.3, 1102]
+    names = ['Paragon XP/S 150', 'Jaguar (XT5)', 'Titan', 'Summit', 'Frontier']
+    ax[1].semilogy(yrs, pf, 'o-', color=RED, lw=2)
+    for y, p, n in zip(yrs, pf, names):
+        ax[1].text(y - 0.5, p * 1.6, '%s\n%g PF' % (n, p), ha='right' if y > 2000 else 'left', fontsize=8)
+    ax[1].set_ylim(0.05, 1e4); ax[1].set_xlim(1992, 2025)
+    ax[1].set_xlabel('year'); ax[1].set_ylabel('LINPACK performance (petaFLOPS)')
+    ax[1].set_title('ORNL supercomputers (values quoted in the source)\nabout 7000 times faster in 27 years', fontsize=10)
+    plt.tight_layout()
+    save('L4204-1-oak-ridge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
