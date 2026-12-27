@@ -58306,6 +58306,52 @@ def _l1110():
     plt.tight_layout()
     save('L1110-1-dhva')
 
+@fig('L4410-1-quantum-triviality')
+def _l4410():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = 3 / (16 * np.pi ** 2)
+    a = ax[0]
+    for l0, col in [(2.0, GREEN), (5.0, BLUE), (10.0, RED)]:
+        tL = 1 / (b * l0)
+        t = np.linspace(0, tL * 0.999, 600)
+        a.plot(t, l0 / (1 - b * l0 * t), color=col, label='lambda(mu0) = %g, pole at ln = %.1f' % (l0, tL))
+        a.axvline(tL, color=col, ls=':', lw=0.8)
+    a.set_ylim(0, 60); a.set_xlim(0, 30)
+    a.set_xlabel('ln(mu / mu0)'); a.set_ylabel('lambda(mu)')
+    a.set_title('One-loop running of lambda phi^4: Landau poles')
+    a.legend(fontsize=8)
+    c2 = ax[1]
+    L = np.linspace(1, 60, 400)
+    for lL, col, lab in [(np.inf, 'k', 'bare coupling infinite at cutoff'), (10.0, BLUE, 'bare coupling 10'), (1.0, RED, 'bare coupling 1')]:
+        inv = (0 if np.isinf(lL) else 1 / lL) + b * L
+        c2.plot(L, 1 / inv, color=col, label=lab)
+    c2.axvline(np.log(1.2e19), color='gray', ls='--', lw=0.8)
+    c2.text(np.log(1.2e19) + 0.5, 4, 'Planck scale\n(mu0 = 1 GeV)', fontsize=8)
+    c2.set_ylim(0, 10)
+    c2.set_xlabel('ln(cutoff / mu0)'); c2.set_ylabel('low-energy coupling lambda(mu0)')
+    c2.set_title('Triviality: coupling -> 0 as cutoff -> infinity')
+    c2.legend(fontsize=8)
+    c = ax[2]
+    v = 246.22
+    m = np.linspace(100, 1000, 400)
+    lam = m ** 2 / (2 * v ** 2)
+    LL = v * np.exp(2 * np.pi ** 2 / (3 * lam))
+    c.semilogy(m, LL, color=BLUE, label='one-loop Landau pole of the Higgs coupling')
+    c.semilogy(m, m, color='gray', ls=':', label='Lambda = m_H')
+    c.axhline(1.22e19, color=RED, ls='--', lw=0.8)
+    c.text(620, 3e19, 'Planck scale', color=RED, fontsize=8)
+    c.plot([125.25], [v * np.exp(2 * np.pi ** 2 / (3 * 125.25 ** 2 / (2 * v ** 2)))], 'o', color='k')
+    c.annotate('m_H = 125 GeV:\npole near 3e24 GeV', (125, 3e24), xytext=(250, 1e14), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    c.plot([700], [1254], 'o', color=RED)
+    c.annotate('700 GeV: 1.25 TeV', (700, 1254), xytext=(600, 1e6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    c.set_ylim(1e2, 1e27)
+    c.set_xlabel('Higgs mass (GeV)'); c.set_ylabel('scale of new physics (GeV)')
+    c.set_title('Triviality bound on the Higgs mass')
+    c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L4410-1-quantum-triviality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

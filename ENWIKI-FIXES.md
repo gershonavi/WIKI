@@ -5183,3 +5183,9 @@ Status: proposed, not yet edited.
 ## 1241. Exterior algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1242. Quantum triviality
+- References: the Wilson (1975) Reviews of Modern Physics citation gives volume 47, page "4"; the article starts on page 773.
+- References: Callaway is spelled "Calloway" in one reference and "Callaway" elsewhere.
+- The Higgs-sector paragraph appeals to "the previous section" for the non-triviality of the Higgs sector, which that section does not establish.
+- Status: proposed, not yet edited.
