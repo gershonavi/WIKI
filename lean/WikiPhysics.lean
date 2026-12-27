@@ -1248,3 +1248,4 @@ import WikiPhysics.LagrangianFieldTheory
 import WikiPhysics.CoulombPotential
 import WikiPhysics.SecondSound
 import WikiPhysics.DiffusionCoefficient
+import WikiPhysics.SingleCrystal
