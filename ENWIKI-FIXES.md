@@ -5137,3 +5137,7 @@ Status: proposed, not yet edited.
 - The article dates Landau's theory to 1956 in the text but cites the 1957 journal paper as its reference, without explaining the difference (the Russian original appeared in 1956, the English translation in 1957).
 - The citation of Kwon, Ceperley and Martin is dated 2013 with an arXiv number from 2013, while the journal details given (Phys. Rev. B 50) belong to a 1994 paper; date and identifiers conflict.
 - Status: proposed, not yet edited.
+
+## 1233. Landau damping
+- The lead describes Landau damping of "an electromagnetic wave", while the whole treatment (and the Malmberg-Wharton experiment it cites) concerns electrostatic (Langmuir) waves in a plasma; "electrostatic" or "plasma wave" would be more accurate.
+- Status: proposed, not yet edited.

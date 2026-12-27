@@ -57847,6 +57847,58 @@ def _l1108():
     plt.tight_layout()
     save('L1108-1-fermi-liquid')
 
+@fig('L4407-1-landau-damping')
+def _l4407():
+    from scipy.special import wofz
+    from scipy.optimize import fsolve
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = np.linspace(-5, 6, 800)
+    f = np.exp(-v ** 2 / 2) / np.sqrt(2 * np.pi)
+    a.plot(v, f, color='k', label='Maxwellian f(v)')
+    vphi = np.sqrt(1 + 3 * 0.09) / 0.3
+    a.axvline(vphi, color=GREEN, ls='--', label='phase velocity, k lambda_D = 0.3')
+    m1 = (v > vphi - 0.6) & (v < vphi)
+    m2 = (v > vphi) & (v < vphi + 0.6)
+    a.fill_between(v[m1], 0, f[m1], color=RED, alpha=0.6, label='slower: gain energy')
+    a.fill_between(v[m2], 0, f[m2], color=BLUE, alpha=0.6, label='faster: give energy')
+    a.set_yscale('log'); a.set_ylim(1e-5, 1)
+    a.set_xlabel('velocity / thermal velocity'); a.set_ylabel('f(v) (log scale)')
+    a.set_title('Resonant electrons near the phase velocity')
+    a.legend(fontsize=8, loc='lower left')
+    b = ax[1]
+
+    def Zf(z):
+        return 1j * np.sqrt(np.pi) * wofz(z)
+
+    def eps(w, k):
+        z = w / (np.sqrt(2) * k)
+        return 1 + (1 / k ** 2) * (1 + z * Zf(z))
+    ks = np.linspace(0.18, 0.6, 40)
+    ge = []
+    guess = [np.sqrt(1 + 3 * ks[0] ** 2), -1e-5]
+    for k in ks:
+        sol = fsolve(lambda x: [eps(x[0] + 1j * x[1], k).real, eps(x[0] + 1j * x[1], k).imag], guess)
+        ge.append(-sol[1]); guess = sol
+    ga = np.sqrt(np.pi / 8) / ks ** 3 * np.exp(-1 / (2 * ks ** 2) - 1.5)
+    b.semilogy(ks, ge, color=BLUE, label='exact (plasma dispersion function)')
+    b.semilogy(ks, ga, color=RED, ls='--', label='Landau asymptotic formula')
+    b.plot([0.3, 0.5], [0.01262, 0.15336], 'o', color='k')
+    b.set_xlabel('k lambda_D'); b.set_ylabel('|gamma| / omega_p')
+    b.set_title('Damping rate of Langmuir waves')
+    b.legend(fontsize=8, loc='lower right')
+    c = ax[2]
+    t = np.linspace(0, 30, 2000)
+    wr, g = 1.41566, -0.15336
+    c.plot(t, np.exp(g * t) * np.cos(wr * t), color=BLUE, label='E(t), k lambda_D = 0.5')
+    c.plot(t, np.exp(g * t), color=RED, ls='--', label='envelope exp(gamma t)')
+    c.plot(t, -np.exp(g * t), color=RED, ls='--')
+    c.set_xlabel('omega_p t'); c.set_ylabel('field amplitude')
+    c.set_title('A strongly damped Langmuir wave')
+    c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L4407-1-landau-damping')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
