@@ -54018,6 +54018,42 @@ def _l5200():
     plt.tight_layout()
     save('L5200-1-vector-calculus')
 
+@fig('L2101-1-amplitude')
+def _l2101():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    y = np.linspace(-15, 15, 1500)
+    lam, d, Ls = 600e-9, 0.1e-3, 1.0
+    delta = 2 * np.pi * d * (y * 1e-3) / (lam * Ls)
+    env = np.sinc(y / 18.0) ** 2
+    P1, P2 = 0.36 * env, 0.16 * env
+    a.plot(y, P1 + P2 + 2 * np.sqrt(P1 * P2) * np.cos(delta), color=BLUE, lw=1.6, label='|psi1 + psi2|^2 (no which-path info)')
+    a.plot(y, P1 + P2, color=RED, lw=2, ls='--', label='|psi1|^2 + |psi2|^2 (path detected)')
+    a.plot(y, P1, color=GREEN, lw=1, ls=':', label='slit 1 alone')
+    a.set_xlabel('position on screen y (mm)'); a.set_ylabel('probability density (arb.)')
+    a.set_title('Two slits: amplitudes add, then square'); a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 1.25)
+    a = ax[1]
+    x = np.linspace(0, 1, 400)
+    p1 = np.sqrt(2) * np.sin(np.pi * x); p2 = np.sqrt(2) * np.sin(2 * np.pi * x)
+    a.fill_between(x[x <= 0.25], 0, (p1 ** 2)[x <= 0.25], color=GREEN, alpha=0.3, label='P(0 < x < L/4) = 0.0908 (n = 1)')
+    a.plot(x, p1 ** 2, color=GREEN, lw=1.5, label='|psi_1|^2')
+    a.plot(x, 0.5 * (p1 + p2) ** 2, color=BLUE, lw=2, label='superposition, t = 0')
+    a.plot(x, 0.5 * (p1 - p2) ** 2, color=RED, lw=2, ls='--', label='superposition, t = T/2')
+    a.axvline(0.5, color='gray', lw=0.5)
+    a.set_xlabel('x / L'); a.set_ylabel('probability density x L')
+    a.set_title('Particle in a box: Born rule and beating'); a.legend(fontsize=8, loc='upper right'); a.set_ylim(0, 4.2)
+    a = ax[2]
+    th = np.linspace(0, 360, 400)
+    a.plot(th, np.cos(np.radians(th) / 2) ** 2, color=BLUE, lw=2, label='spin 1/2: cos^2(theta/2)')
+    a.plot(th, np.cos(np.radians(th)) ** 2, color=RED, lw=2, ls='--', label='photon polarisation: cos^2(theta)')
+    for t, p in [(60, 0.75), (90, 0.5)]:
+        a.plot([t], [p], 'o', color=BLUE)
+    a.plot([45], [0.5], 's', color=RED)
+    a.set_xlabel('angle between preparation and measurement axes (deg)'); a.set_ylabel('probability of "same" outcome')
+    a.set_title('|<measured | prepared>|^2'); a.legend(fontsize=8, loc='lower left'); a.set_xticks([0, 60, 90, 180, 270, 360])
+    plt.tight_layout()
+    save('L2101-1-amplitude')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

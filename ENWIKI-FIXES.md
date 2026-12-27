@@ -4777,3 +4777,8 @@ Status: proposed, not yet edited.
 - In the table of differential operators the divergence row reads "Measures the scalar of a source or sink at a given point in a vector field"; this should be "the strength (scalar magnitude) of a source or sink".
 - The History section says Isaac Newton "pioneered the field" without a source; vector calculus in its modern form was created by Gibbs and Heaviside from Hamilton's quaternions, and Newton's contribution (the parallelogram of forces, calculus itself) is a precursor rather than the founding of the field.
 - Status: proposed, not yet edited.
+
+## 1155. Probability amplitude
+- Section on time evolution: the sentence "The probability density function does not vary with time" (followed by the claim that its evolution is "entirely deterministic") is true only for stationary states; for a superposition of energy eigenstates |psi(x,t)|^2 changes in time. What is deterministic is the evolution of the wave function, not the constancy of the density.
+- The sentence describing a discrete probability amplitude as "a fundamental frequency in the probability frequency domain ... for the purposes of simplifying M-theory transformation calculations" is unsourced (tagged citation needed / clarification needed) and has no clear meaning; it should be removed or sourced.
+- Status: proposed, not yet edited.
