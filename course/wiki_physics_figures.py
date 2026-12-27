@@ -63340,6 +63340,32 @@ def _l1141():
     plt.tight_layout()
     save('L1141-1-eps')
 
+@fig('H2017-1-ring-of-integers')
+def _h2017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def lat(a, w, col, lim=4.2):
+        P = np.array([m + n * w for m in range(-12, 13) for n in range(-12, 13)])
+        P = P[(np.abs(P.real) <= lim) & (np.abs(P.imag) <= lim * .95)]
+        a.plot(P.real, P.imag, 'o', color=col, ms=5); a.set_aspect('equal'); a.set_xlim(-lim, lim); a.set_ylim(-lim, lim)
+        a.axhline(0, color='0.85', lw=.8, zorder=0); a.axvline(0, color='0.85', lw=.8, zorder=0)
+        a.fill(*np.array([[0, 0], [1, 0], [1 + w.real, w.imag], [w.real, w.imag]]).T, color=col, alpha=.22)
+    t = np.linspace(0, 2 * np.pi, 300)
+    a = ax[0]; lat(a, 1j, BLUE)
+    a.plot(5 ** .5 * np.cos(t), 5 ** .5 * np.sin(t), color=RED, lw=1, ls='--')
+    for x, y in [(2, 1), (2, -1), (1, 2), (-1, 2), (-2, 1), (-2, -1), (1, -2), (-1, -2)]: a.plot(x, y, 'o', color=RED, ms=7)
+    a.text(1.95, 1.3, '2+i', color=RED, fontsize=10); a.text(1.95, -1.65, '2-i', color=RED, fontsize=10); a.set_title('Z[i]: 5 = (2+i)(2-i), cell area 1')
+    b = ax[1]; w = np.exp(2j * np.pi / 3); lat(b, w, GREEN)
+    for k in range(6): b.plot(np.cos(k * np.pi / 3), np.sin(k * np.pi / 3), 'o', color=RED, ms=7)
+    b.text(1.1, .95, '6 units', color=RED, fontsize=10); b.set_title('Z[(-1+sqrt(-3))/2]: cell area 0.866')
+    c = ax[2]; lat(c, 1j * 5 ** .5, '0.25')
+    for r, col, s in [(2 ** .5, RED, 'norm 2: empty'), (3 ** .5, BLUE, 'norm 3: empty')]: c.plot(r * np.cos(t), r * np.sin(t), color=col, lw=1.6)
+    c.text(1.25, 1.35, 'norm 3: no points', color=BLUE, fontsize=9.5); c.text(-.95, .55, 'norm 2: none', color=RED, fontsize=9.5)
+    c.plot([1, 1], [5 ** .5, -5 ** .5], 's', color=GREEN, ms=8); c.text(1.15, 2.4, '1+sqrt(-5), norm 6', fontsize=9.5, color=GREEN); c.plot([2, 3], [0, 0], 'D', color=GREEN, ms=7); c.text(1.95, -.55, '2', color=GREEN); c.text(2.95, -.55, '3', color=GREEN)
+    c.set_title('Z[sqrt(-5)]: 6 = 2*3 = (1+sqrt(-5))(1-sqrt(-5))')
+    for q in ax: q.set_xlabel('real part'); q.set_ylabel('imaginary part')
+    plt.tight_layout()
+    save('H2017-1-ring-of-integers')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

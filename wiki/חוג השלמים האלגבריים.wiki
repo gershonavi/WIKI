@@ -1,0 +1,107 @@
+ב[[תורת המספרים האלגברית]], '''חוג השלמים האלגבריים''' (באנגלית: '''Ring of integers''') של [[שדה מספרים]] <math>K</math>, שמסומן <math>\mathcal O_K</math>, הוא אוסף כל ה[[שלם אלגברי|שלמים האלגבריים]] שב-<math>K</math>: המספרים שהם שורש של [[פולינום]] מתוקן (עם מקדם מוביל 1) בעל מקדמים שלמים. הוא ממלא ב-<math>K</math> את התפקיד שממלאים המספרים השלמים <math>\mathbb Z</math> בתוך הרציונליים <math>\mathbb Q</math>.
+
+למה צריך הכללה כזאת? משום ששאלות על שלמים רגילים נעשות פשוטות יותר כשמרחיבים את עולם המספרים. כדי להבין אילו מספרים הם סכום של שני ריבועים, <math>n=a^2+b^2</math>, כדאי לפרק <math>n=(a+bi)(a-bi)</math> ולעבוד בשלמים של גאוס <math>\mathbb Z[i]</math>. המחיר הוא הפתעה: בחוגים האלה הפירוק לגורמים ראשוניים לא תמיד יחיד. תיקון התקלה הזאת, על ידי מעבר ממספרים ל[[אידיאל (אלגברה)|אידיאלים]], הוא שהוליד את תורת המספרים האלגברית.
+
+[[קובץ:H2017-1-ring-of-integers.svg|ממוזער|900px|שלושה חוגי שלמים כסריגים במישור. משמאל: השלמים של גאוס. הנקודות האדומות הן הגורמים של 5. באמצע: השלמים של אייזנשטיין, שבהם נמצאים גם מספרים עם חצאים. מימין: החוג שנוצר מהשורש של מינוס 5. המעגלים מסמנים נורמות 2 ו-3; אין עליהם נקודות, ולכן 2 ו-3 אי-פריקים, אף ששניהם מופיעים בשני פירוקים שונים של 6.]]
+
+== ההגדרה, ולמה דווקא היא ==
+=== פולינום מתוקן ===
+מספר רציונלי <math>\frac ab</math> הוא שורש של <math>bx-a</math>. הוא שלם בדיוק כשאפשר לבחור מקדם מוביל 1. ההגדרה הכללית מאמצת את התנאי הזה. '''דוגמאות:'''
+* <math>\sqrt2</math> שלם: שורש של <math>x^2-2</math>.
+* <math>\frac{1+\sqrt5}2</math> שלם: שורש של <math>x^2-x-1</math>. המכנה 2 מטעה.
+* <math>\frac{1+\sqrt3}2</math> '''אינו''' שלם: הפולינום המינימלי הוא <math>x^2-x-\frac12</math>.
+
+'''ב-<math>\mathbb Q</math> לא נוסף דבר.''' נניח ש-<math>\frac ab</math> מצומצם הוא שורש של <math>x^n+c_{n-1}x^{n-1}+\dots+c_0</math>. נכפול ב-<math>b^n</math>: <math>a^n=-b(\dots)</math>. כל ראשוני שמחלק את <math>b</math> מחלק את <math>a</math>, בסתירה, אלא אם <math>b=\pm1</math>. לכן <math>\mathcal O_{\mathbb Q}=\mathbb Z</math>.
+
+=== למה זה חוג ===
+לא ברור מראש שסכום ומכפלה של שלמים אלגבריים שלמים גם הם. '''הנימוק:''' <math>\alpha</math> שלם אם ורק אם <math>\mathbb Z[\alpha]</math> נוצר כחבורה על ידי מספר סופי של איברים (הפולינום המתוקן מאפשר לבטא <math>\alpha^n</math> בחזקות נמוכות). אם <math>\alpha,\beta</math> שלמים, גם <math>\mathbb Z[\alpha,\beta]</math> נוצר סופית, על ידי המכפלות <math>\alpha^i\beta^j</math>. יהיו <math>e_1,\dots,e_m</math> יוצרים, ויהי <math>\gamma=\alpha+\beta</math> או <math>\alpha\beta</math>. אז <math>\gamma e_i=\sum_jm_{ij}e_j</math> עם <math>m_{ij}</math> שלמים, ולכן <math>\det(\gamma I-M)=0</math>: פולינום מתוקן עם מקדמים שלמים.
+
+'''דוגמה:''' <math>\gamma=\sqrt2+\sqrt3</math>. <math>\gamma^2=5+2\sqrt6</math>, <math>(\gamma^2-5)^2=24</math>, ולכן <math>\gamma^4-10\gamma^2+1=0</math>.
+
+== שדות ריבועיים: חישוב מלא ==
+יהי <math>K=\mathbb Q(\sqrt d)</math> עם <math>d</math> [[מספר חופשי מריבועים|חופשי מריבועים]], ו-<math>\alpha=a+b\sqrt d</math>, <math>a,b\in\mathbb Q</math>.
+# הפולינום של <math>\alpha</math> הוא <math>x^2-2ax+(a^2-db^2)</math>. לכן <math>\alpha</math> שלם אם ורק אם העקבה <math>2a</math> והנורמה <math>a^2-db^2</math> שלמות.
+# נכתוב <math>a=\frac m2</math>. אז <math>4db^2=m^2-4N</math> שלם, ומכיוון ש-<math>d</math> חופשי מריבועים גם <math>b=\frac n2</math>.
+# התנאי הוא <math>m^2-dn^2\equiv0\pmod4</math>.
+# ריבוע הוא 0 או 1 מודולו 4. אם <math>n</math> אי-זוגי צריך <math>m^2\equiv d</math>, וזה אפשרי רק כש-<math>d\equiv1\pmod4</math> (0 לא ייתכן, כי 4 אינו מחלק את <math>d</math>). אחרת <math>m,n</math> שניהם זוגיים.
+התוצאה:
+:<math>\mathcal O_K=\begin{cases}\mathbb Z[\sqrt d]&d\equiv2,3\pmod4\\[2pt]\mathbb Z\left[\frac{1+\sqrt d}2\right]&d\equiv1\pmod4\end{cases}</math>
+* <math>d=-1</math>: שלמי גאוס <math>\mathbb Z[i]</math>.
+* <math>d=-3</math>: שלמי אייזנשטיין <math>\mathbb Z[\omega]</math>, <math>\omega=\frac{-1+\sqrt{-3}}2</math>.
+* <math>d=5</math>: <math>\mathbb Z[\varphi]</math>, עם [[יחס הזהב]].
+* <math>d=-5</math>: <math>\mathbb Z[\sqrt{-5}]</math>.
+
+== מבנה חיבורי ודיסקרימיננטה ==
+=== בסיס שלם ===
+'''משפט.''' אם <math>[K:\mathbb Q]=n</math>, אז <math>\mathcal O_K\cong\mathbb Z^n</math> כחבורה: יש '''בסיס שלם''' <math>\omega_1,\dots,\omega_n</math>.
+
+'''רעיון ההוכחה.''' כל בסיס של <math>K</math> אפשר לכפול במספר שלם כך שיהיה ב-<math>\mathcal O_K</math>; זה נותן סריג מדרגה <math>n</math> שמוכל ב-<math>\mathcal O_K</math>. מהצד השני, לכל <math>\alpha\in\mathcal O_K</math> העקבות <math>\operatorname{Tr}(\alpha\omega_i)</math> שלמות, ומהן אפשר לשחזר את <math>\alpha</math> עד כדי מכנה קבוע, הדיסקרימיננטה. לכן <math>\mathcal O_K</math> לכוד בין שני סריגים מדרגה <math>n</math>.
+
+=== דיסקרימיננטה ===
+[[דיסקרימיננטה של שדה מספרים|הדיסקרימיננטה]] היא <math>\Delta_K=\det(\operatorname{Tr}(\omega_i\omega_j))</math>, ואינה תלויה בבחירת הבסיס. '''חישוב ל-<math>d=5</math>,''' בסיס <math>1,\varphi</math>: <math>\operatorname{Tr}1=2</math>, <math>\operatorname{Tr}\varphi=1</math>, <math>\operatorname{Tr}\varphi^2=\operatorname{Tr}(\varphi+1)=3</math>:
+:<math>\Delta=\det\begin{pmatrix}2&1\\1&3\end{pmatrix}=5 .</math>
+אילו טעינו ולקחנו את <math>\mathbb Z[\sqrt5]</math>, היה יוצא <math>\det\begin{pmatrix}2&0\\0&10\end{pmatrix}=20=5\cdot2^2</math>: גדול פי ריבוע ה[[אינדקס (תורת החבורות)|אינדקס]], 2. זו דרך כללית לבדוק אם מצאנו את כל השלמים: אם הדיסקרימיננטה חופשית מריבועים, הבסיס שלם. באופן כללי <math>\Delta=d</math> כש-<math>d\equiv1\pmod4</math> ו-<math>4d</math> אחרת. הראשוניים שמחלקים את <math>\Delta_K</math> הם בדיוק אלה שמסתעפים.
+
+=== לא תמיד מספיק יוצר אחד ===
+בשדות ריבועיים וב[[שדה ציקלוטומי|שדות ציקלוטומיים]] <math>\mathcal O_K=\mathbb Z[\alpha]</math> ל-<math>\alpha</math> יחיד; ב-<math>\mathbb Q(\zeta_p)</math> זה <math>\mathbb Z[\zeta_p]</math>, עם בסיס <math>1,\zeta,\dots,\zeta^{p-2}</math>. אבל זה לא תמיד כך. הדוגמה של [[ריכרד דדקינד|דדקינד]]: השדה שנוצר על ידי שורש <math>\alpha</math> של <math>x^3-x^2-2x-8</math>. הדיסקרימיננטה של הפולינום היא <math>-2012=-4\cdot503</math>, ושל השדה <math>-503</math>. האיבר הנוסף הוא <math>\frac{\alpha+\alpha^2}2</math>. הראשוני 2 מתפצל שם ל'''שלושה''' גורמים, ולכן לכל <math>\beta</math> הפולינום המינימלי צריך שלושה שורשים שונים מודולו 2; אבל מודולו 2 יש רק שני מספרים. לכן אין יוצר יחיד.
+
+== פירוק לגורמים ==
+=== איפה הוא נשבר ===
+ב-<math>\mathbb Z[\sqrt{-5}]</math>:
+:<math>6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).</math>
+האם אפשר לפרק עוד? הנורמה <math>N(a+b\sqrt{-5})=a^2+5b^2</math> כפלית. <math>N(2)=4</math>, <math>N(3)=9</math>, <math>N(1\pm\sqrt{-5})=6</math>. גורם אמיתי היה בעל נורמה 2 או 3, אבל <math>a^2+5b^2=2</math> ו-<math>=3</math> חסרות פתרון: עם <math>b=0</math> אלה אינם ריבועים, ועם <math>b\neq0</math> הסכום לפחות 5. לכן ארבעת הגורמים אי-פריקים, והפירוקים שונים באמת, כי היחידות הן רק <math>\pm1</math>. החוג אינו [[תחום פריקות יחידה]].
+
+=== איך הוא מתוקן ===
+<math>\mathcal O_K</math> הוא [[תחום דדקינד]], ולכן כל '''אידיאל''' שונה מאפס הוא מכפלה של [[אידיאל ראשוני|אידיאלים ראשוניים]] בדרך יחידה. בדוגמה, עם
+:<math>\mathfrak p=(2,1+\sqrt{-5}),\quad\mathfrak q=(3,1+\sqrt{-5}),\quad\bar{\mathfrak q}=(3,1-\sqrt{-5}),</math>
+מתקיים <math>(2)=\mathfrak p^2</math>, <math>(3)=\mathfrak q\bar{\mathfrak q}</math>, <math>(1+\sqrt{-5})=\mathfrak p\mathfrak q</math>, <math>(1-\sqrt{-5})=\mathfrak p\bar{\mathfrak q}</math>. לכן שני הפירוקים של 6 הם אותה מכפלה <math>\mathfrak p^2\mathfrak q\bar{\mathfrak q}</math>, בקיבוץ אחר.
+
+'''בדיקה:''' <math>\mathfrak p^2</math> נוצר על ידי <math>4</math>, <math>2+2\sqrt{-5}</math> ו-<math>(1+\sqrt{-5})^2=-4+2\sqrt{-5}</math>. ההפרש בין השניים האחרונים הוא 6, ועם 4 מקבלים 2. כל היוצרים מתחלקים ב-2, ולכן <math>\mathfrak p^2=(2)</math>.
+
+=== חבורת המחלקות ===
+[[חבורת המחלקות]] מודדת כמה אידיאלים אינם נוצרים על ידי מספר אחד. לפי [[חסם מינקובסקי]], בכל מחלקה יש אידיאל בעל נורמה עד <math>\frac{n!}{n^n}\left(\frac4\pi\right)^{r_2}\sqrt{|\Delta|}</math>. ל-<math>\mathbb Q(\sqrt{-5})</math>: <math>\frac2\pi\sqrt{20}=2.85</math>. לכן מספיק לבדוק נורמה 2: האידיאל <math>\mathfrak p</math> אינו ראשי (אין איבר מנורמה 2), וריבועו ראשי. החבורה מסדר 2. עבור <math>d=-1,-2,-3,-7,-11,-19,-43,-67,-163</math>, ורק עבורם בין השדות הריבועיים המדומים, הסדר הוא 1 והפירוק יחיד.
+
+== איך ראשוני מתפרק ==
+ראשוני רגיל <math>p</math> מתפרק ב-<math>\mathcal O_K</math> באחת משלוש דרכים בשדה ריבועי. לפי משפט דדקינד מפרקים את הפולינום המינימלי של היוצר מודולו <math>p</math>.
+
+'''דוגמה: <math>\mathbb Z[i]</math>,''' הפולינום <math>x^2+1</math>.
+* <math>p=5</math>: <math>x^2+1\equiv(x-2)(x-3)</math>. מתפצל: <math>5=(2+i)(2-i)</math>.
+* <math>p=3</math>: אין שורש. נשאר ראשוני.
+* <math>p=2</math>: <math>x^2+1\equiv(x+1)^2</math>. מסתעף: <math>2=-i(1+i)^2</math>.
+באופן כללי <math>p</math> אי-זוגי מתפצל בדיוק כש-<math>p\equiv1\pmod4</math>. מכאן משפט פרמה: '''ראשוני אי-זוגי הוא סכום שני ריבועים אם ורק אם הוא 1 מודולו 4''', כי <math>p=(a+bi)(a-bi)=a^2+b^2</math>. למשל <math>13=2^2+3^2</math>, ו-7 אינו.
+
+== יחידות ==
+איבר הפיך בחוג הוא בעל נורמה <math>\pm1</math>. לפי [[משפט היחידות של דיריכלה]], חבורת היחידות היא <math>\mu_K\times\mathbb Z^{r_1+r_2-1}</math>, כאשר <math>\mu_K</math> [[שורש יחידה|שורשי היחידה]] ב-<math>K</math>, <math>r_1</math> מספר השיכונים הממשיים ו-<math>r_2</math> מספר זוגות השיכונים המרוכבים.
+* <math>\mathbb Z[i]</math>: <math>r_1+r_2-1=0</math>. ארבע יחידות, <math>\pm1,\pm i</math>.
+* <math>\mathbb Z[\varphi]</math>: <math>2+0-1=1</math>. היחידות הן <math>\pm\varphi^k</math>, אינסוף. למשל <math>\varphi^{-1}=\varphi-1</math>.
+* <math>\mathbb Z[\sqrt2]</math>: היחידות <math>\pm(1+\sqrt2)^k</math> נותנות את כל הפתרונות של [[משוואת פל]] <math>x^2-2y^2=\pm1</math>: <math>(1,1),(3,2),(7,5),(17,12),\dots</math>
+
+== תמונה גאומטרית ומקומית ==
+<math>\mathcal O_K</math> הוא [[סריג (חבורה)|סריג]] במרחב ממשי ממימד <math>n</math>, כששולחים כל איבר לכל השיכונים שלו. שטח תא היסוד הוא <math>2^{-r_2}\sqrt{|\Delta|}</math>: ל-<math>\mathbb Z[i]</math> זה <math>\frac12\sqrt4=1</math>, ול-<math>\mathbb Z[\sqrt{-5}]</math> זה <math>\frac12\sqrt{20}=\sqrt5</math>. ככל שהדיסקרימיננטה גדולה, השלמים דלילים. '''[[גאומטריה של מספרים|הגאומטריה של המספרים]]''' של מינקובסקי נשענת על התמונה הזאת.
+
+ב[[שדה מקומי]], כמו [[מספר p-אדי|המספרים ה-p-אדיים]], חוג השלמים מוגדר על ידי הערך המוחלט: <math>\{x:|x|\le1\}</math>. ל-<math>\mathbb Q_p</math> זה <math>\mathbb Z_p</math>. יש בו רק אידיאל ראשוני אחד, והפירוק תמיד יחיד. מספר ב-<math>K</math> הוא שלם אלגברי אם ורק אם הוא שלם בכל ההשלמות הלא-ארכימדיות של <math>K</math>.
+
+== היסטוריה ==
+[[קרל פרידריך גאוס|גאוס]] השתמש ב-<math>\mathbb Z[i]</math> ב-1832 כדי לחקור הדדיות ממעלה רביעית, ההמשך של [[חוק ההדדיות הריבועית]]. [[ארנסט קומר]] גילה בשנות ה-40 של המאה ה-19 שהפירוק היחיד נכשל בשדות ציקלוטומיים (לראשונה ב-<math>p=23</math>), והציע "מספרים אידאליים" כדי לתקן אותו; כך הוכיח מקרים רבים של [[המשפט האחרון של פרמה]]. דדקינד הגדיר ב-1871 את השלמים האלגבריים ואת האידיאלים בצורה המקובלת היום.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/RingOfIntegersExamples.lean RingOfIntegersExamples.lean]. בקובץ מוכחים: ש-<math>\frac{1+\sqrt5}2</math> ו-<math>\sqrt2+\sqrt3</math> הם שורשים של הפולינומים המתוקנים שבערך; צעד השאריות מודולו 4 בשדות ריבועיים; ש-<math>a^2+5b^2</math> אינו שווה ל-2 או ל-3 לשום שלמים; שני הפירוקים של 6 וכפליות הנורמה; הדיסקרימיננטות 5 ו-20 ושל הפולינום של דדקינד; שחסם מינקובסקי בדוגמה קטן מ-3; הפירוקים של 5 ושל 2 בשלמי גאוס; ש-7 אינו סכום שני ריבועים (מודולו 4); ופתרונות משוואת פל. המשפטים הכלליים (בסיס שלם, תחום דדקינד, משפט דיריכלה) אינם מוכחים בקובץ. אין אקסיומה ניסיונית, כי הנושא מתמטי טהור.
+
+== ראו גם ==
+* [[שדה מספרים]]
+* [[שלם אלגברי]]
+* [[תחום דדקינד]]
+* [[חבורת המחלקות]]
+* [[דיסקרימיננטה של שדה מספרים]]
+* [[משפט היחידות של דיריכלה]]
+* [[שדה ריבועי]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* P. Samuel, ''Algebraic Theory of Numbers'', Hermann / Kershaw, 1970
+* D. A. Marcus, ''Number Fields'', Springer, 1977
+* J. Neukirch, ''Algebraic Number Theory'', Springer, 1999
+</div>
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:אלגברה מופשטת]]
