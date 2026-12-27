@@ -6047,3 +6047,7 @@ Status: proposed, not yet edited.
 ## 1437. Corning (city), New York
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1438. Actinide
+- No errors found.
+- Status: proposed, not yet edited.

@@ -64519,6 +64519,30 @@ def _l1149():
     plt.tight_layout()
     save('L1149-1-corning')
 
+@fig('H2029-1-actinide')
+def _h2029():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    s = ['Ac', 'Th', 'Pa', 'U', 'Np', 'Pu', 'Am', 'Cm', 'Bk', 'Cf', 'Es', 'Fm', 'Md', 'No', 'Lr']
+    y = 365.25; T = [21.8, 1.4e10, 32800, 4.47e9, 2.14e6, 8.0e7, 7370, 1.56e7, 1380, 900, 472 / y, 100 / y, 52 / y, 58 / 60 / 24 / y, 10 / 24 / y]
+    a = ax[0]
+    a.bar(range(15), np.log10(T) + 5, bottom=-5, color=[RED if t > 1e9 else BLUE for t in T], width=.65); a.axhline(np.log10(4.54e9), color=GREEN, ls='--'); a.text(14.4, 10, 'age of the Earth', color=GREEN, ha='right', fontsize=10)
+    a.set_xticks(range(15)); a.set_xticklabels(s, fontsize=9.5); a.set_ylabel('log10 of the half-life in years'); a.set_ylim(-5, 11.5); a.set_title('Longest-lived isotope of each actinide')
+    b = ax[1]
+    ox = {0: [3], 1: [4], 2: [4, 5], 3: [3, 4, 5, 6], 4: [3, 4, 5, 6, 7], 5: [3, 4, 5, 6, 7], 6: [2, 3, 4, 5, 6], 7: [3, 4], 8: [3, 4], 9: [2, 3, 4], 10: [2, 3], 11: [2, 3], 12: [2, 3], 13: [2, 3], 14: [3]}
+    st = [3, 4, 5, 6, 5, 4, 3, 3, 3, 3, 3, 3, 3, 2, 3]
+    for i, v in ox.items():
+        b.plot([i] * len(v), v, 'o', color=BLUE, ms=8, mfc='w', mew=1.6); b.plot(i, st[i], 'o', color=RED, ms=9)
+    b.plot([], [], 'o', color=RED, label='most stable in water'); b.plot([], [], 'o', color=BLUE, mfc='w', mew=1.6, label='other known states'); b.legend(fontsize=9.5)
+    b.set_xticks(range(15)); b.set_xticklabels(s, fontsize=9.5); b.set_ylim(1.4, 7.8); b.set_ylabel('oxidation state'); b.set_title('Early ones give up many electrons')
+    c = ax[2]
+    t = np.linspace(-4.54, 0, 300); a5 = .0072 * 2 ** (-t / .704); a8 = .9928 * 2 ** (-t / 4.468)
+    c.plot(-t, 100 * a5 / (a5 + a8), color=RED, lw=2.4); c.set_xlim(4.6, 0)
+    q = lambda x: 100 * .0072 * 2 ** (x / .704) / (.0072 * 2 ** (x / .704) + .9928 * 2 ** (x / 4.468))
+    c.plot([1.8, 0], [q(1.8), .72], 'o', color='k'); c.text(1.75, 5.2, f'Oklo reactor: {q(1.8):.1f}%', fontsize=10.5); c.text(.85, 2.4, 'today: 0.72%', fontsize=10.5)
+    c.set_xlabel('billions of years ago'); c.set_ylabel('share of uranium-235 (%)'); c.set_title('Natural uranium was once reactor fuel')
+    plt.tight_layout()
+    save('H2029-1-actinide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
