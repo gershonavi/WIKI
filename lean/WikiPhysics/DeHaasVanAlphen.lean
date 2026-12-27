@@ -1,128 +1,145 @@
 import WikiPhysics.Basic
 
 /-!
-# De Haas–van Alphen effect — אפקט דה האס–ואן אלפן
+# De Haas–van Alphen effect — אפקט דה האס–ון אלפן
 
-* **Onsager relation (exact algebra).** `onsager_period`: if the Fermi-surface extremal area `S`
-  equals the quantised orbit area `2π e B (n+γ)/ħ` at field `B₁` for level `n` and at `B₂` for
-  level `n+1`, then `1/B₂ − 1/B₁ = 2π e/(ħ S)`: the oscillation is periodic in `1/B` with
-  frequency `F = ħS/(2πe)`. `sphere_frequency`: for a circle `S = π k_F²`, `F = ħ k_F²/(2e)`.
-* **Free-electron copper:** `cu_kF`: with `n = 8.47 × 10²⁸ m⁻³`, `3π² n ∈ (2.50, 2.51) × 10³⁰`
-  while `(1.36 × 10¹⁰)³ = 2.515456 × 10³⁰`, so `k_F ≈ 1.36 × 10¹⁰ m⁻¹`; `cu_F`:
-  `ħ k_F²/(2e) ∈ (6.08, 6.10) × 10⁴ T`.
-* **Two-dimensional electron gas:** `landau_degeneracy`: `e/h ∈ (2.417, 2.419) × 10¹⁴ m⁻² T⁻¹`
-  states per level per spin; for `n = 3 × 10¹⁵ m⁻²`, `F = h n/(2e) ∈ (6.20, 6.21) T`
-  (`twodeg_frequency`) and the filling factor at 1 T is in `(12.40, 12.41)`.
-* **Scales:** `cyclotron_energy`: `ħ e B/m_e` at 10 T is in `(1.157, 1.159) meV`;
-  `lk_argument`: `X = 2π² k_B T m_e/(ħ e B)` at 1 K, 10 T is in `(1.46, 1.48)`
-  (CODATA bar on `m_e`).
-* **Measured value (axiom; the bar is ours and wide).** The belly frequency of copper,
-  approximately `5.8 × 10⁴ T` (value from memory), as the axiom `F ∈ [5.5, 6.2] × 10⁴ T`.
-  `cu_free_electron_within_error_bar`: the free-electron estimate lies inside. Because the bar
-  is wide, this only shows that a nearly spherical Fermi surface is consistent with the data,
-  not that the free-electron model is accurate (the neck orbits show it is not).
-* **Not checked:** the Lifshitz–Kosevich formula itself, the value `X/sinh X ≈ 0.714`, the
-  Dingle factor, and the magnetization curve of the figure (computed numerically).
+Checks of the derivations and worked numbers in the article.
+
+* `tube_area`: with `ħ²k²/2m = ħ(eB/m)(n + ½)` the Landau-tube area is `πk² = (2πeB/ħ)(n + ½)`;
+* `period_independent_of_n`: if `1/B_n = (2πe/(ħS))(n + ½)` then `1/B_n − 1/B_{n−1} = 2πe/(ħS)`;
+* `period_free_electron`: `(2πe/ħ)·ħ²/(2πmE_F) = eħ/(mE_F)`;
+* `frequency_sphere`: `ħ·πk²/(2πe) = ħk²/(2e)` (π cancels);
+* `real_space_area`: an orbit of radius ħk/(eB) has area `(ħ/(eB))²·πk²`;
+* `onsager`: `eB·(ħ/(eB))²·S = 2πħ(n + γ)` gives `S = (2πeB/ħ)(n + γ)`;
+* copper, free electrons (n = 8.47e28 m⁻³, quoted from memory): `kF_bounds` (any k > 0 with k³ = 3π²n is in
+  (1.358, 1.359)·10¹⁰ m⁻¹), `F_copper` (ħk²/2e ∈ (6.06, 6.08)·10⁴ T for k in that range),
+  `field_spacing` (B²/F at 10 T ∈ (1.64, 1.66) mT), `EF_copper` (≈ 7.03 eV);
+* `cyclotron_10T`: ħeB/m_e at 10 T ∈ (1.157, 1.159) meV and ∈ (13.4, 13.5) K;
+* `LK_coefficient`: 2π²k_B m_e/(ħe) ∈ (14.68, 14.70) K⁻¹ T; `X_values`: 14.69·1/10 and 14.69·4.2/10;
+* `RT_lt_one`: X/sinh X < 1 for X > 0 (thermal damping always reduces the amplitude);
+* `dingle_1ps`: ħ/(2πk_Bτ) at τ = 1 ps ∈ (1.21, 1.22) K; `dingle_exponent`: 14.69·1.22/10 = 1.79218.
+
+ħ is the SI value h/2π rounded to 1.054571817e-34 J·s and m_e = 9.1093837015e-31 kg (quoted from memory).
+
+**No experimental axiom.** The article quotes no measured dHvA frequency or mass with a published uncertainty;
+the numbers are free-electron estimates and unit conversions.
 -/
 
 namespace WikiPhysics.DeHaasVanAlphen
-open WikiPhysics Real
+
+open Real
 
 noncomputable section
 
-theorem onsager_period (S B₁ B₂ n γ ħ' e' : ℝ) (hS : S ≠ 0) (h1 : B₁ ≠ 0) (h2 : B₂ ≠ 0)
-    (hħ : ħ' ≠ 0) (he : e' ≠ 0) (hπ : π ≠ 0) (hn : 0 < n + γ)
-    (q1 : S = 2 * π * e' * B₁ * (n + γ) / ħ') (q2 : S = 2 * π * e' * B₂ * (n + 1 + γ) / ħ') :
-    1 / B₂ - 1 / B₁ = 2 * π * e' / (ħ' * S) := by
-  have n1 : n + γ ≠ 0 := hn.ne'
-  have n2 : n + 1 + γ ≠ 0 := by linarith
-  have a1 : 1 / B₁ = 2 * π * e' * (n + γ) / (ħ' * S) := by
-    rw [q1]; field_simp
-  have a2 : 1 / B₂ = 2 * π * e' * (n + 1 + γ) / (ħ' * S) := by
-    rw [q2]; field_simp
-  rw [a1, a2]
-  first | (field_simp; ring) | field_simp | ring
+def hbar : ℝ := 1.054571817e-34
+def me : ℝ := 9.1093837015e-31
 
-theorem sphere_frequency (ħ' e' k : ℝ) (he : e' ≠ 0) :
-    ħ' * (π * k ^ 2) / (2 * π * e') = ħ' * k ^ 2 / (2 * e') := by
-  have hp : π ≠ 0 := Real.pi_pos.ne'
+theorem tube_area (hb e B m k n : ℝ) (hb0 : hb ≠ 0) (hm : m ≠ 0)
+    (h : hb ^ 2 * k ^ 2 / (2 * m) = hb * (e * B / m) * (n + 1 / 2)) :
+    π * k ^ 2 = 2 * π * e * B / hb * (n + 1 / 2) := by
+  have hk : k ^ 2 = hb ^ 2 * k ^ 2 / (2 * m) * (2 * m) / hb ^ 2 := by
+    first | (field_simp; ring) | field_simp
+  rw [hk, h]
   first | (field_simp; ring) | field_simp
 
-def hbar : ℝ := h / (2 * π)
+theorem period_independent_of_n (e hb S n : ℝ) :
+    2 * π * e / (hb * S) * (n + 1 / 2) - 2 * π * e / (hb * S) * ((n - 1) + 1 / 2) = 2 * π * e / (hb * S) := by
+  ring
 
-lemma hbar_bounds : (1.0545e-34 : ℝ) < hbar ∧ hbar < 1.0547e-34 := by
-  have p1 := Real.pi_gt_d4
-  have p2 := Real.pi_lt_d4
-  unfold hbar h
+theorem period_free_electron (e hb m EF : ℝ) (hb0 : hb ≠ 0) (hm : m ≠ 0) (hE : EF ≠ 0) :
+    2 * π * e / hb * (hb ^ 2 / (2 * π * m * EF)) = e * hb / (m * EF) := by
+  have := Real.pi_pos.ne'
+  first | (field_simp; ring) | field_simp
+
+theorem frequency_sphere (hb k e : ℝ) (he : e ≠ 0) : hb * (π * k ^ 2) / (2 * π * e) = hb * k ^ 2 / (2 * e) := by
+  have := Real.pi_pos.ne'
+  first | (field_simp; ring) | field_simp
+
+theorem real_space_area (hb k e B : ℝ) : π * (hb * k / (e * B)) ^ 2 = (hb / (e * B)) ^ 2 * (π * k ^ 2) := by
+  ring
+
+theorem onsager (e B hb S n γ : ℝ) (he : e ≠ 0) (hB : B ≠ 0) (hb0 : hb ≠ 0)
+    (h : e * B * ((hb / (e * B)) ^ 2 * S) = 2 * π * hb * (n + γ)) :
+    S = 2 * π * e * B / hb * (n + γ) := by
+  have e1 : e * B * ((hb / (e * B)) ^ 2 * S) = hb ^ 2 * S / (e * B) := by
+    first | (field_simp; ring) | field_simp
+  rw [e1] at h
+  have e2 : S = (hb ^ 2 * S / (e * B)) * (e * B) / hb ^ 2 := by
+    first | (field_simp; ring) | field_simp
+  rw [e2, h]
+  first | (field_simp; ring) | field_simp
+
+/-! ## Copper, free-electron model -/
+
+def ncu : ℝ := 8.47e28
+
+theorem kF_bounds (k : ℝ) (hk : 0 < k) (h : k ^ 3 = 3 * π ^ 2 * ncu) : 1.358e10 < k ∧ k < 1.359e10 := by
+  have p1 := Real.pi_gt_d4; have p2 := Real.pi_lt_d4
+  have q1 : 9.869 < π ^ 2 := by nlinarith
+  have q2 : π ^ 2 < 9.8697 := by nlinarith
+  unfold ncu at h
   constructor
-  · rw [lt_div_iff₀ (by positivity)]; linarith
-  · rw [div_lt_iff₀ (by positivity)]; linarith
+  · by_contra hc
+    push_neg at hc
+    have := pow_le_pow_left₀ hk.le hc 3
+    rw [h] at this
+    nlinarith
+  · by_contra hc
+    push_neg at hc
+    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1.359e10) hc 3
+    rw [h] at this
+    nlinarith
 
-lemma pi_sq_bounds : (9.8690 : ℝ) < π ^ 2 ∧ π ^ 2 < 9.8697 := by
-  have p1 := Real.pi_gt_d4
-  have p2 := Real.pi_lt_d4
-  have hp := Real.pi_pos
-  constructor <;> nlinarith
-
-theorem cu_kF : (2.50e30 : ℝ) < 3 * π ^ 2 * 8.47e28 ∧ 3 * π ^ 2 * 8.47e28 < 2.51e30 ∧
-    (1.36e10 : ℝ) ^ 3 = 2.515456e30 := by
-  obtain ⟨a, b⟩ := pi_sq_bounds
-  refine ⟨by nlinarith, by nlinarith, by norm_num⟩
-
-def F_cu : ℝ := hbar * (1.36e10) ^ 2 / (2 * e)
-
-theorem cu_F : (6.08e4 : ℝ) < F_cu ∧ F_cu < 6.10e4 := by
-  obtain ⟨a, b⟩ := hbar_bounds
-  unfold F_cu e
+theorem F_copper (k : ℝ) (h1 : 1.358e10 < k) (h2 : k < 1.359e10) :
+    6.06e4 < hbar * k ^ 2 / (2 * e) ∧ hbar * k ^ 2 / (2 * e) < 6.08e4 := by
+  have he : (0 : ℝ) < 2 * e := by norm_num [WikiPhysics.e]
+  have hk2a : (1.358e10 : ℝ) ^ 2 < k ^ 2 := by nlinarith
+  have hk2b : k ^ 2 < (1.359e10 : ℝ) ^ 2 := by nlinarith
   constructor
-  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
-  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
+  · rw [lt_div_iff₀ he]; unfold hbar WikiPhysics.e; nlinarith
+  · rw [div_lt_iff₀ he]; unfold hbar WikiPhysics.e; nlinarith
 
-theorem landau_degeneracy : (2.417e14 : ℝ) < e / h ∧ e / h < 2.419e14 := by
-  unfold e h; constructor <;> norm_num
+theorem field_spacing : 1.64e-3 < (10 : ℝ) ^ 2 / 6.07e4 ∧ (10 : ℝ) ^ 2 / 6.07e4 < 1.66e-3 := by
+  constructor <;> norm_num
 
-theorem twodeg_frequency : (6.20 : ℝ) < h * 3e15 / (2 * e) ∧ h * 3e15 / (2 * e) < 6.21 := by
-  unfold e h; constructor <;> norm_num
+/-- E_F = ħ²k²/(2m_e) at k = 1.3586e10 m⁻¹, in eV: between 7.02 and 7.04. -/
+theorem EF_copper :
+    7.02 * e * (2 * me) < hbar ^ 2 * (1.3586e10 : ℝ) ^ 2 ∧ hbar ^ 2 * (1.3586e10 : ℝ) ^ 2 < 7.04 * e * (2 * me) := by
+  unfold hbar me; constructor <;> norm_num [WikiPhysics.e]
 
-theorem filling_factor : (12.40 : ℝ) < 3e15 * h / (e * 1) ∧ 3e15 * h / (e * 1) < 12.41 := by
-  unfold e h; constructor <;> norm_num
+/-! ## Landau levels, Lifshitz–Kosevich factors -/
 
-/-- `ħ e B / m_e` in eV at `B = 10 T` is `ħ · 10/m_e`. -/
-theorem cyclotron_energy : (1.157e-3 : ℝ) < hbar * 10 / m_e ∧ hbar * 10 / m_e < 1.159e-3 := by
-  obtain ⟨a, b⟩ := hbar_bounds
-  obtain ⟨m1, m2⟩ := m_e_bar
-  have hm := m_e_pos
-  constructor
-  · rw [lt_div_iff₀ hm]; nlinarith
-  · rw [div_lt_iff₀ hm]; nlinarith
+/-- ħω_c = ħeB/m_e at 10 T: in (1.157, 1.159) meV, and ħω_c/k_B in (13.4, 13.5) K. -/
+theorem cyclotron_10T :
+    1.157e-3 * e * me < hbar * e * 10 ∧ hbar * e * 10 < 1.159e-3 * e * me ∧
+    13.4 * kB * me < hbar * e * 10 ∧ hbar * e * 10 < 13.5 * kB * me := by
+  unfold hbar me; refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [WikiPhysics.e, kB]
 
-theorem lk_argument :
-    (1.46 : ℝ) < 2 * π ^ 2 * kB * 1 * m_e / (hbar * e * 10) ∧
-    2 * π ^ 2 * kB * 1 * m_e / (hbar * e * 10) < 1.48 := by
-  obtain ⟨a, b⟩ := hbar_bounds
-  obtain ⟨m1, m2⟩ := m_e_bar
-  obtain ⟨p1, p2⟩ := pi_sq_bounds
-  have hm := m_e_pos
-  have hh : 0 < hbar := by linarith
-  have hd : 0 < hbar * e * 10 := by unfold e; positivity
-  have lo : (9.8690 : ℝ) * 9.1093837111e-31 ≤ π ^ 2 * m_e :=
-    mul_le_mul p1.le m1 (by norm_num) (by positivity)
-  have hi : π ^ 2 * m_e ≤ (9.8697 : ℝ) * 9.1093837167e-31 :=
-    mul_le_mul p2.le m2 hm.le (by norm_num)
-  have r : 2 * π ^ 2 * kB * 1 * m_e = 2 * kB * (π ^ 2 * m_e) := by ring
-  rw [r]
-  constructor
-  · rw [lt_div_iff₀ hd]; unfold kB e at *; nlinarith
-  · rw [div_lt_iff₀ hd]; unfold kB e at *; nlinarith
+theorem LK_coefficient :
+    14.68 * (hbar * e) < 2 * π ^ 2 * kB * me ∧ 2 * π ^ 2 * kB * me < 14.70 * (hbar * e) := by
+  have p1 := Real.pi_gt_d4; have p2 := Real.pi_lt_d4
+  have q1 : 9.869 < π ^ 2 := by nlinarith
+  have q2 : π ^ 2 < 9.8697 := by nlinarith
+  unfold hbar me
+  constructor <;> norm_num [WikiPhysics.e, kB] <;> nlinarith
 
-/-- Belly dHvA frequency of copper, T (measured). -/
-axiom F_cu_belly : ℝ
-/-- Approximately 5.8 × 10⁴ T; the wide bar [5.5, 6.2] × 10⁴ T is ours. -/
-axiom F_cu_belly_bar : 5.5e4 ≤ F_cu_belly ∧ F_cu_belly ≤ 6.2e4
+theorem X_values : (14.69 : ℝ) * 1 * 1 / 10 = 1.469 ∧ (14.69 : ℝ) * 1 * 4.2 / 10 = 6.1698 := by
+  constructor <;> norm_num
 
-theorem cu_free_electron_within_error_bar : 5.5e4 ≤ F_cu ∧ F_cu ≤ 6.2e4 := by
-  obtain ⟨a, b⟩ := cu_F
-  constructor <;> linarith
+theorem RT_lt_one (X : ℝ) (hX : 0 < X) : X / Real.sinh X < 1 := by
+  have h : X < Real.sinh X := Real.self_lt_sinh_iff.mpr hX
+  have hs : 0 < Real.sinh X := by linarith
+  rw [div_lt_one hs]
+  exact h
+
+/-- Dingle temperature ħ/(2πk_Bτ) for τ = 1 ps lies in (1.21, 1.22) K. -/
+theorem dingle_1ps :
+    1.21 * (2 * π * kB * 1e-12) < hbar ∧ hbar < 1.22 * (2 * π * kB * 1e-12) := by
+  have p1 := Real.pi_gt_d4; have p2 := Real.pi_lt_d4
+  unfold hbar
+  constructor <;> norm_num [kB] <;> nlinarith
+
+theorem dingle_exponent : (14.69 : ℝ) * 1.22 / 10 = 1.79218 := by norm_num
 
 end
 
