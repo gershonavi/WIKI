@@ -5717,3 +5717,7 @@ Status: proposed, not yet edited.
 ## 1358. Zero-point energy
 - No errors found (only the first part of the page was read, and formulas were not visible in it).
 - Status: proposed, not yet edited.
+
+## 1359. Cherenkov radiation
+- "See also" describes Askaryan radiation as produced by "fast uncharged particles"; it is produced by the net negative charge excess of a particle shower in a dense dielectric.
+- Status: proposed, not yet edited.

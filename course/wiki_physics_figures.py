@@ -62466,6 +62466,37 @@ def _h1006():
     plt.tight_layout()
     save('H1006-1-zero-point-energy')
 
+@fig('H2008-1-cherenkov-radiation')
+def _h2008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    be, n = .95, 1.333; X = 4.0
+    t = np.linspace(0, 2 * np.pi, 300); thc = np.arccos(1 / (n * be))
+    for x0 in np.linspace(0, 3.5, 8):
+        R = (X - x0) / be / n
+        a.plot(x0 + R * np.cos(t), R * np.sin(t), color='0.72', lw=1)
+    a.plot([-1, X], [0, 0], color='k', lw=1); a.plot(X, 0, 'o', color=RED, ms=9); a.text(X + .1, -.35, 'particle, 0.95 c', color=RED, fontsize=9)
+    R = X / be / n; P = np.array([R * np.cos(thc), R * np.sin(thc)])
+    d = P - np.array([X, 0]); Q = np.array([X, 0]) + 1.35 * d
+    a.plot([X, Q[0]], [0, Q[1]], color=BLUE, lw=2.4); a.plot([X, Q[0]], [0, -Q[1]], color=BLUE, lw=2.4)
+    a.annotate('', xy=P * 1.25, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a.text(1.0, 1.25, 'light', color=GREEN, fontsize=10, rotation=37)
+    a.text(.62, .12, '37.8 deg', fontsize=9); a.text(.6, 3.15, 'wave front', color=BLUE, fontsize=10)
+    a.set_aspect('equal'); a.set_xlim(-2.2, 5.6); a.set_ylim(-3.4, 3.6); a.axis('off'); a.set_title('Wavelets pile up on a cone')
+    b = ax[1]
+    for nn, col, s in [(1.333, BLUE, 'water, n = 1.333'), (1.05, GREEN, 'aerogel, n = 1.05'), (1.00029, RED, 'air, n = 1.00029')]:
+        x = np.linspace(1 / nn, 1, 2000); b.plot(x, np.degrees(np.arccos(np.clip(1 / (nn * x), -1, 1))), color=col, lw=2, label=s)
+    b.plot([.95, 1], [37.85, 41.4], 'o', color='k', ms=5); b.text(.905, 39.2, '37.8', fontsize=9); b.text(.972, 42.4, '41.4', fontsize=9)
+    b.text(.752, 1.2, 'threshold 0.75', fontsize=9)
+    b.set_xlim(.7, 1.01); b.set_ylim(0, 47); b.set_xlabel('particle speed v / c'); b.set_ylabel('Cherenkov angle (deg)'); b.legend(fontsize=9, loc='upper left'); b.set_title('No light below threshold')
+    c = ax[2]
+    l = np.linspace(300, 750, 400); y = 2 * np.pi / 137.036 * .43722 / l ** 2 * 1e7
+    c.plot(l, y, color=BLUE, lw=2)
+    m = l >= 380
+    c.fill_between(l[m], y[m], color=BLUE, alpha=.2); c.text(470, .28, 'visible: 260 photons per cm', fontsize=10)
+    c.set_ylim(0, 2.4); c.set_xlabel('wavelength (nm)'); c.set_ylabel('photons per cm of path per nm'); c.set_title('Frank-Tamm spectrum in water, v close to c')
+    plt.tight_layout()
+    save('H2008-1-cherenkov-radiation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
