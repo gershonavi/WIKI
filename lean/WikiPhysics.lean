@@ -1411,3 +1411,4 @@ import WikiPhysics.MagneticSusceptibility
 import WikiPhysics.StandardAtmosphereUnit
 import WikiPhysics.WetBulb
 import WikiPhysics.Sphaleron
+import WikiPhysics.GlassTransitionTemperature
