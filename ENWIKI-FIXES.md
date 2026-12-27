@@ -5552,3 +5552,7 @@ Status: proposed, not yet edited.
 ## 1320. Etendue
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1321. Analytic continuation
+- "Applications / prime zeta function": the text says the prime zeta function P(s) has a simple pole at s=1 because ζ(s) does. P(s) = Σ μ(n)/n · log ζ(ns), so the singularity at s=1 is logarithmic (P(s) ~ −log(s−1)), a branch point and not a pole.
+- Status: proposed, not yet edited.

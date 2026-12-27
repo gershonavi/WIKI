@@ -61293,6 +61293,36 @@ def _l3433():
     plt.tight_layout()
     save('L3433-1-etendue')
 
+@fig('H1001-1-analytic-continuation')
+def _h1001():
+    from math import gamma
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; t = np.linspace(0, 2 * np.pi, 300)
+    a.fill(np.cos(t), np.sin(t), color=BLUE, alpha=0.15); a.plot(np.cos(t), np.sin(t), color=BLUE, lw=2, label='series about 0, radius 1')
+    a.fill(-.5 + 1.5 * np.cos(t), 1.5 * np.sin(t), color=RED, alpha=0.10); a.plot(-.5 + 1.5 * np.cos(t), 1.5 * np.sin(t), color=RED, lw=2, label='series about -1/2, radius 3/2')
+    a.plot(0, 0, 'o', color=BLUE); a.plot(-.5, 0, 'o', color=RED); a.plot(1, 0, 'X', color='k', ms=11)
+    a.annotate('singular point z = 1', (1, 0), (0.62, -1.75), arrowprops=dict(arrowstyle='->'))
+    a.plot(-1.5, 0, 's', color=GREEN); a.annotate('z = -1.5\nvalue 0.4', (-1.5, 0), (-1.72, 0.18), color=GREEN)
+    a.axhline(0, color='k', lw=0.6); a.set_aspect('equal'); a.set_xlim(-2.4, 2.1); a.set_ylim(-2.0, 2.4)
+    a.set_xlabel('Re z'); a.set_ylabel('Im z'); a.legend(fontsize=9, loc='upper right'); a.set_title('Moving the centre enlarges the domain')
+    b = ax[1]
+    x = np.linspace(0.12, 4, 300); b.plot(x, [gamma(v) for v in x], color=RED, lw=2.5, label='integral converges')
+    for k in range(4):
+        x = np.linspace(-k - 1 + 0.02, -k - 0.02, 300); b.plot(x, [gamma(v) for v in x], color=BLUE, lw=2, label='continuation' if k == 0 else None)
+        b.axvline(-k, color=GREY, lw=0.8, ls=':')
+    b.axvline(-4, color=GREY, lw=0.8, ls=':')
+    b.plot([-.5, -1.5], [gamma(-.5), gamma(-1.5)], 'o', color='k'); b.text(-0.42, -4.6, '-3.545', fontsize=10); b.text(-1.42, 1.2, '2.363', fontsize=10)
+    b.axhline(0, color='k', lw=0.6); b.set_ylim(-8, 8); b.set_xlabel('s'); b.set_ylabel('Gamma(s)'); b.legend(fontsize=9, loc='lower right'); b.set_title('Gamma function on the real axis')
+    c_ = ax[2]; th = np.linspace(0, 4 * np.pi, 600)
+    c_.plot(np.degrees(th), np.cos(th / 2), color=BLUE, lw=2.5, label='real part'); c_.plot(np.degrees(th), np.sin(th / 2), color=RED, lw=2.5, label='imaginary part')
+    for d in (0, 360, 720):
+        c_.axvline(d, color=GREY, lw=0.8, ls=':'); c_.plot(d, np.cos(np.radians(d) / 2), 'o', color='k')
+    c_.text(15, 1.06, '+1'); c_.text(372, -1.1, '-1'); c_.text(672, 1.06, '+1')
+    c_.set_xticks(range(0, 721, 90)); c_.set_ylim(-1.25, 1.6); c_.legend(fontsize=9, loc='upper center', ncol=2)
+    c_.set_xlabel('angle travelled around 0 (degrees)'); c_.set_ylabel('continued square root'); c_.set_title('Square root along the unit circle')
+    plt.tight_layout()
+    save('H1001-1-analytic-continuation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
