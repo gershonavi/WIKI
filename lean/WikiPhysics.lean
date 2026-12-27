@@ -1224,3 +1224,4 @@ import WikiPhysics.PMNSMatrix
 import WikiPhysics.CoherentState
 import WikiPhysics.VelocityPotential
 import WikiPhysics.CrystalLattice
+import WikiPhysics.AbsorptionCoefficientOptics
