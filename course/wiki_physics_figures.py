@@ -65545,6 +65545,20 @@ def _l3445():
     plt.tight_layout()
     save('L3445-1-vacuum')
 
+@fig('H1023-1-newtonian-fluid')
+def _h1023():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); g = np.linspace(0, 10, 300); a = ax[0]
+    for y, c, l in ((g, BLUE, 'Newtonian'), (3.2 * g ** .5, RED, 'shear-thinning, n = 0.5'), (.18 * g ** 1.75, GREEN, 'shear-thickening, n = 1.75')): a.plot(g, y, color=c, lw=2.6, label=l)
+    a.plot(g, 3 + .6 * g, color=ORANGE, lw=2.6, label='Bingham plastic'); a.set_ylim(0, 14); a.set_xlabel('shear rate (arbitrary units)'); a.set_ylabel('shear stress (arbitrary units)'); a.legend(fontsize=9); a.set_title('Only one line is straight through zero')
+    b = ax[1]; q = np.logspace(-1, 3, 200)
+    for y, c, l in ((0 * q + 1, BLUE, 'Newtonian'), (5 * q ** -.5, RED, 'paint: 5 x rate^(-1/2)'), (.1 * q ** .5, GREEN, 'starch suspension (sketch)')): b.loglog(q, y, color=c, lw=2.6, label=l)
+    b.plot([1, 100], [5, .5], 'o', color=RED); b.text(1.2, 5.6, 'on the wall: 5'); b.text(110, .56, 'under the brush: 0.5'); b.set_ylim(.02, 40); b.set_xlabel('shear rate (1/s)'); b.set_ylabel('apparent viscosity (Pa s)'); b.legend(fontsize=9, loc='upper right'); b.set_title('Viscosity that depends on the flow')
+    c_ = ax[2]; r = np.linspace(-1, 1, 300)
+    for n, c, l in ((1, BLUE, 'Newtonian: parabola'), (.3, RED, 'shear-thinning, n = 0.3')): c_.plot((3 * n + 1) / (n + 1) * (1 - np.abs(r) ** ((n + 1) / n)), r, color=c, lw=2.6, label=l)
+    c_.axvline(1, color=GREY, ls=':'); c_.text(1.02, -.95, 'mean', color=GREY); c_.set_xlim(0, 2.9); c_.set_xlabel('velocity / mean velocity'); c_.set_ylabel('distance from the axis / R'); c_.legend(fontsize=9, loc='upper right'); c_.set_title('Flow in a pipe')
+    plt.tight_layout()
+    save('H1023-1-newtonian-fluid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

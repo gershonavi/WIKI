@@ -6226,3 +6226,7 @@ Status: proposed, not yet edited.
 ## 1479. Cosmological constant problem
 - The Planck 2015 vacuum density is given as 5.3566×10⁻¹⁰ J/m³ = 3.35 GeV/m³; dividing by 1.602177×10⁻¹⁰ J/GeV gives 3.343, so the last figure should read 3.34 GeV/m³.
 - Status: proposed, not yet edited.
+
+## 1480. Newtonian fluid
+- "Generalised (anisotropic) case": the text describes the off-diagonal components of a nine-element viscosity tensor as turbulent eddy viscosity and the diagonal ones as molecular viscosity. Eddy viscosity is a closure for averaged turbulent flow and not a property of an anisotropic Newtonian fluid; a linear relation between two second-rank tensors needs a fourth-rank tensor, as the article itself says earlier. To be checked against the cited source before editing.
+- Status: proposed, not yet edited.
