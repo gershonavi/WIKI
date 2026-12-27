@@ -168,7 +168,7 @@ theorem z_peak_within_error_bar : |sigma_pred - sigma0| < 0.3 := by
   obtain ⟨q, hq⟩ : ∃ q : ℝ, q = Gee * Ghad / GZ ^ 2 := ⟨_, rfl⟩
   rw [← hq] at q1 q2
   have hs : sigma_pred = 12 * π * 389379.4 * q / MZ ^ 2 := by rw [hq]; rfl
-  have pq1 : (3.1415 : ℝ) * 0.023406 ≤ π * q := mul_le_mul p1.le q1 (by norm_num) (by linarith only [q1])
+  have pq1 : (3.1415 : ℝ) * 0.023406 ≤ π * q := mul_le_mul p1.le q1 (by norm_num) (by linarith only [p1])
   have pq2 : π * q ≤ (3.1416 : ℝ) * 0.023614 :=
     mul_le_mul p2.le q2 (by linarith only [q1]) (by norm_num)
   have A : 41.31 * MZ ^ 2 < 12 * π * 389379.4 * q :=
