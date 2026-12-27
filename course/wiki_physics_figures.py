@@ -65276,6 +65276,35 @@ def _h3020():
     plt.tight_layout()
     save('H3020-1-snells-law')
 
+@fig('L2325-1-landau-pole')
+def _l2325():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = 2 / (3 * np.pi); f = [(0.000511, 1), (0.10566, 1), (1.777, 1), (0.1, 2), (1.27, 4 / 3), (4.18, 1 / 3), (172.6, 4 / 3)]
+    lg = np.linspace(-3, 42, 900); ln = lg * np.log(10)
+    allf = 137.036 - k * sum(q * np.clip(ln - np.log(m), 0, None) for m, q in f)
+    one = 137.036 - k * np.clip(ln - np.log(0.000511), 0, None)
+    ax[0].plot(lg, one, color=BLUE, lw=2.5, label='electron only: pole at 10$^{277}$ GeV')
+    ax[0].plot(lg[allf > 0], allf[allf > 0], color=RED, lw=2.5, label='all quarks and leptons')
+    ip = lg[np.argmin(np.abs(allf))]; ax[0].plot(ip, 0, 'o', color=RED, ms=8); ax[0].text(ip - 7, 4, 'pole:\n5e34 GeV', ha='right', fontsize=10)
+    ax[0].axvline(19.09, color='gray', ls=':'); ax[0].text(19.6, 50, 'Planck energy', rotation=90, fontsize=9, color='gray', va='center')
+    ax[0].plot(np.log10(57.77), 128.5, 'ks', ms=6); ax[0].text(3, 141, 'measured at 58 GeV: 128.5', fontsize=9)
+    ax[0].set_ylim(-5, 175); ax[0].set_xlabel('log10 of energy (GeV)'); ax[0].set_ylabel('1 / alpha'); ax[0].set_title('QED: counting down to zero'); ax[0].legend(fontsize=9, loc='upper right')
+    dt = 0.002; T = np.arange(0, 6, dt)
+    for b, col, lab in [(lambda g: g * g, RED, 'beta = g$^2$: pole at 2'), (lambda g: g * g / (1 + g), BLUE, 'beta = g$^2$/(1+g): no pole'), (lambda g: g * g * (1 - g), GREEN, 'beta = g$^2$(1-g): fixed point')]:
+        g = 0.5; G = []
+        for _ in T:
+            G.append(g); h2 = g + 0.5 * dt * b(g); g = min(g + dt * b(h2), 1e6)
+        ax[1].plot(T, np.minimum(G, 50), color=col, lw=2.5, label=lab)
+    ax[1].axvline(2, color=RED, ls=':'); ax[1].set_ylim(0, 8); ax[1].set_xlabel('ln(energy)'); ax[1].set_ylabel('coupling g'); ax[1].set_title('Three possible fates'); ax[1].legend(fontsize=9, loc='upper right')
+    x = np.linspace(0.05, 12, 500)
+    ax[2].plot(x, 1 / (23 / 3 / (2 * np.pi) * x), color=RED, lw=2.5, label='strong coupling, x = ln(E / 88 MeV)')
+    ax[2].plot(x, 1 / x, color=BLUE, lw=2.5, ls='--', label='Kondo coupling, x = ln(T / 30 K)')
+    ax[2].plot(6.94, 0.118, 'o', color=RED, ms=8); ax[2].text(7.1, 0.2, 'Z mass: 0.118', fontsize=10)
+    ax[2].axvspan(-0.8, 0, color='gray', alpha=0.3); ax[2].text(0.9, 1.55, 'low energy:\nbound states form', fontsize=10)
+    ax[2].set_xlim(-0.8, 12); ax[2].set_ylim(0, 3); ax[2].set_xlabel('x (logarithm of energy above the pole)'); ax[2].set_ylabel('coupling'); ax[2].set_title('Poles at low energy'); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2325-1-landau-pole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

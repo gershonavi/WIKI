@@ -6179,3 +6179,7 @@ Status: proposed, not yet edited.
 ## 1468. Snell's law
 - The section on Fermat's principle says that light follows the path of least time and then presents reflection in a spherical mirror as a violation; the principle requires stationary time, and the mirror example is a stationary (maximal) path, not a violation.
 - Status: proposed, not yet edited.
+
+## 1469. Landau pole
+- The introduction says that lattice computations seem to confirm Landau's conclusion that the QED charge is completely screened, while the section on recent developments concludes that QED and φ⁴ have no Landau pole and are not trivial. The article should say that these are competing claims and that the second (large-coupling resummation) is not generally accepted; for φ⁴ in four dimensions triviality was proved by Aizenman and Duminil-Copin (2021).
+- Status: proposed, not yet edited.
