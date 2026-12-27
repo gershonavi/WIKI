@@ -58224,6 +58224,47 @@ def _l5404():
     plt.tight_layout()
     save('L5404-1-victor-veselago')
 
+@fig('L3409-1-exterior-algebra')
+def _l3409():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1)
+    v = np.array([3, 1]); w = np.array([1, 2])
+    P = np.array([[0, 0], v, v + w, w, [0, 0]])
+    a.fill(P[:, 0], P[:, 1], color=BLUE, alpha=0.25)
+    a.plot(P[:, 0], P[:, 1], color=BLUE, lw=1)
+    a.annotate('', xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    a.annotate('', xy=w, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2))
+    a.text(3.05, 0.75, 'v = (3, 1)', color=RED); a.text(0.2, 2.1, 'w = (1, 2)', color=GREEN)
+    a.text(2.0, 1.45, 'v ^ w = 5 e1^e2', ha='center', fontsize=10)
+    t = np.linspace(0.3, 1.0, 30)
+    a.plot(1.3 + 0.35 * np.cos(2 * np.pi * t), 1.5 + 0.35 * np.sin(2 * np.pi * t) - 0.05, color='k', lw=0.8)
+    a.text(-0.2, 3.05, 'signed area = det[v w] = 3*2 - 1*1 = 5', fontsize=9, ha='left')
+    a.set_xlim(-0.3, 4.6); a.set_ylim(-0.3, 3.3); a.set_aspect('equal'); a.grid(alpha=0.3)
+    a.set_title('Bivector in the plane: oriented area')
+    b = fig_.add_subplot(1, 3, 2, projection='3d')
+    u = np.array([1, 2, 0]); vv = np.array([0, 1, 3]); n = np.cross(u, vv)
+    Q = np.array([[0, 0, 0], u, u + vv, vv, [0, 0, 0]])
+    b.plot(Q[:, 0], Q[:, 1], Q[:, 2], color=BLUE)
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    b.add_collection3d(Poly3DCollection([Q[:4]], alpha=0.25, color=BLUE))
+    b.quiver(0, 0, 0, *u, color=RED, lw=2); b.quiver(0, 0, 0, *vv, color=GREEN, lw=2)
+    b.quiver(0, 0, 0, *(n / 2), color='k', lw=1.5)
+    b.text(*u, ' u', color=RED); b.text(*vv, ' v', color=GREEN); b.text(*(n / 2), ' (u x v)/2', color='k')
+    b.set_xlim(-1, 3.5); b.set_ylim(-2, 3.5); b.set_zlim(0, 3.5)
+    b.set_xlabel('x'); b.set_ylabel('y'); b.set_zlabel('z')
+    b.set_title('u^v = e12 + 3 e13 + 6 e23;  Hodge dual = (6, -3, 1)', fontsize=10)
+    c = fig_.add_subplot(1, 3, 3)
+    from math import comb
+    for i, (nn, col) in enumerate([(3, RED), (4, BLUE), (6, GREEN)]):
+        ks = np.arange(nn + 1)
+        c.bar(ks + (i - 1) * 0.27, [comb(nn, k) for k in ks], width=0.27, color=col,
+              label='n = %d: total 2^%d = %d' % (nn, nn, 2 ** nn))
+    c.set_xlabel('grade k'); c.set_ylabel('dim of k-th exterior power = C(n, k)')
+    c.set_xticks(range(7)); c.legend(fontsize=9)
+    c.set_title('Dimensions of the graded pieces')
+    plt.tight_layout()
+    save('L3409-1-exterior-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

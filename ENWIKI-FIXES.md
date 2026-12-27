@@ -5179,3 +5179,7 @@ Status: proposed, not yet edited.
 - The citation for the 2009 C.E.K. Mees Medal carries "Retrieved 2005-10-20", a date before the award.
 - The claimed "Nobel Prize nomination, 2011" cannot be verified from the Nobel nomination archive, which keeps nominations secret for 50 years; it needs a reliable source or qualification.
 - Status: proposed, not yet edited.
+
+## 1241. Exterior algebra
+- No errors found.
+- Status: proposed, not yet edited.
