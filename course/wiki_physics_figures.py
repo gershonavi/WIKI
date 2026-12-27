@@ -64309,6 +64309,22 @@ def _h1015():
     plt.tight_layout()
     save('H1015-1-optical-cavity')
 
+@fig('H1016-1-wave-function-collapse')
+def _h1016():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; x = np.linspace(-6, 6, 1500)
+    p = np.exp(-x ** 2 / 5) * (1.2 + np.cos(3.2 * x)); dx = x[1] - x[0]; p /= p.sum() * dx; q = p * np.exp(-(x - 1.9) ** 2 / (2 * .12 ** 2)); q /= q.sum() * dx
+    a.fill_between(x, p, color=BLUE, alpha=.3); a.plot(x, p, color=BLUE, lw=2, label='before'); a.plot(x, q / 6, color=RED, lw=2.4, label='just after (height / 6)')
+    a.annotate('detector fired here', (1.9, .02), (2.6, .32), color=RED, arrowprops=dict(arrowstyle='->', color=RED)); a.set_xlabel('position (arbitrary units)'); a.set_ylabel('probability density'); a.legend(loc='upper left', fontsize=9); a.set_title('Measuring a position')
+    b = ax[1]; rng = np.random.default_rng(11); T = 1.; ang = 0.; tt, zz = [], []; t0 = 0
+    for k in range(9):
+        s = np.linspace(0, .45, 60); th = ang + np.pi * s / T; tt += list(t0 + s); zz += list(np.cos(th)); pu = np.cos(th[-1] / 2) ** 2; new = 0. if rng.random() < pu else np.pi
+        t0 += .45; b.axvline(t0, color=GREY, ls=':', lw=1); ang = new
+    b.plot(tt, zz, color=BLUE, lw=2.2); b.set_ylim(-1.2, 1.2); b.set_xlabel('time (units of the flip time T)'); b.set_ylabel('average spin along z'); b.set_title('Smooth evolution, sudden jumps (simulated)')
+    c_ = ax[2]; N = np.arange(1, 41); c_.plot(N, np.cos(np.pi / 2 / N) ** (2 * N), 'o', color=BLUE, label='exact'); c_.plot(N, 1 - np.pi ** 2 / 4 / N, color=RED, lw=1.6, ls='--', label='lower bound 1 - pi^2/4N')
+    c_.set_ylim(-.05, 1.05); c_.set_xlabel('number of measurements N'); c_.set_ylabel('probability of staying up'); c_.legend(loc='lower right'); c_.set_title('Quantum Zeno effect')
+    plt.tight_layout()
+    save('H1016-1-wave-function-collapse')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

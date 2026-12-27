@@ -6009,3 +6009,7 @@ Status: proposed, not yet edited.
 ## 1428. Optical cavity
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1429. Wave function collapse
+- No errors found.
+- Status: proposed, not yet edited.
