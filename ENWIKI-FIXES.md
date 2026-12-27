@@ -5635,3 +5635,8 @@ Status: proposed, not yet edited.
 ## 1338. Electron degeneracy pressure
 - The Fermi temperature of metals is given as "about 10,000 K" in the introduction and as about 10^6 K further down; the two disagree by a factor of 100. With the free-electron formula typical metals lie between about 2×10^4 K (caesium) and 1.7×10^5 K (beryllium); copper is at about 8×10^4 K. Both numbers should be replaced by "of order 10^4 to 10^5 K".
 - Status: proposed, not yet edited.
+
+## 1339. J/psi meson
+- The infobox gives the decay width as 92.9 keV while the text gives 93.2 ± 2.1 keV; the two disagree with each other, and the current PDG average (2025) is 92.6 ± 1.7 keV. The infobox and the text should both quote the current value with its uncertainty.
+- The stated mean lifetime of 7.2 × 10⁻²¹ s does not follow from either quoted width: ħ/Γ is 7.1 × 10⁻²¹ s for Γ = 92.6–93.2 keV.
+- Status: proposed, not yet edited.

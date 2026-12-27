@@ -61918,6 +61918,25 @@ def _l2309():
     plt.tight_layout()
     save('L2309-1-degeneracy-pressure')
 
+@fig('L5423-1-jpsi')
+def _l5423():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-3.5, 3.5, 14001); G = 0.0926
+    bw = 80.2*(G**2/4)/(x**2+G**2/4); ga = 11.66/np.sqrt(2*np.pi)*np.exp(-x**2/2)
+    a.semilogy(x, bw, color=BLUE, lw=2, label='true resonance, width 0.093 MeV'); a.semilogy(x, ga, color=RED, lw=2.2, label='seen with 1 MeV beam spread')
+    a.text(0.2, 70, 'peak 80', color=BLUE, fontsize=10); a.text(0.8, 5.2, 'peak 4.7', color=RED, fontsize=10)
+    a.set_ylim(0.01, 900); a.set_xlabel('E - 3096.9 (MeV)'); a.set_ylabel('hadron cross section (microbarn)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Same area, different shapes')
+    a = ax[1]; n = ['three gluons', 'virtual photon to hadrons', 'photon + two gluons', 'e+ e-', 'mu+ mu-', 'photon + eta_c']; v = [64.1, 13.46, 8.8, 5.971, 5.961, 1.41]
+    y = np.arange(6)[::-1]; a.barh(y, v, color=[RED, BLUE, ORANGE, BLUE, BLUE, GREEN], height=0.62); a.set_yticks(y); a.set_yticklabels(n)
+    for yy, vv in zip(y, v): a.text(vv+1, yy, f'{vv:.1f}%', va='center', fontsize=10)
+    a.set_xlim(0, 78); a.set_xlabel('branching fraction (%)'); a.set_title('How the J/psi decays')
+    a = ax[2]; m = [3.0969, 3.6861, 3.7737]; w = [0.0926, 0.293, 27.2]
+    a.semilogy(m, w, 'o', color=INK, ms=8); a.axvline(3.7297, color=RED, ls='--', lw=1.6); a.text(3.715, 1.6, 'D meson pair threshold, 3.730', rotation=90, color=RED, fontsize=9, va='bottom', ha='right')
+    a.text(3.12, 0.087, 'J/psi  0.093 MeV', fontsize=10, va='center'); a.text(3.66, 0.29, 'psi(2S)  0.29 MeV', fontsize=10, va='center', ha='right'); a.text(3.79, 27, 'psi(3770)\n27 MeV', fontsize=10, va='center')
+    a.set_xlim(3.0, 3.98); a.set_ylim(0.03, 200); a.set_xlabel('mass (GeV)'); a.set_ylabel('width (MeV)'); a.set_title('Closed and open decay channels')
+    plt.tight_layout()
+    save('L5423-1-jpsi')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
