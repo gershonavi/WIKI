@@ -4782,3 +4782,8 @@ Status: proposed, not yet edited.
 - Section on time evolution: the sentence "The probability density function does not vary with time" (followed by the claim that its evolution is "entirely deterministic") is true only for stationary states; for a superposition of energy eigenstates |psi(x,t)|^2 changes in time. What is deterministic is the evolution of the wave function, not the constancy of the density.
 - The sentence describing a discrete probability amplitude as "a fundamental frequency in the probability frequency domain ... for the purposes of simplifying M-theory transformation calculations" is unsourced (tagged citation needed / clarification needed) and has no clear meaning; it should be removed or sourced.
 - Status: proposed, not yet edited.
+
+## 1156. Four-velocity
+- The article states that the norm is ±c² "depending on the metric signature" and then works in the (−,+,+,+) signature without stating the resulting sign (−c²) explicitly; the sign should be given for the convention actually used.
+- The sentence "unlike most other four-vectors, the four-velocity has only 3 independent components" is misleading: it has four components, of which three are independent because of the normalization constraint; it should say so.
+- Status: proposed, not yet edited.

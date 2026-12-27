@@ -54054,6 +54054,42 @@ def _l2101():
     plt.tight_layout()
     save('L2101-1-amplitude')
 
+@fig('L3203-1-four-velocity')
+def _l3203():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    s = np.linspace(-1.6, 1.6, 300)
+    a.plot(np.sinh(s), np.cosh(s), color=BLUE, lw=2.2, label='U0^2 - U1^2 = c^2 (unit hyperbola)')
+    xx = np.linspace(-2.6, 2.6, 10)
+    a.plot(xx, abs(xx), color='gray', ls='--', lw=1, label='light cone')
+    for b, cl, (tx, ty) in [(0.0, 'k', (-1.75, 1.12)), (0.6, RED, (0.85, 1.05)), (0.8, GREEN, (1.45, 1.55))]:
+        g = 1 / np.sqrt(1 - b ** 2)
+        a.annotate('', xy=(g * b, g), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=cl, lw=2))
+        a.text(tx, ty, 'v = %.1fc:\n(%.3g, %.3g)' % (b, g, g * b), fontsize=8, color=cl)
+    a.set_xlabel('U1 / c'); a.set_ylabel('U0 / c'); a.set_xlim(-2.6, 2.6); a.set_ylim(0, 2.7)
+    a.set_aspect('equal'); a.legend(fontsize=8, loc='lower left'); a.set_title('Four-velocities lie on a hyperbola')
+    b = ax[1]
+    beta = np.linspace(0, 0.995, 400)
+    g = 1 / np.sqrt(1 - beta ** 2)
+    b.plot(beta, g, color=BLUE, lw=2, label='U0 / c = gamma')
+    b.plot(beta, g * beta, color=RED, lw=2, label='|U| / c = gamma v / c (proper velocity)')
+    b.plot(beta, beta, color='k', ls=':', lw=1.3, label='v / c')
+    b.plot([0.6, 0.6], [0.75, 1.25], 'ko', ms=4)
+    b.set_xlabel('v / c'); b.set_ylabel('component / c'); b.set_ylim(0, 6)
+    b.set_title('Components of U versus speed'); b.legend(fontsize=8, loc='upper left')
+    c = ax[2]
+    tau = np.linspace(0, 3, 300)
+    gg, cc, yr = 9.81, 299792458.0, 365.25 * 86400
+    r = gg * tau * yr / cc
+    c.plot(tau, np.cosh(r), color=BLUE, lw=2, label='U0 / c = cosh(g tau / c)')
+    c.plot(tau, np.sinh(r), color=RED, lw=2, label='U1 / c = sinh(g tau / c)')
+    c.plot(tau, np.tanh(r), color='k', lw=1.6, ls='--', label='v / c = tanh(g tau / c)')
+    c.plot(1, np.cosh(gg * yr / cc), 'o', color=BLUE); c.text(1.05, 1.35, 'tau = 1 yr: gamma = 1.58, v = 0.775c', fontsize=8)
+    c.set_xlabel('proper time tau (years)'); c.set_ylabel('U / c'); c.set_ylim(0, 8)
+    c.set_title('Constant proper acceleration 1 g'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3203-1-four-velocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
