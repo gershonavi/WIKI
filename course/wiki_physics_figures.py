@@ -52694,6 +52694,38 @@ def _l2022():
     plt.tight_layout()
     save('L2022-1-michelson')
 
+
+@fig('L2023-1-de-sitter')
+def _l2023():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    ax0 = fig_.add_subplot(1, 3, 1, projection='3d')
+    u = np.linspace(-1.5, 1.5, 40); v = np.linspace(0, 2 * np.pi, 60)
+    U, V = np.meshgrid(u, v)
+    X0 = np.sinh(U); X1 = np.cosh(U) * np.cos(V); X2 = np.cosh(U) * np.sin(V)
+    ax0.plot_surface(X1, X2, X0, color=BLUE, alpha=0.35, linewidth=0)
+    for tt in [-1.0, 0.0, 1.0]:
+        ax0.plot(np.cosh(tt) * np.cos(v), np.cosh(tt) * np.sin(v), np.sinh(tt) * np.ones_like(v), color=RED, lw=1.5)
+    ax0.set_xlabel('X1'); ax0.set_ylabel('X2'); ax0.set_zlabel('X0 (time)')
+    ax0.set_title('dS2: -X0^2 + X1^2 + X2^2 = alpha^2\n(red: spatial circles of the global slicing)', fontsize=9)
+    ax1 = fig_.add_subplot(1, 3, 2)
+    r = np.linspace(0, 0.999, 300)
+    ax1.plot(r, 1 - r ** 2, color=BLUE, lw=2, label='-g_tt = 1 - r^2 / alpha^2')
+    ax1.plot(r, 1 / (1 - r ** 2), color=RED, lw=2, label='g_rr = 1 / (1 - r^2 / alpha^2)')
+    ax1.axvline(1, color='k', ls='--', label='cosmological horizon r = alpha')
+    ax1.set_ylim(0, 6); ax1.set_xlabel('r / alpha'); ax1.set_ylabel('metric component')
+    ax1.set_title('Static patch of de Sitter space'); ax1.legend(fontsize=8)
+    ax2 = fig_.add_subplot(1, 3, 3)
+    t = np.linspace(0, 40, 400); H = 1 / 17.53 * 0.0 + 1 / 13.79 * 0
+    HL = 1 / (1.6583e26 / 9.4607e24)
+    ax2.semilogy(t, np.exp(HL * t), color=BLUE, lw=2, label='pure de Sitter, H = H0 sqrt(Omega_L)')
+    Om, OL, tH = 0.315, 0.685, 14.506
+    a = (Om / OL) ** (1 / 3) * np.sinh(1.5 * np.sqrt(OL) * (t + 13.80) / tH) ** (2 / 3)
+    ax2.semilogy(t, a, color=RED, lw=2, ls='--', label='Lambda-CDM from today (a = 1 at t = 0)')
+    ax2.set_xlabel('time from today (Gyr)'); ax2.set_ylabel('scale factor')
+    ax2.set_title('Our universe approaches de Sitter: e-folding 17.5 Gyr'); ax2.legend(fontsize=8)
+    plt.tight_layout()
+    save('L2023-1-de-sitter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4647,3 +4647,7 @@ Status: proposed, not yet edited.
 - The "1926" value comes from the 1924–1926 Mount Wilson–Mount San Antonio series and was published in 1927; the dating should be stated consistently.
 - The article omits his 1892–93 determination of the metre in wavelengths of the red cadmium line, which is part of his Nobel citation, and the 1925 Michelson–Gale–Pearson measurement of the Earth's rotation.
 - Status: proposed, not yet edited.
+
+## 1127. De Sitter space
+- Section "History": the text says de Sitter "worked with Einstein at Leiden in the 1920s"; de Sitter found the solution in 1917 at Leiden while Einstein was in Berlin (their exchange was by correspondence), so the dating and the description of the collaboration are misleading.
+- Status: proposed, not yet edited.
