@@ -64347,6 +64347,37 @@ def _h3014():
     plt.tight_layout()
     save('H3014-1-pascal-unit')
 
+@fig('H3015-1-legendre-symbol')
+def _h3015():
+    from matplotlib.colors import ListedColormap
+    def leg(a, p):
+        r = pow(int(a), (p - 1) // 2, p); return -1 if r == p - 1 else r
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]
+    P = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+    M = np.array([[leg(q, p) if p != q else 0 for q in P] for p in P])
+    a.imshow(M, cmap=ListedColormap(['#e58a8f', '#f2f2f2', '#8db8f5']), vmin=-1, vmax=1)
+    for i, p in enumerate(P):
+        for j, q in enumerate(P):
+            if p != q and p % 4 == 3 and q % 4 == 3: a.plot(j, i, 'o', color='k', ms=3.5)
+    a.set_xticks(range(len(P))); a.set_xticklabels(P, fontsize=9); a.set_yticks(range(len(P))); a.set_yticklabels(P, fontsize=9)
+    a.set_xlabel('q'); a.set_ylabel('p'); a.set_title('(q / p): blue +1, red -1; dots: both 3 mod 4')
+    b = ax[1]
+    for k in range(13):
+        t = np.pi / 2 - 2 * np.pi * k / 13; x, y = np.cos(t), np.sin(t)
+        col = '#d9d9d9' if k == 0 else ('#8db8f5' if leg(k, 13) == 1 else '#e58a8f')
+        b.plot(x, y, 'o', ms=27, color=col, mec='k'); b.text(x, y, str(k), ha='center', va='center', fontsize=12)
+    b.plot([0, 0], [-1.2, 1.2], ':', color='0.5'); b.text(0, 0, 'residues mod 13:\n1, 3, 4, 9, 10, 12', ha='center', va='center', fontsize=11, bbox=dict(fc='white', ec='none'))
+    b.set_xlim(-1.3, 1.3); b.set_ylim(-1.3, 1.3); b.set_aspect('equal'); b.axis('off'); b.set_title('Half of the numbers are squares')
+    c_ = ax[2]
+    for p, col in [(13, BLUE), (19, RED), (37, GREEN)]:
+        z = np.concatenate([[0], np.cumsum([leg(k, p) * np.exp(2j * np.pi * k / p) for k in range(1, p)])])
+        c_.plot(z.real, z.imag, '-', color=col, lw=1.3, alpha=.8, label=f'p = {p}: ends at {"i " if p % 4 == 3 else ""}sqrt({p})')
+        c_.plot(z[-1].real, z[-1].imag, 'o', color=col, ms=9)
+    c_.plot(0, 0, 'ks', ms=6); c_.set_aspect('equal'); c_.set_xlabel('real part'); c_.set_ylabel('imaginary part'); c_.set_title('Gauss sums: p - 1 steps, distance sqrt(p)'); c_.legend(fontsize=9)
+    plt.tight_layout()
+    save('H3015-1-legendre-symbol')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
