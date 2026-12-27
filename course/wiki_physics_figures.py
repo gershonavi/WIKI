@@ -58874,6 +58874,53 @@ def _l1113():
     plt.tight_layout()
     save('L1113-1-hunds-rules')
 
+@fig('L2303-1-kochen-specker')
+def _l2303():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = [[(0,0,0,1),(0,0,1,0),(1,-1,0,0),(1,1,0,0)],
+         [(0,0,0,1),(0,1,-1,0),(0,1,1,0),(1,0,0,0)],
+         [(0,0,1,0),(0,1,0,-1),(0,1,0,1),(1,0,0,0)],
+         [(0,0,1,-1),(1,-1,0,0),(1,1,-1,-1),(1,1,1,1)],
+         [(0,0,1,-1),(1,-1,-1,-1),(1,-1,1,1),(1,1,0,0)],
+         [(0,1,-1,0),(1,-1,-1,-1),(1,0,0,1),(1,1,1,-1)],
+         [(0,1,1,0),(1,-1,1,-1),(1,0,0,1),(1,1,-1,-1)],
+         [(0,1,0,-1),(1,-1,1,-1),(1,0,-1,0),(1,1,1,1)],
+         [(0,1,0,1),(1,-1,1,1),(1,0,-1,0),(1,1,1,-1)]]
+    th = np.pi / 2 - 2 * np.pi * np.arange(9) / 9
+    xy = np.c_[np.cos(th), np.sin(th)]
+    vecs = sorted({v for b in B for v in b})
+    a0 = ax[0]
+    for v in vecs:
+        i, j = [k for k in range(9) if v in B[k]]
+        a0.plot(*zip(xy[i], xy[j]), color=BLUE, lw=1.3, alpha=0.8)
+        m = (xy[i] + xy[j]) / 2
+        a0.text(m[0], m[1], ''.join('-' if t < 0 else str(t) for t in v).replace('-', 'm'), fontsize=5.5,
+                ha='center', va='center', color='k', bbox=dict(fc='white', ec='none', pad=0.3, alpha=0.8))
+    a0.scatter(xy[:, 0], xy[:, 1], s=420, color=RED, zorder=3)
+    for k in range(9):
+        a0.text(xy[k, 0], xy[k, 1], 'B%d' % (k + 1), color='white', ha='center', va='center', fontsize=9, zorder=4)
+    a0.set_aspect('equal'); a0.axis('off')
+    a0.set_title('18 vectors (edges) in 9 bases (nodes), m = -1')
+    data = [('Kochen-Specker 1967', 117, RED), ('Peres 1991', 33, RED), ('Conway-Kochen', 31, RED),
+            ('Peres 1991', 24, BLUE), ('Kernaghan 1994', 20, BLUE), ('Cabello et al. 1996', 18, BLUE)]
+    y = np.arange(len(data))[::-1]
+    ax[1].barh(y, [d[1] for d in data], color=[d[2] for d in data], height=0.6)
+    for yy, d in zip(y, data):
+        ax[1].text(d[1] + 2, yy, str(d[1]), va='center', fontsize=9)
+    ax[1].set_yticks(y); ax[1].set_yticklabels([d[0] for d in data], fontsize=8)
+    ax[1].set_xlim(0, 135); ax[1].set_xlabel('number of vectors in the proof')
+    ax[1].set_title('Kochen-Specker sets'); ax[1].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=RED), plt.Rectangle((0, 0), 1, 1, color=BLUE)], labels=['dimension 3', 'dimension 4'], fontsize=8, loc='lower right')
+    ax[2].bar([0, 1], [4, 6], color=['gray', GREEN], width=0.5)
+    ax[2].errorbar([2], [5.46], yerr=[0.04], fmt='o', color=RED, capsize=6, ms=8)
+    ax[2].bar([2], [5.46], color=RED, alpha=0.25, width=0.5)
+    ax[2].set_xticks([0, 1, 2]); ax[2].set_xticklabels(['noncontextual\nbound', 'quantum\n(any state)', 'trapped ions\n2009'])
+    for x, y, t in [(0, 4, '4'), (1, 6, '6'), (2, 5.46, '5.46 +- 0.04')]:
+        ax[2].text(x, y + 0.12, t, ha='center', fontsize=9)
+    ax[2].set_ylim(0, 7); ax[2].set_ylabel('chi (Mermin-Peres square)')
+    ax[2].set_title('Contextuality inequality: theory vs experiment')
+    plt.tight_layout()
+    save('L2303-1-kochen-specker')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

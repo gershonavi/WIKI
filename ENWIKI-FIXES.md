@@ -5242,3 +5242,8 @@ Status: proposed, not yet edited.
 ## 1253. Hund's rules
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1254. Kochen–Specker theorem
+- The Kochen–Specker paper is dated 1967 in the text, while its citation and DOI give 1968; the article should give one consistent date (or explain the difference between the volume year and the issue date).
+- Section on the CHSH-based proof: the counts ("four measurements with four outcomes", "four with two outcomes", "24 projection operators") are stated without showing how the total of 24 follows from them.
+- Status: proposed, not yet edited.
