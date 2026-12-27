@@ -63291,6 +63291,36 @@ def _l1140():
     plt.tight_layout()
     save('L1140-1-wetbulb')
 
+@fig('H3009-1-rational-function')
+def _h3009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for r in (np.linspace(-6, 1.97, 500), np.linspace(2.03, 10, 500)):
+        a.plot(r, (r ** 2 - 1) / (r - 2), color=BLUE, lw=2.4)
+    x = np.linspace(-6, 10, 10)
+    a.plot(x, x + 2, '--', color=GREEN, lw=1.5, label='slant asymptote y = x + 2'); a.axvline(2, color=RED, ls='--', lw=1.5, label='pole x = 2')
+    for s in (1, -1):
+        a.plot(2 + s * np.sqrt(3), 4 + 2 * s * np.sqrt(3), 'o', color='k')
+    a.plot([-1, 1], [0, 0], 's', color='k', ms=6)
+    a.text(4, 5.6, 'min 7.46', fontsize=10); a.text(-3.1, 1.2, 'max 0.54', fontsize=10)
+    a.axhline(0, color='0.6', lw=.8); a.set_ylim(-12, 18); a.set_xlim(-6, 10)
+    a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('y = (x^2 - 1) / (x - 2)'); a.legend(fontsize=9, loc='upper left')
+    b = ax[1]
+    for i, r in enumerate((np.linspace(-7, -3.02, 300), np.linspace(-2.98, .98, 400), np.linspace(1.02, 6, 300))):
+        b.plot(r, (3 * r + 5) / ((r - 1) * (r + 3)), color='k', lw=2.6, label='sum = (3x + 5) / ((x - 1)(x + 3))' if i == 0 else None)
+    for lo, hi, p, A, col in [(-7, 6, 1, 2, BLUE), (-7, 6, -3, 1, RED)]:
+        for j, r in enumerate((np.linspace(lo, p - .02, 400), np.linspace(p + .02, hi, 400))):
+            b.plot(r, A / (r - p), '--', color=col, lw=1.6, label=(f'{A} / (x {"-" if p > 0 else "+"} {abs(p)})') if j == 0 else None)
+    b.axhline(0, color='0.6', lw=.8); b.set_ylim(-8, 11); b.set_xlim(-7, 6); b.set_xlabel('x'); b.set_title('Partial fractions separate the poles'); b.legend(fontsize=9, loc='upper left')
+    d = ax[2]
+    x = np.linspace(0, 4, 300)
+    d.plot(x, np.log(1 + x), color='k', lw=3, label='ln(1 + x)')
+    d.plot(x, x - x ** 2 / 2 + x ** 3 / 3 - x ** 4 / 4, '--', color=RED, lw=2, label='Taylor, degree 4')
+    d.plot(x, (6 * x + 3 * x ** 2) / (6 + 6 * x + x ** 2), '--', color=BLUE, lw=2, label='Pade, (6x + 3x^2) / (6 + 6x + x^2)')
+    d.set_ylim(-1, 2.6); d.set_xlabel('x'); d.set_title('Same four coefficients, two approximations'); d.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('H3009-1-rational-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

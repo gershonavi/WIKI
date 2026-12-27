@@ -5839,3 +5839,7 @@ Status: proposed, not yet edited.
 ## 1387. Wet-bulb temperature
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1388. Rational function
+- The reference list repeats the Corless and Frazho entry.
+- Status: proposed, not yet edited.
