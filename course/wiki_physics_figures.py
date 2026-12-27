@@ -52760,6 +52760,42 @@ def _l3100():
     plt.tight_layout()
     save('L3100-1-newton-unit')
 
+@fig('L5100-1-bose-einstein-statistics')
+def _l5100():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0.02, 4, 400)
+    a.plot(x, 1/(np.exp(x)-1), color=BLUE, lw=2, label='Bose-Einstein  1/(e^x - 1)')
+    a.plot(x, np.exp(-x), color=GREEN, lw=2, ls='--', label='Maxwell-Boltzmann  e^(-x)')
+    a.plot(x, 1/(np.exp(x)+1), color=RED, lw=2, ls='-.', label='Fermi-Dirac  1/(e^x + 1)')
+    a.plot([np.log(2)], [1], 'o', color='k', label='example: x = ln 2, n = 1')
+    a.set_ylim(0, 3); a.set_xlim(0, 4)
+    a.set_xlabel('(epsilon - mu) / kT'); a.set_ylabel('mean occupation n')
+    a.set_title('Mean occupation of one state'); a.legend(fontsize=8)
+    a = ax[1]
+    nb = 2.0
+    k = np.arange(0, 11)
+    geo = nb**k/(1+nb)**(k+1)
+    from math import factorial
+    poi = np.array([np.exp(-nb)*nb**i/factorial(i) for i in k])
+    a.bar(k-0.2, geo, width=0.4, color=BLUE, label='bosons: geometric, var = 2 + 4 = 6')
+    a.bar(k+0.2, poi, width=0.4, color=GREEN, label='classical: Poisson, var = 2')
+    a.set_xlabel('number of particles n in the state'); a.set_ylabel('P(n)')
+    a.set_title('Occupation distribution, mean = 2'); a.legend(fontsize=8)
+    a = ax[2]
+    Tc = 3.13
+    T = np.linspace(0, 1.3*Tc, 300)
+    f = np.where(T < Tc, 1-(T/Tc)**1.5, 0)
+    a.plot(T, f, color=BLUE, lw=2, label='ideal gas: 1 - (T/Tc)^1.5')
+    a.axvline(Tc, color=BLUE, ls=':', lw=1)
+    a.axvline(2.17, color=RED, ls='--', lw=1.5, label='He-4 lambda point 2.17 K')
+    a.text(Tc+0.05, 0.85, 'Tc = 3.13 K\n(ideal He-4)', color=BLUE, fontsize=9)
+    a.plot([2.0], [1-(2/Tc)**1.5], 'o', color='k', label='T = 2 K: N0/N = 0.49')
+    a.set_xlabel('T (K)'); a.set_ylabel('condensate fraction N0/N')
+    a.set_title('Bose-Einstein condensation'); a.legend(fontsize=8, loc='upper right', bbox_to_anchor=(1, 0.75))
+    plt.tight_layout()
+    save('L5100-1-bose-einstein-statistics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

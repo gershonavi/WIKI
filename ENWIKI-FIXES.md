@@ -4655,3 +4655,7 @@ Status: proposed, not yet edited.
 ## 1128. Newton (unit)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1129. Bose–Einstein statistics
+- Section "Derivation from the microcanonical ensemble" (or its closing remarks) states the distribution "holds even for a system of interacting bosons", which contradicts the lead, which says the statistics "apply only to" non-interacting bosons; the Bose–Einstein occupation formula is exact only for non-interacting particles (or quasiparticles treated as such).
+- Status: proposed, not yet edited.
