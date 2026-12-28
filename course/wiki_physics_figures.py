@@ -68319,6 +68319,21 @@ def _h1039():
     plt.tight_layout()
     save('H1039-1-charge-carrier')
 
+@fig('H1040-1-diatomic')
+def _h1040():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; cm = h * c * 100 / e; De = 4.7467; we = 4401.2; wx = we ** 2 / (4 * De / cm); mu = .503915 * 1.66053907e-27; al = 2 * np.pi * c * 100 * we * np.sqrt(mu / (2 * De * e)) * 1e-10; r = np.linspace(.35, 4, 600)
+    V = De * (1 - np.exp(-al * (r - .7414))) ** 2 - De; a.plot(r, V, color=INK, lw=2.2)
+    for v in range(0, 15): E = (we * (v + .5) - wx * (v + .5) ** 2) * cm - De; k = r[V < E]; a.plot([k[0], k[-1]], [E, E], color=BLUE, lw=1.1)
+    a.axhline(0, color=GREY, ls='--', lw=1); a.annotate('', (.7414, 0), (.7414, -4.478), arrowprops=dict(arrowstyle='<->', color=RED)); a.text(.95, -1.0, '', color=RED); a.text(2.0, -3.3, 'dissociation from the\nlowest level: 4.48 eV', color=RED, fontsize=10); a.set_ylim(-5, 1.2); a.set_xlabel('distance between the nuclei (angstrom)'); a.set_ylabel('energy (eV)'); a.set_title('Hydrogen: potential and vibrational levels')
+    b = ax[1]; B0, B1, v0 = 10.44, 10.14, 2885.9; J = np.arange(0, 12); F = lambda B, j: B * j * (j + 1); pop = (2 * J + 1) * np.exp(-F(B0, J) * h * c * 100 / (kB * 300))
+    R = v0 + F(B1, J + 1) - F(B0, J); P = v0 + F(B1, J[1:] - 1) - F(B0, J[1:]); b.vlines(R, 0, pop * (J + 1) / (2 * J + 1), color=BLUE, lw=2, label='R branch (J up)'); b.vlines(P, 0, (pop[1:] * J[1:] / (2 * J[1:] + 1)), color=RED, lw=2, label='P branch (J down)')
+    b.axvline(v0, color=GREY, ls=':'); b.text(v0, 2.25, 'missing line', ha='center', fontsize=9, color=GREY); b.set_ylim(0, 2.6); b.set_xlim(2650, 3110); b.set_xlabel('wave number (1/cm)'); b.set_ylabel('absorption (relative)'); b.legend(fontsize=9, loc='upper right'); b.set_title('HCl: vibration with rotation (300 K, computed)')
+    c_ = ax[2]; N = ['Li2', 'B2', 'C2', 'N2', 'O2', 'F2']; o = [1, 1, 2, 3, 2, 1]; E = [1.05, 3.0, 6.2, 9.76, 5.12, 1.60]; L = [2.67, 1.59, 1.24, 1.098, 1.208, 1.412]
+    c_.bar(range(6), E, color=[(BLUE if k == 1 else GREEN if k == 2 else RED) for k in o], width=.6); c_.set_xticks(range(6)); c_.set_xticklabels([f'{n}\norder {k}' for n, k in zip(N, o)]); c_.set_ylabel('dissociation energy (eV)'); c_.set_ylim(0, 11)
+    for i in range(6): c_.text(i, E[i] + .2, f'{L[i]:.2f} A', ha='center', fontsize=9.5)
+    c_.set_title('Bond order, energy and length'); plt.tight_layout()
+    save('H1040-1-diatomic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

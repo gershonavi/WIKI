@@ -6741,3 +6741,7 @@ Status: proposed, not yet edited.
 ## 1606. Charge carrier
 - The text says that muons and taus "may potentially also carry electric charge"; both are charged leptons with exactly the electron's charge, so the hedge is misplaced. To be checked against the current wording before editing.
 - Status: proposed, not yet edited.
+
+## 1607. Diatomic molecule
+- No errors found.
+- Status: proposed, not yet edited.
