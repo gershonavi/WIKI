@@ -1828,3 +1828,4 @@ import WikiPhysics.FreeElectronModel
 import WikiPhysics.HodgeStar
 import WikiPhysics.VectorSpaceBasics
 import WikiPhysics.BiomaterialBasics
+import WikiPhysics.ParityMain
