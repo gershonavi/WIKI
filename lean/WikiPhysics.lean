@@ -1818,3 +1818,4 @@ import WikiPhysics.SquareNumberMain
 import WikiPhysics.LambdaPoint
 import WikiPhysics.PauliMatricesMain
 import WikiPhysics.HeatTransferCoefficient
+import WikiPhysics.HilbertSpaceBasics
