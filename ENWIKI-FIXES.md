@@ -6908,3 +6908,7 @@ Status: proposed, not yet edited.
 - The scientific-work section dates the Breit–Wigner paper to 1929; "Capture of Slow Neutrons" by Breit and Wigner appeared in Phys. Rev. 49, 519 (1936).
 - Date of death: the article gives 13 September 1981; the National Academy of Sciences Biographical Memoir (vol. 74) gives 11 September 1981. Check the primary source.
 - Status: proposed, not yet edited.
+
+## 1648. Homogeneity (physics)
+- No errors found.
+- Status: proposed, not yet edited.

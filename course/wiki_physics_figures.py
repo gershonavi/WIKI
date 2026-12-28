@@ -69091,6 +69091,21 @@ def _l4457():
     c.set_xlabel('time (ms)'); c.set_ylabel('signal (schematic)'); c.legend(fontsize=9); c.set_title('Measuring the ionosphere by echo')
     save('L4457-1-gregory-breit')
 
+@fig('H2056-1-homogeneity')
+def _h2056():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); rng = np.random.default_rng(5)
+    a = ax[0]; M = rng.random((400, 400)) < .6; L = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64]
+    for s in L:
+        i = rng.integers(0, 400 - s, (60, 2)); v = [M[p:p + s, q:q + s].mean() for p, q in i]; a.plot(np.full(60, s) * np.exp(rng.normal(0, .04, 60)), v, '.', color=BLUE, ms=4, alpha=.5)
+    s = np.logspace(0, 1.85, 50); a.plot(s, .6 + 2 * np.sqrt(.24) / s, color=RED, lw=1.8); a.plot(s, .6 - 2 * np.sqrt(.24) / s, color=RED, lw=1.8, label=r'$f\pm2\sqrt{f(1-f)/N}$'); a.axhline(.6, color='0.4', ls=':')
+    a.set_xscale('log'); a.set_ylim(-.05, 1.15); a.set_xlabel('window side (grains)'); a.set_ylabel('stone fraction in the window'); a.legend(fontsize=11, loc='lower right'); a.set_title('A mixture becomes homogeneous')
+    b = ax[1]; f = np.linspace(0, 1, 200); up = f * 70 + (1 - f) * 3.5; lo = 1 / (f / 70 + (1 - f) / 3.5); b.fill_between(f, lo, up, color='0.9'); b.plot(f, up, color=BLUE, lw=2.4, label='along the layers'); b.plot(f, lo, color=RED, lw=2.4, label='across the layers')
+    b.plot([.6, .6], [8.14, 43.4], 'ko', ms=6); b.text(.63, 40, '43.4', fontsize=11); b.text(.55, 10.5, '8.1', fontsize=11); b.text(.38, 20, 'every other mixture', fontsize=11, color='0.35', rotation=32); b.set_xlabel('fraction of glass'); b.set_ylabel('effective stiffness (GPa)'); b.legend(fontsize=11); b.set_xlim(0, 1); b.set_ylim(0, 72); b.set_title('Homogeneous is not isotropic')
+    c = ax[2]; c.errorbar([.2, .4, .6, .8], [71, 70, 81, 75], yerr=[8, 5, 5, 4], fmt='o', color=BLUE, capsize=6, ms=8, lw=2); c.set_xlim(0, 1); c.set_ylim(0, 100); c.fill_between([0, 1], 0, 62, color=RED, alpha=.08); c.text(.5, 30, 'clusters, walls, voids', ha='center', fontsize=12, color=RED); c.text(.5, 92, 'homogeneous to 1%', ha='center', fontsize=12, color=BLUE)
+    c.set_xlabel('redshift'); c.set_ylabel('homogeneity scale (Mpc / h)'); c.set_title('The Universe: WiggleZ survey, 2012')
+    plt.tight_layout()
+    save('H2056-1-homogeneity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
