@@ -7102,3 +7102,7 @@ Status: proposed, not yet edited.
 ## 1694. Poynting vector
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1695. Intensive and extensive properties
+- No errors found.
+- Status: proposed, not yet edited.

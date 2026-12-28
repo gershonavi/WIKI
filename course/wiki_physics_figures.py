@@ -69975,6 +69975,22 @@ def _h3062():
     plt.tight_layout()
     save('H3062-1-poynting')
 
+@fig('H2066-1-extensive-intensive')
+def _h2066():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; s = np.linspace(0, 4, 50)
+    for t, col, o in [('mass, volume', BLUE, .06), ('energy', GREEN, 0), ('entropy', '0.5', -.06)]: a.plot(s, s + o, color=col, lw=2.2, label=t)
+    a.plot(s, 0 * s + 1, color=RED, lw=2.6, label='temperature, pressure, density'); a.plot(s, 2.0 ** 0 * s ** (2 / 3), color='k', lw=1.6, ls=':', label='surface area: neither'); a.plot([1, 2], [1, 2], 'o', color=BLUE)
+    a.set_xlim(0, 4); a.set_ylim(0, 4); a.set_xlabel('number of identical copies joined'); a.set_ylabel('value / value of one copy'); a.legend(fontsize=10.5); a.set_title('The doubling test')
+    b = ax[1]; N = np.logspace(0, 24, 100); b.loglog(N, 1 / np.sqrt(N), color=BLUE, lw=2.4)
+    for n, t in [(1e2, '100 molecules: 10%'), (1e9, 'a billion: 0.003%'), (2.7e22, 'a litre of air')]: b.plot(n, n ** -.5, 'o', color=RED); b.text(n * 4 if n < 1e20 else n / 4, n ** -.5 * 1.5 if n < 1e20 else n ** -.5, t, fontsize=10.5, ha='left' if n < 1e20 else 'right', va='bottom' if n < 1e20 else 'center')
+    b.set_xlim(1, 1e24); b.set_xlabel('number of particles N'); b.set_ylabel('relative fluctuation'); b.set_title(r'Intensive needs large: $1/\sqrt{N}$')
+    c = ax[2]; r = np.logspace(-9.3, -4, 100); c.loglog(r, 100 * 3 * .072 / r / 2.5e9, color=BLUE, lw=2.4); c.plot([1e-9, 1e-6], [8.64, 8.64e-3], 'o', color=RED); c.text(1.4e-9, 9, '1 nm: 9%', fontsize=11); c.text(1.4e-6, 9e-3, '1 micron: 0.009%', fontsize=11)
+    c.set_xlabel('radius of a water drop (m)'); c.set_ylabel('surface energy / heat of vaporisation (%)'); c.set_title('Where extensivity fails: small things')
+    q = c.inset_axes([.52, .5, .45, .38]); m = np.linspace(0, 3, 50); q.plot(m, m, color='0.5', ls='--', lw=1.5); q.plot(m, m ** (5 / 3), color=RED, lw=2); q.set_title('gravity: $M^{5/3}$, not $M$', fontsize=9.5); q.set_xlabel('mass', fontsize=8); q.tick_params(labelsize=7); q.set_xlim(0, 3)
+    plt.tight_layout()
+    save('H2066-1-extensive-intensive')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
