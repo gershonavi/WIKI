@@ -1921,3 +1921,4 @@ import WikiPhysics.SpinHallEffect
 import WikiPhysics.CorrelationFunctionPhysics
 import WikiPhysics.RelativityEvent
 import WikiPhysics.QuasarBasics
+import WikiPhysics.DifferentialEquationMain
