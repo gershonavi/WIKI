@@ -15,6 +15,7 @@ times does not depend on `s`), and bounds for the thermally averaged rate of Ir(
 
 Not checked: the exponentials in the table of trap depths (`s = 10⁹ 1/s` is our illustrative choice), the Boltzmann average
 at 300 K, and the figure.
+* `yield_example`; `glow_peak`: with x = E/(k T) = 23.35 the left side is 0.0723 (the exponential is an input); `second_order`: n = n₀/(1 + A n₀ t) solves n' = −A n².
 -/
 
 namespace WikiPhysics.Phosphorescence
@@ -91,6 +92,22 @@ theorem room_temperature : (0.99 : ℝ) < 1 / rate 1 0.913 0.443 ∧ 1 / rate 1 
 
 theorem all_substates_equal : (0.57 : ℝ) < 1 / rate 1 1 1 ∧ 1 / rate 1 1 1 < (0.59 : ℝ) := by
   unfold rate; constructor <;> norm_num
+
+theorem yield_example : (200 / (200 + 50) : ℝ) = 0.8 ∧ |(200 / (200 + 1e6) : ℝ) - 2e-4| < 1e-6 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+theorem glow_peak : |(0.65 / (8.617e-5 * 323 ^ 2) : ℝ) - 0.0723| < 0.0001 ∧ |(0.65 / (8.617e-5 * 323) : ℝ) - 23.35| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem second_order (A n0 t : ℝ) (h : 1 + A * n0 * t ≠ 0) :
+    HasDerivAt (fun s => n0 * (1 + A * n0 * s)⁻¹) (-A * (n0 * (1 + A * n0 * t)⁻¹) ^ 2) t := by
+  have h0 : HasDerivAt (fun s : ℝ => 1 + A * n0 * s) (A * n0) t := by
+    have h1 := ((hasDerivAt_id t).const_mul (A * n0)).const_add 1
+    simpa using h1
+  have h2 := (h0.inv h).const_mul n0
+  refine h2.congr_deriv ?_
+  rw [div_eq_mul_inv, mul_pow, inv_pow]
+  ring
 
 end
 
