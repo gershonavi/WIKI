@@ -1642,3 +1642,4 @@ import WikiPhysics.PoissonEquationBasics
 import WikiPhysics.SpectralDensity
 import WikiPhysics.LinearCombination
 import WikiPhysics.StrongCPProblem
+import WikiPhysics.ParticleHorizon
