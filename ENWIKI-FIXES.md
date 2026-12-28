@@ -7993,3 +7993,8 @@ Status: proposed, not yet edited.
 ## 1912. Monte Carlo method
 - "History": the text says that Ulam invented the modern version of the Markov chain Monte Carlo method in the late 1940s. Markov chain sampling is due to Metropolis, A. and M. Rosenbluth, A. and E. Teller (1953) and Hastings (1970); Ulam's idea was the Monte Carlo method itself. Check the source and the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1913. Atiyah–Singer index theorem
+- The text dates a theorem of Sullivan to 1977 while the reference given is from 1979.
+- The same theorem is spelled both "Rokhlin" and "Rochlin".
+- Status: proposed, not yet edited.

@@ -74270,6 +74270,26 @@ def _h4037():
     plt.tight_layout()
     save('H4037-1-monte-carlo')
 
+@fig('L6115-1-atiyah-singer-index')
+def _l6115():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    # spectrum of D (rectangular matrix 9x8) along a path: H = [[0, D+],[D, 0]]
+    rng = np.random.default_rng(7); A0 = rng.normal(size=(8, 9)); A1 = rng.normal(size=(8, 9)); s = np.linspace(0, 1, 160); L = []
+    for t in s:
+        M = (1 - t) * A0 + t * A1; H = np.block([[np.zeros((9, 9)), M.T], [M, np.zeros((8, 8))]]); L.append(np.linalg.eigvalsh(H))
+    L = np.array(L)
+    for k in range(17): z = np.abs(L[:, k]).max() < 1e-9; a.plot(s, L[:, k], color=RED if z else BLUE, lw=3.4 if z else 1.3)
+    a.set_xlabel('strength of the change'); a.set_ylabel('levels'); a.set_title('Pairs move, the unpaired zero stays'); a.set_ylim(-4, 4)
+    a = ax[1]; r = np.linspace(0, 6, 400)
+    for k, c in zip((0, 1, 2, 4, 8), (BLUE, GREEN, RED, '#e08a00', '#7a4fb5')): d = np.exp(k * np.log(np.maximum(r**2, 1e-12)) - r**2 / 2); d /= np.trapezoid(d * r, r) if hasattr(np, 'trapezoid') else np.trapz(d * r, r); a.plot(r, d, color=c, lw=2.4, label='k = %d' % k)
+    a.set_xlabel('distance from the centre (magnetic lengths)'); a.set_ylabel('density of the zero mode'); a.set_title('Zero modes in a magnetic field'); a.legend(fontsize=11)
+    a = ax[2]; x = np.linspace(-12, 12, 1200); st = lambda x, w: 0.5 * (1 + np.tanh(x / w))
+    y = sum(4 * (st(x - 4 * n, 0.25) - (1 if n < 0 else (0.5 if n == 0 else 0))) for n in range(-3, 4)); a.plot(x, y, color=BLUE, lw=2.6, label='graphene: 2, 6, 10')
+    y2 = np.sign(x) * sum(4 * st(np.abs(x) - 2 - 4 * n, 0.25) for n in range(0, 3)); a.plot(x, y2, color='#999999', lw=1.8, ls='--', label='without a zero mode: 4, 8'); a.set_yticks([-10, -6, -2, 2, 6, 10]); a.grid(axis='y', color='#eeeeee'); a.set_ylim(-11.5, 11.5)
+    a.set_xlabel('electrons added per flux quantum'); a.set_ylabel('Hall conductance (e$^2$/h)'); a.set_title('Quantum Hall steps (schematic)'); a.legend(fontsize=11, loc='upper left')
+    plt.tight_layout()
+    save('L6115-1-atiyah-singer-index')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
