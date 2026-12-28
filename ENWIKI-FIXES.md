@@ -7901,3 +7901,7 @@ Status: proposed, not yet edited.
 ## 1889. Acceleration (special relativity)
 - No errors found (only the parts on proper acceleration were compared).
 - Status: proposed, not yet edited.
+
+## 1890. Quadratic residue
+- No errors found.
+- Status: proposed, not yet edited.

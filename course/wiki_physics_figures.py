@@ -73782,6 +73782,25 @@ def _l6109():
     plt.tight_layout()
     save('L6109-1-proper-acceleration')
 
+@fig('H4029-1-quadratic-residue')
+def _h4029():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); P = [p for p in range(3, 2000) if all(p % d for d in range(2, int(p ** .5) + 1))]
+    a = ax[0]; pr = [p for p in P if p <= 43]
+    for i, p in enumerate(pr):
+        S = {x * x % p for x in range(1, p)}
+        for n in range(1, p): a.add_patch(Rectangle((n - .5, -i - .42), .92, .84, fc=BLUE if n in S else '#e3e7ec'))
+    a.set_xlim(0, 43.5); a.set_ylim(-len(pr) + .4, .7); a.set_yticks([-i for i in range(len(pr))]); a.set_yticklabels(pr); a.set_xlabel('number'); a.set_ylabel('prime'); a.set_title('Quadratic residues (blue)')
+    b = ax[1]; s = [k * k % 7 for k in range(7)] * 2; d = np.array(s) * 4.9
+    for i, y in enumerate(d): b.add_patch(Rectangle((i, -26), 1, 26 - y, fc='#c9b18a', ec=INK, lw=1)); b.text(i + .5, -y + .8 if y else .8, str(s[i]), ha='center', fontsize=10)
+    b.set_xlim(-.2, 14.2); b.set_ylim(-27, 26); b.set_xticks([]); b.set_yticks([-20, -10, 0]); b.set_yticklabels(['20', '10', '0']); b.set_ylabel('depth (cm)', y=.25)
+    i_ = b.inset_axes([.16, .64, .7, .3]); S = [abs(sum(np.exp(2j * np.pi * (k * k + j * k) / 7) for k in range(7))) ** 2 for j in range(7)]; i_.bar(range(-3, 4), S, color=GREEN, width=.6); i_.set_ylim(0, 9); i_.set_yticks([0, 7]); i_.set_title(r'$|S_j|^2$ in diffraction order $j$', fontsize=10); i_.tick_params(labelsize=9)
+    b.set_title('Sound diffuser, squares modulo 7')
+    r = ax[2]; q = []
+    for p in P: q.append(next(n for n in range(2, p) if pow(n, (p - 1) // 2, p) == p - 1))
+    r.plot(P, q, '.', color=BLUE, ms=5); x = np.linspace(3, 2000, 300); r.plot(x, np.sqrt(x) + 1, color=RED, ls='--'); r.text(420, 38, r'bound $\sqrt{p}+1$', color=RED, fontsize=12); r.set_xlabel('prime $p$'); r.set_title('Least non-residue'); r.set_ylim(0, 48)
+    plt.tight_layout()
+    save('H4029-1-quadratic-residue')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
