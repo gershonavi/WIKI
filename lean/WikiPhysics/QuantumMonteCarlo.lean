@@ -10,6 +10,8 @@ import WikiPhysics.Basic
 
 **No experimental axiom**: the examples are exactly solvable models. The two moments of `1/r` are standard
 integrals taken as given; the statements about real calculations in the article are quoted from the literature.
+* `detailed_balance`; `helium_minimum`: ζ² − 27ζ/8 ≥ −(27/16)², with the value −2.848; `metropolis_example` (e^{−0.9});
+* `trotter_table`: the exact ring energies 1/2, 3/5 and the bounds for P = 4 follow from E_P = (1/2) coth(P a)/√(1 + 1/P²), sinh a = 1/P (quoted; only the numbers are checked).
 -/
 
 namespace WikiPhysics.QuantumMonteCarlo
@@ -71,6 +73,41 @@ theorem penalty_five : 2.1e4 < Real.exp 10 ∧ Real.exp 10 < 2.3e4 := by
     norm_num
   · refine lt_trans (pow_lt_pow_left₀ h2 (Real.exp_pos 1).le (by norm_num : (10:ℕ) ≠ 0)) ?_
     norm_num
+
+theorem detailed_balance (p p' : ℝ) (h : 0 < p) (h' : 0 < p') : p * min 1 (p' / p) = p' * min 1 (p / p') := by
+  rcases le_total p p' with k | k
+  · rw [min_eq_left ((one_le_div h).mpr k), min_eq_right ((div_le_one h').mpr k)]
+    field_simp
+  · rw [min_eq_right ((div_le_one h).mpr k), min_eq_left ((one_le_div h').mpr k)]
+    field_simp
+theorem helium_minimum (z : ℝ) : -(27 / 16) ^ 2 ≤ z ^ 2 - 4 * z + 5 / 8 * z ∧
+    ((27 / 16 : ℝ) ^ 2 - 4 * (27 / 16) + 5 / 8 * (27 / 16)) = -(27 / 16) ^ 2 ∧ |((27 / 16) ^ 2 : ℝ) - 2.848| < 0.001 := by
+  refine ⟨by nlinarith [sq_nonneg (z - 27 / 16)], by norm_num, ?_⟩
+  rw [abs_lt]; constructor <;> norm_num
+theorem metropolis_example : (0.40 : ℝ) < Real.exp (-0.9) ∧ Real.exp (-0.9) < 0.41 := by
+  have key : Real.exp (-0.9) ^ 10 = (Real.exp 1)⁻¹ ^ 9 := by
+    rw [← Real.exp_nat_mul, ← Real.exp_neg, ← Real.exp_nat_mul]; norm_num
+  have l := Real.exp_one_gt_d9
+  have u := Real.exp_one_lt_d9
+  have p : 0 < Real.exp 1 := Real.exp_pos 1
+  have q : 0 < Real.exp (-0.9) := Real.exp_pos _
+  constructor
+  · by_contra hc
+    push_neg at hc
+    have a : Real.exp (-0.9) ^ 10 ≤ 0.40 ^ 10 := pow_le_pow_left₀ q.le hc 10
+    rw [key, inv_pow] at a
+    have b : Real.exp 1 ^ 9 ≤ 2.7182818286 ^ 9 := pow_le_pow_left₀ p.le u.le 9
+    have c : (2.7182818286 ^ 9 : ℝ)⁻¹ ≤ (Real.exp 1 ^ 9)⁻¹ := inv_anti₀ (by positivity) b
+    have d : (0.40 : ℝ) ^ 10 < (2.7182818286 ^ 9 : ℝ)⁻¹ := by norm_num
+    linarith
+  · by_contra hc
+    push_neg at hc
+    have a : (0.41 : ℝ) ^ 10 ≤ Real.exp (-0.9) ^ 10 := pow_le_pow_left₀ (by norm_num) hc 10
+    rw [key, inv_pow] at a
+    have b : (2.7182818283 : ℝ) ^ 9 ≤ Real.exp 1 ^ 9 := pow_le_pow_left₀ (by norm_num) l.le 9
+    have c : (Real.exp 1 ^ 9)⁻¹ ≤ (2.7182818283 ^ 9 : ℝ)⁻¹ := inv_anti₀ (by positivity) b
+    have d : (2.7182818283 ^ 9 : ℝ)⁻¹ < (0.41 : ℝ) ^ 10 := by norm_num
+    linarith
 
 end
 
