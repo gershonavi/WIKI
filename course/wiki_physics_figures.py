@@ -70263,6 +70263,19 @@ def _h1054():
     plt.tight_layout()
     save('H1054-1-dioptre')
 
+@fig('H1055-1-perfect-fluid')
+def _h1055():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.25, 1, .85]}); a = ax[0]
+    X, Y = np.meshgrid(np.linspace(-3, 3, 400), np.linspace(-2, 2, 280)); R2 = X ** 2 + Y ** 2; Z = X + 1j * Y; W = 1 - 1 / np.where(R2 < .9, 1, Z) ** 2; u, v = W.real, -W.imag; cp = np.where(R2 < 1, np.nan, 1 - u ** 2 - v ** 2)
+    m = a.pcolormesh(X, Y, cp, cmap='RdBu_r', vmin=-3, vmax=3, alpha=.55, shading='auto', rasterized=True); a.contour(X, Y, np.where(R2 < .97, np.nan, Y * (1 - 1 / np.maximum(R2, .5))), levels=np.linspace(-1.9, 1.9, 20), colors=INK, linewidths=.9, linestyles='-')
+    a.add_patch(Circle((0, 0), 1, fc='#d8dde3', ec=INK, lw=1.5, zorder=4)); a.text(0, 0, 'no drag', ha='center', va='center', zorder=5); a.set_aspect('equal'); a.axis('off'); a.set_title("d'Alembert: same pressure in front and behind"); plt.colorbar(m, ax=a, shrink=.7, pad=.02, label=r'$(p-p_\infty)/\frac{1}{2}\rho U^2$')
+    b = ax[1]; s = np.logspace(-4.5, .8, 100)
+    for n, k, col, lab in ((4, 9e-5, ORANGE, 'radiation, $w=1/3$'), (3, .31, BLUE, 'dust, $w=0$'), (0, .69, GREEN, 'cosmological constant, $w=-1$')): b.loglog(s, k * s ** -n, color=col, lw=2.3, label=lab)
+    b.axvline(1, color=GREY, ls=':', lw=1); b.text(.8, 1e13, 'today', rotation=90, color=GREY, ha='right'); b.set_ylim(1e-4, 1e15); b.set_xlabel('size of the universe, $a$'); b.set_ylabel('density (today = 1)'); b.legend(frameon=False, loc='upper right', bbox_to_anchor=(1, .9), fontsize=9.5); b.set_title(r'$\rho\propto a^{-3(1+w)}$')
+    c_ = ax[2]; c_.bar([0], [30], color=BLUE, width=.5); c_.bar([1], [.085], color=RED, width=.5); c_.errorbar([1], [.085], yerr=[[.025], [.026]], color=INK, capsize=6); c_.axhline(1 / 4 / np.pi, color=GREEN, ls='--'); c_.text(.4, .095, r'$1/4\pi$', color=GREEN, fontsize=12, bbox=dict(fc='white', ec='none', pad=1)); c_.set_yscale('log'); c_.set_ylim(.03, 100); c_.set_xticks([0, 1]); c_.set_xticklabels(['water\n25 C', 'quark-gluon\nplasma']); c_.set_ylabel(r'$\eta/s$ in units $\hbar/k_B$'); c_.set_title('How close to perfect')
+    plt.tight_layout()
+    save('H1055-1-perfect-fluid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

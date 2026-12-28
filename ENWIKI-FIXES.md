@@ -7159,3 +7159,7 @@ Status: proposed, not yet edited.
 ## 1708. Dioptre
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1709. Perfect fluid
+- "Real fluids are viscous and contain and conduct heat" is garbled; it should read "Real fluids are viscous and conduct heat".
+- Status: proposed, not yet edited.
