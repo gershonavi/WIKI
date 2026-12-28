@@ -8072,3 +8072,7 @@ Status: proposed, not yet edited.
 ## 1931. Meromorphic function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1932. Shock wave
+- Lead of the subsection on sonic booms: a sonic boom is described as "a sound wave produced by constructive interference"; the same article later describes it, more accurately, as what a shock wave degrades into far from the aircraft. The first wording should be aligned with the second. To be checked against the current text before editing.
+- Status: proposed, not yet edited.

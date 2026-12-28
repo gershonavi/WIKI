@@ -74631,6 +74631,25 @@ def _h4041():
     plt.tight_layout()
     save('H4041-1-meromorphic')
 
+@fig('H5035-1-shock')
+def _h5035():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    s = np.linspace(0, 1.6, 900)
+    for t, off, col in ((0, 0, GREY), (.5, 2.6, GREEN), (1, 5.2, RED)):
+        u = np.sin(2 * np.pi * s); x = s + t * u / (2 * np.pi); a.plot(x, u + off, color=col, lw=2.2); a.axhline(off, color=GREY, lw=.5, ls=':')
+        a.text(.02, off + 1.12, ('start: a sine wave', 'half way', 'a vertical wall has formed')[int(2 * t)], color=col, fontsize=12)
+    a.set_ylim(-1.3, 7.2); a.set_yticks([]); a.set_xlabel('position / wavelength (the wave moves to the right)'); a.set_title('Crests travel faster than troughs')
+    b = ax[1]; M = np.linspace(1, 6, 300); r = 2.4 * M ** 2 / (.4 * M ** 2 + 2); p = 1 + 2.8 / 2.4 * (M ** 2 - 1)
+    b.semilogy(M, p, color=RED, lw=2.4, label='pressure'); b.semilogy(M, p / r, color=ORANGE, lw=2.4, label='temperature'); b.semilogy(M, r, color=BLUE, lw=2.4, label='density'); b.axhline(6, color=BLUE, ls='--', lw=1); b.text(2.75, 6.3, 'density limit: 6', color=BLUE, fontsize=11)
+    b.scatter([2, 2, 2], [4.5, 1.6875, 2.6667], color=INK, zorder=5, s=30); b.set_yticks([1, 2, 5, 10, 20, 40]); b.set_yticklabels(['1', '2', '5', '10', '20', '40']); b.set_ylim(1, 45); b.set_xlabel('Mach number of the shock'); b.set_ylabel('behind / in front'); b.legend(frameon=False, loc='upper left'); b.set_title('Jump across a shock in air')
+    q = ax[2]
+    for m, col in ((1.5, GREY), (2, BLUE), (3, GREEN), (5, RED)):
+        be = np.linspace(np.arcsin(1 / m), np.pi / 2, 500); th = np.degrees(np.arctan(2 / np.tan(be) * (m * m * np.sin(be) ** 2 - 1) / (m * m * (1.4 + np.cos(2 * be)) + 2))); j = int(np.argmax(th)); be = np.degrees(be)
+        q.plot(th[:j + 1], be[:j + 1], color=col, lw=2.4); q.plot(th[j:], be[j:], color=col, lw=1.4, ls='--'); q.scatter([th[j]], [be[j]], color=col, s=30); q.text(th[j] + .6, be[j], f'$M={m:g}$', color=col, fontsize=12)
+    q.scatter([10], [39.31], color=INK, zorder=5); q.annotate('10° wedge at $M=2$:\nshock at 39.3°', (10, 39.31), (15.5, 17), fontsize=11, arrowprops=dict(arrowstyle='-', color=INK, lw=.8)); q.set_xlabel('half-angle of the wedge (degrees)'); q.set_ylabel('angle of the shock (degrees)'); q.set_xlim(0, 48); q.set_ylim(0, 92); q.set_title('Shock attached to a wedge\n(right of the dot: detached)')
+    plt.tight_layout()
+    save('H5035-1-shock')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
