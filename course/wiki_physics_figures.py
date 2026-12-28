@@ -68736,6 +68736,25 @@ def _h1044():
     c_.set_title('An atom feels the square root of n + 1'); plt.tight_layout()
     save('H1044-1-fock-state')
 
+@fig('H3048-1-lorentz')
+def _h3048():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for x in np.arange(-5, 6, 2): 
+        for y in np.arange(-5, 6, 2): a.plot(x, y, 'o', mfc='none', color=GREY, ms=9, alpha=.6); a.plot(x, y, '.', color=GREY, ms=4, alpha=.6)
+    t = np.linspace(0, np.pi, 200)
+    for s, r, col, n_, p in [(1, 2.2, RED, 'positron', (-.3, -4.9)), (-1, 2.2, BLUE, 'electron', (-.3, 4.9))]:
+        X, Y = r * np.sin(t) - 4, -s * r * (1 - np.cos(t)); a.plot(X, Y, color=col, lw=2.8); a.text(X[100] + .3, Y[100], n_, color=col, fontsize=12, va='center')
+    r = 9.; th = np.linspace(0, .9, 100); a.plot(r * np.sin(th) - 4, -r * (1 - np.cos(th)), color=GREEN, lw=2.8); a.text(1.5, -1.0, 'positive ion with\n4 times the momentum', color=GREEN, fontsize=10.5); a.annotate('', (-4, 0), (-6, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2.4)); a.text(-5.9, .35, 'beam', fontsize=11)
+    a.set_xlim(-6.2, 6); a.set_ylim(-5.6, 5.6); a.set_aspect('equal'); a.axis('off'); a.set_title('Magnetic field towards the viewer')
+    b = ax[1]; w = np.linspace(0, 6 * np.pi, 900); b.plot(w - np.sin(w), -(1 - np.cos(w)), color=RED, lw=2.4, label='positive, starts at rest'); q = 3.; b.plot((w * q - np.sin(w * q)) / q, (1 - np.cos(w * q)) / q, color=BLUE, lw=2, label='negative and 3 times lighter')
+    b.annotate('', (18.8, 1.75), (12, 1.75), arrowprops=dict(arrowstyle='->', color=INK, lw=2.4)); b.text(15.4, 1.95, 'both drift at E/B', ha='center', fontsize=11); b.annotate('', (.6, -3.6), (.6, -2.2), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2.6)); b.text(1.1, -3.1, 'E', color=ORANGE, fontsize=14); b.plot(3.2, -2.95, 'o', mfc='none', color=INK, ms=13); b.plot(3.2, -2.95, 'x', color=INK, ms=8); b.text(3.9, -3.1, 'B', fontsize=14); b.set_xlim(-.5, 19.5); b.set_ylim(-4, 3.6); b.legend(fontsize=10, loc='upper left'); b.set_yticks([]); b.set_xlabel('drift direction (units of mE/qB$^2$)'); b.set_title('Crossed fields: turning plus drifting')
+    d = ax[2]; p = np.logspace(-3, 4, 100)
+    for B, col in [(5e-5, GREY), (1e-3, ORANGE), (1, GREEN), (8.33, BLUE)]: d.loglog(p, p / (.299792 * B), color=col, lw=2.2, label={5e-5: "Earth's field, 50 µT", 1e-3: '1 mT', 1: '1 T', 8.33: '8.33 T'}[B])
+    for x, B, s, dx, dy, ha in [(7000, 8.33, 'LHC\n2.8 km', .7, 3, 'right'), (.00256e0 * 1, 1e-3, 'electron,\n5×10$^6$ m/s*', 1, 1, 'left')][:1]: y = x / (.299792 * B); d.plot(x, y, 'o', color=RED, ms=10); d.text(x * 1.1, y * .012, s, color=RED, fontsize=11, ha=ha)
+    d.legend(fontsize=9.5, loc='upper left'); d.set_xlabel('momentum (GeV/c)'); d.set_ylabel('radius of the circle (m)'); d.set_title('Radius = momentum / (charge × field)')
+    plt.tight_layout()
+    save('H3048-1-lorentz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
