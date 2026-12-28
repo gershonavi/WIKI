@@ -1615,3 +1615,4 @@ import WikiPhysics.Pulsar
 import WikiPhysics.ContinuousSymmetry
 import WikiPhysics.CovariantDerivative
 import WikiPhysics.BiologicalNetwork
+import WikiPhysics.JacobiSymbolBasics
