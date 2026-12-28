@@ -1560,3 +1560,4 @@ import WikiPhysics.Gravimeter
 import WikiPhysics.RelativisticQuantumChemistry
 import WikiPhysics.KramersTheorem
 import WikiPhysics.TransitionMetalBasics
+import WikiPhysics.Diffeomorphism
