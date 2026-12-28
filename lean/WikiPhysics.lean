@@ -1710,3 +1710,4 @@ import WikiPhysics.Antiparticle
 import WikiPhysics.CrystalSolid
 import WikiPhysics.NeutronFlux
 import WikiPhysics.CharacteristicPolynomialBasics
+import WikiPhysics.IndiumAntimonide
