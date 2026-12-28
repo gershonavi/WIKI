@@ -74960,6 +74960,18 @@ def _h4048():
     plt.tight_layout()
     save('H4048-1-bloch-theorem')
 
+@fig('H4050-1-higgs-mechanism')
+def _h4050():
+    f_ = plt.figure(figsize=(16, 4.9)); a = f_.add_subplot(1, 3, 1, projection='3d'); r = np.linspace(0, 1.42, 40); t = np.linspace(0, 2 * np.pi, 80); R, T = np.meshgrid(r, t); Z = -2 * R ** 2 + R ** 4
+    a.plot_surface(R * np.cos(T), R * np.sin(T), Z, cmap='Blues_r', alpha=.8, lw=0, rasterized=True, rcount=60, ccount=40); a.plot(np.cos(t), np.sin(t), 0 * t - .97, color=ORANGE, lw=2.6); a.plot([np.cos(-.9)], [np.sin(-.9)], [-.9], 'o', color=RED, ms=9); a.view_init(38, -60); a.set_xticks([]); a.set_yticks([]); a.set_zticks([]); a.set_xlabel(r'Re $\phi$', labelpad=-8); a.set_ylabel(r'Im $\phi$', labelpad=-8); a.set_title('Energy of the field: lowest on a ring'); a.set_box_aspect((1, 1, .6), zoom=1.15)
+    b = f_.add_subplot(1, 3, 2); b.bar([0, 1], [1, .5], color=[GREEN, GREY], width=.5); b.errorbar([2], [1.0105], yerr=[.0004], fmt='o', color=RED, ms=10, capsize=6); b.axhline(1.0105, color=RED, ls=':', lw=1); b.text(2, 1.05, '1.0105', ha='center', color=RED, fontsize=12); b.set_xticks([0, 1, 2]); b.set_xticklabels(['doublet', 'triplet', 'measured']); b.set_ylim(0, 1.25); b.set_ylabel(r'$\rho=m_W^2/(m_Z^2\cos^2\theta_W)$'); b.set_title('Which field fills the vacuum?')
+    q = f_.add_subplot(1, 3, 3); m = np.array([.10566, 1.777, 4.18, 80.37, 91.19]); k = np.sqrt([1.21, .91, .99, 1., 1.02]); e_ = np.array([.35, .09, .12, .08, .08]) / 2 / k; x = np.geomspace(.05, 250, 50); q.loglog(x, x / 246.22, color=GREY, ls='--', label='prediction: mass / 246 GeV')
+    q.errorbar(m, k * m / 246.22, yerr=e_ * m / 246.22, fmt='o', color=BLUE, capsize=4, ms=7); 
+    for u, w, s in zip(m, k, (r'$\mu$', r'$\tau$', 'b', 'W', 'Z')): q.text(u * (.62 if s == 'W' else 1.3), w * u / 246.22 * (1.25 if s == 'W' else .62), s, fontsize=13)
+    q.set_xlabel('mass (GeV)'); q.set_ylabel('coupling to the Higgs boson'); q.legend(frameon=False, loc='upper left'); q.set_title('Heavier means stronger')
+    plt.tight_layout()
+    save('H4050-1-higgs-mechanism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
