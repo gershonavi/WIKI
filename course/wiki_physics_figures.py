@@ -75262,6 +75262,19 @@ def _l6133():
     plt.tight_layout()
     save('L6133-1-birkhoff')
 
+@fig('L6134-1-rindler')
+def _l6134():
+    fig_, ax = plt.subplots(1, 2, figsize=(14, 5.4), gridspec_kw={'width_ratios': [1, 1.2]})
+    a = ax[0]; t = np.linspace(-2.6, 2.6, 300); a.fill_between([-1.2, 3], [-1.2, 3], 3, color=RED, alpha=0.10); a.plot([-1.2, 3], [-1.2, 3], color=RED, lw=2.5)
+    a.plot(np.sqrt(1 + t**2), t, color=BLUE, lw=2.8); a.plot([0.2, 2.35], [0.85, 3.0], '--', color=GREEN, lw=1.8); a.plot([1.0, 3.0], [-0.55, 1.45], '--', color=GREEN, lw=1.8)
+    a.text(1.12, 0.22, 'accelerating\ntraveller', color=BLUE, fontsize=11, ha='left', va='center'); a.text(-0.35, -0.42, 'horizon x = ct', color=RED, rotation=45, fontsize=11.5, ha='center', va='center'); a.text(-0.9, 2.3, 'events never seen', color=RED, fontsize=11.5); a.text(1.55, -0.45, 'light that arrives', color=GREEN, fontsize=11); a.text(0.02, 1.35, 'light that\ndoes not', color=GREEN, fontsize=11)
+    a.set_xlim(-1.2, 3); a.set_ylim(-1.2, 3); a.set_xlabel('x (units of c squared / a)'); a.set_ylabel('ct'); a.set_title('A horizon without gravity'); a.set_aspect('equal')
+    a = ax[1]; g = np.logspace(-1, 15, 200); ly = 9.461e15; a.loglog(g, (2.998e8)**2 / g / ly, color=BLUE, lw=2.5)
+    for v, n in ((9.81, 'spaceship at 1 g: 0.97 light years'), (1e6, 'ultracentrifuge, 1e6: 5 light minutes'), (1.5e12, 'neutron star surface: 60 000 km')):
+        y = (2.998e8)**2 / v / ly; a.plot(v, y, 'o', color=RED, ms=8); a.text(v * 3, y * 1.6, n, fontsize=11)
+    a.set_xlabel('acceleration (m/s squared)'); a.set_ylabel('distance to the horizon (light years)'); a.set_title('Distance to the horizon'); plt.tight_layout()
+    save('L6134-1-rindler')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

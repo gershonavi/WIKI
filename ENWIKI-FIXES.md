@@ -8225,3 +8225,7 @@ Status: proposed, not yet edited.
 ## 1966. George David Birkhoff
 - The theorem on spherically symmetric vacuum solutions is credited to Birkhoff (1923) alone; J. T. Jebsen published it in 1921 (Arkiv för Matematik, Astronomi och Fysik 15, no. 18), which the article could mention.
 - Status: proposed, not yet edited.
+
+## 1967. Wolfgang Rindler
+- No errors found.
+- Status: proposed, not yet edited.
