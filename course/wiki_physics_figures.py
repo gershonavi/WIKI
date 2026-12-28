@@ -68801,6 +68801,20 @@ def _l3485():
     plt.tight_layout()
     save('L3485-1-multipole')
 
+@fig('L3486-1-spectrum')
+def _l3486():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(3); fs = 1000.0; L = 512; M = 64; N = L * M
+    t = np.arange(N) / fs; x = rng.normal(0, 1, N) + 0.45 * np.sin(2 * np.pi * 125 * t)
+    a = ax[0]; a.plot(t[:200] * 1e3, x[:200], color=BLUE, lw=1.2); a.plot(t[:200] * 1e3, 0.45 * np.sin(2 * np.pi * 125 * t[:200]), color=RED, lw=1.8, label='hidden sine, 125 Hz'); a.set_ylim(-3.6, 4.4); a.set_xlabel('time (ms)'); a.set_ylabel('signal'); a.legend(fontsize=10, loc='upper right'); a.set_title('In time: only noise is seen')
+    b = ax[1]; w = np.hanning(L); P = np.array([2 * np.abs(np.fft.rfft(x[i * L:(i + 1) * L] * w)) ** 2 / (fs * (w ** 2).sum()) for i in range(M)]); f = np.fft.rfftfreq(L, 1 / fs)
+    b.semilogy(f[2:-1], P[0][2:-1], color='0.7', lw=1, label='one segment'); b.semilogy(f[2:-1], P.mean(0)[2:-1], color=BLUE, lw=2.4, label='mean of 64'); b.axhline(2 / fs, color='k', ls='--', lw=1.4, label='true noise level'); b.set_ylim(1e-5, 1); b.set_xlabel('frequency (Hz)'); b.set_ylabel('spectral density (1/Hz)'); b.legend(fontsize=9, loc='upper right'); b.set_title('In frequency: a sharp line')
+    c = ax[2]; f = np.logspace(0, 5, 300)
+    for T, k in ((1e-2, RED), (1e-3, BLUE), (1e-4, GREEN)): y = 2 * T / (1 + (2 * np.pi * f * T) ** 2); c.loglog(f, y, color=k, lw=2.5, label=f'memory {T * 1e3:g} ms'); c.plot(1 / (2 * np.pi * T), T, 'o', color=k, ms=8)
+    c.set_ylim(1e-9, 1e-1); c.set_xlabel('frequency (Hz)'); c.set_ylabel('spectral density (1/Hz)'); c.legend(fontsize=10, loc='lower left'); c.set_title('Short memory, wide spectrum')
+    plt.tight_layout()
+    save('L3486-1-spectrum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
