@@ -66099,6 +66099,27 @@ def _l3457():
     plt.tight_layout()
     save('L3457-1-bargmann')
 
+@fig('L3455-1-son')
+def _l3455():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    F = np.array([[0.9, 0.12], [1.9, 0.12], [1.9, 0.32], [1.2, 0.32], [1.2, 0.5], [0.9, 0.5], [0.9, 0.12]]) ; th = np.radians(35)
+    R = lambda t: np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]); M = lambda t: np.array([[np.cos(2 * t), np.sin(2 * t)], [np.sin(2 * t), -np.cos(2 * t)]])
+    P0 = F @ R(np.radians(-22)).T; P1 = P0 @ M(0).T; P2 = P1 @ M(th).T
+    for p, col, n in ((P0, BLUE, 'start'), (P1, '0.6', 'after mirror 1'), (P2, RED, 'after mirror 2')): a.fill(p[:, 0], p[:, 1], color=col, alpha=0.6, label=n)
+    a.plot([-0.4, 2.4], [0, 0], 'k', lw=2); a.plot([-0.4 * np.cos(th), 2.4 * np.cos(th)], [-0.4 * np.sin(th), 2.4 * np.sin(th)], 'k', lw=2); a.text(2.42, 0.0, 'mirror 1', va='center', fontsize=9); a.text(2.0, 1.45, 'mirror 2 (35 deg)', fontsize=9)
+    t = np.linspace(np.radians(-15), np.radians(55), 50); a.plot(2.15 * np.cos(t), 2.15 * np.sin(t), color=GREEN, lw=1.5); a.text(2.22, 0.75, '70 deg', color=GREEN, fontsize=10)
+    a.set_aspect('equal'); a.set_xlim(-0.6, 3.2); a.set_ylim(-1.1, 2.1); a.legend(fontsize=9, loc='lower left'); a.axis('off'); a.set_title('Two reflections make a rotation')
+    b = ax[1]
+    n = np.arange(1, 11); b.bar(n, n * (n - 1) // 2, color=BLUE, alpha=0.75, label='coordinate planes = parameters'); b.plot(n, n // 2, 'o-', color=RED, label='independent angles'); b.plot(n, n, '--', color='0.4', label='number of axes, n')
+    for q in n: b.text(q, q * (q - 1) // 2 + 0.7, str(q * (q - 1) // 2), ha='center', fontsize=9)
+    b.set_xticks(n); b.set_xlabel('dimension n'); b.legend(fontsize=9); b.set_title('Only for n = 3: planes = axes')
+    c = ax[2]
+    t = np.linspace(0, 720, 400); c.plot(t, np.cos(np.radians(t / 2)), color=RED, lw=2.5, label='spin-1/2 amplitude, cos(angle/2)'); c.plot(t, np.cos(np.radians(t)), color=BLUE, lw=2, label='spin direction, cos(angle)')
+    c.axhline(0, color='k', lw=0.7); c.axvline(360, color='k', ls='--', lw=1); c.plot([360, 720], [-1, 1], 'o', color='k'); c.set_xticks([0, 180, 360, 540, 720]); c.set_ylim(-1.15, 1.6); c.set_xlabel('rotation angle (deg)'); c.legend(fontsize=9, loc='upper center'); c.set_title('One full turn is not the identity')
+    plt.tight_layout()
+    save('L3455-1-son')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

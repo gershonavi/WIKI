@@ -6324,3 +6324,7 @@ Status: proposed, not yet edited.
 ## 1503. Valentine Bargmann
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1504. Orthogonal group
+- No errors found.
+- Status: proposed, not yet edited.
