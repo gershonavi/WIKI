@@ -71901,6 +71901,29 @@ def _l6006():
     plt.tight_layout()
     save('L6006-1-zavoisky')
 
+@fig('L7004-1-neutron-interferometer')
+def _l7004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; h = 1.45
+    for x, t in ((0, 'splitter'), (3.5, 'mirror'), (7, 'analyser')):
+        a.add_patch(plt.Rectangle((x - 0.12, -2.2), 0.24, 4.4, color='gray', alpha=0.45)); a.text(x, 2.35, t, ha='center')
+    a.plot([-2.2, 0], [-0.93, 0], color='k', lw=2.5); a.text(-2.4, -1.35, 'neutrons', fontsize=10)
+    a.plot([0, 3.5, 7], [0, h, 0], color=BLUE, lw=2.5); a.plot([0, 3.5, 7], [0, -h, 0], color=RED, lw=2.5)
+    a.text(1.0, 1.05, 'path I', color=BLUE); a.text(1.0, -1.25, 'path II', color=RED)
+    a.annotate('', xy=(9.2, 0.91), xytext=(7, 0), arrowprops=dict(arrowstyle='->', lw=2.2)); a.annotate('', xy=(9.2, -0.91), xytext=(7, 0), arrowprops=dict(arrowstyle='->', lw=2.2))
+    a.text(9.3, 0.9, 'O', va='center'); a.text(9.3, -0.9, 'H', va='center')
+    a.add_patch(plt.Rectangle((4.9, -1.25), 0.28, 0.8, angle=0, color=GREEN, alpha=0.8)); a.text(4.3, -1.75, 'sample or field', color=GREEN, fontsize=10)
+    a.set_xlim(-2.8, 10); a.set_ylim(-2.6, 2.8); a.set_xlabel('distance (cm)'); a.set_yticks([]); a.set_title('Three blades from one crystal')
+    b = ax[1]; al = np.linspace(0, 1080, 400)
+    b.plot(al, (1 + np.cos(np.radians(al) / 2)) / 2, color=BLUE, lw=2.5, label='spin 1/2: cos(angle/2)'); b.plot(al, (1 + np.cos(np.radians(al))) / 2, color='gray', ls='--', lw=1.5, label='ordinary object: cos(angle)')
+    b.axvspan(704 - 38, 704 + 38, color=RED, alpha=0.3, label='measured period, 704 ± 38 deg'); b.set_xticks([0, 360, 720, 1080]); b.set_ylim(0, 1.45); b.legend(fontsize=9, loc='upper left'); b.set_xlabel('spin rotation in one path (degrees)'); b.set_ylabel('intensity in O beam (relative)'); b.set_title('Two full turns are needed')
+    d = ax[2]
+    r = [('1975', 59.8, 54.3, 2.0), ('1980a', 56.7, 54.2, 0.1), ('1980b', 30.6, 28.4, 0.1), ('1988', 56.50, 56.03, 0.03), ('1997', 223.80, 223.38, 0.30)]
+    for i, (n, t, m, e) in enumerate(r): d.errorbar(i, m / t, e / t, fmt='o', color=RED, ms=8, capsize=5, label='measured' if i == 0 else None)
+    d.axhline(1, color=BLUE, lw=2, label='quantum mechanics with gravity'); d.set_xticks(range(5)); d.set_xticklabels([n for n, *_ in r]); d.set_ylim(0.8, 1.08); d.legend(fontsize=9, loc='lower right'); d.set_ylabel('gravity phase, measured / calculated'); d.set_title('Falling neutrons')
+    plt.tight_layout()
+    save('L7004-1-neutron-interferometer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
