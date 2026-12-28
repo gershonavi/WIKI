@@ -68522,6 +68522,38 @@ def _h2052():
     plt.tight_layout()
     save('H2052-1-jacobi-symbol')
 
+@fig('H1041-1-cyclotomic')
+def _h1041():
+    from math import gcd
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), color=GREY, lw=1)
+    C = {1: INK, 2: GREEN, 3: ORANGE, 4: BLUE, 6: '#8250df', 12: RED}; seen = set()
+    for k in range(12):
+        d = 12 // gcd(12, k) if k else 1; z = np.exp(2j * np.pi * k / 12); a.plot(z.real, z.imag, 'o', color=C[d], ms=13, label=f'order {d}' if d not in seen else None); seen.add(d); a.text(1.2 * z.real, 1.2 * z.imag, str(k), ha='center', va='center')
+    a.set_aspect('equal'); a.set_xlim(-1.4, 1.4); a.set_ylim(-1.4, 1.4); a.axis('off'); hd, lb = a.get_legend_handles_labels(); o = np.argsort([int(s.split()[1]) for s in lb]); a.legend([hd[i] for i in o], [lb[i] for i in o], loc='center', fontsize=9.5, frameon=False); a.set_title('The 12 roots of x^12 = 1, by order')
+    def mob(n):
+        r = 1; p = 2
+        while n > 1:
+            if n % p == 0:
+                n //= p
+                if n % p == 0: return 0
+                r = -r
+            p += 1
+        return r
+    def phi(n):
+        d = sum(gcd(n, k) == 1 for k in range(1, n + 1)); c = np.zeros(d + 1, dtype=np.int64); c[0] = 1
+        for q in range(1, n + 1):
+            if n % q == 0:
+                m = mob(n // q)
+                if m == 1:
+                    c[q:] = c[q:] - c[:-q].copy() if q <= d else c[q:]
+                elif m == -1:
+                    for i in range(q, d + 1): c[i] += c[i - q]
+        return c
+    b = ax[1]; c105 = phi(105); c105 = c105 * (1 if c105[0] > 0 else -1); b.bar(range(49), c105, color=[RED if abs(v) > 1 else BLUE for v in c105], width=.7); b.axhline(0, color=INK, lw=.8); b.set_yticks([-2, -1, 0, 1]); b.set_xlabel('power of x'); b.set_ylabel('coefficient'); b.set_title('n = 105: the first coefficient -2')
+    e_ = ax[2]; N = [n for n in range(3, 1300, 2) if mob(n) != 0]; H = [np.abs(phi(n)).max() for n in N]; e_.plot(N, H, 'o', color=BLUE, ms=3); e_.set_xlabel('n (odd, square-free)'); e_.set_ylabel('largest coefficient (absolute value)'); e_.set_yticks(range(1, max(H) + 1)); e_.set_title('Large coefficients are rare')
+    plt.tight_layout()
+    save('H1041-1-cyclotomic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6781,3 +6781,7 @@ Status: proposed, not yet edited.
 ## 1616. Jacobi symbol
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1617. Cyclotomic polynomial
+- No errors found.
+- Status: proposed, not yet edited.
