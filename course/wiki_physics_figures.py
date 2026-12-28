@@ -68369,6 +68369,24 @@ def _h3043():
     plt.tight_layout()
     save('H3043-1-emissivity')
 
+@fig('L3479-1-aspheric')
+def _l3479():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.2, 1.2, 0.9]})
+    n, R, f = 1.5, 50.0, 100.0
+    sph = lambda r: R - np.sqrt(R ** 2 - r ** 2)
+    hyp = lambda r: r ** 2 / (R * (1 + np.sqrt(1 + (n ** 2 - 1) * r ** 2 / R ** 2)))
+    for a, S, t in ((ax[0], sph, 'Spherical surface'), (ax[1], hyp, 'Hyperbolic surface')):
+        y = np.linspace(-26, 26, 200); x = -S(y); a.fill_betweenx(y, -16, x, color=BLUE, alpha=0.18); a.plot(x, y, color=BLUE, lw=2)
+        for r in (-24, -20, -15, -10, -5, 5, 10, 15, 20, 24):
+            h = 1e-4; sl = (S(r + h) - S(r - h)) / (2 * h); t1 = np.arctan(sl); t2 = np.arcsin(n * np.sin(t1)); m = -np.tan(t2 - t1); x0 = -S(r); X = 125.0
+            a.plot([-30, x0, X], [r, r, r + m * (X - x0)], color=RED if abs(r) > 12 else GREEN, lw=1.2)
+        a.axhline(0, color='0.5', lw=0.8); a.plot(100, 0, 'ko', ms=6); a.set_xlim(-30, 125); a.set_ylim(-30, 30); a.set_xlabel('distance from the vertex (mm)'); a.set_ylabel('height (mm)'); a.set_title(t)
+    c = ax[2]
+    r = np.linspace(0, 24, 200); c.plot(r, 1000 * (sph(r) - hyp(r)), color=RED, lw=2.8, label='exact'); c.plot(r, 1000 * 2.25 * r ** 4 / (8 * R ** 3), 'k--', lw=1.8, label='fourth-power term')
+    d = 1000 * (sph(20.0) - hyp(20.0)); c.plot(20, d, 'ko', ms=7); c.text(10.5, d + 20, f'{d:.0f} microns', fontsize=11); c.set_xlabel('height r (mm)'); c.set_ylabel('sphere minus hyperbola (microns)'); c.legend(fontsize=10); c.set_title('The difference is small')
+    plt.tight_layout()
+    save('L3479-1-aspheric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

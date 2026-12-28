@@ -6753,3 +6753,7 @@ Status: proposed, not yet edited.
 ## 1609. Emissivity
 - (check in the source before editing) In the history section, the year 1884 appears to be given for Stefan's inference of the T^4 law from Tyndall's data; Stefan published it in 1879, and 1884 is the year of Boltzmann's derivation.
 - Status: proposed, not yet edited.
+
+## 1610. Aspheric lens
+- The history section says that Ibn Sahl found that "a combination of spherical and parabolic surfaces" focuses light with minimal aberration. The lens described in his treatise (Rashed, Isis 81, 1990) is bounded by a hyperbolic surface, which is the exact shape for a collimated beam leaving glass; the parabola appears there for burning mirrors. The sentence should be checked against that source.
+- Status: proposed, not yet edited.
