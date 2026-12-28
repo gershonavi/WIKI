@@ -7316,3 +7316,7 @@ Status: proposed, not yet edited.
 ## 1747. Algebraic torus
 - The word "rank" in the opening section links to the notion of rank in differential topology; it should link to the rank of an algebraic group.
 - Status: proposed, not yet edited.
+
+## 1748. Dipole antenna
+- No errors found.
+- Status: proposed, not yet edited.

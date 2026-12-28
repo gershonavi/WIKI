@@ -71002,6 +71002,17 @@ def _h1071():
     plt.tight_layout()
     save('H1071-1-algebraic-torus')
 
+@fig('H1072-1-dipole-antenna')
+def _h1072():
+    f_ = plt.figure(figsize=(16, 4.9)); a = f_.add_subplot(131, projection='polar'); t = np.linspace(1e-4, 2 * np.pi - 1e-4, 721); s = np.sin(t); a.plot(t, s ** 2, color=BLUE, lw=2.2, label='very short'); a.plot(t, (np.cos(np.pi / 2 * np.cos(t)) / s) ** 2, color=RED, lw=2.2, label='half-wave'); a.set_theta_zero_location('N'); a.set_theta_direction(-1); a.set_rticks([.5, 1]); a.plot([0, 0], [0, .32], color=INK, lw=5); a.plot([np.pi, np.pi], [0, .32], color=INK, lw=5); a.legend(frameon=False, loc='lower left', bbox_to_anchor=(-.22, -.12)); a.set_title('Radiated power against angle')
+    b = f_.add_subplot(132)
+    for i, (L, lab) in enumerate(((.1, 'short'), (.5, r'$\lambda/2$'), (1, r'$\lambda$'), (1.25, r'$5\lambda/4$'))):
+        z = np.linspace(-L / 2, L / 2, 300); I = np.sin(2 * np.pi * (L / 2 - abs(z))); I = I / abs(I).max(); y = -i * 2.6; b.plot(z, np.zeros(300) + y, color=INK, lw=3); b.fill_between(z, y, y + I, color=(GREEN, RED, BLUE, ORANGE)[i], alpha=.45); b.plot(0, y, 'o', color='white', mec=INK, ms=7); b.text(-.86, y + .2, lab, fontsize=12)
+    b.set_xlim(-.9, .7); b.set_ylim(-9.3, 1.4); b.set_yticks([]); b.set_xlabel('position (wavelengths)'); b.set_title('Current along the wire'); b.spines['left'].set_visible(False)
+    c_ = f_.add_subplot(133); x = np.logspace(-2.3, -.7, 100); c_.loglog(x, 197.4 * x ** 2, color=BLUE, lw=2.4, label=r'short dipole: $20\pi^2(\ell/\lambda)^2$'); c_.loglog(x, 789.6 * x ** 2, color=GREY, lw=1.8, ls='--', label=r'uniform current: $80\pi^2(\ell/\lambda)^2$'); c_.plot(.5, 73.1, 'o', color=RED, ms=10); c_.text(.42, 73, r'half-wave: 73 $\Omega$', color=RED, ha='right', va='center'); c_.plot(1 / 30, .2193, 's', color=GREEN, ms=8); c_.text(1 / 27, .16, '10 m at 1 MHz', color=GREEN); c_.set_xlabel(r'length $\ell/\lambda$'); c_.set_ylabel(r'radiation resistance ($\Omega$)'); c_.set_xlim(4e-3, 1); c_.set_ylim(3e-3, 400); c_.legend(frameon=False, loc='upper left', fontsize=9.5); c_.set_title('Short antennas radiate poorly')
+    plt.tight_layout()
+    save('H1072-1-dipole-antenna')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
