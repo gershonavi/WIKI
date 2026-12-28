@@ -74202,6 +74202,23 @@ def _l9002():
     plt.tight_layout()
     save('L9002-1-coster')
 
+@fig('L6116-1-eddington-experiment')
+def _l6116():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); n = [11, 5, 4, 3, 6, 10, 2]
+    o = np.array([[-.19, .16], [-.29, -.46], [-.11, .83], [-.20, 1.00], [.10, .57], [-.08, .35], [.95, -.27]]); c = np.array([[-.32, .02], [-.31, -.43], [-.10, .74], [-.12, .87], [.04, .40], [.09, .32], [.85, -.09]])
+    m = np.hypot(c[:, 0], c[:, 1]); r = 1.75 / m; P = c / m[:, None] * r[:, None]
+    a = ax[0]; a.add_patch(plt.Circle((0, 0), 1, color='#222222')); a.add_patch(plt.Circle((0, 0), 1.35, color='#f3c969', alpha=0.35, zorder=0))
+    for i in range(7):
+        a.plot(*P[i], '*', color='k', ms=11); a.annotate('', xy=P[i] + c[i], xytext=P[i], arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.4)); a.annotate('', xy=P[i] + o[i], xytext=P[i], arrowprops=dict(arrowstyle='->', color=RED, lw=1.8)); a.text(P[i][0] + 0.2, P[i][1] - 0.45, str(n[i]), fontsize=10)
+    a.plot([], [], color=RED, label='observed'); a.plot([], [], color=BLUE, label='Einstein'); a.legend(fontsize=11, loc='lower right'); a.set_xlim(-6.6, 4.2); a.set_ylim(-4.2, 6.6); a.set_aspect('equal'); a.set_xlabel('solar radii'); a.set_ylabel('solar radii'); a.set_title('Sobral, 29 May 1919')
+    a = ax[1]; R = np.linspace(1, 6.5, 200); a.plot(R, 1.75 / R, color=BLUE, lw=2.6, label='Einstein: 1.75 / r'); a.plot(R, 0.875 / R, color=GREEN, lw=2.6, ls='--', label='Newton: 0.87 / r')
+    a.errorbar(r, (o * c).sum(axis=1) / m, yerr=0.1, fmt='o', color=RED, ms=8, capsize=4, label='seven stars (outward part)'); a.set_xlabel('distance from the Sun (solar radii)'); a.set_ylabel('shift away from the Sun (arcsec)'); a.set_title('Nearer stars move more'); a.legend(fontsize=11); a.set_ylim(0, 1.8)
+    a = ax[2]; it = [('Sobral, 4-inch', 1.98, 0.18), ('Principe', 1.61, 0.45), ('our fit of the 7 stars', 1.96, 0.11), ('mean of the two', 1.93, 0.17)]
+    for i, (t, v, e) in enumerate(it): a.errorbar([v], [4 - i], xerr=[e], fmt='o', color=RED if i != 2 else '#e08a00', ms=9, capsize=6, lw=2.4)
+    a.plot([0.93, 1.52], [0, 0], 'o--', color='#999999', ms=8); a.set_yticks([4, 3, 2, 1, 0]); a.set_yticklabels([t for t, _, _ in it] + ['Sobral astrograph\n(out of focus)']); a.axvline(1.75, color=BLUE, lw=2.4); a.axvline(0.875, color=GREEN, lw=2.4, ls='--'); a.text(1.77, 4.45, 'Einstein', color=BLUE, fontsize=11); a.text(0.89, 4.45, 'Newton', color=GREEN, fontsize=11); a.set_ylim(-0.6, 4.8); a.set_xlim(0.5, 2.5); a.set_xlabel('deflection at the limb (arcsec), standard errors'); a.set_title('Results')
+    plt.tight_layout()
+    save('L6116-1-eddington-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

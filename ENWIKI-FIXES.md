@@ -7981,3 +7981,7 @@ Status: proposed, not yet edited.
 ## 1909. Dirk Coster
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1910. Eddington experiment
+- The Newtonian deflection at the limb is given as 0.83 arcsec, which is the number in Einstein's 1911 paper; with modern constants 2GM/(Rc²) is 0.875 arcsec, half of 1.75.
+- Status: proposed, not yet edited.
