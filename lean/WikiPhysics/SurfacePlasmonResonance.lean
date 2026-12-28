@@ -10,6 +10,7 @@ import WikiPhysics.Basic
 **No experimental axiom**: the permittivity and refractive indices are rounded table values used as inputs,
 and the kinetic constants are an example. Finite film thickness (1–2 degrees) is neglected in the formula and
 treated only in the figure.
+* `dispersion`: the matching condition squared gives `k² = ε_m ε_d/(ε_m + ε_d)` (units ω/c); `rate_line`, `r_max`, `film_width` (rounded optical constants).
 -/
 
 namespace WikiPhysics.SurfacePlasmonResonance
@@ -71,6 +72,17 @@ theorem half_life : 693 < Real.log 2 / 1e-3 ∧ Real.log 2 / 1e-3 < 693.2 := by
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num; linarith
   · rw [div_lt_iff₀ (by norm_num)]; norm_num; linarith
+
+theorem dispersion (k2 em ed : ℝ) (h1 : em - ed ≠ 0) (h2 : em + ed ≠ 0)
+    (H : em ^ 2 * (k2 - ed) = ed ^ 2 * (k2 - em)) : k2 = em * ed / (em + ed) := by
+  rw [eq_div_iff h2]
+  have k : (em - ed) * (k2 * (em + ed)) = (em - ed) * (em * ed) := by linear_combination H
+  exact mul_left_cancel₀ h1 k
+theorem rate_line : ((4e-3 - 2e-3) / (30e-9 - 10e-9) : ℝ) = 1e5 ∧ (2e-3 - 1e5 * 10e-9 : ℝ) = 1e-3 := by
+  constructor <;> norm_num
+theorem r_max : (1000 * 2 * (30 / 150) : ℝ) = 400 ∧ (1000 * 2 * (300 / 150000) : ℝ) = 4 := by constructor <;> norm_num
+theorem film_width : |(0.633 / (4 * 3.14159 * 0.014) : ℝ) - 3.6| < 0.01 ∧ |(2 * 0.014 / (1.515 * 0.303) : ℝ) - 0.061| < 0.0001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
