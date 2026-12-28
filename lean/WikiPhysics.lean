@@ -1877,3 +1877,4 @@ import WikiPhysics.HydrogenMolecule
 import WikiPhysics.CooperPairBasics
 import WikiPhysics.RayleighScatteringMain
 import WikiPhysics.TorqueBasics
+import WikiPhysics.LewisNumber
