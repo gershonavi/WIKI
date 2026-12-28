@@ -7440,3 +7440,7 @@ Status: proposed, not yet edited.
 ## 1777. Gell-Mann matrices
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1778. David Hestenes
+- "Clifford Algebra to Geometric Calculus" is dated 1984 in one place and 1987 in another. The first edition (Reidel) is from 1984; 1987 is the paperback, which should be said.
+- Status: proposed, not yet edited.

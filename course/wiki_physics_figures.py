@@ -71535,6 +71535,18 @@ def _l8014():
     plt.tight_layout()
     save('L8014-1-gell-mann')
 
+@fig('L8016-1-hestenes')
+def _l8016():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 6.8), gridspec_kw=dict(height_ratios=[1.2, 1])); a = ax[0]; a.axis('off'); a.set_xlim(1948, 2018); a.set_ylim(-1.4, 1.4)
+    for x0, x1, c, t in ((1950, 1964, '#9ec5e8', 'studies, army'), (1964, 1966, 'lightgray', ''), (1966, 2000, '#a8d5a2', 'Arizona State University'), (2000, 2017, 'lightgray', 'emeritus')):
+        a.fill_between([x0, x1], -0.13, 0.13, color=c); a.text((x0 + x1) / 2, 0, t, ha='center', va='center', fontsize=11)
+    for y, t, h in ((1954, 'degree in philosophy\nand speech', 0.45), (1965, 'Princeton,\nwith Wheeler', -0.45), (1966, 'Space-Time Algebra', 0.45), (1984, 'Clifford Algebra to\nGeometric Calculus', -0.45), (1986, 'New Foundations for\nClassical Mechanics', 0.45), (1992, 'Force Concept\nInventory', -0.45), (2002, 'Oersted Medal', 0.45), (2014, 'APS education\naward', 0.45)):
+        a.plot([y, y], [0.13 * np.sign(h), h - 0.06 * np.sign(h)], color='gray', lw=1); a.text(y, h, '%d\n%s' % (y, t), ha='center', va='bottom' if h > 0 else 'top', fontsize=11)
+    b = ax[1]; b.barh([1, 0], [0.23, 0.48], color=[RED, GREEN], height=0.55); b.errorbar([0.23], [1], xerr=[0.04], color='black', capsize=6, lw=2); b.set_yticks([1, 0]); b.set_yticklabels(['lectures only\n14 courses, 2084 students', 'active work in class\n48 courses, 4458 students'], fontsize=11)
+    b.text(0.285, 1, '0.23 +- 0.04', va='center', fontsize=12); b.text(0.49, 0, '0.48', va='center', fontsize=12); b.set_xlim(0, 1); b.set_xlabel('normalised gain: part of the missing understanding that was learned'); b.set_title('Force Concept Inventory, survey of 1998')
+    plt.tight_layout()
+    save('L8016-1-hestenes')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
