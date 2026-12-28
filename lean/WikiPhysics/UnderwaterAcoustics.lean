@@ -13,6 +13,7 @@ Checked: `profile` (Mackenzie's equation at three depths, with a minimum in the 
 Snell's law with `c = c₀ + g z` has curvature `g/c · cos θ`), `echo`, `doppler`, `thermometer`.
 
 Not checked: logarithms (61.6 dB), absorption values, the ray figure.
+* `sound_from_momentum`: p = K v/c and p = ρ c v give c² = K/ρ; `sonar_equation` (20 log₁₀ values are inputs); `bubbly_water`; `cone` (squares).
 -/
 
 namespace WikiPhysics.UnderwaterAcoustics
@@ -81,6 +82,17 @@ theorem radius : (1500 : ℝ) / 0.016 = 93750 := by norm_num
 theorem echo : (1500 : ℝ) * 4 / 2 = 3000 := by norm_num
 theorem doppler : (0.68 : ℝ) < 2 * 0.5144 / 1500 * 1000 ∧ 2 * 0.5144 / 1500 * 1000 < (0.69 : ℝ) := by constructor <;> norm_num
 theorem thermometer : (8.8 : ℝ) < 5e6 / 1500 * (4 / 1500) ∧ 5e6 / 1500 * (4 / 1500) < (8.9 : ℝ) := by constructor <;> norm_num
+
+theorem sound_from_momentum (p K v c rho : ℝ) (hv : v ≠ 0) (hc : c ≠ 0) (hr : rho ≠ 0) (h1 : p = K * v / c) (h2 : p = rho * c * v) :
+    c ^ 2 = K / rho := by
+  rw [h1, div_eq_iff hc] at h2
+  rw [eq_div_iff hr]
+  have h3 : v * (c ^ 2 * rho) = v * K := by linear_combination -h2
+  exact mul_left_cancel₀ hv h3
+theorem sonar_equation : (220 - 2 * (60 + 1) + 10 - 60 : ℝ) = 48 ∧ (220 - 2 * (74 + 5) + 10 - 60 : ℝ) = 12 ∧
+    (220 - 2 * (80 + 10) + 10 - 60 : ℝ) = -10 := by norm_num
+theorem bubbly_water : (374 : ℝ) ^ 2 < 1.4 * 1e5 / 1e-3 / 1000 ∧ (1.4 * 1e5 / 1e-3 / 1000 : ℝ) < 375 ^ 2 := by constructor <;> norm_num
+theorem cone : |(343 / 1480 : ℝ) - 0.2318| < 0.0001 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
