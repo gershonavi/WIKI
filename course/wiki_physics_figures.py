@@ -71587,6 +71587,16 @@ def _l8015():
     plt.tight_layout()
     save('L8015-1-feshbach')
 
+@fig('L8017-1-hubbard')
+def _l8017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); U = np.linspace(0.01, 20, 400); r = np.sqrt(U ** 2 + 16)
+    a = ax[0]; a.plot(U, (U - r) / 2, color=BLUE, lw=2.5, label='opposite spins, exact'); a.axhline(0, color=RED, lw=2.5, label='parallel spins'); a.plot(U[U > 2.05], -4 / U[U > 2.05], color='gray', ls='--', lw=2, label='-4 t^2 / U'); a.plot([8], [-0.472], 'o', color=BLUE, ms=8); a.annotate('', (8, -0.02), (8, -0.45), arrowprops=dict(arrowstyle='<->')); a.text(8.3, -0.17, 'J: energy of a spin flip', fontsize=11)
+    a.set_xlabel('repulsion U / t'); a.set_ylabel('energy / t'); a.set_ylim(-2.1, 0.25); a.set_title('Two atoms, two electrons'); a.legend(fontsize=10, loc='lower right')
+    a = ax[1]; a.plot(U, 50 * (1 - U / r), color=GREEN, lw=2.5); a.plot([8], [5.28], 'o', color=GREEN, ms=8); a.text(8.4, 7, 'U = 8t: 5.3%', fontsize=11); a.set_ylim(0, 52); a.set_xlabel('repulsion U / t'); a.set_ylabel('chance of both on one atom (%)'); a.set_title('Electrons learn to avoid each other')
+    a = ax[2]; a.errorbar([10, 295], [146.3, 138.3], yerr=4, fmt='o', color=RED, ms=9, capsize=6, label='neutron scattering, 2001'); a.plot([10, 295], [145.4, 138.5], 's', color=BLUE, ms=9, mfc='none', mew=2, label='4t^2/U - 24t^4/U^3'); a.set_xlim(-30, 340); a.set_ylim(120, 160); a.set_xlabel('temperature (K)'); a.set_ylabel('exchange constant J (meV)'); a.set_title('La2CuO4'); a.legend(fontsize=11)
+    plt.tight_layout()
+    save('L8017-1-hubbard')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
