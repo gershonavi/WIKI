@@ -69407,6 +69407,24 @@ def _h1046():
     c_.set_xticks(range(4)); c_.set_xticklabels(D); c_.set_ylabel('share of the group order'); c_.set_title('Squares of the dimensions fill the order'); plt.tight_layout()
     save('H1046-1-representation')
 
+@fig('L2355-1-weak-localization')
+def _l2355():
+    from scipy.special import digamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; rng = np.random.default_rng(4); pts = rng.uniform(-1.5, 1.5, (70, 2)); a.plot(pts[:, 0], pts[:, 1], 'o', color='lightgray', ms=7)
+    P = np.array([[-1.35, -1.2], [-0.9, -0.1], [-1.0, 0.8], [-0.1, 1.2], [0.8, 0.9], [1.1, 0.0], [0.5, -0.9], [-0.4, -0.75]]); L = np.vstack([P, P[:1]])
+    for i in range(len(L) - 1):
+        d = (L[i + 1] - L[i]); n = np.array([-d[1], d[0]]) / np.hypot(*d) * 0.05
+        a.annotate('', L[i + 1] + n, L[i] + n, arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2)); a.annotate('', L[i] - n, L[i + 1] - n, arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    a.plot(P[1:, 0], P[1:, 1], 'o', color='gray', ms=10); a.plot(*P[0], 'k*', ms=18); a.set_aspect('equal'); a.axis('off'); a.set_title('One loop, two directions, one phase')
+    h, e = 6.62607015e-34, 1.602176634e-19; Bp = h / (2 * np.pi) / (4 * e * 1e-12); B = np.linspace(-20, 20, 801) * 1e-3 + 1e-9; x = Bp / np.abs(B); G = digamma(0.5 + x) - np.log(x)
+    ax[1].plot(B * 1e3, G, color=BLUE, lw=2.5, label='weak localization'); ax[1].plot(B * 1e3, -0.5 * G, color=RED, lw=2.5, label='strong spin-orbit coupling'); ax[1].axhline(0, color='lightgray'); ax[1].set_xlabel('magnetic field (mT)'); ax[1].set_ylabel('conductivity change (units of e2 / pi h)'); ax[1].set_title('A tiny field switches it off'); ax[1].legend(fontsize=10, loc='upper center'); ax[1].set_ylim(-2, 4.6)
+    th = np.linspace(-6, 6, 4000); q = 2 * np.pi / 0.53 * np.abs(np.radians(th)) * 10; z = 0.7104; g = 1 / (1 + q) ** 2 * (1 + (1 - np.exp(-2 * z * q)) / np.maximum(q, 1e-9)) / (1 + 2 * z)
+    ax[2].plot(th, 1 + g, color=GREEN, lw=2.5); ax[2].axhline(2, color='gray', ls=':'); ax[2].axhline(1, color='gray', ls=':'); ax[2].plot([0], [2.0], 'o', color=RED, ms=8); ax[2].text(0.35, 1.93, 'measured peak: 2.00 +/- 0.01', color=RED, fontsize=10); ax[2].set_xlim(-5, 5); ax[2].set_ylim(0.9, 2.1)
+    ax[2].set_xlabel('angle from exact backscattering (deg)'); ax[2].set_ylabel('intensity / background'); ax[2].set_title('Light does it too (mean free path 10 um)')
+    plt.tight_layout()
+    save('L2355-1-weak-localization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

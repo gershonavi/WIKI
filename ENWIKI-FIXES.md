@@ -6972,3 +6972,7 @@ Status: proposed, not yet edited.
 ## 1663. Group representation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1664. Weak localization
+- For the reduced Hikami–Larkin–Nagaoka formula the article gives α = −1 for weak antilocalization and +1/2 for weak localization. In the 1980 paper the magnitudes are the other way round: 1 without spin-orbit scattering (weak localization) and 1/2, with the opposite sign, for strong spin-orbit scattering (weak antilocalization). The sign convention depends on how the bracket is written and should be checked against the formula shown.
+- Status: proposed, not yet edited.
