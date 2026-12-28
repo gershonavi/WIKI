@@ -68442,6 +68442,27 @@ def _h3042():
     plt.tight_layout()
     save('H3042-1-quark')
 
+@fig('H2050-1-biocompatibility')
+def _h2050():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; Ab = np.pi / 4 * 675; Ai = np.pi / 4 * 225; E = np.linspace(5, 260, 300)
+    f = lambda e: 100 * 18 * Ab / (18 * Ab + e * Ai)
+    a.plot(E, f(E), color=BLUE, lw=2.4)
+    for n, e, dx, dy in [('magnesium alloy', 43, 6, 2), ('titanium alloy', 114, 6, 2), ('stainless steel', 197, -28, 5), ('cobalt-chromium', 230, -42, -7)]:
+        a.plot(e, f(e), 'o', color=RED, ms=7); a.text(e + dx, f(e) + dy, n, fontsize=10)
+    a.axvline(18, color=GREEN, ls=':', lw=1.5); a.text(21, 4, 'bone itself (18 GPa)', color=GREEN, fontsize=10)
+    a.set_ylim(0, 100); a.set_xlabel("Young's modulus of the stem (GPa)"); a.set_ylabel('load still carried by bone (%)'); a.set_title('Stress shielding')
+    b = ax[1]; ev = [(1e-5, 1e-2, 'proteins cover the surface'), (60, 6 * 3600, 'clotting, complement'), (3600, 3 * 86400, 'neutrophils'), (86400, 21 * 86400, 'macrophages'), (7 * 86400, 90 * 86400, 'giant cells'), (14 * 86400, 3e8, 'fibrous capsule / bone growth')]
+    for i, (s, e, n) in enumerate(ev):
+        b.barh(5 - i, np.log10(e / s), left=np.log10(s), height=.42, color=[BLUE, RED, RED, '0.55', '0.55', GREEN][i]); b.text(-5.2, 5 - i + .28, n, fontsize=10)
+    b.set_xticks([-3, 0, np.log10(3600), np.log10(86400 * 7), np.log10(3.15e7)]); b.set_xticklabels(['1 ms', '1 s', '1 h', '1 week', '1 yr'])
+    b.set_xlim(-5.4, 8.7); b.set_ylim(-.5, 5.8); b.set_yticks([]); b.set_xlabel('time after implantation (log scale)'); b.set_title('What the body does')
+    c = ax[2]; n = np.arange(1, 61); c.fill_between(n, 100 * (1 - .135) ** n, 100 * (1 - .094) ** n, color=BLUE, alpha=.25, label='95% confidence interval'); c.plot(n, 100 * .886 ** n, color=BLUE, lw=2.4, label='prevalence 11.4%')
+    c.axhline(5, color=RED, ls=':'); c.plot([10, 25], [29.8, 100 * .886 ** 25], 'o', color=RED); c.text(12, 31, '10 people: 30%', fontsize=10); c.text(26, 8, '25 people: 5%', fontsize=10)
+    c.set_ylim(0, 100); c.set_xlim(1, 60); c.set_xlabel('people tested'); c.set_ylabel('chance that none is allergic (%)'); c.legend(fontsize=10); c.set_title('Why small trials miss nickel allergy')
+    plt.tight_layout()
+    save('H2050-1-biocompatibility')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
