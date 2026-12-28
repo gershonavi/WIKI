@@ -72648,6 +72648,25 @@ def _l6015():
     plt.tight_layout()
     save('L6015-1-stueckelberg')
 
+@fig('L6016-1-brockhouse')
+def _l6016():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    P = {'reactor': (0, 0), 'mono': (3, 0), 'sample': (4.8, 2.4), 'ana': (8.0, 1.4), 'det': (9.2, 3.4)}
+    k = list(P.values())
+    for p, q, c in zip(k[:-1], k[1:], ('gray', BLUE, RED, RED)): a.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='-|>', color=c, lw=2.8, shrinkA=10, shrinkB=12))
+    for (n, t, dx, dy) in (('mono', '1. monochromator\ncrystal', -0.4, -1.5), ('sample', '2. sample', -0.9, 0.55), ('ana', '3. analyser\ncrystal', -0.6, -1.4)): x, y = P[n]; a.add_patch(plt.Circle((x, y), 0.32, color='goldenrod')); a.text(x + dx, y + dy, t, fontsize=11)
+    a.text(-0.6, 0.35, 'reactor:\nall speeds', fontsize=11); a.text(8.6, 3.75, 'detector', fontsize=11); a.text(2.7, 1.4, 'E1, p1', color=BLUE, fontsize=12); a.text(6.3, 2.3, 'E2, p2', color=RED, fontsize=12)
+    a.set_xlim(-0.8, 10.4); a.set_ylim(-2, 4.6); a.set_aspect('equal'); a.axis('off'); a.set_title('Triple-axis spectrometer')
+    l = np.logspace(-1.3, 0.3, 100); ax[1].loglog(l, 1239.84 / l, color=RED, lw=2.5, label='X-rays'); ax[1].loglog(l, 81.81e-3 / (l * 10) ** 2, color=BLUE, lw=2.5, label='neutrons')
+    ax[1].axhspan(0.002, 0.05, color=GREEN, alpha=0.2); ax[1].text(0.055, 0.004, 'vibrations of a crystal', color=GREEN, fontsize=11); ax[1].axvline(0.15, color='gray', ls=':'); ax[1].plot([0.15, 0.15], [8265, 0.0364], 'o', color='black', ms=7); ax[1].text(0.16, 1.5e4, '8 keV', fontsize=11); ax[1].text(0.16, 0.06, '0.036 eV', fontsize=11)
+    ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('energy (eV)'); ax[1].set_title('The right wavelength and the right energy'); ax[1].legend(fontsize=10, loc='center right')
+    ev = [(1918, 'born, Lethbridge'), (1939, 'Canadian navy'), (1950, 'doctorate; Chalk River'), (1956, 'triple-axis spectrometer'), (1962, 'McMaster University'), (1984, 'retires'), (1994, 'Nobel Prize'), (2003, 'died')]
+    b = ax[2]; b.plot([0, 0], [1916, 2005], color=BLUE, lw=3)
+    for y, s in ev: b.plot([0], [y], 'o', color=RED if y == 1956 else BLUE, ms=9); b.text(0.12, y, '%d  %s' % (y, s), va='center', fontsize=11, color=RED if y == 1956 else 'black')
+    b.set_xlim(-0.2, 3); b.set_ylim(2007, 1914); b.axis('off'); b.set_title('Timeline')
+    plt.tight_layout()
+    save('L6016-1-brockhouse')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

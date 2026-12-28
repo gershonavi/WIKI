@@ -7668,3 +7668,7 @@ Status: proposed, not yet edited.
 ## 1833. Ernst Stueckelberg
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1834. Bertram Brockhouse
+- No errors found.
+- Status: proposed, not yet edited.
