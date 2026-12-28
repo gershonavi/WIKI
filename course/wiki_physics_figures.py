@@ -70652,6 +70652,17 @@ def _h1058():
     plt.tight_layout()
     save('H1058-1-laurent-series')
 
+@fig('H1060-1-vieta-formulas')
+def _h1060():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; x = np.linspace(-.6, 6.6, 300)
+    for c_, col in ((5, BLUE), (6.75, GREEN), (8.5, ORANGE)): a.plot(x, x * x - 6 * x + c_, color=col, lw=2, label='$c=%g$' % c_); d = np.sqrt(9 - c_); a.plot([3 - d, 3 + d], [0, 0], 'o', color=col, ms=8)
+    a.axhline(0, color=INK, lw=.8); a.axvline(3, color=RED, ls='--', lw=1.4); a.text(3.1, 6.6, 'midpoint $=-b/2a=3$', color=RED); a.set_ylim(-4.6, 8); a.legend(frameon=False, loc='lower left'); a.set_xlabel('$x$'); a.set_title('$x^2-6x+c$: sum fixed, product $=c$')
+    b = ax[1]; x = np.linspace(.4, 3.6, 300); b.plot(x, (x - 1) * (x - 2) * (x - 3), color=BLUE, lw=2.4); b.axhline(0, color=INK, lw=.8); b.plot([1, 2, 3], [0, 0, 0], 'o', color=RED, ms=9); b.set_ylim(-2.4, 2.4); b.set_xlabel('$x$'); b.set_title('$x^3-6x^2+11x-6$'); b.text(.55, 2.0, '$1+2+3=6$', fontsize=12); b.text(.55, 1.6, '$1\\cdot2+1\\cdot3+2\\cdot3=11$', fontsize=12); b.text(.55, 1.2, '$1\\cdot2\\cdot3=6$', fontsize=12)
+    g = ax[2]; e_ = np.linspace(1, 9, 60); B = 10 ** e_; big = (B + np.sqrt(B * B - 4)) / 2; naive = (B - np.sqrt(B * B - 4)) / 2; good = 1 / big
+    g.semilogy(e_, np.maximum(abs(naive - good) / good, 1e-17), '.-', color=RED, label='$(B-\\sqrt{B^2-4})/2$'); g.semilogy(e_, np.full_like(e_, 1.1e-16), color=GREEN, lw=2.2, label="Vieta: $1/r_1$ (rounding level)"); g.set_ylim(1e-17, 30); g.set_xlabel('$\\log_{10}B$ in $x^2-Bx+1=0$'); g.set_ylabel('relative error of the small root'); g.legend(frameon=False, loc='upper left'); g.set_title('Losing and saving digits')
+    plt.tight_layout()
+    save('H1060-1-vieta-formulas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
