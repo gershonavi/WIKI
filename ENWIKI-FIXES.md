@@ -7921,3 +7921,7 @@ Status: proposed, not yet edited.
 ## 1894. Bernoulli number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1895. Torus
+- No errors found.
+- Status: proposed, not yet edited.

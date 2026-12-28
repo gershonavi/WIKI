@@ -73870,6 +73870,24 @@ def _h5028():
     plt.tight_layout()
     save('H5028-1-bernoulli')
 
+@fig('H4028-1-torus')
+def _h4028():
+    f_ = plt.figure(figsize=(16, 5)); a = f_.add_subplot(1, 3, 1, projection='3d')
+    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 49), np.linspace(0, 2 * np.pi, 25)); R, r = 3, 1.2
+    P = lambda u, v, r=r: ((R + r * np.cos(v)) * np.cos(u), (R + r * np.cos(v)) * np.sin(u), r * np.sin(v))
+    a.plot_wireframe(*P(u, v), color='#b9c4d0', lw=.5, rstride=2, cstride=2)
+    t = np.linspace(0, 2 * np.pi, 200); a.plot(*P(t, 0 * t + np.pi / 2, 1.23), color=RED, lw=2.6); a.plot(*P(0 * t - .9, t, 1.23), color=BLUE, lw=2.6)
+    a.set_box_aspect((1, 1, .36), zoom=1.45); a.view_init(38, -60); a.axis('off'); a.set_title('Two independent circles: angles $u$ and $v$')
+    b = f_.add_subplot(1, 3, 2); b.set_aspect('equal'); b.axis('off')
+    for (A, B, c) in (((0, 0), (1, 0), RED), ((0, 1), (1, 1), RED), ((0, 0), (0, 1), BLUE), ((1, 0), (1, 1), BLUE)): b.plot([A[0], B[0]], [A[1], B[1]], color=c, lw=3); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); d = ((B[0] - A[0]) * .06, (B[1] - A[1]) * .06); arrow(b, (m[0] - d[0], m[1] - d[1]), (m[0] + d[0], m[1] + d[1]), c=c, ms=24)
+    s = np.linspace(0, 1, 6001); X, Y = (3 * s + .1) % 1, (2 * s + .2) % 1; j = np.where((abs(np.diff(X)) > .5) | (abs(np.diff(Y)) > .5))[0] + 1
+    for xs, ys in zip(np.split(X, j), np.split(Y, j)): b.plot(xs, ys, color=GREEN, lw=2)
+    b.set_xlim(-.08, 1.08); b.set_ylim(-.08, 1.08); b.set_title('Glue equal colours: line of slope 2/3 closes')
+    q = f_.add_subplot(1, 3, 3); x = np.linspace(1.03, 5, 400); q.plot(x, np.pi ** 2 * x ** 2 / np.sqrt(x ** 2 - 1), color=BLUE, lw=2.4); q.plot([2 ** .5], [2 * np.pi ** 2], 'o', color=RED, ms=9); q.text(1.55, 16.6, r'$2\pi^2=19.74$ at $R/r=\sqrt{2}$', color=RED, fontsize=12)
+    q.set_ylim(14, 52); q.set_xlabel('$R/r$'); q.set_ylabel(r'$\iint H^2\,dA$'); q.set_title('Bending energy (Willmore)')
+    plt.tight_layout()
+    save('H4028-1-torus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
