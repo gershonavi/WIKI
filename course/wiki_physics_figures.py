@@ -67641,6 +67641,29 @@ def _l4449():
     plt.tight_layout()
     save('L4449-1-electron-scattering')
 
+@fig('H2046-1-mobius-function')
+def _h2046():
+    N = 10000; mu = np.ones(N + 1, int); pr = np.ones(N + 1, bool)
+    for p in range(2, N + 1):
+        if pr[p]:
+            pr[2 * p::p] = False; mu[p::p] *= -1
+            if p * p <= N: mu[p * p::p * p] = 0
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; n = np.arange(1, 61)
+    for v, col in [(1, BLUE), (-1, RED), (0, '0.6')]:
+        k = n[mu[n] == v]; a.plot(k, np.full(len(k), v), 'o', color=col, ms=6); a.vlines(k, 0, v, color=col, lw=1.3)
+    a.axhline(0, color='0.7', lw=1); a.set_yticks([-1, 0, 1]); a.set_ylim(-1.35, 1.35); a.set_xlim(0, 61); a.set_xlabel('n'); a.set_ylabel('Möbius function'); a.set_title('Blue: even number of primes, red: odd, grey: a square divides n')
+    b = ax[1]; pos = {30: (0, 3), 6: (-1.2, 2), 10: (0, 2), 15: (1.2, 2), 2: (-1.2, 1), 3: (0, 1), 5: (1.2, 1), 1: (0, 0)}
+    for d in pos:
+        for e_ in pos:
+            if e_ > d and e_ % d == 0 and e_ // d in (2, 3, 5): b.plot([pos[d][0], pos[e_][0]], [pos[d][1], pos[e_][1]], color='0.7', lw=1.3, zorder=1)
+    for d, (x, y) in pos.items(): b.scatter([x], [y], s=900, color=BLUE if mu[d] > 0 else RED, zorder=2); b.text(x, y, str(d), ha='center', va='center', color='w', fontsize=13, zorder=3); b.text(x + .27, y, '+1' if mu[d] > 0 else '-1', va='center', fontsize=11)
+    b.set_xlim(-1.8, 2); b.set_ylim(-.45, 3.45); b.axis('off'); b.set_title('Divisors of 30: 1 - 3 + 3 - 1 = 0')
+    c = ax[2]; x = np.arange(1, N + 1); c.plot(x, np.cumsum(mu[1:]), color=BLUE, lw=1); c.plot(x, np.sqrt(x), color=RED, lw=1.8, ls='--', label='square root of n'); c.plot(x, -np.sqrt(x), color=RED, lw=1.8, ls='--')
+    c.set_xlim(0, N); c.set_xlabel('n'); c.set_ylabel('sum of the values up to n'); c.legend(fontsize=11, loc='upper left'); c.set_title('The running total stays small')
+    plt.tight_layout()
+    save('H2046-1-mobius-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
