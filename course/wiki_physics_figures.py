@@ -75275,6 +75275,23 @@ def _l6134():
     a.set_xlabel('acceleration (m/s squared)'); a.set_ylabel('distance to the horizon (light years)'); a.set_title('Distance to the horizon'); plt.tight_layout()
     save('L6134-1-rindler')
 
+@fig('L6135-1-wilson')
+def _l6135():
+    fig_, ax = plt.subplots(1, 2, figsize=(15, 5), gridspec_kw={'width_ratios': [1, 1.3]})
+    a = ax[0]; ev = [(1879, 'born, Hartford'), (1901, 'Ph.D. with Gibbs; Vector Analysis'), (1912, 'space-time with G. N. Lewis; Advanced Calculus'), (1917, 'head of physics, MIT'), (1920, 'Aeronautics'), (1922, 'vital statistics, Harvard'), (1927, 'the score interval'), (1945, 'retires'), (1964, 'dies, Brookline')]
+    a.plot([0, 0], [0.3, -8.3], color='k', lw=1.5, zorder=0)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1901, 1927) else BLUE
+        a.plot([0], [-i], 'o', color=c, ms=8); a.text(0.1, -i, '%d   %s' % (y, t), va='center', fontsize=11.5, color=c)
+    a.set_xlim(-0.2, 3); a.axis('off'); a.set_title('E. B. Wilson, 1879 - 1964')
+    a = ax[1]; n = 10; z = 1.96; a.axhspan(1, 1.25, color='#dddddd', alpha=0.6); a.axhspan(-0.25, 0, color='#dddddd', alpha=0.6)
+    for k in range(n + 1):
+        p = k / n; h = z * np.sqrt(p * (1 - p) / n); a.plot([k - 0.13] * 2, [p - h, p + h], color=RED, lw=3, label='simple interval' if k == 0 else None); a.plot(k - 0.13, p, 'o', color=RED, ms=5)
+        c = (p + z**2 / 2 / n) / (1 + z**2 / n); w = z / (1 + z**2 / n) * np.sqrt(p * (1 - p) / n + z**2 / 4 / n**2); a.plot([k + 0.13] * 2, [c - w, c + w], color=BLUE, lw=3, label='Wilson interval' if k == 0 else None); a.plot(k + 0.13, c, 'o', color=BLUE, ms=5)
+    a.set_ylim(-0.25, 1.25); a.set_xticks(range(11)); a.set_xlabel('successes out of 10'); a.set_ylabel('success probability (95 % interval)'); a.legend(fontsize=11, frameon=False, loc='upper left', bbox_to_anchor=(0.02, 0.82)); a.text(1.2, 1.1, 'impossible', fontsize=11); a.set_title('Two intervals for the same data')
+    plt.tight_layout()
+    save('L6135-1-wilson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

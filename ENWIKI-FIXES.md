@@ -8229,3 +8229,7 @@ Status: proposed, not yet edited.
 ## 1967. Wolfgang Rindler
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1968. Edwin Bidwell Wilson
+- The years of the two Navy civilian awards are exchanged between the text (Superior 1960, Distinguished 1964) and the infobox (Distinguished 1960, Superior 1964).
+- Status: proposed, not yet edited.
