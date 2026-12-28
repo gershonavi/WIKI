@@ -1679,3 +1679,4 @@ import WikiPhysics.InfraredSpectroscopy
 import WikiPhysics.RadiationProtectionSystem
 import WikiPhysics.Phosphorescence
 import WikiPhysics.ExtremalBlackHole
+import WikiPhysics.PropellerBasics
