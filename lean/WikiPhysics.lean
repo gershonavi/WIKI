@@ -1742,3 +1742,4 @@ import WikiPhysics.NuclearMagnetonBasics
 import WikiPhysics.EllipticIntegral
 import WikiPhysics.UnitCircleBasics
 import WikiPhysics.Wavenumber
+import WikiPhysics.JosephsonEffectBasics
