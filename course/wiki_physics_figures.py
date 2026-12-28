@@ -67804,6 +67804,27 @@ def _l4451():
     plt.tight_layout()
     save('L4451-1-dirac-cone')
 
+@fig('L2338-1-sunyaev-zeldovich')
+def _l2338():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0.02, 12, 600); ex = np.exp(x); I = x ** 3 / (ex - 1); g = x ** 4 * ex / (ex - 1) ** 2; f = x / np.tanh(x / 2) - 4; y = 0.05
+    nu = 56.79 * x
+    ax[0].plot(nu, I, color=BLUE, lw=2.5, label='background'); ax[0].plot(nu, I + y * g * f, color=RED, lw=2.5, ls='--', label='after a cluster (y = 0.05, exaggerated)')
+    ax[0].axvline(217.5, color='gray', ls=':'); ax[0].text(224, 0.08, '217 GHz', fontsize=11)
+    ax[0].set_xlabel('frequency (GHz)'); ax[0].set_ylabel('brightness (scaled)'); ax[0].set_title('Photons pushed to higher frequency'); ax[0].legend(fontsize=10); ax[0].set_xlim(0, 680); ax[0].set_ylim(0, 1.65)
+    th = 7.8e-5; tk = 0.005 * 1000 / 299792.458
+    ax[1].plot(nu, 2.7255e6 * th * f, color=RED, lw=2.5, label='thermal: 8 keV, depth 0.005'); ax[1].axhline(-2.7255e6 * tk, color=BLUE, lw=2.5, label='kinetic: receding at 1000 km/s')
+    ax[1].axhline(0, color='k', lw=0.8)
+    for q in (95, 150, 280):
+        X = q / 56.79; v = 2.7255e6 * th * (X / np.tanh(X / 2) - 4); ax[1].plot(q, v, 'ko', ms=6); ax[1].text(q + 9, v - 38, f'{q} GHz: {v:+.0f}', fontsize=10)
+    ax[1].set_xlim(0, 400); ax[1].set_ylim(-480, 520); ax[1].set_xlabel('frequency (GHz)'); ax[1].set_ylabel('temperature change (microkelvin)'); ax[1].set_title('The fingerprint of a cluster'); ax[1].legend(fontsize=10, loc='upper left')
+    z = np.linspace(0, 1.2, 100)
+    ax[2].fill_between(z, 2.7255 * (1 + z) ** (1 - 0.026), 2.7255 * (1 + z) ** (1 + 0.008), color=RED, alpha=0.35, label='allowed by 813 clusters')
+    ax[2].plot(z, 2.7255 * (1 + z), color='k', lw=1.5, label='expanding universe: T0 (1 + z)'); ax[2].axhline(2.7255, color='gray', ls='--', label='constant temperature')
+    ax[2].set_xlabel('redshift of the cluster'); ax[2].set_ylabel('background temperature there (K)'); ax[2].set_title('A thermometer for the past'); ax[2].legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('L2338-1-sunyaev-zeldovich')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

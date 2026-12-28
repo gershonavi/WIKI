@@ -6642,3 +6642,7 @@ Status: proposed, not yet edited.
 ## 1582. Dirac cone
 - The dimensionality section describes Dirac cones as three-dimensional objects that are a feature of two-dimensional materials; the sentence is confusing. Suggest: the cone is a surface in the three-dimensional space (kx, ky, E), and it describes a two-dimensional material.
 - Status: proposed, not yet edited.
+
+## 1583. Sunyaev–Zeldovich effect
+- The timeline of observations says that in 1987 the Cosmic Background Explorer (COBE) satellite observed the CMB and gave more accurate data for its anisotropies. COBE was launched on 18 November 1989 and announced the anisotropies in 1992 (G. F. Smoot et al., ''ApJ'' 396, L1, 1992), so the entry should be dated 1989–1992.
+- Status: proposed, not yet edited.
