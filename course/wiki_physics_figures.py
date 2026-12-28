@@ -70276,6 +70276,27 @@ def _h1055():
     plt.tight_layout()
     save('H1055-1-perfect-fluid')
 
+@fig('L4466-1-many-body-problem')
+def _l4466():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    N = np.arange(1, 351)
+    a.semilogy(N, 2.0**N, color=RED, lw=2.4, label='quantum: 2^N amplitudes (N spins)'); a.semilogy(N, 6.0 * N, color=BLUE, lw=2.4, label='classical: 6N numbers')
+    a.axhline(1e80, color='gray', ls=':'); a.text(5, 4e80, 'atoms in the observable universe', fontsize=9, color='gray')
+    a.axhline(1e16, color='gray', ls=':'); a.text(120, 4e16, 'memory of a supercomputer', fontsize=9, color='gray')
+    a.set_ylim(1, 1e112); a.set_xlabel('number of particles N'); a.set_ylabel('numbers needed'); a.legend(fontsize=9, loc='upper left'); a.set_title('Why the problem is hard')
+    b = ax[1]
+    v = [-4, -2.75, -2.8477, -2.8617]; t = ['no\nrepulsion', 'first-order', 'screened\ncharge', 'Hartree–\nFock']
+    b.plot(range(4), v, 'o', color=BLUE, ms=10); b.axhline(-2.9034, color=GREEN, lw=2, label='measured: −2.903')
+    for i, y in enumerate(v): b.text(i, y + 0.06, f'{y:.3f}', ha='center')
+    b.set_xticks(range(4)); b.set_xticklabels(t); b.set_xlim(-0.5, 3.5); b.set_ylim(-4.2, -2.4); b.set_ylabel('energy of helium (hartree)'); b.legend(fontsize=9, loc='lower right'); b.set_title('Two electrons, four approximations')
+    c = ax[2]
+    U = np.linspace(0, 12, 200)
+    c.plot(U, U / 2 - np.sqrt(U**2 / 4 + 4), color=BLUE, lw=2.4, label='exact'); c.plot(U, -2 + U / 2, color=RED, lw=2, ls='--', label='mean field'); c.plot(U[60:], -4 / U[60:], color=GREEN, lw=1.4, ls=':', label='strong repulsion: −4t²/U')
+    c.axhline(0, color='k', lw=0.6); c.set_ylim(-2.2, 4); c.set_xlabel('repulsion U / t'); c.set_ylabel('ground-state energy / t'); c.legend(fontsize=9, loc='upper left'); c.set_title('Two electrons on two sites')
+    plt.tight_layout()
+    save('L4466-1-many-body-problem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

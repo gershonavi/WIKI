@@ -7163,3 +7163,7 @@ Status: proposed, not yet edited.
 ## 1709. Perfect fluid
 - "Real fluids are viscous and contain and conduct heat" is garbled; it should read "Real fluids are viscous and conduct heat".
 - Status: proposed, not yet edited.
+
+## 1710. Many-body problem
+- "Schrödinger's equation ... can be solved exactly only for the hydrogen atom or simpler systems": exact solutions also exist for many interacting many-body models (for example the Lieb–Liniger gas and the one-dimensional Hubbard and Heisenberg models by Bethe ansatz). (Check the exact wording before editing.)
+- Status: proposed, not yet edited.
