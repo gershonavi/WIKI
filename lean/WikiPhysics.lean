@@ -1866,3 +1866,4 @@ import WikiPhysics.ObservationalAstronomy
 import WikiPhysics.DiophantineApproximationMain
 import WikiPhysics.ThermalConductivityMain
 import WikiPhysics.ProperAcceleration
+import WikiPhysics.BraggLawBasics
