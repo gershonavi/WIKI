@@ -8141,3 +8141,7 @@ Status: proposed, not yet edited.
 - Accretion efficiency: the lower limit is 5.7% in one place and 6% in another (1 − √(8/9) = 5.72%).
 - 3C 273: the average apparent magnitude is 12.9 in one place and 12.8 in another.
 - Status: proposed, not yet edited.
+
+## 1948. Logarithm
+- No errors found.
+- Status: proposed, not yet edited.

@@ -74939,6 +74939,18 @@ def _h5039():
     plt.tight_layout()
     save('H5039-1-quasar')
 
+@fig('H4047-1-logarithm')
+def _h4047():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; x = np.linspace(.06, 10.3, 600)
+    for b_, c, s in ((2, GREEN, r'$\log_2 x$'), (np.e, BLUE, r'$\ln x$'), (10, RED, r'$\log_{10}x$')): a.plot(x, np.log(x) / np.log(b_), color=c, lw=2.3); a.plot([b_], [1], 'o', color=c); a.text(8.3, np.log(8.3) / np.log(b_) + .18, s, color=c, fontsize=13)
+    a.axhline(0, color=INK, lw=.8); a.axhline(1, color=GREY, ls=':', lw=1); a.plot([1], [0], 'o', color=INK); a.set_ylim(-3, 3.7); a.set_xlabel('$x$'); a.set_title('Three bases')
+    b = ax[1]; t = np.linspace(.45, 7, 500); b.plot(t, 1 / t, color=INK, lw=2)
+    for u, v, c in ((1, 2, BLUE), (3, 6, ORANGE)): s = np.linspace(u, v, 100); b.fill_between(s, 1 / s, color=c, alpha=.45); b.text((u + v) / 2, .08, r'$\ln 2$', ha='center', fontsize=13)
+    b.set_ylim(0, 1.6); b.set_xlabel('$t$'); b.set_ylabel('$1/t$'); b.set_title('Stretching keeps the area')
+    r = ax[2]; d = np.arange(0, 31); y = 100 * 2. ** (d / 3); r.semilogy(d, y, 'o-', color=BLUE, ms=4); r.set_ylabel('cases (log scale)', color=BLUE); r.set_xlabel('days'); r.set_title('Doubling every three days'); q = r.inset_axes([.52, .12, .44, .4]); q.plot(d, y, color=RED, lw=2); q.set_title('ordinary scale', fontsize=10, color=RED); q.set_yticks([0, 50000, 100000]); q.set_yticklabels(['0', '50k', '100k'], fontsize=9); q.tick_params(axis='x', labelsize=9)
+    plt.tight_layout()
+    save('H4047-1-logarithm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
