@@ -74851,6 +74851,20 @@ def _l6125():
     plt.tight_layout()
     save('L6125-1-special-unitary-group')
 
+@fig('L6126-1-event')
+def _l6126():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; x = np.linspace(-3, 3, 200)
+    a.fill_between(x, np.abs(x), 3, color=BLUE, alpha=0.18); a.fill_between(x, -3, -np.abs(x), color=GREEN, alpha=0.2); a.plot(x, x, color='#e0a800', lw=2); a.plot(x, -x, color='#e0a800', lw=2); a.plot(0, 0, 'ko', ms=10); a.text(0.2, -0.12, 'the event', fontsize=12)
+    a.text(0, 2.2, 'future:\ncan be influenced', ha='center', fontsize=12, color=BLUE); a.text(0, -2.7, 'past:\ncould have influenced it', ha='center', fontsize=12, color=GREEN); a.text(2.1, 0.45, 'elsewhere', ha='center', fontsize=12, color='#666666'); a.text(-2.1, 0.45, 'elsewhere', ha='center', fontsize=12, color='#666666'); a.set_xlim(-3, 3); a.set_ylim(-3, 3); a.set_xlabel('distance (light seconds)'); a.set_ylabel('time (seconds)'); a.set_title('Light cones')
+    a = ax[1]; v = 0.6
+    a.axhline(0, color='k', lw=1.5); a.text(-590, 12, 'same time on the platform', fontsize=10.5); s = np.array([-620, 620]); a.plot(s, v * s, color=RED, lw=1.8); a.text(330, 262, 'same time\non the train', color=RED, fontsize=10.5)
+    for x0, sg in ((-300, 1), (300, -1)): t = np.array([0, 420]); a.plot(x0 + sg * t, t, color='#e0a800', lw=2.2)
+    for x0, y, n, dx, dy in ((-300, 0, 'lightning, rear\ntrain: +225', -290, -110), (300, 0, 'lightning, front\ntrain: -225', 20, -110), (0, 300, 'the flashes meet', -130, 60)): a.plot(x0, y, 'o', color=BLUE, ms=10); a.text(x0 + dx, y + dy, n, fontsize=11, color=BLUE)
+    a.set_xlim(-620, 620); a.set_ylim(-330, 430); a.set_xlabel('position on the platform (m)'); a.set_ylabel('time (metres of light travel)'); a.set_title('One list of events, two clocks')
+    a = ax[2]; a.errorbar([25], [1], xerr=[4], fmt='o', color='#999999', ms=10, capsize=8, lw=2.4); a.errorbar([2.7], [0], xerr=[[4.5], [4.6]], fmt='o', color=RED, ms=10, capsize=8, lw=2.4); a.axvline(0, color=BLUE, lw=2.4); a.text(0.6, 1.42, 'speed of light', color=BLUE, fontsize=11); a.text(25, 1.12, 'loose cable', ha='center', fontsize=11, color='#666666'); a.set_yticks([0, 1]); a.set_yticklabels(['OPERA 2012,\ncorrected', 'OPERA 2011']); a.set_ylim(-0.5, 1.6); a.set_xlim(-8, 32); a.set_xlabel('(neutrino speed - c) / c, in millionths'); a.set_title('Does anything outrun light?')
+    plt.tight_layout()
+    save('L6126-1-event')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

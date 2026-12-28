@@ -8118,3 +8118,7 @@ Status: proposed, not yet edited.
 - Reference 19 (Hantzsch esters) is cited as "SYNLETT 1987, 109, 3459"; volume and page are those of a J. Am. Chem. Soc. paper on nickel powder that the article cites elsewhere.
 - The statement that ultrasound has no chemical effect on solid systems contradicts the section on heterogeneous sonochemistry, where solids in liquids are fragmented.
 - Status: proposed, not yet edited.
+
+## 1943. Event (relativity)
+- No errors found.
+- Status: proposed, not yet edited.
