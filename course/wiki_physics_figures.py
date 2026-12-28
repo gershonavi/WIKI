@@ -72736,6 +72736,29 @@ def _h5011():
     plt.tight_layout()
     save('H5011-1-hilbert-space')
 
+@fig('H4011-1-lie-group')
+def _h4011():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), color=BLUE, lw=2.6); a.plot([1, 1], [-1.5, 1.75], color=RED, lw=2.2)
+    a.scatter([1], [0], color=INK, s=60, zorder=5); a.text(1.07, -.12, '$e$', fontsize=15); a.text(1.07, 1.55, r'algebra: $\theta J$', color=RED, fontsize=12); a.text(-.62, -.05, r'group $SO(2)$', color=BLUE, fontsize=13)
+    for th in (.5, 1., 1.5): a.scatter([1], [th], color=RED, s=30, zorder=5); a.scatter([np.cos(th)], [np.sin(th)], color=BLUE, s=30, zorder=5); a.add_patch(FancyArrowPatch((.985, th), (np.cos(th) + .02, np.sin(th) + .015), connectionstyle='arc3,rad=.12', arrowstyle='-|>', mutation_scale=11, color=GREY, lw=1.3))
+    a.text(.05, 1.28, r'$e^{\theta J}$', fontsize=13, color=INK); a.set_xlim(-1.2, 2.1); a.set_ylim(-1.55, 1.85); a.set_aspect('equal'); a.axis('off'); a.set_title('Line wound onto a circle')
+    b = ax[1]; G = {'x': np.array([[0, 0, 0], [0, 0, -1], [0, 1, 0.]]), 'y': np.array([[0, 0, 1], [0, 0, 0], [-1, 0, 0.]]), 'z': np.array([[0, -1, 0], [1, 0, 0], [0, 0, 0.]])}
+    R = lambda k, s: np.eye(3) + np.sin(s) * G[k] + (1 - np.cos(s)) * G[k] @ G[k]
+    n = np.array([1, 1, 1.3]); n = n / np.linalg.norm(n); u = np.cross([0, 0, 1.], n); u /= np.linalg.norm(u); w = np.cross(n, u); pr = lambda p: (p @ u, p @ w)
+    b.plot(np.cos(t), np.sin(t), color=GREY, lw=1.2); p = n.copy(); E = np.radians(38)
+    for k, s, col, lab in (('x', 1, BLUE, 'about $x$'), ('y', 1, GREEN, 'about $y$'), ('x', -1, ORANGE, 'undo $x$'), ('y', -1, '#8250df', 'undo $y$')):
+        Q = np.array([pr(R(k, s * v) @ p) for v in np.linspace(0, E, 40)]); b.plot(Q[:, 0], Q[:, 1], color=col, lw=2.6, label=lab); arrow(b, tuple(Q[-6]), tuple(Q[-1]), c=col, lw=2.2, ms=15); p = R(k, s * E) @ p
+    b.scatter(*pr(n), color=INK, s=60, zorder=6); b.scatter(*pr(p), color=RED, s=60, zorder=6); b.annotate('start', pr(n), (-.25, -.42), fontsize=11, arrowprops=dict(arrowstyle='-', color=GREY)); b.annotate('end: turned about $z$', pr(p), (.0, .55), fontsize=11, color=RED, arrowprops=dict(arrowstyle='-', color=GREY))
+    b.set_xlim(-1.1, 1.1); b.set_ylim(-1.1, 1.1); b.set_aspect('equal'); b.axis('off'); b.legend(frameon=False, loc='lower center', ncol=2, fontsize=10, bbox_to_anchor=(.5, -.12)); b.set_title('Small rotations do not commute')
+    q = ax[2]
+    for r, (m, k, s) in enumerate(((1232, 4, r'$\Delta$'), (1383, 3, r'$\Sigma^*$'), (1532, 2, r'$\Xi^*$'), (1672, 1, r'$\Omega^-$'))):
+        for i in range(k): q.scatter([i - (k - 1) / 2], [-r], s=620, color='#dbe9ff' if r < 3 else '#ffd8b8', ec=BLUE if r < 3 else RED, lw=1.6, zorder=3); q.text(i - (k - 1) / 2, -r, s, ha='center', va='center', fontsize=12, zorder=4)
+        q.text(2.15, -r, f'{m} MeV', va='center', fontsize=12, color=INK if r < 3 else RED)
+        if r < 3: q.text(2.5, -r - .5, f'+{(151, 149, 140)[r]}', va='center', fontsize=10.5, color=GREY)
+    q.text(-.55, -3.0, 'missing\nuntil 1964', ha='right', va='center', fontsize=11, color=RED); q.set_xlim(-2, 3.6); q.set_ylim(-3.5, .5); q.axis('off'); q.set_title('Ten baryons: one representation of $SU(3)$')
+    plt.tight_layout()
+    save('H4011-1-lie-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
