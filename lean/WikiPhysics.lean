@@ -1908,3 +1908,4 @@ import WikiPhysics.NoCommunication
 import WikiPhysics.BirefringenceMain
 import WikiPhysics.MeromorphicFunctionMain
 import WikiPhysics.OnsagerReciprocal
+import WikiPhysics.NonlinearSchrodinger
