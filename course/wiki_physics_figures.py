@@ -68942,6 +68942,20 @@ def _h1045():
     plt.tight_layout()
     save('H1045-1-linear-combination')
 
+@fig('H3051-1-antiproton')
+def _h3051():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; m = .938272; T = np.linspace(0, 8, 300); W = np.sqrt(2 * m * m + 2 * m * (T + m)); a.plot(T, W, color=BLUE, lw=2.6, label='fixed target'); a.plot(T, 2 * m + T, '--', color=GREY, lw=1.6, label='if nothing were wasted'); a.axhline(4 * m, color=RED, lw=1.6); a.text(.1, 4 * m + .09, 'four proton masses, 3.75 GeV', color=RED, fontsize=10.5)
+    a.plot(6 * m, 4 * m, 'o', color=INK, ms=9); a.annotate('threshold\n5.63 GeV', (6 * m, 4 * m), (3.7, 2.3), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11); a.axvline(6.2, color=ORANGE, ls=':'); a.text(6.3, 1.9, 'Bevatron\n6.2 GeV', color=ORANGE, fontsize=10.5); a.set_ylim(1.7, 5.2); a.set_xlim(0, 8); a.set_xlabel('kinetic energy of the beam proton (GeV)'); a.set_ylabel('energy available for new particles + 2 protons (GeV)', fontsize=9.5); a.legend(fontsize=10, loc='upper left'); a.set_title('Making an antiproton')
+    b = ax[1]; M = np.linspace(.05, 1.3, 300); t = 12.2 / .299792458 * np.sqrt(1 + (M / 1.19) ** 2); b.plot(1e3 * M, t, color=BLUE, lw=2.6)
+    for mm, s, dx, dy in [(.1396, 'pion: 41 ns', 40, -.6), (.4937, 'kaon: 44 ns', 25, -.9), (.9383, 'antiproton: 52 ns', -30, .7)]: y = 12.2 / .299792458 * np.sqrt(1 + (mm / 1.19) ** 2); b.plot(1e3 * mm, y, 'o', color=RED, ms=9); b.text(1e3 * mm + dx, y + dy, s, fontsize=11, ha='left' if dx > 0 else 'right', va='center')
+    b.set_xlabel('mass (MeV)'); b.set_ylabel('time of flight over 12.2 m (ns)'); b.set_title('Berkeley 1955: same momentum, different speed')
+    d = ax[2]; D = [('charge/mass\n(BASE 2022)', 1.6e-11), ('magnetic moment\n(BASE 2017)', 1.5e-9), ('mass / electron mass\n(ASACUSA 2011)', 1.3e-9), ('gravity, antihydrogen\n(ALPHA 2023)', .25)]
+    L = [np.log10(x[1]) + 12 for x in D]; d.barh([x[0] for x in D], L, color=[BLUE, BLUE, BLUE, ORANGE]); d.set_xticks([0, 3, 6, 9, 12]); d.set_xticklabels(['$10^{-12}$', '$10^{-9}$', '$10^{-6}$', '$10^{-3}$', '1']); d.invert_yaxis(); d.set_xlim(0, 13.5)
+    for i, (x, s) in enumerate(zip(L, ['16 parts per trillion', '1.5 parts per billion', '1.3 parts per billion', '25%'])): d.text(x + .2, i, s, va='center', fontsize=10.5)
+    d.set_xlabel('relative precision of the comparison'); d.set_title('Equal to the matter value, so far')
+    plt.tight_layout()
+    save('H3051-1-antiproton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
