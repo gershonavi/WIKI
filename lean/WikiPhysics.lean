@@ -1635,3 +1635,4 @@ import WikiPhysics.MolarVolume
 import WikiPhysics.OperationalDefinition
 import WikiPhysics.XRayScattering
 import WikiPhysics.MultipoleExpansion
+import WikiPhysics.FockState
