@@ -7641,3 +7641,8 @@ Status: proposed, not yet edited.
 ## 1827. Frame-dragging
 - The paragraph on stars near the Galactic Center gives the announcement of 16 April 2020 as a confirmation of frame-dragging. That result (GRAVITY Collaboration, star S2) is the Schwarzschild precession of the orbit within its plane, which occurs around a non-rotating mass as well; frame-dragging of the S-star orbits has not been detected.
 - Status: proposed, not yet edited.
+
+## 1828. László Tisza
+- The infobox gives Cambridge, Massachusetts, as the place of death, while the Physics Today obituary (Friedman, Greytak, Kleppner, July 2009) gives Newton, Massachusetts.
+- The body text dates "Generalized Thermodynamics" to 1966 while the reference is cited as 1978; the first MIT Press edition should be cited for the 1966 date.
+- Status: proposed, not yet edited.

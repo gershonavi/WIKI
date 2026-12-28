@@ -72532,6 +72532,26 @@ def _l7013():
     plt.tight_layout()
     save('L7013-1-frame-dragging')
 
+@fig('L7019-1-tisza')
+def _l7019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1907, 'born in Budapest'), (1928, 'Göttingen, quantum mechanics'), (1932, 'doctorate, then prison'), (1935, 'Landau group, Kharkov'), (1938, 'two-fluid model, Paris'), (1941, 'escape to America, MIT'), (1946, 'second sound measured'), (1966, 'Generalized Thermodynamics'), (1973, 'retires'), (2009, 'dies at the age of 101')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1938, 1946) else BLUE
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]; t = np.linspace(0, 1, 200)
+    b.plot(t, t**1.5, color=RED, lw=2.6, label='ideal gas: power 1.5'); b.plot(t, t**5.6, color=BLUE, lw=2.6, label='close to experiment: power 5.6'); b.plot([0.5, 0.5], [0.5**1.5, 0.5**5.6], 'ko')
+    b.set_xlabel('temperature / lambda temperature'); b.set_ylabel('normal part of the liquid'); b.legend(); b.set_title('How much is normal?')
+    d = ax[2]; x = np.linspace(0, 4 * np.pi, 300)
+    d.plot(x, np.sin(x) * 0.4 + 3, color=BLUE, lw=2.2); d.plot(x, np.sin(x) * 0.4 + 2, color=RED, lw=2.2, ls='--'); d.text(0.2, 3.62, 'ordinary sound: together', fontsize=11)
+    d.plot(x, np.sin(x) * 0.4 + 0.6, color=BLUE, lw=2.2); d.plot(x, -np.sin(x) * 0.4 - 0.4, color=RED, lw=2.2, ls='--'); d.text(0.2, 1.22, 'second sound: opposite', fontsize=11)
+    d.plot([], [], color=BLUE, lw=2.2, label='normal liquid'); d.plot([], [], color=RED, lw=2.2, ls='--', label='superfluid'); d.legend(loc='lower right', fontsize=9, ncol=2); d.set_ylim(-1.8, 4.1); d.set_yticks([]); d.set_xticks([]); d.set_xlabel('position'); d.set_title('Two kinds of waves')
+    plt.tight_layout()
+    save('L7019-1-tisza')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
