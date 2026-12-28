@@ -74493,6 +74493,30 @@ def _l9004():
     plt.tight_layout()
     save('L9004-1-donor')
 
+@fig('H4042-1-prime-ideal')
+def _h4042():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; C = ['#f0b429', BLUE, GREEN, '#7a4fd0']
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            c = (x + 3 * y) % 5; a.plot(x, y, 'o', color=RED if c == 0 else C[c - 1], ms=15 if c == 0 else 7)
+    for (p, q) in (((0, 0), (2, 1)), ((0, 0), (-1, 2))): arrow(a, p, q, c=INK, lw=1.8)
+    a.text(2.15, .55, '$2+i$', fontsize=13, bbox=dict(fc='w', ec='none', alpha=.8, pad=1)); a.set_aspect('equal'); a.axis('off'); a.set_title(r'The ideal $(2+i)$ in $\mathbb{Z}[i]$ (red)')
+    b = ax[1]; r5 = 5 ** .5
+    for x in range(-5, 6):
+        for y in range(-2, 3): e = (x - y) % 2 == 0; m = x % 2 == 0 and y % 2 == 0; b.plot(x, y * r5, 's' if m else 'o', color=RED if e else '#d5dae0', ms=11 if e else 7, mec=INK if m else 'none')
+    b.text(1.15, r5 + .2, r'$1+\sqrt{-5}$', fontsize=12); b.text(2.1, .25, '$2$', fontsize=13); b.set_aspect('equal'); b.axis('off'); b.set_title(r'$(2,1+\sqrt{-5})$ in red; squares: multiples of 2')
+    r = ax[2]; P = [2, 3, 5, 7, 11, 13]; r.set_xlim(-.7, 6.6); r.set_ylim(-1.2, 4.3)
+    for i, p in enumerate(P):
+        r.plot([i, i], [-.2, 4], color=GREY, lw=1); R = [x for x in range(p) if (x * x + 1) % p == 0]
+        if len(R) == 2: r.plot([i, i], [1.35, 2.65], 'o', color=BLUE, ms=10)
+        elif len(R) == 1: r.plot([i], [2], 'o', color=ORANGE, ms=15)
+        else: r.plot([i], [2], 'D', color=RED, ms=11)
+        r.text(i, -.65, f'({p})', ha='center', fontsize=12)
+    t = np.linspace(0, 5.6, 300); w = .65 * np.abs(np.interp(t, [0, 1, 2, 3, 4, 5, 5.6], [0, 0, 1, 0, 0, 1, .4])); r.plot(t, 2 + w, color=BLUE, lw=1.3); r.plot(t, 2 - w, color=BLUE, lw=1.3); r.plot([-.5, 6.2], [-.2, -.2], color=INK, lw=1.4)
+    r.text(5.72, 2.3, '$(x^2+1)$', color=BLUE, fontsize=12); r.text(.1, 3.75, 'ramified', color=ORANGE, fontsize=11); r.text(1.1, 3.75, 'inert', color=RED, fontsize=11); r.text(2.1, 3.75, 'split', color=BLUE, fontsize=11); r.axis('off'); r.set_title(r'Spec $\mathbb{Z}[x]$ over the primes')
+    plt.tight_layout()
+    save('H4042-1-prime-ideal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
