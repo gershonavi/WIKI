@@ -70768,6 +70768,17 @@ def _h2073():
     plt.tight_layout()
     save('H2073-1-boiling')
 
+@fig('H1062-1-molecular-cloud')
+def _h1062():
+    from scipy.integrate import solve_ivp
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; G = 6.6743e-11; mH = 1.6735e-27; Ms = 1.98841e30; yr = 3.15576e7
+    n = np.logspace(2, 7, 100); rho = 2.8 * mH * n * 1e6; tff = np.sqrt(3 * np.pi / 32 / G / rho) / yr; cs = np.sqrt(1.380649e-23 * 10 / 2.33 / mH); LJ = cs * np.sqrt(np.pi / G / rho); MJ = np.pi / 6 * rho * LJ ** 3 / Ms
+    a.loglog(n, tff / 1e6, color=BLUE, lw=2.4, label='free-fall time (million years)'); a.loglog(n, MJ, color=RED, lw=2.4, label='Jeans mass at 10 K (Suns)'); a.set_xlabel('molecules per cm$^3$'); a.set_ylim(5e-3, 200); a.legend(frameon=False); a.set_title('Denser gas: faster and smaller collapse'); a.text(130, .012, 'giant clouds', color=GREY); a.text(2e4, .012, 'cores', color=GREY)
+    b = ax[1]; s = solve_ivp(lambda x, y: [y[1], np.exp(-y[0]) - 2 / x * y[1]], (1e-4, 6.9), [1e-8 / 6, 1e-4 / 3], rtol=1e-9, dense_output=True); x = np.linspace(1e-3, 6.9, 300); b.semilogy(x / 6.9 * 12500, np.exp(-s.sol(x)[0]), color=BLUE, lw=2.6); b.plot([12500, 12500], [.02, np.exp(-s.sol(6.9)[0])], color=BLUE, ls=':'); b.annotate('edge: 16.5 times\nless dense', (12400, .061), (6200, .035), arrowprops=dict(arrowstyle='->', color=INK)); b.set_ylim(.025, 1.3); b.set_xlim(0, 14000); b.set_yticks([.03, .1, .3, 1]); b.set_yticklabels(['0.03', '0.1', '0.3', '1']); b.set_xlabel('distance from the centre (AU, for 125 pc)'); b.set_ylabel('density / central density'); b.set_title(r'Barnard 68: balanced sphere with $\xi=6.9$')
+    c_ = ax[2]; R = np.logspace(-.3, 2.2, 50); c_.fill_between(R, .48 * R ** .33, .48 * R ** .93, color=BLUE, alpha=.15); c_.loglog(R, .48 * R ** .63, color=BLUE, lw=2.4, label=r'clouds: $0.48\,R^{0.63\pm0.30}$'); c_.axhline(cs / 1e3, color=GREEN, ls='--', label='speed of sound, 10 K'); c_.axhline(.0545, color=RED, ls='--', label='thermal motion of CO, 10 K'); c_.set_ylim(.03, 100); c_.set_xlabel('cloud radius (parsec)'); c_.set_ylabel('velocity spread (km/s)'); c_.legend(frameon=False, loc='upper left'); c_.set_title('Clouds are turbulent')
+    plt.tight_layout()
+    save('H1062-1-molecular-cloud')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

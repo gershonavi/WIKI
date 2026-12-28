@@ -7260,3 +7260,7 @@ Status: proposed, not yet edited.
 ## 1733. Boiling
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1734. Molecular cloud
+- The distance of the Taurus molecular cloud is given both as 140 parsecs and as 430 light-years; 140 parsecs are about 457 light-years, so one of the two needs correcting.
+- Status: proposed, not yet edited.
