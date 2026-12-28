@@ -70010,6 +70010,18 @@ def _h3063():
     plt.tight_layout()
     save('H3063-1-bijection')
 
+@fig('H1049-1-angstrom')
+def _h1049():
+    f_, ax = plt.subplots(1, 2, figsize=(15, 4.6), gridspec_kw={'width_ratios': [1.7, 1]}); a = ax[0]
+    D = [('proton radius', 8.4e-6, GREY), ('Bohr radius', .529, BLUE), ('C-C bond', 1.54, BLUE), ('Si unit cell', 5.431, BLUE), ('DNA width', 20, GREEN), ('cell membrane', 80, GREEN), ('coronavirus', 1000, GREEN), ('green light', 5300, ORANGE), ('bacterium', 2e4, GREEN)]
+    for i, (n, x, col) in enumerate(D):
+        a.plot([1e-6, x], [i, i], color=col, lw=2.4); a.plot(x, i, 'o', color=col, ms=8); a.text(x * 1.7, i, '%s  (%s A)' % (n, ('{:,g}'.format(x)) if x > 1e-3 else '0.0000084'), va='center', fontsize=10.5)
+    a.set_xscale('log'); a.set_xlim(1e-6, 1e7); a.set_ylim(-.7, 8.7); a.set_yticks([]); a.axvspan(.5, 5, color=BLUE, alpha=.12); a.text(1.6, 8.2, 'atoms', ha='center', color=BLUE); a.set_xlabel('size in angstroms (log scale)'); a.set_title('One angstrom is the scale of atoms'); a.spines['left'].set_visible(False)
+    b = ax[1]; b.bar([0, 1, 2], [167, 15, .3], color=[RED, ORANGE, GREEN], width=.55); b.set_yscale('log'); b.set_ylim(.1, 1000); b.set_xticks([0, 1, 2]); b.set_xticklabels(['1868 scale\n(~1 in 6000)', '1965 x-ray\nunit A*', '1907 cadmium\n(< 1 ppm)']); b.set_ylabel('deviation (parts per million)'); b.set_title('How far old scales were from $10^{-10}$ m')
+    for x, y, t in ((0, 167, '167'), (1, 15, '15'), (2, .3, 'below 1')): b.text(x, y * 1.25, t, ha='center')
+    plt.tight_layout()
+    save('H1049-1-angstrom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7110,3 +7110,7 @@ Status: proposed, not yet edited.
 ## 1696. Bijection
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1697. Angstrom
+- The definition of the Angstrom Star (Bearden, 1965) is given as "0.202901 times the wavelength of the tungsten line". It should be the other way round and with other digits: the wavelength of tungsten Kα1 is defined to be 0.2090100 Å*, so 1 Å* = λ(W Kα1)/0.2090100 (CODATA table of x-ray values).
+- Status: proposed, not yet edited.
