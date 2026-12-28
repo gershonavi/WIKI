@@ -6532,3 +6532,7 @@ Status: proposed, not yet edited.
 ## 1555. Kramers' theorem
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1556. Einstein solid
+- No errors found.
+- Status: proposed, not yet edited.

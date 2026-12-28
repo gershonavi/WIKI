@@ -67214,6 +67214,40 @@ def _l2334():
     plt.tight_layout()
     save('L2334-1-kramers-theorem')
 
+@fig('L4445-1-einstein-solid')
+def _l4445():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    rng = [(3, 0, 0), (0, 3, 0), (0, 0, 3), (2, 1, 0), (2, 0, 1), (1, 2, 0), (0, 2, 1), (1, 0, 2), (0, 1, 2), (1, 1, 1)]
+    for i, s in enumerate(rng):
+        x0 = (i % 5) * 1.0; y0 = -(i // 5) * 1.5
+        for j, q in enumerate(s):
+            for k in range(4): a.plot([x0 + j * 0.25, x0 + j * 0.25 + 0.18], [y0 + k * 0.28] * 2, color='#9aa7bd', lw=1)
+            a.plot(x0 + j * 0.25 + 0.09, y0 + q * 0.28, 'o', color=RED if q else BLUE, ms=6)
+    a.set_xlim(-0.15, 4.9); a.set_ylim(-1.8, 1.15); a.axis('off')
+    a.set_title('3 oscillators, 3 quanta: 10 arrangements')
+    b = ax[1]
+    R = 8.314462618
+    T = np.linspace(20, 1500, 500); C = lambda T, th: 3 * R * (th / T)**2 * np.exp(-th / T) / (1 - np.exp(-th / T))**2
+    b.plot(T, C(T, 1310), color=BLUE, lw=2, label='Einstein, 1310 K (diamond)')
+    b.plot(T, C(T, 70), color=GREEN, lw=2, label='Einstein, 70 K (like lead)')
+    b.axhline(3 * R, color='gray', ls='--', label='classical: 24.9')
+    b.plot([277.68, 287.96, 295, 298.15], [5.3078, 5.669, 6.081, 6.117], 'o', color=RED, ms=5, label='measured, diamond')
+    b.axvline(298, color='k', lw=0.6, ls=':'); b.text(310, 1, 'room temperature', fontsize=9)
+    b.set_xlabel('temperature (K)'); b.set_ylabel('heat capacity (J/mol K)'); b.legend(fontsize=9, loc='center right'); b.set_title('Why diamond is different')
+    c = ax[2]
+    t = np.linspace(0.02, 0.45, 300)
+    from scipy.integrate import quad
+    D = lambda t: 3 * t**3 * quad(lambda x: x**4 * np.exp(x) / np.expm1(x)**2, 1e-6, min(1 / t, 300))[0]
+    d = np.array([D(v) for v in t])
+    te = 0.806
+    c.semilogy(t, d, color=RED, lw=2, label='Debye model: ~ T³')
+    c.semilogy(t, (te / t)**2 * np.exp(-te / t) / (1 - np.exp(-te / t))**2, color=BLUE, lw=2, label='Einstein model: exponential')
+    c.set_ylim(1e-6, 2); c.set_xlabel('temperature / Debye temperature'); c.set_ylabel('heat capacity / 3R'); c.legend(fontsize=9)
+    c.set_title('Where the model fails')
+    plt.tight_layout()
+    save('L4445-1-einstein-solid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
