@@ -1590,3 +1590,4 @@ import WikiPhysics.ConfigurationSpace
 import WikiPhysics.EquationOfStateBasics
 import WikiPhysics.MobiusFunctionExamples
 import WikiPhysics.QuantumFourierBasics
+import WikiPhysics.Femtosecond
