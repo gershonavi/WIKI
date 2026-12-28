@@ -70559,6 +70559,38 @@ def _h2070():
     plt.tight_layout()
     save('H2070-1-ampere')
 
+@fig('L4465-1-photon-sphere')
+def _l4465():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    bc = np.sqrt(27)
+    def ray(b):
+        u, up, ph = 1 / 60., np.sqrt(1 / b**2 - (1 / 60.)**2 * (1 - 2 / 60.)), np.arcsin(b / 60.)
+        U, P = [u], [ph]; h = 0.004
+        f = lambda u: 3 * u * u - u
+        for _ in range(9000):
+            k1, l1 = up, f(u); k2, l2 = up + h / 2 * l1, f(u + h / 2 * k1); k3, l3 = up + h / 2 * l2, f(u + h / 2 * k2); k4, l4 = up + h * l3, f(u + h * k3)
+            u += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); up += h / 6 * (l1 + 2 * l2 + 2 * l3 + l4); ph += h
+            U.append(u); P.append(ph)
+            if u > 0.5 or u < 1 / 60.: break
+        r = 1 / np.array(U); P = np.array(P); return -r * np.cos(P), r * np.sin(P)
+    for b, col, t in [(8, 'gray', 'b = 8 M'), (bc * 1.0008, BLUE, 'just above 5.196 M'), (bc * 0.9992, RED, 'just below'), (3, 'gray', None)]:
+        x, y = ray(b); a.plot(x, y, color=col, lw=1.6, label=t)
+    t = np.linspace(0, 2 * np.pi, 200); a.fill(2 * np.cos(t), 2 * np.sin(t), color='k'); a.plot(3 * np.cos(t), 3 * np.sin(t), color=GREEN, lw=1.5, ls='--', label='photon sphere, 3 M')
+    a.set_xlim(-14, 14); a.set_ylim(-9, 11); a.set_aspect('equal'); a.legend(fontsize=8.5, loc='lower left'); a.set_xlabel('distance (units of M)'); a.set_title('Light near a black hole')
+    b = ax[1]
+    r = np.linspace(1.7, 14, 500); V = (1 - 2 / r) / r**2
+    b.plot(r, V, color=BLUE, lw=2.4, label='with relativity'); b.plot(r, 1 / r**2, color='gray', lw=1.4, ls='--', label='centrifugal part only')
+    b.plot([3], [1 / 27], 'o', color=GREEN, ms=9); b.annotate('peak at r = 3 M\nheight 1/27', (3, 1 / 27), xytext=(5.5, 0.043), fontsize=10, arrowprops=dict(arrowstyle='->', color='gray'))
+    b.set_ylim(-0.01, 0.06); b.axhline(0, color='k', lw=0.6); b.set_xlabel('radius r (units of M)'); b.set_ylabel('barrier V / L²  (1/M²)'); b.legend(fontsize=9, loc='upper right'); b.set_title('The hill that light must climb')
+    c = ax[2]
+    c.axhspan(41.7, 55.7, color=GREEN, alpha=0.3, label='measured: 48.7 ± 7.0 (EHT, 2022)')
+    c.bar([0, 1, 2], [53.25, 30.75, 20.5], 0.5, color=[BLUE, 'lightgray', 'lightgray'])
+    for x, v in zip([0, 1, 2], [53.25, 30.75, 20.5]): c.text(x, v + 1.2, f'{v:.1f}', ha='center')
+    c.set_xticks([0, 1, 2]); c.set_xticklabels(['shadow\n(light bends)', 'photon sphere,\nstraight rays', 'horizon,\nstraight rays']); c.set_ylim(0, 72); c.set_ylabel('diameter (micro-arcseconds)'); c.legend(fontsize=9, loc='upper right'); c.set_title('Sagittarius A*')
+    plt.tight_layout()
+    save('L4465-1-photon-sphere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
