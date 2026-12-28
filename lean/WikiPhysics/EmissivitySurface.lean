@@ -9,6 +9,7 @@ import WikiPhysics.Basic
 * `plates`: ε₁ε₂/(1 − (1−ε₁)(1−ε₂)) = 1/(1/ε₁ + 1/ε₂ − 1).
 * `black25`, `window_plain`, `window_lowE`, `thermos`, `body`, `camera`, `collector_*`, `earth`: worked numbers
   (fourth powers are compared, so no roots are needed).
+* `cavity`: apparent emissivity ε/(ε + f − εf) of a small hole (uniform radiosity assumed). `shields`, `foil`: N shields divide the exchange by N + 1.
 -/
 
 namespace WikiPhysics.EmissivitySurface
@@ -73,6 +74,21 @@ theorem earth_balance (e S A x : ℝ) (h : A = x / 2) (hS : S = (1 - e) * x + e 
 
 theorem earth : (288 : ℝ) ^ 4 < 239 / (sig * (1 - 0.78 / 2)) ∧ 239 / (sig * (1 - 0.78 / 2)) < (288.5 : ℝ) ^ 4 := by
   unfold sig; constructor <;> norm_num
+
+theorem cavity (J e f S : ℝ) (h : J = e * S + (1 - e) * (1 - f) * J) (hd : e + f - e * f ≠ 0) :
+    J = e / (e + f - e * f) * S := by
+  rw [div_mul_eq_mul_div, eq_div_iff hd]
+  linear_combination h
+
+theorem cavity_example : |(0.5 / (0.5 + 0.01 - 0.5 * 0.01) : ℝ) - 0.990| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem shields (q k : ℝ) (T : ℕ → ℝ) (h : ∀ j, T j - T (j + 1) = q / k) (N : ℕ) : T 0 - T (N + 1) = (N + 1) * (q / k) := by
+  induction N with
+  | zero => have := h 0; simp at this ⊢; linarith
+  | succ n ih => have := h (n + 1); push_cast at ih ⊢; linarith
+
+theorem foil : |(1 / (2 / 0.03 - 1) / 21 * (5.670374e-8 * (300 ^ 4 - 100 ^ 4)) : ℝ) - 0.33| < 0.005 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
