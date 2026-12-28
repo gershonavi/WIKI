@@ -1751,3 +1751,4 @@ import WikiPhysics.HorizontalGeneTransfer
 import WikiPhysics.AlgebraicTorus
 import WikiPhysics.DipoleAntenna
 import WikiPhysics.ATPEnergy
+import WikiPhysics.OhmLaw
