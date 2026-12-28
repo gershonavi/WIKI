@@ -67275,6 +67275,20 @@ def _h2045():
     plt.tight_layout()
     save('H2045-1-iter')
 
+@fig('L5449-1-gw150914')
+def _l5449():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); Ts = 4.925491e-6
+    tau = lambda f, M: 5/256*(M*Ts)**(-5/3)*(np.pi*f)**(-8/3); ff = lambda t, M: (tau(1.0, M)/t)**0.375
+    a = ax[0]; t = np.linspace(-0.2, -0.0022, 6000); f = ff(-t, 30.8); ph = 2*np.pi*np.cumsum(f)*(t[1]-t[0]); A = (f/f[-1])**(2/3)
+    t2 = np.linspace(0, 0.02, 700); a.plot(t+0.0022, A*np.cos(ph), color=BLUE, lw=1.7); a.plot(t2, np.exp(-t2/0.004)*np.cos(ph[-1]+2*np.pi*250*t2), color=RED, lw=1.7); a.text(-0.17, 0.72, 'inspiral', color=BLUE, fontsize=11); a.text(0.003, 0.98, 'ringdown', color=RED, fontsize=11); a.set_xlim(-0.2, 0.045); a.set_ylim(-1.15, 1.2); a.set_xlabel('time (s)'); a.set_ylabel('strain (in units of 1e-21)'); a.set_title('Shape of the signal (simple model)')
+    a = ax[1]; x = np.logspace(-3, 0, 200)
+    for M, c_ in [(10, GREY), (30.8, BLUE), (60, ORANGE)]: a.loglog(x, ff(x, M), color=c_, lw=2.3, label=f'chirp mass {M} Suns')
+    a.plot(0.163, 35, 'o', color=RED, ms=9); a.text(0.13, 24, '35 Hz,\n0.16 s left', fontsize=10, va='top'); a.invert_xaxis(); a.set_xlabel('time left until the merger (s)'); a.set_ylabel('wave frequency (Hz)'); a.legend(fontsize=9, loc='lower left' if False else 'upper left'); a.set_ylim(8, 700); a.set_title('The chirp measures the mass')
+    a = ax[2]; a.bar(0, 35, color=INK, width=0.5); a.bar(0, 30, bottom=35, color=GREY, width=0.5); a.bar(1, 62, color=INK, width=0.5); a.bar(1, 3, bottom=62, color=RED, width=0.5); a.text(0, 17, '35', color='white', ha='center', fontsize=13); a.text(0, 49, '30', color='white', ha='center', fontsize=13); a.text(1, 30, '62', color='white', ha='center', fontsize=13); a.text(1.3, 62.2, '3 radiated', color=RED, fontsize=11)
+    a.set_xticks([0, 1]); a.set_xticklabels(['before', 'after']); a.set_xlim(-0.6, 2); a.set_ylim(0, 74); a.set_ylabel('mass (Suns)'); a.set_title('Three Suns became waves')
+    plt.tight_layout()
+    save('L5449-1-gw150914')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
