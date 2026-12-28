@@ -7877,3 +7877,7 @@ Status: proposed, not yet edited.
 - Section "Basic properties": the difference of the K+ and K− lifetimes is given as (0.11±0.09)×10^−8 s. The number looks like the PDG value of the relative difference, in percent: 0.11×10^−8 s would be 9% of the lifetime, while the lifetime itself is quoted as (1.2380±0.0020)×10^−8 s. To be checked against the PDG listing before editing.
 - Section on neutral kaon mixing: "(3.484±6)×10^−12 MeV/c2" should read (3.484±0.006)×10^−12 MeV/c2.
 - Status: proposed, not yet edited.
+
+## 1884. Observational astronomy
+- The planned Thirty Meter Telescope and the 100 m OWL concept are described with a status "as of 2006"; OWL was later cancelled in favour of the 39 m Extremely Large Telescope.
+- Status: proposed, not yet edited.

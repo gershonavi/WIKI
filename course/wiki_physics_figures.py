@@ -73655,6 +73655,21 @@ def _h5024():
     plt.tight_layout()
     save('H5024-1-kaon')
 
+@fig('L6108-1-observational-astronomy')
+def _l6108():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; D = np.logspace(-2.3, 1.6, 200); lam = 5.5e-7; rd = 206265
+    dif = 1.22 * lam / D * rd; a.loglog(D, dif, color=BLUE, lw=2.5, label='diffraction limit'); a.loglog(D, np.sqrt(dif**2 + 0.76**2), color=RED, lw=2.5, label='through the atmosphere')
+    for d, n, y in ((0.007, 'eye', 1.22 * lam / 0.007 * rd), (2.4, 'Hubble', 1.22 * lam / 2.4 * rd), (8, '8 m with\nadaptive optics', 1.22 * lam / 8 * rd)): a.plot(d, y, 'o', color='k', ms=7); a.text(d * 0.85, y * 0.62, n, fontsize=10, ha='right', va='center')
+    a.set_xlabel('diameter of the telescope (m)'); a.set_ylabel('smallest angle (arcsec)'); a.set_title('Resolution in visible light'); a.legend(fontsize=10); a.set_ylim(1e-3, 60)
+    a = ax[1]; t = np.logspace(0, 4.2, 200)
+    for S, B, c, n in ((50, 1250, BLUE, 'magnitude 25, dark sky'), (50, 12500, RED, 'magnitude 25, near a city'), (5000, 1250, GREEN, 'magnitude 20, dark sky')): a.loglog(t, S / np.sqrt(S + B) * np.sqrt(t), color=c, lw=2.5, label=n)
+    a.axhline(10, color='gray', ls='--'); a.plot(52, 10, 'ko', ms=8); a.text(60, 6.8, '52 s', fontsize=11); a.set_xlabel('exposure (s)'); a.set_ylabel('signal / noise'); a.set_title('8 m telescope: photon counting'); a.legend(fontsize=10, loc='upper left'); a.set_ylim(0.2, 2e5)
+    a = ax[2]; y = [3, 2, 1, 0]; n = ['Hubble (visible)', 'EHT (1.3 mm)', 'shadow expected', 'ring measured']; v = [58000, 25, 37.8, 42]; a.barh(y, v, left=0, color=['#999999', '#999999', BLUE, RED], height=0.55); a.set_xscale('log'); a.set_xlim(5, 3e5); a.errorbar([42], [0], xerr=[3], color='k', capsize=5, lw=2)
+    for yy, vv, s in zip(y, v, ['58,000', '25', '38', '42 +- 3']): a.text(vv * 1.25, yy, s, va='center', fontsize=11)
+    a.set_yticks(y); a.set_yticklabels(n); a.set_xlabel('angle (microarcseconds)'); a.set_title('The black hole in M87')
+    plt.tight_layout()
+    save('L6108-1-observational-astronomy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
