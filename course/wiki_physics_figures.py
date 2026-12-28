@@ -74769,6 +74769,26 @@ def _h5036():
     plt.tight_layout()
     save('H5036-1-transcendental')
 
+@fig('H4046-1-group-order')
+def _h4046():
+    from math import lcm
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; C = {1: GREY, 2: RED, 3: GREEN, 4: ORANGE, 6: '#7a4fd0', 12: BLUE}
+    for x in range(1, 13):
+        o = next(k for k in range(1, 13) if pow(x, k, 13) == 1); a.bar(x, o, color=C[o], width=.7); a.text(x, o + .25, str(o), ha='center', fontsize=11)
+    a.set_xticks(range(1, 13)); a.set_ylim(0, 13.5); a.set_xlabel('element modulo 13'); a.set_ylabel('order'); a.set_title('Orders divide 12')
+    b = ax[1]
+    for x in range(52): y = [x if x == 51 else x * pow(2, k, 51) % 51 for k in range(9)]; b.plot(range(9), y, color=RED if x == 1 else plt.cm.viridis(x / 52), lw=2.6 if x == 1 else .8, alpha=1 if x == 1 else .6, zorder=3 if x == 1 else 1)
+    b.set_xlabel('perfect shuffles'); b.set_ylabel('position in the deck'); b.set_xticks(range(9)); b.set_title('52 cards return after 8 shuffles')
+    r = ax[2]; N = 60; best = [1] * (N + 1); S = [{1}] + [set() for _ in range(N)]
+    P = [p for p in range(2, N + 1) if all(p % d for d in range(2, p))]; g = [1] * (N + 1)
+    for p in P:
+        for n in range(N, 1, -1):
+            q = p
+            while q <= n: g[n] = max(g[n], g[n - q] * q); q *= p
+    r.semilogy(range(1, N + 1), g[1:], 'o-', color=BLUE, ms=4); r.plot([52], [g[52]], 'o', color=RED, ms=9); r.text(26, g[52] * 1.25, f'n=52: {g[52]:,}', color=RED, fontsize=12); r.set_xlabel('$n$'); r.set_ylabel('largest order'); r.set_title('Permutations of $n$ objects')
+    plt.tight_layout()
+    save('H4046-1-group-order')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

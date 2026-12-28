@@ -8100,3 +8100,7 @@ Status: proposed, not yet edited.
 ## 1938. Transcendental number
 - Properties: the text says that e is not a Liouville number although the partial quotients of its continued fraction are unbounded. The two facts are not in tension (unbounded partial quotients are necessary for a Liouville number, not sufficient); the sentence would be clearer with the reason, namely that the partial quotients of e grow too slowly. To be checked against the current text before editing.
 - Status: proposed, not yet edited.
+
+## 1939. Order (group theory)
+- "Order of a product": for a(x) = 2 − x and b(x) = 1 − x the text gives ab(x) = x − 1. With the usual convention (ab)(x) = a(b(x)) the product is x + 1; x − 1 is b(a(x)). The conclusion (infinite order) is not affected, but the convention should be stated or the formula corrected. Check against the live text before editing.
+- Status: proposed, not yet edited.
