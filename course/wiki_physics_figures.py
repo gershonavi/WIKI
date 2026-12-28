@@ -73765,6 +73765,23 @@ def _h5026():
     plt.tight_layout()
     save('H5026-1-bragg')
 
+@fig('L6109-1-proper-acceleration')
+def _l6109():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); g = 1.0327; t = np.linspace(0, 5, 300)
+    a = ax[0]; a.plot(t, g * t / np.sqrt(1 + (g * t)**2), color=BLUE, lw=2.6, label='relativity'); a.plot(t, g * t, color='gray', ls='--', lw=2, label='Newton: v = a t'); a.axhline(1, color=RED, lw=1.8); a.text(3.2, 1.03, 'speed of light', color=RED, fontsize=11)
+    for T in (1, 2, 4): v = g * T / np.sqrt(1 + (g * T)**2); a.plot(T, v, 'o', color=BLUE, ms=8); a.text(T + 0.08, v - 0.08, '%.2f c' % v, fontsize=11)
+    a.set_ylim(0, 1.4); a.set_xlabel('time on Earth (years)'); a.set_ylabel('speed / c'); a.set_title('A ship at a constant 1 g'); a.legend(loc='lower right', fontsize=11)
+    a = ax[1]; r = 1 / g; T = np.linspace(-1.2, 4, 300); a.plot(np.sqrt(r * r + T * T) - r, T, color=BLUE, lw=2.8, label='ship'); a.plot(T - r + 0, T, color=RED, ls='--', lw=2, label='horizon'); a.plot(0 * T, T, color='k', lw=1.6, label='Earth')
+    for s, c in ((0.0, GREEN), (0.5, GREEN)):
+        # light leaves Earth at time s: x = t - s ; ship: x = sqrt(r^2+t^2) - r ; meet at (s-r) known
+        u = r - s; tm = (r * r - u * u) / (2 * u) if u > 0 else 4; a.plot([0, tm + 0 - s if s else 0], [s, tm], color=c, lw=1.8)
+    a.plot([0, 2.5], [1.5, 4.0], color='#e08a00', lw=1.8, label='light sent too late'); a.plot([], [], color=GREEN, lw=1.8, label='light that arrives')
+    a.set_xlim(-1.2, 3.4); a.set_ylim(-1.2, 4); a.set_xlabel('distance (light years)'); a.set_ylabel('time (years)'); a.set_title('World line: a hyperbola'); a.legend(fontsize=9.5, loc='lower right')
+    a = ax[2]; a.bar([0, 1], [29.327 * 2.19698, 64.419], color=[BLUE, RED], width=0.5); a.errorbar([1], [64.419], yerr=[0.064], color='k', capsize=9, lw=2); a.set_ylim(64, 64.8); a.set_xticks([0, 1]); a.set_xticklabels(['time dilation only', 'measured at $10^{18}$ g']); a.set_ylabel('muon lifetime in the ring (microseconds)')
+    a.text(0, 64.45, '64.431', ha='center', fontsize=12); a.text(1, 64.51, '64.419', ha='center', fontsize=12); a.set_title('Does acceleration change a clock?\n(axis starts at 64)')
+    plt.tight_layout()
+    save('L6109-1-proper-acceleration')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
