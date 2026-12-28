@@ -1578,3 +1578,4 @@ import WikiPhysics.SystemOfQuantities
 import WikiPhysics.ProperTimeBasics
 import WikiPhysics.PvsNPPaperSteps
 import WikiPhysics.PartitionFunctionQFT
+import WikiPhysics.CoulombLaw
