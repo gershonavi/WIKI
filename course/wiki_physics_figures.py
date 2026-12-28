@@ -75326,6 +75326,29 @@ def _h4056():
     plt.tight_layout()
     save('H4056-1-spontaneous-emission')
 
+@fig('H5041-1-twin-primes')
+def _h5041():
+    from scipy.integrate import quad
+    N = 10 ** 7; s = np.ones(N + 3, bool); s[:2] = False
+    for i in range(2, int((N + 3) ** .5) + 1):
+        if s[i]: s[i * i::i] = False
+    P = np.nonzero(s)[0]; tw = P[:-1][np.diff(P) == 2]
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for r in range(7):
+        for c in range(30):
+            n = 30 * r + c + 1; ok = np.gcd(n * (n + 2), 210) == 1 or np.gcd(max(n - 2, 0) * n, 210) == 1
+            t = n in set(tw[tw < 220]) or (n - 2) in set(tw[tw < 220])
+            a.add_patch(Rectangle((c, 6 - r), .92, .92, fc=BLUE if t else ('#cfd6de' if ok else ('#f7d9c6' if n < N and s[n] else '#f6f7f8')), ec='none'))
+            if t: a.text(c + .46, 6.46 - r, str(n), ha='center', va='center', color='white', fontsize=6.6)
+    a.set_xlim(-.2, 30.2); a.set_ylim(-1.7, 7.1); a.axis('off'); a.text(0, -.7, 'blue: twin prime     pink: prime without a twin', fontsize=11); a.text(0, -1.45, 'grey: left by the sieve, but not a twin pair', fontsize=11); a.set_title('Numbers 1 to 210 in rows of 30')
+    b = ax[1]; C = .6601618158; k = np.arange(2, 8); cnt = [int((tw <= 10 ** int(j) - 2).sum()) for j in k]; xs = np.logspace(1.2, 18, 80); li = []; tot = quad(lambda u: 1 / np.log(u) ** 2, 2, xs[0])[0]; prev = xs[0]
+    for x in xs: tot += quad(lambda u: np.exp(u) / u ** 2, np.log(prev), np.log(x))[0] if x > prev else 0; prev = x; li.append(2 * C * tot)
+    b.loglog(xs, li, color=RED, lw=2, label='$2C_2\\int dt/\\ln^2t$'); b.loglog(list(10.0 ** k) + [1e9, 1e18], cnt + [3424506, 808675888577436], 'o', color=BLUE, ms=7, label='counted'); b.legend(frameon=False); b.set_xlabel('$x$'); b.set_ylabel('pairs up to $x$'); b.set_title('Hardy and Littlewood against the count')
+    q = ax[2]; cs = np.cumsum(1 / tw + 1 / (tw + 2.0)); i = np.unique(np.logspace(.7, np.log10(len(tw)), 300).astype(int)) - 1; X = tw[i].astype(float)
+    q.semilogx(X, cs[i], color=BLUE, lw=2.4, label='sum of reciprocals up to $x$'); q.semilogx(X, cs[i] + 4 * C / np.log(X), color=GREEN, lw=1.8, label='with the tail $4C_2/\\ln x$'); q.axhline(1.90216, color=RED, ls='--', lw=1.4); q.text(3e3, 1.94, "Brun's constant 1.9022", color=RED, fontsize=11); q.set_ylim(.9, 2.35); q.legend(frameon=False, loc='lower right'); q.set_xlabel('$x$'); q.set_title("Brun's sum")
+    plt.tight_layout()
+    save('H5041-1-twin-primes')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

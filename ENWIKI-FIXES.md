@@ -8237,3 +8237,7 @@ Status: proposed, not yet edited.
 ## 1969. Spontaneous emission
 - No factual error found in "Spontaneous emission". Technical point: one internal link still uses a section anchor for the year 2022 in the article on quantum foundations timelines; check that the anchor exists.
 - Status: proposed, not yet edited.
+
+## 1970. Twin prime
+- Section on bounded gaps: "12 and 6, respectively" does not say plainly which bound belongs to which hypothesis (12 under the Elliott–Halberstam conjecture, 6 under its generalised form). To be checked against the current wording before editing.
+- Status: proposed, not yet edited.
