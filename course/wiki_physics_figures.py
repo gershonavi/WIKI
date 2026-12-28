@@ -68307,6 +68307,18 @@ def _l3477():
     plt.tight_layout()
     save('L3477-1-continuous')
 
+@fig('H1039-1-charge-carrier')
+def _h1039():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    D = [('copper (electrons)', 8.49e28, BLUE), ('sea water (ions)', 6.7e26, GREEN), ('silicon, doped 1e16/cm3', 1e22, ORANGE), ('fluorescent lamp plasma', 1e17, RED), ('silicon, pure, 300 K', 1e16, ORANGE), ('air (ions)', 1e9, GREEN)][::-1]
+    a.barh(range(len(D)), [np.log10(d[1]) for d in D], color=[d[2] for d in D], height=.6); a.set_yticks(range(len(D))); a.set_yticklabels([d[0] for d in D]); a.set_xticks([10, 15, 20, 25, 30]); a.set_xticklabels(['$10^{%d}$' % k for k in (10, 15, 20, 25, 30)]); a.set_xlabel('carriers per cubic metre (approximate)'); a.set_title('How many carriers')
+    b = ax[1]; L = [('Li', .8), ('Na', 1.0), ('K', 1.1), ('Cs', .9), ('Cu', 1.4), ('Ag', 1.3), ('Au', 1.5), ('Be', -.2), ('Mg', -.4), ('In', -.3), ('Al', -.3)]
+    b.bar(range(len(L)), [l[1] for l in L], color=[BLUE if l[1] > 0 else RED for l in L], width=.65); b.axhline(0, color=INK, lw=1); b.axhline(1, color=GREY, ls='--'); b.set_xticks(range(len(L))); b.set_xticklabels([l[0] for l in L]); b.set_ylabel('free-electron R / measured R'); b.set_ylim(-.7, 1.75); b.text(7, .5, 'negative: current\ncarried by holes', color=RED, fontsize=10); b.set_title('Hall effect in metals (rounded values)')
+    c_ = ax[2]; M = [('Na ion in water', 5.2e-4, GREEN), ('H ion in water', 3.6e-3, GREEN), ('electron in copper', 44, BLUE), ('hole in silicon', 450, RED), ('electron in silicon', 1400, ORANGE), ('electron in GaAs', 8500, ORANGE), ('electron in InSb', 77000, ORANGE)]
+    c_.barh(range(len(M)), [m[1] for m in M], color=[m[2] for m in M], height=.6); c_.set_xscale('log'); c_.set_xlim(1e-4, 1e6); c_.set_yticks(range(len(M))); c_.set_yticklabels([m[0] for m in M]); c_.set_xlabel('mobility (cm2 / V s), room temperature'); c_.set_title('How easily they move')
+    plt.tight_layout()
+    save('H1039-1-charge-carrier')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
