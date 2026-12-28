@@ -71547,6 +71547,20 @@ def _l8016():
     plt.tight_layout()
     save('L8016-1-hestenes')
 
+@fig('L8018-1-oliver-lodge')
+def _l8018():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 7.4), gridspec_kw=dict(height_ratios=[1, 1.2])); a = ax[0]; a.axis('off'); a.set_xlim(1849, 1943); a.set_ylim(-1.4, 1.5)
+    for x0, x1, c, t in ((1851, 1874, 'lightgray', 'school, clay business'), (1874, 1881, '#9ec5e8', 'London'), (1881, 1900, '#f4c28e', 'Liverpool'), (1900, 1919, '#a8d5a2', 'Birmingham'), (1919, 1940, 'lightgray', 'retirement')):
+        a.fill_between([x0, x1], -0.13, 0.13, color=c); a.text((x0 + x1) / 2, 0, t, ha='center', va='center', fontsize=11)
+    for y, t, h in ((1886, 'speed of ions', -0.45), (1888, 'waves on wires', 0.45), (1893, 'spinning discs:\nno ether drag', -0.75), (1894, 'radio waves\nshown in public', 0.75), (1898, 'tuning patent', -0.45), (1902, 'knighted', 0.45), (1916, 'the book\n"Raymond"', 0.45), (1932, 'Faraday Medal', 0.45)):
+        a.plot([y, y], [0.13 * np.sign(h), h - 0.06 * np.sign(h)], color='gray', lw=1); a.text(y, h, '%d\n%s' % (y, t), ha='center', va='bottom' if h > 0 else 'top', fontsize=11)
+    b = ax[1]; f = np.linspace(0.8e6, 1.2e6, 1500); w = 2 * np.pi * f; C = 250e-12; L = 1 / ((2 * np.pi * 1e6) ** 2 * C)
+    for R, c, n in ((6, BLUE, 'tuned circuit, 6 ohm'), (150, RED, 'heavy losses, 150 ohm')): b.plot(f / 1e6, R / np.sqrt(R ** 2 + (w * L - 1 / (w * C)) ** 2), color=c, lw=2.5, label=n)
+    for s, n in ((0.90, 'station A'), (1.00, 'station B'), (1.08, 'station C')): b.axvline(s, color='gray', ls=':'); b.text(s + 0.003, 1.05, n, fontsize=11)
+    b.set_ylim(0, 1.15); b.set_xlabel('frequency (MHz)'); b.set_ylabel('current / current at resonance'); b.set_title('Tuning: one station out of many'); b.legend(fontsize=11, loc=(0.01, 0.17))
+    plt.tight_layout()
+    save('L8018-1-oliver-lodge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
