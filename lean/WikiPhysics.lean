@@ -1621,3 +1621,4 @@ import WikiPhysics.ChargeCarrier
 import WikiPhysics.DiatomicMolecule
 import WikiPhysics.AsphericLens
 import WikiPhysics.FractureToughness
+import WikiPhysics.SolitonBasics
