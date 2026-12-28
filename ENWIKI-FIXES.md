@@ -7288,3 +7288,7 @@ Status: proposed, not yet edited.
 ## 1740. Elliptic integral
 - The paper of S. Chowla and A. Selberg (Proc. Natl. Acad. Sci. 35, 1949) is cited once with page 373, while its bibcode points to page 371, the first page of the paper. The two should agree.
 - Status: proposed, not yet edited.
+
+## 1741. Wavenumber
+- No errors found.
+- Status: proposed, not yet edited.

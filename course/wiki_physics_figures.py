@@ -70870,6 +70870,20 @@ def _h1066():
     plt.tight_layout()
     save('H1066-1-elliptic-integral')
 
+@fig('H1067-1-wavenumber')
+def _h1067():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.7)); a = ax[0]; x = np.linspace(0, 1, 800)
+    for y0, n, col in ((1.4, 3, BLUE), (-1.4, 8, RED)): a.plot(x, y0 + np.sin(2 * np.pi * n * x), color=col, lw=2.2); a.text(1.03, y0, r'$\tilde\nu=%d\ \mathrm{m}^{-1}$' % n + '\n' + r'$k=%.1f\ \mathrm{rad/m}$' % (2 * np.pi * n), va='center', color=col, fontsize=12)
+    a.set_xlim(0, 1.38); a.set_ylim(-3, 3); a.set_yticks([]); a.set_xticks([0, .25, .5, .75, 1]); a.set_xlabel('position (m)'); a.set_title('Waves per metre'); a.spines['left'].set_visible(False)
+    b = ax[1]; R = 109677.583
+    for n1, col, y in ((1, '#7a5af8', 2), (2, BLUE, 1), (3, RED, 0)):
+        for m in range(n1 + 1, 30): v = R * (1 / n1 ** 2 - 1 / m ** 2) / 1e3; b.plot([v, v], [y, y + .7], color=col, lw=1.3)
+        b.text(118, y + .3, 'down to n=%d' % n1, color=col, ha='left', fontsize=10)
+    v32, v42, v43 = [R * q / 1e3 for q in (5 / 36, 3 / 16, 7 / 144)]; b.annotate('', (v42, .86), (v32, .86), arrowprops=dict(arrowstyle='<->', color=INK)); b.text(24, .8, 'difference = line 4 to 3', fontsize=9.5); b.plot(v43, -.08, '^', color=INK, ms=7); b.set_xlim(0, 160); b.set_ylim(-.2, 3); b.set_yticks([]); b.set_xlabel('wavenumber (1000 cm$^{-1}$), proportional to energy'); b.set_title('Hydrogen lines'); b.spines['left'].set_visible(False)
+    c_ = ax[2]; k = np.linspace(0, 2, 200); c_.plot(k, k, color=ORANGE, lw=2.4, label=r'light: $\omega=ck$'); c_.plot(k, np.sqrt(k), color=BLUE, lw=2.4, label=r'deep water: $\omega=\sqrt{gk}$'); c_.plot(k, k ** 2, color=GREEN, lw=2.4, label=r'free particle: $\omega=\hbar k^2/2m$'); c_.set_xlabel('$k$ (scaled units)'); c_.set_ylabel(r'$\omega$ (scaled units)'); c_.set_ylim(0, 3); c_.legend(frameon=False); c_.set_title('Dispersion relations')
+    plt.tight_layout()
+    save('H1067-1-wavenumber')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
