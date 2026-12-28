@@ -14,6 +14,7 @@ Derivations: `momentum_forms` (conservative form gives the simple form), `linear
 combinations), `dam_break` and `dam_site` (4/9), `hydraulic_jump`, `jump_loss` (energy loss) and `jump_up`.
 Numbers: speeds, dam of 10 m, `Fr = 3`, geostrophic slope, Rossby radius.
 In the derivations partial derivatives are treated as symbols.
+* `greens_law` (400^{1/4}), `seiche`, `bore_speed` (from the jump relation), `bore_numbers`, `steepening`, `energy_balance` (partial derivatives as symbols), `flood_wave`.
 -/
 
 namespace WikiPhysics.ShallowWaterEquations
@@ -107,6 +108,37 @@ theorem speeds : (198 : ℝ) < Real.sqrt (9.81 * 4000) ∧ Real.sqrt (9.81 * 400
     (Real.lt_sqrt (by norm_num)).2 (by norm_num), (Real.sqrt_lt' (by norm_num)).2 (by norm_num)⟩
 
 theorem geostrophic : (1.0 : ℝ) < 1e-4 * 1 * 1e5 / 9.81 ∧ 1e-4 * 1 * 1e5 / 9.81 < (1.1 : ℝ) := by constructor <;> norm_num
+
+theorem greens_law : (4.47 : ℝ) ^ 4 < 4000 / 10 ∧ (4000 / 10 : ℝ) < 4.48 ^ 4 ∧ (20 : ℝ) ^ 2 = 4000 / 10 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+theorem seiche : (38.3 : ℝ) ^ 2 < 9.81 * 150 ∧ (9.81 * 150 : ℝ) < 38.4 ^ 2 ∧ |(140000 / 38.36 : ℝ) - 3650| < 1 := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+theorem bore_speed (s g h1 h2 : ℝ) (p1 : 0 < h1) (hg : 0 < g) (e : h2 / h1 * (h2 / h1 + 1) = 2 * s ^ 2 / (g * h1)) :
+    s ^ 2 = g * h2 * (h1 + h2) / (2 * h1) := by
+  have a : g * h1 ≠ 0 := (mul_pos hg p1).ne'
+  have b : h1 ≠ 0 := p1.ne'
+  rw [eq_div_iff a] at e
+  have k : h2 / h1 * (h2 / h1 + 1) * (g * h1) = g * h2 * (h1 + h2) / h1 := by field_simp; ring
+  rw [k] at e
+  have : s ^ 2 = g * h2 * (h1 + h2) / h1 / 2 := by linarith
+  rw [this]; ring
+theorem bore_numbers : (6.06 : ℝ) ^ 2 < 9.81 * 3 * 5 / 4 ∧ (9.81 * 3 * 5 / 4 : ℝ) < 6.07 ^ 2 := by constructor <;> norm_num
+theorem steepening : (4.42 : ℝ) ^ 2 < 9.81 * 2 ∧ (9.81 * 2 : ℝ) < 4.43 ^ 2 ∧ (4.95 : ℝ) ^ 2 < 9.81 * 2.5 ∧
+    (9.81 * 2.5 : ℝ) < 4.96 ^ 2 := by refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+/-- energy balance over a flat bottom: product rule written out -/
+theorem energy_balance (h u g ht hx ut ux : ℝ) (mass : ht + hx * u + h * ux = 0) (mom : ut + u * ux + g * hx = 0) :
+    (1 / 2 * ht * u ^ 2 + h * u * ut + g * h * ht)
+      + (1 / 2 * hx * u ^ 3 + 3 / 2 * h * u ^ 2 * ux + 2 * g * h * hx * u + g * h ^ 2 * ux) = 0 := by
+  linear_combination (h * u) * mom + (g * h + 1 / 2 * u ^ 2) * mass
+/-- 2^{2/3} = 1.587 (cube) and the kinematic wave speed 5u/3 -/
+theorem flood_wave : (1.587 : ℝ) ^ 3 < 4 ∧ (4 : ℝ) < 1.588 ^ 3 ∧ |(5 / 3 * (1.587 * 0.03162 / 0.03) : ℝ) - 2.79| < 0.01 := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
 
 end
 
