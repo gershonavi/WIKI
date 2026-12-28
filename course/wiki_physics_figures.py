@@ -71685,6 +71685,26 @@ def _l6002():
     plt.tight_layout()
     save('L6002-1-ibn-sahl')
 
+@fig('L6001-1-lorentz-contraction')
+def _l6001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = np.linspace(0, 0.99999, 2000)
+    ax[0].plot(b, np.sqrt(1 - b ** 2), color=BLUE, lw=2.5)
+    for x, n, dx, dy in ((0.141, '0.141 c: 99%', -0.02, -0.09), (0.6, '0.6 c: 80%', -0.3, -0.06), (0.9, '0.9 c: 44%', -0.31, -0.06)):
+        y = np.sqrt(1 - x ** 2); ax[0].plot([x], [y], 'o', color=RED, ms=8); ax[0].text(x + dx, y + dy, n, fontsize=11)
+    ax[0].set_xlabel('speed / speed of light'); ax[0].set_ylabel('measured length / rest length'); ax[0].set_title('How much shorter'); ax[0].set_ylim(0, 1.05); ax[0].grid(alpha=0.3)
+    v = 0.6; g = 1.25; t = np.linspace(-0.5, 1.7, 10); a = ax[1]
+    a.fill_betweenx(t, v * t, v * t + 0.8, color=BLUE, alpha=0.15)
+    a.plot(v * t, t, color=BLUE, lw=2.5); a.plot(v * t + 0.8, t, color=BLUE, lw=2.5)
+    a.annotate('', xy=(0.8, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=2.5)); a.text(0.12, -0.17, 'ground "now": 0.8', color=GREEN, fontsize=11)
+    a.annotate('', xy=(g, g * v), xytext=(0, 0), arrowprops=dict(arrowstyle='<->', color=RED, lw=2.5)); a.text(-0.38, 0.72, 'rod "now":\nrest length 1', color=RED, fontsize=11)
+    a.plot([-0.4, 1.9], [0, 0], color='gray', lw=0.8); a.set_xlim(-0.4, 1.9); a.set_ylim(-0.4, 1.5); a.set_xlabel('x'); a.set_ylabel('c t'); a.set_title('One rod, two slices (v = 0.6 c)')
+    ax[2].bar(['expected,\nno contraction', 'largest shift\nobserved (1887)', 'expected with\ncontraction'], [0.44, 0.02, 0], color=[RED, 'gray', BLUE], width=0.6)
+    for i, s in enumerate(('0.44', '0.02', '0')): ax[2].text(i, [0.44, 0.02, 0][i] + 0.01, s, ha='center', fontsize=12)
+    ax[2].set_ylabel('fringe shift'); ax[2].set_title('Michelson-Morley'); ax[2].set_ylim(0, 0.5)
+    plt.tight_layout()
+    save('L6001-1-lorentz-contraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
