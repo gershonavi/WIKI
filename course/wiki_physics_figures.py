@@ -69785,6 +69785,26 @@ def _l2361():
     plt.tight_layout()
     save('L2361-1-clathrate-hydrate')
 
+@fig('L4464-1-air-mass')
+def _l4464():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ky = lambda z: 1 / (np.cos(np.radians(z)) + 0.50572 * (96.07995 - z)**-1.6364)
+    r = 6371 / 8.435; sh = lambda z: np.sqrt((r * np.cos(np.radians(z)))**2 + 2 * r + 1) - r * np.cos(np.radians(z))
+    for a, lo, top, t in [(ax[0], 0, 12, 'Air mass from zenith to horizon'), (ax[1], 75, 42, 'The last fifteen degrees')]:
+        z = np.linspace(lo, 90, 500); s = 1 / np.cos(np.radians(np.minimum(z, 89.9)))
+        a.plot(z, s, color=RED, lw=2, ls='--', label='flat layers: sec z'); a.plot(z, sh(z), color=GREEN, lw=2, label='uniform spherical shell'); a.plot(z, ky(z), color=BLUE, lw=2.2, label='Kasten and Young, 1989')
+        a.set_ylim(0 if lo else 0.5, top); a.set_xlabel('zenith angle (degrees)'); a.set_ylabel('air mass'); a.legend(fontsize=9, loc='upper left'); a.set_title(t)
+    ax[0].plot([60, 48.19], [2, 1.5], 'o', color='k'); ax[0].text(58, 2.35, '2', ha='center'); ax[0].text(46, 1.85, 'AM1.5', ha='right')
+    ax[1].annotate('38', (90, 37.92), xytext=(87, 34), fontsize=11, arrowprops=dict(arrowstyle='->', color='gray'))
+    c = ax[2]
+    X = np.array([1.0, 1.2, 1.5, 1.9, 2.4, 3.0]); n = np.array([0.006, -0.008, 0.004, -0.005, 0.009, -0.006])
+    for k, m0, col, t in [(0.35, 5.0, BLUE, 'blue light'), (0.10, 5.0, RED, 'red light')]:
+        c.plot(X, m0 + k * X + n, 'o', color=col); x = np.linspace(0, 3.2, 10); c.plot(x, m0 + k * x, color=col, lw=1.6, label=f'{t}: k = {k:.2f}')
+    c.plot([0], [5.0], '*', color='k', ms=15); c.text(0.1, 4.97, 'outside the atmosphere')
+    c.set_ylim(6.2, 4.9); c.set_xlim(-0.1, 3.2); c.set_xlabel('air mass'); c.set_ylabel('magnitude (fainter downward)'); c.legend(fontsize=9, loc='lower left'); c.set_title('Extrapolating to zero air (illustration)')
+    plt.tight_layout()
+    save('L4464-1-air-mass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
