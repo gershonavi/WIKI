@@ -6569,3 +6569,7 @@ Status: proposed, not yet edited.
 ## 1564. Partition function (quantum field theory)
 - The title of the reference by H. Nastase (2015) is misspelled: "Introduction to the AdS/CFT Correspondance" should read "Correspondence".
 - Status: proposed, not yet edited.
+
+## 1565. Coulomb's law
+- No errors found.
+- Status: proposed, not yet edited.

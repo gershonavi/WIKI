@@ -67403,6 +67403,23 @@ def _l3468():
     plt.tight_layout()
     save('L3468-1-partition')
 
+@fig('H3034-1-coulomb-law')
+def _h3034():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; r = np.linspace(5, 40, 300); a.plot(r, 36 * (36 / r) ** 2, color=BLUE, lw=2.4, label='inverse square'); a.plot(r, 36 * (36 / r), color=GREY, lw=1.6, ls='--', label='1/r'); a.plot(r, 36 * (36 / r) ** 3, color=GREY, lw=1.6, ls=':', label='1/r$^3$')
+    a.plot([36, 18, 8.5], [36, 144, 575.5], 'o', color=RED, ms=10, label="Coulomb's readings, 1785"); a.set_xscale('log'); a.set_yscale('log'); a.set_ylim(20, 2500); a.set_xlim(6.5, 42)
+    a.set_xticks([8.5, 18, 36]); a.set_xticklabels(['8.5', '18', '36']); a.minorticks_off(); a.set_yticks([36, 144, 576]); a.set_yticklabels(['36', '144', '576']); a.set_xlabel('separation of the balls (degrees)'); a.set_ylabel('twist of the wire (degrees)'); a.set_title('The torsion balance'); a.legend(fontsize=10)
+    b = ax[1]; g = np.linspace(-3, 6, 240); X, Y = np.meshgrid(g, np.linspace(-3.6, 3.6, 220))
+    Ex = 4 * (X) / (X ** 2 + Y ** 2) ** 1.5 + (X - 3) / ((X - 3) ** 2 + Y ** 2) ** 1.5; Ey = 4 * Y / (X ** 2 + Y ** 2) ** 1.5 + Y / ((X - 3) ** 2 + Y ** 2) ** 1.5
+    b.streamplot(X, Y, Ex, Ey, color=BLUE, density=1.15, linewidth=.9, arrowsize=.9); b.plot(0, 0, 'o', color=RED, ms=19); b.plot(3, 0, 'o', color=RED, ms=11); b.text(-.32, .45, '+4q', fontsize=12, backgroundcolor='white'); b.text(2.8, .45, '+q', fontsize=12, backgroundcolor='white')
+    b.plot(2, 0, 'kx', ms=11, mew=2.5); b.text(1.35, -.75, 'field = 0', fontsize=11, backgroundcolor='white'); b.set_xlim(-3, 6); b.set_ylim(-3.6, 3.6); b.set_aspect('equal'); b.set_xticks([]); b.set_yticks([]); b.set_title('Two charges: the forces add as vectors')
+    d = ax[2]; y = [1773, 1785, 1936, 1971]; q = [2e-2, 4e-2, 2e-9, 5.8e-16]; n = ['Cavendish', 'Coulomb', 'Plimpton-Lawton', 'Williams-Faller-Hill']
+    d.semilogy(y, q, 'o', color=BLUE, ms=9)
+    for yy, qq, nn, dx, f, ha in zip(y, q, n, [4, 5, -5, -5], [.12, 4, 2, 4], ['left', 'left', 'right', 'right']): d.text(yy + dx, qq * f, nn, fontsize=10, ha=ha)
+    d.set_xlim(1755, 2000); d.set_ylim(1e-17, 10); d.set_xlabel('year'); d.set_ylabel('possible deviation of the exponent from 2'); d.set_title('How exactly is the exponent 2?')
+    plt.tight_layout()
+    save('H3034-1-coulomb-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
