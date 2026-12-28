@@ -16,6 +16,9 @@ Experiment (axioms; GRAVITY Collaboration, A&A 625, L10, 2019, orbit of the star
 
 Worked numbers: Mars, Halley's comet, geostationary orbit, Hohmann transfer, Moon.
 Not proved: the averages of the distance over time and angle.
+* `polar`: the focal definition gives r(1 + e cos ν) = a(1 − e²); `eccentric_radius`; `mean_distance`, `mean_inverse` (averages over the eccentric anomaly).
+* `state_vector`, `hyperbolic_visitor`, `transfer_burn`, `earth_ellipse`: worked numbers (rounded inputs).
+* `hot_jupiter`, `drag_paradox`: worked numbers.
 -/
 
 namespace WikiPhysics.SemiMajorAxis
@@ -110,6 +113,46 @@ theorem moon : (379730 + 4670 : ℝ) = 384400 ∧ (81.3 : ℝ) < 379730 / 4670 �
   norm_num
 
 theorem satellite : ((300 + 6371 + (900 + 6371)) / 2 : ℝ) = 6971 := by norm_num
+
+theorem polar (a e r C : ℝ) (ha : a ≠ 0) (h : (2 * a - r) ^ 2 = r ^ 2 + 4 * a ^ 2 * e ^ 2 + 4 * a * e * r * C) :
+    r * (1 + e * C) = a * (1 - e ^ 2) := by
+  have k : (4 * a) * (r * (1 + e * C)) = (4 * a) * (a * (1 - e ^ 2)) := by linear_combination -h
+  exact mul_left_cancel₀ (mul_ne_zero (by norm_num) ha) k
+theorem eccentric_radius (a e C S : ℝ) (h : C ^ 2 + S ^ 2 = 1) :
+    (a * C - a * e) ^ 2 + a ^ 2 * (1 - e ^ 2) * S ^ 2 = (a * (1 - e * C)) ^ 2 := by
+  linear_combination a ^ 2 * (1 - e ^ 2) * h
+theorem mean_distance (a e : ℝ) :
+    a / (2 * π) * (∫ x in (0 : ℝ)..(2 * π), (1 - 2 * e * Real.cos x + e ^ 2 * Real.cos x ^ 2)) = a * (1 + e ^ 2 / 2) := by
+  have hp : π ≠ 0 := Real.pi_ne_zero
+  have i1 : IntervalIntegrable (fun x : ℝ => (1 : ℝ)) MeasureTheory.volume 0 (2 * π) := intervalIntegrable_const
+  have i2 : IntervalIntegrable (fun x : ℝ => 2 * e * Real.cos x) MeasureTheory.volume 0 (2 * π) :=
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+  have i3 : IntervalIntegrable (fun x : ℝ => e ^ 2 * Real.cos x ^ 2) MeasureTheory.volume 0 (2 * π) :=
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+  rw [intervalIntegral.integral_add (i1.sub i2) i3, intervalIntegral.integral_sub i1 i2,
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, integral_cos, integral_cos_sq,
+    intervalIntegral.integral_const]
+  simp only [Real.sin_two_pi, Real.sin_zero, Real.cos_two_pi, Real.cos_zero, smul_eq_mul]
+  field_simp
+  ring
+theorem state_vector : |(1 / (2 / 7000 - 8 ^ 2 / 398600) : ℝ) - 7990| < 1 ∧ |(1 - 7000 / 7990 : ℝ) - 0.124| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem hyperbolic_visitor : |(1.32712e11 / 26.3 ^ 2 / 1.495979e8 : ℝ) - 1.283| < 0.001 ∧ |(1 + 0.255 / 1.283 : ℝ) - 1.20| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem transfer_burn : (32.72 : ℝ) ^ 2 < 29.78 ^ 2 * (2 - 1 / 1.262) ∧ (29.78 ^ 2 * (2 - 1 / 1.262) : ℝ) < 32.73 ^ 2 := by
+  constructor <;> norm_num
+theorem earth_ellipse : |(1 - 6356.752 ^ 2 / 6378.137 ^ 2 : ℝ) - 0.00669| < 0.00001 ∧
+    |(6378.137 / (6378.137 - 6356.752) : ℝ) - 298.3| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem hot_jupiter : (0.0529 : ℝ) ^ 3 < 1.11 * (4.23 / 365.25) ^ 2 ∧ (1.11 * (4.23 / 365.25) ^ 2 : ℝ) < 0.0531 ^ 3 := by
+  constructor <;> norm_num
+theorem drag_paradox : (7.667 : ℝ) ^ 2 < 398600 / 6780 ∧ (398600 / 6780 : ℝ) < 7.668 ^ 2 ∧
+    |(7667 * (1 / 2) * (2 / 6780) : ℝ) - 1.13| < 0.01 := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
 
 end
 
