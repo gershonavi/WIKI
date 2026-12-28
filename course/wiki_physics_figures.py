@@ -65985,6 +65985,18 @@ def _h1024():
     plt.tight_layout()
     save('H1024-1-water-vapor')
 
+@fig('H1026-1-afm')
+def _h1026():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; z = np.linspace(.2, 3.5, 900); F = -(1 / 6) * (1 / z ** 2 - .25 ** 6 / z ** 8)
+    a.plot(z, F, color=BLUE, lw=2.5, label='tip force (model)'); zs = (1 / .6) ** (1 / 3); Fs = -1 / (6 * zs ** 2); zz = np.linspace(.2, 3.5, 50); a.plot(zz, Fs + .2 * (zz - zs), color=RED, ls='--', lw=1.8, label='soft lever, 0.2 N/m'); a.plot(zs, Fs, 'o', color=RED); a.annotate('jump to contact\nat 1.2 nm', (zs, Fs), (1.5, -1.3), arrowprops=dict(arrowstyle='->', color=RED), color=RED)
+    a.axhline(0, color='k', lw=.8); a.set_ylim(-2.2, 2); a.set_xlabel('distance (nm)'); a.set_ylabel('force (nN)'); a.legend(fontsize=9); a.set_title('Attraction, then hard repulsion')
+    b = ax[1]; z = np.linspace(.6, 4, 300); b.plot(z, -352e3 / (2 * 41.5) / (3 * z ** 3) / 1e3, color=BLUE, lw=2.5); b.plot(1, -1.41, 'o', color=RED); b.text(1.12, -1.6, '1 nm: -1.4 kHz', color=RED); b.axhline(0, color='k', lw=.8); b.set_ylim(-7, .5); b.set_xlabel('distance (nm)'); b.set_ylabel('frequency shift (kHz)'); b.set_title('Stiff lever, 352 kHz, 41.5 N/m')
+    c_ = ax[2]; R, r = 10, 1; x = np.linspace(-14, 14, 700); w = 2 * np.sqrt(R * r); h = np.where(np.abs(x) < w, r + np.sqrt(np.maximum((R + r) ** 2 - x ** 2, 0)) - R, 0); c_.plot(x, h, color=RED, lw=2.5, label='what is recorded'); t = np.linspace(0, 2 * np.pi, 100); c_.fill(r * np.cos(t), r + r * np.sin(t), color=BLUE, label='object, 2 nm')
+    x0 = 9; q = np.linspace(-R, 0, 200); hh = R; th = np.linspace(np.pi * 1.02, np.pi * 1.98, 200); c_.plot(x0 + R * np.cos(th), R + R * np.sin(th), color='k', lw=1.5, label='tip, radius 10 nm'); c_.annotate('', (-w, -.45), (w, -.45), arrowprops=dict(arrowstyle='<->')); c_.text(0, -1.15, '12.6 nm', ha='center')
+    c_.set_xlim(-14, 14); c_.set_ylim(-1.6, 7.5); c_.legend(fontsize=9, loc='upper left'); c_.set_xlabel('position (nm)'); c_.set_ylabel('height (nm)'); c_.set_title('The tip widens small objects')
+    plt.tight_layout()
+    save('H1026-1-afm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
