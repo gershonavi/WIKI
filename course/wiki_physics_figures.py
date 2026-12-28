@@ -67612,6 +67612,35 @@ def _h2048():
     plt.tight_layout()
     save('H2048-1-equation-of-state')
 
+@fig('L4449-1-electron-scattering')
+def _l4449():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.logspace(-3, 5, 300)
+    a.loglog(E, 1239.84 / np.sqrt(E**2 + 2 * E * 0.511), color=BLUE, lw=2)
+    for e, t, dx in [(0.2, 'electron microscope\n200 keV', 1.6), (188, 'proton size, 1955\n188 MeV', 1.6), (2e4, 'quarks, 1968\n20 GeV', 0.0004)]:
+        l = 1239.84 / np.sqrt(e**2 + 2 * e * 0.511); a.plot(e, l, 'o', color=RED); a.text(e * dx, l * 1.3 if dx > 1 else l * 0.5, t, fontsize=9)
+    for y, t in [(1e5, 'atom'), (10, 'large nucleus'), (0.84, 'proton')]:
+        a.axhline(y, color='gray', ls=':'); a.text(1.2e-3, y * 1.15, t, fontsize=9, color='gray')
+    a.set_xlabel('kinetic energy (MeV)'); a.set_ylabel('electron wavelength (fm)'); a.set_title('Higher energy, finer detail')
+    b = ax[1]
+    x = np.linspace(0.001, 2.2, 1500); R = 7.1; y = x * R
+    sph = (3 * (np.sin(y) - y * np.cos(y)) / y**3)**2; r = R * np.sqrt(0.6); sh = (np.sin(x * r) / (x * r))**2
+    b.semilogy(x, sph, color=BLUE, lw=2, label='uniform ball, 7.1 fm')
+    b.semilogy(x, sh, color=GREEN, lw=1.5, label='hollow shell, same rms radius')
+    b.axhline(1, color='gray', ls='--', label='point charge')
+    b.set_ylim(1e-6, 3); b.set_xlabel('momentum transfer q (1/fm)'); b.set_ylabel('form factor squared'); b.legend(fontsize=9, loc='upper right')
+    b.plot([0.633], [1.3e-6], '^', color=RED); b.text(0.66, 1.6e-6, 'first zero: q R = 4.49', fontsize=9)
+    b.set_title('Diffraction pattern of a nucleus')
+    c = ax[2]
+    d = [('electrons, 1956', 0.74, 0.24, BLUE), ('compilation, 2014', 0.8751, 0.0061, 'gray'), ('electrons, PRad 2019', 0.831, 0.019, BLUE), ('muonic hydrogen, 2013', 0.84087, 0.00039, RED)]
+    for i, (t, v, s, col) in enumerate(d):
+        c.errorbar([v], [i], xerr=[s], fmt='o', color=col, capsize=4); c.text(0.985, i + 0.18, t, fontsize=9.5, ha='right')
+    c.axvline(0.84087, color=RED, lw=0.8, ls=':'); c.set_yticks([]); c.set_xlim(0.48, 1.0); c.set_ylim(-0.5, 3.6)
+    c.set_xlabel('proton charge radius (fm)'); c.set_title('The size of the proton')
+    plt.tight_layout()
+    save('L4449-1-electron-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6605,3 +6605,8 @@ Status: proposed, not yet edited.
 ## 1573. Equation of state
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1574. Electron scattering
+- The article gives two years for the first observation of Compton scattering, 1922 and 1923, in different sections. Align them (the paper was published in 1923).
+- The SCRIT section says the first scattering from unstable tin "is to take place in 2014"; the sentence is outdated and needs a current source.
+- Status: proposed, not yet edited.
