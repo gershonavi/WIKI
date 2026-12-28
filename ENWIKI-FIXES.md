@@ -6797,3 +6797,7 @@ Status: proposed, not yet edited.
 ## 1620. Weber (unit)
 - History: the sentence on the 1930 naming decision of IEC TC1 is tagged as disputed in the article itself (the naming was left until the definitions were agreed); the names weber and maxwell are dated 1935 further down. To be made consistent after checking the IEC history page.
 - Status: proposed, not yet edited.
+
+## 1621. Bubble chamber
+- Function and use: the text says that the radii of the helical tracks are determined by the charge-to-mass ratios and velocities of the particles. For relativistic particles r = p/(qB), so the radius is set by the momentum and the charge; the charge-to-mass form holds only at low speed. To be checked against the current wording before editing.
+- Status: proposed, not yet edited.

@@ -68600,6 +68600,29 @@ def _h1042():
     plt.tight_layout()
     save('H1042-1-weber')
 
+@fig('H1043-1-bubble-chamber')
+def _h1043():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; rng = np.random.default_rng(4); a.set_facecolor('#1b2430')
+    def trk(x, y, th, p, s, L, loss=0., col='#e6edf3', dens=1.):
+        P = []; ds = .4
+        for _ in range(int(L / ds)):
+            P.append((x, y)); x += ds * np.cos(th); y += ds * np.sin(th); th += s * ds / (p * 196.); p -= loss * ds
+            if p < .008: break
+        P = np.array(P); k = rng.random(len(P)) < dens; a.scatter(P[k, 0] + rng.normal(0, .12, k.sum()), P[k, 1] + rng.normal(0, .12, k.sum()), s=2.2, color=col, lw=0)
+    for y0 in (12, 31, 48, 66): trk(0, y0, .02, 4, -1, 200 if y0 != 31 else 45, dens=.8)
+    trk(45, 31.6, .35, 1.1, -1, 170, dens=.8); trk(45, 31.6, -.30, .7, 1, 170, dens=.8); trk(80, 46, .33, 1.6, 1, 150, dens=.9); trk(80, 46, .33 - .4, .3, -1, 130, dens=.8)
+    trk(95, 12, .8, .055, 1, 260, loss=.00020); trk(28, 66, -.9, .05, -1, 240, loss=.0002); a.plot([45, 80], [31.6, 46], color=RED, ls=':', lw=1.2)
+    a.annotate('invisible neutral\nparticle', (62, 39), (12, 84), color='white', fontsize=9, arrowprops=dict(arrowstyle='->', color='white')); a.annotate('V: decay', (80, 46), (92, 86), color='white', fontsize=9, arrowprops=dict(arrowstyle='->', color='white')); a.annotate('electron\nspiral', (92, 20), (128, 14), color='white', fontsize=9, arrowprops=dict(arrowstyle='->', color='white'))
+    a.set_xlim(0, 160); a.set_ylim(0, 96); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('beam enters from the left, field out of the page'); a.set_title('Simulated tracks in a magnetic field')
+    b = ax[1]; r = np.linspace(0, 25, 300) * 1e-9; s = 1e-3
+    for dp, col in ((2e5, BLUE), (1.4e5, RED)): W = (4 * np.pi * r ** 2 * s - 4 / 3 * np.pi * r ** 3 * dp) / e; b.plot(r * 1e9, W, color=col, lw=2.4, label=f'pressure difference {dp / 1e5:.1f} bar'); R = 2 * s / dp; b.plot(R * 1e9, 16 * np.pi * s ** 3 / 3 / dp ** 2 / e, 'o', color=col)
+    b.axhline(0, color=INK, lw=.8); b.set_ylim(-6, 7.5); b.set_xlabel('bubble radius (nm)'); b.set_ylabel('work to form the bubble (eV)'); b.legend(fontsize=9); b.set_title('A bubble must pass a critical size')
+    c_ = ax[2]; S = [0, -1, -2]; M = [1232, 1382.8, 1531.8]; c_.plot(S, M, 'o', color=BLUE, ms=9); c_.plot([-1, -2, -3], [1382.8, 1531.8, 1680.8], color=GREY, ls='--'); c_.plot([-3], [1680.8], 's', mfc='none', mec=GREY, ms=13, label='equal-step prediction: 1681'); c_.errorbar([-3], [1686], yerr=[12], fmt='o', color=RED, capsize=5, label='bubble chamber, 1964: 1686 +/- 12')
+    for x, y, n in zip(S, M, ('Delta', 'Sigma*', 'Xi*')): c_.text(x + .12, y + 12, n, fontsize=11, ha='right')
+    c_.text(-2.9, 1625, 'Omega', color=RED, fontsize=11); c_.set_xlim(.4, -3.5); c_.set_xticks([0, -1, -2, -3]); c_.set_ylim(1180, 1780); c_.legend(loc='upper left', fontsize=9); c_.set_xlabel('strangeness'); c_.set_ylabel('mass (MeV)'); c_.set_title('The omega: predicted, then photographed')
+    plt.tight_layout()
+    save('H1043-1-bubble-chamber')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
