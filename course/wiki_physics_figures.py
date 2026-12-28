@@ -74153,6 +74153,34 @@ def _h4033():
     plt.tight_layout()
     save('H4033-1-galois-extension')
 
+@fig('H4035-1-fundamental-theorem')
+def _h4035():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.25, 1, 1]}); a = ax[0]; a.axis('off'); a.set_xlim(-.5, 13.7); a.set_ylim(-.6, 4.5)
+    def tree(x0, T):
+        for (n, x, y, par) in T:
+            if par: a.plot([x0 + par[0], x0 + x], [par[1], y], color=GREY, lw=1.2, zorder=1)
+        for (n, x, y, par) in T:
+            pr = n in (2, 3, 5); a.text(x0 + x, y, str(n), ha='center', va='center', fontsize=12, color='w' if pr else INK, zorder=3, bbox=dict(boxstyle='circle,pad=.28' if pr else 'round,pad=.25', fc={2: BLUE, 3: GREEN, 5: ORANGE}.get(n, '#eef1f4'), ec='none' if pr else GREY))
+    tree(0, [(1200, 3, 4, None), (30, 1.3, 3, (3, 4)), (40, 4.6, 3, (3, 4)), (5, .3, 2, (1.3, 3)), (6, 1.9, 2, (1.3, 3)), (2, 1.3, 1, (1.9, 2)), (3, 2.5, 1, (1.9, 2)), (5, 3.8, 2, (4.6, 3)), (8, 5.2, 2, (4.6, 3)), (2, 4.4, 1, (5.2, 2)), (4, 5.7, 1, (5.2, 2)), (2, 5.1, 0, (5.7, 1)), (2, 6.2, 0, (5.7, 1))])
+    tree(7.2, [(1200, 3, 4, None), (12, 1.3, 3, (3, 4)), (100, 4.6, 3, (3, 4)), (3, .4, 2, (1.3, 3)), (4, 1.9, 2, (1.3, 3)), (2, 1.3, 1, (1.9, 2)), (2, 2.5, 1, (1.9, 2)), (10, 3.7, 2, (4.6, 3)), (10, 5.4, 2, (4.6, 3)), (2, 3.3, 1, (3.7, 2)), (5, 4.2, 1, (3.7, 2)), (2, 5, 1, (5.4, 2)), (5, 6, 1, (5.4, 2))])
+    a.set_title('Two trees, the same primes'); b = ax[1]; b.axis('off')
+    P = lambda i, j, k: (i * 1.5 + k * .62, j * 1.35 + k * .52)
+    for i in range(4):
+        for j in range(3):
+            for k in range(2):
+                x, y = P(i, j, k)
+                for (u, v, w, c) in ((i + 1, j, k, BLUE), (i, j + 1, k, GREEN), (i, j, k + 1, ORANGE)):
+                    if u < 4 and v < 3 and w < 2: X, Y = P(u, v, w); b.plot([x, X], [y, Y], color=c, lw=1.4, zorder=1)
+                b.text(x, y, str(2 ** i * 3 ** j * 5 ** k), ha='center', va='center', fontsize=11, bbox=dict(boxstyle='round,pad=.18', fc='w', ec=GREY), zorder=3)
+    b.set_xlim(-.5, 5.6); b.set_ylim(-.5, 3.8); b.set_title('The 24 divisors of 360'); r = ax[2]; r.axis('off'); r.set_xlim(0, 10); r.set_ylim(0, 6)
+    for n, x, y in ((693, 5, 5.3), (9, 1.4, 3.3), (77, 4, 3.3), (21, 6.4, 3.3), (33, 8.8, 3.3)): r.text(x, y, str(n), ha='center', va='center', fontsize=15, bbox=dict(boxstyle='round,pad=.3', fc='#eef1f4', ec=INK))
+    for x, c in ((1.4, BLUE), (4, BLUE), (6.4, RED), (8.8, RED)): r.plot([5, x], [4.95, 3.75], color=c, lw=2, zorder=0)
+    r.text(1.6, 4.6, r'$9\cdot77$', color=BLUE, fontsize=13); r.text(7.4, 4.6, r'$21\cdot33$', color=RED, fontsize=13)
+    for x, s in ((1.4, r'$3\cdot3$'), (4, r'$7\cdot11$'), (6.4, r'$3\cdot7$'), (8.8, r'$3\cdot11$')): r.text(x, 1.7, s, ha='center', fontsize=14, color=GREY); r.plot([x, x], [2.85, 2.1], color=GREY, ls=':')
+    r.text(5, .7, 'hidden primes, not of the form 4k+1', ha='center', fontsize=11, color=GREY); r.set_title('Numbers 1, 5, 9, 13, ...')
+    plt.tight_layout()
+    save('H4035-1-fundamental-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
