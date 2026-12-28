@@ -7747,3 +7747,8 @@ Status: proposed, not yet edited.
 ## 1852. Implant (medicine)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1853. Dobson unit
+- The reference to Farman, Gardiner and Shanklin (1985) spells the third author "Shankin, J. D."; the name is Jonathan Shanklin.
+- The derivation is introduced as using the "real gas law"; the equation PV = nRT that follows is the ideal gas law.
+- Status: proposed, not yet edited.

@@ -73011,6 +73011,20 @@ def _l6020():
     plt.tight_layout()
     save('L6020-1-implant')
 
+@fig('L6021-1-dobson-unit')
+def _l6021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.array([0, 6, 22, 38, 50]); n = np.array([0, 0, 5, 0, 0]); ax[0].plot(n, z, color=BLUE, lw=2.8); ax[0].fill_betweenx(z, 0, n, color=BLUE, alpha=0.2)
+    zz = np.linspace(0.5, 50, 200); ax[0].plot(5 * np.exp(-((zz - 22) / 8.8) ** 2), zz, color='gray', ls='--', lw=1.8, label='smoother shape'); ax[0].text(0.5, 21, 'area = 298 DU', color=BLUE, fontsize=12); ax[0].set_xlabel('ozone (10^18 molecules per m3)'); ax[0].set_ylabel('altitude (km)'); ax[0].set_title('A column: add up all heights'); ax[0].legend(fontsize=10); ax[0].set_ylim(0, 50); ax[0].set_xlim(0, 5.6)
+    X = np.linspace(0, 500, 200); ax[1].plot(X, 100 * 10 ** (-1.882 * X / 1000), color=RED, lw=2.8); ax[1].axvspan(0, 220, color='gray', alpha=0.15); ax[1].text(8, 8, 'ozone hole:\nbelow 220 DU', fontsize=11, color='gray')
+    for x, s in ((100, '65%'), (300, '27%')): y = 100 * 10 ** (-1.882 * x / 1000); ax[1].plot([x], [y], 'o', color='black', ms=8); ax[1].text(x + 10, y + 2, s, fontsize=12)
+    ax[1].set_ylim(0, 102); ax[1].set_xlabel('ozone column (Dobson units)'); ax[1].set_ylabel('light reaching the ground (%)'); ax[1].set_title('Ultraviolet at 305.5 nm, Sun overhead')
+    ax[2].bar(['ozone hole\n100 DU', 'average\n300 DU', 'all the air'], [1, 3, 8e6], color=[RED, BLUE, 'gray'], width=0.6); ax[2].set_yscale('log'); ax[2].set_ylim(0.3, 1e8)
+    for i, (y, s) in enumerate(((1, '1 mm'), (3, '3 mm'), (8e6, '8 km'))): ax[2].text(i, y * 1.4, s, ha='center', fontsize=12)
+    ax[2].set_ylabel('thickness at 0 C and 1 atm (mm)'); ax[2].set_title('Pressed into a pure layer')
+    plt.tight_layout()
+    save('L6021-1-dobson-unit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
