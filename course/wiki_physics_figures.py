@@ -70751,6 +70751,23 @@ def _h2074():
     plt.tight_layout()
     save('H2074-1-angle-of-attack')
 
+@fig('H2073-1-boiling')
+def _h2073():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; p = np.linspace(20, 220, 300); T = lambda q: 1 / (1 / 373.15 - 8.314 / 40660 * np.log(q / 101.325)) - 273.15
+    a.plot(p, T(p), color=BLUE, lw=2.5)
+    for q, t, dx, dy in [(35.3, 'Everest: 72', 5, -3), (65.7, 'La Paz: 88', 5, -3), (92.7, 'Jerusalem: 97.5', 5, -4), (202.65, 'pressure cooker: 121', -2, -13)]: a.plot(q, T(q), 'o', color=RED, ms=8); a.text(q + dx, T(q) + dy, t, fontsize=11, ha='left' if dx > 0 else 'right')
+    a.axvline(101.325, color='0.6', ls=':'); a.text(103, 63, 'sea level', fontsize=10, color='0.4'); a.set_xlabel('pressure (kPa)'); a.set_ylabel('boiling point of water (deg C)'); a.set_xlim(20, 220); a.set_ylim(58, 128); a.set_title('Pressure sets the boiling point')
+    b = ax[1]; X = np.log10([1, 5, 10, 20, 30, 45, 70, 120, 250, 600, 1000]); Y = np.log10([1e3, 9e3, 6e4, 4.5e5, 1.1e6, 6e5, 1.3e5, 3.5e4, 5.5e4, 1.6e5, 3.2e5])
+    from scipy.interpolate import PchipInterpolator as PI
+    x = np.linspace(0, 3, 400); y = PI(X, Y)(x); i1 = x <= np.log10(30); i3 = x >= np.log10(120); mid = ~i1 & ~i3
+    b.loglog(10 ** x[i1], 10 ** y[i1], color=BLUE, lw=2.8); b.loglog(10 ** x[mid], 10 ** y[mid], color='0.5', lw=2, ls='--'); b.loglog(10 ** x[i3], 10 ** y[i3], color=RED, lw=2.8); b.plot(30, 1.1e6, 'o', color='k', ms=8); b.text(24, 1.5e6, 'critical heat flux', fontsize=11, ha='right'); b.annotate('', (1000 * .97, 1.1e6), (33, 1.1e6), arrowprops=dict(arrowstyle='->', color='k', lw=1.4, ls=':')); b.text(180, 1.35e6, 'burnout jump', fontsize=10.5)
+    b.text(1.2, 5e3, 'convection', fontsize=10.5, color=BLUE, rotation=38); b.text(14, 6e4, 'bubbles', fontsize=11, color=BLUE); b.text(190, 2.2e4, 'vapour film', fontsize=11, color=RED); b.set_ylim(8e2, 4e6); b.set_xlim(1, 1100); b.set_xlabel('surface temperature above boiling (deg)'); b.set_ylabel('heat flux (W/m$^2$)'); b.set_title('Hotter is not always better (schematic)')
+    c = ax[2]; d = np.logspace(0, 2, 100); r = 2 * .0589 * 373.15 / (.598 * 2.257e6 * d) * 1e6; c.loglog(d, r, color=BLUE, lw=2.5); c.fill_between(d, r, 100, color=BLUE, alpha=.12); c.text(12, 25, 'bubbles grow', fontsize=12, color=BLUE); c.text(1.3, .7, 'bubbles are crushed', fontsize=12, color='0.4'); c.plot([5, 10], [6.5, 3.26], 'o', color=RED, ms=8); c.text(5.5, 7.2, '6.5', fontsize=11); c.text(11, 3.6, '3.3', fontsize=11)
+    c.set_ylim(.3, 100); c.set_xlim(1, 100); c.set_xlabel('superheat (deg)'); c.set_ylabel('critical bubble radius (micrometres)'); c.set_title('A bubble needs a head start')
+    plt.tight_layout()
+    save('H2073-1-boiling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
