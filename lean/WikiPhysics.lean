@@ -1872,3 +1872,4 @@ import WikiPhysics.PowerSeriesBasics
 import WikiPhysics.QuadraticResidueMain
 import WikiPhysics.RecurrenceRelationMain
 import WikiPhysics.BernoulliNumberBasics
+import WikiPhysics.TorusMain
