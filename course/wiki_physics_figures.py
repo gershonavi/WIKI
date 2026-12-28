@@ -71095,6 +71095,25 @@ def _h3065():
     c = fig_.add_subplot(gs[:, 5]); m = np.arange(2, 13); c.plot(m, [L[i] / L[i - 1] for i in m], 'o-', color=RED, ms=8, label=r'$L_n/L_{n-1}$'); c.plot(m, [F[i] / F[i - 1] for i in m], 's-', color=BLUE, ms=6, label=r'$F_n/F_{n-1}$'); c.axhline(ph, color=GREEN, ls='--'); c.text(9, 1.66, 'golden ratio 1.618', color=GREEN, fontsize=11); c.set_ylim(.9, 3.1); c.set_xlabel('n'); c.legend(fontsize=12); c.set_title('Ratio of neighbours')
     save('H3065-1-lucas')
 
+@fig('H3068-1-wavefront')
+def _h3068():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw=dict(width_ratios=[1.6, 1, 1])); a = ax[0]
+    for r in range(4, 30, 4): t = np.linspace(-.27, .27, 60); a.plot(-30 + r * np.cos(t), r * np.sin(t), color=BLUE, lw=1.6)
+    for r in range(4, 60, 4): t = np.linspace(-1, 1, 60) * np.arctan(8.3 / 60) ; a.plot(60 - r * np.cos(t), r * np.sin(t), color=RED, lw=1.6)
+    y = np.linspace(-9, 9, 50); w = 1.7 * (1 - (y / 9) ** 2); a.fill_betweenx(y, -w, w, color=GREEN, alpha=.45)
+    for s in (1, -1): a.plot([-30, 0, 60], [0, 8.1 * s, 0], color=GREY, lw=1, ls='--')
+    a.plot([-30, 60], [0, 0], 'o', color=INK, ms=6); a.text(-30, -3, 'source\n30 cm', ha='center', va='top', fontsize=11); a.text(59, -3, 'image\n60 cm', ha='center', va='top', fontsize=11); a.text(0, 9.8, 'lens, f = 20 cm', ha='center', fontsize=11); a.set_xlim(-35, 66); a.set_ylim(-12, 12.5); a.axis('off'); a.set_title('A lens reshapes the wavefronts')
+    b = ax[1]; b.fill_between([-3, 3], -3, 0, color='#cfe3f7'); t1 = np.radians(45); t2 = np.arcsin(np.sin(t1) / 1.333); L = .7
+    for m in np.arange(-6, 7):
+        x0 = m * L / np.sin(t1)
+        u = np.linspace(0, 6, 2); b.plot(x0 + u * np.cos(t1), u * np.sin(t1), color=BLUE, lw=1.6); b.plot(x0 - u * np.cos(t2), -u * np.sin(t2), color=RED, lw=1.6)
+    b.annotate('', (0, 0), (-1.5, 1.5), arrowprops=dict(arrowstyle='->', color=INK, lw=2.4)); b.annotate('', (1.9 * np.sin(t2), -1.9 * np.cos(t2)), (0, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2.4)); b.plot([0, 0], [-2, 2], ':', color=INK); b.set_xlim(-2.6, 2.6); b.set_ylim(-2.5, 2.5); b.set_aspect('equal'); b.axis('off')
+    for (x, y, s) in [(-2.5, 2.2, 'air, 45°'), (-2.5, -2.4, 'water, 32°')]: b.text(x, y, s, fontsize=12, bbox=dict(fc='white', ec='none', alpha=.85, pad=2))
+    b.set_title('Refraction turns the front')
+    c = ax[2]; s = np.linspace(0, .3, 200); c.plot(s, np.exp(-(2 * np.pi * s) ** 2), color=RED, lw=2.4); c.plot(1 / 14, np.exp(-(2 * np.pi / 14) ** 2), 'o', color=BLUE, ms=9); c.text(.085, .82, '1/14 wave: 0.82', color=BLUE, fontsize=11.5); c.set_xlabel('rms wavefront error (wavelengths)'); c.set_ylabel('peak intensity / perfect lens'); c.set_ylim(0, 1.05); c.set_title('Strehl ratio')
+    plt.tight_layout()
+    save('H3068-1-wavefront')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

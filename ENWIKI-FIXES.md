@@ -7346,3 +7346,7 @@ Status: proposed, not yet edited.
 ## 1754. Lucas number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1755. Wavefront
+- No errors found.
+- Status: proposed, not yet edited.
