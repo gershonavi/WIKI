@@ -74721,6 +74721,23 @@ def _h4044():
     plt.tight_layout()
     save('H4044-1-multiplicative')
 
+@fig('H4045-1-voltage')
+def _h4045():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    x = [0, 1, 1.6, 2.6, 3.4, 4.4, 5]; y = [0, 9, 9, 6, 6, 0, 0]; a.plot(x, y, color=INK, lw=1.5)
+    for i, c, s, px, py in ((0, GREEN, 'battery +9', .75, 4.2), (2, BLUE, r'100 $\Omega$: -3', 2.15, 7.9), (4, RED, r'200 $\Omega$: -6', 4.0, 3.3)): a.plot(x[i:i + 2], y[i:i + 2], color=c, lw=4); a.text(px, py, s, color=c, fontsize=12, ha='left' if i else 'left')
+    a.text(-.1, 7.2, '', fontsize=1); a.set_ylim(-.5, 10.5); a.set_xlim(-.6, 5.6); a.set_xticks([]); a.set_xlabel('around the circuit'); a.set_ylabel('potential (V)'); a.set_title('Up in the battery, down in the resistors')
+    b = ax[1]; V = np.geomspace(10, 800, 200); b.loglog(V, 5e3 / V ** 2, color=RED, lw=2.5)
+    for v in (10, 160, 400): L = 5e3 / v ** 2; b.plot(v, L, 'o', color=INK); b.text(v * 1.12, L * 1.15, f'{v} kV: {L:.2g}%', fontsize=11)
+    b.set_ylim(.005, 150); b.set_xlim(8, 1500); b.set_xlabel('line voltage (kV)'); b.set_ylabel('power lost (%)'); b.set_title(r'10 MW through 5 $\Omega$')
+    r = ax[2]; n = np.arange(-3, 4); s = 144.747
+    X = []; Y = []
+    for k in n: X += [k * s, k * s]; Y += [1.0 * k - .32, 1.0 * k + .32]
+    r.plot(X, Y, color=BLUE, lw=2.4); r.set_xticks([k * s for k in n]); r.set_xticklabels([f'{k*s:.0f}' for k in n]); r.set_yticks([]); r.set_ylabel('current'); r.set_xlabel(r'voltage ($\mu$V)'); r.set_title('Josephson steps at 70 GHz'); r.grid(axis='x', color='#e3e7ec')
+    for k in (1, 2, 3): r.text(k * s - 12, k - .1, f'n={k}', ha='right', fontsize=11)
+    plt.tight_layout()
+    save('H4045-1-voltage')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
