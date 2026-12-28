@@ -1537,3 +1537,4 @@ import WikiPhysics.MaxwellBoltzmannSpeeds
 import WikiPhysics.StrangeAttractor
 import WikiPhysics.SequenceLogo
 import WikiPhysics.VeryLongBaselineInterferometry
+import WikiPhysics.RydbergAtomBasics
