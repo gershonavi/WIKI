@@ -1573,3 +1573,4 @@ import WikiPhysics.UniversalCoveringGroup
 import WikiPhysics.SterileNeutrino
 import WikiPhysics.MeissnerEffect
 import WikiPhysics.CoulombBarrier
+import WikiPhysics.SurfacePlasmonResonance
