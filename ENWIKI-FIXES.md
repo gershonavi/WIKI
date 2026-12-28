@@ -7029,3 +7029,7 @@ Status: proposed, not yet edited.
 ## 1677. Jet (particle physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1678. Minimal coupling
+- No errors found.
+- Status: proposed, not yet edited.

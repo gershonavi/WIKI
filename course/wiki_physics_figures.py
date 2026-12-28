@@ -69654,6 +69654,32 @@ def _l4458():
     plt.tight_layout()
     save('L4458-1-particle-jets')
 
+@fig('L4460-1-minimal-coupling')
+def _l4460():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2 * np.pi, 200); a.plot(np.cos(t), np.sin(t), color='gray', lw=1.5)
+    for r in (0.25, 0.5, 0.75): a.plot(r * np.cos(t), r * np.sin(t), color='lightgray', lw=0.8, ls=':')
+    P = np.array([1.0, 0.0]); a.plot(*P, 'o', color='k', ms=9)
+    ar = dict(arrowstyle='-|>', lw=2.4)
+    a.annotate('', (1, 1.2), xytext=(1, 0), arrowprops=dict(color=BLUE, **ar)); a.text(1.06, 1.08, 'm v', color=BLUE, fontsize=12)
+    a.annotate('', (1.12, -0.6), xytext=(1.12, 0), arrowprops=dict(color=RED, **ar)); a.text(1.18, -0.55, 'q A', color=RED, fontsize=12)
+    a.annotate('', (1.32, 0.6), xytext=(1.32, 0), arrowprops=dict(color=GREEN, **ar)); a.text(1.38, 0.45, 'p = m v + q A', color=GREEN, fontsize=12)
+    a.text(0, 0, 'uniform B', ha='center', va='center', color='gray')
+    a.set_xlim(-1.2, 2.4); a.set_ylim(-1.3, 1.4); a.set_aspect('equal'); a.axis('off'); a.set_title('Two momenta of one electron')
+    b = ax[1]
+    x = np.arange(3); b.bar(x - 0.18, [2, 2, 0], 0.34, color=BLUE, label='minimal coupling'); b.bar(x + 0.18, [2.0023, 5.5857, -3.8261], 0.34, color=RED, label='measured')
+    b.axhline(0, color='k', lw=0.8); b.set_xticks(x); b.set_xticklabels(['electron', 'proton', 'neutron'])
+    for xi, v in zip(x + 0.18, [2.0023, 5.5857, -3.8261]): b.text(xi, v + (0.15 if v > 0 else -0.5), f'{v:.4g}' if v < 5 else '5.586', ha='center', fontsize=10)
+    b.set_ylim(-4.8, 6.8); b.set_ylabel('magnetic g-factor (positive: along the spin × sign of charge)', fontsize=8.5); b.legend(fontsize=9, loc='lower left'); b.set_title('Elementary or composite?')
+    c = ax[2]
+    c.axhspan(0.8, 1.2, color=GREEN, alpha=0.3, label='Deaver and Fairbank, 1961: 1.0 ± 0.2')
+    c.plot([0], [2], 's', color=RED, ms=12); c.plot([1], [1], 'o', color=BLUE, ms=12)
+    c.text(0.08, 2.03, 'carriers of charge e'); c.text(1, 0.6, 'pairs of charge 2e', ha='center')
+    c.set_xlim(-0.4, 1.5); c.set_ylim(0, 2.6); c.set_xticks([]); c.set_ylabel('flux step in units of h/2e'); c.legend(fontsize=9, loc='upper right'); c.set_title('The charge inside p − qA')
+    plt.tight_layout()
+    save('L4460-1-minimal-coupling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
