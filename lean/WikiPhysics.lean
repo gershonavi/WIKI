@@ -1765,3 +1765,4 @@ import WikiPhysics.GeoidShape
 import WikiPhysics.CoprimeIntegersBasics
 import WikiPhysics.ProofTheoryBasics
 import WikiPhysics.SIDerivedUnit
+import WikiPhysics.ImpulseMechanics
