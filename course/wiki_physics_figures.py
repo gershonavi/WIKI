@@ -74181,6 +74181,27 @@ def _h4035():
     plt.tight_layout()
     save('H4035-1-fundamental-theorem')
 
+@fig('L9002-1-coster')
+def _l9002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1, 1.1, 1.3]})
+    Z = np.array([39, 40, 71, 72, 73]); E = np.array([1.924, 2.044, 7.655, 7.899, 8.146]); a = ax[0]
+    z = np.linspace(36, 80); a.plot(z, np.sqrt(1.8897e-3) * (z - 7.4), color='#888888', label='Moseley law, screening 7.4')
+    a.plot(Z, np.sqrt(E), 'o', color=BLUE, ms=7, label='measured'); a.plot(72, np.sqrt(7.899), 'o', color=RED, ms=10, label='hafnium')
+    a.set_xlabel('atomic number'); a.set_ylabel('square root of line energy (keV)'); a.set_title('L-alpha lines'); a.legend()
+    b = ax[1]; x = np.linspace(7.80, 7.94, 1500)
+    L = lambda x0, w, s: s / (1 + ((x - x0) / w)**2)
+    b.plot(x, L(7.8875, 0.0020, 1) + L(7.8455, 0.0020, 0.5), color='#888888', lw=2, label='zirconium K lines, second order')
+    b.plot(x, L(7.899, 0.0020, 0.5) + L(7.8446, 0.0020, 0.06), color=RED, lw=2, label='hafnium L-alpha lines')
+    b.set_ylim(0, 1.35); b.set_xlabel('apparent energy (keV)'); b.set_ylabel('intensity (illustrative)'); b.set_title('The coincidence'); b.legend(loc='upper left')
+    ev = [(1889, 'born in Amsterdam'), (1920, 'X-ray spectra with Siegbahn, Lund'), (1922, 'doctorate; to Bohr in Copenhagen'), (1923, 'hafnium, with Hevesy'), (1924, 'professor in Groningen'),
+          (1935, 'Coster-Kronig transition'), (1938, 'brings Lise Meitner out of Germany'), (1950, 'dies in Groningen')]
+    c = ax[2]; c.plot([0, 0], [-0.5, 7.5], color='#888888', lw=2)
+    for i, (y, t) in enumerate(ev):
+        c.plot(0, 7 - i, 'o', color=BLUE, ms=9); c.text(-0.06, 7 - i, str(y), ha='right', va='center', fontsize=11); c.text(0.06, 7 - i, t, va='center', fontsize=11)
+    c.set_xlim(-0.35, 1); c.axis('off'); c.set_title('Life')
+    plt.tight_layout()
+    save('L9002-1-coster')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

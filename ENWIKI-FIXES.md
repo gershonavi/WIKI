@@ -7977,3 +7977,7 @@ Status: proposed, not yet edited.
 ## 1908. Fundamental theorem of arithmetic
 - Lead of the discussion of generalizations: the statement that the theorem "does not hold for algebraic integers" is too broad; unique factorization holds in some rings of integers (for example Z[i] and Z[ω]) and fails in others (for example Z[√−5]). It should say "does not hold in general". Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1909. Dirk Coster
+- No errors found.
+- Status: proposed, not yet edited.
