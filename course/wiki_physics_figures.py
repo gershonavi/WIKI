@@ -73732,6 +73732,39 @@ def _h4027():
     plt.tight_layout()
     save('H4027-1-thermal-conductivity')
 
+@fig('H5026-1-bragg')
+def _h5026():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; th = np.radians(28); d = 1.5
+    for r in range(3):
+        a.plot([-3.6, 3.6], [-r * d, -r * d], color=GREY, lw=.8); a.scatter(np.arange(-3.5, 3.6, 1), np.full(8, -r * d), color=INK, s=26, zorder=4)
+    for r, c_ in ((0, BLUE), (1, RED)):
+        o = np.array([.5, -r * d]); u = np.array([np.cos(th), np.sin(th)]); L = (2.6 - o[1]) / np.sin(th) if r else 2.6 / np.sin(th); L = min(L, 5 + r * d / np.sin(th))
+        p = o + np.array([-u[0], u[1]]) * min(L, 4.4 / np.cos(th)); q_ = o + u * min(L, 3.4 / np.cos(th)); arrow(a, p, o, c=c_, lw=1.8); arrow(a, o, q_, c=c_, lw=1.8)
+    o = np.array([.5, 0]); b_ = np.array([.5, -d]); n1 = np.array([-np.cos(th), np.sin(th)]) * d * np.sin(th); n2 = np.array([np.cos(th), np.sin(th)]) * d * np.sin(th)
+    for n in (n1, n2): a.plot([b_[0], b_[0] + n[0]], [b_[1], b_[1] + n[1]], color=ORANGE, lw=5, zorder=3); a.plot([o[0], b_[0] + n[0]], [o[1], b_[1] + n[1]], color=ORANGE, lw=1.2, ls='--')
+    a.annotate('', (3.75, 0), (3.75, -d), arrowprops=dict(arrowstyle='<->', color=INK)); a.text(3.88, -d / 2, '$d$', fontsize=15, va='center'); a.text(-2.9, -2.35, 'extra path: $2d\\,\\sin\\theta$', color=ORANGE, fontsize=13, bbox=dict(fc='white', ec='none', pad=1)); a.text(-.95, .12, r'$\theta$', fontsize=14)
+    a.set_aspect('equal'); a.set_xlim(-4.2, 4.3); a.set_ylim(-3.4, 2.9); a.axis('off'); a.set_title('Two planes, two paths')
+    b = ax[1]; x = np.linspace(1e-4, 1.7, 3000)
+    for N, c_ in ((2, GREY), (5, ORANGE), (20, BLUE)): b.plot(x, (np.sin(N * np.pi * x) / (N * np.sin(np.pi * x))) ** 2, color=c_, lw=1.8, label=f'{N} planes')
+    b.set_xlabel('extra path / wavelength'); b.set_ylabel('intensity (relative)'); b.set_ylim(0, 1.4); b.legend(frameon=False, ncol=3, loc='upper center', fontsize=10.5); b.set_title('Many planes make sharp peaks')
+    q = ax[2]; W = 1.5405929
+    def sticks(al, rule, y, c_, name):
+        s = {}
+        for h_ in range(5):
+            for k in range(h_ + 1):
+                for l in range(k + 1):
+                    n = h_ * h_ + k * k + l * l
+                    if n and rule(h_, k, l) and W * n ** .5 / 2 / al < 1: s.setdefault(n, f'{h_}{k}{l}')
+        for n, t in s.items():
+            t = '511' if n == 27 else t
+            z = 2 * np.degrees(np.arcsin(W * n ** .5 / 2 / al))
+            if z < 100: q.plot([z, z], [y, y + .55], color=c_, lw=2); q.text(z, y + .59, t, ha='center', fontsize=8.5, rotation=90 if n in (11, 12) else 0)
+        q.text(103, y + .2, name, color=c_, fontsize=12)
+    sticks(2.8665, lambda h_, k, l: (h_ + k + l) % 2 == 0, 2, GREEN, 'iron\n(bcc)'); sticks(3.6149, lambda h_, k, l: h_ % 2 == k % 2 == l % 2, 1, ORANGE, 'copper\n(fcc)'); sticks(5.4311, lambda h_, k, l: h_ % 2 == k % 2 == l % 2 and (h_ % 2 == 1 or (h_ + k + l) % 4 == 0), 0, BLUE, 'silicon\n(diamond)')
+    q.set_xlim(20, 122); q.set_ylim(0, 2.95); q.set_yticks([]); q.spines['left'].set_visible(False); q.set_xticks(range(20, 101, 20)); q.set_xlabel('angle $2\\theta$ (degrees), wavelength 1.5406 Å'); q.set_title('Which peaks appear tells the lattice')
+    plt.tight_layout()
+    save('H5026-1-bragg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

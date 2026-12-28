@@ -7893,3 +7893,7 @@ Status: proposed, not yet edited.
 ## 1887. Thermal conductivity and resistivity
 - "Influencing factors", temperature: the paragraph on non-metals says that their thermal conductivity is approximately constant at high temperatures, while the section on phonons (correctly) gives a decrease proportional to 1/T above the Debye temperature (Eucken's law). The first statement should be limited to amorphous solids. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1888. Bragg's law
+- No errors found.
+- Status: proposed, not yet edited.
