@@ -70700,6 +70700,29 @@ def _h2072():
     plt.tight_layout()
     save('H2072-1-biuret-test')
 
+@fig('H1059-1-algebraic-closure')
+def _h1059():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    P = {1: (0, 0), 2: (-1, 1), 3: (1, 1), 4: (-2, 2), 6: (0, 2), 9: (2, 2), 12: (-1, 3), 18: (1, 3), 36: (0, 4)}
+    for m in P:
+        for n in P:
+            if n > m and n % m == 0 and n // m in (2, 3): a.plot(*zip(P[m], P[n]), color=GREY, lw=1.6, zorder=1)
+    for n, (x, y) in P.items(): a.text(x, y, '$F_{2^{%d}}$' % n if n > 1 else '$F_2$', ha='center', va='center', fontsize=14, zorder=3, bbox=dict(fc='#eaf2fe', ec=BLUE, boxstyle='round,pad=.35'))
+    a.text(0, 4.75, '...  union of all = the closure', ha='center', color=BLUE); a.set_xlim(-2.7, 2.7); a.set_ylim(-.5, 5); a.axis('off'); a.set_title('A field sits in another when degrees divide')
+    b = ax[1]; from itertools import product
+    for d, col, s in ((4, GREY, .6), (3, BLUE, 2.5), (2, RED, 9)):
+        Z = []
+        for co in product(range(-4 if d < 4 else -3, 5 if d < 4 else 4), repeat=d + 1):
+            if co[0] > 0: Z.append(np.roots(co))
+        Z = np.concatenate(Z); Z = Z[abs(Z.imag) > 1e-9]; b.scatter(Z.real, Z.imag, s=s, color=col, lw=0, label='degree %d' % d, rasterized=True)
+    b.set_xlim(-1.8, 1.8); b.set_ylim(0, 1.9); b.set_aspect('equal'); b.legend(frameon=True, fontsize=9, loc='upper right', markerscale=2); b.set_xlabel('Re'); b.set_ylabel('Im'); b.set_title('Algebraic numbers with small coefficients')
+    c_ = ax[2]; from sympy import mobius, divisors
+    n = np.arange(1, 12); new = [sum(int(mobius(k // d)) * 2 ** d for d in divisors(int(k))) for k in map(int, n)]; c_.bar(n, new, color=GREEN, width=.6); c_.set_yscale('log'); c_.set_xticks(n)
+    for x, y in zip(n, new): c_.text(x, y * 1.15, str(y), ha='center', fontsize=9)
+    c_.set_xlabel('degree $n$ over $F_2$'); c_.set_ylabel('elements of exact degree $n$'); c_.set_title('No last step: every degree adds new elements')
+    plt.tight_layout()
+    save('H1059-1-algebraic-closure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

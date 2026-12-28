@@ -7244,3 +7244,7 @@ Status: proposed, not yet edited.
 ## 1729. Biuret test
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1730. Algebraic closure
+- The example of Puiseux series should name the field of coefficients: the field of Puiseux series over K is algebraically closed when K itself is algebraically closed and of characteristic 0.
+- Status: proposed, not yet edited.
