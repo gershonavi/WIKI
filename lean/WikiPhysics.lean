@@ -1526,3 +1526,4 @@ import WikiPhysics.Photovoltaics
 import WikiPhysics.Melting
 import WikiPhysics.VectorFieldBasics
 import WikiPhysics.NeutronElectricDipole
+import WikiPhysics.Transmittance
