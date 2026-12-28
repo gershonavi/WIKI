@@ -1869,3 +1869,4 @@ import WikiPhysics.ProperAcceleration
 import WikiPhysics.BraggLawBasics
 import WikiPhysics.ConjugateMomentum
 import WikiPhysics.PowerSeriesBasics
+import WikiPhysics.QuadraticResidueMain
