@@ -66805,6 +66805,26 @@ def _l5446():
     plt.tight_layout()
     save('L5446-1-smoluchowski')
 
+@fig('L3467-1-engraving')
+def _l3467():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; rng = np.random.default_rng(3)
+    a.set_facecolor('#14202b'); n = 26000; x = rng.uniform(-1, 1, n); y = rng.uniform(-1, 1, n)
+    r2 = x ** 2 + y ** 2; z = np.sqrt(np.clip(0.64 - r2, 0, None)) / 0.8; L = np.where(r2 < 0.64, np.clip((-0.5 * x + 0.55 * y) / 0.8 + 0.67 * z, 0, 1) ** 1.4, 0.02)
+    k = rng.uniform(0, 1, n) < L; a.scatter(x[k], y[k], s=1.6, color='white', lw=0); a.set_aspect('equal'); a.set_xlim(-1, 1); a.set_ylim(-1, 1); a.set_xticks([]); a.set_yticks([]); a.set_title('A sphere drawn only with dots')
+    b = ax[1]
+    m = ['copper wheel', 'soda-lime glass', 'steel file', 'emery', 'tungsten carbide', 'diamond']; v = [3, 5.5, 6.5, 8.5, 9, 10]; c_ = ['0.6', BLUE, '0.6', GREEN, GREEN, RED]
+    b.barh(m, v, color=c_); b.axvline(5.5, color=BLUE, ls='--', lw=1)
+    for i, q in enumerate(v): b.text(q + 0.1, i, f'{q:g}', va='center', fontsize=9)
+    b.set_xlim(0, 11.5); b.set_xlabel('Mohs hardness (approximate)'); b.set_title('What can scratch glass')
+    c = ax[2]
+    ev = [('2nd c.', 'figures on Roman glass'), ('1530', 'diamond point in Venice'), ('1588', 'Lehmann in Prague: the wheel returns'), ('1622', 'Schwanhardt workshop, Nuremberg'), ('1645', 'engraving reaches the Netherlands'), ('1742', 'Greenwood: stippled wineglass'), ('1757', 'Jacob Sang active in Amsterdam'), ('1935', 'British revival, Whistler'), ('1962', 'Hutton at Coventry Cathedral'), ('1975', 'Guild of Glass Engravers')]
+    c.plot([0, 0], [-0.4, len(ev) - 0.6], color=BLUE, lw=3)
+    for i, (y, t) in enumerate(ev): k = len(ev) - 1 - i; c.plot(0, k, 'o', color=RED, ms=8); c.text(-0.08, k, y, ha='right', va='center', fontsize=10); c.text(0.08, k, t, va='center', fontsize=10)
+    c.set_xlim(-0.5, 1.7); c.axis('off'); c.set_title('Timeline')
+    plt.tight_layout()
+    save('L3467-1-engraving')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

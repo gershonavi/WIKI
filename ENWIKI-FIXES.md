@@ -6452,3 +6452,7 @@ Status: proposed, not yet edited.
 ## 1535. Marian Smoluchowski
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1536. Engraved glass
+- No errors found.
+- Status: proposed, not yet edited.
