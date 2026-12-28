@@ -7651,3 +7651,7 @@ Status: proposed, not yet edited.
 - The text says that in 1898 Rubens and Kurlbaum found black-body energy in the far infrared rising linearly with temperature. The 1898 work was Beckmann's dissertation under Rubens; the Rubens–Kurlbaum measurements that contradicted Wien's law date from 1900.
 - The text gives 1888 and the infobox gives 1889 for the doctorate; the Dictionary of Scientific Biography gives 4 March 1889.
 - Status: proposed, not yet edited.
+
+## 1830. Lev Shubnikov
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

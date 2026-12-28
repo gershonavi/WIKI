@@ -72570,6 +72570,28 @@ def _l7022():
     plt.tight_layout()
     save('L7022-1-rubens')
 
+@fig('L7023-1-shubnikov')
+def _l7023():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1901, 'born in Saint Petersburg'), (1926, 'Leiden, with de Haas'), (1930, 'resistance oscillations in bismuth'), (1931, 'cryogenic laboratory, Kharkov'), (1936, 'magnetism of nuclei in solid hydrogen'), (1937, 'type II superconductors'), (1937, 'arrested and executed'), (1957, 'cleared of all charges'), (1991, 'date of death made public')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if i in (2, 5) else ('k' if i == 6 else BLUE)
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.9); a.axis('off'); a.set_title('Life')
+    b = ax[1]; B = np.linspace(0.3, 6.5, 2000); F = 1 / 0.161
+    X = 20 / B * 0.6; amp = np.exp(-3.2 / B)
+    b.plot(B, 1 + 0.12 * B - 0.8 * amp * np.cos(2 * np.pi * F / B), color=BLUE, lw=2)
+    for v in (2, 3): b.axvline(F / v, color='gray', ls=':', lw=1.2); b.text(F / v + 0.05, 0.55, f'{v} levels\nfull', fontsize=9)
+    b.set_ylim(0.5, 2.6); b.set_xlabel('magnetic field (T)'); b.set_ylabel('resistance (relative, model)'); b.set_title('Shubnikov-de Haas oscillations')
+    d = ax[2]
+    d.plot([0, 1, 1, 3], [0, 1, 0, 0], color=BLUE, lw=2.8, label='type I (pure lead)')
+    h = np.linspace(0.45, 2.4, 200); m = 0.45 * ((2.4 - h) / 1.95) * (0.42 + 0.58 * np.exp(-(h - 0.45) / 0.12)); d.plot(np.r_[0, h, 3], np.r_[0, m, 0], color=RED, lw=2.8, label='type II (alloy)')
+    d.text(0.35, -0.09, r'$H_{c1}$', color=RED); d.text(0.95, -0.09, r'$H_c$', color=BLUE); d.text(2.33, -0.09, r'$H_{c2}$', color=RED); d.set_ylim(-0.13, 1.15); d.set_xlabel('applied field / critical field of pure metal'); d.set_ylabel('expelled field (relative)'); d.legend(); d.set_title('Two kinds of superconductor')
+    plt.tight_layout()
+    save('L7023-1-shubnikov')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
