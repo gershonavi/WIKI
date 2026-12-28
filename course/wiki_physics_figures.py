@@ -70470,6 +70470,26 @@ def _l4475():
     plt.tight_layout()
     save('L4475-1-shallow-water')
 
+@fig('H1056-1-piezoelectricity')
+def _h1056():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.6), gridspec_kw={'width_ratios': [1.3, 1.25, .75]}); a = ax[0]
+    for x0, th, lab in ((-2.2, 30, 'at rest: no dipole'), (2.2, 12, 'stretched: dipole')):
+        t = np.radians(th); E = [(0, 1.5), (1.5 * np.cos(t), -1.5 * np.sin(t)), (-1.5 * np.cos(t), -1.5 * np.sin(t))]
+        for e_ in E: a.plot([x0, x0 + e_[0]], [0, e_[1]], color=INK, lw=3); a.add_patch(Circle((x0 + e_[0], e_[1]), .3, fc=BLUE, ec=INK, zorder=4)); a.text(x0 + e_[0], e_[1], '$-$', ha='center', va='center', color='white', fontsize=17, zorder=5)
+        a.add_patch(Circle((x0, 0), .42, fc=RED, ec=INK, zorder=4)); a.text(x0 + .48, .28, '$+3$', color=RED, fontsize=14, zorder=5); cy = np.mean([e_[1] for e_ in E]); a.plot(x0, cy, 'x', color='#7CFC98', ms=12, mew=3, zorder=6); a.text(x0, -1.75, lab, ha='center')
+    arrow(a, (3.9, -.31), (4.6, -.31), c=ORANGE, lw=2.4, ms=18); arrow(a, (.5, -.31), (-.2 + .02, -.31), c=ORANGE, lw=2.4, ms=18); a.text(0, 2.2, 'green cross: centre of the negative charge', ha='center', color=GREEN, fontsize=10.5); a.set_xlim(-4.4, 4.8); a.set_ylim(-2.1, 2.5); a.set_aspect('equal'); a.axis('off'); a.set_title('Three arms at 120 degrees')
+    b = ax[1]
+    for x0, sx, sy, lab in ((-2.3, 1, 1, 'at rest'), (2.3, 1.3, .8, 'stretched: still balanced')):
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): col = RED if (i + j) % 2 == 0 else BLUE; b.add_patch(Circle((x0 + 1.05 * i * sx, 1.05 * j * sy), .3, fc=col, ec=INK)); b.text(x0 + 1.05 * i * sx, 1.05 * j * sy, '$+$' if col == RED else '$-$', ha='center', va='center', color='white', fontsize=15)
+        b.text(x0, -1.95, lab, ha='center')
+    b.set_xlim(-4.2, 4.4); b.set_ylim(-2.3, 2.3); b.set_aspect('equal'); b.axis('off'); b.set_title('Centre of symmetry (salt): no effect')
+    c_ = ax[2]; D = [('quartz', 2.3, GREY), ('AlN', 5, BLUE), ('ZnO', 12, BLUE), ('PVDF (polymer)', 25, GREEN), ('BaTiO$_3$', 190, ORANGE), ('PZT', 400, RED)]
+    c_.barh(range(6), [x[1] for x in D], color=[x[2] for x in D], height=.6); c_.set_xscale('log'); c_.set_xlim(1, 2500); c_.set_yticks(range(6)); c_.set_yticklabels([x[0] for x in D]); c_.set_xlabel('typical $|d|$ (pC/N = pm/V)'); c_.set_title('Strength of the effect')
+    for i, x in enumerate(D): c_.text(x[1] * 1.12, i, '%g' % x[1], va='center')
+    plt.tight_layout()
+    save('H1056-1-piezoelectricity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
