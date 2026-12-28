@@ -73335,6 +73335,29 @@ def _l6102():
     plt.tight_layout()
     save('L6102-1-narlikar')
 
+@fig('L6103-1-tetrode')
+def _l6103():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB, h, u, R = 1.380649e-23, 6.62607015e-34, 1.66053907e-27, 8.314462618
+    T = np.linspace(20, 500, 300); a = ax[0]
+    S = lambda m, T: R * (2.5 + np.log(kB * T / 1e5 * (2 * np.pi * m * u * kB * T / h**2)**1.5))
+    for m, n, c, v in ((39.948, 'argon', RED, 154.85), (20.180, 'neon', GREEN, 146.33), (4.0026, 'helium', BLUE, 126.15)):
+        a.plot(T, S(m, T), color=c, lw=2.4, label=n); a.plot(298.15, v, 'o', color=c, ms=9, mec='k')
+    a.set_xlabel('temperature (K)'); a.set_ylabel('entropy (J per mole per K)'); a.set_title('Formula of 1912 and tabulated values (dots)'); a.legend()
+    a = ax[1]; x = np.linspace(0, 4, 9); p = np.linspace(-3, 3, 13)
+    for q in x: a.axvline(q, color='#bbbbbb', lw=0.8)
+    for q in p: a.axhline(q, color='#bbbbbb', lw=0.8)
+    P = np.linspace(-3, 3, 200); a.imshow(np.repeat(np.exp(-P[:, None]**2 / 2), 2, axis=1), extent=[0, 4, -3, 3], aspect='auto', cmap='Blues', alpha=0.7, origin='lower')
+    rng = np.random.default_rng(4); xs = rng.integers(0, 8, 9) * 0.5 + 0.25; ps = np.clip(np.round(rng.normal(0, 1, 9) * 2) / 2 + 0.25, -2.75, 2.75); a.plot(xs, ps, 'o', color=RED, ms=8)
+    a.add_patch(plt.Rectangle((3, 2), 0.5, 0.5, fc='none', ec='k', lw=2.5)); a.text(3.02, 2.62, 'area h', fontsize=12)
+    a.set_xlabel('position'); a.set_ylabel('momentum'); a.set_title('Count cells, not points')
+    a = ax[2]; t = np.linspace(-4, 4, 50); a.plot(0 * t, t, color='k', lw=2.5); a.plot(0 * t + 3, t, color='k', lw=2.5)
+    a.annotate('', xy=(2.95, 2.95), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.5)); a.annotate('', xy=(2.95, -2.95), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5))
+    a.text(1.0, 2.0, 'retarded: 1/2', color=BLUE, fontsize=12, ha='center'); a.text(1.0, -2.2, 'advanced: 1/2', color=RED, fontsize=12, ha='center'); a.plot([0], [0], 'ko', ms=9)
+    a.text(-0.1, 3.6, 'charge a', ha='right'); a.text(3.1, 3.6, 'charge b'); a.set_xlim(-1.3, 4.3); a.set_xlabel('distance (m)'); a.set_ylabel('time (units of 1 m / c)'); a.set_title('Direct action along light rays (1922)')
+    plt.tight_layout()
+    save('L6103-1-tetrode')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
