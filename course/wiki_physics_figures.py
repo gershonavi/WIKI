@@ -73711,6 +73711,27 @@ def _h4026():
     plt.tight_layout()
     save('H4026-1-diophantine-approximation')
 
+@fig('H4027-1-thermal-conductivity')
+def _h4027():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.1, 1, 1]}); a = ax[0]
+    M = [('argon', .0176), ('air', .026), ('styrofoam', .033), ('water', .609), ('concrete', .92), ('steel', 45), ('silicon', 148), ('aluminium', 237), ('copper', 397), ('diamond', 1350)]
+    C = [ORANGE, ORANGE, GREY, BLUE, GREY, RED, GREEN, RED, RED, GREEN]
+    a.barh(range(len(M)), [m[1] for m in M], left=0, color=C, height=.65); a.set_xscale('log'); a.set_xlim(5e-3, 1e4)
+    a.set_yticks(range(len(M))); a.set_yticklabels([m[0] for m in M])
+    for i, m in enumerate(M): a.text(m[1] * 1.25, i, f'{m[1]:g}' if m[0] != 'diamond' else '895-1350', va='center', fontsize=10)
+    a.set_xlabel('W/(m K)'); a.set_title('Room temperature')
+    b = ax[1]; T = np.geomspace(4, 300, 400); s = T ** .5
+    k = 10 ** ((2.2154 - .88068 * s + .29505 * T - .04831 * T * s + .003207 * T * T) / (1 - .47461 * s + .13871 * T - .02043 * T * s + .001281 * T * T))
+    b.loglog(T, k, color=RED, lw=2.4); b.axhline(427, color=GREY, ls='--', lw=1.3); b.text(4.3, 450, 'Wiedemann-Franz at 293 K: 427', fontsize=10, color=GREY); b.plot([293], [396.9], 'o', color=INK); b.text(130, 320, '397', fontsize=11)
+    b.annotate('2440 at 22 K', (21.8, 2442), (40, 2600), arrowprops=dict(arrowstyle='-', color=INK), fontsize=11); b.set_ylim(250, 4000); b.set_xlabel('temperature (K)'); b.set_ylabel('W/(m K)'); b.set_title('Copper, RRR 100 (NIST fit)')
+    b.set_xticks([4, 10, 30, 100, 300]); b.set_xticklabels(['4', '10', '30', '100', '300'])
+    r = ax[2]; r.axhspan(17.51, 17.71, color=GREEN, alpha=.3); r.text(-.25, 18.05, r'NIST: $17.61\pm0.10$', color=GREEN, fontsize=12)
+    v = [4.66, 7.08, 17.70]; r.bar(range(3), v, color=[GREY, ORANGE, BLUE], width=.55)
+    for i, x in enumerate(v): r.text(i, x - 1.1, f'{x:.1f}', ha='center', color='w', fontsize=12)
+    r.set_xticks(range(3)); r.set_xticklabels([r'$\frac{1}{3}Cv\ell$', r'$c_V\eta$', r'$\frac{5}{2}c_V\eta$'], fontsize=14); r.set_ylim(0, 21); r.set_ylabel('mW/(m K)'); r.set_title('Argon at 300 K')
+    plt.tight_layout()
+    save('H4027-1-thermal-conductivity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
