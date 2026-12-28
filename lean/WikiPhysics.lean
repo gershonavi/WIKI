@@ -1757,3 +1757,4 @@ import WikiPhysics.Bremsstrahlung
 import WikiPhysics.SeismologyBasics
 import WikiPhysics.LucasNumbers
 import WikiPhysics.AlgebraicNumberTheoryBasics
+import WikiPhysics.LatticeGaugeTheory
