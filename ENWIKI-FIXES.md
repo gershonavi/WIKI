@@ -7804,3 +7804,7 @@ Status: proposed, not yet edited.
 ## 1866. Arithmetic progression
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1867. Elwin Bruno Christoffel
+- No errors found.
+- Status: proposed, not yet edited.

@@ -73293,6 +73293,28 @@ def _h5018():
     plt.tight_layout()
     save('H5018-1-arithmetic')
 
+@fig('L6101-1-christoffel')
+def _l6101():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(-2.5, 2.5, 200)
+    for r in (1, 2): a.add_patch(plt.Circle((0, 0), r, fill=False, color='#bbbbbb', lw=1))
+    a.plot(t, 0 * t + 1, color=BLUE, lw=2.5)
+    for s in np.arange(-2.5, 2.6, 0.5): a.plot([0, s], [0, 1], color='#cccccc', lw=0.8, zorder=0); a.plot(s, 1, 'o', color=BLUE, ms=6)
+    a.plot(0, 0, 'k+', ms=12); a.annotate('', xy=(2, 1), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8)); a.text(1.15, 0.38, 'r', color=RED, fontsize=14)
+    a.text(-2.4, 1.25, 'no force: a straight line,\nyet r speeds up: r\'\' = r (theta\')^2', fontsize=11); a.set_xlim(-2.7, 2.7); a.set_ylim(-1.1, 2.3); a.set_aspect('equal'); a.set_title('Free motion in polar coordinates')
+    a = ax[1]; x = np.linspace(0, 2, 200); X, Y = np.meshgrid(x, x)
+    a.contour(X, Y, 2 * X * Y, levels=np.arange(0.4, 6, 0.6), colors=BLUE, linewidths=1.6); a.contour(X, Y, X**2 - Y**2, levels=np.arange(-3.6, 3.7, 0.6), colors=RED, linewidths=1, linestyles='-')
+    a.fill_between([-0.15, 2], -0.15, 0, color='#777777'); a.fill_betweenx([-0.15, 2], -0.15, 0, color='#777777')
+    a.set_xlim(-0.15, 2); a.set_ylim(-0.15, 2); a.set_aspect('equal'); a.set_title('Corner of a conductor: w = sqrt(z)')
+    a.text(0.98, 1.72, 'equipotentials', color=BLUE, fontsize=11, bbox=dict(fc='white', ec='none', pad=1)); a.text(0.98, 1.55, 'field lines', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=1))
+    a = ax[2]; s6 = np.sqrt(6); xs = np.array([-1, (1 - s6) / 5, (1 + s6) / 5]); ws = np.array([2 / 9, (16 + s6) / 18, (16 - s6) / 18]); q = np.linspace(-1, 1, 200)
+    a.fill_between(q, np.exp(q), color=BLUE, alpha=0.15); a.plot(q, np.exp(q), color=BLUE, lw=2.5)
+    for k in range(3): a.plot([xs[k]] * 2, [0, np.exp(xs[k])], color=RED if k == 0 else GREEN, lw=2.5); a.plot(xs[k], np.exp(xs[k]), 'o', color=RED if k == 0 else GREEN, ms=9)
+    a.set_title('Quadrature with one fixed node'); a.set_xlabel('x'); a.set_ylabel('exp(x)'); a.set_ylim(0, 3)
+    a.text(-0.95, 2.35, 'red: node fixed at the end\ngreen: free nodes\nsum = %.4f   exact = %.4f' % ((ws * np.exp(xs)).sum(), np.e - 1 / np.e), fontsize=11)
+    plt.tight_layout()
+    save('L6101-1-christoffel')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
