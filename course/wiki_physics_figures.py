@@ -74881,6 +74881,26 @@ def _l9011():
     plt.tight_layout()
     save('L9011-1-spin-hall')
 
+@fig('L9012-1-correlation')
+def _l9012():
+    rng = np.random.default_rng(7); n = 128
+    def sim(T, sweeps):
+        s = np.where(rng.random((n, n)) < 0.5, 1, -1); I, J = np.indices((n, n)); m = [(I + J) % 2 == p for p in (0, 1)]
+        for _ in range(sweeps):
+            for p in (0, 1):
+                h = np.roll(s, 1, 0) + np.roll(s, -1, 0) + np.roll(s, 1, 1) + np.roll(s, -1, 1); new = np.where(rng.random((n, n)) < 1 / (1 + np.exp(-2 * h / T)), 1, -1); s = np.where(m[p], new, s)
+        return s
+    pic = np.concatenate([sim(3.2, 200), np.zeros((n, 6)), sim(2.269, 3000)], axis=1)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.5, 1, 1]}); a = ax[0]
+    a.imshow(pic, cmap='RdBu', interpolation='nearest', rasterized=True); a.axis('off'); a.set_title('Two-dimensional magnet: hot (left), critical (right)')
+    b = ax[1]; r = np.arange(1, 41)
+    for K, c in ((0.5, GREEN), (1.0, BLUE), (1.5, '#e07b00')): b.semilogy(r, np.tanh(K)**r, 'o-', ms=3, color=c, label=f'chain, K = {K}')
+    b.semilogy(r, 0.703 / r**0.25, color=RED, lw=2.5, label='critical, two dimensions'); b.set_ylim(1e-4, 1.3); b.set_xlabel('distance (sites)'); b.set_ylabel('correlation'); b.set_title('Decay with distance'); b.legend(fontsize=9, loc='lower left')
+    d = ax[2]; t = np.linspace(-4, 4, 400); d.plot(t, 1 + np.exp(-t**2), color=RED, lw=2.4, label='thermal light'); d.plot(t, 1 + 0 * t, color=GREEN, lw=2.4, label='laser'); d.plot(t, 1 - np.exp(-np.abs(t) * 1.3), color=BLUE, lw=2.4, label='one atom')
+    d.errorbar([0], [1.99], yerr=[0.01], fmt='o', color='black', ms=8, label='measured, 1.99 +- 0.01'); d.set_xlabel('delay (coherence times)'); d.set_ylabel('g2'); d.set_ylim(0, 2.5); d.set_title('Do photons come together?'); d.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('L9012-1-correlation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
