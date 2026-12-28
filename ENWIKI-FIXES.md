@@ -7203,3 +7203,7 @@ Status: proposed, not yet edited.
 ## 1719. Euclidean group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1720. Wiedemann–Franz law
+- No errors found.
+- Status: proposed, not yet edited.

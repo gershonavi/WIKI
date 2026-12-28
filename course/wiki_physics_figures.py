@@ -70515,6 +70515,35 @@ def _l4479():
     plt.tight_layout()
     save('L4479-1-euclidean-group')
 
+@fig('L4470-1-wiedemann-franz')
+def _l4470():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = [('Cu', 2.23), ('Ag', 2.31), ('Zn', 2.31), ('Au', 2.35), ('Cd', 2.42), ('Pb', 2.47), ('Ir', 2.49), ('Pt', 2.51), ('Sn', 2.52), ('Mo', 2.61), ('W', 3.04)]
+    a.plot(range(11), [v for _, v in d], 'o', color=BLUE, ms=9, label='measured at 0 °C')
+    a.axhline(2.443, color=GREEN, lw=2.2, label='quantum theory: 2.44'); a.axhline(1.114, color=RED, lw=1.8, ls='--', label='classical gas: 1.11')
+    a.set_xticks(range(11)); a.set_xticklabels([n for n, _ in d]); a.set_ylim(0, 4); a.set_ylabel('Lorenz number (10⁻⁸ V²/K²)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Nearly one number for all metals')
+    b = ax[1]
+    r = 7.0 / (8.617e-5 * 293)
+    ratio = [np.pi**2 / 3 / r, 2 * r / 3, np.pi**2 / 3 / 1.5]
+    b.bar([0, 1, 2], ratio, 0.55, color=[RED, BLUE, GREEN]); b.set_yscale('log'); b.axhline(1, color='k', lw=0.8)
+    for i, v in enumerate(ratio): b.text(i, v * (1.25 if v > 1 else 0.6), f'{v:.2g}' if v < 100 else f'{v:.0f}', ha='center')
+    b.set_xticks([0, 1, 2]); b.set_xticklabels(['heat\ncapacity', 'speed\nsquared', 'Lorenz\nnumber']); b.set_ylim(2e-3, 1e3); b.set_ylabel('quantum value / classical value (Cu, 293 K)'); b.set_title("Drude's two errors cancel")
+    c = ax[2]
+    t = np.logspace(-2, 0.7, 60)
+    def J(n, x): y = np.linspace(1e-6, x, 4000); return np.trapezoid(y**n / ((np.exp(y) - 1) * (1 - np.exp(-y))), y) if hasattr(np, 'trapezoid') else np.trapz(y**n / ((np.exp(y) - 1) * (1 - np.exp(-y))), y)
+    kq = 2**(1 / 3.)  # (k_F/q_D)^2 *... for one electron per atom
+    for imp, col, lab in [(1e-4, BLUE, 'very pure'), (3e-3, GREEN, 'pure'), (0.1, RED, 'dirty')]:
+        L = []
+        for x in t:
+            xi = min(1 / x, 60); j5 = J(5, xi); j7 = J(7, xi); base = 4 * x**5 * j5
+            we = imp + base; wt = imp + base * (1 + 3 / np.pi**2 * kq / 2**(1 / 3.) * 0.63 * xi**2 * (1 / x / xi)**2 - j7 / (2 * np.pi**2 * j5))
+            L.append(we / wt)
+        c.semilogx(t, L, color=col, lw=2.2, label=lab)
+    c.set_ylim(0, 1.1); c.set_xlabel('temperature / Debye temperature'); c.set_ylabel('L / L₀'); c.legend(fontsize=9, loc='lower right'); c.set_title('Bloch model: heat is stopped more easily')
+    plt.tight_layout()
+    save('L4470-1-wiedemann-franz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
