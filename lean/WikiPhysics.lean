@@ -1833,3 +1833,4 @@ import WikiPhysics.EulerMascheroniConstant
 import WikiPhysics.EarnshawTheorem
 import WikiPhysics.UniversalityClass
 import WikiPhysics.CompositeNumberMain
+import WikiPhysics.CyclicGroupMain
