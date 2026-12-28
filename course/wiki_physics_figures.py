@@ -71995,6 +71995,26 @@ def _h5005():
     plt.tight_layout()
     save('H5005-1-wavelength')
 
+@fig('H5006-1-heat-capacity')
+def _h5006():
+    from scipy.integrate import quad
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); R = 8.314462618
+    D = lambda T, th: 9 * R * (T / th) ** 3 * quad(lambda x: x ** 4 * np.exp(-x) / (1 - np.exp(-x)) ** 2, 0, min(th / T, 60), limit=200)[0]
+    a = ax[0]; T = np.linspace(2, 500, 110)
+    for n, th, col in (('lead', 105, GREEN), ('copper', 343, BLUE), ('diamond', 1860, RED)):
+        a.plot(T, [D(t, th) for t in T], color=col, lw=2.2, label=rf'{n}, $\Theta_D={th}$ K')
+    a.axhline(3 * R, color=INK, ls='--', lw=1.2); a.text(495, 3 * R + .35, 'classical $3R$', ha='right', fontsize=11); a.axvline(298.15, color=GREY, ls=':', lw=1); a.text(303, 17.5, 'room\ntemperature', fontsize=10, color=INK)
+    a.set_xlim(0, 500); a.set_ylim(0, 28.5); a.set_xlabel('temperature (K)'); a.set_ylabel('$C_V$ (J mol$^{-1}$ K$^{-1}$)'); a.legend(frameon=False, loc='lower right'); a.set_title('Solids: Debye model')
+    b = ax[1]; t = np.linspace(.03, 3, 400); x = 1 / t; two = x ** 2 * np.exp(-x) / (1 + np.exp(-x)) ** 2; ein = x ** 2 * np.exp(-x) / (1 - np.exp(-x)) ** 2
+    b.plot(t, two, color=BLUE, lw=2.2, label='two levels (Schottky)'); b.plot(t, ein, color=ORANGE, lw=2, label='oscillator (Einstein)'); b.scatter([.4168], [.4392], color=BLUE, zorder=4); b.annotate('0.417, 0.439', (.4168, .4392), (.75, .50), fontsize=11, color=BLUE, arrowprops=dict(arrowstyle='-', color=BLUE))
+    b.set_xlabel(r'$k_BT/\varepsilon$'); b.set_ylabel('$C/k_B$ per particle'); b.set_ylim(0, 1.18); b.set_xlim(0, 3); b.legend(frameon=False, loc='upper left', ncol=2, fontsize=10); b.set_title('Two levels against an endless ladder')
+    q = ax[2]; Q = np.array([0, 42, 376, 794, 3051, 3091]); th = np.array([-20, 0, 0, 100, 100, 120]); q.plot(Q / 1000, th, color=BLUE, lw=2.4, label='1 kg of water')
+    q.text(.50, 6, 'melting', color=BLUE, fontsize=10); q.text(1.5, 105, 'boiling', color=BLUE, fontsize=10); q.set_xlabel('heat added to the water (MJ)'); q.set_ylabel(r'water temperature ($^\circ$C)', color=BLUE); q.set_ylim(-30, 150)
+    q2 = q.twinx(); q2.spines['right'].set_visible(True); E = np.linspace(0, 3.09, 50); q2.plot(E, 1.0 - .24 * E, color=RED, lw=2.2, ls='--'); q2.set_ylim(0, 1.5); q2.set_yticks([]); q2.set_ylabel('temperature of a self-gravitating star', color=RED); q2.text(1.75, .68, 'energy added:\nthe star cools', color=RED, fontsize=11)
+    q.set_title('Infinite and negative heat capacity')
+    plt.tight_layout()
+    save('H5006-1-heat-capacity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
