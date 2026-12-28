@@ -16,6 +16,7 @@ Results:
 * `colour_swap`: the colour wave function changes sign under exchange (checked on the permutation sign);
 * `two_colours`: three quarks with only two colours always include two of the same colour.
 The averaged masses of Σ(1385) and Ξ(1530), and the masses of the decay products, are inserted at their central values.
+* `decuplet_linear`: with I = 1 + Y/2 the quadratic Gell-Mann–Okubo term is 2 + 3Y/2; `octet`; `width`; `strange_mass`; `decay_momentum` checks the energies.
 -/
 
 namespace WikiPhysics.OmegaBaryon
@@ -97,6 +98,14 @@ theorem momentum : (211 : ℝ) ^ 2 < (1672.45 ^ 2 - 1609.36 ^ 2) * (1672.45 ^ 2 
 
 /-- the two values for the mass of Ω_b differ by more than six combined errors -/
 theorem omega_b : (6 : ℝ) ^ 2 * (16.4 ^ 2 + 6.8 ^ 2) < (6165 - 6054.4) ^ 2 := by norm_num
+
+theorem decuplet_linear (Y : ℝ) : (1 + Y / 2) * ((1 + Y / 2) + 1) - Y ^ 2 / 4 = 2 + 3 / 2 * Y := by ring
+theorem octet : |((939 + 1318) / 2 : ℝ) / ((3 * 1116 + 1193) / 4) - 1| < 0.006 := by rw [abs_lt]; constructor <;> norm_num
+theorem width : |(6.582e-22 / 8.21e-11 : ℝ) - 8.0e-12| < 0.1e-12 := by rw [abs_lt]; constructor <;> norm_num
+theorem strange_mass : |(938.272 / 3 / 0.613 : ℝ) - 510| < 1 := by rw [abs_lt]; constructor <;> norm_num
+theorem decay_momentum : (1135.4 : ℝ) ^ 2 < 1115.683 ^ 2 + 211 ^ 2 ∧ (1115.683 ^ 2 + 211 ^ 2 : ℝ) < 1135.6 ^ 2 ∧
+    (536.8 : ℝ) ^ 2 < 493.677 ^ 2 + 211 ^ 2 ∧ (493.677 ^ 2 + 211 ^ 2 : ℝ) < 537 ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
 
 end
 
