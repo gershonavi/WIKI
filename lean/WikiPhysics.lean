@@ -1606,3 +1606,4 @@ import WikiPhysics.RadioactiveContamination
 import WikiPhysics.ThinFilm
 import WikiPhysics.CloningVector
 import WikiPhysics.FroudeNumber
+import WikiPhysics.MetricTensorGR
