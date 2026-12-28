@@ -66,7 +66,11 @@ theorem hydrogen_difference : |lifetime2p - measured2p| < 0.008 := by
   rw [abs_lt]; constructor <;> linarith [h.1, h.2]
 
 theorem ladder : 0.251 < 2 * Real.pi * 0.02 ^ 2 / 0.01 ∧ 2 * Real.pi * 0.02 ^ 2 / 0.01 < 0.252 := by
-  constructor <;> linarith [Real.pi_gt_d4, Real.pi_lt_d4]
+  have h1 := Real.pi_gt_d4
+  have h2 := Real.pi_lt_d4
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num at h1 h2 ⊢; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num at h1 h2 ⊢; linarith
 
 theorem purcell (Q lam vol c : ℝ) (hl : lam ≠ 0) (hv : vol ≠ 0) (hc : c ≠ 0) :
     3 * (2 * Q / (Real.pi * (2 * Real.pi * c / lam))) * (Real.pi ^ 2 * c ^ 3 / (vol * (2 * Real.pi * c / lam) ^ 2)) =
