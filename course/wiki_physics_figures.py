@@ -68721,6 +68721,21 @@ def _h3047():
     plt.tight_layout()
     save('H3047-1-tio2')
 
+@fig('H1044-1-fock-state')
+def _h1044():
+    from math import factorial
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; n = np.arange(0, 14); po = np.array([np.exp(-4) * 4. ** k / factorial(k) for k in n]); th = (4 / 5.) ** n / 5
+    a.bar(n, (n == 4) * 1., color=RED, width=.75, label='Fock state, n = 4'); a.bar(n - .19, po, color=BLUE, width=.36, label='laser (coherent state)'); a.bar(n + .19, th, color=ORANGE, width=.36, label='heat (thermal light)')
+    a.set_xlabel('number of photons'); a.set_ylabel('probability'); a.legend(); a.set_title('Three kinds of light, mean of 4 photons')
+    b = ax[1]; r = np.linspace(-3.2, 3.2, 500); u = 2 * r ** 2; L = {0: 1 + 0 * u, 1: 1 - u, 2: 1 - 2 * u + u ** 2 / 2}
+    for k, col in ((0, GREY), (1, RED), (2, BLUE)): b.plot(r, (-1) ** k / np.pi * np.exp(-r ** 2) * L[k], color=col, lw=2.4, label=f'n = {k}')
+    b.axhline(0, color=INK, lw=.8); b.fill_between(r, np.minimum(0, -np.exp(-r ** 2) * L[1] / np.pi), color=RED, alpha=.2); b.legend(); b.set_xlabel('field amplitude (units of the oscillator length)'); b.set_ylabel('Wigner function'); b.set_title('Negative values: no classical counterpart')
+    c_ = ax[2]; t = np.linspace(0, 60, 600)
+    for k, col in ((0, GREY), (1, RED), (2, BLUE), (3, GREEN)): c_.plot(t, np.cos(np.pi * .047 * np.sqrt(k + 1) * t) ** 2 + 1.25 * k, color=col, lw=2); c_.text(61, .5 + 1.25 * k, f'n = {k}\n{47 * np.sqrt(k + 1):.1f} kHz', color=col, va='center', fontsize=10)
+    c_.set_xlim(0, 76); c_.set_yticks([]); c_.set_xticks(range(0, 61, 10)); c_.set_xlabel('time in the cavity (microseconds)'); c_.set_ylabel('probability that the atom is excited'); c_.set_title('The atom counts photons without destroying the count')
+    c_.set_title('An atom feels the square root of n + 1'); plt.tight_layout()
+    save('H1044-1-fock-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
