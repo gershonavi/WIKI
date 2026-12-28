@@ -73574,6 +73574,21 @@ def _h5022():
     plt.tight_layout()
     save('H5022-1-euler-product')
 
+@fig('L6106-1-power-density')
+def _l6106():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.25, 1, 1]})
+    d = [('Sun, average', 0.27), ('Sun, centre', 277), ('person at rest', 1140), ('plutonium-239', 38360), ('fusion plasma (ITER)', 6e5), ('lithium-ion cell', 2e6), ('car engine', 5e7), ('fission reactor core', 1e8)]
+    a = ax[0]; y = np.arange(len(d))[::-1]; a.barh(y, [v for _, v in d], color=[RED if 'Sun' in n else GREEN if 'person' in n else BLUE for n, _ in d], left=0.05); a.set_xscale('log'); a.set_yticks(y); a.set_yticklabels([n for n, _ in d]); a.set_xlim(0.05, 3e9)
+    for yy, (n, v) in zip(y, d): a.text(v * 1.5, yy, ('%.2g' % v) if v < 1 else '{:,.0f}'.format(v), va='center', fontsize=10)
+    a.set_xlabel('power density (W per cubic metre)'); a.set_title('From the Sun to a reactor')
+    a = ax[1]; I = np.linspace(0, 120, 200); P = 3.6 * I - 0.03 * I**2; a.plot(I, P, color=BLUE, lw=2.5, label='delivered'); a.plot(I, 0.03 * I**2, color=RED, lw=2.5, ls='--', label='heat inside the cell'); a.plot(60, 108, 'ko', ms=8); a.text(52, 116, 'maximum 108 W', fontsize=11, ha='center'); a.plot(10, 33, 'o', color=GREEN, ms=8); a.text(13, 27, 'continuous use', color=GREEN, fontsize=11)
+    a.set_ylim(0, 220); a.set_xlabel('current (A)'); a.set_ylabel('power (W)'); a.set_title('One lithium-ion cell'); a.legend(fontsize=11, loc='upper left')
+    a = ax[2]; R = np.logspace(-1, 10, 200); s = 5.670374e-8
+    for q, c, n in ((0.271, RED, '0.27 W/m3 (Sun)'), (1140, GREEN, '1,140 W/m3 (person)')): a.loglog(R, (q * R / 3 / s)**0.25, color=c, lw=2.5, label=n)
+    a.plot(6.957e8, 5772, 'o', color=RED, ms=10, mec='k'); a.text(4e8, 9500, 'the Sun: 5,772 K', color=RED, fontsize=11, ha='right'); a.set_xlabel('radius (m)'); a.set_ylabel('surface temperature in empty space (K)'); a.set_title('Size makes it hot'); a.legend(fontsize=11, loc='lower right'); a.set_ylim(1, 1e5)
+    plt.tight_layout()
+    save('L6106-1-power-density')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

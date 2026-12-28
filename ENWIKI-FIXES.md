@@ -7860,3 +7860,7 @@ Status: proposed, not yet edited.
 ## 1879. Euler product
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1880. Power density
+- The table gives lithium-ion batteries a power density of about 700 W/m³ next to a specific power of 250–350 W/kg. With a cell density of about 2,000–2,700 kg/m³ that specific power corresponds to roughly 700,000 W/m³, so the volumetric figure is too small by a factor of about 1,000 (700 W per litre, not per cubic metre).
+- Status: proposed, not yet edited.
