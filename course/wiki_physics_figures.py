@@ -66497,6 +66497,43 @@ def _h2039():
     plt.tight_layout()
     save('H2039-1-gallium-nitride')
 
+@fig('L2330-1-strange-attractor')
+def _l2330():
+    fig_, ax = plt.subplots(1, 4, figsize=(18, 4.6))
+    for n in range(5):
+        ys = [0.0]
+        for _ in range(n): ys = [y / 3 for y in ys] + [y / 3 + 2 / 3 for y in ys]
+        for y in ys: ax[0].add_patch(plt.Rectangle((n * 1.25, y), 1, 3.0 ** -n, color=BLUE, lw=0))
+        ax[0].text(n * 1.25 + 0.5, -0.09, f'n = {n}', ha='center', fontsize=10)
+        ax[0].text(n * 1.25 + 0.5, 1.04, f'{(2 / 3) ** n:.2f}', ha='center', fontsize=10, color=RED)
+    ax[0].set_xlim(-0.15, 6.15); ax[0].set_ylim(-0.18, 1.2); ax[0].axis('off'); ax[0].set_title('Baker map: strips and their total area')
+    x, y = 0.1, 0.1; P = np.empty((60000, 2))
+    for i in range(60100):
+        x, y = 1 - 1.4 * x * x + y, 0.3 * x
+        if i >= 100: P[i - 100] = x, y
+    ax[1].plot(P[:, 0], P[:, 1], ',', color=BLUE, rasterized=True); ax[1].plot(0.63135, 0.18941, 'o', color=RED, ms=5)
+    ax[1].set_ylim(-0.42, 0.85); ax[1].set_xlim(-1.5, 1.5); ax[1].set_xlabel('x'); ax[1].set_ylabel('y'); ax[1].set_title('Henon map, with a zoom')
+    ins = ax[1].inset_axes([0.42, 0.66, 0.55, 0.32]); w = (np.abs(P[:, 0] - 0.63) < 0.06) & (np.abs(P[:, 1] - 0.19) < 0.02)
+    ins.plot(P[w, 0], P[w, 1], '.', ms=1.2, color=BLUE, rasterized=True); ins.set_xticks([]); ins.set_yticks([]); ins.set_xlim(0.57, 0.69); ins.set_ylim(0.17, 0.21)
+    ax[1].plot([0.57, 0.69, 0.69, 0.57, 0.57], [0.17, 0.17, 0.21, 0.21, 0.17], 'k', lw=0.8)
+    def f(u): return np.array([10 * (u[1] - u[0]), u[0] * (28 - u[2]) - u[1], u[0] * u[1] - 8 / 3 * u[2]])
+    def run(u, n, h=0.005):
+        o = np.empty((n, 3))
+        for i in range(n):
+            k1 = f(u); k2 = f(u + h / 2 * k1); k3 = f(u + h / 2 * k2); k4 = f(u + h * k3)
+            u = u + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); o[i] = u
+        return o
+    s = run(np.array([1., 1., 1.]), 4000)[-1]
+    A = run(s, 9000); B = run(s + np.array([1e-8, 0, 0]), 9000)
+    ax[2].plot(A[:, 0], A[:, 2], color=BLUE, lw=0.5); ax[2].plot([8.485, -8.485], [27, 27], 'o', color=RED, ms=5)
+    ax[2].set_xlabel('x'); ax[2].set_ylabel('z'); ax[2].set_title('Lorenz attractor')
+    t = np.arange(9000) * 0.005; D = np.linalg.norm(A - B, axis=1)
+    ax[3].semilogy(t, D, color=BLUE, lw=1, label='distance of two trajectories')
+    tt = np.linspace(0, 24, 10); ax[3].semilogy(tt, 1e-8 * np.exp(0.906 * tt), color=RED, ls='--', lw=2, label='exp(0.906 t)')
+    ax[3].set_xlabel('time'); ax[3].set_ylabel('distance'); ax[3].set_title('Sensitive dependence'); ax[3].legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('L2330-1-strange-attractor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
