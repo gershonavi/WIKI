@@ -73457,6 +73457,28 @@ def _l6104():
     plt.tight_layout()
     save('L6104-1-accelerator-physics')
 
+@fig('H5020-1-local-field')
+def _h5020():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; hl = [2, 7, 57]
+    a.scatter([62], [3], s=60, color=INK, zorder=4)
+    for i in range(5):
+        x1 = i * 25 + 12; c1 = RED if i == 2 else GREY; a.plot([62, x1], [3, 2], color=c1, lw=2.4 if i == 2 else 1); a.scatter([x1], [2], s=44, color=c1, zorder=4); a.text(x1 + 1.5, 2.06, str(i), color=c1, fontsize=12)
+        for j in range(5):
+            x2 = i * 25 + j * 5 + 2; r = i == 2 and j == 1; c2 = RED if r else GREY; a.plot([x1, x2], [2, 1], color=c2, lw=2.4 if r else .8); a.scatter([x2], [1], s=22, color=c2, zorder=4)
+            for k in range(5):
+                x3 = i * 25 + j * 5 + k; r3 = r and k == 2; a.plot([x2, x3], [1, 0], color=RED if r3 else GREY, lw=2.4 if r3 else .4)
+    a.text(51, 1.08, '7', color=RED, fontsize=13, ha='center', bbox=dict(fc='white', ec='none', pad=.5)); a.text(57, -.2, '57', color=RED, fontsize=12, ha='center')
+    for y, t in ((3, 'all 5-adic integers'), (2, 'mod 5'), (1, 'mod 25'), (0, 'mod 125')): a.text(128, y, t, va='center', fontsize=11)
+    a.set_xlim(-3, 172); a.set_ylim(-.35, 3.25); a.axis('off'); a.set_title('A square root of $-1$ in $\\mathbb{Z}_5$: $2,\\,7,\\,57,\\ldots$')
+    b = ax[1]; k = np.arange(0, 5); m = .8 * 5.0 ** -k; b.bar(k, m, color=BLUE, width=.6)
+    for i, v in zip(k, m): b.text(i, v + .015, f'{v:.4g}', ha='center', fontsize=11)
+    b.set_xticks(k); b.set_xticklabels(['$1$', '$1/5$', '$1/25$', '$1/125$', '$1/625$']); b.set_xlabel('absolute value $|x|_5$'); b.set_ylabel('share of $\\mathbb{Z}_5$'); b.set_title('Shells of $\\mathbb{Z}_5$: units fill four fifths'); b.set_ylim(0, .92)
+    q = ax[2]; n = np.arange(0, 9); real = np.cumsum(5.0 ** n)
+    q.semilogy(n, np.abs(real + .25), 'o-', color=GREY, label='ordinary distance'); q.semilogy(n, 5.0 ** -(n + 1.0), 'o-', color=RED, label='5-adic distance')
+    q.set_xlabel('number of terms after the first'); q.set_ylabel('distance from $-1/4$'); q.legend(frameon=False, loc='center', bbox_to_anchor=(.68, .47)); q.set_title('$1+5+25+125+\\ldots$ converges to $-1/4$ in $\\mathbb{Q}_5$')
+    plt.tight_layout()
+    save('H5020-1-local-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7835,3 +7835,7 @@ Status: proposed, not yet edited.
 - The text says that sextupoles correct "dispersion relation" effects. Sextupoles are used mainly to correct chromaticity, the dependence of quadrupole focusing on energy; dispersion is a separate quantity.
 - The text defines the measured bunch charge as "the number of particles per bunch"; the charge is that number times the charge of one particle.
 - Status: proposed, not yet edited.
+
+## 1874. Local field
+- No errors found.
+- Status: proposed, not yet edited.
