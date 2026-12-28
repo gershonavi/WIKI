@@ -1701,3 +1701,4 @@ import WikiPhysics.BohrMagneton
 import WikiPhysics.AngstromUnit
 import WikiPhysics.SU2Group
 import WikiPhysics.PoyntingVector
+import WikiPhysics.HydrogenLikeAtom
