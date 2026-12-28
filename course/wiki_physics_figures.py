@@ -66983,6 +66983,27 @@ def _l2332():
     plt.tight_layout()
     save('L2332-1-technetium-99m')
 
+@fig('H2042-1-space-charge')
+def _h2042():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(0, 1, 200)
+    a.plot(x, x, color='0.5', ls='--', lw=1.8, label='no charge'); a.plot(x, x ** (4 / 3), color=RED, lw=2.4, label='largest possible current')
+    a.fill_between(x, x ** (4 / 3), x, color=RED, alpha=.12); a.text(.03, .9, 'cathode', fontsize=10); a.text(.97, .06, 'anode', fontsize=10, ha='right')
+    a.plot([0, .13], [0, 0], color='k', lw=3); a.text(.15, -.045, 'zero slope: no field at the cathode', fontsize=9.5)
+    a.set_xlim(0, 1); a.set_ylim(-.07, 1); a.set_xlabel('position between the plates'); a.set_ylabel('potential / anode voltage'); a.legend(fontsize=10, loc='center left'); a.set_title('A cloud of electrons bends the potential')
+    b = ax[1]; V = np.linspace(0, 300, 300); J = 2.334e-6 * V ** 1.5 / 4e-6 / 10
+    for S, s, col in [(60, 'cooler cathode', BLUE), (150, 'hotter cathode', RED)]: b.plot(V, np.minimum(J, S), color=col, lw=2.4, label=s)
+    b.plot(V, J, color='0.6', ls='--', lw=1.3); b.text(205, 178, 'space-charge limit\n(V to the power 3/2)', fontsize=9.5, ha='right'); b.plot(100, 58.3, 'o', color='k'); b.text(108, 40, '100 V: 58 mA/cm$^2$', fontsize=10)
+    b.set_ylim(0, 215); b.set_xlim(0, 300); b.set_xlabel('voltage (V), gap 2 mm'); b.set_ylabel('current density (mA/cm$^2$)'); b.legend(fontsize=10, loc='upper left'); b.set_title('Two limits on the current')
+    c = ax[2]; z = np.linspace(0, 1, 400); d = .2; s = 9.8
+    def fld(sg):
+        q = np.where(z < d, sg * s * (z / d), sg * s); q = q - q.mean(); return 20 + q
+    c.plot(z, 20 + 0 * z, color='0.5', ls='--', lw=1.6, label='no trapped charge'); c.plot(z, fld(1), color=GREEN, lw=2.3, label='same sign as the electrode'); c.plot(z, fld(-1), color=RED, lw=2.3, label='opposite sign')
+    c.axvspan(0, d, color='0.9', zorder=0); c.text(.02, 9.2, 'charged\nlayer', fontsize=9.5)
+    c.set_xlim(0, 1); c.set_ylim(8, 36); c.set_xlabel('depth in the insulation (mm)'); c.set_ylabel('field strength (kV/mm)'); c.legend(fontsize=10); c.set_title('Trapped charge in a high-voltage cable')
+    plt.tight_layout()
+    save('H2042-1-space-charge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
