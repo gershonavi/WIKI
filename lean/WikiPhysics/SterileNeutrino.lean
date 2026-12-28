@@ -11,6 +11,9 @@ Theory: three active species lie inside both bars; a fourth active one is exclud
 thermalised sterile one (4.044) by the second. The second exclusion does not apply to a sterile state that never
 reached equilibrium.
 Also: LSND phases, the appearance–disappearance relation, the seesaw eigenvalues, the decay photon.
+* `invisible_width`: 2495.2 − 1744.4 − 3·83.98 over 167.2 (rounded LEP widths, from memory); `oscillation_length`; `seesaw_exact`, `seesaw_small`;
+* `tremaine_gunn`: the phase-space bound for the rounded halo numbers; `one_species`: 7/8·(4/11)^{4/3}, cubed.
+* `earth_resonance`: 1 eV² over 2·10⁻¹³ eV (rounded matter potential).
 -/
 
 namespace WikiPhysics.SterileNeutrino
@@ -71,6 +74,25 @@ theorem light_mass (M m y : ℝ) (hM : 0 < M) (hy : 0 < y) (h : y ^ 2 + M * y - 
   rw [le_div_iff₀ hM]; nlinarith [sq_nonneg y]
 theorem seesaw_number : (100 : ℝ) ^ 2 / 2e14 * 1e9 = 0.05 := by norm_num
 theorem photon_line (m E1 E2 : ℝ) (h : E1 + E2 = m) (e : E1 = E2) : E1 = m / 2 := by linarith
+
+theorem invisible_width : |((2495.2 - 1744.4 - 3 * 83.98) / 167.2 : ℝ) - 2.984| < 0.001 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem oscillation_length : (2.479 : ℝ) < 3.1415 / 1.267 ∧ 3.1416 / 1.267 < (2.480 : ℝ) := by constructor <;> norm_num
+theorem seesaw_exact (M m : ℝ) :
+    ((M + √(M ^ 2 + 4 * m ^ 2)) / 2) ^ 2 - M * ((M + √(M ^ 2 + 4 * m ^ 2)) / 2) - m ^ 2 = 0 := by
+  have h := Real.sq_sqrt (show (0 : ℝ) ≤ M ^ 2 + 4 * m ^ 2 by positivity)
+  linear_combination (1 / 4) * h
+theorem seesaw_small : (10.198 : ℝ) ^ 2 < 104 ∧ (104 : ℝ) < 10.199 ^ 2 ∧ ((10 - 10.198) / 2 : ℝ) = -0.099 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+/-- m⁴ for ρ = 6.77e-21 kg/m³ and v = 30 km/s lies between (170 eV)⁴ and (173 eV)⁴ -/
+theorem tremaine_gunn :
+    (170 * 1.78266e-36 : ℝ) ^ 4 < 3 * 3.14159 ^ 2 * (1.05457e-34) ^ 3 * 6.77e-21 / (3e4) ^ 3 ∧
+      3 * 3.14159 ^ 2 * (1.05457e-34) ^ 3 * 6.77e-21 / (3e4) ^ 3 < (173 * 1.78266e-36 : ℝ) ^ 4 := by
+  constructor <;> norm_num
+theorem one_species : (0.227 : ℝ) ^ 3 < (7 / 8) ^ 3 * (4 / 11) ^ 4 ∧ (7 / 8 : ℝ) ^ 3 * (4 / 11) ^ 4 < 0.2272 ^ 3 := by
+  constructor <;> norm_num
+
+theorem earth_resonance : (1 / (2 * 1e-13) : ℝ) = 5e12 := by norm_num
 
 end
 
