@@ -70904,6 +70904,26 @@ def _h1068():
     plt.tight_layout()
     save('H1068-1-euler-totient')
 
+@fig('H1061-1-unitary-operator')
+def _h1061():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.1, 1.25, .9]}); a = ax[0]; n = np.arange(0, 301); a.semilogy(n, 1.01 ** n, color=RED, lw=2.3, label=r'$\psi\to(1-ix)\psi$'); a.semilogy(n, np.ones(301), color=GREEN, lw=2.3, label=r'$\psi\to\frac{1-ix/2}{1+ix/2}\,\psi$'); a.set_ylim(.5, 40); a.set_xlabel('time steps ($x=0.1$)'); a.set_ylabel('total probability'); a.legend(frameon=False, fontsize=13); a.set_title('Why numerical steps should be unitary')
+    b = ax[1]; cols = [BLUE, GREEN, ORANGE, RED, '#7a5af8']
+    for y0, k0, lab, two in ((3, 0, 'one-sided: the first place stays empty', 0), (0, -2, 'two-sided: nothing is lost or missing', 1)):
+        for dy in (1, 0):
+            for i in range(7):
+                b.add_patch(Rectangle((i, y0 + dy * 1.15), .9, .7, fc='#f3f5f8', ec=GREY)); j = i - (1 - dy); v = (j if not two else j - 1)
+                if 0 <= v < 5 and not (not two and j < 0): b.add_patch(Circle((i + .45, y0 + dy * 1.15 + .35), .24, fc=cols[v]))
+                elif not two and dy == 0 and i == 0: b.text(i + .45, y0 + .35, '0', ha='center', va='center', color=RED, fontsize=13)
+        for i in range(6): arrow(b, (i + .45, y0 + 1.12), (i + 1.4, y0 + .74), c=INK, lw=.9, ms=9)
+        b.text(3.4, y0 - .42, lab, ha='center'); b.text(7.05, y0 + .8, '...', fontsize=16)
+        if two: b.text(-.55, y0 + .8, '...', fontsize=16)
+    b.set_xlim(-.8, 7.7); b.set_ylim(-.8, 5.2); b.axis('off'); b.set_title('Shifting an infinite sequence')
+    c_ = ax[2]; t = np.linspace(0, 2 * np.pi, 200); c_.plot(np.cos(t), np.sin(t), color=GREY, lw=1.4); th = np.array([.35, 1.2, 2.5, 3.6, 5.1]); c_.plot(np.cos(th), np.sin(th), 'o', color=BLUE, ms=11)
+    for q in th: c_.plot([0, np.cos(q)], [0, np.sin(q)], color=BLUE, lw=.8, ls=':')
+    c_.text(1.0, .5, r'$e^{i\theta_1}$', color=BLUE, fontsize=13); c_.axhline(0, color=INK, lw=.7); c_.axvline(0, color=INK, lw=.7); c_.set_xlim(-1.4, 1.5); c_.set_ylim(-1.4, 1.4); c_.set_aspect('equal'); c_.set_xlabel('Re'); c_.set_ylabel('Im'); c_.set_title('Eigenvalues: unit circle')
+    plt.tight_layout()
+    save('H1061-1-unitary-operator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

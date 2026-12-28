@@ -7296,3 +7296,7 @@ Status: proposed, not yet edited.
 ## 1742. Euler's totient function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1743. Unitary operator
+- In the argument that a norm-preserving operator with dense range is unitary, the text says that dense range "ensures it has a bounded inverse". Dense range alone is not enough: the step that is missing is that an isometry has closed range, so a dense range is the whole space.
+- Status: proposed, not yet edited.
