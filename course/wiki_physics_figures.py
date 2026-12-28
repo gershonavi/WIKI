@@ -73230,6 +73230,28 @@ def _h4021():
     plt.tight_layout()
     save('H4021-1-action')
 
+@fig('H5017-1-gaas')
+def _h5017():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    k = np.linspace(-1, 1, 400)
+    cb = 1.424 + 14 * k ** 2; L = 1.424 + .29 + 7 * (k + .86) ** 2; X = 1.424 + .48 + 9 * (k - .86) ** 2
+    a.plot(k[np.abs(k) < .33], cb[np.abs(k) < .33], color=BLUE, lw=2.4); a.plot(k[k < -.6], L[k < -.6], color=BLUE, lw=2.4); a.plot(k[k > .6], X[k > .6], color=BLUE, lw=2.4)
+    a.plot(k, -2.2 * k ** 2, color=RED, lw=2.4); a.plot(k[np.abs(k) < .42], -10 * k[np.abs(k) < .42] ** 2, color=RED, lw=1.4, ls='--')
+    a.annotate('', (0, .02), (0, 1.40), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2.4)); a.text(.05, .62, 'photon\n1.424 eV', color=GREEN, fontsize=12)
+    a.text(0, 2.45, r'$\Gamma$ valley', color=BLUE, fontsize=12, ha='center', bbox=dict(fc='white', ec='none', pad=1)); a.text(-.98, 2.55, 'L: +0.29 eV', color=BLUE, fontsize=11); a.text(.58, 2.75, 'X: +0.48 eV', color=BLUE, fontsize=11)
+    a.text(.58, -.62, 'heavy holes', color=RED, fontsize=11); a.text(0, -2.02, 'light holes', ha='center', color=RED, fontsize=11)
+    a.set_ylim(-2.2, 3.1); a.set_xlabel('crystal momentum (schematic)'); a.set_ylabel('energy (eV)'); a.set_title('Bands of GaAs: a direct gap'); a.set_xticks([0]); a.set_xticklabels([r'$\Gamma$'])
+    b = ax[1]; T = np.linspace(0, 500, 300); E = 1.519 - 5.405e-4 * T ** 2 / (T + 204); b.plot(T, E, color=BLUE, lw=2.4)
+    for t in (0, 77, 300):
+        v = 1.519 - 5.405e-4 * t * t / (t + 204); b.scatter([t], [v], color=RED, zorder=4, s=46); b.annotate(f'{t} K: {v:.3f} eV, {1239.84 / v:.0f} nm', (t, v), (t + 25, v + .008), color=RED, fontsize=11)
+    b.set_xlabel('temperature (K)'); b.set_ylabel('band gap (eV)'); b.set_title('The gap shrinks as the crystal warms'); b.set_xlim(-10, 500); b.set_ylim(1.32, 1.55)
+    q = ax[2]; F = np.linspace(0, 20, 500); v = (.85 * F + .77 * (F / 4) ** 4) / (1 + (F / 4) ** 4); s = .14 * F / (1 + (.14 * F / 1.05) ** 2) ** .5
+    q.plot(F, v, color=BLUE, lw=2.4, label='GaAs'); q.plot(F, s, color=GREY, lw=2.4, label='silicon'); i = int(np.argmax(v)); q.axvspan(F[i], 12, color=ORANGE, alpha=.15); q.text(6.2, 1.62, 'stronger field,\nslower electrons', color=ORANGE, fontsize=12)
+    q.plot([0, 2.6], [0, .85 * 2.6], color=BLUE, lw=1, ls=':'); q.text(.1, 2.28, r'slope $\mu=8500$', color=BLUE, fontsize=11)
+    q.set_xlabel('electric field (kV/cm)'); q.set_ylabel('drift velocity ($10^7$ cm/s)'); q.set_ylim(0, 2.5); q.set_xlim(0, 20); q.legend(frameon=False, loc='lower right'); q.set_title('Electron drift velocity (empirical fits)')
+    plt.tight_layout()
+    save('H5017-1-gaas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

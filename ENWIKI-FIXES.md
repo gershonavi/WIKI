@@ -7792,3 +7792,7 @@ Status: proposed, not yet edited.
 ## 1863. Action (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1864. Gallium arsenide
+- No errors found.
+- Status: proposed, not yet edited.
