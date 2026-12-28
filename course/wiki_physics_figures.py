@@ -72231,6 +72231,25 @@ def _l6010():
     plt.tight_layout()
     save('L6010-1-wilson')
 
+@fig('H4008-1-x-rays')
+def _h4008():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; E = np.linspace(8, 105, 2000)
+    lE, lm = np.log([10, 15, 20, 30, 40, 50, 60, 80, 100]), np.log([26.23, 7.955, 3.441, 1.128, .5685, .3681, .2778, .2018, .1704])
+    for V, col in ((60, GREEN), (100, BLUE)):
+        S = np.where(E < V, (V / E - 1), 0) * np.exp(-np.exp(np.interp(np.log(E), lE, lm)) * 2.7 * .25)
+        if V == 100:
+            for e0, w in ((57.98, .58), (59.32, 1.), (67.2, .33), (69.1, .09)): S = S + 1.6 * w * np.exp(-.5 * ((E - e0) / .45) ** 2)
+        a.plot(E, S, color=col, lw=1.9, label=f'{V} kV'); a.plot([V], [0], 'o', color=col, clip_on=False)
+    a.annotate(r'cut-off $E=eV$', (100, .02), (77, .75), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11); a.text(53, 2.42, r'$K_\alpha$', fontsize=13, ha='right'); a.text(69, 1.05, r'$K_\beta$', fontsize=13)
+    a.set_xlabel('photon energy (keV)'); a.set_ylabel('photons (arbitrary units)'); a.set_title('Spectrum of a tungsten tube (model)'); a.legend(frameon=False, title='tube voltage'); a.set_ylim(0, 2.9); a.set_xlim(0, 105)
+    b = ax[1]; e = np.array([20, 30, 40, 50, 60, 80, 100]); T = np.array([.8230, .3790, .2688, .2264, .2048, .1823, .1693]); B = np.array([4.001, 1.331, .6655, .4242, .3148, .2229, .1855])
+    b.loglog(e, B, 'o-', color=ORANGE, lw=2, label='bone'); b.loglog(e, T, 'o-', color=BLUE, lw=2, label='soft tissue'); b.loglog([60, 80, 88, 88, 100], [5.021, 2.419, 1.910, 7.683, 5.549], 's-', color=INK, lw=2, label='lead (K edge at 88 keV)')
+    b.set_xticks([20, 30, 40, 60, 80, 100]); b.set_xticklabels(['20', '30', '40', '60', '80', '100']); b.minorticks_off(); b.set_xlabel('photon energy (keV)'); b.set_ylabel(r'$\mu/\rho$ (cm$^2$/g)'); b.set_title('Attenuation (NIST tables)'); b.legend(frameon=False, loc='upper left', bbox_to_anchor=(.12, 1)); b.set_ylim(.12, 40)
+    q = ax[2]; t = np.exp(-T * 1.06 * 4); s = np.exp(-T * 1.06 * 3 - B * 1.92); q.plot(e, 100 * t, 'o-', color=BLUE, lw=2, label='4 cm tissue'); q.plot(e, 100 * s, 'o-', color=ORANGE, lw=2, label='3 cm tissue + 1 cm bone'); q.fill_between(e, 100 * s, 100 * t, color=GREY, alpha=.2); q.text(47, 27, 'contrast', fontsize=11, ha='center')
+    q.set_xlabel('photon energy (keV)'); q.set_ylabel('transmitted (%)'); q.set_title('The shadow of a bone'); q.set_ylim(0, 60); q.legend(frameon=False, loc='upper left')
+    plt.tight_layout()
+    save('H4008-1-x-rays')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
