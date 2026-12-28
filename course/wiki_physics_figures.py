@@ -67560,6 +67560,37 @@ def _h3035():
     plt.tight_layout()
     save('H3035-1-candela')
 
+@fig('L4448-1-shubnikov-de-haas')
+def _l4448():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = np.linspace(0.35, 3.8, 6000); BF = 6.2036
+    def osc(B, T):
+        w = 1.728 * B; X = 2 * np.pi**2 * 0.08617 * T / w
+        r = np.zeros_like(B)
+        for s in range(1, 8):
+            r += (-1)**s * np.exp(-np.pi * s / (4 * B)) * (s * X / np.sinh(np.minimum(s * X, 300))) * np.cos(2 * np.pi * s * BF / B + np.pi * s)
+        return r
+    a = ax[0]
+    for T, col in [(1.5, BLUE), (4.2, GREEN), (12, RED)]:
+        a.plot(B, 1 - 0.3 * osc(B, T), color=col, lw=1.3, label=f'{T} K')
+    for i in (2, 3, 4, 5): a.axvline(BF / i, color='gray', lw=0.6, ls=':')
+    a.set_xlabel('magnetic field (T)'); a.set_ylabel('resistance (relative)'); a.legend(fontsize=9, loc='lower left'); a.set_title('Model: electrons in a GaAs layer')
+    b = ax[1]
+    i = np.arange(1, 9)
+    b.plot(i, i / BF, 'o', color=BLUE, label='ordinary electrons: minima')
+    x = np.linspace(-0.6, 8.5, 20); b.plot(x, x / BF, color=BLUE, lw=1)
+    b.plot(i, (i + 0.5) / BF, 's', color=RED, label='graphene: minima (same frequency)'); b.plot(x, (x + 0.5) / BF, color=RED, lw=1)
+    b.axhline(0, color='k', lw=0.6); b.axvline(0, color='k', lw=0.6)
+    b.set_xlabel('number of the minimum'); b.set_ylabel('1 / B  (1/T)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Straight lines in 1/B')
+    c = ax[2]
+    n = np.linspace(0, 8, 50)
+    for g, col, t in [(1, 'gray', 'degeneracy 1'), (2, GREEN, 'degeneracy 2 (spin)'), (4, BLUE, 'degeneracy 4 (spin and valley)')]:
+        c.plot(n, 41.357 / g * n / 10, color=col, lw=2, label=t)
+    c.fill_between(n, 1.04 * 0.98 * n, 1.04 * 1.02 * n, color=RED, alpha=0.7, label='measured in graphene: 1.04 ± 2%')
+    c.set_ylim(0, 20); c.set_xlabel('electron density (10¹⁶ per m²)'); c.set_ylabel('oscillation frequency (10 T)'); c.legend(fontsize=9); c.set_title('The frequency counts the states')
+    plt.tight_layout()
+    save('L4448-1-shubnikov-de-haas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
