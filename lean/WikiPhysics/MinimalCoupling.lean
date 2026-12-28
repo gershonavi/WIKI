@@ -14,6 +14,8 @@ ring), `circular_orbit` (canonical momentum is half the kinetic one).
 
 Not checked: the commutator of the kinetic momenta, gauge covariance of the wave equation, the non-relativistic limit of the Dirac equation, the measured g-factors
 (quoted as rounded values) and the gravitational case.
+* `relativistic_energy`: γmv² + mc²/γ = γmc²; `megavolt`; `two_gauges`; `landau_complete_square`; `level_spacing`; `aharonov_bohm`; `london_depth`; `schwinger`.
+* `hubble_friction`: (a³ f)'/a³ = f' + 3 (a'/a) f.
 -/
 
 namespace WikiPhysics.MinimalCoupling
@@ -80,6 +82,45 @@ theorem circular_orbit (m v e' B : ℝ) (he : e' ≠ 0) (hB : B ≠ 0) :
 
 theorem orbit_radius : (5.68e-4 : ℝ) < 9.1093837e-31 * 1e6 / (1.602176634e-19 * 0.01) ∧
     9.1093837e-31 * 1e6 / (1.602176634e-19 * 0.01) < (5.69e-4 : ℝ) := by constructor <;> norm_num
+
+theorem relativistic_energy (m v c g : ℝ) (hg : g ≠ 0) (h : g ^ 2 * (c ^ 2 - v ^ 2) = c ^ 2) :
+    g * m * v ^ 2 + m * c ^ 2 / g = g * m * c ^ 2 := by
+  have e : m * c ^ 2 / g = g * m * (c ^ 2 - v ^ 2) := by
+    rw [div_eq_iff hg]; linear_combination (-m) * h
+  rw [e]; ring
+theorem megavolt : |(1.511 / 0.511 : ℝ) - 2.957| < 0.001 ∧ (0.940 : ℝ) ^ 2 < 1 - (0.511 / 1.511) ^ 2 ∧
+    1 - (0.511 / 1.511) ^ 2 < (0.942 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+  · norm_num
+/-- the two potentials differ by the gradient (By/2, Bx/2) of Bxy/2 -/
+theorem two_gauges (B x y : ℝ) : 0 - (-(B * y / 2)) = B * y / 2 ∧ B * x - B * x / 2 = B * x / 2 := by constructor <;> ring
+theorem landau_complete_square (py q B x : ℝ) (h : q * B ≠ 0) :
+    (py - q * (B * x)) ^ 2 = (q * B) ^ 2 * (x - py / (q * B)) ^ 2 := by
+  have e : (q * B) * (py / (q * B)) = py := mul_div_cancel₀ py h
+  calc (py - q * (B * x)) ^ 2 = ((q * B) * (py / (q * B)) - q * (B * x)) ^ 2 := by rw [e]
+    _ = _ := by ring
+theorem level_spacing : |(1.0546e-34 * 1.6022e-19 * 10 / 9.1094e-31 / 1.6022e-19 * 1000 : ℝ) - 1.158| < 0.001 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem aharonov_bohm : |(3.1416e-15 / 4.1357e-15 : ℝ) - 0.76| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+theorem london_depth : (16.7e-9 : ℝ) ^ 2 < 9.1094e-31 / (1.25664e-6 * 1e29 * (1.6022e-19) ^ 2) ∧
+    9.1094e-31 / (1.25664e-6 * 1e29 * (1.6022e-19) ^ 2) < (16.9e-9 : ℝ) ^ 2 := by constructor <;> norm_num
+theorem schwinger : |(2 * (1 + 1 / 137.036 / (2 * 3.14159)) : ℝ) - 2.00232| < 0.00001 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem hubble_friction (a f a' f' t : ℝ) (A F : ℝ → ℝ) (hA : HasDerivAt A a' t) (hF : HasDerivAt F f' t)
+    (h1 : A t = a) (h2 : F t = f) (ha : a ≠ 0) :
+    HasDerivAt (fun s => A s ^ 3 * F s) (a ^ 3 * (f' + 3 * (a' / a) * f)) t := by
+  have h := (hA.pow 3).mul hF
+  refine h.congr_deriv ?_
+  have e : a ^ 3 * (a' / a) = a ^ 2 * a' := by field_simp
+  have k : (3 : ℕ) - 1 = 2 := rfl
+  calc _ = 3 * (a ^ 2 * a') * f + a ^ 3 * f' := by
+        show ((3 : ℕ) : ℝ) * A t ^ (3 - 1) * a' * F t + A t ^ 3 * f' = _
+        rw [h1, h2, k]; push_cast; ring
+    _ = 3 * (a ^ 3 * (a' / a)) * f + a ^ 3 * f' := by rw [e]
+    _ = _ := by ring
 
 end
 
