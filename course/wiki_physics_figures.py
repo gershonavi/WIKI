@@ -72015,6 +72015,27 @@ def _h5006():
     plt.tight_layout()
     save('H5006-1-heat-capacity')
 
+@fig('L6003-1-skyrmion')
+def _l6003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; g = np.linspace(-1.5, 1.5, 15); X, Y = np.meshgrid(g, g); r = np.hypot(X, Y); ph = np.arctan2(Y, X)
+    th = np.pi * np.exp(-(r / 0.75) ** 2 * 0.9); th = np.where(r > 1.5, 0, th)
+    nx = np.sin(th) * np.cos(ph + np.pi / 2); ny = np.sin(th) * np.sin(ph + np.pi / 2); nz = np.cos(th)
+    q = a.quiver(X, Y, nx, ny, nz, cmap='coolwarm_r', pivot='mid', scale=17, width=0.008, clim=(-1, 1))
+    m = np.hypot(nx, ny) < 0.35
+    a.scatter(X[m], Y[m], c=nz[m], cmap='coolwarm_r', vmin=-1, vmax=1, s=26)
+    c = plt.colorbar(q, ax=a, fraction=0.046); c.set_label('spin component out of the plane (-1 down, +1 up)', fontsize=9)
+    a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_title('Magnetic skyrmion (Bloch type), Q = -1')
+    s = np.linspace(0, 2.4, 200); ax[1].plot(s, -2 * s, color=GREEN, lw=1.8, ls='--', label='chiral interaction, -a s'); ax[1].plot(s, s ** 2, color=RED, lw=1.8, ls='--', label='field and anisotropy, b s^2'); ax[1].plot(s, s ** 2 - 2 * s, color=BLUE, lw=2.8, label='sum')
+    ax[1].plot([1], [-1], 'o', color=BLUE, ms=9); ax[1].text(1.02, -1.5, 'stable size', color=BLUE, fontsize=11); ax[1].axhline(0, color='gray', lw=0.8); ax[1].set_ylim(-3, 3.5)
+    ax[1].set_xlabel('size s (relative)'); ax[1].set_ylabel('energy (relative)'); ax[1].set_title('Why it has a size'); ax[1].legend(fontsize=10, loc='upper left')
+    nm = ['radius', 'proton\nmoment', 'neutron\nmoment', 'ratio of\nmoments', 'axial\ncoupling']; v = [0.59 / 0.72, 1.87 / 2.79, 1.31 / 1.91, (1.87 / 1.31) / (2.79 / 1.91), 0.61 / 1.23]
+    ax[2].bar(nm, v, color=[BLUE, BLUE, BLUE, GREEN, RED], width=0.6); ax[2].axhline(1, color='gray', ls='--')
+    for i, x in enumerate(v): ax[2].text(i, x + 0.015, '%.2f' % x, ha='center', fontsize=11)
+    ax[2].set_ylim(0, 1.15); ax[2].set_ylabel('model / experiment'); ax[2].set_title('Skyrme model of the nucleon (1983)')
+    plt.tight_layout()
+    save('L6003-1-skyrmion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
