@@ -7075,3 +7075,7 @@ Status: proposed, not yet edited.
 ## 1688. Ideal gas
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1689. Boltzmann equation
+- The article calls f a probability density, but its integral over a region of phase space gives the number of molecules there; the normalisation (to N or to 1) should be stated once and used throughout.
+- Status: proposed, not yet edited.

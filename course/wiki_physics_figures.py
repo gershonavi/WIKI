@@ -69878,6 +69878,21 @@ def _h1047():
     plt.tight_layout()
     save('H1047-1-ideal-gas')
 
+@fig('H1048-1-boltzmann-equation')
+def _h1048():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; th = np.linspace(0, 2 * np.pi, 200)
+    for t, col, lab in ((0, BLUE, '$t=0$'), (1.5, GREEN, '$t=1.5$'), (3, RED, '$t=3$')):
+        x, v = .7 * np.cos(th), .9 * np.sin(th); a.fill(x + v * t, v, color=col, alpha=.28); a.plot(x + v * t, v, color=col, lw=1.8, label=lab)
+    a.axhline(0, color=GREY, lw=.8); a.axvline(0, color=GREY, lw=.8); a.set_xlabel('position $x$'); a.set_ylabel('velocity $v$'); a.set_xlim(-3.6, 3.6); a.set_ylim(-1.5, 1.7); a.legend(frameon=False, loc='upper left', ncol=3); a.set_title('Free streaming: same area, sheared shape')
+    b = ax[1]; t = np.linspace(0, 2.2, 200); d = .6 * np.exp(-2 * t); A, B = .5 + d / 2, .5 - d / 2
+    b.plot(t, A, color=BLUE, lw=2.2, label='$a$ (left, right)'); b.plot(t, B, color=GREEN, lw=2.2, label='$b$ (up, down)'); b.set_ylim(0, 1); b.set_xlabel('time $t$ (with $k=s=1$)'); b.set_ylabel('density per direction'); b.legend(frameon=False, loc='upper right'); b.set_title('Four directions: relaxation and $H$')
+    b2 = b.inset_axes([.5, .12, .46, .27]); b2.plot(t, 2 * A * np.log(A) + 2 * B * np.log(B), color=RED, lw=2); b2.axhline(-2 * np.log(2), color=INK, ls='--', lw=1); b2.set_ylabel('$H$'); b2.set_yticks([-1, -1.386]); b2.set_yticklabels(['-1.00', '-1.39'], fontsize=9); b2.set_xticks([0, 1, 2]); b2.tick_params(labelsize=9)
+    c_ = ax[2]; v = np.linspace(-4.5, 4.5, 400); g = lambda m, s: np.exp(-(v - m) ** 2 / 2 / s ** 2) / s / np.sqrt(2 * np.pi); f0 = .5 * g(-1.8, .5) + .5 * g(1.8, .5); fe = g(0, np.sqrt(1.8 ** 2 + .25))
+    for tt, col in ((0, INK), (.5, BLUE), (1.5, GREEN), (5, RED)): c_.plot(v, fe + (f0 - fe) * np.exp(-tt), color=col, lw=2, label=r'$t=%g\,\tau$' % tt)
+    c_.set_xlabel('velocity component'); c_.set_ylabel('$f$'); c_.set_ylim(0, .46); c_.legend(frameon=False); c_.set_title('Two beams become a Maxwellian (BGK model)')
+    plt.tight_layout()
+    save('H1048-1-boltzmann-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
