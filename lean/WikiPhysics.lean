@@ -1525,3 +1525,4 @@ import WikiPhysics.GaugeGroupBasics
 import WikiPhysics.Photovoltaics
 import WikiPhysics.Melting
 import WikiPhysics.VectorFieldBasics
+import WikiPhysics.NeutronElectricDipole
