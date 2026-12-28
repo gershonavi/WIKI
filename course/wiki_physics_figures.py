@@ -67664,6 +67664,23 @@ def _h2046():
     plt.tight_layout()
     save('H2046-1-mobius-function')
 
+@fig('L5445-1-spr')
+def _l5445():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; th = np.radians(np.linspace(38, 85, 1500)); k0 = 2*np.pi/632.8; ep, em, d = 1.515**2, -11.7+1.2j, 50.0
+    def R(ed):
+        kx = k0*1.515*np.sin(th); kz = lambda e: np.sqrt(e*k0**2-kx**2+0j)
+        z = [(ep, kz(ep)), (em, kz(em)), (ed, kz(ed))]; r = lambda p, q: (p[1]/p[0]-q[1]/q[0])/(p[1]/p[0]+q[1]/q[0]); f = np.exp(2j*z[1][1]*d); return abs((r(z[0], z[1])+r(z[1], z[2])*f)/(1+r(z[0], z[1])*r(z[1], z[2])*f))**2
+    for e, c_, n, s in [(1.0, GREY, 'air', '-'), (1.33**2, BLUE, 'water', '-'), (1.335**2, RED, 'water, index +0.005', '--')]: a.plot(np.degrees(th), R(e), color=c_, lw=2.2, ls=s, label=n)
+    a.set_ylim(0, 1.3); a.set_xlabel('angle inside the glass (degrees)'); a.set_ylabel('reflected fraction'); a.legend(fontsize=9, loc='upper center', ncol=2); a.set_title('50 nm gold film, 633 nm')
+    a = ax[1]; t = np.linspace(0, 2400, 800); ka, kd = 1e5, 1e-3
+    for C, c_ in [(2.5, GREY), (10, BLUE), (40, ORANGE), (160, RED)]:
+        kc = ka*C*1e-9; q = kc/(kc+kd); on = q*(1-np.exp(-(kc+kd)*np.minimum(t, 1200))); a.plot(t, 100*on*np.exp(-kd*np.maximum(t-1200, 0)), color=c_, lw=2.2, label=f'{C} nM')
+    a.axvline(1200, color=INK, ls=':', lw=1.2); a.text(1225, 104, 'buffer only', fontsize=9); a.set_ylim(0, 135); a.set_xlabel('time (s)'); a.set_ylabel('occupied sites (%)'); a.legend(fontsize=9, loc='upper center', ncol=4); a.set_title('Binding and release')
+    a = ax[2]; C = np.logspace(-1, 3, 200); a.semilogx(C, 100*C/(C+10), color=BLUE, lw=2.4); a.plot(10, 50, 'o', color=ORANGE, ms=9); a.text(12, 44, 'half occupied at\n10 nM = dissociation constant', fontsize=10, va='top'); a.set_xlabel('concentration (nM)'); a.set_ylabel('occupied at equilibrium (%)'); a.set_title('Reading the affinity')
+    plt.tight_layout()
+    save('L5445-1-spr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

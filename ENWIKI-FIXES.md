@@ -6614,3 +6614,7 @@ Status: proposed, not yet edited.
 ## 1575. Möbius function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1576. Surface plasmon resonance
+- No errors found.
+- Status: proposed, not yet edited.
