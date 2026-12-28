@@ -1660,3 +1660,4 @@ import WikiPhysics.AeronauticsBasics
 import WikiPhysics.GalileiGroup
 import WikiPhysics.GroupRepresentation
 import WikiPhysics.LondonPenetrationDepth
+import WikiPhysics.WasteHeat
