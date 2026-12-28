@@ -74789,6 +74789,22 @@ def _h4046():
     plt.tight_layout()
     save('H4046-1-group-order')
 
+@fig('L9010-1-binet')
+def _l9010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 600)
+    r = 1.0 / (1 + 0.6 * np.cos(t)); a.plot(r * np.cos(t), r * np.sin(t), color=BLUE, lw=2.4, label='ellipse, centre in the focus: 1/r^2')
+    a.plot(1.3 * np.cos(t), 0.6 * np.sin(t), color=GREEN, lw=2.4, label='ellipse, centre in the middle: r')
+    s = np.linspace(-1.5, 1.5, 300); a.plot(1.5 * np.cos(s)**2, 1.5 * np.cos(s) * np.sin(s), color=RED, lw=2.4, label='circle through the centre: 1/r^5')
+    q = np.linspace(-8, 4.6, 700); w = 0.55 * np.exp(0.17 * q); a.plot(w * np.cos(q), w * np.sin(q), color='#e07b00', lw=1.8, label='spiral: 1/r^3')
+    a.plot(0, 0, 'ko', ms=9); a.set_aspect('equal'); a.set_ylim(-1.5, 2.6); a.set_xlim(-2.7, 1.8); a.legend(fontsize=9, loc='upper center'); a.set_title('Orbit and force'); a.set_xticks([]); a.set_yticks([])
+    b = ax[1]; d = np.linspace(0, 720, 600); u = 1.1259e-4 * (1 + 0.2688 * np.cos(np.radians(d))); b.plot(d, u * 1e4, color=BLUE, lw=2.4, label='1/r (units of 1/10000 km)'); b.plot(d, 1 / u / 10000, color='#e07b00', lw=2.4, label='r (units of 10000 km)')
+    b.axhline(1.1259, color=BLUE, ls=':', lw=1); b.set_xlabel('angle (degrees)'); b.set_title('A satellite: 7000 to 12147 km'); b.set_ylim(0.5, 1.9); b.legend(loc='upper right')
+    c = ax[2]; k = np.linspace(0, 2 * np.pi * 7, 5000); g = 0.965; r = 1 / (1 + 0.55 * np.cos(g * k)); c.plot(r * np.cos(k), r * np.sin(k), color=BLUE, lw=1.3)
+    for n in range(7): z = 2 * np.pi * n / g; c.plot(np.cos(z) / 1.55, np.sin(z) / 1.55, 'o', color=RED, ms=6)
+    c.plot(0, 0, 'ko', ms=9); c.set_aspect('equal'); c.axis('off'); c.set_title('Relativity turns the ellipse (exaggerated); red: closest points')
+    plt.tight_layout()
+    save('L9010-1-binet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

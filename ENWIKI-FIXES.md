@@ -8104,3 +8104,7 @@ Status: proposed, not yet edited.
 ## 1939. Order (group theory)
 - "Order of a product": for a(x) = 2 − x and b(x) = 1 − x the text gives ab(x) = x − 1. With the usual convention (ab)(x) = a(b(x)) the product is x + 1; x − 1 is b(a(x)). The conclusion (infinite order) is not affected, but the convention should be stated or the formula corrected. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1940. Binet equation
+- No errors recorded; the formulas of the article could not be read in the retrieved copy.
+- Status: proposed, not yet edited.
