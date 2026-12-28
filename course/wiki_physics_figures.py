@@ -73589,6 +73589,30 @@ def _l6106():
     plt.tight_layout()
     save('L6106-1-power-density')
 
+@fig('H5023-1-geodesic')
+def _h5023():
+    f_ = plt.figure(figsize=(16, 5.2)); a = f_.add_subplot(1, 3, 1)
+    lat0, lon0 = np.radians(35), np.radians(45)
+    def proj(la, lo):
+        x = np.cos(la) * np.sin(lo - lon0); y = np.cos(lat0) * np.sin(la) - np.sin(lat0) * np.cos(la) * np.cos(lo - lon0); z = np.sin(lat0) * np.sin(la) + np.cos(lat0) * np.cos(la) * np.cos(lo - lon0)
+        return np.where(z > 0, x, np.nan), np.where(z > 0, y, np.nan)
+    a.add_patch(Circle((0, 0), 1, fc='#eef4fb', ec=INK, lw=1.2)); t = np.linspace(-np.pi, np.pi, 400)
+    for k in range(-60, 90, 30): a.plot(*proj(np.full(400, np.radians(k)), t), color=GREY, lw=.6)
+    for k in range(-180, 180, 30): a.plot(*proj(np.linspace(-np.pi / 2, np.pi / 2, 400), np.full(400, np.radians(k))), color=GREY, lw=.6)
+    l = np.linspace(0, np.pi / 2, 200); a.plot(*proj(np.full(200, np.pi / 3), l), color=RED, lw=2.6)
+    A, B = np.array([.5, 0, 3 ** .5 / 2]), np.array([0, .5, 3 ** .5 / 2]); w = np.arccos(A @ B); s = np.linspace(0, 1, 200)[:, None]; G = (np.sin((1 - s) * w) * A + np.sin(s * w) * B) / np.sin(w)
+    a.plot(*proj(np.arcsin(G[:, 2]), np.arctan2(G[:, 1], G[:, 0])), color=BLUE, lw=2.6)
+    for la, lo in ((60, 0), (60, 90)): p = proj(np.radians(la), np.radians(lo)); a.scatter([p[0]], [p[1]], color=INK, s=44, zorder=5)
+    a.text(0, .17, 'parallel: 5004 km', color=RED, ha='center', fontsize=12, bbox=dict(fc='#eef4fb', ec='none', pad=1)); a.text(0, .68, 'geodesic: 4605 km', color=BLUE, ha='center', fontsize=12, bbox=dict(fc='#eef4fb', ec='none', pad=.5)); a.set_aspect('equal'); a.axis('off'); a.set_xlim(-1.05, 1.05); a.set_ylim(-1.05, 1.05); a.set_title('Two points at latitude 60°')
+    b = f_.add_subplot(1, 3, 2); th = np.linspace(0, np.pi, 300); x = np.linspace(-3, 9, 200)
+    for c0, r in ((3, 5), (-1, 2), (7, 1.5), (3, 2.2)): b.plot(c0 + r * np.cos(th), r * np.sin(th), color=GREY, lw=1)
+    b.axvline(-2.2, color=GREY, lw=1); ph = np.linspace(np.arccos(3 / 5), np.arccos(-3 / 5), 100); b.plot(3 + 5 * np.cos(ph), 5 * np.sin(ph), color=BLUE, lw=3); b.plot([0, 6], [4, 4], color=RED, lw=2.4); b.scatter([0, 6], [4, 4], color=INK, zorder=5)
+    b.text(3, 5.15, 'geodesic: 1.386', color=BLUE, ha='center', fontsize=12); b.text(3, 3.55, 'horizontal: 1.500', color=RED, ha='center', fontsize=12); b.axhline(0, color=INK, lw=2); b.set_xlim(-3, 9); b.set_ylim(0, 6.2); b.set_aspect('equal'); b.set_xlabel('$x$'); b.set_ylabel('$y$'); b.set_title('Hyperbolic plane: geodesics are half circles')
+    q = f_.add_subplot(1, 3, 3); s = np.linspace(0, 3.6, 300); q.plot(s[s <= np.pi], np.sin(s[s <= np.pi]), color=BLUE, lw=2.4, label='sphere, $K=1$: $\\sin s$'); q.plot(s, s, color=GREY, lw=2.4, label='plane, $K=0$: $s$'); q.plot(s, np.sinh(s), color=RED, lw=2.4, label='hyperbolic, $K=-1$: $\\sinh s$')
+    q.set_ylim(0, 5); q.set_xlabel('distance $s$ travelled'); q.set_ylabel('gap / initial angle'); q.legend(frameon=False); q.annotate('they meet again', (np.pi, 0), (2.2, .32), color=BLUE, fontsize=11, ha='right'); q.set_title('Two neighbouring geodesics from one point')
+    plt.tight_layout()
+    save('H5023-1-geodesic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
