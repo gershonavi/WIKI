@@ -73801,6 +73801,18 @@ def _h4029():
     plt.tight_layout()
     save('H4029-1-quadratic-residue')
 
+@fig('L6113-1-bjorken')
+def _l6113():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; q = np.linspace(0.3, 8, 200)
+    a.semilogy(q, (1 + q / 0.71)**-4, color=RED, lw=2.6, label='smeared proton (elastic)'); a.semilogy(q, 0 * q + 0.3, color=BLUE, lw=2.6, label='pointlike grains inside: scaling')
+    for v in (1, 5): a.plot(v, (1 + v / 0.71)**-4, 'o', color=RED, ms=8)
+    a.text(1.2, 0.034, '0.030', color=RED, fontsize=11); a.text(5.2, 2.9e-4, '0.00024', color=RED, fontsize=11); a.set_ylim(1e-5, 3); a.set_xlabel('momentum transfer squared (GeV$^2$)'); a.set_ylabel('response (relative; blue is schematic)'); a.set_title('Look closer: does it fade?'); a.legend(fontsize=11, loc='lower left')
+    a = ax[1]; a.errorbar([0], [1.22], yerr=[0.112], fmt='o', color=RED, ms=10, capsize=9, lw=2.5, label='from polarised scattering (COMPASS)'); a.plot([1], [1.27], 's', color=BLUE, ms=11, label='from the decay of the neutron'); a.set_xlim(-0.6, 1.6); a.set_xticks([]); a.set_ylim(0.9, 1.6); a.set_ylabel('axial / vector coupling'); a.set_title('The Bjorken sum rule'); a.legend(fontsize=11, loc='upper right')
+    a = ax[2]; t = np.linspace(0.25, 6, 200); a.plot(t, 5.4 / t, color=BLUE, lw=2.6, label='gold + gold at RHIC'); a.axhline(1, color=RED, ls='--', lw=2); a.text(2.6, 1.12, 'quarks set free above this', color=RED, fontsize=11); a.axhline(0.4, color='gray', ls=':', lw=2); a.text(0.35, 0.32, 'inside a proton', fontsize=11, color='#555555'); a.plot(1, 5.4, 'o', color=BLUE, ms=9); a.text(1.12, 5.9, '5.4', color=BLUE, fontsize=12)
+    a.set_yscale('log'); a.set_ylim(0.2, 40); a.set_xlabel('time (fm/c)'); a.set_ylabel('energy density (GeV per fm$^3$)'); a.set_title('Two gold nuclei collide'); a.legend(fontsize=11)
+    plt.tight_layout()
+    save('L6113-1-bjorken')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
