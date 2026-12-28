@@ -7183,3 +7183,7 @@ Status: proposed, not yet edited.
 ## 1714. Art glass
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1715. Euler characteristic
+- No errors found.
+- Status: proposed, not yet edited.

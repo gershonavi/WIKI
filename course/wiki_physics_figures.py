@@ -70386,6 +70386,29 @@ def _l4478():
     b.set_xlim(-0.05, 4.15); b.set_ylim(0, 1.05)
     save('L4478-1-art-glass')
 
+@fig('H2069-1-euler-characteristic')
+def _h2069():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); O = [(-2, -2), (2, -2), (2, 2), (-2, 2)]; I = [(-.8, -.8), (.8, -.8), (.8, .8), (-.8, .8)]; P = O + I
+    Ed = [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)]; tree = [(0, 1), (1, 2), (2, 3), (0, 4), (1, 5), (2, 6), (3, 7)]
+    for e in Ed:
+        (x1, y1), (x2, y2) = P[e[0]], P[e[1]]; t = e in tree; a.plot([x1, x2], [y1, y2], color=BLUE if t else '0.75', lw=4 if t else 2, zorder=2)
+    C = {'in': (0, 0), 's': (0, -1.4), 'e': (1.4, 0), 'n': (0, 1.4), 'w': (-1.4, 0), 'out': (-3, 0)}
+    for u, v in [('in', 's'), ('in', 'e'), ('in', 'n'), ('in', 'w'), ('w', 'out')]: a.plot([C[u][0], C[v][0]], [C[u][1], C[v][1]], color=RED, lw=2, ls='--', zorder=3)
+    for q in C.values(): a.plot(*q, 's', color=RED, ms=9, zorder=4)
+    for q in P: a.plot(*q, 'o', color=BLUE, ms=11, zorder=5)
+    a.text(-3, -.42, 'outside', ha='center', fontsize=10, color=RED); a.text(-.4, -2.65, '12 edges = 7 (blue tree) + 5 (red tree)', ha='center', fontsize=11.5); a.set_xlim(-3.6, 2.4); a.set_ylim(-2.9, 2.4); a.set_title('A cube, flattened: two trees')
+    b = ax[1]; g = np.arange(0, 6); b.bar(g, 2 - 2 * g, color=[RED if k < 1 else '0.6' if k == 1 else BLUE for k in g], width=.6); b.axhline(0, color='k', lw=1); b.plot([1], [0], 'o', color='0.4', ms=9)
+    for k, t in enumerate(['sphere\n2', 'torus\n0', '-2', '-4', '-6', '-8']): b.text(k, (2 - 2 * k) + (.25 if k < 2 else -.25), t, ha='center', va='bottom' if k < 2 else 'top', fontsize=11)
+    b.set_ylim(-9.6, 4); b.set_xlabel('number of holes g'); b.set_ylabel(r'$\chi=2-2g$'); b.set_title('Counting pieces finds the holes')
+    c = ax[2]; N = ['tetrahedron', 'cube', 'octahedron', 'dodecahedron', 'icosahedron']; V = [4, 8, 6, 20, 12]; D = [180, 90, 120, 36, 60]
+    for i, (n, v, d) in enumerate(zip(N, V, D)):
+        for k in range(v): c.barh(4 - i, d, left=k * d, color=BLUE if k % 2 else '#9ec5f4', height=.6)
+        c.text(8, 4 - i + .4, f'{n}: {v} x {d} deg', fontsize=11)
+    c.axvline(720, color=RED, lw=2); c.text(728, 4.6, '720', color=RED, fontsize=12); c.set_xlim(0, 800); c.set_ylim(-.5, 5); c.set_yticks([]); c.set_xlabel('sum of the missing angles (deg)'); c.set_title(r'Descartes: always $360^\circ\cdot\chi$')
+    plt.tight_layout()
+    save('H2069-1-euler-characteristic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
