@@ -1555,3 +1555,4 @@ import WikiPhysics.DarkEnergyBasics
 import WikiPhysics.SpaceChargeBasics
 import WikiPhysics.QuantumMonteCarlo
 import WikiPhysics.ConformalAnomaly
+import WikiPhysics.IntegerFactorizationArticle
