@@ -68181,6 +68181,29 @@ def _h1037():
     plt.tight_layout()
     save('H1037-1-classical-physics')
 
+@fig('H1038-1-pulsar')
+def _h1038():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.1)); a = ax[0]; al = np.radians(35); ca, sa = np.cos(al), np.sin(al)
+    for L in (1.2, 2, 3.2, 5):
+        t = np.linspace(np.arcsin(np.sqrt(.35 / L)), np.pi - np.arcsin(np.sqrt(.35 / L)), 200); r = L * np.sin(t) ** 2
+        for s in (1, -1): X, Y = s * r * np.sin(t), r * np.cos(t); a.plot(X * ca + Y * sa, -X * sa + Y * ca, color=GREY, lw=1)
+    for s in (1, -1): p = np.array([[0, 0], [5.4, .55], [5.4, -.55]]) * s; u = np.array([sa, ca]); v = np.array([ca, -sa]); a.add_patch(Polygon([q[0] * u + q[1] * v for q in p], fc=ORANGE, alpha=.45))
+    a.add_patch(Circle((0, 0), .42, fc=BLUE, ec=INK, zorder=5)); a.plot([0, 0], [-5, 5], color=INK, ls='--', lw=1.3); a.text(-.2, 5.15, 'rotation axis', ha='center', fontsize=10); a.text(3.3, 4.75, 'radio beam', color=ORANGE, fontsize=10); a.text(-4.9, -3.2, 'magnetic\nfield lines', color=GREY, fontsize=10); a.set_xlim(-5.2, 5.2); a.set_ylim(-5.2, 5.6); a.set_aspect('equal'); a.axis('off'); a.set_title('A lighthouse (not to scale)')
+    b = ax[1]; P = np.logspace(-3.1, 1.4, 50)
+    for B in (8, 10, 12, 14): b.loglog(P, (10. ** B / 3.2e19) ** 2 / P, color=BLUE, lw=.9, ls='--')
+    for T in (1e3, 1e6, 1e9): b.loglog(P, P / (2 * T * 3.156e7), color=GREEN, lw=.9, ls=':')
+    b.loglog(P, (.17e12 * P ** 2 / 3.2e19) ** 2 / P, color=RED, lw=2)
+    D = {'Crab': (.0334, 4.21e-13), 'Vela': (.0893, 1.25e-13), 'B1919+21': (1.337, 1.35e-15), 'B0329+54': (.7145, 2.05e-15), 'Geminga': (.2371, 1.1e-14), 'B1937+21': (.00156, 1.05e-19), 'J0437-4715': (.00576, 5.7e-20), 'Hulse-Taylor': (.0590, 8.6e-18), 'magnetar 1806-20': (7.55, 5e-10)}
+    for n, (x, y) in D.items(): b.plot(x, y, 'o', color=INK, ms=6); b.text(x * (1.25 if n[0] != 'm' else .8), y * (1 if n != 'B0329+54' else 1.8), n, fontsize=9, va='center', ha='left' if n[0] != 'm' else 'right')
+    for B, x in ((8, 9e-4), (10, 9e-4), (12, 2.2e-3), (14, .22)): b.text(x, (10. ** B / 3.2e19) ** 2 / x * 1.5, '$10^{%d}$ G' % B, color=BLUE, fontsize=8.5)
+    for T, n, x in ((1e3, '1000 yr', 3e-3), (1e6, '1 million yr', 3e-3), (1e9, '1 billion yr', .4)): b.text(x, x / (2 * T * 3.156e7) * (2.2 if T < 1e8 else .25), n, color=GREEN, fontsize=8.5, ha='center')
+    b.text(3.2, 3e-19, 'silent', color=RED, fontsize=11); b.set_xlim(8e-4, 25); b.set_ylim(1e-21, 1e-8); b.set_xlabel('period P (s)'); b.set_ylabel('slowing rate dP/dt'); b.set_title('The pulsar population')
+    c_ = ax[2]; P0 = 33.4; nu = np.linspace(.4, 1.4, 400); d = 4.1488 * 56.8 * (nu ** -2 - 1.4 ** -2)
+    for k in range(-45, 5): c_.plot(d + k * P0, nu, color=BLUE, lw=1.1, alpha=.8)
+    c_.set_xlim(0, 100); c_.set_ylim(.4, 1.4); c_.set_xlabel('arrival time (ms)'); c_.set_ylabel('radio frequency (GHz)'); c_.set_title('Crab pulses: low frequencies arrive later')
+    plt.tight_layout()
+    save('H1038-1-pulsar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
