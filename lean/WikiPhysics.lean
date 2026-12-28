@@ -1664,3 +1664,4 @@ import WikiPhysics.WasteHeat
 import WikiPhysics.OrthogonalGroupReflections
 import WikiPhysics.GasState
 import WikiPhysics.MoseleyLaw
+import WikiPhysics.DeepInelasticScattering
