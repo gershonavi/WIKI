@@ -67998,6 +67998,25 @@ def _l4452():
     plt.tight_layout()
     save('L4452-1-corresponding-states')
 
+@fig('H1033-1-conduction-band')
+def _h1033():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for i, (n, bands) in enumerate((('metal', [(0, 2, 1.1)]), ('semiconductor', [(0, 1, 1), (1.45, 2.6, 0)]), ('insulator', [(0, 1, 1), (2.9, 3.6, 0)]))):
+        for lo, hi, fill in bands:
+            a.add_patch(Rectangle((i * 1.5, lo), 1.1, hi - lo, fc='white', ec=INK, lw=1.5)); a.add_patch(Rectangle((i * 1.5, lo), 1.1, min(fill, hi - lo), fc=BLUE, alpha=.45))
+        a.text(i * 1.5 + .55, -.3, n, ha='center')
+    a.plot([1.7, 1.95, 2.3], [1.55, 1.6, 1.52], 'o', color=BLUE, ms=6); a.plot([1.7, 2.0, 2.35], [.9, .85, .92], 'o', mfc='white', mec=RED, ms=6)
+    a.text(2.05, 2.1, 'conduction\nband', ha='center', va='center', fontsize=10); a.text(3.55, 3.25, 'conduction band', ha='center', va='center', fontsize=8.5); a.text(2.05, .4, 'valence band', ha='center', fontsize=9); a.text(3.55, .4, 'valence band', ha='center', fontsize=9)
+    a.annotate('', (3.55, 2.9), (3.55, 1), arrowprops=dict(arrowstyle='<->')); a.text(3.62, 1.9, 'gap'); a.set_xlim(-.2, 4.3); a.set_ylim(-.5, 3.8); a.set_xticks([]); a.set_yticks([]); a.set_ylabel('electron energy'); a.set_title('Filled states (blue) in three kinds of solid')
+    b = ax[1]; x = np.linspace(0, .2, 500); kT = .02585; g = np.sqrt(x); fb = np.exp(-x / kT); n = g * fb
+    b.plot(x * 1000, g / g.max(), color=GREY, lw=2, label='density of states'); b.plot(x * 1000, fb, color=ORANGE, lw=2, label='occupation (relative)'); b.fill_between(x * 1000, n / n.max(), color=BLUE, alpha=.3); b.plot(x * 1000, n / n.max(), color=BLUE, lw=2.5, label='electrons')
+    b.axvline(kT * 500, color=BLUE, ls=':'); b.text(kT * 500 + 2, 1.04, 'peak at kT/2 = 13 meV', color=BLUE, fontsize=9); b.set_ylim(0, 1.15); b.set_xlim(0, 200); b.set_xlabel('energy above the band edge (meV)'); b.set_ylabel('relative units'); b.legend(loc='center right', fontsize=9); b.set_title('Where the electrons sit, 300 K')
+    c_ = ax[2]; ml, mt = .97, .19; th = np.radians(np.linspace(0, 90, 300)); B = np.array([np.sin(th) / np.sqrt(2), np.sin(th) / np.sqrt(2), np.cos(th)])
+    for j, col, l in ((2, BLUE, 'valleys along z'), (0, RED, 'valleys along x and y')): c2 = B[j] ** 2; c_.plot(np.degrees(th), 1 / np.sqrt(c2 / mt ** 2 + (1 - c2) / (mt * ml)), color=col, lw=2.5, label=l)
+    c_.axvline(54.74, color=GREY, ls=':'); c_.text(55.5, .465, '[111]', fontsize=9); c_.set_xticks([0, 30, 60, 90]); c_.set_ylim(.15, .48); c_.set_xlabel('angle of the field from [001] towards [110] (degrees)'); c_.set_ylabel('cyclotron mass / electron mass'); c_.legend(loc='lower right', fontsize=9); c_.set_title('Silicon: the mass depends on direction')
+    plt.tight_layout()
+    save('H1033-1-conduction-band')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
