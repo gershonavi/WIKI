@@ -66565,6 +66565,26 @@ def _l5442():
     plt.tight_layout()
     save('L5442-1-transmittance')
 
+@fig('L2331-1-ghz-state')
+def _l2331():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    w = 0.36; lab = ['XXX', 'XYY', 'YXY', 'YYX', 'M']
+    q = [1, -1, -1, -1, 4]; l = [-1, -1, -1, -1, 2]
+    x = np.arange(5)
+    ax[0].bar(x - w / 2, q, w, color=BLUE, label='GHZ state'); ax[0].bar(x + w / 2, l, w, color=RED, label='best local assignment')
+    ax[0].errorbar([4 - w / 2], [3.4113], yerr=[0.0054], fmt='o', color='k', ms=6, label='measured: 3.411')
+    ax[0].axhline(0, color='k', lw=0.8); ax[0].set_xticks(x); ax[0].set_xticklabels(lab)
+    ax[0].set_ylabel('value'); ax[0].set_title('Four settings and M = XXX - XYY - YXY - YYX'); ax[0].legend(fontsize=9, loc='upper left')
+    ph = np.linspace(0, 2 * np.pi, 400)
+    for N, c in [(1, 'gray'), (3, BLUE), (8, RED)]: ax[1].plot(ph, np.cos(N * ph), color=c, lw=2, label=f'N = {N}')
+    ax[1].set_xlabel('phase per particle (rad)'); ax[1].set_ylabel('parity signal'); ax[1].set_title('N particles turn N times faster'); ax[1].legend(fontsize=9, loc='upper right')
+    N = np.arange(3, 22, 2)
+    ax[2].semilogy(N, 2.0 ** (N - 1), 'o-', color=BLUE, label='GHZ state')
+    ax[2].semilogy(N, 2.0 ** ((N - 1) / 2), 's-', color=RED, label='local bound')
+    ax[2].set_xticks(N[::2]); ax[2].set_xlabel('number of particles N (odd)'); ax[2].set_ylabel('Mermin combination'); ax[2].set_title('The gap grows exponentially'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2331-1-ghz-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
