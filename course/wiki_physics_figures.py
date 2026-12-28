@@ -72515,6 +72515,23 @@ def _l7011():
     plt.tight_layout()
     save('L7011-1-spallation')
 
+@fig('L7013-1-frame-dragging')
+def _l7013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    G, c, J = 6.6743e-11, 2.99792458e8, 5.86e33; mas = 3.15576e7 * 180 / np.pi * 3.6e6
+    a = ax[0]; r = np.logspace(np.log10(6.371e6), np.log10(4.3e7), 200)
+    a.loglog(r / 1e3, 2 * G * J / c**2 / r**3 * mas, color=BLUE, lw=2.8)
+    for x, n in ((6.371e6, 'ground'), (1.227e7, 'LAGEOS, LARES 2'), (4.216e7, 'geostationary')):
+        y = 2 * G * J / c**2 / x**3 * mas; a.plot([x / 1e3], [y], 'o', color=RED, ms=9); a.text(x / 1e3 * (0.93 if n[0] == 'g' and n[1] == 'e' else 1.07), y, n, va='center', ha='right' if n.startswith('geo') else 'left')
+    a.set_xticks([7000, 10000, 20000, 40000]); a.set_xticklabels(['7000', '10000', '20000', '40000']); a.minorticks_off(); a.set_xlabel('distance from the centre (km)'); a.set_ylabel('dragging (milliarcsec per year)'); a.set_title('Around the Earth')
+    b = ax[1]
+    b.errorbar([0], [37.2], [7.2], fmt='o', color=RED, ms=10, capsize=8, lw=2, label='measured, 37.2 ± 7.2'); b.axhline(39.2, color=BLUE, lw=2.2, label='general relativity, 39.2'); b.axhline(0, color='k', ls='--', lw=1.8, label='Newton, 0')
+    b.set_xlim(-1, 1); b.set_xticks([]); b.set_ylim(-5, 60); b.set_ylabel('gyroscope drift (milliarcsec per year)'); b.legend(loc='center right', fontsize=9, bbox_to_anchor=(1, 0.3)); b.set_title('Gravity Probe B')
+    d = ax[2]; s = np.linspace(0, 1, 400); w = 1 / (2 * 4.9255e-5) * s / (1 + np.sqrt(1 - s**2)) / 2 / np.pi
+    d.plot(s, w, color=BLUE, lw=2.8); d.plot([0.9], [1013], 'o', color=RED, ms=9); d.text(0.38, 1040, 'spin 0.9: 1010 Hz', color=RED); d.set_xlabel('spin of the black hole'); d.set_ylabel('turns per second at the horizon'); d.set_title('Ten solar masses')
+    plt.tight_layout()
+    save('L7013-1-frame-dragging')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

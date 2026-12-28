@@ -7637,3 +7637,7 @@ Status: proposed, not yet edited.
 ## 1826. Spallation
 - The text credits Glenn T. Seaborg with coining the nuclear term in 1947, while its first reference is cited for a 1937 dissertation; the two dates should be reconciled or the sentence reworded.
 - Status: proposed, not yet edited.
+
+## 1827. Frame-dragging
+- The paragraph on stars near the Galactic Center gives the announcement of 16 April 2020 as a confirmation of frame-dragging. That result (GRAVITY Collaboration, star S2) is the Schwarzschild precession of the orbit within its plane, which occurs around a non-rotating mass as well; frame-dragging of the S-star orbits has not been detected.
+- Status: proposed, not yet edited.
