@@ -7752,3 +7752,7 @@ Status: proposed, not yet edited.
 - The reference to Farman, Gardiner and Shanklin (1985) spells the third author "Shankin, J. D."; the name is Jonathan Shanklin.
 - The derivation is introduced as using the "real gas law"; the equation PV = nRT that follows is the ideal gas law.
 - Status: proposed, not yet edited.
+
+## 1854. Hodge star operator
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

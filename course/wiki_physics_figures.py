@@ -73025,6 +73025,23 @@ def _l6021():
     plt.tight_layout()
     save('L6021-1-dobson-unit')
 
+@fig('L7014-1-hodge-star')
+def _l7014():
+    fig_ = plt.figure(figsize=(16, 4.8)); a = fig_.add_subplot(131); b = fig_.add_subplot(132, projection='3d'); d = fig_.add_subplot(133)
+    def arrow(ax, v, c, t, dx=0.12, dy=0.12): ax.annotate('', xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=c, lw=2.8, mutation_scale=18)); ax.text(v[0] + dx, v[1] + dy, t, color=c, fontsize=12)
+    arrow(a, (3, 4), BLUE, 'v = (3, 4)'); arrow(a, (-4, 3), RED, '*v = (-4, 3)', -0.6, 0.25); arrow(a, (-3, -4), 'gray', '**v = -v', -0.4, -0.55)
+    a.plot([0.45, 0.45 - 0.6, -0.6], [0.6, 0.6 + 0.45, 0.45], color='k', lw=1); a.set_xlim(-6, 6); a.set_ylim(-5.3, 5.3); a.set_aspect('equal'); a.axhline(0, color='gray', lw=0.6); a.axvline(0, color='gray', lw=0.6); a.set_title('Plane: a quarter turn')
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    u, v = np.array([1, 2, 0.0]), np.array([0, 1, 3.0]); w = np.cross(u, v)
+    b.add_collection3d(Poly3DCollection([[0 * u, u, u + v, v]], color=BLUE, alpha=0.35)); b.quiver(0, 0, 0, *u, color=BLUE, lw=2, arrow_length_ratio=0.12); b.quiver(0, 0, 0, *v, color=BLUE, lw=2, arrow_length_ratio=0.12); b.quiver(0, 0, 0, *w, color=RED, lw=2.8, arrow_length_ratio=0.08)
+    b.text(*(u + v) * 0.55, 'area 6.8', color=BLUE, fontsize=11); b.text(4.3, -2.2, 1.5, 'length 6.8', color=RED, fontsize=11); b.set_xlim(0, 6); b.set_ylim(-3, 3); b.set_zlim(0, 4); b.view_init(22, -58); b.set_title('Space: a plate becomes its normal')
+    k = np.linspace(0, 4, 5)
+    c = np.linspace(0.5, 2, 100)
+    for kk, col, t in ((0, BLUE, 'k = 0'), (1, GREEN, 'k = 1'), (2, RED, 'k = 2 (electromagnetism)'), (3, 'purple', 'k = 3')): d.plot(c, c**(4 - 2 * kk), color=col, lw=2.6, label=t)
+    d.set_yscale('log'); d.set_xlabel('factor by which all lengths are stretched'); d.set_ylabel('factor multiplying the star'); d.legend(); d.set_title('Four dimensions: change of scale')
+    plt.tight_layout()
+    save('L7014-1-hodge-star')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
