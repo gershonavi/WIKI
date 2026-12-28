@@ -1585,3 +1585,4 @@ import WikiPhysics.Pseudoscalar
 import WikiPhysics.MolecularPhysicsBasics
 import WikiPhysics.ScatteringAmplitude
 import WikiPhysics.CandelaUnit
+import WikiPhysics.ElectronScatteringBasics
