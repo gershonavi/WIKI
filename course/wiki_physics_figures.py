@@ -73813,6 +73813,26 @@ def _l6113():
     plt.tight_layout()
     save('L6113-1-bjorken')
 
+@fig('H4030-1-recurrence-relation')
+def _h4030():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    for P, c in ((3500, RED), (4000, GREY), (6490, BLUE)):
+        y = [1.]
+        for n in range(240): y.append(1.004 * y[-1] - P / 1e6)
+        a.plot(range(241), y, color=c, lw=2.3); a.text(150, y[150] + (.05 if P < 6000 else -.16), f'payment {P}', color=c, fontsize=11, ha='center')
+    a.axhline(0, color=INK, lw=.8); a.set_ylim(-.05, 1.3); a.set_xlabel('month'); a.set_ylabel('balance (millions)'); a.set_title('Loan: a(n) = 1.004 a(n-1) - P')
+    b = ax[1]; t = np.linspace(0, 1, 20001); T = [np.trapezoid(t ** n * np.exp(t - 1), t) for n in range(13)]
+    F = [.632121]
+    for n in range(1, 13): F.append(1 - n * F[-1])
+    b.plot(range(13), T, 'o-', color=BLUE, lw=2, label='exact, and backward from 0 at n = 20'); b.plot(range(13), F, 's--', color=RED, lw=1.6, label='forward, six digits'); b.set_ylim(-.35, 1.05); b.legend(frameon=False, loc='upper center'); b.set_xlabel('$n$'); b.set_ylabel('$I_n$'); b.set_title(r'$I_n=1-n\,I_{n-1}$')
+    r = ax[2]; R = np.linspace(2.5, 4, 1100); x = .5 + 0 * R
+    for i in range(600): x = R * x * (1 - x)
+    X = []
+    for i in range(90): x = R * x * (1 - x); X.append(x)
+    r.plot(np.tile(R, 90), np.concatenate(X), ',', color=BLUE, alpha=.45, rasterized=True); r.axvline(3, color=RED, ls='--', lw=1); r.set_xlabel('$r$'); r.set_ylabel('long-run $x$'); r.set_title('Logistic recurrence')
+    plt.tight_layout()
+    save('H4030-1-recurrence-relation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

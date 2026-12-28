@@ -7909,3 +7909,7 @@ Status: proposed, not yet edited.
 ## 1891. James Bjorken
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1892. Recurrence relation
+- References, Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms": the entry gives "Second Edition" with the year 1990. 1990 is the first edition; the second appeared in 2001. Check the ISBN and the live text before editing.
+- Status: proposed, not yet edited.
