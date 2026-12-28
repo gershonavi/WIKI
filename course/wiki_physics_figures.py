@@ -69186,6 +69186,21 @@ def _l2348():
     plt.tight_layout()
     save('L2348-1-waste-heat')
 
+@fig('L2351-1-treatise')
+def _l2351():
+    fig_, ax = plt.subplots(2, 1, figsize=(14, 7), gridspec_kw={'height_ratios': [2.3, 1]})
+    a = ax[0]; a.axhline(0, color='gray', lw=2)
+    ev = [(1856, 'On Faraday\'s\nlines of force', BLUE, 1), (1861.5, 'On physical\nlines of force', BLUE, -1), (1865, 'A dynamical theory of the\nelectromagnetic field', BLUE, 1), (1871, 'Cavendish\nprofessorship', 'gray', -1), (1873, 'TREATISE\n1st edition', RED, 1.9), (1879, 'Maxwell dies', 'gray', -1), (1881, '2nd edition\n(Niven)', RED, 1), (1888, 'Hertz measures\nthe waves', GREEN, -1), (1892, '3rd edition\n(J. J. Thomson)', RED, 1.9), (1894, 'Heaviside\'s\nbook', GREEN, -1), (1901, 'light pressure\nmeasured', GREEN, -1)]
+    for x, s, c, h in ev:
+        a.plot([1893 if x == 1894 else x, x], [0, h], color=c, lw=1.5); a.plot([1893 if x == 1894 else x], [0], 'o', color=c, ms=9); a.text(x, h + (0.12 if h > 0 else -0.12), f'{s}\n({1893 if x == 1894 else int(x)})', ha='center', va='bottom' if h > 0 else 'top', fontsize=10.5, color=c)
+    a.set_ylim(-2.2, 3.1); a.set_xlim(1851, 1906); a.set_yticks([]); a.set_title('Before and after the Treatise')
+    b = ax[1]; n = ['I  Electrostatics', 'II  Electrokinematics', 'III  Magnetism', 'IV  Electromagnetism']; v = [13, 12, 8, 23]
+    b.barh(n[::-1], v[::-1], color=[RED, BLUE, BLUE, BLUE])
+    for i, y in enumerate(v[::-1]): b.text(y + 0.3, i, str(y), va='center', fontsize=11)
+    b.set_xlabel('number of chapters'); b.set_title('The four parts')
+    plt.tight_layout()
+    save('L2351-1-treatise')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
