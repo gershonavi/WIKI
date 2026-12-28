@@ -7093,3 +7093,8 @@ Status: proposed, not yet edited.
 ## 1692. Minor (linear algebra)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1693. Bohr magneton
+- Value table: the SI (9.2740100657(29)e-24 J/T) and eV/T rows are CODATA 2022, but the Gaussian row (9.2740100783(28)e-21 erg/G) is still the CODATA 2018 value. The two rows must have the same digits; the Gaussian value should be 9.2740100657(29)e-21 erg/G.
+- History: the Weiss magneton is given as 1.53e-24 J/T and "about 20% of the Bohr magneton"; 1.53/9.274 is 16.5%. One of the two numbers needs checking (Weiss's 1123.5 emu/mol corresponds to 1.87e-24 J/T, which is 20%).
+- Status: proposed, not yet edited.

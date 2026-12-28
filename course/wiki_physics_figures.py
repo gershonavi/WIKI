@@ -69946,6 +69946,19 @@ def _h2064():
     plt.tight_layout()
     save('H2064-1-minor')
 
+@fig('H3061-1-magneton')
+def _h3061():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; B = np.linspace(0, .6, 50); k = 2.00232 * 13.99624 / 2
+    a.plot(B, k * B, color=RED, lw=2.4, label='moment against the field'); a.plot(B, -k * B, color=BLUE, lw=2.4, label='moment along the field'); a.annotate('', (.35, k * .35), (.35, -k * .35), arrowprops=dict(arrowstyle='<->', color=INK, lw=1.8)); a.text(.365, -.6, '9.81 GHz\nat 0.35 T', fontsize=11.5); a.set_xlabel('magnetic field (T)'); a.set_ylabel('energy / h (GHz)'); a.legend(loc='upper left', fontsize=10); a.set_title('Two spin states of an electron')
+    b = ax[1]; B = np.linspace(0, 8, 300)
+    for T, c in [(1, BLUE), (4.2, GREEN), (300, RED)]: b.plot(B, np.tanh(.671714 * B / T), color=c, lw=2.4, label=f'{T} K')
+    b.plot(1, np.tanh(.671714), 'o', color=BLUE, ms=8); b.text(1.25, .55, '0.586 at 1 T, 1 K', fontsize=11); b.set_xlabel('magnetic field (T)'); b.set_ylabel('mean moment (Bohr magnetons)'); b.legend(fontsize=11, loc='center right', bbox_to_anchor=(1, .35)); b.set_title('Alignment: field against heat')
+    c = ax[2]; E = [('exactly one magneton', 0, 0, GREY), ('Kusch et al., 1952', 1146, 12, RED), ('Schwinger term', 1161.4, 0, GREEN), ('CODATA 2022', 1159.652, 0, BLUE)]
+    for i, (n, v, e, col) in enumerate(E[1:]): c.errorbar(v, i, xerr=e if e else None, fmt='o', color=col, ms=9, capsize=6, lw=2)
+    c.set_yticks(range(3)); c.set_yticklabels([q[0] for q in E[1:]]); c.set_ylim(-.6, 2.7); c.set_xlim(1125, 1175); c.set_xlabel('(moment / Bohr magneton - 1), in millionths'); c.set_title('The electron moment exceeds one magneton')
+    plt.tight_layout()
+    save('H3061-1-magneton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
