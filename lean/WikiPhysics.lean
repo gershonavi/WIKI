@@ -1584,3 +1584,4 @@ import WikiPhysics.ShubnikovDeHaas
 import WikiPhysics.Pseudoscalar
 import WikiPhysics.MolecularPhysicsBasics
 import WikiPhysics.ScatteringAmplitude
+import WikiPhysics.CandelaUnit
