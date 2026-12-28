@@ -1593,3 +1593,4 @@ import WikiPhysics.QuantumFourierBasics
 import WikiPhysics.Femtosecond
 import WikiPhysics.DiracConeGraphene
 import WikiPhysics.SunyaevZeldovich
+import WikiPhysics.NewtonOpticks
