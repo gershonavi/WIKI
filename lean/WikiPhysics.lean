@@ -1605,3 +1605,4 @@ import WikiPhysics.ScalarPhysics
 import WikiPhysics.RadioactiveContamination
 import WikiPhysics.ThinFilm
 import WikiPhysics.CloningVector
+import WikiPhysics.FroudeNumber
