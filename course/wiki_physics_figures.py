@@ -72073,6 +72073,25 @@ def _l6005():
     plt.tight_layout()
     save('L6005-1-thermal-wavelength')
 
+@fig('H4006-1-algebraic-number')
+def _h4006():
+    import itertools
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for d, H, c, s in ((4, 2, '#9db8dd', 2), (3, 3, GREEN, 5), (2, 5, ORANGE, 14), (1, 6, RED, 34)):
+        Z = []
+        for co in itertools.product(range(-H, H + 1), repeat=d + 1):
+            if co[0] > 0: Z.append(np.roots(co))
+        Z = np.concatenate(Z); a.scatter(Z.real, Z.imag, s=s, color=c, lw=0, label=f'degree {d}', zorder=5 - d)
+    a.set_xlim(-2, 2); a.set_ylim(-1.7, 1.7); a.set_aspect('equal'); a.set_xlabel('real part'); a.set_ylabel('imaginary part'); a.set_title('Roots of small integer polynomials'); h, l = a.get_legend_handles_labels(); a.legend(h[::-1], l[::-1], loc='upper right', fontsize=8, framealpha=.9)
+    b = ax[1]; x = np.linspace(-2.25, 2.2, 400); b.plot(x, x ** 3 - 3 * x + 1, color=BLUE, lw=2.2); b.axhline(0, color=INK, lw=1); r = [2 * np.cos(np.radians(t)) for t in (40, 80, 160)]; b.scatter(r, [0] * 3, color=RED, s=50, zorder=5)
+    for t, z, dx, dy in ((40, r[0], .1, -1.0), (80, r[1], .05, .45), (160, r[2], .12, -.95)): b.text(z + dx, dy, f'$2\\cos {t}^\\circ$', color=RED, fontsize=12)
+    b.set_ylim(-3.4, 4.2); b.set_xlabel('$x$'); b.set_title('$x^3-3x+1$: three conjugates')
+    q = ax[2]; Q = np.arange(1, 1001); e = [abs(np.sqrt(2) - np.round(np.sqrt(2) * k) / k) for k in Q]; q.loglog(Q, e, '.', color=BLUE, ms=3, label=r'best $|\sqrt{2}-p/q|$'); q.loglog(Q, 1 / (3 * Q ** 2.), color=RED, lw=2, label=r'bound $1/(3q^2)$')
+    for k, qq in ((1, 10), (2, 100)): q.scatter([qq], [10. ** (-[2, 6][k - 1])], s=70, color=ORANGE, marker='D', zorder=5, label="Liouville's number" if k == 1 else None)
+    q.text(130, .7e-6, r'$q=10^{2!}$', fontsize=11, color=ORANGE); q.set_xlabel('denominator $q$'); q.set_ylabel('distance'); q.set_ylim(1e-7, 1); q.set_title('How well fractions approximate'); q.legend(frameon=False, fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('H4006-1-algebraic-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

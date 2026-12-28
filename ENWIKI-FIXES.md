@@ -7548,3 +7548,7 @@ Status: proposed, not yet edited.
 ## 1804. Thermal de Broglie wavelength
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1805. Algebraic number
+- No errors found.
+- Status: proposed, not yet edited.
