@@ -7601,3 +7601,7 @@ Status: proposed, not yet edited.
 ## 1817. Pyrometer
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1818. Diffraction-limited system
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

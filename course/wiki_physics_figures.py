@@ -72334,6 +72334,30 @@ def _l6009():
     plt.tight_layout()
     save('L6009-1-pyrometer')
 
+@fig('L7009-1-diffraction-limit')
+def _l7009():
+    from scipy.special import j1
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for x0, orders, t, c in ((0, (0,), 'one order:\nno image of the stripes', RED), (4.2, (0, 1), 'two orders:\nstripes appear', GREEN)):
+        for k in range(9): a.plot([x0 - 0.8 + 0.2 * k] * 2, [-0.12, 0.12], color='k', lw=3)
+        a.plot([x0 - 1.0, x0 + 1.0], [2, 2], color=BLUE, lw=6, alpha=0.5); a.text(x0, 2.12, 'lens', ha='center', color=BLUE)
+        if x0 == 0:
+            a.annotate('', xy=(0, 1.95), xytext=(0, 0.15), arrowprops=dict(arrowstyle='->', color=c, lw=2)); a.annotate('', xy=(1.75, 1.7), xytext=(0, 0.15), arrowprops=dict(arrowstyle='->', color='gray', lw=1.6)); a.annotate('', xy=(-1.75, 1.7), xytext=(0, 0.15), arrowprops=dict(arrowstyle='->', color='gray', lw=1.6)); a.annotate('', xy=(0, -0.15), xytext=(0, -1.2), arrowprops=dict(arrowstyle='->', color='k', lw=1.6))
+        else:
+            a.annotate('', xy=(x0 - 0.9, 1.95), xytext=(x0, 0.15), arrowprops=dict(arrowstyle='->', color=c, lw=2)); a.annotate('', xy=(x0 + 0.9, 1.95), xytext=(x0, 0.15), arrowprops=dict(arrowstyle='->', color=c, lw=2)); a.annotate('', xy=(x0, -0.15), xytext=(x0 + 0.55, -1.2), arrowprops=dict(arrowstyle='->', color='k', lw=1.6))
+        a.text(x0, -1.95, t, ha='center', color=c)
+    a.set_xlim(-2.2, 6.2); a.set_ylim(-2.3, 2.6); a.axis('off'); a.set_title("Abbe's argument")
+    b = ax[1]; r = np.linspace(-800, 800, 1201) + 1e-6
+    for na, c in ((0.4, 'gray'), (0.95, BLUE), (1.4, RED)):
+        u = 2 * np.pi * na * r / 500; b.plot(r, (2 * j1(u) / u)**2, color=c, lw=2.5, label=f'aperture {na:g}')
+    b.set_xlabel('distance from centre (nm)'); b.set_ylabel('intensity'); b.legend(); b.set_title('Image of a point, 500 nm light')
+    d = ax[2]; N = np.linspace(2, 22, 200); w = 2.44 * 0.5 * N; g = 40 * (2.8 / N)**2
+    d.plot(N, w, color=BLUE, lw=2.2, ls='--', label='diffraction'); d.plot(N, g, color=GREEN, lw=2.2, ls=':', label='lens errors (model)'); d.plot(N, np.hypot(w, g), color=RED, lw=2.8, label='both')
+    d.set_ylim(0, 45); d.set_xlabel('f-number'); d.set_ylabel('spot diameter (micrometre)'); d.legend(); d.set_title('Best aperture of a camera')
+    plt.tight_layout()
+    save('L7009-1-diffraction-limit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
