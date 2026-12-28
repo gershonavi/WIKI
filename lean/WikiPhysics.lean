@@ -1528,3 +1528,4 @@ import WikiPhysics.VectorFieldBasics
 import WikiPhysics.NeutronElectricDipole
 import WikiPhysics.Transmittance
 import WikiPhysics.RayleighJeansLaw
+import WikiPhysics.SymmetricSpace
