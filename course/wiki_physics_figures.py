@@ -72667,6 +72667,25 @@ def _l6016():
     plt.tight_layout()
     save('L6016-1-brockhouse')
 
+@fig('L6017-1-kayser')
+def _l6017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    n = np.arange(3, 14); k = 27419.5 - 109678 / n ** 2
+    cols = [RED, '#2aa7c9', '#4b3fd0', '#6a2fb8'] + ['#7a2f9a'] * 7
+    for x, c in zip(k, cols): ax[0].plot([x, x], [0.15, 1], color=c, lw=2.6)
+    ax[0].axvline(27419.5, color='gray', ls='--'); ax[0].text(26900, 1.03, 'limit A', fontsize=10, color='gray', ha='right')
+    for i in range(4): ax[0].text(k[i] + (-350 if i == 2 else 350 if i == 3 else 0), 0.06, 'n=%d\n%.0f nm' % (n[i], 1e7 / k[i]), ha='center', va='center', fontsize=9.5)
+    ax[0].set_ylim(-0.08, 1.12); ax[0].set_xlim(14300, 28400); ax[0].set_yticks([]); ax[0].set_xlabel('wavenumber (kayser = 1 per cm)'); ax[0].set_title('Hydrogen lines converge to a limit')
+    p = np.linspace(0, 10, 200)
+    for K, c, s in ((2.0, BLUE, 'cold'), (0.5, GREEN, 'warmer'), (0.12, RED, 'hot')): ax[1].plot(p, K * p / (1 + K * p), color=c, lw=2.6, label=s)
+    ax[1].axhline(1, color='gray', ls=':'); ax[1].text(5.6, 1.02, 'one full layer', color='gray', fontsize=10); ax[1].set_ylim(0, 1.12); ax[1].set_xlabel('gas pressure (relative)'); ax[1].set_ylabel('share of the surface covered'); ax[1].set_title('Adsorption (simple one-layer model)'); ax[1].legend(fontsize=10, loc='lower right')
+    ev = [(1853, 'born, Bingen'), (1879, 'doctorate, Berlin'), (1881, 'coins "adsorption"'), (1885, 'Hannover; with Runge'), (1890, 'series in alkali spectra'), (1895, 'helium in the air; Bonn'), (1900, 'Handbuch, volume 1'), (1932, 'Handbuch, volume 8'), (1940, 'died, Bonn')]
+    b = ax[2]; b.plot([0, 0], [1851, 1942], color=BLUE, lw=3); off = {1879: -1.5, 1881: 0.2, 1885: 0.6, 1890: 0, 1895: 0, 1900: 0.8}
+    for y, s in ev: b.plot([0], [y], 'o', color=RED if y == 1890 else BLUE, ms=8); b.text(0.12, y + off.get(y, 0), '%d  %s' % (y, s), va='center', fontsize=10.5, color=RED if y == 1890 else 'black')
+    b.set_xlim(-0.2, 3); b.set_ylim(1944, 1849); b.axis('off'); b.set_title('Timeline')
+    plt.tight_layout()
+    save('L6017-1-kayser')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
