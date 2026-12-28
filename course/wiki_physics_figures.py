@@ -72358,6 +72358,27 @@ def _l7009():
     plt.tight_layout()
     save('L7009-1-diffraction-limit')
 
+@fig('L7010-1-flashlamp')
+def _l7010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 2.5, 500)
+    a.plot(t, 1 / (1 + t / 0.44)**2, color=BLUE, lw=2.5, label='capacitor only (camera)')
+    # capacitor + inductor + lamp: L I' + K0 sqrt(I) = V, C V' = -I
+    L, C, K, V, I = 1e-4, 1e-4, 9.0, 1000.0, 1e-3; dt = 1e-7; Is = []
+    for i in range(int(2.5e-3 / dt)):
+        I = max(I + dt * (V - K * np.sqrt(max(I, 0))) / L, 0); V -= dt * I / C; Is.append(I)
+    Is = np.array(Is); tt = np.arange(len(Is)) * dt * 1e3
+    a.plot(tt[::50], (Is / Is.max())[::50], color=RED, lw=2.5, label='with a coil, 0.1 mF and 0.1 mH'); a.set_xlabel('time (ms)'); a.set_ylabel('current / peak'); a.legend(); a.set_title('Shape of the flash')
+    b = ax[1]; l = np.linspace(0.12, 2, 500) * 1e-6
+    def B(T): return 2 * 6.626e-34 * 2.998e8**2 / l**5 / (np.exp(6.626e-34 * 2.998e8 / (l * 1.381e-23 * T)) - 1) * np.pi * 1e-15
+    b.plot(l * 1e9, B(9800), color=BLUE, lw=2.5, label='9800 K'); b.plot(l * 1e9, B(5772), color=RED, lw=2.5, label='5772 K (Sun)'); b.axvspan(380, 750, color='gold', alpha=0.2); b.text(470, B(9800).max() * 1.0, 'visible')
+    b.set_xlabel('wavelength (nm)'); b.set_ylabel('power per area and wavelength (10¹⁵ W/m³)'); b.legend(); b.set_title('Black body limit of a dense arc')
+    d = ax[2]; T = np.logspace(-2, 1, 100); Ex = 100 * np.sqrt(T)
+    d.loglog(T, Ex, color='k', lw=2.8, label='explosion energy'); d.fill_between(T, 0.6 * Ex, Ex, color=RED, alpha=0.35, label='fails within about 100 flashes'); d.fill_between(T, 0.3 * Ex, 0.6 * Ex, color='orange', alpha=0.3, label='thousands'); d.fill_between(T, 0.5, 0.3 * Ex, color=GREEN, alpha=0.3, label='millions')
+    d.set_ylim(1, 500); d.set_xlabel('flash duration (ms)'); d.set_ylabel('energy (% of explosion energy at 1 ms)'); d.legend(fontsize=9, loc='upper left'); d.set_title('How hard may it be driven?')
+    plt.tight_layout()
+    save('L7010-1-flashlamp')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
