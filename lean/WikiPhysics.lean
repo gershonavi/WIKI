@@ -1522,3 +1522,4 @@ import WikiPhysics.Positron
 import WikiPhysics.GeostrophicWind
 import WikiPhysics.NetForceArticle
 import WikiPhysics.GaugeGroupBasics
+import WikiPhysics.Photovoltaics
