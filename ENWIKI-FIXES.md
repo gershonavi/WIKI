@@ -7682,3 +7682,7 @@ Status: proposed, not yet edited.
 - The fouling section says that the thermal resistance of a deposit is found as the product of its average thickness and its thermal conductivity. It is the quotient: thickness divided by conductivity.
 - The Dittus-Boelter section gives the exponent of the Prandtl number for cooling as 0.33; the correlation is normally quoted with 0.3 for cooling and 0.4 for heating (e.g. Incropera, Fundamentals of Heat and Mass Transfer).
 - Status: proposed, not yet edited.
+
+## 1837. Pauli matrices
+- No errors found.
+- Status: proposed, not yet edited.

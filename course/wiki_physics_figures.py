@@ -72702,6 +72702,22 @@ def _l6013():
     plt.tight_layout()
     save('L6013-1-heat-transfer-coefficient')
 
+@fig('H4010-1-pauli-matrices')
+def _h4010():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 360, 400); a.plot(t, np.cos(np.radians(t) / 2) ** 2, color=BLUE, lw=2.4, label=r'spin "up": $\cos^2(\theta/2)$'); a.plot(t, np.sin(np.radians(t) / 2) ** 2, color=RED, lw=1.8, ls='--', label=r'spin "down": $\sin^2(\theta/2)$')
+    for x, y in ((0, 1), (60, .75), (90, .5), (180, 0)): a.scatter([x], [y], color=ORANGE, s=60, zorder=5); a.text(x + 7, y + .02, f'{100 * y:.0f}%', fontsize=11)
+    a.set_xticks(range(0, 361, 90)); a.set_xlabel(r'angle $\theta$ between preparation and measurement (deg)'); a.set_ylabel('probability'); a.set_ylim(-.05, 1.28); a.set_title('Measuring a tilted spin'); a.legend(frameon=False, loc='upper center', ncol=1)
+    b = ax[1]; S = [['$\\sigma_z^{(1)}$', '$\\sigma_z^{(2)}$', '$\\sigma_z^{(1)}\\sigma_z^{(2)}$'], ['$\\sigma_x^{(2)}$', '$\\sigma_x^{(1)}$', '$\\sigma_x^{(1)}\\sigma_x^{(2)}$'], ['$\\sigma_z^{(1)}\\sigma_x^{(2)}$', '$\\sigma_x^{(1)}\\sigma_z^{(2)}$', '$\\sigma_y^{(1)}\\sigma_y^{(2)}$']]
+    for r in range(3):
+        for k in range(3): b.add_patch(Rectangle((k + .04, 2 - r + .04), .92, .92, fc='#dbe9ff', ec=BLUE)); b.text(k + .5, 2.5 - r, S[r][k], ha='center', va='center', fontsize=15)
+        b.text(3.15, 2.5 - r, r'$\to +1$', va='center', fontsize=14, color=GREEN); b.text(r + .5, -.22, r'$\downarrow$', ha='center', fontsize=14, color=GREEN if r < 2 else RED); b.text(r + .5, -.55, '$+1$' if r < 2 else '$-1$', ha='center', fontsize=15, color=GREEN if r < 2 else RED)
+    b.set_xlim(-.1, 3.8); b.set_ylim(-.7, 3.1); b.set_aspect('equal'); b.axis('off'); b.set_title('Products of commuting measurements')
+    q = ax[2]; q.axvspan(-6, 4, color=GREY, alpha=.25); q.axvline(4, color=INK, lw=2); q.axvline(6, color=BLUE, lw=2, ls='--'); q.errorbar([5.46], [1], xerr=[.04], fmt='o', color=RED, ms=8, capsize=5)
+    q.text(3.95, 1.72, 'predetermined\nvalues: at most 4', ha='right', fontsize=11); q.text(6.03, 1.72, 'quantum: 6', color=BLUE, fontsize=11); q.text(5.46, 1.12, r'$5.46\pm0.04$', ha='center', color=RED, fontsize=12); q.text(4.95, .8, 'two trapped ions\n(Innsbruck, 2009)', ha='center', va='top', fontsize=10)
+    q.set_xlim(2, 7); q.set_ylim(0, 2.1); q.set_yticks([]); q.set_xlabel('sum of the six products'); q.set_title("Mermin's square: experiment")
+    plt.tight_layout()
+    save('H4010-1-pauli-matrices')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1,0 +1,142 @@
+'''מטריצות פאולי''' (באנגלית: '''Pauli matrices''') הן שלוש [[מטריצה|מטריצות]] של 2 על 2:
+:<math>\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.</math>
+[[וולפגנג פאולי]] הכניס אותן ב-1927 כדי לתאר את ה[[ספין (פיזיקה)|ספין]] של האלקטרון. אלקטרון הוא מגנט זעיר, וכשמודדים את הכיוון שלו לאורך ציר כלשהו מקבלים תמיד אחת משתי תשובות, "למעלה" או "למטה". מטריצת פאולי מייצגת מדידה כזאת לאורך אחד מהצירים <math>x</math>, <math>y</math> או <math>z</math>.
+
+מאותה סיבה הן מופיעות בכל מערכת של שני מצבים: ה[[קיוביט]] של מחשב קוונטי, קיטוב של אור, או אטום שיכול להיות ברמה אחת מתוך שתיים. מתמטית הן הדרך הפשוטה ביותר לתאר סיבובים במרחב, והיא חושפת תכונה מפתיעה: סיבוב של 360 מעלות אינו מחזיר אלקטרון למצבו.
+
+[[קובץ:H4010-1-pauli-matrices.svg|ממוזער|900px|משמאל: ההסתברות למדוד ספין "למעלה" לאורך ציר המוטה בזווית θ מהכיוון שבו הספין הוכן. במרכז: ריבוע מרמין, תשע מדידות של שני ספינים; מכפלת כל שורה ועמודה היא 1, פרט לעמודה האחרונה. מימין: התוצאה שנמדדה ביונים לכודים, מעל הגבול של כל תאוריה שבה לתוצאות יש ערך קבוע מראש.]]
+
+== מה המטריצות אומרות ==
+מצב של ספין הוא עמודה של שני מספרים מרוכבים, <math>\binom ab</math>, עם <math>|a|^2+|b|^2=1</math>. <math>|a|^2</math> היא ההסתברות למדוד "למעלה" לאורך <math>z</math>. מודדים גודל המיוצג במטריצה <math>A</math>: התוצאות האפשריות הן [[ערך עצמי|הערכים העצמיים]], ואחרי המדידה המערכת נמצאת ב[[וקטור עצמי]] המתאים. התנע הזוויתי של הספין הוא <math>\mathbf S=\tfrac\hbar2\boldsymbol\sigma</math>.
+{| class="wikitable" style="text-align:center"
+! מטריצה !! תוצאה <math>+1</math> !! תוצאה <math>-1</math>
+|-
+| <math>\sigma_z</math> || <math>\binom10</math> || <math>\binom01</math>
+|-
+| <math>\sigma_x</math> || <math>\tfrac1{\sqrt2}\binom11</math> || <math>\tfrac1{\sqrt2}\binom1{-1}</math>
+|-
+| <math>\sigma_y</math> || <math>\tfrac1{\sqrt2}\binom1i</math> || <math>\tfrac1{\sqrt2}\binom1{-i}</math>
+|}
+'''בדיקה:''' <math>\sigma_y\binom1i=\binom{-i\cdot i}{i}=\binom1i</math>.
+
+'''דוגמה, שלושה מגנטים בטור.''' אטומים עוברים ב[[ניסוי שטרן-גרלך|מגנט שטרן–גרלך]] לאורך <math>z</math>, ולוקחים רק את אלה שיצאו למעלה, <math>\binom10</math>. מודדים לאורך <math>x</math>. <math>\binom10=\tfrac1{\sqrt2}\left[\tfrac1{\sqrt2}\binom11+\tfrac1{\sqrt2}\binom1{-1}\right]</math>, ולכן חצי מהם יוצאים לכל צד. לוקחים את <math>+_x</math> ומודדים שוב לאורך <math>z</math>: שוב חצי למעלה וחצי למטה. המדידה באמצע מחקה את המידע הקודם. במטריצות זה מתבטא בכך ש-<math>\sigma_x\sigma_z\ne\sigma_z\sigma_x</math>.
+
+לכל אחת מהן [[עקבה]] 0 ו[[דטרמיננטה]] <math>-1</math>. הן [[מטריצה הרמיטית|הרמיטיות]] (שוות לשחלוף הצמוד), ולכן ערכיהן העצמיים ממשיים, והן גם [[מטריצה אוניטרית|אוניטריות]].
+
+== כללי הכפל ==
+=== הטבלה ===
+כופלים ישירות. <math>\sigma_x^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}^2=I</math>, וכך גם לשתיים האחרות. ו-
+:<math>\sigma_x\sigma_y=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z,\qquad\sigma_y\sigma_x=-i\sigma_z.</math>
+באותה דרך <math>\sigma_y\sigma_z=i\sigma_x</math> ו-<math>\sigma_z\sigma_x=i\sigma_y</math>. הסדר המעגלי <math>x\to y\to z\to x</math> נותן <math>+i</math>, וההפוך <math>-i</math>. מכאן
+:<math>[\sigma_x,\sigma_y]=\sigma_x\sigma_y-\sigma_y\sigma_x=2i\sigma_z,\qquad\sigma_x\sigma_y+\sigma_y\sigma_x=0.</math>
+הנוסחה הראשונה היא כלל החילוף של [[תנע זוויתי]], <math>[S_x,S_y]=i\hbar S_z</math>, וממנה נובע [[עקרון אי הוודאות]] לספין. השנייה אומרת שהן '''אנטי-חילופיות'''.
+
+=== נוסחה אחת לכולן ===
+לווקטור רגיל <math>\mathbf a=(a_x,a_y,a_z)</math> מתאימים מטריצה
+:<math>\mathbf a\cdot\boldsymbol\sigma=a_x\sigma_x+a_y\sigma_y+a_z\sigma_z=\begin{pmatrix}a_z&a_x-ia_y\\a_x+ia_y&-a_z\end{pmatrix}.</math>
+'''משפט.'''
+:<math>(\mathbf a\cdot\boldsymbol\sigma)(\mathbf b\cdot\boldsymbol\sigma)=(\mathbf a\cdot\mathbf b)\,I+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma.</math>
+# פותחים סוגריים ומקבלים תשעה מחוברים <math>a_jb_k\sigma_j\sigma_k</math>.
+# שלושת המחוברים עם <math>j=k</math> נותנים <math>(a_xb_x+a_yb_y+a_zb_z)I</math>, כי <math>\sigma_j^2=I</math>.
+# השישה האחרים באים בזוגות. למשל <math>a_xb_y\,\sigma_x\sigma_y+a_yb_x\,\sigma_y\sigma_x=i(a_xb_y-a_yb_x)\sigma_z</math>, וזה הרכיב השלישי של ה[[מכפלה וקטורית]].
+המכפלה הסקלרית והווקטורית הן אפוא שני חלקים של מכפלה אחת. עבור <math>\mathbf a=\mathbf b</math> המכפלה הווקטורית נעלמת: <math>(\mathbf a\cdot\boldsymbol\sigma)^2=|\mathbf a|^2I</math>. לכן הערכים העצמיים של <math>\mathbf a\cdot\boldsymbol\sigma</math> הם <math>\pm|\mathbf a|</math>.
+
+== כל מטריצה 2 על 2 ==
+ארבע המטריצות <math>I,\sigma_x,\sigma_y,\sigma_z</math> הן בסיס. לכל מטריצה <math>M</math>
+:<math>M=c_0I+\mathbf c\cdot\boldsymbol\sigma,\qquad c_0=\tfrac12\mathrm{tr}\,M,\quad c_k=\tfrac12\mathrm{tr}(M\sigma_k).</math>
+הסיבה: <math>\mathrm{tr}(\sigma_j\sigma_k)</math> היא 2 אם <math>j=k</math> ו-0 אחרת, ולכן הכפלה ב-<math>\sigma_k</math> ועקבה בוררות את <math>c_k</math>. אם <math>M</math> הרמיטית המקדמים ממשיים.
+
+'''דוגמה: ערכים עצמיים בלי משוואה אופיינית.''' <math>M=\begin{pmatrix}3&1-2i\\1+2i&-1\end{pmatrix}</math>. <math>c_0=\tfrac{3-1}2=1</math>, <math>c_z=\tfrac{3+1}2=2</math>, ומהפינה <math>c_x=1,\ c_y=2</math>. אורך הווקטור <math>(1,2,2)</math> הוא 3. לכן הערכים העצמיים <math>1\pm3</math>, כלומר 4 ו-<math>-2</math>. בדיקה: סכומם 2 ומכפלתם <math>-8=\det M</math>. כל מערכת קוונטית של שתי רמות נפתרת כך: מרווח האנרגיות הוא פעמיים אורך הווקטור.
+
+== ספין בכיוון כלשהו ==
+מדידה לאורך וקטור יחידה <math>\mathbf n</math> היא <math>\mathbf n\cdot\boldsymbol\sigma</math>. עבור <math>\mathbf n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)</math> פותרים <math>(\mathbf n\cdot\boldsymbol\sigma)\binom ab=\binom ab</math>:
+# השורה הראשונה: <math>a\cos\theta+b\,e^{-i\varphi}\sin\theta=a</math>, ולכן <math>b=a\,e^{i\varphi}\dfrac{1-\cos\theta}{\sin\theta}=a\,e^{i\varphi}\tan\tfrac\theta2</math>.
+# מנרמלים: המצב הוא <math>\binom{\cos(\theta/2)}{e^{i\varphi}\sin(\theta/2)}</math>.
+ההסתברות שספין שהוכן בכיוון <math>\mathbf n</math> יימדד למעלה לאורך <math>z</math> היא אפוא <math>\cos^2\tfrac\theta2</math>. '''דוגמה:''' ב-<math>60^\circ</math> ההסתברות 75%, ב-<math>90^\circ</math> 50%, וב-<math>180^\circ</math> 0. הממוצע של התוצאות <math>\pm1</math> הוא <math>\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta</math>, בדיוק ההטלה של וקטור רגיל.
+
+מצבים הם נקודות על כדור, [[ספרת בלוך]]. מערכת שמצבה אינו ידוע במלואו מתוארת ב[[מטריצת צפיפות]] <math>\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)</math>, עם <math>|\mathbf r|\le1</math>. הערכים העצמיים שלה, <math>\tfrac{1\pm|\mathbf r|}2</math>, הם הסתברויות. במרכז הכדור אין שום מידע על הכיוון.
+
+== סיבובים ==
+=== האקספוננט ===
+יהי <math>\mathbf n</math> וקטור יחידה ו-<math>N=\mathbf n\cdot\boldsymbol\sigma</math>, <math>N^2=I</math>. בטור <math>e^{-i\alpha N}=\sum\dfrac{(-i\alpha N)^k}{k!}</math> כל חזקה זוגית של <math>N</math> היא <math>I</math> וכל אי-זוגית היא <math>N</math>. הזוגיים מסתכמים לקוסינוס, והאי-זוגיים לסינוס:
+:<math>e^{-i\alpha N}=\cos\alpha\,I-i\sin\alpha\,N.</math>
+זו נוסחת אוילר, עם <math>N</math> במקום המספר 1.
+
+=== מדוע חצי זווית ===
+'''סיבוב בזווית <math>\theta</math> סביב <math>\mathbf n</math> הוא <math>U=e^{-i\theta N/2}</math>.''' נבדוק סביב <math>z</math>, עם <math>c=\cos\tfrac\theta2</math>, <math>s=\sin\tfrac\theta2</math>:
+:<math>U\sigma_xU^\dagger=(c-is\sigma_z)\sigma_x(c+is\sigma_z)=c^2\sigma_x+ics[\sigma_x,\sigma_z]+s^2\sigma_z\sigma_x\sigma_z.</math>
+<math>[\sigma_x,\sigma_z]=-2i\sigma_y</math>, ו-<math>\sigma_z\sigma_x\sigma_z=-\sigma_x</math>. לכן התוצאה <math>(c^2-s^2)\sigma_x+2cs\,\sigma_y=\cos\theta\,\sigma_x+\sin\theta\,\sigma_y</math>. ציר <math>x</math> הסתובב בזווית <math>\theta</math>, אף שב-<math>U</math> מופיעה <math>\theta/2</math>, כי <math>U</math> פועלת משני הצדדים.
+
+הספין עצמו מוכפל ב-<math>U</math> פעם אחת בלבד. כאשר <math>\theta=360^\circ</math> מתקבל <math>U=\cos180^\circ\,I=-I</math>. '''סיבוב מלא הופך את סימן המצב''', ורק אחרי 720 מעלות חוזרים להתחלה. הסימן נמדד ב[[התאבכות נייטרונים]]: ב-1978 התקבל מחזור של <math>716.8\pm3.8</math> מעלות. הפרטים ב[[ספין ½]] וב-[[SU(2)]].
+
+=== ספין בשדה מגנטי ===
+בשדה לאורך <math>z</math> האנרגיה היא <math>H=\tfrac12\hbar\omega\,\sigma_z</math>, כאשר <math>\hbar\omega</math> הוא ההפרש בין שני הכיוונים. לפי [[משוואת שרדינגר]] המצב אחרי זמן <math>t</math> מוכפל ב-<math>e^{-iHt/\hbar}=e^{-i\omega t\sigma_z/2}</math>. זה בדיוק סיבוב בזווית <math>\omega t</math> סביב השדה, [[נקיפת לרמור]]. '''דוגמה:''' בסורק [[דימות תהודה מגנטית|MRI]] של 3 טסלה ספיני הפרוטונים מסתובבים כך 128 מיליון פעמים בשנייה. ספין שהתחיל לאורך <math>x</math> נמצא לאורך <math>y</math> אחרי רבע מחזור, 2 ננו-שניות. פולס רדיו באותה תדירות יוצר סיבוב סביב ציר אופקי, ואם עוצרים אותו אחרי <math>180^\circ</math> הספין התהפך.
+
+=== הרכבת סיבובים ===
+'''דוגמה.''' מסובבים <math>90^\circ</math> סביב <math>x</math>, ואחר כך <math>90^\circ</math> סביב <math>y</math>. באיזה סיבוב יחיד מדובר?
+# כל אחד הוא <math>\tfrac1{\sqrt2}(I-i\sigma)</math>. המכפלה <math>\tfrac12(I-i\sigma_y)(I-i\sigma_x)=\tfrac12(I-i\sigma_x-i\sigma_y-\sigma_y\sigma_x)</math>.
+# <math>-\sigma_y\sigma_x=i\sigma_z</math>, ולכן <math>U=\tfrac12I-\tfrac i2(\sigma_x+\sigma_y-\sigma_z)</math>.
+# משווים ל-<math>\cos\tfrac\theta2-i\sin\tfrac\theta2\,N</math>: <math>\cos\tfrac\theta2=\tfrac12</math>, ולכן <math>\theta=120^\circ</math>, סביב הציר <math>\tfrac1{\sqrt3}(1,1,-1)</math>.
+קשה לנחש זאת בדמיון. כך מחשבים סיבובים של לוויינים ודמויות במשחקי מחשב, בשם אחר: המטריצות <math>-i\sigma_x,-i\sigma_y,-i\sigma_z</math> הן ה[[קווטרניון|קווטרניונים]] <math>i,j,k</math>, כי למשל <math>(-i\sigma_x)(-i\sigma_y)=-i\sigma_z</math>.
+
+אוסף כל המטריצות <math>U</math> הוא ה[[חבורת לי]] <math>SU(2)</math>. כל סיבוב במרחב מיוצג על ידי שתי מטריצות, <math>U</math> ו-<math>-U</math>.
+
+== שני ספינים ==
+=== אנרגיית חילוף ===
+אם שני ספינים משפיעים זה על זה, האנרגיה הפשוטה ביותר שאינה תלויה בכיוון היא <math>A\,\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2</math>. למצוא את ערכיה:
+# <math>(\boldsymbol\sigma_1+\boldsymbol\sigma_2)^2=\boldsymbol\sigma_1^2+\boldsymbol\sigma_2^2+2\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2=6+2\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2</math>, כי <math>\boldsymbol\sigma^2=3I</math>.
+# סכום הספינים הוא 1 או 0, ו-<math>(\boldsymbol\sigma_1+\boldsymbol\sigma_2)^2=4S(S+1)</math> הוא 8 או 0.
+# לכן <math>\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2=1</math> בשלושת מצבי הטריפלט, ו-<math>-3</math> בסינגלט.
+המרווח <math>4A</math> בין המצבים האלה באטום המימן הוא המקור של [[קו המימן|קו ה-21 סנטימטר]]. מאותו חישוב, <math>\tfrac12(I+\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2)</math> הוא 1 בטריפלט ו-<math>-1</math> בסינגלט: הוא מחליף בין שני הספינים. זו הצורה שנתן [[פול דיראק|דיראק]] לאינטראקציה שיוצרת [[פרומגנטיות|מגנטים]].
+
+=== שני ספינים שזורים ===
+בסינגלט הסכום <math>\boldsymbol\sigma_1+\boldsymbol\sigma_2</math> מאפס את המצב, ולכן אפשר להחליף בו את <math>\boldsymbol\sigma_2</math> ב-<math>-\boldsymbol\sigma_1</math>. מודדים את הראשון לאורך <math>\mathbf a</math> ואת השני לאורך <math>\mathbf b</math>. ממוצע המכפלה הוא
+:<math>\langle(\mathbf a\cdot\boldsymbol\sigma_1)(\mathbf b\cdot\boldsymbol\sigma_2)\rangle=-\langle(\mathbf a\cdot\boldsymbol\sigma_1)(\mathbf b\cdot\boldsymbol\sigma_1)\rangle=-\mathbf a\cdot\mathbf b-i\langle(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma_1\rangle=-\cos\theta,</math>
+כי בסינגלט אין כיוון מועדף והממוצע של <math>\boldsymbol\sigma_1</math> הוא 0. '''דוגמה:''' באותו כיוון התוצאות תמיד הפוכות. ב-<math>45^\circ</math> הממוצע <math>-0.707</math>, חזק יותר ממה שמאפשר כל הסבר שבו לכל ספין הוראות מראש. עם ארבעה כיוונים במרווחים של <math>45^\circ</math> מתקבל הסכום <math>4\cdot\tfrac{\sqrt2}2=2.83</math>, מעל הגבול 2 של [[אי-שוויון בל]].
+
+=== ריבוע מרמין: לתוצאות אין ערך מראש ===
+האם אפשר לחשוב שלכל מדידה יש תשובה קבועה, <math>+1</math> או <math>-1</math>, שרק מחכה שיגלו אותה? כללי הכפל אומרים שלא. נסדר תשע מדידות של שני ספינים:
+{| class="wikitable" style="text-align:center"
+| <math>\sigma_z^{(1)}</math> || <math>\sigma_z^{(2)}</math> || <math>\sigma_z^{(1)}\sigma_z^{(2)}</math>
+|-
+| <math>\sigma_x^{(2)}</math> || <math>\sigma_x^{(1)}</math> || <math>\sigma_x^{(1)}\sigma_x^{(2)}</math>
+|-
+| <math>\sigma_z^{(1)}\sigma_x^{(2)}</math> || <math>\sigma_x^{(1)}\sigma_z^{(2)}</math> || <math>\sigma_y^{(1)}\sigma_y^{(2)}</math>
+|}
+# בכל שורה ובכל עמודה שלוש המדידות מתחלפות, ואפשר לבצען יחד.
+# מכפלת השלוש היא <math>+I</math> בכל שורה ובשתי העמודות הראשונות.
+# בעמודה השלישית <math>(\sigma_z\sigma_x\sigma_y)^{(1)}(\sigma_z\sigma_x\sigma_y)^{(2)}=i\cdot i=-I</math>.
+# ננסה למלא את הריבוע במספרים <math>\pm1</math>. מכפלת כל התשעה לפי השורות היא <math>+1</math>, ולפי העמודות <math>-1</math>. אי אפשר.
+נחבר את שש המכפלות, כשהאחרונה בסימן מינוס. כל מילוי במספרים מקיים לפחות תנאי אחד לא נכון, ולכן הסכום לכל היותר 4. מכניקת הקוונטים נותנת 6, לכל מצב. בניסוי של קירכמאייר ועמיתיו באינסברוק (2009), בשני יוני סידן לכודים, נמדד <math>5.46\pm0.04</math>. הערך נמוך מ-6 בגלל חוסר דיוק בפעולות, אבל הוא מעל 4 ביותר משלושים סטיות תקן. ראו [[הקשריות קוונטית]].
+
+== עוד שימושים ==
+* '''מגנטיות של אלקטרון:''' [[משוואת פאולי]] מוסיפה למשוואת שרדינגר את האיבר <math>-\boldsymbol\mu\cdot\mathbf B</math> עם <math>\boldsymbol\mu\propto\boldsymbol\sigma</math>. הנוסחה <math>(\boldsymbol\sigma\cdot\mathbf p)^2=p^2</math> היא נקודת המוצא שלה.
+* '''[[מחשוב קוונטי]]:''' <math>\sigma_x</math> היא שער NOT, <math>\sigma_z</math> הופכת את הפאזה, ו[[שער הדמר]] הוא <math>H=\tfrac1{\sqrt2}(\sigma_x+\sigma_z)</math>. כל שגיאה בקיוביט יחיד היא צירוף של ארבע המטריצות, ולכן די לתקן שלושה סוגי שגיאות.
+* '''[[תורת היחסות הפרטית|יחסות]]:''' ל-<math>X=ct\,I+\mathbf x\cdot\boldsymbol\sigma</math> הדטרמיננטה <math>c^2t^2-|\mathbf x|^2</math>, המרווח במרחב-זמן. לכן מטריצות עם דטרמיננטה 1 מתארות [[טרנספורמציית לורנץ|טרנספורמציות לורנץ]]. מתוך מטריצות פאולי נבנות גם [[מטריצות גמא]] של [[משוואת דיראק]].
+* '''אופטיקה:''' שלושת הצירים הם שלושה זוגות של [[קיטוב (גלים)|קיטובים]]: אופקי ואנכי, שני אלכסונים, וימני ושמאלי.
+
+== היסטוריה ==
+ב-1922 ראו [[אוטו שטרן]] ו[[ולטר גרלך]] אלומת אטומי כסף מתפצלת לשתיים. [[ג'ורג' אוהלנבק]] ו[[סמואל גאודסמיט]] הציעו ב-1925 את הספין. פאולי, שבתחילה התנגד לרעיון, הראה ב-1927 כיצד לכלול אותו במכניקת הקוונטים בעזרת שלוש המטריצות. כעבור שנה הראה דיראק שהן נובעות מדרישות תורת היחסות. את אותה אלגברה גילה כבר ב-1843 [[ויליאם רואן המילטון]], כשמצא את הקווטרניונים.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PauliMatricesMain.lean PauliMatricesMain.lean]. מוכחים שם: טבלת הכפל; הנוסחה <math>(\mathbf a\cdot\boldsymbol\sigma)(\mathbf b\cdot\boldsymbol\sigma)=\mathbf a\cdot\mathbf b+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma</math>, איבר אחר איבר; דוגמת הערכים העצמיים; המצב העצמי בכיוון נטוי; הסיבוב של <math>\sigma_x</math>; הרכבת שני רבעי הסיבוב; ובריבוע מרמין מכפלת העמודה האחרונה והשורה האחרונה, והחסם 4 לכל 512 המילויים במספרים <math>\pm1</math>. אקסיומה ניסיונית אחת, עם השגיאה שפורסמה: <math>5.46\pm0.04</math>. מוכח שהחסם 4 נשלל ביותר מ-30 סטיות תקן. הערך האידיאלי 6 נמצא גם הוא מחוץ לפס השגיאה, בגלל חוסר דיוק של פעולות הניסוי, כפי שנכתב בערך. מחזור הנייטרונים נבדק בקובץ של הערך על ספין חצי.
+
+== ראו גם ==
+* [[ספין ½]]
+* [[ספינור]]
+* [[SU(2)]]
+* [[משוואת פאולי]]
+* [[חבורת לי]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* W. Pauli, ''Zur Quantenmechanik des magnetischen Elektrons'', Zeitschrift für Physik '''43''' (1927), pp. 601–623
+* J. J. Sakurai, J. Napolitano, ''Modern Quantum Mechanics'', 3rd ed., Cambridge University Press, 2020
+* M. A. Nielsen, I. L. Chuang, ''Quantum Computation and Quantum Information'', Cambridge University Press, 2000
+* G. Kirchmair et al., ''State-independent experimental test of quantum contextuality'', Nature '''460''' (2009), pp. 494–497, [https://arxiv.org/abs/0904.1655 arXiv:0904.1655]
+* H. Rauch et al., ''Precise determination of the 4π-periodicity factor of a spinor wave function'', Zeitschrift für Physik B '''29''' (1978), pp. 281–284
+</div>
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:ספין]]
+[[קטגוריה:מטריצות]]
