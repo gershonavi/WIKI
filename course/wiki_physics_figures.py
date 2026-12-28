@@ -72997,6 +72997,20 @@ def _l6022():
     plt.tight_layout()
     save('L6022-1-pound')
 
+@fig('L6020-1-implant')
+def _l6020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); Ab, As = 552.9, 153.9
+    E = np.linspace(0, 240, 200); ax[0].plot(E, 100 * 18 * Ab / (18 * Ab + E * As), color=BLUE, lw=2.6, label='pushing (axial load)'); Ib, Is = 37875., 1886.; ax[0].plot(E, 100 * 18 * Ib / (18 * Ib + E * Is), color=GREEN, lw=2.2, ls='--', label='bending')
+    for e, s, dy in ((18, 'bone-like', -8), (110, 'titanium', 3), (210, 'steel', 3)): y = 100 * 18 * Ab / (18 * Ab + e * As); ax[0].plot([e], [y], 'o', color=RED, ms=9); ax[0].text(e + 3, y + dy, '%s: %.0f%%' % (s, y), fontsize=11)
+    ax[0].set_ylim(0, 108); ax[0].set_xlabel('stiffness of the stem (GPa)'); ax[0].set_ylabel('load left on the bone (%)'); ax[0].set_title('Stress shielding, 14 mm stem in the femur'); ax[0].legend(fontsize=10, loc='lower left')
+    p = np.linspace(0, 0.9, 200); ax[1].plot(100 * p, 110 * (1 - p) ** 2, color=BLUE, lw=2.6); ax[1].axhline(18, color=GREEN, ls='--'); ax[1].text(3, 21, 'cortical bone, 18 GPa', color=GREEN, fontsize=11); ax[1].plot([59.5], [18], 'o', color=RED, ms=9); ax[1].text(61, 22, '60% pores', color=RED, fontsize=11)
+    ax[1].set_xlabel('porosity (%)'); ax[1].set_ylabel('stiffness of porous titanium (GPa)'); ax[1].set_title('Titanium with holes (simple foam model)')
+    t = np.linspace(0, 27, 200); ax[2].plot(t, 100 * 0.894 ** (t / 15), color='gray', ls='--', lw=2, label='constant failure rate'); ax[2].errorbar([15, 20, 25], [89.4, 70.2, 57.9], yerr=[0.2, 0.5, 0.8], fmt='o-', color=RED, ms=8, capsize=5, lw=2, label='national registries (2019 review)')
+    for x, y in ((15, 89.4), (20, 70.2), (25, 57.9)): ax[2].text(x - 0.6, y - 5.5, '%.1f%%' % y, ha='right', fontsize=11, color=RED)
+    ax[2].set_ylim(40, 102); ax[2].set_xlabel('years after the operation'); ax[2].set_ylabel('hip replacements still in place (%)'); ax[2].set_title('How long does a hip last'); ax[2].legend(fontsize=10, loc='lower left')
+    plt.tight_layout()
+    save('L6020-1-implant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

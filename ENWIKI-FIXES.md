@@ -7743,3 +7743,7 @@ Status: proposed, not yet edited.
 ## 1851. Robert Pound
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1852. Implant (medicine)
+- No errors found.
+- Status: proposed, not yet edited.
