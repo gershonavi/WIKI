@@ -6384,3 +6384,7 @@ Status: proposed, not yet edited.
 ## 1518. Vacuum tube
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1519. Neutron electric dipole moment
+- The results table for nuclear electric dipole moments heads its value column with the electron symbol (as in the electron table); check that the header is the nuclear or atomic moment.
+- Status: proposed, not yet edited.

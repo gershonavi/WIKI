@@ -66411,6 +66411,36 @@ def _h3028():
     plt.tight_layout()
     save('H3028-1-vacuum-tube')
 
+@fig('L4441-1-neutron-edm')
+def _l4441():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.axis('off'); a.set_xlim(0, 3); a.set_ylim(-0.25, 1.25)
+    for i, (t, s, d) in enumerate([('original', 1, 1), ('mirror (P)', 1, -1), ('time reversed (T)', -1, 1)]):
+        x = 0.5 + i
+        a.add_patch(plt.Circle((x, 0.5), 0.3, fc='#e8eefc', ec='k'))
+        a.annotate('', (x - 0.1, 0.5 + 0.42 * s), (x - 0.1, 0.5 - 0.42 * s), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=3))
+        a.annotate('', (x + 0.1, 0.5 + 0.42 * d), (x + 0.1, 0.5 - 0.42 * d), arrowprops=dict(arrowstyle='-|>', color=RED, lw=3))
+        a.text(x, -0.1, t, ha='center', fontsize=11)
+        a.text(x, 1.05, 'parallel' if s == d else 'antiparallel', ha='center', fontsize=10)
+    a.set_title('Spin (blue) and electric dipole (red)')
+    b = ax[1]
+    y = [1957, 1977, 1980, 2006, 2020]; v = [5e-20, 3e-24, 1.6e-24, 2.9e-26, 1.8e-26]
+    b.semilogy(y, v, 'o-', color=BLUE, label='upper limit on |d|')
+    b.axhspan(1e-28, 1e-25, color=GREEN, alpha=0.2); b.text(1956, 2e-27, 'many supersymmetric models', fontsize=9)
+    b.axhline(1e-31, color=RED, ls='--'); b.text(1956, 1.6e-31, 'Standard Model, quark mixing only', fontsize=9, color=RED)
+    b.set_ylim(1e-32, 1e-18); b.set_xlabel('year'); b.set_ylabel('dipole moment (e cm)'); b.legend(fontsize=9)
+    b.set_title('Seventy years of limits')
+    c = ax[2]
+    df = np.linspace(-4, 4, 400); al = 0.75
+    c.plot(df, 0.5 * (1 + al * np.cos(2 * np.pi * df * 1e-3 * 180)), color=BLUE, lw=2)
+    f0 = 1 / 180 / 4 * 1e3
+    c.plot([f0], [0.5], 'o', color=RED); c.annotate('work here:\nsteepest slope', (f0, 0.5), (2.0, 0.9), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('applied frequency minus spin frequency (mHz)'); c.set_ylabel('fraction of neutrons with flipped spin')
+    c.set_ylim(0, 1.05); c.set_title('Ramsey fringes for 180 s of storage')
+    plt.tight_layout()
+    save('L4441-1-neutron-edm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
