@@ -14,6 +14,8 @@ the Sun's perturbation of the Moon's orbit). `moon_test_within_error_bar`: Newto
 bar. `inverse_cube_excluded`: a 1/r³ law is not.
 
 **Not checked:** the principle of least action in general, the trajectories with air drag in the figure.
+
+Also: `wagons` (inelastic collision), `rolling` (rigid body on an incline), `terminal_speed` (square of the terminal speed).
 -/
 
 namespace WikiPhysics.Mechanics
@@ -95,6 +97,20 @@ theorem inverse_cube_excluded : g_surface < moonTest 3 := by
   have h1 : (100 : ℝ) < moonTest 3 := by rw [e]; nlinarith
   have h2 : (9.82 + 0.05 : ℝ) < 100 := by norm_num
   exact lt_trans (lt_of_le_of_lt u h2) h1
+
+theorem wagons : (20 * 3 / (20 + 10) : ℚ) = 2 ∧ (20 * 3 ^ 2 / 2 : ℚ) = 90 ∧ (30 * 2 ^ 2 / 2 : ℚ) = 60 := by norm_num
+
+/-- rolling without slipping, I = b m r²: from the time derivative of energy conservation -/
+theorem rolling (b m v a g s : ℝ) (hm : m ≠ 0) (hv : v ≠ 0) (hb : 1 + b ≠ 0) (h : (1 + b) * m * v * a = m * g * v * s) :
+    a = g * s / (1 + b) := by
+  rw [eq_div_iff hb]
+  have h2 : m * v * (a * (1 + b) - g * s) = 0 := by linear_combination h
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · exact absurd h3 (mul_ne_zero hm hv)
+  · linarith
+
+theorem terminal_speed : (43.2 : ℝ) ^ 2 < 2 * 80 * 9.81 / (1.2 * 0.7) ∧ 2 * 80 * 9.81 / (1.2 * 0.7) < (43.3 : ℝ) ^ 2 := by
+  constructor <;> norm_num
 
 end
 
