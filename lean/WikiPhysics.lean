@@ -1807,3 +1807,4 @@ import WikiPhysics.GammaFunctionBasics
 import WikiPhysics.XRaysMain
 import WikiPhysics.DiffractionLimit
 import WikiPhysics.PolynomialMain
+import WikiPhysics.PyrometerBasics
