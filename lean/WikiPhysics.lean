@@ -1819,3 +1819,4 @@ import WikiPhysics.LambdaPoint
 import WikiPhysics.PauliMatricesMain
 import WikiPhysics.HeatTransferCoefficient
 import WikiPhysics.HilbertSpaceBasics
+import WikiPhysics.GaloisGroupMain
