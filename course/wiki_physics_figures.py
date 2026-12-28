@@ -69495,6 +69495,22 @@ def _l2356():
     plt.tight_layout()
     save('L2356-1-infrared')
 
+@fig('L2350-1-radiation-protection')
+def _l2350():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    m = [('dental X-ray', .005), ('transatlantic flight', .05), ('public limit, 1 year', 1), ('natural background, 1 year', 2.4), ('air crew, 1 year', 3.5), ('CT scan', 7), ('worker limit, 1 year', 20), ('worker limit, any single year', 50), ('radiation sickness begins', 1000), ('lethal without care', 4000)]
+    ax[0].barh([a for a, _ in m], [b for _, b in m], left=1e-3, color=[RED if 'limit' in a else BLUE for a, _ in m]); ax[0].set_xscale('log'); ax[0].set_xlim(1e-3, 2e4); ax[0].set_xlabel('dose (mSv)'); ax[0].set_title('Typical doses and limits (rounded)')
+    r = np.logspace(-2, 1, 200)
+    for s, c, n in ((1, BLUE, 'no shield'), (2 ** (-5 / 0.65), RED, '5 cm of lead')): ax[1].loglog(r, 0.08 * s / r ** 2, color=c, lw=2.5, label=n)
+    ax[1].plot([0.01, 0.3, 1], [800, 0.89, 0.08], 'o', color=BLUE, ms=8)
+    for x, y, s in ((0.01, 800, 'fingers'), (0.3, 0.89, 'tongs'), (1, 0.08, '1 m')): ax[1].annotate(s, (x, y), textcoords='offset points', xytext=(9, 4), fontsize=10)
+    ax[1].set_xlabel('distance (m)'); ax[1].set_ylabel('dose rate (mSv per hour)'); ax[1].set_title('Cs-137 source of 1 GBq'); ax[1].legend(fontsize=10)
+    d = np.linspace(0, 500, 100); ax[2].fill_between(d, 0.27 * d / 10, 0.77 * d / 10, color=BLUE, alpha=0.25, label='90% interval'); ax[2].plot(d, 0.052 * d, color=BLUE, lw=2.5, label='INWORKS 2023: 52% per Gy')
+    ax[2].axvline(21, color='gray', ls=':'); ax[2].text(205, 1.6, 'dotted: mean dose, 21 mGy', fontsize=10, color='gray'); ax[2].plot([0, 500], [0, 0], color=RED, lw=2, label='no risk'); ax[2].set_ylim(-2, 46)
+    ax[2].set_xlabel('cumulative dose (mGy)'); ax[2].set_ylabel('added solid-cancer mortality rate (%)'); ax[2].set_title('Risk in nuclear workers'); ax[2].legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('L2350-1-radiation-protection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6992,3 +6992,7 @@ Status: proposed, not yet edited.
 ## 1668. Infrared spectroscopy
 - The section on absorption bands says that band positions are summarised in correlation tables "as shown below", but no such table of frequencies follows in the article.
 - Status: proposed, not yet edited.
+
+## 1669. Radiation protection
+- No errors found.
+- Status: proposed, not yet edited.
