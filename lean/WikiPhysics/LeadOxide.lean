@@ -18,6 +18,7 @@ bars are **ours**):
 Exact checks: `lead_fraction`, `gap_wavelengths`, `solubility`, `galena`, `carbon_monoxide`, `battery_paste`.
 
 Not checked: the temperature dependence of `ΔH`, `ΔS`; the band gaps, which are approximate inputs; the figure.
+* `pressure_shift`, `carbonate`, `crystal_reflection`, `shield`, `cupellation`: worked numbers. Enthalpies and entropies of PbCO₃ and CO₂, refractive indices and the attenuation coefficient 5.5 cm²/g are rounded values from memory. The transition temperature 486 °C, melting point, density 9.53 and solubilities were compared with the English Wikipedia table.
 -/
 
 namespace WikiPhysics.LeadOxide
@@ -71,5 +72,21 @@ theorem carbon_monoxide : (-393.51 + 110.53 + 217.32 : ℝ) = -65.66 := by norm_
 /-- PbO + H₂SO₄ → PbSO₄ + H₂O: 1 kg PbO takes up 0.43–0.45 kg of acid (98.08 g/mol). -/
 theorem battery_paste : (0.43 : ℝ) < 98.08 / 223.2 ∧ 98.08 / 223.2 < (0.45 : ℝ) := by
   constructor <;> norm_num
+
+theorem pressure_shift : |(223.2 / 9.35 - 223.2 / 9.6 : ℝ) - 0.62| < 0.01 ∧ |(1670 - 298.15 * 2.2 : ℝ) - 1014| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem carbonate : (-219.0 - 393.5 + 699.1 : ℝ) = 86.6 ∧ (66.5 + 213.7 - 131.0 : ℝ) = 149.2 ∧ |(86600 / 149.2 : ℝ) - 580| < 1 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem crystal_reflection : |(((1.52 - 1) / (1.52 + 1)) ^ 2 : ℝ) - 0.043| < 0.001 ∧ |(((1.7 - 1) / (1.7 + 1)) ^ 2 : ℝ) - 0.067| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem shield : |(4.4 * 0.6 * 0.928 : ℝ) - 2.45| < 0.001 ∧ |(9 * 2.45 / 11.34 : ℝ) - 1.94| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem cupellation : |(999 * (223.2 / 207.2) : ℝ) - 1076| < 0.5 := by rw [abs_lt]; constructor <;> norm_num
+
 
 end WikiPhysics.LeadOxide
