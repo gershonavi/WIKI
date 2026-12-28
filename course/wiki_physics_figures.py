@@ -73888,6 +73888,23 @@ def _h4028():
     plt.tight_layout()
     save('H4028-1-torus')
 
+@fig('L6110-1-conjugate-momentum')
+def _l6110():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    q, p = np.meshgrid(np.linspace(-np.pi, np.pi, 200), np.linspace(-2.8, 2.8, 200)); a.contour(q, p, p**2 / 2 - np.cos(q), levels=[-0.8, -0.4, 0, 0.5, 1.0, 1.6, 2.4], colors='#bbbbbb', linewidths=1.2)
+    s = np.linspace(0, 2 * np.pi, 400); Q = -1.3 + 0.35 * np.cos(s); P = 0.9 + 0.35 * np.sin(s); ar = []
+    f = lambda Q, P: (P, -np.sin(Q))
+    n = 0
+    for k, c in enumerate((BLUE, GREEN, RED)):
+        a.fill(Q, P, color=c, alpha=0.75); A = 0.5 * abs(np.sum(Q * np.roll(P, -1) - P * np.roll(Q, -1))); ar.append(A); a.text(Q.mean() - 0.05, P.max() + 0.12, 'area %.3f' % A, ha='center', color=c, fontsize=11)
+        for _ in range(170):
+            h = 0.01; P = P - h / 2 * np.sin(Q); Q = Q + h * P; P = P - h / 2 * np.sin(Q)
+    a.set_xlabel('angle of the pendulum'); a.set_ylabel('conjugate momentum'); a.set_title('A cloud of states keeps its area')
+    a = ax[1]; f = np.linspace(0, 200, 50); a.plot(f, 2 * 9.1094e-31 / 1.602177e-19 * 2 * np.pi * f * 1e9, color=BLUE, lw=2.8); a.plot(100, 7.14, 'o', color=RED, ms=9); a.text(104, 6.3, '100 turns per second:\n7.1 nanotesla', color=RED, fontsize=11); a.set_xlabel('turns per second'); a.set_ylabel('field inside (nanotesla)'); a.set_title('A spinning superconductor: B = 2 m W / e')
+    a = ax[2]; a.errorbar([0], [84], yerr=[21], fmt='o', color=RED, ms=10, capsize=8, lw=2.5, label='measured (1989)'); a.plot([1], [-8], 's', color=BLUE, ms=11, label='theory with relativistic correction'); a.axhline(0, color='k', lw=1.5); a.text(-0.45, 4, 'exactly two electrons', fontsize=11); a.set_xlim(-0.5, 1.5); a.set_xticks([]); a.set_ylim(-40, 165); a.set_ylabel('pair mass / 2 electron masses - 1 (parts per million)'); a.set_title('Mass of a Cooper pair in niobium'); a.legend(fontsize=11)
+    plt.tight_layout()
+    save('L6110-1-conjugate-momentum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
