@@ -71079,6 +71079,22 @@ def _h3066():
     plt.tight_layout()
     save('H3066-1-seismology')
 
+@fig('H3065-1-lucas')
+def _h3065():
+    fig_ = plt.figure(figsize=(16, 4.9)); gs = fig_.add_gridspec(2, 6, width_ratios=[4.4, 1, 1, 1, 1, 4.4], wspace=.35); L = [2, 1]; F = [0, 1]; ph = (1 + 5 ** .5) / 2
+    for i in range(14): L.append(L[-1] + L[-2]); F.append(F[-1] + F[-2])
+    a = fig_.add_subplot(gs[:, 0]); n = np.arange(16); a.semilogy(n, L, 'o', color=RED, ms=8, label='Lucas'); a.semilogy(n[1:], F[1:], 's', color=BLUE, ms=7, label='Fibonacci'); x = np.linspace(0, 15, 50); a.semilogy(x, ph ** x, color=RED, lw=1.2); a.semilogy(x, ph ** x / 5 ** .5, color=BLUE, lw=1.2)
+    for i in (4, 8, 12): a.text(i - .3, L[i] * 1.6, str(L[i]), color=RED, ha='right', fontsize=11)
+    a.set_xlabel('n'); a.legend(fontsize=11, loc='lower right'); a.set_title('Both grow as powers of 1.618')
+    S = [(), (0,), (1,), (2,), (3,), (0, 2), (1, 3)]
+    for k, s in enumerate(S):
+        q = fig_.add_subplot(gs[k // 4, 1 + k % 4]); t = np.pi / 4 + np.arange(4) * np.pi / 2; q.plot(np.cos(np.r_[t, t[0]]), np.sin(np.r_[t, t[0]]), color=GREY, lw=1.6, zorder=1)
+        for i in range(4): q.plot(np.cos(t[i]), np.sin(t[i]), 'o', color=RED if i in s else 'white', mec=INK, ms=13, zorder=2)
+        q.set_xlim(-1.3, 1.3); q.set_ylim(-1.3, 1.3); q.set_aspect('equal'); q.axis('off')
+    fig_.text(.505, .9, 'Seven choices without neighbours', ha='center', fontsize=12.5)
+    c = fig_.add_subplot(gs[:, 5]); m = np.arange(2, 13); c.plot(m, [L[i] / L[i - 1] for i in m], 'o-', color=RED, ms=8, label=r'$L_n/L_{n-1}$'); c.plot(m, [F[i] / F[i - 1] for i in m], 's-', color=BLUE, ms=6, label=r'$F_n/F_{n-1}$'); c.axhline(ph, color=GREEN, ls='--'); c.text(9, 1.66, 'golden ratio 1.618', color=GREEN, fontsize=11); c.set_ylim(.9, 3.1); c.set_xlabel('n'); c.legend(fontsize=12); c.set_title('Ratio of neighbours')
+    save('H3065-1-lucas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
