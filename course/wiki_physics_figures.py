@@ -75244,6 +75244,24 @@ def _l6132():
     plt.tight_layout()
     save('L6132-1-jlab')
 
+@fig('L6133-1-birkhoff')
+def _l6133():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.25, 1.1, 0.9]})
+    a = ax[0]; ev = [(1884, 'born, Michigan'), (1907, 'Ph.D., Chicago'), (1912, 'Harvard; chromatic polynomial'), (1913, "Poincare's last theorem"), (1923, 'uniqueness of the Schwarzschild field'), (1925, 'president of the AMS'), (1931, 'ergodic theorem'), (1933, 'Aesthetic Measure'), (1944, 'dies, Cambridge, Mass.')]
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1913, 1923, 1931) else BLUE
+        a.plot([0], [-i], 'o', color=c, ms=8); a.text(0.12, -i, '%d   %s' % (y, t), va='center', fontsize=11.5, color=c)
+    a.plot([0, 0], [0.3, -8.3], color='k', lw=1.5, zorder=0); a.set_xlim(-0.2, 3.2); a.axis('off'); a.set_title('G. D. Birkhoff, 1884 - 1944')
+    a = ax[1]; n = np.arange(1, 1001); s = (np.sqrt(5) - 1) / 2; x = (s * (n - 1)) % 1; a.semilogx(n, np.cumsum(x < 1 / 3) / n, color=BLUE, lw=1.8, label='step 0.618: goes everywhere'); y = (0.5 * (n - 1)) % 1; a.semilogx(n, np.cumsum(y < 1 / 3) / n, color=RED, lw=1.5, label='step 1/2: trapped')
+    a.axhline(1 / 3, color='k', ls='--', lw=1.5); a.text(1.1, 0.27, 'share of the circle: 1/3', fontsize=10.5); a.set_xlabel('number of jumps'); a.set_ylabel('share of time in the first third'); a.legend(fontsize=10.5, frameon=False); a.set_ylim(0, 1.05); a.set_title('Time average and space average')
+    a = ax[2]; t = np.linspace(0, 2 * np.pi, 200); [a.plot(r * np.cos(t), r * np.sin(t), color='k', lw=2) for r in (0.45, 1)]
+    for r, d, c in ((1.08, 1, BLUE), (0.37, -1, RED)):
+        for p in (0.3, 0.3 + np.pi): u = np.linspace(p, p + d * 0.9, 30); a.plot(r * np.cos(u), r * np.sin(u), color=c, lw=2); a.annotate('', (r * np.cos(u[-1]), r * np.sin(u[-1])), (r * np.cos(u[-3]), r * np.sin(u[-3])), arrowprops=dict(arrowstyle='->', color=c, lw=2))
+    for p in (1.9, 5.3): a.plot(0.72 * np.cos(p), 0.72 * np.sin(p), 'o', color=GREEN, ms=10)
+    a.text(0, -1.33, 'green: points that must stay fixed', ha='center', fontsize=11, color=GREEN); a.set_xlim(-1.25, 1.25); a.set_ylim(-1.45, 1.25); a.set_aspect('equal'); a.axis('off'); a.set_title('Poincare - Birkhoff theorem')
+    plt.tight_layout()
+    save('L6133-1-birkhoff')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
