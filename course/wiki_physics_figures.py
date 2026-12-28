@@ -66120,6 +66120,27 @@ def _l3455():
     plt.tight_layout()
     save('L3455-1-son')
 
+@fig('H3025-1-scalar-potential')
+def _h3025():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-3, 3, 200); X, Y = np.meshgrid(x, x)
+    V = lambda X, Y: 1.6 * np.exp(-((X + 1.1) ** 2 + (Y - .6) ** 2) / 1.2) + 1.0 * np.exp(-((X - 1.4) ** 2 + (Y + .8) ** 2) / .9)
+    c_ = a.contour(X, Y, V(X, Y), levels=np.arange(.1, 1.7, .15), cmap='viridis', linewidths=1.4)
+    g = np.linspace(-2.7, 2.7, 13); GX, GY = np.meshgrid(g, g); d = 1e-4
+    a.quiver(GX, GY, -(V(GX + d, GY) - V(GX - d, GY)) / (2 * d), -(V(GX, GY + d) - V(GX, GY - d)) / (2 * d), color=RED, scale=22, width=.005)
+    a.set_aspect('equal'); a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('Two hills: F = -grad V points downhill')
+    b = ax[1]; r = np.hypot(GX, GY); m = r > .5; r = np.where(m, r, 1)
+    b.quiver(GX[m], GY[m], (-GY / r ** 2)[m], (GX / r ** 2)[m], color=BLUE, scale=16, width=.005)
+    t = np.linspace(0, 2 * np.pi, 200); b.plot(1.6 * np.cos(t), 1.6 * np.sin(t), color=RED, lw=2.2); b.text(-1.05, .75, 'loop: 2 pi', color=RED, fontsize=11, backgroundcolor='white')
+    b.plot(1.9 + .6 * np.cos(t), 2.0 + .6 * np.sin(t), color=GREEN, lw=2.2); b.text(2.0, 2.75, 'loop: 0', color=GREEN, fontsize=11, backgroundcolor='white'); b.plot(0, 0, 'kx', ms=10, mew=2)
+    b.set_aspect('equal'); b.set_xlim(-3.1, 3.1); b.set_ylim(-3.1, 3.1); b.set_xlabel('x'); b.set_ylabel('y'); b.set_title('Zero curl, but no potential around the hole')
+    e_ = ax[2]; s = np.linspace(0, 4, 400); P = np.where(s < 1, -(3 - s ** 2) / 2, -1 / np.maximum(s, 1e-9)); F = np.where(s < 1, -s, -1 / np.maximum(s, 1e-9) ** 2)
+    e_.plot(s, P, color=BLUE, lw=2.5, label='potential V (units of GM/R)'); e_.plot(s, F, color=RED, lw=2.5, label='field = -dV/dr (units of GM/R$^2$)')
+    e_.axvline(1, color=GREY, ls=':', lw=1.3); e_.text(1.04, -1.58, 'surface', color=GREY); e_.axhline(0, color=INK, lw=.8)
+    e_.set_xlim(0, 4); e_.set_ylim(-1.65, .35); e_.set_xlabel('distance from the centre / R'); e_.set_title('Gravity of a uniform ball'); e_.legend(fontsize=10, loc='lower right')
+    plt.tight_layout()
+    save('H3025-1-scalar-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
