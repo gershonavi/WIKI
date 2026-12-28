@@ -66441,6 +66441,29 @@ def _l4441():
     plt.tight_layout()
     save('L4441-1-neutron-edm')
 
+@fig('H1030-1-sequence-logo')
+def _h1030():
+    from matplotlib.textpath import TextPath
+    from matplotlib.patches import PathPatch
+    from matplotlib.transforms import Affine2D
+    from matplotlib.font_manager import FontProperties
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; S = 'TATAAT TATGAT TACAAT GATAAT TATATT TATAAT TAAAAT TTTAAT TATACT CATAAT'.split(); C = {'A': GREEN, 'C': BLUE, 'G': ORANGE, 'T': RED}; fp = FontProperties(family='DejaVu Sans', weight='bold')
+    for j in range(6):
+        col = [s[j] for s in S]; fr = {b: col.count(b) / 10 for b in 'ACGT' if b in col}; R = 2 + sum(p * np.log2(p) for p in fr.values()); y = 0
+        for b, p in sorted(fr.items(), key=lambda q: q[1]):
+            tp = TextPath((0, 0), b, size=1, prop=fp); bb = tp.get_extents(); h = p * R
+            a.add_patch(PathPatch(tp, transform=Affine2D().translate(-bb.x0, -bb.y0).scale(.9 / bb.width, h / bb.height).translate(j + .55, y) + a.transData, color=C[b], lw=0)); y += h
+    a.set_xlim(.4, 6.6); a.set_ylim(0, 2.1); a.set_xticks(range(1, 7)); a.set_xlabel('position'); a.set_ylabel('bits'); a.set_title('Ten sites, 8.3 bits in total')
+    b = ax[1]; f = np.linspace(.2501, .9999, 300); R = 2 + f * np.log2(f) + (1 - f) * np.log2((1 - f) / 3); b.plot(f, R, color=BLUE, lw=2.6)
+    for q in (.5, .8, .95): r = 2 + q * np.log2(q) + (1 - q) * np.log2((1 - q) / 3); b.plot(q, r, 'o', color=RED); b.text(q - .015, r + .06, f'{r:.2f}', ha='right', color=RED)
+    b.set_ylim(0, 2.1); b.set_xlabel('frequency of the commonest letter'); b.set_ylabel('information (bits)'); b.set_title('Height rises steeply near certainty')
+    c_ = ax[2]; rng = np.random.default_rng(0); n = np.array([2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 80]); Q = []
+    for k in n:
+        X = rng.multinomial(k, [.25] * 4, 20000) / k; Q.append((2 + np.sum(np.where(X > 0, X * np.log2(np.where(X > 0, X, 1)), 0), 1)).mean())
+    m = np.linspace(2, 80, 300); c_.loglog(n, Q, 'o', color=BLUE, label='random columns (simulation)'); c_.loglog(m, 3 / (2 * np.log(2) * m), color=RED, lw=2, label='correction 3 / (2 n ln 2)'); c_.minorticks_off(); c_.set_xticks([2, 5, 10, 20, 50]); c_.set_xticklabels(['2', '5', '10', '20', '50']); c_.set_xlabel('number of sequences n'); c_.set_ylabel('apparent information (bits)'); c_.legend(fontsize=9); c_.set_title('Information that is not there')
+    plt.tight_layout()
+    save('H1030-1-sequence-logo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

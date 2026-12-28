@@ -6388,3 +6388,7 @@ Status: proposed, not yet edited.
 ## 1519. Neutron electric dipole moment
 - The results table for nuclear electric dipole moments heads its value column with the electron symbol (as in the electron table); check that the header is the nuclear or atomic moment.
 - Status: proposed, not yet edited.
+
+## 1520. Sequence logo
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.
