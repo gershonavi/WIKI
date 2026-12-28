@@ -8203,3 +8203,8 @@ Status: proposed, not yet edited.
 - Section on Brahmagupta, example N = 92: dividing the triple (192, 20, 64) must be explained as "x and y by 8, k by 64" to give (24, 5/2, 1); "dividing by 64" alone is misleading. To be checked against the current wording before editing.
 - Section on factorisation: the relation written with an undefined symbol s should be written with the square root of n, (x + y√n) as a product of powers. To be checked against the current formula before editing.
 - Status: proposed, not yet edited.
+
+## 1962. Freezing-point depression
+- Uses, dairy testing: the text says that milk with a freezing point depression "of over 0.509 °C" is considered unadulterated; the sentence should make clear that this is the depression (a freezing point of −0.509 °C), and the source is an archived industry document.
+- The text cites "Ge and Wang (2010)", while the reference list gives 2009.
+- Status: proposed, not yet edited.

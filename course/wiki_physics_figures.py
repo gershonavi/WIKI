@@ -75176,6 +75176,22 @@ def _h5042():
     plt.tight_layout()
     save('H5042-1-pell')
 
+@fig('L9013-1-freezing')
+def _l9013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; T = np.linspace(-6, 4, 100)
+    ice = -0.4 * T; wat = -1.0 * T; a.plot(T, ice, color='#5b2a9d', lw=2.4, label='ice'); a.plot(T, wat, color=BLUE, lw=2.4, label='pure water'); a.plot(T, wat - 1.8, color=RED, lw=2.4, label='water with solute')
+    a.plot([0, -3], [0, 1.2], 'ko', ms=8); a.annotate('', (-3, -3.6), (0, -3.6), arrowprops=dict(arrowstyle='->', lw=2)); a.text(-1.5, -4.2, 'lower freezing point', ha='center'); a.plot([0, 0], [-3.6, 0], ':', color='#888888'); a.plot([-3, -3], [-3.6, 1.2], ':', color='#888888')
+    a.set_ylim(-5, 6); a.set_yticks([]); a.set_xlabel('temperature (schematic)'); a.set_ylabel('chemical potential of water'); a.set_xticks([0]); a.legend(); a.set_title('The stable phase is the lowest line')
+    b = ax[1]; m = np.linspace(0, 5.4, 200); T0 = 273.15; f = lambda w, s: 1 / (1 / T0 - np.log(w / (w + s)) * 8.314462 / 6009.5) - T0
+    b.plot(m, -1.86 * 2 * m, color='#888888', ls='--', lw=2, label='straight line'); b.plot(m, f(55.51, 2 * m), color=BLUE, lw=2.2, label='with the logarithm'); b.plot(m, f(55.51 - 2.3 * m, 2 * m), color=GREEN, lw=2.2, label='and 2.3 bound waters')
+    b.plot(5.17, -21.1, 'o', color=RED, ms=10, label='eutectic, measured'); b.set_xlabel('salt (mol per kg of water)'); b.set_ylabel('freezing point (C)'); b.set_title('Salt water'); b.legend(loc='lower left')
+    c = ax[2]; n = ['water', 'ethanol', 'acetic acid', 'benzene', 'naphthalene', 'cyclohexane', 'camphor']; k = [1.86, 1.99, 3.90, 5.12, 6.9, 20.2, 39.7]
+    c.barh(n, k, color=BLUE)
+    for i, v in enumerate(k): c.text(v + 0.5, i, f'{v:g}', va='center')
+    c.set_xlim(0, 45); c.set_xlabel('K per (mol/kg)'); c.set_title('Cryoscopic constants')
+    plt.tight_layout()
+    save('L9013-1-freezing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
