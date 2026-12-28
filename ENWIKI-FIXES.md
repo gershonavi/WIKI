@@ -8166,3 +8166,8 @@ Status: proposed, not yet edited.
 ## 1953. Liquid
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1954. Bulk modulus
+- Section on microscopic origin: "Hook's coefficient" should be "Hooke's coefficient".
+- Table: steel is given as 160 GPa = 23.2 Mpsi and glass as 35–55 GPa with the single conversion 5.8 Mpsi; the second should be a range (5.1–8.0 Mpsi). To be checked against the current text before editing.
+- Status: proposed, not yet edited.

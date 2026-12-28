@@ -75025,6 +75025,22 @@ def _h4052():
     plt.tight_layout()
     save('H4052-1-liquid')
 
+@fig('H5040-1-bulk-modulus')
+def _h5040():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    D = [('air', 1.42e-4), ('solid helium', .05), ('water', 2.2), ('potassium', 3.1), ('table salt', 24.4), ('granite', 50), ('aluminium', 76), ('steel', 160), ('diamond', 443)]
+    a.barh(range(9), [v for _, v in D], left=1e-5, color=[ORANGE, GREEN, GREEN] + [BLUE] * 6, height=.65); a.set_xscale('log'); a.set_xlim(1e-5, 1e5); a.set_yticks(range(9)); a.set_yticklabels([n for n, _ in D]); a.invert_yaxis()
+    for i, (_, v) in enumerate(D): a.text(v * 1.5, i, f'{v:g}', va='center', fontsize=11)
+    a.set_xticks([1e-4, 1e-2, 1, 100]); a.set_xlabel('bulk modulus (GPa)'); a.set_title('From air to diamond')
+    b = ax[1]; M = [('Li', 23.78, 11), ('Na', 9.20, 6.3), ('K', 3.18, 3.1), ('Rb', 2.27, 2.5), ('Cs', 1.54, 1.6), ('Al', 226.9, 76), ('Cu', 63.5, 140)]
+    b.loglog([1, 400], [1, 400], color=GREY, ls='--', lw=1.2);
+    for n, t, m in M: b.plot(t, m, 'o', color=BLUE, ms=9); b.text(t * (1.14 if n != 'Rb' else .87), m * (.86 if n != 'Rb' else 1.1), n, fontsize=13, ha='left' if n != 'Rb' else 'right')
+    b.set_xlabel('free electron gas, $\\frac{2}{3}nE_F$ (GPa)'); b.set_ylabel('measured (GPa)'); b.set_title('Metals: electrons that refuse to be squeezed\n(dashed: theory = measurement)')
+    q = ax[2]; f = np.logspace(-6, np.log10(.6), 300); K = 1 / (f / 141855 + (1 - f) / 2.19e9); r = (1 - f) * 998.2 + f * 1.204; q.semilogx(f * 100, np.sqrt(K / r), color=BLUE, lw=2.6); q.axhline(343, color=ORANGE, ls='--', lw=1.4); q.text(1.4e-4, 385, 'sound in air: 343 m/s', color=ORANGE, fontsize=11)
+    q.plot([1], [119.6], 'o', color=RED, ms=8); q.annotate('1% air:\n120 m/s', (1, 119.6), (.9, 640), color=RED, fontsize=12, arrowprops=dict(arrowstyle='-', color=RED, lw=.8)); q.set_ylim(0, 1600); q.set_xlabel('air bubbles, percent of the volume'); q.set_ylabel('speed of sound (m/s)'); q.set_title('Bubbles make water soft')
+    plt.tight_layout()
+    save('H5040-1-bulk-modulus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
