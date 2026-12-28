@@ -1923,3 +1923,4 @@ import WikiPhysics.RelativityEvent
 import WikiPhysics.QuasarBasics
 import WikiPhysics.DifferentialEquationMain
 import WikiPhysics.LogarithmMain
+import WikiPhysics.BlochTheoremMain
