@@ -69059,6 +69059,16 @@ def _l4454():
     plt.tight_layout()
     save('L4454-1-canonical-commutation')
 
+@fig('H3053-1-aeronautics')
+def _h3053():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; T = np.linspace(15, 130, 200); a.plot(T, 1.225 * (1 - 288.15 / (T + 273.15)), color=RED, lw=2.6, label='hot air'); a.axhline(1.056, color=BLUE, lw=2.2, label='helium 1.06'); a.axhline(1.14, color=GREEN, lw=2.2, ls='--', label='hydrogen 1.14'); a.plot(100, .279, 'o', color=INK, ms=9); a.text(98, .32, '100 °C: 0.28', ha='right', fontsize=11); a.set_ylim(0, 1.45); a.set_xlabel('temperature of the air in the balloon (°C)'); a.set_ylabel('mass lifted per cubic metre (kg)'); a.legend(fontsize=10, loc='upper left', ncol=3); a.set_title('Lighter than air')
+    b = ax[1]; v = np.linspace(27, 70, 200); W = 1111 * 9.81; S = 16.2; q = .5 * 1.225 * v ** 2; CL = W / (q * S); D0 = q * S * .035; Di = q * S * .055 * CL ** 2; b.plot(v * 3.6, D0, color=ORANGE, lw=1.8, label='friction and shape'); b.plot(v * 3.6, Di, color=GREEN, lw=1.8, label='price of the lift (induced)'); b.plot(v * 3.6, D0 + Di, color=BLUE, lw=2.8, label='total drag'); i = np.argmin(D0 + Di); b.plot(v[i] * 3.6, (D0 + Di)[i], 'o', color=RED, ms=9); b.text(v[i] * 3.6 + 3, (D0 + Di)[i] + 95, 'best glide\n11.4 : 1', color=RED, fontsize=11, ha='center'); b.set_ylim(0, 2000); b.set_xlabel('speed (km/h)'); b.set_ylabel('drag (N)'); b.legend(fontsize=10, loc='upper center'); b.set_title('A light aircraft of 1,111 kg')
+    d = ax[2]; m = np.logspace(-6, 6, 100); d.loglog(m, 27 * (m / 1111) ** (1 / 6), color=BLUE, lw=2.4, label=r'$v\propto m^{1/6}$')
+    for mm, vv, s, dy in [(2e-6, .9, 'mosquito', .62), (.03, 6, 'sparrow', 1.35), (9, 13, 'albatross', .62), (1111, 27, 'light aircraft', .62), (3.5e5, 70, 'airliner', 1.25)]: d.plot(mm, vv, 'o', color=RED, ms=9); d.text(mm, vv * dy, s, ha='center' if mm < 1e5 else 'right', fontsize=11)
+    d.set_ylim(.4, 200); d.set_xlabel('mass (kg)'); d.set_ylabel('minimum or slow flight speed (m/s)'); d.legend(fontsize=11, loc='upper left'); d.set_title('Bigger must fly faster (rounded values)')
+    plt.tight_layout()
+    save('H3053-1-aeronautics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
