@@ -1619,3 +1619,4 @@ import WikiPhysics.JacobiSymbolBasics
 import WikiPhysics.PhysicalConstant
 import WikiPhysics.ChargeCarrier
 import WikiPhysics.DiatomicMolecule
+import WikiPhysics.AsphericLens
