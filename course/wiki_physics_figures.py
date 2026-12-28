@@ -68163,6 +68163,24 @@ def _h1035():
     plt.tight_layout()
     save('H1035-1-vector')
 
+@fig('H1037-1-classical-physics')
+def _h1037():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; T = 5800; w = np.linspace(100, 3000, 600) * 1e-9; x = h * c / (w * kB * T)
+    rj = 8 * np.pi * kB * T / w ** 4; pl = rj * x / np.expm1(x); m = pl.max(); a.plot(w * 1e9, pl / m, color=BLUE, lw=2.5, label='quantum (Planck)'); a.plot(w * 1e9, rj / m, color=RED, ls='--', lw=2.2, label='classical (equipartition)')
+    a.set_ylim(0, 3); a.set_xlabel('wavelength (nm)'); a.set_ylabel('energy per wavelength (peak = 1)'); a.legend(); a.set_title('Radiation at 5800 K')
+    b = ax[1]; t = np.logspace(np.log10(15), np.log10(8000), 400); J = np.arange(0, 60)[:, None]
+    def rot(th, wt): g = wt * (2 * J + 1); E = J * (J + 1) * th; z = np.exp(-E / t) * g; Z = z.sum(0); return ((E ** 2 * z).sum(0) / Z - ((E * z).sum(0) / Z) ** 2) / t ** 2
+    ev = lambda th: (th / t) ** 2 * np.exp(th / t) / np.expm1(th / t) ** 2
+    H2 = 1.5 + .25 * rot(85.3, (J % 2 == 0) * 1.) + .75 * rot(85.3, (J % 2 == 1) * 1.) + ev(5987); N2 = 2.5 + ev(3352); k = t > 80
+    b.semilogx(t, H2, color=BLUE, lw=2.5, label='hydrogen'); b.semilogx(t[k], N2[k], color=GREEN, lw=2.5, label='nitrogen'); b.axhline(3.5, color=RED, ls='--', lw=2, label='classical: 7/2'); b.set_ylim(1.2, 3.8)
+    for y, s in ((1.5, 'moves only'), (2.5, 'moves and rotates')): b.text(16, y + .06, s, fontsize=9, color=GREY)
+    b.set_xlabel('temperature (K)'); b.set_ylabel('heat capacity at constant volume / R'); b.legend(loc='center right', fontsize=9); b.set_title('Motions switch on one after another')
+    c_ = ax[2]; q = np.logspace(-11.3, -7.7, 10); c_.fill_between(q, q, 1e-7, color=RED, alpha=.10); c_.loglog(q, q, color=INK, lw=1.5)
+    for X, Y, n, dx in ((3.44e-9, 1.9e-11, 'air', 1.25), (3.76e-10, 4.26e-10, 'liquid helium', 1.25), (2.28e-10, 4.3e-9, 'electrons in copper', 1.25), (3.1e-10, 2.4e-11, 'water', 1.25)): c_.plot(X, Y, 'o', color=BLUE, ms=8); c_.text(X * dx, Y, n, va='center', fontsize=10)
+    c_.set_xlim(5e-12, 2e-8); c_.set_ylim(5e-12, 2e-8); c_.text(8e-12, 9e-9, 'quantum', color=RED, fontsize=12); c_.text(2.2e-9, 7e-12, 'classical', fontsize=12); c_.set_xlabel('distance between particles (m)'); c_.set_ylabel('thermal wavelength (m)'); c_.set_title('Is a classical description allowed?')
+    plt.tight_layout()
+    save('H1037-1-classical-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

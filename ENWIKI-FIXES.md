@@ -6713,3 +6713,7 @@ Status: proposed, not yet edited.
 ## 1599. Vector (molecular biology)
 - Reporter genes: the text calls β-galactosidase an enzyme that digests galactose. It hydrolyses lactose and other β-galactosides (galactose is a product, not the substrate). To be checked against the cited source before editing.
 - Status: proposed, not yet edited.
+
+## 1600. Classical physics
+- No errors found.
+- Status: proposed, not yet edited.
