@@ -6936,3 +6936,7 @@ Status: proposed, not yet edited.
 ## 1654. Gas
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1655. Moseley's law
+- No errors found.
+- Status: proposed, not yet edited.

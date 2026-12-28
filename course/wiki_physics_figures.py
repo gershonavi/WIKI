@@ -69237,6 +69237,20 @@ def _h3054():
     plt.tight_layout()
     save('H3054-1-gas')
 
+@fig('H3055-1-moseley')
+def _h3055():
+    D = dict(Al=(13, 1.487), Si=(14, 1.740), S=(16, 2.308), Cl=(17, 2.622), K=(19, 3.314), Ca=(20, 3.692), Ti=(22, 4.511), Cr=(24, 5.415), Fe=(26, 6.404), Co=(27, 6.930), Ni=(28, 7.478), Cu=(29, 8.048), Zn=(30, 8.639), Se=(34, 11.222), Sr=(38, 14.165), Zr=(40, 15.775), Mo=(42, 17.479), Ag=(47, 22.163), Sn=(50, 25.271), W=(74, 59.318), Au=(79, 68.804), U=(92, 98.439))
+    Z = np.array([v[0] for v in D.values()]); E = np.array([v[1] for v in D.values()]); f = lambda z: 10.2043e-3 * (z - 1) ** 2; g_ = lambda z: f(z) * (1 + 5 / 16 * ((z - 1) / 137.036) ** 2)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; z = np.linspace(1, 95, 200); a.plot(z, np.sqrt(f(z)), color=BLUE, lw=2, label="Moseley's formula"); a.plot(Z, np.sqrt(E), 'o', color=RED, ms=7, label='measured')
+    for s in ('Al', 'Fe', 'Mo', 'Ag', 'W', 'U'): a.text(D[s][0] - 2, D[s][1] ** .5 + .15, s, ha='right', fontsize=11.5)
+    a.set_xlabel('atomic number Z'); a.set_ylabel('square root of the Kα energy (keV$^{1/2}$)'); a.legend(fontsize=10.5, loc='lower right'); a.set_title('A straight line')
+    b = ax[1]; W = dict(Fe=55.845, Co=58.933, Ni=58.693, Cu=63.546)
+    for s, w in W.items(): b.plot(w, D[s][1], 'o', color=RED if s in ('Co', 'Ni') else BLUE, ms=12); b.text(w + (.35 if s != 'Cu' else -.35), D[s][1] + (-.02 if s != 'Ni' else .1), {'Fe': 'Fe, 26', 'Co': 'Co, 27', 'Ni': 'Ni, 28', 'Cu': 'Cu, 29'}[s], fontsize=12, va='center', ha='left' if s != 'Cu' else 'right')
+    b.annotate('', (58.693, 7.4), (58.933, 7.0), arrowprops=dict(arrowstyle='->', color=INK)); b.set_xlabel('atomic weight'); b.set_ylabel('Kα energy (keV)'); b.set_title('Nickel is lighter than cobalt, but comes after it'); b.set_xlim(55, 64.5)
+    d = ax[2]; d.plot(Z, 100 * (f(Z) / E - 1), 'o-', color=BLUE, lw=1.8, ms=6, label='simple formula'); d.plot(Z, 100 * (g_(Z) / E - 1), 's-', color=GREEN, lw=1.8, ms=5, label='with relativity (first correction)'); d.axhline(0, color=GREY, lw=1); d.set_xlabel('atomic number Z'); d.set_ylabel('formula minus measurement (%)'); d.legend(fontsize=10.5, loc='lower left'); d.set_title('Heavy atoms: fast inner electrons')
+    plt.tight_layout()
+    save('H3055-1-moseley')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
