@@ -1682,3 +1682,4 @@ import WikiPhysics.ExtremalBlackHole
 import WikiPhysics.PropellerBasics
 import WikiPhysics.FermiGoldenRuleBasics
 import WikiPhysics.BaBarExperiment
+import WikiPhysics.MinimalCoupling
