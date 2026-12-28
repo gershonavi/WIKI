@@ -1940,3 +1940,4 @@ import WikiPhysics.TopologicalInvariantPhysics
 import WikiPhysics.MinimalPolynomialMain
 import WikiPhysics.MolecularGeometry
 import WikiPhysics.TwinPrimeMain
+import WikiPhysics.FalseVacuum
