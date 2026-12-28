@@ -72452,6 +72452,30 @@ def _h5009():
     plt.tight_layout()
     save('H5009-1-diophantine')
 
+@fig('H5010-1-graphene')
+def _h5010():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; s3 = 3 ** .5
+    a1 = np.array([1.5, s3 / 2]); a2 = np.array([1.5, -s3 / 2]); A = []; B = []
+    for i in range(-6, 7):
+        for j in range(-6, 7):
+            p = i * a1 + j * a2; A.append(p); B.append(p + np.array([1, 0]))
+    ok = lambda p: abs(p[0]) < 4.6 and abs(p[1]) < 3.4
+    for p in A:
+        for q in B:
+            if abs(np.hypot(*(p - q)) - 1) < 1e-6 and ok(p) and ok(q): a.plot([p[0], q[0]], [p[1], q[1]], color=GREY, lw=1.6, zorder=1)
+    PA = np.array([p for p in A if ok(p)]); PB = np.array([p for p in B if ok(p)]); a.scatter(PA[:, 0], PA[:, 1], s=95, color=BLUE, zorder=3, label='site A'); a.scatter(PB[:, 0], PB[:, 1], s=95, color=RED, zorder=3, label='site B')
+    o = np.array([-1., 0]); a.add_patch(Polygon([o, o + a1, o + a1 + a2, o + a2], closed=True, fc=GREEN, alpha=.25, ec=GREEN, lw=1.8, zorder=2))
+    a.annotate('', (-3.5, -s3 * 1.5 - 1.35), (-2.5, -s3 * 1.5 - 1.35), arrowprops=dict(arrowstyle='<->', color=INK)); a.text(-2.3, -s3 * 1.5 - 1.5, 'one bond: 0.142 nm', fontsize=11); a.set_aspect('equal'); a.axis('off'); a.set_ylim(-4.6, 4.2); a.legend(frameon=False, loc='upper center', ncol=2, bbox_to_anchor=(.5, 1.03)); a.set_title('Two atoms per cell', y=1.02)
+    b = ax[1]; k = np.linspace(-1, 1, 200); vF = 6.582e-16 * 1e6 * 1e9
+    b.plot(k, vF * k, color=BLUE, lw=2.4); b.plot(k, -vF * k, color=BLUE, lw=2.4, label='graphene: $E=\\pm\\hbar v_Fk$')
+    m = 7.62 / 2 / 100
+    b.plot(k, .56 + m * k ** 2 / .26, color=ORANGE, lw=2, ls='--', label='silicon-like: gap 1.1 eV'); b.plot(k, -.56 - m * k ** 2 / .4, color=ORANGE, lw=2, ls='--')
+    b.axhspan(-.7, 0, color=GREY, alpha=.12); b.text(-.97, -.08, 'filled', fontsize=10, va='top'); b.annotate('', (.0, .55), (.0, -.55), arrowprops=dict(arrowstyle='<->', color=ORANGE)); b.set_ylim(-.95, 1.15); b.set_xlabel('wave number from the crossing (nm$^{-1}$)'); b.set_ylabel('energy (eV)'); b.legend(frameon=False, loc='upper center', fontsize=10); b.set_title('No gap and no mass')
+    q = ax[2]; n = np.arange(0, 51); T = 100 * .9775 ** n; q.plot(n, T, color=BLUE, lw=1.6); q.scatter(n[::5], T[::5], color=BLUE, s=34); q.scatter([1], [97.7], color=RED, zorder=4, s=50); q.annotate('one layer, measured:\n$97.7\\pm0.1$ %', (1, 97.7), (8, 93), color=RED, fontsize=11, arrowprops=dict(arrowstyle='-', color=RED))
+    q.text(11.5, 80, '10 layers: 80 %', color=BLUE, fontsize=11); q.set_ylim(0, 105); q.set_xlabel('number of layers'); q.set_ylabel('light transmitted (%)'); q.set_title(r'Each layer absorbs about $\pi\alpha=2.3$ %')
+    plt.tight_layout()
+    save('H5010-1-graphene')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
