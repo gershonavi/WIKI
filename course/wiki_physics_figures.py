@@ -72092,6 +72092,26 @@ def _h4006():
     plt.tight_layout()
     save('H4006-1-algebraic-number')
 
+@fig('H5007-1-fine-structure')
+def _h5007():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); al = 1 / 137.035999177; a0 = 5.29177e-11
+    a = ax[0]; L = [4 * np.pi * a0 / al, a0, al * a0, al ** 2 * a0]; n = ['light that ionizes H\n$4\\pi a_0/\\alpha$ = 91 nm', 'Bohr radius\n$a_0$ = 53 pm', 'reduced Compton\n$\\alpha a_0$ = 0.386 pm', 'classical electron radius\n$\\alpha^2a_0$ = 2.82 fm']
+    for i, (l, s) in enumerate(zip(L, n)): a.scatter([l], [3 - i], s=90, color=[GREY, BLUE, GREEN, RED][i], zorder=3); a.text(l * (1.7 if i > 0 else .55), 3 - i, s, va='center', ha='left' if i > 0 else 'right', fontsize=11)
+    for i in (1, 2): a.annotate('', (L[i + 1], 2 - i + .12), (L[i], 3 - i - .12), arrowprops=dict(arrowstyle='->', color=INK)); a.text(np.sqrt(L[i] * L[i + 1]) * .55, 2.55 - i, r'$\times\frac{1}{137}$', ha='right', fontsize=13)
+    a.set_xscale('log'); a.set_xlim(1e-16, 1e-6); a.set_ylim(-.6, 3.6); a.set_yticks([]); a.spines['left'].set_visible(False); a.set_xlabel('length (m)'); a.set_title('A ladder of lengths')
+    b = ax[1]; b.axis('off'); b.set_xlim(0, 10); b.set_ylim(0, 10)
+    b.plot([.6, 3], [8.3, 8.3], color=INK, lw=2.4); b.text(1.8, 8.6, 'Bohr, $n=2$', ha='center', fontsize=12)
+    # shifts: -(n/k-3/4): j=1/2 -5/4, j=3/2 -1/4
+    y0 = 8.3; k = 2.9; y32 = y0 - k * .25 * 1.6; y12 = y0 - k * 1.25 * 1.6
+    for y, s, c_ in ((y32, '$j=3/2$', BLUE), (y12, '$j=1/2$', RED)): b.plot([3, 4.4], [8.3, y], color=GREY, lw=1, ls=':'); b.plot([4.4, 7], [y, y], color=c_, lw=2.4); b.text(7.2, y, s, va='center', color=c_, fontsize=13)
+    b.annotate('', (5.7, y12), (5.7, y32), arrowprops=dict(arrowstyle='<->', color=INK)); b.text(5.9, (y12 + y32) / 2, '10.95 GHz\n$=\\alpha^2cR_\\infty/16$', va='center', fontsize=12)
+    b.text(5, 1.2, 'antihydrogen (ALPHA, 2020):\n$10.88\\pm0.19$ GHz', ha='center', fontsize=12, color=GREEN); b.set_title('Fine structure of the level $n=2$ in hydrogen')
+    q = ax[2]; D = [('electron magnet\n2023', 166, 15, BLUE), ('Rb recoil\n2020', 206, 11, GREEN), ('Cs recoil\n2018', 46, 27, RED), ('CODATA\n2022', 177, 21, INK)]
+    for i, (s, v, er, c_) in enumerate(D): q.errorbar([v], [3 - i], xerr=[er], fmt='o', color=c_, capsize=4, ms=7); q.text(-18, 3 - i, s, va='center', ha='right', fontsize=11, color=c_)
+    q.set_yticks([]); q.set_xlim(-10, 240); q.set_ylim(-.6, 3.6); q.spines['left'].set_visible(False); q.grid(axis='x', alpha=.3); q.set_xlabel(r'$(\alpha^{-1}-137.035999)\times10^{9}$'); q.set_title('Measurements of $1/\\alpha$')
+    plt.tight_layout()
+    save('H5007-1-fine-structure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7552,3 +7552,7 @@ Status: proposed, not yet edited.
 ## 1805. Algebraic number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1806. Fine-structure constant
+- No errors found.
+- Status: proposed, not yet edited.
