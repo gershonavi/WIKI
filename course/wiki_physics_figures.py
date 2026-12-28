@@ -71573,6 +71573,20 @@ def _l8021():
     plt.tight_layout()
     save('L8021-1-landauer')
 
+@fig('L8015-1-feshbach')
+def _l8015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    r = np.linspace(0.72, 4, 400); mo = lambda D, b, r0: D * ((1 - np.exp(-b * (r - r0))) ** 2 - 1); a = ax[0]
+    a.plot(r, mo(1.2, 2.4, 1.35), color=BLUE, lw=2.5, label='open channel'); a.plot(r, mo(3.0, 2.2, 1.15) + 0.9, color=RED, lw=2.5, label='closed channel'); a.plot([0.93, 1.9], [0.08, 0.08], color=RED, lw=3); a.annotate('molecule: moves\nwith the magnetic field', (1.9, 0.08), (2.15, -1.3), fontsize=11, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    a.axhline(0, color=BLUE, ls='--', lw=1); a.text(3.0, 0.07, 'incoming atoms', color=BLUE, fontsize=11); a.set_ylim(-2.3, 1.7); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('distance between the atoms'); a.set_ylabel('energy'); a.set_title('Two channels'); a.legend(fontsize=10, loc='lower right')
+    B0, D, ab = 832.18, -262.3, -1582; f = lambda B: ab * (1 - D / (B - B0)); a = ax[1]
+    for q in (np.linspace(600, 829, 300), np.linspace(835, 1100, 300)): a.plot(q, f(q) / 1000, color=BLUE, lw=2.5)
+    a.axvline(B0, color='gray', ls=':'); a.axhline(0, color='black', lw=0.8); a.axhline(ab / 1000, color=GREEN, ls='--'); a.text(610, -3.2, 'background', color=GREEN, fontsize=11); a.set_ylim(-20, 20); a.text(620, 12, 'repulsion,\nmolecules', fontsize=12); a.text(930, -13, 'attraction,\nCooper pairs', fontsize=12); a.set_xlabel('magnetic field (gauss)'); a.set_ylabel('scattering length (thousand Bohr radii)'); a.set_title('Lithium-6')
+    a = ax[2]; q = np.linspace(700, 822, 300); K = 1.0545718e-34 / (2 * np.pi * 9.98834e-27 * 5.291772e-11 ** 2) / 1000; a.semilogy(q, K / f(q) ** 2, color=BLUE, lw=2.5, label='universal formula'); a.semilogy([811.139, 801.115, 781.057, 720.965], [1.803, 4.341, 14.157, 127.115], 'o', color=RED, ms=8, label='measured, 2013')
+    a.set_xlabel('magnetic field (gauss)'); a.set_ylabel('binding energy / h (kHz)'); a.set_title('A molecule bound by almost nothing'); a.legend(fontsize=11)
+    plt.tight_layout()
+    save('L8015-1-feshbach')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

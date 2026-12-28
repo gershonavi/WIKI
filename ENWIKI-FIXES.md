@@ -7452,3 +7452,7 @@ Status: proposed, not yet edited.
 ## 1780. Rolf Landauer
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1781. Feshbach resonance
+- No errors found.
+- Status: proposed, not yet edited.
