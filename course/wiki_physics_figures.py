@@ -73504,6 +73504,19 @@ def _h5021():
     plt.tight_layout()
     save('H5021-1-hamiltonian')
 
+@fig('H4023-1-binomial-coefficient')
+def _h4023():
+    from math import comb
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; N = 8
+    for n in range(N):
+        for k in range(n + 1): hot = (n, k) in ((5, 1), (5, 2), (6, 2)); a.text(k - n / 2, -n, str(comb(n, k)), ha='center', va='center', fontsize=12.5, bbox=dict(boxstyle='circle,pad=.28', fc='#ffd8b8' if (n, k) == (6, 2) else '#cdeccf' if hot else '#eef4fd', ec=ORANGE if hot else BLUE, lw=1.2), zorder=3)
+    for k in (1, 2): a.plot([k - 2.5, -1], [-5, -6], color=ORANGE, lw=2, zorder=1)
+    a.set_xlim(-4.1, 4.1); a.set_ylim(-7.6, .6); a.set_aspect('equal'); a.axis('off'); a.set_title("Pascal's triangle: $5+10=15$")
+    b = ax[1]; k = np.arange(30, 71); P = np.array([comb(100, int(i)) / 2 ** 100 for i in k]); b.bar(k, 100 * P, color='#9db8dd', width=.85, label=r'$\binom{100}{k}/2^{100}$'); x = np.linspace(30, 70, 300); b.plot(x, 100 * np.exp(-2 * (x - 50) ** 2 / 100) / np.sqrt(50 * np.pi), color=RED, lw=2.2, label='bell curve'); b.set_xlabel('heads in 100 tosses'); b.set_ylabel('probability (%)'); b.set_title('The middle is 8% likely'); b.legend(frameon=False)
+    q = ax[2]; M = 64; X = [(k - n / 2, -n) for n in range(M) for k in range(n + 1) if comb(n, k) % 2]; q.scatter([p[0] for p in X], [p[1] for p in X], s=9, marker='s', color=BLUE, lw=0); q.set_aspect('equal'); q.axis('off'); q.set_title('Odd entries in 64 rows')
+    plt.tight_layout()
+    save('H4023-1-binomial-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

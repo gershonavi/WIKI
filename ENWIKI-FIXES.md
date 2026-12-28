@@ -7843,3 +7843,7 @@ Status: proposed, not yet edited.
 ## 1875. Hamiltonian mechanics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1876. Binomial coefficient
+- No errors found.
+- Status: proposed, not yet edited.
