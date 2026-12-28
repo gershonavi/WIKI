@@ -16,6 +16,8 @@ What is checked:
 * `char_five`: in characteristic 5, `[x² d, x⁴ d] = 2 x⁵ d = 0` and `[x² d, x³ d] = x⁴ d`.
 
 Not checked: the simplicity proof, uniqueness of the central extension, and the figure.
+* `density_module`: L_n v_k = −(k + h(n+1)) v_{k+n} satisfies [L_m, L_n] = (m−n) L_{m+n} for every weight h. `sl2_matrices`: ef − fe = h, he − eh = 2e, hf − fh = −2f for 2×2 matrices.
+* `recursion`: (m³ − m)/6 satisfies (m−1)a(m+1) = (m+2)a(m) with a(1) = 0, and the values 1, 4, 10, 20. `circle_n2`: squares of the exact images of 1 and i under ż = z³ at t = 0.1.
 -/
 
 namespace WikiPhysics.WittAlgebraBasics
@@ -65,5 +67,23 @@ theorem flow_example : (1 : ℚ) / (1 - 1 / 2 * 1) = 2 := by norm_num
 
 theorem char_five : (4 - 2 : ZMod 5) = 2 ∧ (3 - 2 : ZMod 5) = 1 ∧ (5 : ZMod 5) = 0 := by
   refine ⟨by decide, by decide, by decide⟩
+
+theorem density_module (m n k h : ℚ) :
+    (k + h * (n + 1)) * (k + n + h * (m + 1)) - (k + h * (m + 1)) * (k + m + h * (n + 1)) = (m - n) * (-(k + h * (m + n + 1))) := by
+  ring
+
+theorem sl2_matrices : (!![0, 1; 0, 0] * !![0, 0; 1, 0] - !![0, 0; 1, 0] * !![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 0, -1] ∧
+    (!![1, 0; 0, -1] * !![0, 1; 0, 0] - !![0, 1; 0, 0] * !![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 2; 0, 0] ∧
+    (!![1, 0; 0, -1] * !![0, 0; 1, 0] - !![0, 0; 1, 0] * !![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 0; -2, 0] := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide
+
+theorem recursion (m : ℚ) : (m - 1) * (((m + 1) ^ 3 - (m + 1)) / 6) = (m + 2) * ((m ^ 3 - m) / 6) := by ring
+
+theorem tetrahedral : ((2 : ℚ) ^ 3 - 2) / 6 = 1 ∧ ((3 : ℚ) ^ 3 - 3) / 6 = 4 ∧ ((4 : ℚ) ^ 3 - 4) / 6 = 10 ∧ ((5 : ℚ) ^ 3 - 5) / 6 = 20 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem circle_n2 : |(1 / 0.8 : ℝ) - 1.118 ^ 2| < 0.001 ∧ |(1 / 1.2 : ℝ) - 0.913 ^ 2| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
 
 end WikiPhysics.WittAlgebraBasics
