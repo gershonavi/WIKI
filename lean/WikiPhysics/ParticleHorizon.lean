@@ -17,6 +17,7 @@ Experiment (axioms; Planck 2018 VI, table 2, TT,TE,EE+lowE+lensing, published 68
 * `horizon_angle`: seen from the distance `r_star/theta_star` its radius subtends less than 1.2 degrees.
 
 Not checked here: the numerical integral giving 46.1 billion light-years today, the event horizon, inflation.
+* `eventual_volume`: (62.8/46.1)³ = 2.53. `angular_distance`: χ/(1+z) at z = 1 and 3. `slow_roll_integral`: 1/(a²H) has antiderivative −1/(aH). `inflation_factor`: 4.26e27/√3403 = 7.3e25 through squares; the logarithm is numerical. The integrals 16.7, 11.1, 21.2 are inputs.
 -/
 
 namespace WikiPhysics.ParticleHorizon
@@ -136,6 +137,18 @@ theorem horizon_angle : chi_star / (r_star / theta_star) * (180 / π) < (1.2 : �
 
 /-- recession speed of the horizon today, in units of c -/
 theorem recession : (4.1 : ℝ) < 46.1 / 14.5 + 1 ∧ (46.1 / 14.5 + 1 : ℝ) < (4.2 : ℝ) := by norm_num
+
+theorem eventual_volume : |((62.8 / 46.1) ^ 3 : ℝ) - 2.53| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem angular_distance : (21.2 / 4 : ℝ) < 11.1 / 2 ∧ |(11.1 / 2 : ℝ) - 5.55| < 0.01 ∧ |(21.2 / 4 : ℝ) - 5.3| < 0.01 := by
+  refine ⟨by norm_num, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem slow_roll_integral (a H' : ℝ) (ha : a ≠ 0) : HasDerivAt (fun s => -(1 / H') * s⁻¹) (1 / H' * (a ^ 2)⁻¹) a := by
+  have h := (hasDerivAt_inv ha).const_mul (-(1 / H'))
+  convert h using 1
+  ring
+
+theorem inflation_factor : (7.2e25 : ℝ) ^ 2 < (4.26e27) ^ 2 / 3403 ∧ (4.26e27 : ℝ) ^ 2 / 3403 < (7.4e25) ^ 2 := by constructor <;> norm_num
 
 end
 
