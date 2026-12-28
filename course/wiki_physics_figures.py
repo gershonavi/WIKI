@@ -68956,6 +68956,21 @@ def _h3051():
     plt.tight_layout()
     save('H3051-1-antiproton')
 
+@fig('H3049-1-unitary')
+def _h3049():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); rng = np.random.default_rng(11); a = ax[0]; n = 40
+    Z = (rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))) / np.sqrt(2); Q, R = np.linalg.qr(Z); Q = Q * (np.diag(R) / abs(np.diag(R))); w = np.linalg.eigvals(Q); t = np.linspace(0, 2 * np.pi, 300)
+    a.plot(np.cos(t), np.sin(t), color=GREY, lw=1); a.plot(w.real, w.imag, 'o', color=BLUE, ms=7, label='eigenvalues of a random unitary matrix'); u = rng.uniform(0, 2 * np.pi, n); a.plot(.75 * np.cos(u), .75 * np.sin(u), 'o', color=GREY, ms=6, label='independent random points'); a.set_aspect('equal'); a.set_xlim(-1.25, 1.25); a.set_ylim(-1.55, 1.2); a.axis('off'); a.legend(loc='lower center', fontsize=10); a.set_title('All eigenvalues have length 1')
+    b = ax[1]; U = np.array([[3, 4j], [4j, 3]]) / 5
+    for M, col, s in [(U, BLUE, 'unitary: (3, 4i; 4i, 3)/5'), (U * 1.03, RED, '3% too large'), (U * .97, ORANGE, '3% too small')]:
+        v = np.array([1, 0j]); L = [1.]
+        for _ in range(40): v = M @ v; L.append(np.linalg.norm(v))
+        b.plot(L, color=col, lw=2.6, label=s)
+    b.set_ylim(0, 3.5); b.set_xlabel('number of applications'); b.set_ylabel('length of the vector'); b.legend(fontsize=10.5); b.set_title('Only a unitary matrix keeps the length')
+    d = ax[2]; t = np.linspace(0, 2 * np.pi, 300); d.plot(t, np.cos(t) ** 2, color=BLUE, lw=2.4, label='probability of state 1'); d.plot(t, np.sin(t) ** 2, color=ORANGE, lw=2.4, label='probability of state 2'); d.plot(t, 0 * t + 1, color=GREEN, lw=2.4, label='sum'); x = np.arccos(.6); d.plot([x, x], [.36, .64], 'o', color=RED, ms=9); d.text(x + .12, .47, '0.36 and 0.64:\nthe example', color=RED, fontsize=10.5); d.set_ylim(0, 1.45); d.set_xlim(0, 2 * np.pi); d.set_xticks([0, np.pi / 2, np.pi, 1.5 * np.pi, 2 * np.pi]); d.set_xticklabels(['0', 'π/2', 'π', '3π/2', '2π']); d.set_xlabel('angle θ'); d.legend(fontsize=10, loc='upper right', ncol=2); d.set_title('Probabilities always add up to 1')
+    plt.tight_layout()
+    save('H3049-1-unitary')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
