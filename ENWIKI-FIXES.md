@@ -8171,3 +8171,8 @@ Status: proposed, not yet edited.
 - Section on microscopic origin: "Hook's coefficient" should be "Hooke's coefficient".
 - Table: steel is given as 160 GPa = 23.2 Mpsi and glass as 35–55 GPa with the single conversion 5.8 Mpsi; the second should be a range (5.1–8.0 Mpsi). To be checked against the current text before editing.
 - Status: proposed, not yet edited.
+
+## 1955. Atomic physics
+- "History": Dalton's atomic theory is placed in the 18th century; his table of atomic weights and "A New System of Chemical Philosophy" date from 1803–1808, so it should be the early 19th century. Check against the live text before editing.
+- References: the publisher in the Szász entry is spelled "John Willey"; it should be "John Wiley".
+- Status: proposed, not yet edited.

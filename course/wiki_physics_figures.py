@@ -75041,6 +75041,22 @@ def _h5040():
     plt.tight_layout()
     save('H5040-1-bulk-modulus')
 
+@fig('H4053-1-atomic-physics')
+def _h4053():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for n in range(1, 8): a.plot([0, 6], [-13.598 / n ** 2] * 2, color=INK, lw=1.6); 
+    for n in (1, 2, 3): a.text(6.1, -13.598 / n ** 2, f'n={n}', va='center', fontsize=11)
+    a.axhline(0, color=GREY, ls=':'); 
+    for i, (n, c, l) in enumerate(((3, '#d1242f', '656'), (4, '#1fa3b0', '486'), (5, '#2f4be0', '434'), (6, '#7a3fd0', '410'))): x = 1 + i * 1.2; arrow(a, (x, -13.598 / n ** 2), (x, -3.4), c=c, lw=2.2); a.text(x, -4.15, l, ha='center', color=c, fontsize=11)
+    arrow(a, (3, -3.4), (3, -13.598), c=GREY, lw=1.8); a.text(3.15, -8.5, '122 nm (ultraviolet)', color=GREY, fontsize=11); a.set_xlim(0, 7.2); a.set_ylim(-14.3, .8); a.set_xticks([]); a.set_ylabel('energy (eV)'); a.set_title('Hydrogen levels; visible lines in nm')
+    I = [13.6, 24.59, 5.39, 9.32, 8.3, 11.26, 14.53, 13.62, 17.42, 21.56, 5.14, 7.65, 5.99, 8.15, 10.49, 10.36, 12.97, 15.76, 4.34, 6.11, 6.56, 6.83, 6.75, 6.77, 7.43, 7.9, 7.88, 7.64, 7.73, 9.39, 6., 7.9, 9.79, 9.75, 11.81, 14.]
+    b = ax[1]; Z = np.arange(1, 37); b.plot(Z, I, 'o-', color=BLUE, ms=4, lw=1.4)
+    for z, s, d in ((2, 'He', .5), (10, 'Ne', .5), (18, 'Ar', .5), (36, 'Kr', .5), (3, 'Li', -1.5), (11, 'Na', -1.5), (19, 'K', -1.5)): b.text(z, I[z - 1] + d, s, ha='center', fontsize=11, color=RED if d < 0 else GREEN)
+    b.set_ylim(2, 27); b.set_xlabel('atomic number'); b.set_ylabel('ionization energy (eV)'); b.set_title('Shells')
+    r = ax[2]; g = [5.4e-4, 9.5e-6, 2.9e-6]; r.bar(range(3), g, color=[GREY, ORANGE, BLUE], width=.55); r.set_yscale('log'); r.bar([3], [4e-15], bottom=1e-15, color=RED, width=.55); r.text(3, 9e-15, 'experimental\nuncertainty', ha='center', color=RED, fontsize=10); r.set_ylim(1e-15, 1e-2); r.set_xticks(range(4)); r.set_xticklabels(['Bohr', 'nucleus\nmoves', 'relativity', '']); r.set_ylabel('relative gap'); r.set_title('Hydrogen 1S-2S: theory minus experiment')
+    plt.tight_layout()
+    save('H4053-1-atomic-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
