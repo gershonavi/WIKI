@@ -1750,3 +1750,4 @@ import WikiPhysics.DedekindZeta
 import WikiPhysics.HorizontalGeneTransfer
 import WikiPhysics.AlgebraicTorus
 import WikiPhysics.DipoleAntenna
+import WikiPhysics.ATPEnergy
