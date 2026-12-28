@@ -67860,6 +67860,32 @@ def _h2049():
     plt.tight_layout()
     save('H2049-1-counterexample')
 
+@fig('L4450-1-sheet-resistance')
+def _l4450():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for i in range(3): a.add_patch(plt.Rectangle((i, 1.6), 1, 1, fc='#dbe7fb', ec=BLUE, lw=1.5)); a.text(i + 0.5, 2.1, f'{i + 1}', ha='center', va='center', fontsize=13)
+    a.text(3.2, 2.1, '3 squares in a row:\n3 × 21 = 63 ohm', va='center', fontsize=10)
+    a.add_patch(plt.Rectangle((0, 0), 1, 1, fc='#fbe0e0', ec=RED, lw=1.5)); a.add_patch(plt.Rectangle((1.25, 0.25), 0.5, 0.5, fc='#fbe0e0', ec=RED, lw=1.5))
+    a.text(2.0, 0.5, 'any single square, large or small:\n21 ohm', va='center', fontsize=10)
+    a.set_xlim(-0.15, 5.6); a.set_ylim(-0.2, 2.9); a.set_aspect('equal'); a.axis('off'); a.set_title('A film of 21 ohm per square')
+    b = ax[1]
+    x = np.linspace(-3.5, 3.5, 281); y = np.linspace(-2.2, 2.2, 181); X, Y = np.meshgrid(x, y)
+    V = np.log(np.hypot(X - 1.5, Y) + 1e-3) - np.log(np.hypot(X + 1.5, Y) + 1e-3)
+    b.contour(X, Y, V, levels=np.linspace(-2.5, 2.5, 21), colors='#9aa7bd', linewidths=0.9, linestyles='solid')
+    b.plot([-1.5, 1.5], [0, 0], 'o', color=RED, ms=9); b.plot([-0.5, 0.5], [0, 0], 'o', color=BLUE, ms=9)
+    b.text(-1.5, 0.28, 'I in', ha='center', color=RED, bbox=dict(fc='white', ec='none', pad=1)); b.text(1.5, 0.28, 'I out', ha='center', color=RED, bbox=dict(fc='white', ec='none', pad=1)); b.text(0, 0.28, 'V', ha='center', color=BLUE)
+    b.set_aspect('equal'); b.set_xticks([]); b.set_yticks([]); b.set_title('Four-point probe and equal-voltage lines')
+    c = ax[2]
+    Rs = np.logspace(0.5, 5, 400); q = 376.73 / (2 * Rs)
+    c.semilogx(Rs, 1 / (1 + q)**2, color=BLUE, lw=2, label='transmitted'); c.semilogx(Rs, q**2 / (1 + q)**2, color='gray', lw=2, label='reflected')
+    c.semilogx(Rs, 2 * q / (1 + q)**2, color=RED, lw=2, label='absorbed')
+    c.axvline(188.4, color='k', ls=':', lw=1); c.text(215, 0.53, '188 ohm: half absorbed', fontsize=9)
+    c.plot([16433], [0.0225], 'o', color=RED); c.text(5200, 0.09, 'graphene, visible light:\n2.3 %', fontsize=9)
+    c.set_xlabel('sheet resistance at the wave frequency (ohm)'); c.set_ylabel('fraction of the power'); c.legend(fontsize=9, loc='center left'); c.set_title('Waves crossing a thin film')
+    plt.tight_layout()
+    save('L4450-1-sheet-resistance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
