@@ -6952,3 +6952,7 @@ Status: proposed, not yet edited.
 ## 1658. Laser pumping
 - The cooling-water requirement is given as a resistivity of "at least 200 kilohms"; resistivity is measured in ohm-centimetres (200 kΩ·cm), the kilohm is a unit of resistance.
 - Status: proposed, not yet edited.
+
+## 1659. Chemical potential
+- No errors found.
+- Status: proposed, not yet edited.

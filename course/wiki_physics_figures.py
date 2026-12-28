@@ -69307,6 +69307,20 @@ def _l2352():
     plt.tight_layout()
     save('L2352-1-laser-pumping')
 
+@fig('H3056-1-chempot')
+def _h3056():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; T = np.linspace(-60, 140, 200); w = -70 * T; i_ = w - 22 * (0 - T); v = w - 109 * (T - 100)
+    L = np.minimum(np.minimum(i_, w), v)
+    for y, s, col, tx in [(i_, 'ice', BLUE, -48), (w, 'water', GREEN, 45), (v, 'steam', RED, 118)]: a.plot(T, y / 1e3, color=col, lw=1.6, ls='--', alpha=.8); m = np.isclose(L, y); a.plot(T[m], y[m] / 1e3, color=col, lw=4, label=s)
+    a.axvline(0, color=GREY, ls=':'); a.axvline(100, color=GREY, ls=':'); a.set_ylim(-14, 9); a.set_xlabel('temperature (°C)'); a.set_ylabel('chemical potential (kJ/mol, relative)'); a.legend(fontsize=11, loc='upper right'); a.set_title('The lowest line wins')
+    b = ax[1]; x = np.linspace(.0005, .7, 500); RT = 2.479; G = lambda x: RT * ((1 - x) * np.log((1 - x) / (1 + x)) + 2 * x * np.log(2 * x / (1 + x))) + 4.73 * x; b.plot(100 * x, G(x), color=BLUE, lw=2.6); b.plot(100 * x, 4.73 * x, '--', color=GREY, lw=1.6); b.text(40, 2.6, 'without mixing', color=GREY, fontsize=10.5, ha='center'); a0 = (.1484 / 4.1484) ** .5; b.plot(100 * a0, G(a0), 'o', color=RED, ms=10); b.text(100 * a0, G(a0) - .3, 'equilibrium: 19%', color=RED, ha='center', fontsize=11); b.set_ylim(-1.6, 3.4); b.set_xlabel('N$_2$O$_4$ dissociated (%)'); b.set_ylabel('Gibbs energy (kJ per mole of N$_2$O$_4$)'); b.set_title('A reaction stops where the potentials balance')
+    d = ax[2]; y = np.linspace(0, 14, 4000); dy = y[1] - y[0]; f = lambda z, s: 4 / np.sqrt(np.pi) * np.sum(y ** 2 / (np.exp(y ** 2) / z + s)) * dy
+    zf = np.exp(np.linspace(-6, 60, 400)); yf = np.linspace(0, 14, 4000); F = np.array([f(z, 1) for z in zf]); t = F ** (-2 / 3); d.plot(t, t * np.log(zf), color=BLUE, lw=2.6, label='fermions')
+    zb = 1 - np.logspace(-6, -.003, 300); zb = zb[zb > 2e-3]; Bz = np.array([f(z, -1) if z < .999999 else 2.612 for z in zb]); tb = Bz ** (-2 / 3); d.plot(tb, tb * np.log(zb), color=RED, lw=2.6, label='bosons'); d.plot([0, 2.612 ** (-2 / 3)], [0, 0], color=RED, lw=2.6); tc = np.linspace(.02, 3, 300); d.plot(tc, -1.5 * tc * np.log(tc), '--', color=GREY, lw=2, label='classical gas')
+    d.axhline(0, color=INK, lw=.7); d.text(.05, -.33, 'condensate', color=RED, fontsize=10.5); d.set_xlim(0, 3); d.set_ylim(-5, 1.8); d.set_xlabel('temperature (1 = quantum effects set in)'); d.set_ylabel('chemical potential'); d.legend(fontsize=11, loc='lower left'); d.set_title('Three gases of the same density')
+    plt.tight_layout()
+    save('H3056-1-chempot')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
