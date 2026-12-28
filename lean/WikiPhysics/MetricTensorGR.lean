@@ -15,6 +15,7 @@ import Mathlib
 
 Experimental axiom: Cassini 2002, γ - 1 = (2.1 ± 2.3)e-5 (published bar, quoted from memory).
 Not proved: the geodesic equation and the light-bending integral; the constants GM, c, R are inputs.
+* `thrown_ball`: gk/12 − k²/24 is largest at k = g, so the free-fall law maximises proper time. `gps`: +45.7 and −7.2 µs per day. `static_clock`, `pound_rebka`, `sphere_deficit`: worked numbers.
 -/
 
 namespace WikiPhysics.MetricTensorGR
@@ -105,6 +106,25 @@ theorem deflection_within_error_bar : (1.750 : ℝ) < (1 + gammaPPN) * halfDefle
 
 theorem ligo_arm : (1e-21 : ℝ) * 4000 = 4e-18 ∧ (4e-18 : ℝ) < 0.84e-15 / 100 := by
   constructor <;> norm_num
+
+theorem thrown_ball (g k : ℝ) : g * k / 12 - k ^ 2 / 24 ≤ g * g / 12 - g ^ 2 / 24 := by nlinarith [sq_nonneg (k - g)]
+
+theorem thrown_ball_unique (g k : ℝ) (h : g * k / 12 - k ^ 2 / 24 = g * g / 12 - g ^ 2 / 24) : k = g := by
+  have : (k - g) ^ 2 = 0 := by linarith [show (k - g) ^ 2 = k ^ 2 - 2 * (g * k) + g ^ 2 by ring]
+  have h2 : k - g = 0 := by simpa using this
+  linarith
+
+theorem gps_height : |(3.986e14 / c ^ 2 * (1 / 6.371e6 - 1 / 2.6561e7) * 86400 * 1e6 : ℝ) - 45.7| < 0.1 := by
+  unfold c; rw [abs_lt]; constructor <;> norm_num
+
+theorem gps_speed : |(3.986e14 / 2.6561e7 / (2 * c ^ 2) * 86400 * 1e6 : ℝ) - 7.2| < 0.05 := by
+  unfold c; rw [abs_lt]; constructor <;> norm_num
+
+theorem static_clock : (0.866 : ℝ) ^ 2 < 1 - 1 / 4 ∧ 1 - 1 / 4 < (0.8661 : ℝ) ^ 2 := by constructor <;> norm_num
+
+theorem pound_rebka : |(9.81 * 22.5 / c ^ 2 * 1e15 : ℝ) - 2.46| < 0.01 := by unfold c; rw [abs_lt]; constructor <;> norm_num
+
+theorem sphere_deficit : |((1000 / 6371) ^ 2 / 6 : ℝ) - 0.0041| < 0.0001 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
