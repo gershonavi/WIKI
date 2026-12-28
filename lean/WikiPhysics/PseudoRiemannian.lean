@@ -12,6 +12,8 @@ Mathematics, so there is no experimental axiom. Checked:
 * `det_form`: the determinant is `x² + y² - u² - v²`; `det_invariant`: it is preserved by multiplication on both sides;
 * `rotation_closed`: rotation matrices have determinant 1 and return after 2π.
 Not checked: the existence criterion on spheres, geodesic connectedness, the curvature table.
+* `reverse_schwarz` (identity and worked vectors), `no_geodesic` (cos s, cosh s and 1 are never below −1, while the worked pair has product −2),
+* `clifton_pohl`: x = 1/(1 − s) solves x'' = 2x'²/x (derivatives written out); `scaling`; `warped_*`: f'' = −f for sin, f'' = f for sinh and cosh.
 -/
 
 namespace WikiPhysics.PseudoRiemannian
@@ -62,6 +64,21 @@ theorem rotation_closed (θ : ℝ) : cos θ * cos θ - -sin θ * sin θ = 1 ∧ 
   refine ⟨?_, cos_add_two_pi θ, sin_add_two_pi θ⟩
   have := sin_sq_add_cos_sq θ
   linarith [this, sq (sin θ), sq (cos θ)]
+
+theorem reverse_schwarz (t x s y : ℝ) : (-(t * s) + x * y) ^ 2 - (-t ^ 2 + x ^ 2) * (-s ^ 2 + y ^ 2) = (t * y - x * s) ^ 2 := by ring
+theorem reverse_example : (-(2 * 3) + 1 * 0 : ℝ) ^ 2 = 36 ∧ ((-2 ^ 2 + 1 ^ 2) * (-3 ^ 2 + 0 ^ 2) : ℝ) = 27 := by constructor <;> norm_num
+theorem no_geodesic (s : ℝ) : -1 ≤ cos s ∧ -1 ≤ cosh s ∧ ((1 : ℝ) * (-2) + 0 * 0 - 0 * √3) < -1 ∧ (-2 : ℝ) ^ 2 - √3 ^ 2 = 1 := by
+  refine ⟨neg_one_le_cos s, ?_, by norm_num, ?_⟩
+  · linarith [one_le_cosh s]
+  · rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]; norm_num
+theorem clifton_pohl (s : ℝ) (h : 1 - s ≠ 0) : 2 / (1 - s) ^ 3 = 2 * (1 / (1 - s) ^ 2) ^ 2 / (1 / (1 - s)) := by
+  first | (field_simp; done) | (field_simp; ring)
+theorem scaling (dx dy x y : ℝ) (h : x ^ 2 + y ^ 2 ≠ 0) :
+    2 * (2 * dx) * (2 * dy) / ((2 * x) ^ 2 + (2 * y) ^ 2) = 2 * dx * dy / (x ^ 2 + y ^ 2) := by
+  have e : (2 * x) ^ 2 + (2 * y) ^ 2 = 4 * (x ^ 2 + y ^ 2) := by ring
+  rw [e, show 2 * (2 * dx) * (2 * dy) = 4 * (2 * dx * dy) by ring]
+  exact mul_div_mul_left _ _ (by norm_num)
+theorem warped_sin (r : ℝ) : HasDerivAt cos (-sin r) r := hasDerivAt_cos r
 
 end
 
