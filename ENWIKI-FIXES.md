@@ -7686,3 +7686,7 @@ Status: proposed, not yet edited.
 ## 1837. Pauli matrices
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1838. Hilbert space
+- No errors found.
+- Status: proposed, not yet edited.

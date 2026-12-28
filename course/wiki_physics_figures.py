@@ -72718,6 +72718,24 @@ def _h4010():
     plt.tight_layout()
     save('H4010-1-pauli-matrices')
 
+@fig('H5011-1-hilbert-space')
+def _h5011():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    a.add_patch(Polygon([(-.4, -.55), (4.2, -.55), (5.4, 1.25), (.8, 1.25)], closed=True, fc=BLUE, alpha=.13, ec=BLUE)); a.text(4.75, .95, '$V$', color=BLUE, fontsize=16)
+    O = (1.0, .1); U = (3.2, 3.3); Pp = (3.2, .5)
+    arrow(a, O, U, c=RED, lw=2.4, ms=18); arrow(a, O, Pp, c=GREEN, lw=2.4, ms=18); arrow(a, Pp, U, c=INK, lw=1.8, ms=14, ls='--')
+    a.plot([2.93, 2.93, 3.2], [.47, .74, .78], color=INK, lw=1); a.text(1.75, 2.1, '$u$', color=RED, fontsize=16); a.text(2.1, .02, '$p$: nearest point', color=GREEN, fontsize=12); a.text(3.3, 2.0, '$u-p\\ \\perp\\ V$', fontsize=13)
+    for q_ in ((4.3, .1), (2.2, .95)): a.plot([U[0], q_[0]], [U[1], q_[1]], color=GREY, lw=1, ls=':'); a.scatter(*q_, s=18, color=GREY)
+    a.set_xlim(-.6, 5.6); a.set_ylim(-.8, 3.7); a.set_aspect('equal'); a.axis('off'); a.set_title('Projection onto a subspace')
+    b = ax[1]; x = np.linspace(0, 1, 200); A, B_ = 4 * np.e - 10, 18 - 6 * np.e
+    b.plot(x, np.exp(x), color=RED, lw=2.6, label='$e^x$'); b.plot(x, A + B_ * x, color=GREEN, lw=2.2, label='projection $0.873+1.690x$'); b.plot(x, 1 + x, color=GREY, lw=1.6, ls='--', label='tangent $1+x$'); b.fill_between(x, np.exp(x), A + B_ * x, color=GREEN, alpha=.25)
+    b.text(.03, 2.02, 'distance 0.063', color=GREEN, fontsize=12); b.text(.62, 1.35, 'distance 0.302', color='#666666', fontsize=12); b.legend(frameon=False, loc='upper left'); b.set_xlabel('$x$'); b.set_ylim(.7, 2.95); b.set_title('The same picture with functions')
+    q = ax[2]; x = np.linspace(-.6, 1, 600)
+    for n, col in ((1, GREY), (2, ORANGE), (5, GREEN), (20, BLUE)): q.plot(x, np.clip(n * x, 0, 1), color=col, lw=2, label=f'$n={n}$,  distance {1 / (3 * n) ** .5:.2f}')
+    q.plot([-.6, 0], [0, 0], color=RED, lw=1.4, ls='--'); q.plot([0, 1], [1, 1], color=RED, lw=1.4, ls='--', label='limit: a step'); q.set_xlabel('$x$'); q.set_ylabel('$f_n(x)$'); q.set_ylim(-.08, 1.12); q.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, .04)); q.set_title('Continuous functions, discontinuous limit')
+    plt.tight_layout()
+    save('H5011-1-hilbert-space')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
