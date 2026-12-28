@@ -7764,3 +7764,7 @@ Status: proposed, not yet edited.
 ## 1856. Universality class
 - The text gives 2 as the lower critical dimension of the Ising model. The Ising model orders at a finite temperature in two dimensions, so its lower critical dimension is 1; 2 is the value for continuous symmetries (Mermin–Wagner).
 - Status: proposed, not yet edited.
+
+## 1857. Mass in general relativity
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

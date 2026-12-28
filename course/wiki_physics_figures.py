@@ -73079,6 +73079,21 @@ def _l7017():
     plt.tight_layout()
     save('L7017-1-universality')
 
+@fig('L7018-1-adm-mass')
+def _l7018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; r = np.logspace(0.5, 3, 300)
+    psi = 1 + 1 / (2 * r); iso = -r**2 / 4 * (-2) * (-1) * 0 + (r**2 / 4) * 2 * (4 * psi**3 / (2 * r**2)) # (1/16 pi)*4 pi r^2 * (-2 f')
+    g = 1 / (1 - 2 / r); h = g - 1; hp = -(2 / r**2) * g**2
+    sch = (r**2 / 4) * ((hp + 2 * h / r) - hp)
+    a.semilogx(r, iso, color=BLUE, lw=2.6, label='isotropic coordinates'); a.semilogx(r, sch, color=RED, lw=2.6, label='Schwarzschild coordinates'); a.axhline(1, color='k', ls='--', lw=1.5, label='mass'); a.set_ylim(0.8, 2.6); a.set_xlabel('radius of the sphere / mass'); a.set_ylabel('surface integral / mass'); a.legend(); a.set_title('Weighing from far away')
+    b = ax[1]; d = np.linspace(3, 60, 200); al = d * (np.sqrt(1 + 2 / d) - 1)
+    b.plot(d, 2 * al, color=BLUE, lw=2.8, label='exact (Brill-Lindquist)'); b.plot(d, 2 - 1 / d, color=RED, ls='--', lw=2, label='Newton: 2 - 1/d'); b.axhline(2, color='gray', lw=1.5, ls=':', label='sum of the masses'); b.plot([20], [1.9524], 'ko'); b.set_xlabel('distance d (G = c = 1, each mass 1)'); b.set_ylabel('total mass'); b.legend(); b.set_title('Two black holes at rest')
+    c = ax[2]; t = np.linspace(-10, 10, 400)
+    c.plot(t, 65 + 0 * t, color=BLUE, lw=2.8, label='ADM mass'); c.plot(t, 62 + 3 / (1 + np.exp(t / 0.8)), color=RED, lw=2.8, label='Bondi mass'); c.set_ylim(60.5, 66.5); c.set_xlabel('time (arbitrary units)'); c.set_ylabel('mass (solar masses)'); c.legend(loc='lower left'); c.set_title('A merger radiates')
+    plt.tight_layout()
+    save('L7018-1-adm-mass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
