@@ -1534,3 +1534,4 @@ import WikiPhysics.CoronaDischarge
 import WikiPhysics.WittAlgebraBasics
 import WikiPhysics.GHZState
 import WikiPhysics.MaxwellBoltzmannSpeeds
+import WikiPhysics.StrangeAttractor
