@@ -1722,3 +1722,4 @@ import WikiPhysics.UnitVector
 import WikiPhysics.InverseCompton
 import WikiPhysics.ShallowWaterEquations
 import WikiPhysics.EulerCharacteristicBasics
+import WikiPhysics.EuclideanGroupPlane
