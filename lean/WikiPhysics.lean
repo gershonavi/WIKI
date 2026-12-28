@@ -1839,3 +1839,4 @@ import WikiPhysics.DobsonUnit
 import WikiPhysics.AdmMass
 import WikiPhysics.MedicalImplant
 import WikiPhysics.DirichletSeriesMain
+import WikiPhysics.PeriodicBoundary
