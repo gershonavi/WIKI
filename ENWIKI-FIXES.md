@@ -8048,3 +8048,7 @@ Status: proposed, not yet edited.
 ## 1925. Phosphor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1926. Daniel Greenberger
+- The date and place of death (17 December 2026, Westbury) stand in the infobox; a reference for them should be checked.
+- Status: proposed, not yet edited.

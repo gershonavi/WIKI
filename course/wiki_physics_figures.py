@@ -74534,6 +74534,20 @@ def _l9005():
     plt.tight_layout()
     save('L9005-1-phosphor')
 
+@fig('L9008-1-greenberger')
+def _l9008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={'width_ratios': [0.9, 1.1, 1.3]}); a = ax[0]
+    p = np.linspace(0, 1, 200); a.plot(p, np.sqrt(1 - p**2), color=BLUE, lw=3); a.fill_between(p, 0, np.sqrt(1 - p**2), color=BLUE, alpha=0.12)
+    for w, n in ((0.5, '50 : 50'), (0.9, '90 : 10'), (0.99, '99 : 1')): a.plot(2 * w - 1, 2 * np.sqrt(w * (1 - w)), 'o', color=RED, ms=9); a.text(2 * w - 1 + (-0.03 if w > 0.5 else 0.05), 2 * np.sqrt(w * (1 - w)) - 0.09, n, ha='right' if w > 0.5 else 'left')
+    a.set_aspect('equal'); a.set_xlim(-0.02, 1.08); a.set_ylim(0, 1.08); a.set_xlabel('knowledge of the path, P'); a.set_ylabel('contrast of the fringes, V'); a.set_title('Wave and particle')
+    b = ax[1]; t = np.linspace(-40, 40, 800); b.plot(t, 0.5 + 0.35 * np.cos(54.3 * np.sin(np.radians(t))), color=BLUE, lw=1.8); b.set_ylim(0, 1); b.set_xlabel('tilt of the interferometer (degrees)'); b.set_ylabel('neutrons in one detector (model)'); b.set_title('Gravity shifts the phase: 54.3 rad at 90 degrees')
+    ev = [(1933, 'born'), (1958, 'doctorate, University of Illinois'), (1963, 'City College of New York'), (1979, 'review: neutrons and gravity'), (1988, 'wave-particle relation, with Yasin'), (1989, 'GHZ, with Horne and Zeilinger'), (2000, 'GHZ observed with photons'), (2013, 'Distinguished Professor, CUNY'), (2026, 'dies in New York State')]
+    c = ax[2]; c.plot([0, 0], [-0.5, 8.5], color='#888888', lw=2)
+    for i, (y, s) in enumerate(ev): c.plot(0, 8 - i, 'o', color=BLUE, ms=9); c.text(-0.06, 8 - i, str(y), ha='right', va='center', fontsize=11); c.text(0.06, 8 - i, s, va='center', fontsize=11)
+    c.set_xlim(-0.35, 1); c.axis('off'); c.set_title('Life')
+    plt.tight_layout()
+    save('L9008-1-greenberger')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
