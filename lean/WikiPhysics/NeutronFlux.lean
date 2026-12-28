@@ -14,6 +14,9 @@ Derivations: `reaction_rate`, `activation_solves` (the build-up formula solves t
 Numbers: neutron density, gold rate, reactor power to flux, vessel flux, capture times.
 
 Not checked: the 350 b effective cross section and the stellar conditions, which are rounded inputs.
+* `one_way_current` (φ/4 for an isotropic flux), `one_over_v` (a 1/v absorber counts density), `point_source`, `u235_average`, `critical_slab`,
+* `xenon`, `displacements`. The xenon cross section (2.65e6 b), its half-life and the 1500 b displacement cross section are rounded values from memory.
+* `cobalt`: production rate in one gram of cobalt-59 (37.2 b, rounded handbook value).
 -/
 
 namespace WikiPhysics.NeutronFlux
@@ -84,6 +87,38 @@ theorem vessel : (6.4e10 : ℝ) < 6.5e19 / (32 * 3.156e7) ∧ 6.5e19 / (32 * 3.1
 
 theorem capture_times : (1 : ℝ) / (2e16 * 1e-25) = 5e8 ∧ (15 : ℝ) < 5e8 / 3.156e7 ∧ 5e8 / 3.156e7 < (16 : ℝ) ∧
     (1 : ℝ) / (1e32 * 1e-25) = 1e-7 := by refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem one_way_current (φ : ℝ) :
+    φ / (4 * Real.pi) * (2 * Real.pi) * (∫ x in (0 : ℝ)..(Real.pi / 2), Real.sin x * Real.cos x) = φ / 4 := by
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  rw [integral_sin_mul_cos₁, Real.sin_pi_div_two, Real.sin_zero]
+  field_simp
+  ring
+
+theorem one_over_v (n v s0 v0 : ℝ) (hv : v ≠ 0) : n * v * (s0 * (v0 / v)) = s0 * v0 * n := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem point_source : (795 : ℝ) < 1e8 / (4 * 3.1416 * 100 ^ 2) ∧ 1e8 / (4 * 3.1415 * 100 ^ 2) < (796 : ℝ) := by
+  constructor <;> norm_num
+
+/-- 585·(√π/2)·√(293/600), squared -/
+theorem u235_average : (361 : ℝ) ^ 2 < 585 ^ 2 * (3.1415 / 4) * (293 / 600) ∧
+    (585 : ℝ) ^ 2 * (3.1416 / 4) * (293 / 600) < 363 ^ 2 := by constructor <;> norm_num
+
+theorem critical_slab : (9e-4 / 0.9 : ℝ) = 1e-3 ∧ (99 : ℝ) ^ 2 < 3.1415 ^ 2 / 1e-3 ∧ 3.1416 ^ 2 / 1e-3 < (100 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+theorem xenon : |(2.65e6 * 1e-24 * 3.5e13 : ℝ) - 9.3e-5| < 0.1e-5 ∧ |(0.693 / (9.14 * 3600) : ℝ) - 2.1e-5| < 0.01e-5 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem displacements : |(6.5e19 * (1500 * 1e-24) : ℝ) - 0.1| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem cadmium : (5900 - 900 : ℝ) = 5000 ∧ |(5900 / 900 : ℝ) - 6.6| < 0.1 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+
+theorem cobalt : |(1.0218e22 * 37.2e-24 * 1e14 : ℝ) - 3.80e13| < 0.01e13 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
