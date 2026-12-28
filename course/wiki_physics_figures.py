@@ -70986,6 +70986,22 @@ def _h1070():
     plt.tight_layout()
     save('H1070-1-horizontal-gene-transfer')
 
+@fig('H1071-1-algebraic-torus')
+def _h1071():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), color=GREY, lw=1.4)
+    for p, q in ((0, 1), (1, 3), (1, 2), (2, 3), (1, 1), (3, 2), (2, 1), (3, 1), (-1, 2), (-1, 1), (-2, 1)): s = p / q; x, y = (1 - s * s) / (1 + s * s), 2 * s / (1 + s * s); a.plot([-1, x], [0, y], color=BLUE, lw=.8, alpha=.6); a.plot(x, y, 'o', color=BLUE, ms=6)
+    a.plot(-1, 0, 's', color=RED, ms=8); a.text(.64, .82, '(3/5, 4/5)', fontsize=10.5); a.text(.42, .97, '(5/13, 12/13)', fontsize=10.5); a.set_xlim(-1.3, 1.5); a.set_ylim(-1.2, 1.25); a.set_aspect('equal'); a.set_title('Rational points on $x^2+y^2=1$')
+    b = ax[1]; g = np.arange(-3, 4); X, Y = np.meshgrid(g, g); on = (X ** 2 + Y ** 2) % 7 == 1; b.scatter(X[~on], Y[~on], s=60, color='#d5d9de'); b.scatter(X[on], Y[on], s=230, color=RED)
+    P = [(1, 0)]
+    for _ in range(7): x, y = P[-1]; P.append((((2 * x - 2 * y + 3) % 7) - 3, ((2 * x + 2 * y + 3) % 7) - 3))
+    for k, (x, y) in enumerate(P): b.text(x, y, str(k), ha='center', va='center', color='white', fontsize=11)
+    b.set_xticks(g); b.set_yticks(g); b.set_aspect('equal'); b.set_xlabel('$x$ mod 7'); b.set_ylabel('$y$ mod 7'); b.set_title('$F_7$: 8 points, powers of (2, 2)')
+    c_ = ax[2]; u = np.linspace(-3.7, 3.7, 300); c_.plot(np.cosh(u), np.sinh(u) / 2 ** .5, color=GREY, lw=1.5); c_.plot(-np.cosh(u), np.sinh(u) / 2 ** .5, color=GREY, lw=1.5)
+    for x, y in ((1, 0), (3, 2), (17, 12), (3, -2), (17, -12), (-1, 0), (-3, 2), (-3, -2), (-17, 12), (-17, -12)): c_.plot(x, y, 'o', color=GREEN, ms=7)
+    c_.text(4.2, 1.2, '(3, 2)'); c_.text(9.8, 12.4, '(17, 12)'); c_.set_xlim(-20, 20); c_.set_ylim(-14, 14); c_.set_title('Integer points on $x^2-2y^2=1$')
+    plt.tight_layout()
+    save('H1071-1-algebraic-torus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

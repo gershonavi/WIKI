@@ -7312,3 +7312,7 @@ Status: proposed, not yet edited.
 ## 1746. Horizontal gene transfer
 - "Jian, Rivera and Lake (1999)" in the text should be "Jain, Rivera and Lake", as in the reference; "Rivera and Lake, 2007" refers to a paper that the reference list dates 2004.
 - Status: proposed, not yet edited.
+
+## 1747. Algebraic torus
+- The word "rank" in the opening section links to the notion of rank in differential topology; it should link to the rank of an algebraic group.
+- Status: proposed, not yet edited.
