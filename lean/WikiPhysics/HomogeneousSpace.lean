@@ -11,6 +11,7 @@ import WikiPhysics.Basic
 
 **No experimental axiom**: pure mathematics. The dimension formula for Lie-group quotients is used
 only as arithmetic; it is not proved here.
+* `cosh_axis`: the invariant distance formula on the vertical axis; `distance_example`: 13/4 for i and 3 + 4i. `kasner`: (2/3, 2/3, −1/3) satisfies both vacuum conditions. `dims_spacetime`, `rotation_algebra`: [ξ₁, ξ₂] = ξ₃ for the generators of rotations.
 -/
 
 namespace WikiPhysics.HomogeneousSpace
@@ -65,5 +66,22 @@ theorem spacetime : 4 * 5 / 2 = 10 ∧ 3 * 4 / 2 = 6 ∧ 4 + 3 + 3 = 10 := by no
 theorem pluecker (a1 a2 a3 a4 b1 b2 b3 b4 : ℝ) :
     (a1 * b2 - a2 * b1) * (a3 * b4 - a4 * b3) - (a1 * b3 - a3 * b1) * (a2 * b4 - a4 * b2)
       + (a1 * b4 - a4 * b1) * (a2 * b3 - a3 * b2) = 0 := by ring
+
+theorem cosh_axis (x : ℝ) (hx : x ≠ 0) : 1 + (x - 1) ^ 2 / (2 * x) = (x + 1 / x) / 2 := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem distance_example : (1 + (3 ^ 2 + (4 - 1) ^ 2) / (2 * 1 * 4) : ℝ) = 13 / 4 := by norm_num
+
+/-- `Im w = Im z/|cz+d|²`: with `ad − bc = 1`, `z = x + iy` -/
+theorem imaginary_part (a b c d x y : ℝ) (h : a * d - b * c = 1) :
+    (a * y) * (c * x + d) - (a * x + b) * (c * y) = y := by linear_combination y * h
+
+theorem kasner : (2 / 3 + 2 / 3 + -1 / 3 : ℚ) = 1 ∧ ((2 / 3) ^ 2 + (2 / 3) ^ 2 + (-1 / 3) ^ 2 : ℚ) = 1 := by constructor <;> norm_num
+
+theorem dims_spacetime : 10 - 6 = 4 ∧ 3 * (3 + 1) / 2 = 6 := by norm_num
+
+theorem rotation_algebra : (!![0, 0, 0; 0, 0, -1; 0, 1, 0] * !![0, 0, 1; 0, 0, 0; -1, 0, 0] - !![0, 0, 1; 0, 0, 0; -1, 0, 0] * !![0, 0, 0; 0, 0, -1; 0, 1, 0]
+    : Matrix (Fin 3) (Fin 3) ℤ) = !![0, -1, 0; 1, 0, 0; 0, 0, 0] := by decide
+
 
 end WikiPhysics.HomogeneousSpace
