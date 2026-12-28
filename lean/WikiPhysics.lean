@@ -1589,3 +1589,4 @@ import WikiPhysics.ElectronScatteringBasics
 import WikiPhysics.ConfigurationSpace
 import WikiPhysics.EquationOfStateBasics
 import WikiPhysics.MobiusFunctionExamples
+import WikiPhysics.QuantumFourierBasics
