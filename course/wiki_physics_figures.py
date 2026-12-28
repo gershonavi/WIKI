@@ -66886,6 +66886,17 @@ def _l5444():
     plt.tight_layout()
     save('L5444-1-qmc')
 
+@fig('H1031-1-reducing-sugar')
+def _h1031():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; t = np.linspace(0, 240, 300); k = np.log(2) / 30
+    a.plot(t, 52.7 + (112.2 - 52.7) * np.exp(-k * t), color=RED, lw=2.6, label='started as alpha: 112.2'); a.plot(t, 52.7 + (18.7 - 52.7) * np.exp(-k * t), color=BLUE, lw=2.6, label='started as beta: 18.7'); a.axhline(52.7, color='k', ls=':'); a.text(238, 55, '52.7', ha='right'); a.set_ylim(0, 125); a.legend(fontsize=9); a.set_xlabel('time (minutes, schematic)'); a.set_ylabel('specific rotation (degrees)'); a.set_title('Glucose: both forms end up the same')
+    b = ax[1]; n = np.arange(1, 1001); b.loglog(n, 100 * 180.16 / (162.14 * n + 18.02), color=BLUE, lw=2.6)
+    for x, s in ((1, 'glucose: 100'), (2, 'maltose: 52.6'), (10, 'maltodextrin: 11'), (1000, 'starch chain: 0.11')): y = 100 * 180.16 / (162.14 * x + 18.02); b.plot(x, y, 'o', color=RED); b.text(x * (1.25 if x < 500 else .8), y * 1.08, s, ha='left' if x < 500 else 'right')
+    b.set_xlabel('glucose units in the chain'); b.set_ylabel('dextrose equivalent'); b.set_title('One reducing end per chain')
+    c_ = ax[2]; t = np.linspace(0, 60, 200); s = np.exp(-t / 14); c_.plot(t, 100 * s, color=GREY, lw=2.6, label='sucrose left'); c_.plot(t, 105.3 * (1 - s), color=RED, lw=2.6, label='reducing sugars formed'); c_.axhline(105.3, color='k', ls=':'); c_.text(1, 107, '105.3 g'); c_.set_ylim(0, 125); c_.legend(loc='center right', fontsize=9); c_.set_xlabel('time in warm acid (minutes, schematic)'); c_.set_ylabel('grams'); c_.set_title('Splitting 100 g of sucrose')
+    plt.tight_layout()
+    save('H1031-1-reducing-sugar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
