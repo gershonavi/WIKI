@@ -70152,6 +70152,21 @@ def _h1050():
     plt.tight_layout()
     save('H1050-1-crystal')
 
+@fig('H1052-1-antiparticle')
+def _h1052():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1, .95, 1.25]}); a = ax[0]; p = np.linspace(-2.5, 2.5, 200); E = np.sqrt(1 + p ** 2)
+    a.plot(p, E, color=BLUE, lw=2.4); a.plot(p, -E, color=RED, lw=2.4); a.fill_between(p, -E, -3, color=RED, alpha=.12); a.plot(p, abs(p), color=GREY, ls=':'); a.plot(p, -abs(p), color=GREY, ls=':')
+    arrow(a, (0, -1.05), (0, .95), c=INK); a.text(.12, .1, '$2mc^2$', fontsize=13); a.plot(0, -1.0, 'o', mfc='white', mec=RED, ms=10, mew=2); a.plot(0, 1.0, 'o', color=BLUE, ms=10); a.text(0, 1.75, 'positive energies', ha='center', color=BLUE); a.text(0, -2.2, 'negative energies', ha='center', color=RED); a.set_xlim(-2.5, 2.5); a.set_ylim(-3, 3); a.set_xlabel('$p/mc$'); a.set_ylabel('$E/mc^2$'); a.set_title(r'$E=\pm\sqrt{p^2c^2+m^2c^4}$')
+    b = ax[1]; t = np.linspace(0, 2 * np.pi * .86, 200)
+    for x0, s, col, l1, l2 in ((-1.4, -1, BLUE, '$Ae^{-i\\omega t}$', 'charge $+$'), (1.4, 1, RED, '$B^*e^{i\\omega t}$', 'charge $-$')):
+        X, Y = x0 + np.cos(s * t), np.sin(s * t); b.plot(X, Y, color=col, lw=2.4); arrow(b, (X[-2], Y[-2]), (X[-1] + (X[-1] - X[-6]), Y[-1] + (Y[-1] - Y[-6])), c=col, ms=20); b.text(x0, .12, l1, ha='center', fontsize=14, color=col); b.text(x0, -.35, l2, ha='center', fontsize=11, color=col)
+    b.text(0, -1.5, 'both have positive energy', ha='center', fontsize=11.5); b.set_xlim(-2.7, 2.7); b.set_ylim(-1.8, 1.5); b.set_aspect('equal'); b.axis('off'); b.set_title('A charged field is made of these')
+    c_ = ax[2]; D = [('kaon mass', 6e-19, BLUE), ('1S-2S of antihydrogen', 2.2e-12, GREEN), ('antiproton $q/m$', 1.6e-11, GREEN), ('antiproton magnetic moment', 1.5e-9, GREEN), ('free fall of antihydrogen', .29, ORANGE)]
+    for i, (n, x, col) in enumerate(D): c_.barh(i, 21 + np.log10(x), left=-21, color=col, height=.55); c_.text(-20.8, i, n, va='center', color='white' if x > 1e-14 else INK, fontsize=10.5) if x > 1e-14 else c_.text(np.log10(x) + .3, i, n, va='center', fontsize=10.5)
+    c_.set_yticks([]); c_.set_xlim(-21, 0); c_.set_xticks(range(-20, 1, 4)); c_.set_xticklabels(['$10^{%d}$' % k for k in range(-20, 1, 4)]); c_.set_xlabel('relative difference still allowed'); c_.set_title('Tests of particle = antiparticle')
+    plt.tight_layout()
+    save('H1052-1-antiparticle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
