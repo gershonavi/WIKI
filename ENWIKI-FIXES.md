@@ -6895,3 +6895,7 @@ Status: proposed, not yet edited.
 - The History section dates Büttiker's multi-terminal generalisation by the 1990 saddle-point paper (Phys. Rev. B 41, 7906); the multi-terminal formula was published in "Four-Terminal Phase-Coherent Conductance", Phys. Rev. Lett. 57, 1761 (1986).
 - "The scattering matrix of a two-terminal system is always symmetric, even with a magnetic field": in a magnetic field S(B) = S^T(−B), so S itself need not be symmetric; what stays equal is the total transmission, T12 = T21, by current conservation.
 - Status: proposed, not yet edited.
+
+## 1645. Canonical commutation relation
+- No errors found.
+- Status: proposed, not yet edited.

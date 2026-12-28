@@ -69035,6 +69035,30 @@ def _l4453():
     plt.tight_layout()
     save('L4453-1-landauer-formula')
 
+@fig('L4454-1-canonical-commutation')
+def _l4454():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    N = 6; A = np.diag(np.sqrt(np.arange(1, N)), 1); C = A @ A.T - A.T @ A
+    im = a.imshow(C, cmap='RdBu', vmin=-5, vmax=5)
+    for i in range(N):
+        for j in range(N): a.text(j, i, f'{C[i, j]:.0f}', ha='center', va='center', fontsize=12, color='white' if abs(C[i, j]) > 3 else 'black')
+    a.set_xticks(range(N)); a.set_yticks(range(N)); a.set_xlabel('state'); a.set_ylabel('state'); a.set_title('Commutator of truncated ladder matrices')
+    b = ax[1]
+    x = np.linspace(-3, 3, 400); f = np.exp(-(x - 0.5)**2); fp = -2 * (x - 0.5) * f
+    b.plot(x, x * fp, color=BLUE, lw=2, label='derivative first, then times x')
+    b.plot(x, f + x * fp, color=RED, lw=2, label='times x first, then derivative')
+    b.plot(x, f, color=GREEN, lw=2.4, ls='--', label='difference = the function itself')
+    b.axhline(0, color='k', lw=0.6); b.set_xlabel('x'); b.legend(fontsize=9, loc='lower left'); b.set_ylim(-1.7, 1.5); b.set_title('The order of operations matters')
+    c = ax[2]
+    n = np.array([2, 4, 6, 8]); s = 64 * n**2 / (np.pi**2 * (n**2 - 1)**3.0)
+    c.bar(range(4), np.cumsum(s), color='lightgray', label='running sum'); c.bar(range(4), s, color=BLUE, label='single line')
+    c.axhline(1, color=RED, lw=1.6, ls='--', label='sum rule: 1')
+    for i, v in enumerate(s): c.text(i, 0.5 if i == 0 else v + 0.02, f'{v:.4f}', ha='center', fontsize=10, color='white' if i == 0 else 'black')
+    c.set_xticks(range(4)); c.set_xticklabels([f'1 to {k}' for k in n]); c.set_ylim(0, 1.3); c.set_ylabel('oscillator strength'); c.legend(fontsize=9, loc='upper right', ncol=2); c.set_title('Particle in a box: all lines add up to 1')
+    plt.tight_layout()
+    save('L4454-1-canonical-commutation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
