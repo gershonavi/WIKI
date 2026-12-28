@@ -73358,6 +73358,28 @@ def _l6103():
     plt.tight_layout()
     save('L6103-1-tetrode')
 
+@fig('H5019-1-lorentz')
+def _h5019():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.3)); a = ax[0]; b_, g = .6, 1.25
+    def L(xp, tp): return g * (xp + b_ * tp), g * (tp + b_ * xp)
+    for k in range(-8, 9):
+        s = np.linspace(-9, 9, 2); X, T = L(np.full(2, k), s); a.plot(X, T, color=RED, lw=.6, alpha=.45); X, T = L(s, np.full(2, k)); a.plot(X, T, color=RED, lw=.6, alpha=.45)
+    a.axhline(0, color=BLUE, lw=1.8); a.axvline(0, color=BLUE, lw=1.8); s = np.array([-9, 9]); X, T = L(np.zeros(2), s); a.plot(X, T, color=RED, lw=1.8); X, T = L(s, np.zeros(2)); a.plot(X, T, color=RED, lw=1.8)
+    a.plot([-8, 8], [-8, 8], color=ORANGE, ls='--', lw=1.6); u = np.linspace(-1.8, 1.8, 200); a.plot(3 * np.sinh(u), 3 * np.cosh(u), color=GREEN, lw=1.8)
+    a.scatter([4], [5], color=INK, s=60, zorder=5); a.annotate('$x=4,\\ t=5$\n$x\'=1.25,\\ t\'=3.25$', (4, 5), (4.5, .55), fontsize=11, arrowprops=dict(arrowstyle="-", color=INK, lw=.8), bbox=dict(fc='white', ec='none', pad=1))
+    a.scatter([0, 2.25], [3, 3.75], color=GREEN, s=46, zorder=5); a.text(-.25, 2.35, '3 s', color=BLUE, ha='right', fontsize=11); a.text(2.05, 4.1, '3 s', color=RED, ha='right', fontsize=11)
+    a.set_xlim(-2.5, 8); a.set_ylim(-1.5, 7.5); a.set_aspect('equal'); a.set_xlabel('$x$ (light-seconds)'); a.set_ylabel('$t$ (seconds)'); a.set_title("One event, two grids ($v=0.6c$)"); a.text(4.6, 7.05, "$t'$ axis", color=RED); a.text(6.6, 3.55, "$x'$ axis", color=RED); a.text(6.4, 6.9, 'light', color=ORANGE)
+    b = ax[1]; sq = np.array([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], float) * 2
+    P = np.array([[x, t] for x in np.linspace(0, 2, 9) for t in np.linspace(0, 2, 9)]); Q = np.array([[g * (x - b_ * t), g * (t - b_ * x)] for x, t in P])
+    b.scatter(P[:, 0], P[:, 1], color=BLUE, s=16); b.scatter(Q[:, 0], Q[:, 1], color=RED, s=16); q1 = np.array([[g * (x - b_ * t), g * (t - b_ * x)] for x, t in sq]); b.plot(sq[:, 0], sq[:, 1], color=BLUE, lw=2); b.plot(q1[:, 0], q1[:, 1], color=RED, lw=2)
+    b.plot([-1.9, 3], [-1.9, 3], color=ORANGE, ls='--', lw=1.4); b.plot([-1.9, 1.9], [1.9, -1.9], color=ORANGE, ls='--', lw=1.4); b.text(1.42, 1.42, 'halved', color=ORANGE, fontsize=12, rotation=45, bbox=dict(fc='white', ec='none', pad=.5)); b.text(-1.75, .85, 'doubled', color=ORANGE, fontsize=12, rotation=-45)
+    b.set_aspect('equal'); b.set_xlim(-2, 3); b.set_ylim(-2, 3); b.set_xlabel('$x$'); b.set_ylabel('$t$'); b.set_title('A boost: one light direction shrinks,\nthe other grows, the area stays')
+    q = ax[2]; n = np.arange(0, 7); q.plot(n, .6 * n, 'o--', color=GREY, label='Galileo: $0.6\\,n$'); v = (4.0 ** n - 1) / (4.0 ** n + 1); q.plot(n, v, 'o-', color=BLUE, label='Lorentz: $\\tanh(n\\,\\ln 2)$'); q.axhline(1, color=ORANGE, lw=1.6, ls='--')
+    for i in (1, 2, 3): q.text(i + .1, v[i] - .13, f'{v[i]:.3f}', color=BLUE, fontsize=11)
+    q.text(4.4, 1.06, 'speed of light', color=ORANGE, fontsize=11); q.set_ylim(0, 2.6); q.set_xlabel('number of boosts of $0.6c$'); q.set_ylabel('total speed / $c$'); q.legend(frameon=False, loc='upper left'); q.set_title('Adding speeds never reaches $c$')
+    plt.tight_layout()
+    save('H5019-1-lorentz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

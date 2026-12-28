@@ -7818,3 +7818,7 @@ Status: proposed, not yet edited.
 ## 1869. Hugo Tetrode
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1870. Lorentz transformation
+- No errors found.
+- Status: proposed, not yet edited.
