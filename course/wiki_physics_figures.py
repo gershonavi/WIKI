@@ -71251,6 +71251,20 @@ def _h3067():
     plt.tight_layout()
     save('H3067-1-proof-theory')
 
+@fig('H3070-1-impulse')
+def _h3070():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    a.fill_between([0, 6], [10, 10], color=BLUE, alpha=.25); a.plot([0, 0, 6, 6], [0, 10, 10, 0], color=BLUE, lw=2.2, label='10 N for 6 s'); a.fill_between([7, 9], [0, 60], color=GREEN, alpha=.25); a.plot([7, 9, 9], [0, 60, 0], color=GREEN, lw=2.2, label='rising to 60 N in 2 s'); a.fill_between([10, 11], [60, 60], color=RED, alpha=.25); a.plot([10, 10, 11, 11], [0, 60, 60, 0], color=RED, lw=2.2, label='60 N for 1 s')
+    a.set_ylim(0, 82); a.legend(fontsize=10.5, loc='upper left'); a.text(3, 13, '60 N s', ha='center', fontsize=12); a.text(8.35, 8, '60 N s', ha='center', fontsize=11); a.text(10.5, 26, '60\nN s', ha='center', fontsize=11); a.set_xlabel('time (s)'); a.set_ylabel('force (N)'); a.set_title('Equal areas, equal change of momentum')
+    b = ax[1]; t = np.logspace(-2.6, .8, 200); b.loglog(t, 1500 * 50 / 3.6 / t / 1e3, color=RED, lw=2.4)
+    for x, n, ha, dx in [(.005, 'rigid body, 5 ms: 4.2 MN', 'left', 1.25), (.1, 'crumple zone, 0.1 s: 208 kN', 'left', 1.25), (3, 'braking, 3 s: 6.9 kN', 'right', .8)]: y = 1500 * 50 / 3.6 / x / 1e3; b.plot(x, y, 'o', color=BLUE, ms=9); b.text(x * dx, y * (1.1 if ha == 'left' else .55), n, ha=ha, fontsize=11)
+    b.set_xlabel('stopping time (s)'); b.set_ylabel('mean force (kN)'); b.set_title('Stopping a 1500 kg car from 50 km/h')
+    c = ax[2]; T = np.linspace(-.1, 2, 500); w = 2 * np.pi
+    for tau, col, n in [(.05, RED, 'push lasting 1/20 period'), (.4, BLUE, 'push lasting 0.4 period')]: x = np.where(T < 0, 0, np.where(T < tau, (1 - np.cos(w * T)), np.cos(w * (T - tau)) - np.cos(w * T))) / (w * tau); c.plot(T, x, color=col, lw=2.4, label=n)
+    c.plot(T, np.where(T < 0, 0, np.sin(w * T)), '--', color=INK, lw=1.3, label='ideal instantaneous kick'); c.set_ylim(-1.3, 1.9); c.legend(fontsize=10.5, loc='upper right'); c.set_xlabel('time (periods)'); c.set_ylabel('displacement (J / m$\\omega$)'); c.set_title('A kick on a spring: only the area matters')
+    plt.tight_layout()
+    save('H3070-1-impulse')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
