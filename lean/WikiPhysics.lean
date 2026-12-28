@@ -1810,3 +1810,4 @@ import WikiPhysics.PolynomialMain
 import WikiPhysics.PyrometerBasics
 import WikiPhysics.FlashLamp
 import WikiPhysics.GrapheneBasics
+import WikiPhysics.DiophantineEquationBasics
