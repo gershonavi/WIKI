@@ -1753,3 +1753,4 @@ import WikiPhysics.DipoleAntenna
 import WikiPhysics.ATPEnergy
 import WikiPhysics.OhmLaw
 import WikiPhysics.GermaniumElement
+import WikiPhysics.Bremsstrahlung
