@@ -14,6 +14,8 @@ Units G = c = 1. Exact statements:
 No experimental axiom: the article derives and compares formulas. The masses quoted for GW150914 are rounded and are not
 used here. Not checked: the linearised curvature formula, the coordinate independence in general (Bartnik), the positive
 mass theorem.
+* `uniform_star`: the first-order excess of the summed mass is 3M²/(5R); `komar`: the redshifted acceleration gives m at every radius;
+* `area_bound`: M² ≥ 2m² gives M ≥ √2 m, a radiated share below 0.293; `boosted`.
 -/
 
 namespace WikiPhysics.AdmMass
@@ -73,6 +75,28 @@ theorem numbers (a : ℝ) (ha : 0 < a) (h : a * (1 + a / (2 * 20)) = 1) : (1.952
 /-- `0.6 G M/(R c²)` with GM = 3.986e14, R = 6.371e6 -/
 theorem earth : (4.1e-10 : ℝ) < 0.6 * (3.986e14 / (6.371e6 * c ^ 2)) ∧
     0.6 * (3.986e14 / (6.371e6 * c ^ 2)) < (4.2e-10 : ℝ) := by unfold c; norm_num
+
+theorem uniform_star (M R : ℝ) (hR : R ≠ 0) :
+    HasDerivAt (fun r => 3 * M ^ 2 / R ^ 6 * (r ^ 5 / 5)) (3 * M / R ^ 3 * R ^ 2 * (M * R ^ 2 / R ^ 3)) R ∧
+      3 * M ^ 2 / R ^ 6 * (R ^ 5 / 5) = 3 / 5 * M ^ 2 / R := by
+  constructor
+  · have h := ((hasDerivAt_pow 5 R).div_const 5).const_mul (3 * M ^ 2 / R ^ 6)
+    refine h.congr_deriv ?_
+    have k : (5 : ℕ) - 1 = 4 := rfl
+    rw [k]
+    field_simp
+    try norm_num
+    try ring
+  · field_simp
+theorem komar (m r s : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) : 4 * π * r ^ 2 / (4 * π) * (m / (r ^ 2 * s) * s) = m := by
+  have hp : π ≠ 0 := Real.pi_ne_zero
+  field_simp
+theorem area_bound (M m : ℝ) (hM : 0 < M) (hm : 0 < m) (h : 2 * m ^ 2 ≤ M ^ 2) : 1.414 * m < M := by
+  by_contra hc
+  push_neg at hc
+  nlinarith [mul_pos hm hm, mul_le_mul hc hc hM.le (by positivity)]
+theorem boosted : (12.5 : ℝ) ^ 2 - 7.5 ^ 2 = 10 ^ 2 ∧ (10 / 0.8 : ℝ) = 12.5 ∧ (12.5 * 0.6 : ℝ) = 7.5 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 end
 
