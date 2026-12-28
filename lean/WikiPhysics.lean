@@ -1774,3 +1774,4 @@ import WikiPhysics.DresselhausEffect
 import WikiPhysics.VaporPressureGeneral
 import WikiPhysics.OscillatorStrength
 import WikiPhysics.Photocatalysis
+import WikiPhysics.FiberBundle
