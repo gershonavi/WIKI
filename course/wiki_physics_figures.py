@@ -71412,6 +71412,25 @@ def _l8007():
     plt.tight_layout()
     save('L8007-1-dresselhaus')
 
+@fig('L8009-1-oscillator-strength')
+def _l8009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f = lambda n: 2.0 ** 8 * n ** 5.0 * (n - 1) ** (2.0 * n - 4) / (3 * (n + 1) ** (2.0 * n + 4))
+    v = [f(n) for n in (2, 3, 4, 5)]; rest = sum(f(n) for n in range(6, 60)) + 0.0002; v = v + [rest, 1 - sum(v) - rest]
+    a = ax[0]; a.bar(range(6), v, color=[BLUE] * 5 + [RED]); a.set_xticks(range(6)); a.set_xticklabels(['Ly alpha', 'Ly beta', 'Ly gamma', 'n = 5', 'n > 5', 'ionisation'], fontsize=10)
+    for i, x in enumerate(v): a.text(i, x + 0.01, '%.3f' % x, ha='center', fontsize=11)
+    a.set_ylabel('oscillator strength'); a.set_ylim(0, 0.52); a.set_title('Hydrogen ground state: the sum is 1')
+    a = ax[1]; n = np.arange(2, 9); g = np.where(n % 2 == 0, 64 / np.pi ** 2 * n ** 2 / (n ** 2 - 1.0) ** 3, 0); a.bar(n, g, color=GREEN); a.plot(n, np.cumsum(g), 'o--', color='black', label='running sum'); a.axhline(1, color='gray', ls=':'); a.set_ylim(0, 1.12)
+    for i, x in zip(n, g):
+        if x > 0.01: a.text(i, x - 0.06 if x > 0.5 else x + 0.02, '%.3f' % x, ha='center', fontsize=11, color='white' if x > 0.5 else 'black')
+    a.set_xlabel('final level n'); a.set_ylabel('oscillator strength'); a.set_title('Electron in a box, from level 1'); a.legend(fontsize=10, loc='center right')
+    a = ax[2]; K = 6.6703e4
+    for i, (l, t, e, gg, c, nm) in enumerate(((589.756, 16.299, 0.021, 1, BLUE, 'D1'), (589.158, 16.254, 0.022, 2, RED, 'D2'))):
+        x = l * l * gg / K / t; a.bar([i], [x], color=c, yerr=[x * e / t], capsize=6); a.text(i, x + 0.03, '%.3f' % x, ha='center', fontsize=12)
+    a.bar([2], [1 - 0.960], color='gray'); a.text(2, 0.07, '0.04', ha='center', fontsize=12); a.set_xticks([0, 1, 2]); a.set_xticklabels(['D1, 589.8 nm', 'D2, 589.2 nm', 'left for all\nother lines']); a.set_ylim(0, 0.8); a.set_ylabel('oscillator strength'); a.set_title('Sodium: from measured lifetimes')
+    plt.tight_layout()
+    save('L8009-1-oscillator-strength')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

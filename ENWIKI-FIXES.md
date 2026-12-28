@@ -7410,3 +7410,7 @@ Status: proposed, not yet edited.
 ## 1770. Dresselhaus effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1771. Oscillator strength
+- No errors found.
+- Status: proposed, not yet edited.
