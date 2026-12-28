@@ -6924,3 +6924,7 @@ Status: proposed, not yet edited.
 ## 1651. Strained silicon
 - The history section says "In 2002, Intel had featured strained silicon technology in its 90nm x86 Pentium microprocessors series in early 2000." The two dates contradict each other. The cited article is the announcement of August 2002; processors made in the 90 nm process reached the market only later (early 2004). The phrase "in early 2000" should be removed and "featured" replaced by "announced".
 - Status: proposed, not yet edited.
+
+## 1652. Waste heat
+- No errors found.
+- Status: proposed, not yet edited.

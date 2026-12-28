@@ -69170,6 +69170,22 @@ def _l3488():
     plt.tight_layout()
     save('L3488-1-strained')
 
+@fig('L2348-1-waste-heat')
+def _l2348():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    n = ['gas turbine\nalone', 'nuclear', 'coal steam', 'gas combined\ncycle']; hr = np.array([10975, 10443, 10040, 7535]); e = 341214 / hr
+    ax[0].bar(n, e, color=BLUE, label='electricity'); ax[0].bar(n, 100 - e, bottom=e, color=RED, alpha=0.75, label='waste heat')
+    for i, y in enumerate(e): ax[0].text(i, y / 2, f'{y:.0f}%', ha='center', color='white', fontsize=12); ax[0].text(i, y + (100 - y) / 2, f'{100 - y:.0f}%', ha='center', color='white', fontsize=12)
+    ax[0].set_ylabel('share of fuel energy (%)'); ax[0].set_title('US power plants, 2025'); ax[0].set_ylim(0, 118); ax[0].legend(fontsize=10, ncol=2, loc='upper center')
+    T = np.linspace(20, 700, 300); ax[1].plot(T, 100 * (1 - 293.15 / (T + 273.15)), color=BLUE, lw=2.5)
+    for t, s in ((30, 'power-plant cooling water'), (90, 'engine coolant'), (500, 'turbine exhaust'), (600, 'furnace exhaust')):
+        y = 100 * (1 - 293.15 / (t + 273.15)); ax[1].plot([t], [y], 'o', color=RED, ms=8); ax[1].annotate(s, (t, y), textcoords='offset points', xytext=(10, -10) if t < 400 else (-95, 8), fontsize=10)
+    ax[1].set_xlabel('temperature of the heat (C)'); ax[1].set_ylabel('largest possible work (% of heat)'); ax[1].set_title('What heat is worth'); ax[1].set_ylim(0, 80)
+    lab = ['separate:\npower plant + boiler', 'cogeneration']; ax[2].bar(lab, [38, 38], color=BLUE, label='electricity'); ax[2].bar(lab, [50, 50], bottom=[38, 38], color=GREEN, label='useful heat'); ax[2].bar(lab, [156 - 88, 113 - 88], bottom=[88, 88], color=RED, alpha=0.75, label='waste')
+    ax[2].text(0, 160, 'fuel 156', ha='center', fontsize=11); ax[2].text(1, 117, 'fuel 113', ha='center', fontsize=11); ax[2].set_ylim(0, 205); ax[2].set_ylabel('energy units'); ax[2].set_title('Same service, less fuel'); ax[2].legend(fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('L2348-1-waste-heat')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
