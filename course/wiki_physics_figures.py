@@ -69854,6 +69854,30 @@ def _h3059():
     plt.tight_layout()
     save('H3059-1-tangent')
 
+@fig('H1047-1-ideal-gas')
+def _h1047():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; rng = np.random.default_rng(4)
+    a.add_patch(Rectangle((0, 0), 4, 4, fc='#f3f7fd', ec=INK, lw=2)); P = rng.uniform(.3, 3.2, (16, 2)); V = rng.normal(0, .33, (16, 2))
+    P = np.array([p for p in P if not (p[0] > 1.7 and 1 < p[1] < 3.2)]); a.scatter(P[:, 0], P[:, 1], s=55, color=GREY)
+    for p, v in zip(P, V): arrow(a, p, p + v, c=GREY, lw=1, ms=8)
+    a.plot([2.2, 3.95, 2.2], [1.2, 2.1, 3.0], color=BLUE, lw=1.5, ls='--'); a.scatter([2.4], [1.3], s=90, color=BLUE, zorder=4); arrow(a, (2.4, 1.3), (3.25, 1.74), c=BLUE); arrow(a, (3.3, 2.43), (2.45, 2.87), c=BLUE)
+    arrow(a, (4.02, 2.1), (4.95, 2.1), c=RED, lw=2.4, ms=16); a.text(4.1, 2.35, 'push on wall\n$2mv_x$ per hit', color=RED, fontsize=11); a.text(2, -.32, '$L$', ha='center', fontsize=13); a.text(2.2, 1.72, '$v_x$', color=BLUE, fontsize=12); a.text(2.05, 2.52, '$-v_x$', color=BLUE, fontsize=12)
+    a.set_xlim(-.2, 6); a.set_ylim(-.5, 4.3); a.set_aspect('equal'); a.axis('off'); a.set_title('Where pressure comes from')
+    b = ax[1]; RR = 8.31446; T = 300.
+    for n, A, B, col in (('He', .00346, 23.8e-6, GREEN), ('H$_2$', .02476, 26.61e-6, ORANGE), ('N$_2$', .1370, 38.7e-6, BLUE), ('CH$_4$', .2303, 43.1e-6, RED)):
+        v = np.logspace(-4.35, -1.5, 6000); p = RR * T / (v - B) - A / v ** 2; ok = (v > B * 1.05) & (p > 0) & (p < 4e7); b.plot(p[ok] / 1e5, (p * v / RR / T)[ok], color=col, lw=2, label=n)
+    b.axhline(1, color=INK, ls='--', lw=1.2); b.text(396, .955, 'ideal', ha='right', fontsize=10); b.set_xlim(0, 400); b.set_ylim(.5, 1.45); b.set_xlabel('pressure (bar)'); b.set_ylabel('$Z=PV/nRT$'); b.set_title('Van der Waals gases at 300 K'); b.legend(frameon=False, loc='upper left')
+    q = ax[2]
+    from scipy.integrate import quad
+    from math import gamma
+    def fn(nu, eta, s): return quad(lambda x: x ** (nu - 1) / (np.exp(x - eta) + s) if x - eta < 600 else 0., 0, max(eta, 0) + 60, limit=400, points=[max(eta, .01)])[0] / gamma(nu)
+    for s, eta, col, lab in ((1, np.linspace(-5, 14, 70), RED, 'fermions (one spin state)'), (-1, -np.logspace(-4, .75, 50), BLUE, 'bosons')):
+        y = np.array([fn(1.5, x, s) for x in eta]); r = np.array([fn(2.5, x, s) for x in eta]) / y; q.plot(y ** (-2 / 3), r, color=col, lw=2.2, label=lab)
+    t0 = 2.612375 ** (-2 / 3); t = np.linspace(.01, t0, 40); q.plot(t, 1.341487 * t ** 1.5, color=BLUE, lw=2.2); q.axvline(t0, color=BLUE, ls=':', lw=1); q.text(t0 + .03, .12, 'condensation\nbegins', color=BLUE, fontsize=10)
+    q.axhline(1, color=INK, ls='--', lw=1.2, label='classical'); q.set_xlim(0, 3.5); q.set_ylim(0, 2.6); q.set_xlabel(r'temperature, as $(n\lambda^3)^{-2/3}$'); q.set_ylabel('$P/(nk_BT)$'); q.set_title('Ideal quantum gases'); q.legend(frameon=False)
+    plt.tight_layout()
+    save('H1047-1-ideal-gas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

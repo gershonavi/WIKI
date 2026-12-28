@@ -7071,3 +7071,7 @@ Status: proposed, not yet edited.
 ## 1687. Tangent
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1688. Ideal gas
+- No errors found.
+- Status: proposed, not yet edited.
