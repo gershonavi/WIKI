@@ -74344,6 +74344,31 @@ def _l6119():
     plt.tight_layout()
     save('L6119-1-s-process')
 
+@fig('L9003-1-kronig-penney')
+def _l9003():
+    C = 0.0380998
+    def f(E, a, b, V, m1=1., m2=1.):
+        k = np.sqrt(m1 * E / C + 0j); q = np.sqrt(m2 * (V - E) / C + 0j); g = q * m1 / (k * m2)
+        return (np.cos(k * a) * np.cosh(q * b) + 0.5 * (g - 1 / g) * np.sin(k * a) * np.sinh(q * b)).real
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); E = np.linspace(0.02, 24, 24001) + 1e-7; F = f(E, 0.3, 0.1, 10.)
+    a = ax[0]; a.plot(E, F, color=BLUE, lw=2); a.axhspan(-1, 1, color=GREEN, alpha=0.12); a.set_ylim(-3, 4); a.axhline(0, color='#aaaaaa', lw=0.8)
+    ok = np.abs(F) <= 1; a.fill_between(E, -3, -2.75, where=ok, color=GREEN)
+    a.set_xlabel('energy (eV)'); a.set_ylabel('f(E)'); a.set_title('Band equation, V = 10 eV'); a.text(3.2, -2.6, 'gap', fontsize=11); a.text(11.2, -2.6, 'gap', fontsize=11)
+    b = ax[1]; Kd = np.arccos(np.clip(F, -1, 1)); band = np.cumsum(np.abs(np.diff(ok.astype(int), prepend=0)) == 1)
+    for n in range(1, 8, 2):
+        s = (band == n) & ok
+        if s.any(): b.plot(Kd[s] / np.pi, E[s], color=BLUE, lw=2.4); b.plot(-Kd[s] / np.pi, E[s], color=BLUE, lw=2.4)
+    x = np.linspace(0, 1, 100)
+    for n in range(4):
+        y = C * ((n + (x if n % 2 == 0 else 1 - x)) * np.pi / 0.4)**2; b.plot(x, y, color='#aaaaaa', lw=1); b.plot(-x, y, color='#aaaaaa', lw=1)
+    b.set_ylim(0, 24); b.set_xlabel('K d / pi'); b.set_ylabel('energy (eV)'); b.set_title('Bands (blue) and a free electron (grey)')
+    c = ax[2]; w = np.linspace(0.6, 6, 110); e = np.linspace(0.005, 0.32, 1500) + 1e-8; Z = np.array([np.abs(f(e, 6.5, t, 0.25, 0.067, 0.092)) <= 1 for t in w]).T
+    c.contourf(w, e * 1000, Z.astype(float), levels=[0.5, 1.5], colors=[BLUE], alpha=0.45); c.errorbar([2.5], [45], yerr=[5], fmt='o', color=RED, capsize=4, label='measured onset')
+    c.axhline(250, color='#888888', ls='--', lw=1); c.text(3.4, 255, 'top of the barriers', fontsize=10); c.set_xlabel('barrier width (nm)'); c.set_ylabel('energy (meV)')
+    c.set_title('GaAs / AlGaAs superlattice, 6.5 nm wells'); c.legend(loc='upper right')
+    plt.tight_layout()
+    save('L9003-1-kronig-penney')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

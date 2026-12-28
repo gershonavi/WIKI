@@ -8011,3 +8011,7 @@ Status: proposed, not yet edited.
 - The text calls the "total neutron flux" a number of neutrons per unit area; that quantity is the time-integrated flux (fluence, neutron exposure), not the flux.
 - The reference to Merrill 1952 gives page 484, while its bibcode and DOI point to page 479.
 - Status: proposed, not yet edited.
+
+## 1917. Particle in a one-dimensional lattice
+- No errors recorded; the formulas of the article could not be read in the retrieved copy.
+- Status: proposed, not yet edited.
