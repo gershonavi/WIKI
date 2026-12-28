@@ -13,6 +13,9 @@ Derivations: `ground_state` and `circular_state` (the exponential solves the rad
 (4.0016), `sodium` (quantum defect), numbers for the 30.4 nm line and uranium.
 
 Not checked: the full set of solutions, the Dirac formula, the Lamb shift; `R` for helium is a decimal input.
+* Third experimental axiom: ground-state shift of U⁹¹⁺ from the Dirac point-nucleus value, 460.2 ± 4.6 eV (Gumberidze et al. 2005, published error, quoted in arXiv:1803.06532). `uranium_qed_within_error_bar`: the theory value 463.99 lies inside; `uranium_point_dirac_excluded`: zero shift is excluded.
+* `recursion_termination`, `two_s`: the series for u stops at κ = Z/n; the 2s state solves the radial equation. `averages`: ⟨r⟩ = 3/(2Z), ⟨1/r⟩ = Z. `fine_structure_formula`: the gap at n = 2 from the general first-order formula.
+* `exotic`: reduced masses of muonium and muonic hydrogen; `sodium_line`: 587 nm from quantum defects (rounded, from memory).
 -/
 
 namespace WikiPhysics.HydrogenLikeAtom
@@ -94,6 +97,43 @@ theorem uranium : (132 : ℝ) < 510.999 * (1 - Real.sqrt (1 - (92 * al) ^ 2)) �
   constructor <;> linarith
 
 theorem point_nucleus_limit : (137 * al) ^ 2 < 1 ∧ 1 < (138 * al) ^ 2 := by unfold al; constructor <;> norm_num
+
+axiom uShift : ℝ
+axiom uShift_measured : (pm 460.2 4.6).mem uShift
+
+theorem uranium_qed_within_error_bar : (pm 460.2 4.6).mem 463.99 := by
+  constructor
+  · show (460.2 : ℝ) - 4.6 ≤ 463.99
+    norm_num
+  · show (463.99 : ℝ) ≤ 460.2 + 4.6
+    norm_num
+
+theorem uranium_point_dirac_excluded : 0 < uShift := by
+  have h : (460.2 : ℝ) - 4.6 ≤ uShift := uShift_measured.1
+  linarith
+
+theorem recursion_termination (Z k l : ℝ) (h : k + l + 1 ≠ 0) : 2 * (Z / (k + l + 1) * (k + l + 1) - Z) = 0 := by
+  rw [div_mul_cancel₀ _ h]; ring
+
+/-- `ψ = (1 − Zr/2) e^{−Zr/2}`: the factor of the exponential in `−½(ψ'' + 2ψ'/r) − Zψ/r = −Z²ψ/8` -/
+theorem two_s (Z r : ℝ) (hr : r ≠ 0) :
+    -(1 / 2) * ((Z ^ 2 / 2 + Z ^ 2 / 4 * (1 - Z * r / 2)) + 2 / r * (-Z / 2 - Z / 2 * (1 - Z * r / 2)))
+      - Z / r * (1 - Z * r / 2) = -(Z ^ 2 / 8) * (1 - Z * r / 2) := by
+  field_simp
+  ring
+
+theorem averages (Z : ℝ) (hZ : Z ≠ 0) : (6 / (2 * Z) ^ 4) / (2 / (2 * Z) ^ 3) = 3 / (2 * Z) ∧
+    (1 / (2 * Z) ^ 2) / (2 / (2 * Z) ^ 3) = Z := by
+  constructor <;> first | (field_simp; done) | (field_simp; ring) | (field_simp; norm_num)
+
+theorem fine_structure_formula (Z a R : ℝ) :
+    -(Z ^ 2 / 4) * R * (1 + (Z * a) ^ 2 / 2 * (1 / 2 - 3 / 8)) - -(Z ^ 2 / 4) * R * (1 + (Z * a) ^ 2 / 2 * (1 / 1 - 3 / 8))
+      = a ^ 2 * Z ^ 4 / 16 * R := by ring
+
+theorem exotic : |(206.768 / 207.768 : ℝ) - 0.9952| < 0.0001 ∧ |(206.768 * 1836.153 / (206.768 + 1836.153) : ℝ) - 185.8| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem sodium_line : |(1239.84 / (5.14 - 13.6057 / 2.12 ^ 2) : ℝ) - 587| < 1 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
