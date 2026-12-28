@@ -1623,3 +1623,4 @@ import WikiPhysics.AsphericLens
 import WikiPhysics.FractureToughness
 import WikiPhysics.SolitonBasics
 import WikiPhysics.EmissivitySurface
+import WikiPhysics.QuarkBasics
