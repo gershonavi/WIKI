@@ -14,6 +14,10 @@ import Mathlib
 Experimental axiom: Barkla's mass scattering coefficient for carbon, 0.20 cm²/g (from memory); the bar
 ± 0.01 is ours, the original papers quote it only as "about 0.2".
 Not proved: the radiation formula, the angular averages, the Fourier integral of hydrogen.
+* `compton_kinematics`: energy and momentum conservation give m(E₁ − E₂) = E₁E₂(1 − cos). `laue_first_zero`, `scherrer`: width of a 10 nm crystal.
+* Second experimental axiom: radius of gyration of lysozyme from the consensus SAXS profile, 14.64 ± 0.05 Å (published error, PMC9629491). `lysozyme_sphere_excluded`: a dry sphere of the same mass, 12.4 Å, is excluded.
+* `silicon_certificate`: a = 5.431109 Å (NIST SRM 640g) and λ = 1.5405929 Å agree with the rounded inputs to 1e-4.
+* `contrast`: excess electrons of lysozyme in water and the intensity ratio (rounded densities).
 -/
 
 namespace WikiPhysics.XRayScattering
@@ -116,6 +120,49 @@ theorem compton_length :
 
 theorem backscatter : (71.8 : ℝ) < 100 / (1 + 2 * (100 / 511)) ∧
     (100 : ℝ) / (1 + 2 * (100 / 511)) < 71.9 := by constructor <;> norm_num
+
+theorem compton_kinematics (E1 E2 m c2 p2 : ℝ) (hp : p2 = E1 ^ 2 + E2 ^ 2 - 2 * E1 * E2 * c2)
+    (h : (E1 + m - E2) ^ 2 = p2 + m ^ 2) : m * (E1 - E2) = E1 * E2 * (1 - c2) := by
+  rw [hp] at h; linarith [h, show (E1 + m - E2) ^ 2 = E1 ^ 2 + E2 ^ 2 + m ^ 2 + 2 * m * (E1 - E2) - 2 * E1 * E2 by ring]
+
+theorem laue_first_zero (N d : ℝ) (hN : N ≠ 0) (hd : d ≠ 0) : Real.sin (N * (2 * π / (N * d)) * d / 2) = 0 := by
+  have e : N * (2 * π / (N * d)) * d / 2 = π := by field_simp
+  rw [e, Real.sin_pi]
+
+theorem scherrer : |(0.9 * 0.15406 / (10 * 0.9694) : ℝ) - 0.0143| < 0.0001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem silicon_certificate : |(1.5405929 / 5.431109 : ℝ) - 1.5406 / 5.4310| < 1e-4 := by rw [abs_lt]; constructor <;> norm_num
+
+/-- radius of gyration of lysozyme, Å -/
+axiom RgLys : ℝ
+/-- published: 14.64 ± 0.05 Å -/
+axiom RgLys_bar : |RgLys - 14.64| ≤ 0.05
+
+/-- R³ of a dry sphere in Å³, from 4π/3 R³ = V; mass 14300 g/mol, 0.73 cm³/g -/
+def dryCube : ℝ := 14300 * 0.73 / 6.02214076e23 * 1e24 * 3 / (4 * π)
+
+theorem lysozyme_sphere_excluded (Rs Rg : ℝ) (hR : 0 < Rs) (hc : Rs ^ 3 = dryCube) (hg : 0 < Rg) (h : Rg ^ 2 = 3 / 5 * Rs ^ 2) :
+    Rg < RgLys - 1.5 := by
+  have b := (abs_le.mp RgLys_bar).1
+  have h1 := Real.pi_gt_d4
+  have hd : dryCube < (16.2 : ℝ) ^ 3 := by
+    unfold dryCube
+    rw [div_lt_iff₀ (by positivity)]
+    nlinarith
+  have hr : Rs < 16.2 := by
+    by_contra hh
+    push_neg at hh
+    have : (16.2 : ℝ) ^ 3 ≤ Rs ^ 3 := pow_le_pow_left₀ (by norm_num) hh 3
+    linarith
+  have hs : Rs ^ 2 < (262.5 : ℝ) := by nlinarith
+  have hq : Rg < 12.6 := by
+    by_contra hh
+    push_neg at hh
+    nlinarith
+  linarith
+
+theorem contrast : |((430 - 334) * 17.3 : ℝ) - 1660| < 2 ∧ |((1660 / 7400) ^ 2 : ℝ) - 0.05| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
