@@ -68815,6 +68815,27 @@ def _l3486():
     plt.tight_layout()
     save('L3486-1-spectrum')
 
+@fig('L2346-1-particle-horizon')
+def _l2346():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Om, Or = 0.3153, 9.21e-5; OL = 1 - Om - Or; D = 14.516
+    a = np.logspace(-9, 0, 40000); I = 1 / (a ** 2 * np.sqrt(Om / a ** 3 + Or / a ** 4 + OL)); J = 1 / (a * np.sqrt(Om / a ** 3 + Or / a ** 4 + OL))
+    cum = lambda y: np.concatenate([[0], np.cumsum(0.5 * (y[1:] + y[:-1]) * np.diff(a))])
+    chi, t = cum(I) * D, cum(J) * D
+    ax[0].plot(t, a * chi, color=BLUE, lw=2.5, label='particle horizon'); ax[0].plot(t, t, color='gray', ls='--', lw=2, label='age x c'); ax[0].plot([13.8], [46.1], 'o', color=RED, ms=8); ax[0].text(9.0, 44, '46.1 today', color=RED, fontsize=11)
+    ax[0].set_xlabel('age (billion years)'); ax[0].set_ylabel('distance (billion light-years)'); ax[0].set_title('The horizon outruns c x age'); ax[0].legend(fontsize=10, loc='upper left')
+    z = 1 / a - 1; m = z < 1e5
+    ax[1].semilogx(1 + z[m], chi[-1] - chi[m], color=BLUE, lw=2.5); ax[1].axhline(chi[-1], color='gray', ls='--'); ax[1].text(2, 44, 'horizon', fontsize=10, color='gray')
+    for zz, n in ((1, 'z = 1'), (14.4, 'z = 14.4 galaxy'), (1090, 'microwave background')):
+        y = chi[-1] - np.interp(1 / (1 + zz), a, chi); ax[1].plot([1 + zz], [y], 'o', color=RED, ms=8); ax[1].text((1 + zz) * 1.25, y - 2.6, n, fontsize=10)
+    ax[1].set_xlabel('1 + redshift'); ax[1].set_ylabel('distance today (billion light-years)'); ax[1].set_title('How far is what we see')
+    b = ax[2]; th = np.linspace(0, 2 * np.pi, 300); b.plot(13.87 * np.cos(th), 13.87 * np.sin(th), color=BLUE, lw=2)
+    for d in np.radians([20, 60, 130, 200, 310]): b.fill(13.87 * np.cos(d) + 1.4 * np.cos(th), 13.87 * np.sin(d) + 1.4 * np.sin(th), color=RED, alpha=0.6)
+    b.plot([0], [0], 'k*', ms=14); b.text(0.6, 0.6, 'we are here', fontsize=11); b.text(-9.5, -5, 'horizons at emission\n(drawn 5 times too big)', color=RED, fontsize=10)
+    b.set_aspect('equal'); b.set_xlabel('comoving distance (Gpc)'); b.set_title('Patches that never met'); b.set_xlim(-16, 16); b.set_ylim(-16, 16)
+    plt.tight_layout()
+    save('L2346-1-particle-horizon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

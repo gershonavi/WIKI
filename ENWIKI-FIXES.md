@@ -6845,3 +6845,7 @@ Status: proposed, not yet edited.
 ## 1632. Spectral density
 - The "Related concepts" list defines the spectral centroid as the midpoint of the spectral density, the frequency that divides the distribution into two equal parts. That is the median frequency. The centroid is the power-weighted mean frequency, ∫ f S(f) df / ∫ S(f) df (as in the article "Spectral centroid"). For powers 3 at 100 Hz and 1 at 1000 Hz the centroid is 325 Hz and the median 100 Hz.
 - Status: proposed, not yet edited.
+
+## 1633. Particle horizon
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.
