@@ -6440,3 +6440,7 @@ Status: proposed, not yet edited.
 ## 1532. Gluon
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1533. Landauer's principle
+- The article says the 2016 nanomagnet value 0.026 eV (4.2 zJ) at 300 K is 44 % above the Landauer minimum. With k_B T ln 2 = 2.87 zJ (0.0179 eV) at 300 K the ratio is 1.45 to 1.46, so it is about 45 %; check against the paper.
+- Status: proposed, not yet edited.

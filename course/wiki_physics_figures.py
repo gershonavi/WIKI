@@ -66731,6 +66731,37 @@ def _h3029():
     plt.tight_layout()
     save('H3029-1-gluon')
 
+@fig('L4444-1-landauer')
+def _l4444():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-1.75, 1.75, 300)
+    base = lambda h, t: h * (x**2 - 1)**2 + t * x
+    for i, (h, t, s) in enumerate([(1, 0, '1. one bit: left or right'), (0.15, 0, '2. lower the barrier'), (0.3, 0.9, '3. tilt'), (1, 0, '4. always left: erased')]):
+        y0 = -i * 2.6; u = np.clip(base(h, t), -2, 1.35)
+        a.plot(x, u + y0, color=BLUE, lw=2); a.text(2.05, y0 + 0.4, s, fontsize=10, va='center')
+        pts = {0: [(-1, 0.18), (1, 0.18)], 1: [(-0.6, 0.25), (0.6, 0.25)], 2: [(-1.25, -0.72)], 3: [(-1, 0.18)]}[i]
+        for p in pts: a.plot(p[0], p[1] + y0, 'o', color=RED, ms=10, alpha=0.5 if len(pts) == 2 else 1)
+    a.set_xlim(-1.9, 5.2); a.axis('off'); a.set_title('Erasing one bit')
+    b = ax[1]
+    t = np.linspace(1.5, 40, 300)
+    b.plot(t, 0.71 + 1.39 / t, color=RED, lw=2, label='erasure: 0.71 + 1.39/t')
+    b.plot(t, 0.05 + 1.48 / t, color=BLUE, lw=2, label='same motions, no erasure: 0.05 + 1.48/t')
+    b.fill_between(t, 0.68, 0.74, color=RED, alpha=0.2); b.fill_between(t, 0.02, 0.08, color=BLUE, alpha=0.2)
+    b.axhline(np.log(2), color='k', ls='--', lw=1); b.text(26, 0.60, 'ln 2 = 0.693', fontsize=10)
+    b.set_ylim(0, 1.7); b.set_xlabel('duration of the cycle (in units of 15 s)'); b.set_ylabel('mean work / kT'); b.legend(fontsize=9)
+    b.set_title('Fits to the 2014 measurement')
+    c = ax[2]
+    names = ['Landauer limit, 300 K', 'thermal energy kT', 'one ATP molecule', 'example transistor gate', 'visible photon']
+    v = [2.87e-21, 4.14e-21, 8.3e-20, 2.45e-17, 4e-19]
+    o = np.argsort(v)[::-1]
+    c.barh(range(5), np.log10(np.array(v)[o]) + 21.5, left=-21.5, color=[RED if names[i].startswith('Land') else BLUE for i in o], height=0.55)
+    for j, i in enumerate(o): c.text(-21.45, j + 0.31, names[i], fontsize=9.5)
+    c.set_yticks([]); c.set_xticks(range(-21, -15)); c.set_xticklabels([f'1e{k}' for k in range(-21, -15)]); c.set_ylim(-0.5, 4.8)
+    c.set_xlabel('energy (J)'); c.set_title('Where the limit lies')
+    plt.tight_layout()
+    save('L4444-1-landauer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
