@@ -1785,3 +1785,4 @@ import WikiPhysics.PotentialVorticity
 import WikiPhysics.LorentzContraction
 import WikiPhysics.FieldEffectTransistor
 import WikiPhysics.RiemannZetaMain
+import WikiPhysics.CosmicMicrowaveBackground
