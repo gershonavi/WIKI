@@ -6837,3 +6837,7 @@ Status: proposed, not yet edited.
 ## 1630. Poisson's equation
 - The lead dates the equation to Poisson's 1823 magnetism memoir. According to the Dictionary of Scientific Biography (entry "Poisson"), he already pointed out at the end of 1813 that inside the attracting mass the equation is ΔV = −4πρ.
 - Status: proposed, not yet edited.
+
+## 1631. Multipole expansion
+- No errors found.
+- Status: proposed, not yet edited.

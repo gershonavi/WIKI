@@ -68783,6 +68783,24 @@ def _h2054():
     plt.tight_layout()
     save('H2054-1-poisson')
 
+@fig('L3485-1-multipole')
+def _l3485():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.linspace(1.15, 5, 400); a.plot(r, 1 / (r - 1) - 1 / (r + 1), color='k', lw=3, label='exact'); s = 0 * r
+    for n, c, t in ((2, BLUE, 'dipole'), (4, GREEN, '+ octupole'), (6, RED, '+ next term')): s = s + 2 / r ** n; a.plot(r, s, color=c, lw=2, ls='--', label=t)
+    a.set_ylim(0, 4); a.set_xlabel('distance r / a on the axis'); a.set_ylabel('potential'); a.legend(fontsize=10); a.set_title('Two opposite charges')
+    b = ax[1]
+    r = np.logspace(0, 2, 100)
+    for l, (n, c) in enumerate((('monopole', 'k'), ('dipole', BLUE), ('quadrupole', GREEN), ('octupole', RED))): b.loglog(r, r ** -(l + 1.0), color=c, lw=2.5, label=f'{n}: 1/r^{l + 1}' if l else 'monopole: 1/r')
+    b.set_xlabel('distance r / a'); b.set_ylabel('potential'); b.legend(fontsize=10, loc='lower left'); b.set_title('Each pole fades at its own rate')
+    c = ax[2]
+    t = np.linspace(0, 180, 400); x = np.cos(np.radians(t))
+    for y, n, k in ((np.ones_like(x), 'monopole', 'k'), (x, 'dipole', BLUE), ((3 * x ** 2 - 1) / 2, 'quadrupole', GREEN), ((5 * x ** 3 - 3 * x) / 2, 'octupole', RED)): c.plot(t, y, color=k, lw=2.5, label=n)
+    c.axhline(0, color='0.6', lw=1); c.set_xticks([0, 45, 90, 135, 180]); c.set_ylim(-1.1, 1.75); c.set_xlabel('angle from the axis (degrees)'); c.set_ylabel('Legendre polynomial'); c.legend(fontsize=9, ncol=2, loc='upper center'); c.set_title('Finer and finer angular detail')
+    plt.tight_layout()
+    save('L3485-1-multipole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
