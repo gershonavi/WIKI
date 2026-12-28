@@ -1530,3 +1530,4 @@ import WikiPhysics.Transmittance
 import WikiPhysics.RayleighJeansLaw
 import WikiPhysics.SymmetricSpace
 import WikiPhysics.LarmorPrecessionBasics
+import WikiPhysics.CoronaDischarge
