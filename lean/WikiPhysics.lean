@@ -1653,3 +1653,4 @@ import WikiPhysics.HomogeneityBasics
 import WikiPhysics.AntiprotonPhysics
 import WikiPhysics.UnitaryMatrixBasics
 import WikiPhysics.LocallyCompactGroups
+import WikiPhysics.Radionuclide
