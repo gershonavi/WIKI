@@ -1905,3 +1905,4 @@ import WikiPhysics.PrimeIdealMain
 import WikiPhysics.OpticalTheorem
 import WikiPhysics.ShockWaveBasics
 import WikiPhysics.NoCommunication
+import WikiPhysics.BirefringenceMain
