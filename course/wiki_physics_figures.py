@@ -67970,6 +67970,34 @@ def _l2340():
     plt.tight_layout()
     save('L2340-1-gauss-law-gravity')
 
+@fig('L4452-1-corresponding-states')
+def _l4452():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = np.linspace(0.45, 5, 600)
+    for t, col in [(0.85, BLUE), (1.0, 'k'), (1.15, GREEN), (1.4, RED)]:
+        a.plot(v, 8 * t / (3 * v - 1) - 3 / v**2, color=col, lw=2, label=f'T / Tc = {t}')
+    a.plot([1], [1], 'o', color='k'); a.set_ylim(0, 3); a.set_xlabel('volume / critical volume'); a.set_ylabel('pressure / critical pressure')
+    a.legend(fontsize=9); a.set_title('One van der Waals chart for all gases')
+    b = ax[1]
+    x = np.linspace(0, 0.44, 200); y = 1 - x
+    up, lo = 1 + 0.75 * x + 1.75 * x**(1 / 3), 1 + 0.75 * x - 1.75 * x**(1 / 3)
+    b.plot(up, y, color=RED, lw=2, label='common curve of simple fluids'); b.plot(lo, y, color=RED, lw=2)
+    for n, Tc, rc, pts, m in [('argon', 150.69, 535.6, [(87.30, 1395.4, 5.77)], 'o'), ('krypton', 209.48, 909.2, [(119.73, 2416.7, 8.70)], 's'), ('xenon', 289.73, 1102.9, [(165.05, 2942.3, 9.90)], '^')]:
+        for T, l, g in pts: b.plot([l / rc], [T / Tc], m, color=BLUE, ms=8, label=n); b.plot([g / rc], [T / Tc], m, color=BLUE, ms=8)
+    b.plot([1], [1], 'k*', ms=11)
+    b.text(1.15, 0.85, 'liquid + vapour', ha='center', fontsize=10); b.set_xlabel('density / critical density'); b.set_ylabel('temperature / critical temperature')
+    b.legend(fontsize=9, loc='lower center'); b.set_xlim(-0.1, 3); b.set_ylim(0.54, 1.06); b.set_title('Boiling points of three gases coincide')
+    c = ax[2]
+    n = ['argon', 'krypton', 'xenon', 'water']; z = [0.28951, 0.2924, 0.2887, 0.2294]
+    c.bar(n, z, color=[BLUE] * 3 + ['gray'], width=0.6)
+    for i, q in enumerate(z): c.text(i, q + 0.006, f'{q:.3f}', ha='center', fontsize=10)
+    c.axhline(0.375, color=RED, ls='--'); c.text(3.42, 0.38, 'van der Waals: 0.375', color=RED, fontsize=9.5, ha='right')
+    c.axhline(0.2707, color=GREEN, ls='--'); c.text(3.42, 0.275, 'Dieterici: 0.271', color=GREEN, fontsize=9.5, ha='right')
+    c.set_ylim(0, 0.43); c.set_ylabel('critical compressibility factor'); c.set_title('The same number, but not the simple one')
+    plt.tight_layout()
+    save('L4452-1-corresponding-states')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

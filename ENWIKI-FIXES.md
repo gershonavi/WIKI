@@ -6674,3 +6674,8 @@ Status: proposed, not yet edited.
 ## 1590. Gauss's law for gravity
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1591. Theorem of corresponding states
+- The table lists helium twice with identical critical constants but with critical compressibility factors 0.31 and 0.30; the listed constants give about 0.30. Merge or correct the row.
+- The table gives 0.29 for neon, but the listed values (2.73 MPa, 44.5 K, 2.066e-3 m3/kg) with M = 20.18 g/mol give about 0.31. Check the critical volume.
+- Status: proposed, not yet edited.
