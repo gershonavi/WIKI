@@ -1884,3 +1884,4 @@ import WikiPhysics.GellMannNishijima
 import WikiPhysics.UnitDistanceLessons
 import WikiPhysics.StefanBoltzmannBasics
 import WikiPhysics.GlobalFieldMain
+import WikiPhysics.EddingtonExperiment
