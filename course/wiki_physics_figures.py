@@ -74423,6 +74423,20 @@ def _l6123():
     plt.tight_layout()
     save('L6123-1-hittorf')
 
+@fig('L6120-1-magnesium-fluoride')
+def _l6120():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); l = np.linspace(380, 760, 300); n, c, d = 1.52, 1.38, 99.6
+    b = 2 * np.pi * c * d / l; M11, M12, M21 = np.cos(b), 1j * np.sin(b) / c, 1j * c * np.sin(b); B = M11 + M12 * n; C = M21 + M11 * n; R = np.abs((B - C) / (B + C))**2
+    a = ax[0]; a.plot(l, 0 * l + 100 * ((n - 1) / (n + 1))**2, color='#777777', lw=2.6, label='bare glass'); a.plot(l, 100 * R, color='#7a4fb5', lw=2.8, label='with 100 nm of MgF2')
+    for x0, x1, k in ((380, 450, '#7a4fb5'), (450, 495, '#3b6fe0'), (495, 570, '#3fa34d'), (570, 590, '#e6c229'), (590, 620, '#e08a00'), (620, 760, '#cc3333')): a.axvspan(x0, x1, color=k, alpha=0.1)
+    a.set_ylim(0, 5); a.set_xlabel('wavelength (nm)'); a.set_ylabel('reflected light (%)'); a.set_title('One surface'); a.legend(fontsize=11, loc='center right')
+    a = ax[1]; k = np.arange(0, 31); a.plot(k, 100 * (1 - 0.0426)**k, 'o-', color='#777777', ms=4, lw=2, label='bare glass'); a.plot(k, 100 * (1 - 0.0126)**k, 'o-', color='#7a4fb5', ms=4, lw=2, label='coated'); a.axvline(14, color=RED, ls=':'); a.text(14.4, 95, '7-element lens', color=RED, fontsize=11); a.text(14.5, 55, '54%', fontsize=11); a.text(14.5, 85, '84%', fontsize=11, color='#7a4fb5'); a.set_ylim(0, 103); a.set_xlabel('number of glass-air surfaces'); a.set_ylabel('light that gets through (%)'); a.set_title('Many surfaces'); a.legend(fontsize=11, loc='lower left')
+    a = ax[2]; m = [('window glass', 310, '#999999'), ('fused quartz', 160, BLUE), ('CaF2', 125, '#e08a00'), ('MgF2', 115, '#7a4fb5'), ('LiF', 105, GREEN)]
+    for i, (s, v, q) in enumerate(m): a.barh(4 - i, 400 - v, left=v, color=q, height=0.55); a.text(v + 6, 4 - i, '%s: from %d nm' % (s, v), va='center', fontsize=11, color='white' if v < 300 else 'k')
+    a.axvline(121.6, color=RED, lw=2.4); a.text(124, 4.62, 'Lyman-alpha, 121.6 nm', color=RED, fontsize=11); a.set_yticks([]); a.set_xlim(90, 400); a.set_ylim(-0.6, 5); a.set_xlabel('wavelength (nm)'); a.set_title('Transparent range in the ultraviolet')
+    plt.tight_layout()
+    save('L6120-1-magnesium-fluoride')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
