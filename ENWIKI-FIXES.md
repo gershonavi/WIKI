@@ -7240,3 +7240,7 @@ Status: proposed, not yet edited.
 ## 1728. Spacetime algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1729. Biuret test
+- No errors found.
+- Status: proposed, not yet edited.

@@ -70685,6 +70685,21 @@ def _l4474():
     plt.tight_layout()
     save('L4474-1-spacetime-algebra')
 
+@fig('H2072-1-biuret-test')
+def _h2072():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; w = np.linspace(400, 900, 400); g = lambda m, s: np.exp(-.5 * ((w - m) / s) ** 2)
+    a.axvspan(400, 480, color='#5a5ad6', alpha=.12); a.axvspan(500, 570, color='#33a852', alpha=.14); a.axvspan(620, 700, color='#d93025', alpha=.12)
+    a.plot(w, .28 * g(800, 95), color=BLUE, lw=2.5, label='reagent alone: looks blue'); a.plot(w, .85 * g(540, 65) + .08 * g(800, 95), color='#7b2fbe', lw=2.5, label='with protein: looks violet'); a.axvline(540, color='0.4', ls=':'); a.text(546, .93, '540 nm', fontsize=11)
+    a.set_ylim(0, 1.25); a.set_xlim(400, 900); a.set_xlabel('wavelength (nm)'); a.set_ylabel('absorbance (schematic)'); a.legend(fontsize=11, loc='upper right'); a.set_title('Violet: green light is missing')
+    b = ax[1]; c = np.array([0, 20, 40, 60, 80]); A = .05 + .006 * c; b.plot(c, A, 'o', color=BLUE, ms=8, label='standards'); x = np.linspace(0, 85, 10); b.plot(x, .05 + .006 * x, color=BLUE, lw=2)
+    b.plot([0, 72, 72], [.482, .482, 0], color=RED, ls='--', lw=1.8); b.plot(72, .482, 'D', color=RED, ms=9, label='sample: 0.482 gives 72 g/L'); b.axhline(.05, color='0.6', ls=':'); b.text(83, .06, 'blank 0.050', ha='right', fontsize=10.5); b.set_xlim(0, 85); b.set_ylim(0, .62); b.set_xlabel('protein (g/L)'); b.set_ylabel('absorbance at 540 nm'); b.legend(fontsize=11); b.set_title('From colour to concentration')
+    d = ax[2]
+    for i, (n, lo, hi, col) in enumerate([('BCA', 5e-4, 2, GREEN), ('Lowry', 5e-3, 2, BLUE), ('biuret', 5, 160, '#7b2fbe')]): d.barh(i, np.log10(hi / lo), left=np.log10(lo), color=col, height=.45); d.text(np.log10(lo) + .05, i + .32, n, fontsize=12)
+    d.axvspan(np.log10(60), np.log10(80), color=RED, alpha=.35); d.text(np.log10(70), 2.72, 'blood serum', ha='center', fontsize=11, color=RED); d.set_xticks(range(-4, 3)); d.set_xticklabels(['0.0001', '0.001', '0.01', '0.1', '1', '10', '100']); d.set_xlim(-4, 3); d.set_ylim(-.5, 3); d.set_yticks([]); d.set_xlabel('protein (mg/mL), log scale'); d.set_title('Range of three copper methods')
+    plt.tight_layout()
+    save('H2072-1-biuret-test')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
