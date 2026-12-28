@@ -1917,3 +1917,4 @@ import WikiPhysics.BinetEquation
 import WikiPhysics.GroupOrderMain
 import WikiPhysics.WorkPhysicsBasics
 import WikiPhysics.SpecialUnitaryGroup
+import WikiPhysics.SpinHallEffect
