@@ -72316,6 +72316,24 @@ def _h4007():
     plt.tight_layout()
     save('H4007-1-polynomial')
 
+@fig('L6009-1-pyrometer')
+def _l6009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); c2 = 14388.0
+    T = np.linspace(900, 3000, 300); ax[0].semilogy(T, np.exp(c2 / 0.65 * (1 / 1337.3 - 1 / T)), color=RED, lw=2.6)
+    ax[0].plot([1337.3], [1], 'o', color='goldenrod', ms=10); ax[0].text(1400, 0.45, 'gold point, 1337 K', fontsize=11); ax[0].plot([1853], [100], 'o', color=BLUE, ms=9); ax[0].text(1920, 12, '100 times brighter:\n1853 K', color=BLUE, fontsize=11)
+    ax[0].set_xlabel('temperature (K)'); ax[0].set_ylabel('red light, relative to gold'); ax[0].set_title('Red light at 0.65 micrometre'); ax[0].grid(alpha=0.3)
+    a = ax[1]; a.set_facecolor('black')
+    for i, (c, s) in enumerate((('#5a1a00', 'too cold: dark'), ('#ff7a1a', 'equal: it vanishes'), ('#ffe08a', 'too hot: bright'))):
+        x = 1.1 + 2.3 * i; a.add_patch(plt.Circle((x, 1.2), 0.95, color='#ff7a1a')); u = np.linspace(-0.95, 0.95, 50); a.plot(x + 0.28 * np.sin(np.pi * u / 1.0), 1.2 + u * 0.98, color=c, lw=5, solid_capstyle='butt') if i != 1 else None
+        a.text(x, -0.1, s, color='white', ha='center', fontsize=11)
+    a.set_xlim(0, 6.8); a.set_ylim(-0.6, 2.8); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_title('Disappearing filament')
+    T = np.linspace(300, 3000, 300)
+    for l, c in ((0.65, RED), (1.6, GREEN), (10.0, BLUE)):
+        x = c2 / (l * T); s = np.exp(np.minimum(x, 500)); ax[2].plot(T, 10 * (1 - np.exp(-x)) / x, color=c, lw=2.5, label='%g micrometre' % l)
+    ax[2].axhline(2.5, color='gray', ls='--', label='all wavelengths (T^4)'); ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('temperature error (%)'); ax[2].set_title('Cost of a 10% error in emissivity'); ax[2].legend(fontsize=10); ax[2].set_ylim(0, 9)
+    plt.tight_layout()
+    save('L6009-1-pyrometer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

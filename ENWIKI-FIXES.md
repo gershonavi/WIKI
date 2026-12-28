@@ -7597,3 +7597,7 @@ Status: proposed, not yet edited.
 ## 1816. Polynomial
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1817. Pyrometer
+- No errors found.
+- Status: proposed, not yet edited.
