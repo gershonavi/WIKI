@@ -1691,3 +1691,4 @@ import WikiPhysics.IdealGasFull
 import WikiPhysics.TangentLine
 import WikiPhysics.AirMass
 import WikiPhysics.SynchrotronBasics
+import WikiPhysics.BoltzmannEquation
