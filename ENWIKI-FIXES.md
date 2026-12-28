@@ -7280,3 +7280,7 @@ Status: proposed, not yet edited.
 ## 1738. Unit circle
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1739. Josephson effect
+- The history section says Josephson was a 23-year-old graduate student in 1962. He was born on 4 January 1940, so he was 22 throughout 1962.
+- Status: proposed, not yet edited.

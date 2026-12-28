@@ -70841,6 +70841,23 @@ def _h2077():
     plt.tight_layout()
     save('H2077-1-unit-circle')
 
+@fig('H2078-1-josephson')
+def _h2078():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; p = np.linspace(0, 4 * np.pi, 400); a.plot(p / np.pi, np.sin(p), color=BLUE, lw=2.6); a.axhline(0, color='k', lw=.8); a.plot(1 / 6, .5, 'o', color=RED, ms=9); a.text(.27, .44, 'no voltage: phase stands still,\ncurrent 0.5 $I_c$', fontsize=11, color=RED); a.annotate('', (3.6, -1.3), (.4, -1.3), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2.4)); a.text(2, -1.22, r'constant voltage: phase runs, $d\varphi/dt=2eV/\hbar$', ha='center', fontsize=11, color=GREEN)
+    a.set_ylim(-1.5, 1.25); a.set_xlim(0, 4); a.set_xlabel(r'phase difference $\varphi/\pi$'); a.set_ylabel(r'$I/I_c$'); a.set_title(r'$I=I_c\,\sin\varphi$')
+    b = ax[1]; W = .35; A = .9; I = np.linspace(0, 1.9, 380); th = np.zeros_like(I); dt = .02; n0, n1 = 15000, 90000 // 2; w = W * 2; t = 0.; acc0 = None
+    for k in range(n1):
+        th += dt * (I + A * np.sin(w * t) - np.sin(th)); t += dt
+        if k == n0: s0, t0 = th.copy(), t
+    v = (th - s0) / (t - t0) / w
+    b.plot(I, v * 20.68, color=BLUE, lw=2.4)
+    for n in (1, 2): b.axhline(n * 20.68, color='0.7', ls=':'); b.text(.03, n * 20.68 + 1, f'n = {n}: {n * 20.678:.2f}', fontsize=11)
+    b.set_xlim(0, 1.9); b.set_ylim(-1, 52); b.set_xlabel('current / $I_c$'); b.set_ylabel('dc voltage (microvolt)'); b.set_title('Microwaves at 10 GHz: exact steps')
+    c = ax[2]; f = np.linspace(-3.5, 3.5, 900); c.plot(f, np.abs(np.sinc(f)), color=BLUE, lw=2.5, label='one junction (single slit)'); c.plot(f, np.abs(np.cos(np.pi * f)), color=RED, lw=1.5, label='two junctions in a loop (two slits)'); c.set_ylim(0, 1.3); c.set_xlim(-3.5, 3.5); c.set_xlabel(r'magnetic flux / $\Phi_0$'); c.set_ylabel('largest supercurrent (relative)'); c.legend(fontsize=11, loc='upper right'); c.set_title('Interference of electric currents')
+    plt.tight_layout()
+    save('H2078-1-josephson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
