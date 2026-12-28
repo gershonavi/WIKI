@@ -7304,3 +7304,7 @@ Status: proposed, not yet edited.
 ## 1744. Boolean satisfiability problem
 - The unit propagation of Horn formulas is described as "a single step"; the procedure is repeated until no unit clause is left.
 - Status: proposed, not yet edited.
+
+## 1745. Dedekind zeta function
+- No errors found.
+- Status: proposed, not yet edited.

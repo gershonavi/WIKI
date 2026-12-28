@@ -70940,6 +70940,27 @@ def _h1069():
     plt.tight_layout()
     save('H1069-1-boolean-satisfiability')
 
+@fig('H1065-1-dedekind-zeta')
+def _h1065():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; A, B = np.meshgrid(np.arange(-6, 7), np.arange(-6, 7)); A, B = A.ravel(), B.ravel(); n = A ** 2 + B ** 2; q = (A > 0) & (B >= 0); inn = n <= 25
+    a.scatter(A[~inn], B[~inn], s=16, color='#d0d4d9'); a.scatter(A[inn & ~q], B[inn & ~q], s=30, color=GREY); a.scatter(A[inn & q], B[inn & q], s=70, color=BLUE); a.add_patch(Circle((0, 0), 5, fill=False, ec=RED, lw=1.8)); a.set_aspect('equal'); a.set_xlabel('$a$'); a.set_ylabel('$b$'); a.set_title('Ideals of $Z[i]$ with norm up to 25 (blue: %d)' % (inn & q).sum())
+    b = ax[1]; from scipy.special import zeta as hz
+    s = np.linspace(1.06, 4, 200); z = hz(s, 1); L = 4 ** -s * (hz(s, .25) - hz(s, .75)); b.plot(s, z * L, color=BLUE, lw=2.4, label=r'$\zeta_{Q(i)}(s)$'); b.plot(s, z, color=ORANGE, lw=2, label=r'$\zeta(s)$'); s2 = np.linspace(1.0001, 4, 100); b.plot(s2, 4 ** -s2 * (hz(s2, .25) - hz(s2, .75)), color=GREEN, lw=2, label=r'$L(s,\chi)$, equals $\pi/4$ at 1'); b.set_ylim(0, 6); b.set_xlim(.9, 4); b.axvline(1, color=RED, ls=':'); b.set_xlabel('$s$'); b.legend(frameon=False); b.set_title(r'$\zeta_{Q(i)}(s)=\zeta(s)\,L(s,\chi)$')
+    c_ = ax[2]; N = 3000
+    def chi(D, m): 
+        if D == -4: return [0, 1, 0, -1][m % 4]
+        if D == 8: return [0, 1, 0, -1, 0, -1, 0, 1][m % 8]
+        return {1: 1, 3: 1, 7: 1, 9: 1, 11: -1, 13: -1, 17: -1, 19: -1}.get(m % 20, 0)
+    for D, col, lab, lim in ((-20, RED, '$Q(\\sqrt{-5})$, $h=2$', np.pi / 5 ** .5), (-4, BLUE, '$Q(i)$', np.pi / 4), (8, GREEN, '$Q(\\sqrt{2})$', np.log(1 + 2 ** .5) / 2 ** .5)):
+        t = np.zeros(N + 1)
+        for d in range(1, N + 1):
+            c0 = chi(D, d)
+            if c0: t[d::d] += c0
+        x = np.arange(1, N + 1); c_.semilogx(x, np.cumsum(t[1:]) / x, color=col, lw=1.4, label=lab); c_.axhline(lim, color=col, ls='--', lw=1); c_.text(3300, lim, '%.3f' % lim, color=col, va='center', fontsize=10)
+    c_.set_xlim(5, 9000); c_.set_ylim(.3, 1.8); c_.set_xlabel('$X$'); c_.set_ylabel('ideals with norm up to $X$, divided by $X$'); c_.legend(frameon=False, loc='upper right', ncol=3, fontsize=9.5); c_.set_title('Counting ideals gives the residue')
+    plt.tight_layout()
+    save('H1065-1-dedekind-zeta')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
