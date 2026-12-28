@@ -12,6 +12,8 @@ Energies in MeV unless stated, c = 1.
   (axiom: 1592.5 keV, OUR bar ±0.3 keV) within 0.4 keV.
 * `heavier_positron_excluded`: a positron 0.5 % heavier than the electron would miss the peak.
 * `missing_momentum`, `lead`, `gamma_gamma`, `shower`: the remaining numbers.
+* `two_photon_threshold`: 4E₁E₂ ≥ (2m)² is the same as E₁E₂ ≥ m²; `tev_photon`: 0.26 eV for 1 TeV.
+* `cloud_chamber`: radius 8.2 cm at 0.1 T; `seven_ninths`: (28/9)/4 = 7/9; `muon_pair`: 211 MeV near lead.
 -/
 
 namespace WikiPhysics.PairProductionBasics
@@ -82,6 +84,22 @@ theorem gamma_gamma : (4.1e14 : ℝ) < (0.511e6) ^ 2 / 6.34e-4 ∧ ((0.511e6 : �
   constructor <;> norm_num
 
 theorem shower : (2 : ℝ) ^ 13 < 1e6 / 85 ∧ (1e6 : ℝ) / 85 < 2 ^ 14 := by norm_num
+
+theorem two_photon_threshold (E₁ E₂ m : ℝ) :
+    (E₁ + E₂) ^ 2 - (E₁ - E₂) ^ 2 = 4 * (E₁ * E₂) ∧ ((2 * m) ^ 2 ≤ 4 * (E₁ * E₂) ↔ m ^ 2 ≤ E₁ * E₂) := by
+  refine ⟨by ring, ?_⟩
+  constructor <;> intro h <;> nlinarith
+
+theorem tev_photon : (0.26 : ℝ) < 0.511e6 ^ 2 / 1e12 ∧ (0.511e6 : ℝ) ^ 2 / 1e12 < 0.262 := by constructor <;> norm_num
+
+theorem cloud_chamber : (2.447 : ℝ) ^ 2 < 2.5 ^ 2 - 0.511 ^ 2 ∧ (2.5 : ℝ) ^ 2 - 0.511 ^ 2 < 2.448 ^ 2 ∧
+    (0.081 : ℝ) < 0.002447 / (0.3 * 0.1) ∧ (0.002447 : ℝ) / (0.3 * 0.1) < 0.082 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem seven_ninths : (28 / 9 : ℚ) / 4 = 7 / 9 := by norm_num
+
+theorem muon_pair : (211.4 : ℝ) < 2 * 105.658 * (1 + 105.658 / 193700) ∧
+    (2 : ℝ) * 105.658 * (1 + 105.658 / 193700) < 211.5 := by constructor <;> norm_num
 
 end
 
