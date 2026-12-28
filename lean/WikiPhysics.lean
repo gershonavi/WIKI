@@ -1604,3 +1604,4 @@ import WikiPhysics.CorrespondingStates
 import WikiPhysics.ScalarPhysics
 import WikiPhysics.RadioactiveContamination
 import WikiPhysics.ThinFilm
+import WikiPhysics.CloningVector
