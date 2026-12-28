@@ -179,6 +179,7 @@ footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
   .week .subject{padding-block:.6rem}
 }
 @media (max-width:48rem){
+  mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
   html{font-size:100%}
   .top{position:static}
   .bar,.shell,.foot{padding-inline:1.1rem}
