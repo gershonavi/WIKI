@@ -70490,6 +70490,31 @@ def _h1056():
     plt.tight_layout()
     save('H1056-1-piezoelectricity')
 
+@fig('L4479-1-euclidean-group')
+def _l4479():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    F = np.array([0, 1j * 1.0, 0.6 + 1j, 0.6 + 0.8j, 0.2 + 0.8j, 0.2 + 0.55j, 0.5 + 0.55j, 0.5 + 0.35j, 0.2 + 0.35j, 0.2, 0])
+    a = ax[0]
+    def dr(z, col, t, p): a.fill(z.real, z.imag, color=col, alpha=0.8); a.text(p[0], p[1], t, ha='center', fontsize=10.5, color=col)
+    dr(F, 'gray', 'original', (0.3, -0.25)); dr(F + 1.6, BLUE, 'translation', (1.9, -0.25)); dr(F * np.exp(1j * np.radians(-70)) + 3.1 + 0.55j, GREEN, 'rotation', (3.65, -0.25))
+    dr(np.conj(F) - 1.0j, RED, 'reflection', (0.3, -2.35)); dr(np.conj(F) - 1.0j + 1.6, 'purple', 'glide', (1.9, -2.35))
+    a.axhline(-0.5, color='k', ls='--', lw=1); a.text(4.3, -0.72, 'mirror line', ha='right', fontsize=9)
+    a.set_xlim(-0.4, 4.4); a.set_ylim(-2.6, 1.4); a.set_aspect('equal'); a.axis('off'); a.set_title('The four kinds of motion in the plane')
+    b = ax[1]
+    c0 = 1 + 1j; t = np.linspace(0, np.pi / 2, 50)
+    G = F * 0.7 + 2.0 - 0.2j; b.fill(G.real, G.imag, color='gray', alpha=0.8); H = 1j * G; b.fill(H.real, H.imag, color='lightgray'); K = H + 2; b.fill(K.real, K.imag, color=BLUE, alpha=0.8)
+    z = c0 + (G[0] - c0) * np.exp(1j * t); b.plot(z.real, z.imag, color=GREEN, lw=1.8); b.plot([1], [1], 'o', color=RED, ms=9); b.text(1.0, 0.72, 'centre (1, 1)', color=RED, ha='center')
+    b.annotate('', (K[0].real - 0.05, K[0].imag), xytext=(H[0].real + 0.05, H[0].imag), arrowprops=dict(arrowstyle='->', color='gray')); b.plot([0], [0], 'k+', ms=12); b.text(0.08, -0.25, 'origin')
+    b.set_xlim(-1, 3.2); b.set_ylim(-0.6, 3.2); b.set_aspect('equal'); b.set_title('Turn 90° about the origin, then shift by 2:\none turn about another point', fontsize=11)
+    d = ax[2]
+    th = np.linspace(0, 180, 300); d.plot(th, 2 * np.cos(np.radians(th)), color=BLUE, lw=2.2)
+    for k in range(-2, 3): d.axhline(k, color='lightgray', lw=0.9)
+    for n, col in [(2, GREEN), (3, GREEN), (4, GREEN), (6, GREEN), (5, RED), (8, RED), (10, RED), (12, RED)]:
+        v = 2 * np.cos(2 * np.pi / n); d.plot([360 / n], [v], 'o', color=col, ms=9); d.text(360 / n + 4, v + 0.1, str(n), color=col, fontsize=11)
+    d.set_xticks([0, 60, 90, 120, 180]); d.set_yticks(range(-2, 3)); d.set_xlabel('rotation angle (degrees)'); d.set_ylabel('2 cos θ'); d.set_title('Crystals: only orders 2, 3, 4, 6 hit an integer')
+    plt.tight_layout()
+    save('L4479-1-euclidean-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

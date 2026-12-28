@@ -7199,3 +7199,7 @@ Status: proposed, not yet edited.
 ## 1718. Shallow water equations
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1719. Euclidean group
+- No errors found.
+- Status: proposed, not yet edited.
