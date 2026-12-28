@@ -7419,3 +7419,8 @@ Status: proposed, not yet edited.
 - The infobox dates the thesis to 1981, the text says that he received the PhD in 1982; the two should agree.
 - The text says that he moved to Santa Barbara for the founding of the Kavli Institute for Theoretical Physics, which was founded in 1979, while he joined the faculty in 1986.
 - Status: proposed, not yet edited.
+
+## 1773. Photocatalysis
+- History: "Doodeve and Kitchener" should be "Goodeve and Kitchener" (C. F. Goodeve and J. A. Kitchener, Trans. Faraday Soc. 34, 570, 1938), as in the reference itself.
+- History: "Tanaka and Blyholde" should be "Tanaka and Blyholder" (K. Tanaka and G. Blyholder, 1970).
+- Status: proposed, not yet edited.

@@ -71448,6 +71448,26 @@ def _l8013():
     plt.tight_layout()
     save('L8013-1-strominger')
 
+@fig('L8010-1-photocatalysis')
+def _l8010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); a.set_xlim(-2.6, 2.9); a.set_ylim(-2.0, 2.0); t = np.linspace(0, 2 * np.pi, 200)
+    a.fill(1.25 * np.cos(t), 1.25 * np.sin(t), color='#e6eaf0', ec='gray'); a.plot([0.3], [0.15], 'o', ms=13, color=BLUE); a.plot([-0.25], [-0.15], 'o', ms=13, mfc='white', mec=RED, mew=2.5)
+    x = np.linspace(-2.4, -0.45, 200); a.plot(x, 1.25 - (x + 2.4) * 0.6 + 0.09 * np.sin(22 * x), color='purple', lw=2); a.text(-2.5, 1.5, 'UV photon', color='purple', fontsize=12)
+    k = dict(arrowstyle='->', lw=2)
+    a.annotate('', (1.2, 0.75), (0.38, 0.25), arrowprops=dict(color=BLUE, **k)); a.annotate('', (-0.8, -1.05), (-0.32, -0.27), arrowprops=dict(color=RED, **k)); a.annotate('', (-0.12, -0.08), (0.18, 0.08), arrowprops=dict(arrowstyle='<->', color='gray', lw=1.5))
+    a.text(0.45, -0.08, 'electron', color=BLUE, fontsize=11); a.text(-0.15, -0.45, 'hole', color=RED, fontsize=11); a.text(1.3, 0.85, 'reduction\nO2 or H+', color=BLUE, fontsize=12); a.text(-2.4, -1.75, 'oxidation: water, dirt', color=RED, fontsize=12); a.text(0.35, -1.75, 'meeting inside = heat', color='gray', fontsize=11); a.set_title('One grain, two reactions')
+    a = ax[1]; a.set_xlim(0, 10); a.set_ylim(3.6, -1.1); a.fill_between([1, 4.5], -0.2, -1.1, color=BLUE, alpha=0.3); a.fill_between([1, 4.5], 3.0, 3.6, color=RED, alpha=0.3)
+    a.text(2.75, -0.55, 'empty band', ha='center', fontsize=11); a.text(2.75, 3.4, 'full band', ha='center', fontsize=11); a.annotate('', (2.2, -0.18), (2.2, 2.98), arrowprops=dict(arrowstyle='->', lw=2.5, color='purple')); a.text(2.4, 1.5, '3.2 eV\n387 nm', color='purple', fontsize=12)
+    for y, s in ((0, 'H+ / H2: 0 V'), (1.23, 'O2 / H2O: 1.23 V')): a.plot([5, 9.5], [y, y], color=GREEN, lw=2.5); a.text(5.1, y - 0.09, s, fontsize=11, color=GREEN)
+    a.annotate('', (8.9, 1.21), (8.9, 0.02), arrowprops=dict(arrowstyle='<->', color=GREEN)); a.text(5.6, 0.68, '1.23 eV needed', fontsize=11, color=GREEN); a.set_xticks([]); a.set_ylabel('potential against hydrogen electrode (V)'); a.set_title('TiO2: wide enough, but too wide')
+    a = ax[2]; h, c, e, kB = 6.62607e-34, 2.99792e8, 1.602177e-19, 1.38065e-23
+    E = np.linspace(0.05, 12, 6000); u = E * e / kB / 5772; N = E ** 2 / np.expm1(u); P = N * E; g = np.linspace(1.23, 3.6, 100)
+    a.plot(g, [100 * 1.23 * N[E > q].sum() / P.sum() for q in g], color=BLUE, lw=2.5, label='every suitable photon works'); a.plot([3.2], [0.76], 'o', color=RED, ms=9); a.annotate('100 m2 test panel, 2021:\n0.76%', (3.2, 0.9), (2.55, 9), fontsize=11, color=RED, arrowprops=dict(arrowstyle='->', color=RED)); a.axvspan(1.6, 2.2, color=GREEN, alpha=0.15); a.text(1.9, 47, 'target', ha='center', color=GREEN, fontsize=12)
+    a.set_ylim(0, 52); a.set_xlabel('band gap (eV)'); a.set_ylabel('largest solar-to-hydrogen efficiency (%)'); a.set_title('Ceiling for a black-body sun, no atmosphere'); a.legend(fontsize=10, loc='center right')
+    plt.tight_layout()
+    save('L8010-1-photocatalysis')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
