@@ -7398,3 +7398,7 @@ Status: proposed, not yet edited.
 ## 1767. Characteristic (algebra)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1768. Czochralski method
+- The lead dates the invention to 1915 and the "History" section to 1916. Biographies and the usual account give 1916 (paper received 1916, printed in Z. phys. Chem. 92, 1918); the two dates in the article should agree.
+- Status: proposed, not yet edited.

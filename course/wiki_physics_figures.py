@@ -71366,6 +71366,25 @@ def _h3072():
     plt.tight_layout()
     save('H3072-1-characteristic')
 
+@fig('L8006-1-czochralski')
+def _l8006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.2))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); a.set_xlim(-3.6, 3.9); a.set_ylim(-0.5, 7.2)
+    a.fill([-2.3, 2.3, 2.3, 1.9, -1.9, -2.3], [2.6, 2.6, 0.6, 0.1, 0.1, 0.6], color='#cfd8dc'); a.fill([-2, 2, 2, 1.7, -1.7, -2], [2.0, 2.0, 0.75, 0.35, 0.35, 0.75], color='#f4a259')
+    a.fill([-0.08, -0.12, -1.1, -1.1, 1.1, 1.1, 0.12, 0.08], [6.0, 5.1, 4.4, 2.0, 2.0, 4.4, 5.1, 6.0], color='#7a9cc6'); a.fill([-0.2, 0.2, 0.2, -0.2], [6.0, 6.0, 6.6, 6.6], color='#4a6c96')
+    for x in (-2.75, 2.75): a.fill([x - 0.12, x + 0.12, x + 0.12, x - 0.12], [0.3, 0.3, 2.6, 2.6], color=RED)
+    a.annotate('', (0, 7.2), (0, 6.6), arrowprops=dict(arrowstyle='->', lw=2.5))
+    for t, x, y, X, Y in (('seed', 0.2, 6.3, 1.2, 6.5), ('neck, 3-5 mm', 0.12, 5.5, 1.2, 5.6), ('crystal', 1.1, 3.6, 1.7, 3.8), ('heater', 2.75, 2.5, 2.6, 3.2)): a.annotate(t, (x, y), (X, Y), fontsize=11, arrowprops=dict(arrowstyle='-', color='gray'))
+    a.text(0, 1.1, 'melt, 1425 C', ha='center', fontsize=12); a.text(0, -0.35, 'quartz crucible', ha='center', fontsize=11); a.set_title('Pulling a crystal from the melt')
+    g = np.linspace(0, 0.97, 300)
+    for k, c, n in ((0.8, BLUE, 'boron, k = 0.8'), (0.35, RED, 'phosphorus, k = 0.35'), (0.06, GREEN, 'carbon, k = 0.06')):
+        ax[1].semilogy(g, k * (1 - g) ** (k - 1), color=c, lw=2.5, label=n); ax[1].plot([0, 0.5, 0.9], [k * (1 - x) ** (k - 1) for x in (0, 0.5, 0.9)], 'o', color=c, ms=6)
+    ax[1].axhline(1, color='gray', ls=':'); ax[1].set_xlabel('fraction of the melt that has frozen'); ax[1].set_ylabel('concentration in crystal / initial melt'); ax[1].set_title('Top and bottom of the ingot differ'); ax[1].legend(fontsize=10)
+    G = np.linspace(0, 5000, 50); v = 22 * G / (2330 * 1.8e6) * 6e4; ax[2].plot(G / 1000, v, color=BLUE, lw=2.5); ax[2].fill_between(G / 1000, v, 1.8, color=RED, alpha=0.15); ax[2].plot([2.5], [22 * 2500 / (2330 * 1.8e6) * 6e4], 'o', color=RED, ms=8); ax[2].text(0.4, 1.4, 'too fast: latent heat\ncannot escape', color=RED, fontsize=12); ax[2].text(2.6, 0.68, '0.79 mm/min', color=RED, fontsize=11)
+    ax[2].set_ylim(0, 1.8); ax[2].set_xlabel('temperature gradient in the crystal (K/mm)'); ax[2].set_ylabel('largest pull rate (mm per minute)'); ax[2].set_title('Heat flow sets the speed')
+    plt.tight_layout()
+    save('L8006-1-czochralski')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
