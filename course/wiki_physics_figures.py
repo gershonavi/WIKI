@@ -73640,6 +73640,21 @@ def _l6107():
     plt.tight_layout()
     save('L6107-1-term-symbol')
 
+@fig('H5024-1-kaon')
+def _h5024():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    ts, tl, dm = 1., 571.4, .47395; t = np.linspace(0, 14, 500); c0 = np.exp(-t / ts) + np.exp(-t / tl); ci = 2 * np.exp(-t * (1 / ts + 1 / tl) / 2) * np.cos(dm * t)
+    a.plot(t, (c0 + ci) / 4, color=BLUE, lw=2.4, label='still $K^0$'); a.plot(t, (c0 - ci) / 4, color=RED, lw=2.4, label='has become $\\bar K^0$'); a.axhline(.25, color=GREY, ls=':', lw=1.2); a.text(10.6, .262, 'one quarter each', color=GREY, fontsize=11)
+    a.set_xlabel('proper time (in $K_S$ lifetimes)'); a.set_ylabel('probability'); a.legend(frameon=False); a.set_title('A beam that starts as pure $K^0$'); a.set_ylim(0, 1.02)
+    b = ax[1]; lab = ['$\\mu^+\\nu$', '$\\pi^+\\pi^0$', '$\\pi^+\\pi^+\\pi^-$', '$\\pi^0e^+\\nu$', '$\\pi^0\\mu^+\\nu$', '$\\pi^+\\pi^0\\pi^0$']; v = [63.55, 20.66, 5.59, 5.07, 3.353, 1.761]; e_ = [.11, .08, .04, .04, .034, .022]
+    b.barh(range(6), v, xerr=e_, color=[GREEN, BLUE, BLUE, GREEN, GREEN, BLUE], height=.62)
+    for i, x in enumerate(v): b.text(x + 1, i, f'{x:g}%', va='center', fontsize=11)
+    b.set_yticks(range(6)); b.set_yticklabels(lab, fontsize=13); b.invert_yaxis(); b.set_xlim(0, 76); b.set_xlabel('share of $K^+$ decays (%)'); b.set_title('How a $K^+$ decays'); b.text(38, 4.6, 'green: with a lepton\nblue: pions only', fontsize=11)
+    q = ax[2]; L = np.logspace(-2, 3.4, 400); Ls, Ll = .53878, 307.84
+    q.loglog(L, np.exp(-L / Ls), color=RED, lw=2.4, label='$K_S$: mean path 0.54 m'); q.loglog(L, np.exp(-L / Ll), color=BLUE, lw=2.4, label='$K_L$: mean path 308 m'); q.set_ylim(1e-6, 3); q.set_xlabel('distance from the target (m)'); q.set_ylabel('surviving fraction'); q.legend(frameon=False, loc='lower left'); q.set_title('Neutral kaons of energy 10 GeV')
+    plt.tight_layout()
+    save('H5024-1-kaon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
