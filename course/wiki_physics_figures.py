@@ -66845,6 +66845,19 @@ def _l3464():
     plt.tight_layout()
     save('L3464-1-blockade')
 
+@fig('L5443-1-screw-theory')
+def _l5443():
+    fig_ = plt.figure(figsize=(16, 4.8)); a = fig_.add_subplot(1, 3, 1, projection='3d'); t = np.linspace(0, 4*np.pi, 400)
+    for h, c_, n in [(0, BLUE, 'zero pitch: circle'), (0.12, ORANGE, 'small pitch'), (0.4, RED, 'large pitch')]: a.plot(np.cos(t), np.sin(t), h*t, color=c_, lw=2, label=n)
+    a.plot([0, 0], [0, 0], [-0.3, 5.3], color=INK, lw=1.8, ls='--'); a.plot([1.0, 1.0], [0, 0], [0, 5], color=GREEN, lw=2, label='pure sliding'); a.set_xticks([]); a.set_yticks([]); a.set_zticks([]); a.view_init(20, -60); a.legend(fontsize=8, loc='upper left'); a.set_title('Screw motions')
+    a = fig_.add_subplot(1, 3, 2, projection='3d')
+    def arr(p, v, c_, n, lw=2.4): a.quiver(*p, *v, color=c_, lw=lw, arrow_length_ratio=0.18); a.text(p[0]+v[0], p[1]+v[1], p[2]+v[2]+0.25, n, color=c_, fontsize=10)
+    arr((0, 0, 0), (0, 0, 2.5), BLUE, '5 N at x = 0'); arr((2, 0, 0), (0, 2.5, 0), BLUE, '5 N at x = 2'); arr((1, 0, 0), (0, 2.2, 2.2), RED, '', 3); a.text(1.1, 0.3, 3.1, '7.07 N and 7.07 N m', color=RED, fontsize=10)
+    a.plot([1, 1], [-1.2, 2.6], [-1.2, 2.6], color=GREY, ls='--', lw=1.2); a.plot([-0.5, 2.6], [0, 0], [0, 0], color=INK, lw=1); a.plot([1], [0], [0], 'o', color=RED); a.set_xlim(-0.4, 2.6); a.set_ylim(-1, 3); a.set_zlim(-1, 3); a.set_xlabel('x (m)'); a.set_yticks([]); a.set_zticks([]); a.view_init(18, -55); a.set_title('Two skew forces = one wrench')
+    a = fig_.add_subplot(1, 3, 3); p = np.linspace(0, 20, 100); a.plot(p, 9810*p/1000/2/np.pi, color=BLUE, lw=2.4); a.plot(5, 7.807, 'o', color=ORANGE); a.text(5.6, 6.6, '5 mm: 7.8 N m', fontsize=10); a.set_xlabel('advance per turn (mm)'); a.set_ylabel('torque to lift one tonne (N m)'); a.set_title('Frictionless screw jack')
+    plt.tight_layout()
+    save('L5443-1-screw-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

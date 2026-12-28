@@ -6460,3 +6460,7 @@ Status: proposed, not yet edited.
 ## 1537. Coulomb blockade
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1538. Screw theory
+- No errors found.
+- Status: proposed, not yet edited.
