@@ -1,0 +1,143 @@
+'''פונקציית גמא''' (באנגלית: '''Gamma function'''), המסומנת <math>\Gamma(x)</math>, היא ההרחבה של ה[[עצרת]] ממספרים שלמים לכל המספרים. כידוע <math>4!=1\cdot2\cdot3\cdot4=24</math>. מהו <math>\left(\tfrac12\right)!</math>? פונקציית גמא נותנת תשובה: <math>\tfrac{\sqrt\pi}2=0.886</math>. הקשר לעצרת הוא בהזזה של אחד:
+:<math>\Gamma(n)=(n-1)!\qquad n=1,2,3,\dots</math>
+ההגדרה הרגילה, למספר ממשי חיובי או למספר מרוכב עם חלק ממשי חיובי, היא
+:<math>\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt.</math>
+היא מופיעה כמעט בכל תחום של המתמטיקה והפיזיקה: בנפחים של כדורים בממד כלשהו, בהתפלגויות הסתברות, בחישוב הקרינה של גוף חם, וב[[פונקציית זטא של רימן|פונקציית זטא]].
+
+[[קובץ:H5008-1-gamma.svg|ממוזער|900px|משמאל: פונקציית גמא על הישר הממשי. הנקודות הן העצרות. משמאל לאפס יש קטבים בכל מספר שלם לא חיובי. באמצע: האינטגרנד שמגדיר את 10 עצרת, ועקומת הפעמון שמחליפה אותו בנוסחת סטירלינג. מימין: נפח כדור היחידה לפי הממד. הוא מרבי בממד 5 ושואף לאפס.]]
+
+== מדוע האינטגרל הזה הוא עצרת ==
+'''היחס הבסיסי.''' [[אינטגרציה בחלקים]], עם <math>u=t^x</math> ו-<math>dv=e^{-t}dt</math>:
+:<math>\Gamma(x+1)=\int_0^\infty t^xe^{-t}dt=\Big[-t^xe^{-t}\Big]_0^\infty+x\int_0^\infty t^{x-1}e^{-t}dt=x\,\Gamma(x).</math>
+האיבר בסוגריים מתאפס בשני הקצוות: ב-0 בגלל <math>t^x</math> וב-<math>\infty</math> בגלל האקספוננט. נקודת ההתחלה היא <math>\Gamma(1)=\int_0^\infty e^{-t}dt=1</math>. לכן <math>\Gamma(2)=1</math>, <math>\Gamma(3)=2\cdot1</math>, <math>\Gamma(4)=3\cdot2\cdot1</math>, וכן הלאה.
+
+ההזזה באחד היא מוסכמה היסטורית של [[אדריאן-מארי לז'נדר|לז'נדר]]. [[קרל פרידריך גאוס|גאוס]] העדיף את <math>\Pi(x)=\Gamma(x+1)</math>, שעבורה <math>\Pi(n)=n!</math>.
+
+=== חצאים ===
+:<math>\Gamma\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}dt=2\int_0^\infty e^{-s^2}ds=\sqrt\pi.</math>
+בשלב הראשון הצבנו <math>t=s^2</math>, <math>dt=2s\,ds</math>. האינטגרל האחרון הוא [[אינטגרל גאוסיאני|האינטגרל הגאוסי]]. מחשבים אותו בריבוע, בקואורדינטות קוטביות: <math>\left(\int_{-\infty}^\infty e^{-s^2}ds\right)^2=\int_0^\infty e^{-r^2}2\pi r\,dr=\pi</math>.
+
+היחס הבסיסי נותן את כל השאר: <math>\Gamma\left(\tfrac32\right)=\tfrac12\sqrt\pi=0.8862</math>, <math>\Gamma\left(\tfrac52\right)=\tfrac32\cdot\tfrac12\sqrt\pi=1.3293</math>, <math>\Gamma\left(\tfrac72\right)=\tfrac{15}8\sqrt\pi=3.3234</math>. גם <math>\Gamma\left(\tfrac14\right)=3.6256</math> ו-<math>\Gamma\left(\tfrac13\right)=2.6789</math> הם מספרים חשובים, [[מספר טרנסצנדנטי|טרנסצנדנטיים]], אבל אין להם ביטוי כזה.
+
+=== מספרים שליליים וקטבים ===
+האינטגרל מתבדר כש-<math>x\le0</math>, אבל אפשר לקרוא את היחס הבסיסי לאחור: <math>\Gamma(x)=\dfrac{\Gamma(x+1)}x</math>. לדוגמה, <math>\Gamma\left(-\tfrac12\right)=\dfrac{\sqrt\pi}{-1/2}=-3.5449</math>, ו-<math>\Gamma\left(-\tfrac32\right)=\dfrac{-3.5449}{-3/2}=2.3633</math>. כך מגדירים אותה בכל המישור המרוכב ([[המשכה אנליטית]]), חוץ מב-<math>0,-1,-2,\dots</math>, שם מחלקים באפס.
+
+ליד <math>-n</math> היא מתנהגת כמו <math>\dfrac{(-1)^n}{n!}\cdot\dfrac1{x+n}</math>. '''הנימוק:''' מפעילים את היחס <math>n+1</math> פעמים, <math>\Gamma(x)=\dfrac{\Gamma(x+n+1)}{x(x+1)\cdots(x+n)}</math>. ב-<math>x=-n</math> המונה הוא <math>\Gamma(1)=1</math>, והגורמים <math>x(x+1)\cdots(x+n-1)</math> שווים ל-<math>(-n)(-n+1)\cdots(-1)=(-1)^nn!</math>. לפונקציה אין אף אפס, ולכן <math>1/\Gamma</math> אנליטית בכל המישור.
+
+== מדוע דווקא היא ==
+דרך הנקודות <math>1,1,2,6,24</math> אפשר להעביר אינסוף עקומות. גם היחס <math>f(x+1)=xf(x)</math> אינו מספיק, כי אפשר לכפול את <math>\Gamma</math> ב-<math>1+\tfrac12\sin2\pi x</math>. '''משפט בוהר ומולרופ (1922):''' יש רק פונקציה אחת על <math>x>0</math> עם <math>f(1)=1</math>, <math>f(x+1)=xf(x)</math>, וש-<math>\ln f</math> שלה [[פונקציה קמורה|קמורה]], כלומר מתעקלת תמיד כלפי מעלה.
+
+'''ההוכחה נותנת גם נוסחה.''' יהי <math>0<x\le1</math> ו-<math>n</math> גדול. בפונקציה קמורה השיפועים גדלים, ולכן השיפוע של <math>\ln f</math> בין <math>n+1</math> ל-<math>n+1+x</math> נמצא בין השיפוע בקטע שלפניו לזה שאחריו:
+:<math>\ln n\le\frac{\ln f(n+1+x)-\ln f(n+1)}x\le\ln(n+1).</math>
+(השיפועים בקצוות הם <math>\ln f(n+1)-\ln f(n)=\ln n</math> וכן הלאה.) מציבים <math>f(n+1)=n!</math> ו-<math>f(n+1+x)=(x+n)\cdots(x+1)x\,f(x)</math>, ומבודדים:
+:<math>\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\le f(x)\le\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\left(1+\frac1n\right)^x.</math>
+שני הצדדים מתקרבים זה לזה, ולכן <math>f(x)</math> נקבעת. זו נוסחת הגבול של אוילר וגאוס:
+:<math>\Gamma(x)=\lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)\cdots(x+n)}.</math>
+'''דוגמה,''' <math>x=\tfrac12</math>: <math>n=10</math> נותן 1.7093, <math>n=100</math> 1.7658, <math>n=1000</math> 1.7718. הגבול <math>\sqrt\pi=1.77245</math>. ההתכנסות אטית, ולכן אין מחשבים כך בפועל.
+
+האינטגרל אכן מקיים את התנאי השלישי. צריך להראות <math>\Gamma\left(\tfrac{x+y}2\right)^2\le\Gamma(x)\Gamma(y)</math>, שפירושו שהלוגריתם באמצע נמוך מהממוצע של הקצוות. כותבים <math>t^{\frac{x+y}2-1}e^{-t}=\left(t^{\frac{x-1}2}e^{-t/2}\right)\left(t^{\frac{y-1}2}e^{-t/2}\right)</math>, ו[[אי-שוויון קושי-שוורץ]] לאינטגרלים נותן בדיוק את הטענה. '''דוגמה:''' <math>\Gamma(2.5)^2=1.767</math>, ו-<math>\Gamma(2)\Gamma(3)=2</math>.
+
+=== מכפלה אינסופית וקבוע אוילר ===
+כותבים <math>n^x=e^{x\ln n}</math>, ומוציאים מהמכנה את <math>n!</math>: <math>\dfrac1{\Gamma(x)}=\lim x\,e^{-x\ln n}\prod_{k=1}^n\left(1+\dfrac xk\right)</math>. כופלים ומחלקים ב-<math>e^{x(1+\frac12+\dots+\frac1n)}</math>:
+:<math>\frac1{\Gamma(x)}=x\,e^{\gamma x}\prod_{k=1}^\infty\left(1+\frac xk\right)e^{-x/k},\qquad\gamma=\lim\left(1+\tfrac12+\dots+\tfrac1n-\ln n\right)=0.5772.</math>
+זו מכפלת ויירשטראס, ו-<math>\gamma</math> הוא [[קבוע אוילר-מסקרוני]]. נגזרת הלוגריתם ב-1 היא <math>\Gamma'(1)=-\gamma</math>. הנגזרת הלוגריתמית <math>\psi=\Gamma'/\Gamma</math> היא [[פונקציית דיגמא]], ומקיימת <math>\psi(n+1)=1+\tfrac12+\dots+\tfrac1n-\gamma</math>. המינימום של <math>\Gamma</math> על הציר החיובי הוא ב-<math>x=1.4616</math>, וערכו 0.8856.
+
+== הנוסחאות החשובות ==
+=== השתקפות ===
+כופלים <math>\dfrac1{\Gamma(x)}\cdot\dfrac1{\Gamma(-x)}</math> לפי המכפלה. האקספוננטים מצטמצמים, ונשאר <math>-x^2\prod\left(1-\dfrac{x^2}{k^2}\right)</math>. לפי מכפלת הסינוס של אוילר, <math>\sin\pi x=\pi x\prod\left(1-\dfrac{x^2}{k^2}\right)</math>, זה <math>-\dfrac{x\sin\pi x}\pi</math>. מציבים <math>\Gamma(1-x)=-x\,\Gamma(-x)</math>:
+:<math>\Gamma(x)\,\Gamma(1-x)=\frac\pi{\sin\pi x}.</math>
+'''בדיקות.''' <math>x=\tfrac12</math>: <math>\Gamma\left(\tfrac12\right)^2=\pi</math>. <math>x=\tfrac14</math>: <math>3.6256\cdot1.2254=4.4429=\pi\sqrt2</math>.
+
+=== פונקציית בטא ===
+:<math>B(x,y)=\int_0^1s^{x-1}(1-s)^{y-1}ds=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}.</math>
+'''גזירה.''' <math>\Gamma(x)\Gamma(y)=\int_0^\infty\int_0^\infty t^{x-1}u^{y-1}e^{-t-u}dt\,du</math>. עוברים למשתנים <math>r=t+u</math> ו-<math>s=t/r</math>, כלומר <math>t=rs</math>, <math>u=r(1-s)</math>, <math>dt\,du=r\,dr\,ds</math>. האינטגרל מתפרק למכפלה: <math>\int_0^\infty r^{x+y-1}e^{-r}dr\cdot\int_0^1s^{x-1}(1-s)^{y-1}ds</math>. '''דוגמה:''' <math>\int_0^1s^3(1-s)^4ds=\dfrac{3!\,4!}{8!}=\dfrac1{280}</math>.
+
+=== הכפלה ===
+מציבים <math>y=x</math>. הפונקציה <math>s(1-s)</math> סימטרית סביב <math>\tfrac12</math>, ועם <math>s=\tfrac12(1-\sqrt v)</math> מתקבל <math>s(1-s)=\tfrac14(1-v)</math> ו-<math>B(x,x)=2^{1-2x}B\left(\tfrac12,x\right)</math>. מתרגמים לגמא:
+:<math>\Gamma(x)\,\Gamma\left(x+\tfrac12\right)=2^{1-2x}\sqrt\pi\;\Gamma(2x).</math>
+'''בדיקה,''' <math>x=1</math>: <math>\Gamma(1)\Gamma\left(\tfrac32\right)=\tfrac12\sqrt\pi</math>, ואגף ימין <math>\tfrac12\sqrt\pi\cdot1</math>.
+
+=== סטירלינג: עצרת של מספר גדול ===
+<math>n!=\int_0^\infty e^{n\ln t-t}dt</math>.
+# המעריך <math>g(t)=n\ln t-t</math> מרבי כש-<math>\dfrac nt=1</math>, כלומר <math>t=n</math>, ושם <math>g=n\ln n-n</math>.
+# הנגזרת השנייה שם היא <math>-\dfrac1n</math>, ולכן <math>g(t)\approx n\ln n-n-\dfrac{(t-n)^2}{2n}</math>.
+# האינטגרל הוא של פעמון ברוחב <math>\sqrt n</math>, <math>\int e^{-(t-n)^2/2n}dt=\sqrt{2\pi n}</math>.
+:<math>n!\approx\sqrt{2\pi n}\left(\frac ne\right)^n\left(1+\frac1{12n}+\dots\right).</math>
+{| class="wikitable" style="text-align:center"
+! <math>n</math> !! <math>n!</math> !! [[נוסחת סטירלינג|סטירלינג]] !! עם התיקון <math>\tfrac1{12n}</math>
+|-
+| 1 || 1 || 0.9221 || 0.99898
+|-
+| 5 || 120 || 118.02 || 119.986
+|-
+| 10 || 3,628,800 || 3,598,696 || 3,628,685
+|}
+זה הקירוב שעומד מאחורי הנוסחאות של [[מכניקה סטטיסטית]], שם <math>n\sim10^{23}</math>.
+
+== שימושים ==
+=== נפח של כדור בממד כלשהו ===
+מחשבים את <math>I=\int e^{-|\mathbf x|^2}d^nx</math> בשתי דרכים.
+# כמכפלה של <math>n</math> אינטגרלים: <math>I=\pi^{n/2}</math>.
+# בקליפות. נפח הכדור הוא <math>V_nr^n</math>, ונפח הקליפה <math>nV_nr^{n-1}dr</math>. לכן <math>I=nV_n\int_0^\infty r^{n-1}e^{-r^2}dr=nV_n\cdot\tfrac12\Gamma\left(\tfrac n2\right)=V_n\,\Gamma\left(\tfrac n2+1\right)</math>.
+:<math>V_n=\frac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)}.</math>
+<math>V_2=\pi</math>. <math>V_3=\dfrac{\pi^{3/2}}{\frac34\sqrt\pi}=\dfrac{4\pi}3</math>. הערך עולה עד <math>V_5=5.264</math> ואז יורד, <math>V_{20}=0.026</math>. כדור שחסום בקובייה תופס 79% ממנה במישור, 52% במרחב, 0.25% בממד 10. בממדים גבוהים כמעט כל הנפח של קובייה נמצא בפינות, עובדה חשובה ב[[למידת מכונה]].
+
+=== קרינה וגזים קוונטיים ===
+לכל <math>s>1</math>: מפתחים <math>\dfrac1{e^x-1}=\sum_{m\ge1}e^{-mx}</math>, ומציבים <math>t=mx</math> בכל איבר:
+:<math>\int_0^\infty\frac{x^{s-1}}{e^x-1}dx=\sum_m\frac{\Gamma(s)}{m^s}=\Gamma(s)\,\zeta(s).</math>
+ב-<math>s=4</math> מתקבל <math>6\cdot\dfrac{\pi^4}{90}=\dfrac{\pi^4}{15}=6.494</math>, המקדם ב[[חוק סטפן-בולצמן]]. ב-<math>s=\tfrac32</math> מתקבל 2.315, שקובע את הטמפרטורה של [[עיבוי בוז-איינשטיין]]. ב-<math>s=3</math> מתקבל <math>2\zeta(3)</math>, מספר הפוטונים ב[[קרינת הרקע הקוסמית]].
+
+מאותה נוסחה הוכיח [[ברנהרד רימן|רימן]] את הסימטריה של פונקציית זטא: הביטוי <math>\pi^{-s/2}\,\Gamma\left(\tfrac s2\right)\zeta(s)</math> אינו משתנה כשמחליפים <math>s</math> ב-<math>1-s</math>. הקטבים של <math>\Gamma</math> הם שמכריחים את <math>\zeta</math> להתאפס ב-<math>-2,-4,-6,\dots</math>.
+
+=== הסתברות ===
+זמן ההמתנה לאירוע אקראי ה-<math>k</math> בקצב <math>\lambda</math> מתפלג בצפיפות <math>\dfrac{\lambda^kt^{k-1}e^{-\lambda t}}{\Gamma(k)}</math>, [[התפלגות גמא]]. ההגדרה של <math>\Gamma</math> היא בדיוק הדרישה שסך ההסתברות יהיה 1. '''דוגמה:''' אם שיחות מגיעות בקצב 2 לשעה, הממוצע עד השלישית הוא <math>\dfrac1{\lambda}\cdot\dfrac{\Gamma(4)}{\Gamma(3)}=\dfrac32</math> שעות. התפלגויות אחרות של סטטיסטיקה, <math>\chi^2</math> ו-<math>t</math>, הן קרובות משפחה, ובהן מופיעים החצאים.
+
+=== מתנד שאינו קפיץ ===
+פונקציית בטא מחשבת אינטגרלים של חזקות של סינוס ושל שורשים. מציבים <math>s=u^4</math> ומקבלים
+:<math>\int_0^1\frac{du}{\sqrt{1-u^4}}=\tfrac14B\left(\tfrac14,\tfrac12\right)=\frac{\sqrt\pi}4\,\frac{\Gamma\left(\frac14\right)}{\Gamma\left(\frac34\right)}=1.3110.</math>
+'''דוגמה:''' גוף במסה 1 נע בפוטנציאל <math>\tfrac14x^4</math> עם משרעת <math>A</math>. משימור אנרגיה <math>v=\sqrt{\tfrac12(A^4-x^4)}</math>, וזמן המחזור הוא ארבע פעמים הזמן מהמרכז לקצה: <math>T=4\int_0^A\dfrac{dx}v=\dfrac{4\sqrt2}A\cdot1.3110=\dfrac{7.416}A</math>. בניגוד לקפיץ, תנודה רחבה '''מהירה''' יותר. אותו אינטגרל נותן את אורכה של עקומת הלמניסקטה, והוא שהביא את גאוס אל הפונקציות האליפטיות.
+
+=== נגזרת מסדר חצי ===
+גוזרים את <math>x^n</math> שוב ושוב. אחרי <math>k</math> גזירות מתקבל <math>n(n-1)\cdots(n-k+1)\,x^{n-k}=\dfrac{\Gamma(n+1)}{\Gamma(n-k+1)}x^{n-k}</math>. בצורה הימנית <math>k</math> אינו חייב להיות שלם. עם <math>k=\tfrac12</math> ו-<math>n=1</math>:
+:<math>D^{1/2}x=\frac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=\frac2{\sqrt\pi}\sqrt x.</math>
+האם פעמיים חצי נגזרת הן נגזרת? מפעילים שוב, עם <math>n=\tfrac12</math>: <math>\dfrac2{\sqrt\pi}\cdot\dfrac{\Gamma(3/2)}{\Gamma(1)}x^0=\dfrac2{\sqrt\pi}\cdot\dfrac{\sqrt\pi}2=1</math>. אכן הנגזרת של <math>x</math>. נגזרות כאלה מתארות חומרים שזוכרים את עברם, כמו פלסטיק שזורם לאט, ודיפוזיה חריגה.
+
+== ערכים מרוכבים ==
+נוסחת ההשתקפות נותנת את הגודל של <math>\Gamma</math> על קווים מיוחדים, בלי לחשב אינטגרל. לכל <math>y</math> ממשי <math>\Gamma\left(\tfrac12-iy\right)</math> הוא הצמוד המרוכב של <math>\Gamma\left(\tfrac12+iy\right)</math>, וסכום הארגומנטים 1. לכן
+:<math>\left|\Gamma\left(\tfrac12+iy\right)\right|^2=\frac\pi{\sin\left(\frac\pi2+i\pi y\right)}=\frac\pi{\cosh\pi y}.</math>
+באותה דרך, עם <math>\Gamma(1+iy)=iy\,\Gamma(iy)</math>, <math>|\Gamma(1+iy)|^2=\dfrac{\pi y}{\sinh\pi y}</math>. שתיהן קטנות מאוד כש-<math>y</math> גדל, כמו <math>e^{-\pi y}</math>.
+
+'''דוגמה מהפיזיקה.''' ההסתברות ששני חלקיקים בעלי אותו מטען ייפגשו למרות הדחייה פרופורציונלית ל-<math>|\Gamma(1+i\eta)|^2e^{-\pi\eta}=\dfrac{2\pi\eta}{e^{2\pi\eta}-1}</math>, כאשר <math>\eta</math> הוא יחס בין הדחייה למהירות. כש-<math>\eta=1</math> זה <math>\dfrac{6.283}{534.5}=0.0118</math>, וב-<math>\eta=3</math> כבר <math>1.2\cdot10^{-7}</math>. לכן [[היתוך גרעיני]] בשמש כל כך אטי.
+
+== גמא חלקית ==
+אם עוצרים את האינטגרל באמצע מקבלים את הפונקציה החלקית <math>\Gamma(k,x)=\int_x^\infty t^{k-1}e^{-t}dt</math>. אינטגרציה בחלקים נותנת <math>\Gamma(k+1,x)=k\,\Gamma(k,x)+x^ke^{-x}</math>. מתחילים מ-<math>\Gamma(1,x)=e^{-x}</math> וחוזרים, ולמספר שלם
+:<math>\frac{\Gamma(k,x)}{\Gamma(k)}=e^{-x}\left(1+x+\frac{x^2}{2!}+\dots+\frac{x^{k-1}}{(k-1)!}\right).</math>
+אגף ימין הוא הסיכוי לפחות מ-<math>k</math> אירועים בהתפלגות פואסון. '''דוגמה:''' בקצב של 2 שיחות לשעה, הסיכוי שאחרי שעתיים (<math>x=4</math>) עוד לא הגיעה השיחה השלישית הוא <math>e^{-4}(1+4+8)=0.238</math>. גם [[פונקציית השגיאה]] היא גמא חלקית, עם <math>k=\tfrac12</math>.
+
+== חישוב ==
+למספר גדול משתמשים בסטירלינג עם כמה תיקונים. למספר קטן <math>x</math> מחשבים את <math>\Gamma(x+10)</math> ומחלקים ב-<math>x(x+1)\cdots(x+9)</math>. לשליליים משתמשים בהשתקפות. מאחר שהערכים גדלים מהר, <math>\Gamma(172)</math> כבר גדול מהמספר המרבי במחשב רגיל, ספריות מחשבות את <math>\ln\Gamma</math> (הפונקציה <code>lgamma</code>).
+
+== היסטוריה ==
+השאלה איך להשלים את סדרת העצרות עלתה בחוגו של [[כריסטיאן גולדבך]] בשנות ה-20 של המאה ה-18. [[דניאל ברנולי]] ו[[לאונרד אוילר]] ענו עליה במכתבים אליו באוקטובר 1729, אוילר עם המכפלה האינסופית, ובינואר 1730 גם עם האינטגרל. ג'יימס סטירלינג פרסם את הקירוב באותה שנה. לז'נדר נתן סביב 1811 את השם והסימן. [[קרל ויירשטראס]] ביסס עליה את תורת המכפלות האינסופיות. ב-1887 הוכיח אוטו הלדר ש-<math>\Gamma</math> אינה פותרת שום משוואה דיפרנציאלית עם מקדמים פולינומיים, ובכך היא שונה מהסינוס, האקספוננט ו[[פונקציות בסל]].
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/GammaFunctionBasics.lean GammaFunctionBasics.lean], על הפונקציה <code>Real.Gamma</code> של ספריית Mathlib. בקובץ מוכחים: הקשר לעצרת, היחס הבסיסי, הערכים בחצאים ובמינוס חצי, נוסחת ההשתקפות ונוסחת ההכפלה; שנפח הכדור התלת-ממדי הוא <math>4\pi/3</math>; שהנפח בממד 5 גדול מאלה שבממדים 4 ו-6; ששתי חצאי נגזרות הן נגזרת אחת; והדוגמאות המספריות. זהו ערך במתמטיקה טהורה, ולכן אין בו אקסיומה ניסיונית. משפט בוהר–מולרופ, מכפלת ויירשטראס וקירוב סטירלינג אינם מוכחים בקובץ, והערכים העשרוניים של <math>\Gamma(1/4)</math> ו-<math>\Gamma(1/3)</math> חושבו במחשב.
+
+== ראו גם ==
+* [[עצרת]]
+* [[נוסחת סטירלינג]]
+* [[פונקציית דיגמא]]
+* [[פונקציית זטא של רימן]]
+* [[פונקציית גמא ה-p-אדית]]
+* בקורס תורת המספרים: [https://gershonavi.github.io/WIKI/course/T11-%D7%92%D7%9E%D7%90-%D7%A4%D7%95%D7%A8%D7%99%D7%99%D7%94-%D7%95%D7%AA%D7%98%D7%90.html שיעור כ11: פונקציית גמא, התמרת פורייה, נוסחת פואסון ופונקציית התטא], [https://gershonavi.github.io/WIKI/course/11-%D7%98%D7%95%D7%A8%D7%99-%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94-%D7%95%D7%96%D7%98%D7%90.html שיעור 11: טורי דיריכלה ופונקציית זטא]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* E. Artin, ''The Gamma Function'', Holt, Rinehart and Winston, 1964
+* E. T. Whittaker, G. N. Watson, ''A Course of Modern Analysis'', 4th ed., Cambridge University Press, 1927
+* P. J. Davis, ''Leonhard Euler's Integral: A Historical Profile of the Gamma Function'', American Mathematical Monthly '''66''' (1959), pp. 849–869
+* M. Abramowitz, I. A. Stegun (eds.), ''Handbook of Mathematical Functions'', National Bureau of Standards, 1964
+</div>
+
+[[קטגוריה:פונקציות מיוחדות]]
+[[קטגוריה:אנליזה מתמטית]]

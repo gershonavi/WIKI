@@ -72153,6 +72153,25 @@ def _l7006():
     plt.tight_layout()
     save('L7006-1-differential-operator')
 
+@fig('H5008-1-gamma')
+def _h5008():
+    from scipy.special import gamma, gammaln
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for lo, hi in ((0, 5.2), (-1, 0), (-2, -1), (-3, -2), (-4, -3)):
+        x = np.linspace(lo + 1e-3, hi - 1e-3 if hi <= 0 else hi, 900); y = gamma(x); y[abs(y) > 30] = np.nan; a.plot(x, y, color=BLUE, lw=2)
+    for k in range(0, -5, -1): a.axvline(k, color=GREY, ls=':', lw=.9)
+    n = np.arange(1, 6); a.scatter(n, gamma(n), color=RED, zorder=4, s=40)
+    for k in (3, 4, 5): a.text(k - .12, gamma(k) + .55, f'{k - 1}! = {int(round(gamma(k)))}', color=RED, ha='right', fontsize=11)
+    a.scatter([.5], [np.pi ** .5], color=GREEN, zorder=4); a.annotate(r'$\Gamma(1/2)=\sqrt{\pi}$', (.5, np.pi ** .5), (.75, 5.6), color=GREEN, fontsize=12, arrowprops=dict(arrowstyle='-', color=GREEN))
+    a.axhline(0, color=INK, lw=.8); a.set_ylim(-7, 26); a.set_xlim(-4.2, 5.3); a.set_xlabel('$x$'); a.set_ylabel(r'$\Gamma(x)$'); a.set_title(r'$\Gamma(x)$ on the real line')
+    b = ax[1]; t = np.linspace(.01, 26, 500); N = 10; g = np.exp(N * np.log(t) - t); p = np.exp(N * np.log(N) - N) * np.exp(-(t - N) ** 2 / 2 / N)
+    b.fill_between(t, g / 1e5, color=BLUE, alpha=.18); b.plot(t, g / 1e5, color=BLUE, lw=2.2, label='$t^{10}e^{-t}$, area $10!=3628800$'); b.plot(t, p / 1e5, color=RED, lw=1.8, ls='--', label='bell curve, area 3598696'); b.set_ylim(0, 5.9); b.set_xlim(0, 26)
+    b.set_xlabel('$t$'); b.set_ylabel(r'integrand ($10^5$)'); b.legend(frameon=False, loc='upper right'); b.set_title("Stirling's idea for $n=10$")
+    q = ax[2]; d = np.linspace(0, 20, 300); V = lambda n: np.pi ** (n / 2) / gamma(n / 2 + 1); q.plot(d, V(d), color=BLUE, lw=1.6); k = np.arange(0, 21); q.scatter(k, V(k), color=BLUE, s=30, zorder=3); q.scatter([5], [V(5)], color=RED, s=60, zorder=4)
+    q.text(5.4, 5.35, 'dimension 5: 5.264', color=RED, fontsize=11); q.text(2.6, 2.75, r'$\pi$ (disc), $4\pi/3$ (ball)', fontsize=11); q.set_xticks(range(0, 21, 2)); q.set_xlabel('dimension $n$'); q.set_ylabel('volume of the unit ball'); q.set_ylim(0, 6); q.set_title(r'$V_n=\pi^{n/2}/\Gamma(n/2+1)$')
+    plt.tight_layout()
+    save('H5008-1-gamma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
