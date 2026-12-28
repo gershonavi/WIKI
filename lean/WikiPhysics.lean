@@ -1875,3 +1875,4 @@ import WikiPhysics.BernoulliNumberBasics
 import WikiPhysics.TorusMain
 import WikiPhysics.HydrogenMolecule
 import WikiPhysics.CooperPairBasics
+import WikiPhysics.RayleighScatteringMain
