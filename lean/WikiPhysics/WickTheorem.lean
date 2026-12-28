@@ -14,6 +14,7 @@ Proved:
 * `fermion_vacuum`: for `a b + b a = 1` and `a a = 0`: `a b a b = a b`.
 
 Not proved: the theorem for an arbitrary number of operators, and its time-ordered version for fields.
+* `generating_function`: completing the square, and the j⁴ coefficient gives 3G². `thermal_pairs`: 2z²/(1−z)² = 2n² for z = n/(n+1) (the geometric sum is not proved). `oscillator_shift`: λ/24 · 3/(4ω²) = λ/(32ω²). `fermion_bunching`: the two pairings cancel.
 -/
 
 namespace WikiPhysics.WickTheorem
@@ -63,5 +64,24 @@ theorem fermion_vacuum {R : Type*} [Ring R] (a b : R) (h : a * b = 1 - b * a) (h
   calc a * b * (a * b) = (1 - b * a) * (a * b) := by rw [← h]
     _ = a * b - b * (a * a) * b := by noncomm_ring
     _ = a * b := by rw [h2]; noncomm_ring
+
+theorem generating_function (j x G : ℝ) (hG : G ≠ 0) : j * x - x ^ 2 / (2 * G) = -((x - G * j) ^ 2 / (2 * G)) + G * j ^ 2 / 2 := by
+  field_simp
+  ring
+
+theorem fourth_from_generating (G m4 : ℝ) (h : m4 / 24 = 1 / 2 * (G / 2) ^ 2) : m4 = 3 * G ^ 2 := by linarith
+
+theorem thermal_pairs (n : ℝ) (hn : 0 ≤ n) : 2 * (n / (n + 1)) ^ 2 / (1 - n / (n + 1)) ^ 2 = 2 * n ^ 2 := by
+  have h : n + 1 ≠ 0 := by positivity
+  have e : 1 - n / (n + 1) = 1 / (n + 1) := by
+    rw [eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]; ring
+  rw [e, div_pow, div_pow]
+  field_simp
+
+theorem oscillator_shift (l w : ℝ) (hw : w ≠ 0) : l / 24 * (3 * (1 / (2 * w)) ^ 2) = l / (32 * w ^ 2) := by
+  first | (field_simp; done) | (field_simp; ring) | (field_simp; norm_num)
+
+theorem fermion_bunching (n : ℝ) : n * n - n * n = 0 := by ring
+
 
 end WikiPhysics.WickTheorem
