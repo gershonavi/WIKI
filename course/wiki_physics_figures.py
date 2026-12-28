@@ -66858,6 +66858,21 @@ def _l5443():
     plt.tight_layout()
     save('L5443-1-screw-theory')
 
+@fig('H1029-1-autoclave')
+def _h1029():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); ant = lambda t: .133322 * 10 ** (8.14019 - 1810.94 / (244.485 + t)); inv = lambda P: 1810.94 / (8.14019 - np.log10(P / .133322)) - 244.485
+    a = ax[0]; t = np.linspace(80, 145, 200); a.plot(t, ant(t), color=BLUE, lw=2.6)
+    for x, s in ((100, 'open pot'), (115, '115 C'), (121, '121 C: 15 min'), (134, '134 C: 3 min')): a.plot(x, ant(x), 'o', color=RED); a.text(x - 1.5, ant(x) + 8, s, ha='right')
+    a.axhline(101.3, color=GREY, ls=':'); a.text(144, 104, 'normal air pressure', ha='right', color=GREY, fontsize=9); a.set_ylim(0, 420); a.set_xlabel('temperature (C)'); a.set_ylabel('absolute steam pressure (kPa)'); a.set_title('Pressure sets the temperature')
+    b = ax[1]; t = np.linspace(0, 40, 300)
+    for T, c in ((115, GREEN), (121, BLUE), (134, RED)): D = 1.5 * 10 ** ((121 - T) / 10); b.semilogy(t, 1e6 * 10 ** (-t / D), color=c, lw=2.6, label=f'{T} C, D = {D:.2f} min')
+    b.axhline(1, color='k', lw=.8, ls=':'); b.axhline(1e-6, color='k', lw=1, ls='--'); b.text(39, 1.6e-6, 'required: one in a million', ha='right', fontsize=9); b.set_ylim(1e-8, 1e7); b.set_xlabel('time at temperature (minutes)'); b.set_ylabel('expected surviving spores'); b.legend(fontsize=9); b.set_title('One million resistant spores')
+    c_ = ax[2]; f = np.linspace(0, .7, 200); c_.plot(100 * f, inv((1 - f) * ant(121)), color=BLUE, lw=2.6)
+    for q in (.2, .5): c_.plot(100 * q, inv((1 - q) * ant(121)), 'o', color=RED); c_.text(100 * q + 1.5, inv((1 - q) * ant(121)) + .8, f'{inv((1 - q) * ant(121)):.0f} C', color=RED)
+    c_.axhline(121, color=GREY, ls=':'); c_.set_ylim(80, 125); c_.set_xlabel('air left in the chamber (%)'); c_.set_ylabel('temperature (C)'); c_.set_title('Gauge reads the same, but it is colder')
+    plt.tight_layout()
+    save('H1029-1-autoclave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
