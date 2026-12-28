@@ -1666,3 +1666,4 @@ import WikiPhysics.GasState
 import WikiPhysics.MoseleyLaw
 import WikiPhysics.DeepInelasticScattering
 import WikiPhysics.TransactionalInterpretation
+import WikiPhysics.PhilosophyOfPhysicsBasics
