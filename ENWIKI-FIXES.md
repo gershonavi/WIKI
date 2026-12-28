@@ -7718,3 +7718,7 @@ Status: proposed, not yet edited.
 ## 1845. Vector space
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1846. Euler's constant
+- No errors found.
+- Status: proposed, not yet edited.

@@ -72880,6 +72880,24 @@ def _h5014():
     plt.tight_layout()
     save('H5014-1-vector-space')
 
+@fig('H5015-1-euler-constant')
+def _h5015():
+    g = .5772156649015329; f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for k in range(1, 7):
+        x = np.linspace(k, k + 1, 60); a.fill_between(x, 1 / x, 1 / k, color=RED, alpha=.55, lw=0); a.fill_between(x, 0, 1 / x, color=BLUE, alpha=.15, lw=0); a.plot([k, k, k + 1, k + 1], [0, 1 / k, 1 / k, 0], color=INK, lw=.9)
+        a.fill_between(x - k, 1 / x, 1 / k, color=RED, alpha=.55, lw=0)
+    x = np.linspace(1, 7, 300); a.plot(x, 1 / x, color=BLUE, lw=2.2); a.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color=GREEN, lw=1.8)
+    a.text(.08, 1.05, 'all red pieces\nin one unit square', ha='left', color=GREEN, fontsize=10.5); a.text(3.2, .44, '$y=1/x$', color=BLUE, fontsize=13); a.set_ylim(0, 1.3); a.set_xlim(0, 7); a.set_xlabel('$x$'); a.set_title(r'Red area $\rightarrow\gamma=0.5772$')
+    b = ax[1]; n = np.arange(1, 61); H = np.cumsum(1 / n); b.plot(n, H - np.log(n), color=BLUE, lw=2, label=r'$H_n-\ln n$'); b.plot(n, H - np.log(n + 1), color=GREEN, lw=2, label=r'$H_n-\ln(n+1)$'); b.plot(n, H - np.log(n) - 1 / (2 * n), color=RED, lw=2, label=r'$H_n-\ln n-\frac{1}{2n}$')
+    b.axhline(g, color=INK, ls='--', lw=1); b.set_ylim(.3, 1.02); b.set_xlabel('$n$'); b.legend(frameon=False); b.set_title('Three roads to the limit'); b.text(60, g + .06, r'$\gamma$', fontsize=15, ha='right')
+    q = ax[2]; N = 200000; s = np.ones(N + 1, bool); s[:2] = False
+    for i in range(2, int(N ** .5) + 1):
+        if s[i]: s[i * i::i] = False
+    p = np.nonzero(s)[0]; pr = np.cumprod(1 - 1 / p); q.step(p, pr, where='post', color=BLUE, lw=1.8, label=r'$\prod_{p\leq x}(1-1/p)$'); x = np.logspace(.3, 5.3, 200); q.plot(x, np.exp(-g) / np.log(x), color=RED, ls='--', lw=1.8, label=r'$e^{-\gamma}/\ln x$')
+    q.set_xscale('log'); q.set_ylim(0, .62); q.set_xlim(2, N); q.set_xlabel('$x$'); q.set_ylabel('share of numbers with no prime factor up to $x$', fontsize=10); q.legend(frameon=False); q.set_title("Mertens' product")
+    plt.tight_layout()
+    save('H5015-1-euler-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
