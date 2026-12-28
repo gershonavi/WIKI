@@ -72798,6 +72798,28 @@ def _h5013():
     plt.tight_layout()
     save('H5013-1-planck-law')
 
+@fig('H5012-1-fermat-little')
+def _h5012():
+    from math import gcd
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; a.axis('off'); cols = [BLUE, RED, GREEN, ORANGE, '#8250df', '#6e5a00']
+    for k in range(1, 7):
+        y = 7 - k; r = 3 * k % 7; a.plot([.35, 2.65], [y, 7 - r], color=cols[k - 1], lw=2)
+        a.text(0.2, y, str(k), ha='center', va='center', fontsize=15, color=cols[k - 1]); a.text(2.8, y, str(k), ha='center', va='center', fontsize=15)
+        a.text(3.75, 7 - k, f'$3\\cdot{k}={3 * k}\\equiv{r}$', ha='center', va='center', fontsize=13, color=cols[k - 1])
+    a.set_xlim(-.2, 4.6); a.set_ylim(.3, 7); a.set_title(r'$k\mapsto 3k$ (mod 7) only reorders')
+    b = ax[1]; b.axis('off'); b.set_aspect('equal'); P = {r: (np.sin(2 * np.pi * r / 11), np.cos(2 * np.pi * r / 11)) for r in range(11)}
+    b.add_patch(Circle((0, 0), 1, fc='none', ec=GREY, lw=.8)); v = 1
+    for i in range(10):
+        w = v * 2 % 11; A = np.array(P[v]); B = np.array(P[w]); d = B - A; b.add_patch(FancyArrowPatch(A + .06 * d / np.hypot(*d), B - .09 * d / np.hypot(*d), arrowstyle='-|>', mutation_scale=13, color=plt.cm.viridis(i / 11), lw=1.7)); v = w
+    for r, p in P.items(): b.scatter(*p, s=70, color=GREY if r == 0 else BLUE, zorder=4); b.text(1.15 * p[0], 1.15 * p[1], str(r), ha='center', va='center', fontsize=13)
+    b.text(0, -1.42, '1, 2, 4, 8, 5, 10, 9, 7, 3, 6, 1', ha='center', fontsize=12); b.set_xlim(-1.4, 1.4); b.set_ylim(-1.55, 1.3); b.set_title('Powers of 2 modulo 11: back to 1 after 10 steps')
+    q = ax[2]; N = np.arange(3, 620, 2); isp = lambda n: all(n % d for d in range(3, int(n ** .5) + 1, 2))
+    fr = [sum(pow(x, int(n) - 1, int(n)) == 1 for x in range(1, n)) / (n - 1) * 100 for n in N.tolist()]; pr = np.array([isp(n) for n in N]); fr = np.array(fr)
+    q.scatter(N[pr], fr[pr], s=14, color=BLUE, label='prime'); q.scatter(N[~pr], fr[~pr], s=14, color=RED, label='composite'); i = list(N).index(561); q.annotate('561', (561, fr[i]), (470, 72), color=RED, fontsize=13, arrowprops=dict(arrowstyle='-', color=RED))
+    q.set_xlabel('odd number $n$'); q.set_ylabel(r'bases with $a^{n-1}\equiv1$ (%)'); q.legend(frameon=False, loc='center left', bbox_to_anchor=(0, .8)); q.set_title('The Fermat test')
+    plt.tight_layout()
+    save('H5012-1-fermat-little')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7702,3 +7702,7 @@ Status: proposed, not yet edited.
 ## 1841. Planck's law
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1842. Fermat's little theorem
+- No errors found.
+- Status: proposed, not yet edited.
