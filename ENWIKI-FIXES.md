@@ -8194,3 +8194,7 @@ Status: proposed, not yet edited.
 ## 1959. Nuclear quadrupole resonance
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1960. Geometry
+- "History": the article places Thales in the 7th century BC. His dates are usually given as about 624/623 – about 548/545 BC, and the work attributed to him belongs to the early 6th century BC. A small correction, if the live text still says so.
+- Status: proposed, not yet edited.

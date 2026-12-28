@@ -75125,6 +75125,31 @@ def _l6129():
     plt.tight_layout()
     save('L6129-1-nqr')
 
+@fig('H4054-1-geometry')
+def _h4054():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; p, q = 1., 1.7; s = p + q
+    T = lambda P, c: a.add_patch(Polygon(P, closed=True, fc=c, ec=INK, lw=1.4, alpha=.75))
+    C = [BLUE, ORANGE, GREEN, RED]
+    for i, P in enumerate(([(0, 0), (p, 0), (0, q)], [(s, 0), (s, p), (p, 0)], [(s, s), (q, s), (s, p)], [(0, s), (0, q), (q, s)])): T(P, C[i])
+    a.plot([0, s, s, 0, 0], [0, 0, s, s, 0], color=INK, lw=1.6); a.text(s / 2, s / 2, 'c²', ha='center', va='center', fontsize=18)
+    o = s + .7
+    for i, P in enumerate(([(0, q), (p, q), (0, 0)], [(p, 0), (p, q), (0, 0)], [(p, s), (s, q), (s, s)], [(p, s), (p, q), (s, q)])): T([(x + o, y) for x, y in P], C[i])
+    a.plot([o, o + s, o + s, o, o], [0, 0, s, s, 0], color=INK, lw=1.6); a.text(o + p / 2, q + p / 2, 'a²', ha='center', va='center', fontsize=18); a.text(o + p + q / 2, q / 2, 'b²', ha='center', va='center', fontsize=18)
+    a.set_aspect('equal'); a.axis('off'); a.set_title('Pythagoras: same pieces, same white area'); a.set_xlim(-.2, o + s + .2)
+    b = ax[1]; t = np.linspace(0, 2 * np.pi, 200); b.plot(np.cos(t), np.sin(t), color=INK, lw=1.6)
+    az, el = .75, .45
+    def pr(v): v = np.array(v, float); x = -np.sin(az) * v[0] + np.cos(az) * v[1]; y = -np.sin(el) * np.cos(az) * v[0] - np.sin(el) * np.sin(az) * v[1] + np.cos(el) * v[2]; return x, y
+    def arc(u, w): k = np.linspace(0, np.pi / 2, 40); return pr([np.cos(k) * u[i] + np.sin(k) * w[i] for i in range(3)])
+    X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1); A, B, Cc = arc(X, Y), arc(Y, Z), arc(Z, X)
+    b.fill(np.r_[A[0], B[0], Cc[0]], np.r_[A[1], B[1], Cc[1]], color=ORANGE, alpha=.45)
+    for q_ in (A, B, Cc): b.plot(*q_, color=RED, lw=2.4)
+    k = np.linspace(0, 2 * np.pi, 300); ex, ey = pr([np.cos(k), np.sin(k), 0 * k]); vis = np.cos(k - az) > 0; ex2 = np.where(vis, ex, np.nan); b.plot(ex2, ey, color=GREY, lw=1.2); b.plot(np.where(vis, np.nan, ex), ey, color=GREY, lw=1, ls=':')
+    m = pr([.6, .6, .6]); b.text(m[0], m[1], '90°+90°+90°', ha='center', va='center', fontsize=12); b.set_aspect('equal'); b.axis('off'); b.set_title('One eighth of a sphere')
+    c_ = ax[2]; S = np.linspace(0, np.pi / 2, 50); c_.plot(S, 180 + np.degrees(S), color=RED, lw=2.4); c_.plot(S, 180 + 0 * S, color=INK, lw=2); c_.plot(S, 180 - np.degrees(S), color=BLUE, lw=2.4); c_.plot([np.pi / 2], [270], 'o', color=RED)
+    c_.text(.45, 226, 'sphere', color=RED, fontsize=12); c_.text(.9, 184, 'plane', color=INK, fontsize=12); c_.text(.5, 133, 'hyperbolic plane', color=BLUE, fontsize=12, ha='right'); c_.set_xlabel('area / R²'); c_.set_ylabel('sum of the angles (degrees)'); c_.set_title('Area is the excess of the angles')
+    plt.tight_layout()
+    save('H4054-1-geometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
