@@ -1533,3 +1533,4 @@ import WikiPhysics.LarmorPrecessionBasics
 import WikiPhysics.CoronaDischarge
 import WikiPhysics.WittAlgebraBasics
 import WikiPhysics.GHZState
+import WikiPhysics.MaxwellBoltzmannSpeeds
