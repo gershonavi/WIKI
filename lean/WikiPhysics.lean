@@ -1824,3 +1824,4 @@ import WikiPhysics.LieGroupMain
 import WikiPhysics.PlanckRadiationLaw
 import WikiPhysics.FermatLittleTheorem
 import WikiPhysics.ReynoldsNumberMain
+import WikiPhysics.FreeElectronModel
