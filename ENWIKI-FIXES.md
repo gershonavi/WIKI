@@ -6520,3 +6520,7 @@ Status: proposed, not yet edited.
 ## 1552. Mie scattering
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1553. Sackur–Tetrode equation
+- No errors found.
+- Status: proposed, not yet edited.

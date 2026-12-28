@@ -67139,6 +67139,33 @@ def _h3032():
     plt.tight_layout()
     save('H3032-1-mie-scattering')
 
+@fig('L4446-1-sackur-tetrode')
+def _l4446():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618
+    S = lambda M, T: R * (1.5 * np.log(M) + 2.5 * np.log(T) - 1.151707535)
+    a = ax[0]
+    for n, M, tab, col in [('helium', 4.0026, 126.15, BLUE), ('argon', 39.948, 154.85, GREEN), ('mercury vapour', 200.59, 174.97, RED)]:
+        T = np.logspace(-1, 3, 300)
+        a.semilogx(T, S(M, T), color=col, lw=2, label=n); a.plot([298.15], [tab], 'o', color=col)
+        a.text(330, tab - 9, f'{tab:.1f}', color=col, fontsize=9)
+    a.axhline(0, color='k', lw=0.8); a.axhspan(-80, 0, color='gray', alpha=0.25); a.text(6, -45, 'negative entropy:\nthe formula no longer holds', fontsize=9)
+    a.set_ylim(-80, 220); a.set_xlabel('temperature (K), pressure 100 kPa'); a.set_ylabel('entropy (J/mol K)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Entropy of three gases')
+    b = ax[1]
+    lam = 15.997e-12; v = 4.1164e-26; NA = 6.02214076e23
+    t1 = np.log(v * NA / lam**3); t2 = 1.5; t3 = -(np.log(NA) - 1)
+    vals = [t1, t2, t3, t1 + t2 + t3]
+    b.bar(['places\n(free volume)', 'spread of\nenergy', 'atoms are\nidentical', 'total'], vals, color=[BLUE, BLUE, RED, GREEN], width=0.6)
+    for i, y in enumerate(vals): b.text(i, y + (2 if y > 0 else -6), f'{y:.1f}', ha='center', fontsize=10)
+    b.axhline(0, color='k', lw=0.8); b.set_ylim(-65, 85); b.set_ylabel('entropy per atom / k'); b.set_title('One mole of argon at room temperature')
+    c = ax[2]
+    c.errorbar([1.003], [2], xerr=[0.009], fmt='s', color=RED, capsize=5); c.text(0.985, 2.18, '1.003 ± 0.009: fit to 75 vapour pressures', fontsize=9.5, ha='right')
+    c.axvline(1, color='k', ls='--', lw=1); c.text(1.005, 0.25, 'value from\nquantum physics', fontsize=9)
+    c.plot([0.72], [1], 'o', color=BLUE); c.text(0.70, 1.18, 'with 3/2 in place of 5/2', fontsize=9.5)
+    c.set_xlim(0.65, 1.12); c.set_ylim(0, 3); c.set_yticks([]); c.set_xlabel("Planck's constant from mercury vapour / accepted value"); c.set_title("Planck's constant from a thermometer")
+    plt.tight_layout()
+    save('L4446-1-sackur-tetrode')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
