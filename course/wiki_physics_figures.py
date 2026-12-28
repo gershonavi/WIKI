@@ -68639,6 +68639,25 @@ def _h3045():
     plt.tight_layout()
     save('H3045-1-triple-point')
 
+@fig('L2344-1-molar-volume')
+def _l2344():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618; T = np.linspace(0, 500, 200)
+    ax[0].plot(T, R * T / 100, color=BLUE, lw=2.5, label='1 bar'); ax[0].plot(T, R * T / 101.325, color=RED, lw=2.5, ls='--', label='1 atm')
+    ax[0].plot([273.15, 298.15], [22.414, 24.465], 'o', color=RED, ms=7); ax[0].text(285, 19.5, '22.4 L at 0 C (1 atm)', fontsize=10); ax[0].set_xlabel('temperature (K)'); ax[0].set_ylabel('molar volume (L/mol)'); ax[0].set_title('Ideal gas: the same for every gas'); ax[0].legend(fontsize=10)
+    ice = [(-40, 19.58), (0, 19.65)]; w = [(0, 18.018), (4, 18.016), (25, 18.07), (50, 18.23), (75, 18.48), (100, 18.80)]; s = [(100, 30140), (150, 34400), (200, 38600)]
+    for d, c, n in ((ice, BLUE, 'ice'), (w, GREEN, 'liquid'), (s, RED, 'steam')):
+        x, y = zip(*d); ax[1].semilogy(x, y, color=c, lw=3, label=n)
+    ax[1].plot([100, 100], [18.8, 30140], 'k:'); ax[1].text(30, 500, 'boiling:\nx 1600', fontsize=11); ax[1].set_ylim(10, 1e5); ax[1].set_xlabel('temperature (C)'); ax[1].set_ylabel('molar volume (cm3/mol)'); ax[1].set_title('Water at 1 atm'); ax[1].legend(fontsize=10, loc='upper left')
+    NA = 6.02214076e23
+    m = [('Fe', 286.65, 2), ('Cu', 361.49, 4), ('Al', 404.95, 4), ('Au', 407.82, 4), ('Si', 543.102, 8), ('Pb', 495.08, 4), ('Na', 429.06, 2), ('K', 532.8, 2)]
+    v = [NA * (a * 1e-12) ** 3 / z * 1e6 for _, a, z in m]
+    ax[2].bar([n for n, _, _ in m], v, color=[BLUE] * 6 + [RED] * 2)
+    for i, y in enumerate(v): ax[2].text(i, y + 0.6, f'{y:.1f}', ha='center', fontsize=10)
+    ax[2].set_ylabel('molar volume (cm3/mol)'); ax[2].set_title('Solids: from the crystal cell')
+    plt.tight_layout()
+    save('L2344-1-molar-volume')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
