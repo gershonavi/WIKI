@@ -7496,3 +7496,7 @@ Status: proposed, not yet edited.
 ## 1791. Riemann zeta function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1792. Natural number
+- No errors found.
+- Status: proposed, not yet edited.

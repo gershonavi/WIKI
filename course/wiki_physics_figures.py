@@ -71800,6 +71800,29 @@ def _h4001():
     plt.tight_layout()
     save('H4001-1-riemann-zeta')
 
+@fig('H4002-1-natural-numbers')
+def _h4002():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; n = 6
+    for r in range(n):
+        for k in range(n + 1): a.add_patch(Rectangle((k, r), .92, .92, fc=BLUE if k <= n - 1 - r else '#ffd8b8', ec='white'))
+    for r in range(n): a.text(-.35, r + .46, str(n - r), ha='right', va='center', fontsize=12, color=BLUE); a.text(n + 1.25, r + .46, str(r + 1), va='center', fontsize=12, color=ORANGE)
+    a.annotate('', (0, -.35), (n + .92, -.35), arrowprops=dict(arrowstyle='<->', color=INK)); a.text((n + 1) / 2, -.95, '$n+1=7$', ha='center', fontsize=12)
+    a.set_xlim(-1.2, 8.2); a.set_ylim(-1.3, 6.4); a.set_aspect('equal'); a.axis('off'); a.set_title(r'$1+2+\cdots+6=\frac{6\cdot 7}{2}=21$')
+    b = ax[1]; b.plot([-.5, 25], [0, 0], color=INK, lw=1.5)
+    for k in range(0, 25): b.plot([k, k], [-.06, .06], color=INK, lw=1)
+    for k in (0, 5, 10, 15, 20, 23): b.text(k, -.3, str(k), ha='center', fontsize=12, color=RED if k == 23 else INK)
+    for k in (0, 5, 10, 15): b.add_patch(FancyArrowPatch((k, .08), (k + 5, .08), connectionstyle='arc3,rad=-.45', arrowstyle='-|>', mutation_scale=14, color=BLUE, lw=2))
+    b.plot([20, 23], [.08, .08], color=ORANGE, lw=6, solid_capstyle='butt'); b.text(21.5, .25, 'remainder 3', ha='center', fontsize=11, color=ORANGE); b.text(10, .75, '4 jumps of 5', ha='center', fontsize=12, color=BLUE)
+    b.set_ylim(-1, 1.5); b.set_xlim(-1, 26); b.axis('off'); b.set_title(r'$23=4\cdot 5+3$')
+    q = ax[2]; m = 5
+    for s in range(m + 1):
+        P = [(s - k, k) for k in range(s + 1) if s - k <= m and k <= m]
+        q.plot([p[0] for p in P], [p[1] for p in P], color=GREY, lw=1.4, zorder=1)
+        for (x, y) in P: q.scatter([x], [y], s=430, color='#dbe9ff', ec=BLUE, zorder=3); q.text(x, y, str((x + y) * (x + y + 1) // 2 + y), ha='center', va='center', fontsize=11, zorder=4)
+    q.scatter([2], [1], s=430, color='#ffd8b8', ec=ORANGE, zorder=3.5); q.set_xlabel('$a$'); q.set_ylabel('$b$'); q.set_xlim(-.6, 5.6); q.set_ylim(-.6, 5.6); q.set_aspect('equal'); q.set_title('Numbering all pairs $(a,b)$')
+    plt.tight_layout()
+    save('H4002-1-natural-numbers')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
