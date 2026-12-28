@@ -6424,3 +6424,7 @@ Status: proposed, not yet edited.
 ## 1528. Rydberg atom
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1529. John N. Bahcall
+- No errors found.
+- Status: proposed, not yet edited.

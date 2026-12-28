@@ -66654,6 +66654,18 @@ def _l4443():
     plt.tight_layout()
     save('L4443-1-rydberg-atom')
 
+@fig('L5448-1-bahcall')
+def _l5448():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.1, 1]})
+    a = ax[0]; ev = [(1934, 'born in Shreveport, Louisiana', 0), (1961, 'PhD, Harvard', 0), (1964, 'predicts the chlorine experiment', 1), (1968, 'Princeton; first results show a deficit', 1), (1989, '"Neutrino Astrophysics"', 1), (1990, 'Hubble Space Telescope launched', 1), (1998, 'National Medal of Science', 0), (2002, 'SNO confirms the solar model', 1), (2005, 'dies in New York, aged 70', 0)]
+    y = np.arange(len(ev))[::-1]; a.plot([0, 0], [-0.4, len(ev)-0.6], color=GREY, lw=2)
+    for yy, (yr, t, s) in zip(y, ev): a.plot(0, yy, 'o', color=RED if s else BLUE, ms=9); a.text(-0.04, yy, str(yr), ha='right', va='center', fontsize=11); a.text(0.04, yy, t, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1); a.axis('off'); a.set_title('John Bahcall (science in red)')
+    a = ax[1]; n = ['chlorine\n(Homestake)', 'gallium', 'water\n(Super-K)', 'heavy water,\nelectron type', 'heavy water,\nall types']; v = [0.32, 0.53, 0.42, 0.31, 0.93]; e = [0.05, 0.04, 0.06, 0.05, 0.14]
+    a.bar(range(5), v, yerr=e, capsize=5, color=[GREY, GREY, GREY, ORANGE, BLUE], width=0.58); a.axhline(1, color=RED, ls='--', lw=1.8); a.text(-0.4, 1.03, "Bahcall's prediction", color=RED, fontsize=11); a.set_xticks(range(5)); a.set_xticklabels(n); a.set_ylim(0, 1.25); a.set_ylabel('measured / predicted (approximate)'); a.set_title('Solar neutrinos')
+    plt.tight_layout()
+    save('L5448-1-bahcall')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
