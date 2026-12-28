@@ -1888,3 +1888,4 @@ import WikiPhysics.EddingtonExperiment
 import WikiPhysics.GaloisExtensionMain
 import WikiPhysics.FundamentalArithmeticMain
 import WikiPhysics.CosmologicalConstantMain
+import WikiPhysics.AtiyahSingerIndex
