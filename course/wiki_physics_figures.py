@@ -74476,6 +74476,23 @@ def _h4039():
     plt.tight_layout()
     save('H4039-1-bsd')
 
+@fig('L9004-1-donor')
+def _l9004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]; n = ['Sb', 'P', 'As', 'Bi']; e = [42.71, 45.58, 53.77, 71.0]; a.bar(n, e, color=BLUE, width=0.6); a.axhline(31.2, color=RED, ls='--', lw=2, label='hydrogen model (31.2)')
+    for i, v in enumerate(e): a.text(i, v + 1, f'{v:.1f}', ha='center')
+    a.set_ylim(0, 82); a.set_ylabel('binding energy (meV)'); a.set_title('Donors in silicon'); a.legend(loc='upper left')
+    b = ax[1]; rng = np.random.default_rng(1); r = rng.gamma(3, 10 / 2, 6000); t = rng.uniform(0, 2 * np.pi, 6000); c = rng.uniform(-1, 1, 6000); s = np.sqrt(1 - c * c)
+    b.plot(r * s * np.cos(t), r * s * np.sin(t), '.', ms=1.6, color=BLUE, alpha=0.5); b.set_xlim(-32, 32); b.set_ylim(-32, 32); b.set_aspect('equal')
+    b.add_patch(plt.Rectangle((-0.28, -0.28), 0.565, 0.565, color=RED)); b.annotate('one unit cell', (0.3, 0.3), (12, 24), arrowprops=dict(arrowstyle='->', color=RED), color=RED)
+    b.add_patch(plt.Circle((0, 0), 10, fill=False, color='black', ls='--')); b.text(-31, -30, 'dashed circle: radius 10 nm'); b.set_xlabel('nm'); b.set_title('Donor electron in GaAs')
+    d = ax[2]; T = np.linspace(12, 320, 500); kT = 0.0861733 * T
+    for Nd, col in ((1e14, GREEN), (1e16, BLUE), (1e17, RED)):
+        n1 = 2.8e19 * (T / 300)**1.5 / 2 * np.exp(-45.6 / kT); y = 2 * Nd / (1 + np.sqrt(1 + 4 * Nd / n1)); d.plot(T, y / Nd, color=col, lw=2, label=f'{Nd:.0e} per cm3')
+    d.set_xlabel('temperature (K)'); d.set_ylabel('ionised fraction'); d.set_title('Phosphorus in silicon'); d.legend(loc='lower right')
+    plt.tight_layout()
+    save('L9004-1-donor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

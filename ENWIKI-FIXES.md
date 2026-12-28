@@ -8036,3 +8036,7 @@ Status: proposed, not yet edited.
 ## 1922. Birch and Swinnerton-Dyer conjecture
 - References: the citation for the OpenAI preprint on abelian varieties over number fields carries the title of the preprint on the strong form over Q (the same title as the reference before it), although the link goes to the abelian-varieties paper. The title should be corrected. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1923. Donor (semiconductors)
+- No errors found.
+- Status: proposed, not yet edited.
