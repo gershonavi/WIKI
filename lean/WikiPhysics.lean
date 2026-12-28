@@ -1649,3 +1649,4 @@ import WikiPhysics.StrainedSilicon
 import WikiPhysics.NegativeBinomial
 import WikiPhysics.WickRotation
 import WikiPhysics.LandauerFormula
+import WikiPhysics.HomogeneityBasics
