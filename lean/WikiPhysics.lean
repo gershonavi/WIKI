@@ -1728,3 +1728,4 @@ import WikiPhysics.AmpereUnitBasics
 import WikiPhysics.SelectionRules
 import WikiPhysics.LaurentSeries
 import WikiPhysics.PlanckConstantBasics
+import WikiPhysics.VietaFormulas
