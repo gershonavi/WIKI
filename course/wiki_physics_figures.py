@@ -75009,6 +75009,22 @@ def _h5038():
     plt.tight_layout()
     save('H5038-1-arithmetic')
 
+@fig('H4052-1-liquid')
+def _h4052():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1, 1.15, .75]}); a = ax[0]; r = np.linspace(.5, 5, 900); core = 1 / (1 + np.exp(-(r - .93) * 45))
+    gas = core * (1 + .25 * np.exp(-(r - 1.05) ** 2 / .03)); liq = core * (1 + 1.75 * np.exp(-(r - 1.06) ** 2 / .012) + 1 / (1 + np.exp(-(r - 1.35) * 14)) * .68 * np.exp(-(r - 1.1) / .95) * np.cos(2 * np.pi * (r - 2.05) / .95)); cry = sum(w * np.exp(-(r - d) ** 2 / .0022) for d, w in ((1.03, 5), (1.46, 1.6), (1.78, 3.2), (2.06, 1.6), (2.3, 2.4), (2.72, 2.3), (3.09, 2.2), (3.57, 2), (4.1, 2), (4.6, 1.9)))
+    a.plot(r, gas + 8, color=GREY, lw=2); a.plot(r, liq + 4.2 + .8, color=BLUE, lw=2.2); a.plot(r, cry * .62, color=RED, lw=1.8)
+    for y, s, c in ((9.4, 'gas', GREY), (6.7, 'liquid', BLUE), (1.6, 'crystal', RED)): a.text(4.2, y, s, color=c, fontsize=13)
+    a.set_yticks([]); a.set_xlabel('distance (molecular diameters)'); a.set_ylabel('$g(r)$, shifted'); a.set_title('Neighbours of one molecule')
+    b = ax[1]; M = [('argon', 83.8, 87.3), ('nitrogen', 63.2, 77.4), ('ethanol', 159, 351.4), ('water', 273.15, 373.1), ('mercury', 234.3, 629.9), ('gallium', 302.9, 2673), ('iron', 1811, 3134), ('table salt', 1074, 1738)]
+    for i, (n, l, h_) in enumerate(M): b.barh(i, h_ - l, left=l, color=BLUE if n == 'water' else GREY, height=.6); b.text(h_ * 1.06, i, f'{l:.0f}-{h_:.0f} K', va='center', fontsize=10)
+    b.set_xscale('log'); b.set_xlim(45, 9000); b.set_yticks(range(len(M))); b.set_yticklabels([m[0] for m in M]); b.axvline(298, color=RED, ls='--', lw=1); b.text(305, 7.55, 'room', color=RED, fontsize=10); b.set_xlabel('temperature (K)'); b.set_title('Liquid at one atmosphere')
+    q = ax[2]; q.bar([0], [1488.8], color=GREY, width=.55); q.bar([1], [1496.8], color=BLUE, width=.55); q.plot([2], [1496.7], 'o', color=RED, ms=10); q.axhline(1496.7, color=RED, ls=':', lw=1); q.set_ylim(1470, 1505); q.set_xticks([0, 1, 2]); q.set_xticklabels([r'$1/\sqrt{\rho\kappa_T}$', r'$1/\sqrt{\rho\kappa_S}$', 'measured'], fontsize=11)
+    for x, v in ((0, 1488.8), (1, 1496.8)): q.text(x, v - 3, f'{v:.0f}', ha='center', color='w', fontsize=12)
+    q.set_ylabel('m/s'); q.set_title('Sound in water, 25 °C')
+    plt.tight_layout()
+    save('H4052-1-liquid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
