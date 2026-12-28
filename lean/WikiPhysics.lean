@@ -1841,3 +1841,4 @@ import WikiPhysics.MedicalImplant
 import WikiPhysics.DirichletSeriesMain
 import WikiPhysics.PeriodicBoundary
 import WikiPhysics.FirstLawMain
+import WikiPhysics.YoungsModulusMain
