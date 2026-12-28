@@ -1637,3 +1637,4 @@ import WikiPhysics.XRayScattering
 import WikiPhysics.MultipoleExpansion
 import WikiPhysics.FockState
 import WikiPhysics.TitaniumDioxide
+import WikiPhysics.LorentzForce
