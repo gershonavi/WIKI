@@ -7179,3 +7179,7 @@ Status: proposed, not yet edited.
 ## 1713. Juan Martín Maldacena
 - The "Awards" list in the body has no dated entries, while the references give years for several prizes (MacArthur 1999, Bouchet 2004, Heineman 2007, Lorentz Medal 2018, Einstein Medal 2018). (Check the current version before editing.)
 - Status: proposed, not yet edited.
+
+## 1714. Art glass
+- No errors found.
+- Status: proposed, not yet edited.

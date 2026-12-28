@@ -70368,6 +70368,24 @@ def _l4477():
     c.set_xlabel('distance between the quarks'); c.set_ylabel('depth in the extra dimension'); c.set_title('A string hanging between two quarks')
     save('L4477-1-juan-maldacena')
 
+@fig('L4478-1-art-glass')
+def _l4478():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 7), gridspec_kw={'height_ratios': [1.5, 1], 'hspace': 0.35})
+    a = ax[0]
+    d = [('Victorian factory art glass', 1850, 1900, BLUE), ('Deeply cut "Brilliant Period"', 1876, 1915, GREEN), ('Art Nouveau: Gallé, Tiffany, Lalique', 1890, 1914, RED), ('Art Deco and named designers', 1920, 1940, 'goldenrod'), ('Scandinavian and Dutch design factories', 1920, 1980, 'gray'), ('Studio glass: one artist, one furnace', 1962, 2025, 'purple')]
+    for i, (t, x0, x1, col) in enumerate(d):
+        a.barh(-i, x1 - x0, left=x0, color=col, alpha=0.75, height=0.62)
+        a.text(x0 - 1.5, -i, t, ha='right', va='center', fontsize=11)
+    a.axvline(1940, color='k', ls=':', lw=1); a.text(1941, 0.55, 'until about 1940: decoration mostly by hand', fontsize=9.5)
+    a.set_xlim(1795, 2030); a.set_ylim(-5.6, 0.95); a.set_yticks([]); a.set_xticks(range(1850, 2030, 25)); a.set_title('Phases of art glass (approximate dates)')
+    b = ax[1]; b.axis('off')
+    c = [('molten glass', 'blowing, moulds,\noverlay of colours', '#d62728'), ('kiln', 'fusing, casting,\nslow cooling', '#ff7f0e'), ('cold glass', 'cutting, engraving,\ncameo, acid, sandblasting', '#1f77b4'), ('assembly and colour', 'enamel, gilding,\ncopper foil', '#2ca02c')]
+    for i, (h, t, col) in enumerate(c):
+        b.add_patch(plt.Rectangle((i * 1.05, 0), 0.95, 1, color=col, alpha=0.18)); b.text(i * 1.05 + 0.475, 0.74, h, ha='center', fontsize=13, color=col, weight='bold'); b.text(i * 1.05 + 0.475, 0.33, t, ha='center', va='center', fontsize=11)
+        if i < 3: b.annotate('', (i * 1.05 + 1.05, 0.5), xytext=(i * 1.05 + 0.95, 0.5), arrowprops=dict(arrowstyle='->', color='k'))
+    b.set_xlim(-0.05, 4.15); b.set_ylim(0, 1.05)
+    save('L4478-1-art-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
