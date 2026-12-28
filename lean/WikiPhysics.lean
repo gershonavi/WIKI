@@ -1857,3 +1857,4 @@ import WikiPhysics.HamiltonianBasics
 import WikiPhysics.Bevatron
 import WikiPhysics.DirichletCharacterMain
 import WikiPhysics.EulerProductBasics
+import WikiPhysics.PowerDensity
