@@ -1799,3 +1799,4 @@ import WikiPhysics.LoschmidtNumber
 import WikiPhysics.FineStructureConstant
 import WikiPhysics.ThermalWavelength
 import WikiPhysics.AlgebraicNumberMain
+import WikiPhysics.DifferentialOperator
