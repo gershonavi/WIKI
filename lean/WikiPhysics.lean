@@ -1900,3 +1900,4 @@ import WikiPhysics.MagnesiumFluoride
 import WikiPhysics.DonorImpurity
 import WikiPhysics.BirchSwinnertonDyerMain
 import WikiPhysics.WaveVectorBasics
+import WikiPhysics.PhosphorMaterial
