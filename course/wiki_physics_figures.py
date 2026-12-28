@@ -69290,6 +69290,23 @@ def _l3489():
     plt.tight_layout()
     save('L3489-1-transaction')
 
+@fig('L2352-1-laser-pumping')
+def _l2352():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = np.linspace(0, 1, 400); th = 0.042; s = 808 / 1064 * 5 / 7
+    ax[0].plot(P, np.maximum(0, s * (P - th)), color=BLUE, lw=2.5, label='laser output'); ax[0].plot(P, P * 808 / 1064, color='gray', ls='--', label='one laser photon per pump photon'); ax[0].axvline(th, color=RED, ls=':'); ax[0].text(0.055, 0.6, 'threshold\n42 mW', color=RED, fontsize=11); ax[0].plot([1], [s * (1 - th)], 'o', color=BLUE, ms=8)
+    ax[0].set_xlabel('absorbed pump power (W)'); ax[0].set_ylabel('power (W)'); ax[0].set_title('Nd:YAG example'); ax[0].legend(fontsize=10, loc='upper center', bbox_to_anchor=(0.55, 1.0))
+    l = np.linspace(300, 1100, 1600); x = 14387.8 / (l / 1000 * 6000); bb = (l / 1000) ** -5 / (np.exp(x) - 1); bb /= bb.max()
+    ab = sum(h * np.exp(-((l - c) / w) ** 2) for c, w, h in ((530, 9, .55), (590, 9, .7), (750, 9, .85), (808, 6, 1.0), (870, 7, .45)))
+    ax[1].fill_between(l, bb, color='orange', alpha=0.35, label='hot lamp'); ax[1].plot(l, ab, color=BLUE, lw=1.8, label='neodymium absorption (sketch)'); ax[1].plot([808, 808], [0, 1.15], color=RED, lw=3, label='pump diode, 808 nm')
+    ax[1].set_ylim(0, 1.45); ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('scaled'); ax[1].set_title('Most lamp light misses the lines'); ax[1].legend(fontsize=10, loc='upper left')
+    a, b = 2.0, 1.6; f = np.sqrt(a * a - b * b); t = np.linspace(0, 2 * np.pi, 300); ax[2].plot(a * np.cos(t), b * np.sin(t), color='gray', lw=4)
+    for q in np.radians([25, 60, 95, 130, 160, 205, 240, 280, 320, 345]):
+        ax[2].plot([-f, a * np.cos(q), f], [0, b * np.sin(q), 0], color='orange', lw=1.3)
+    ax[2].plot([-f], [0], 'o', color='gold', ms=18, mec='k'); ax[2].plot([f], [0], 'o', color=RED, ms=18, mec='k'); ax[2].text(-f, -0.42, 'lamp', ha='center', fontsize=11); ax[2].text(f, -0.42, 'laser rod', ha='center', fontsize=11); ax[2].set_aspect('equal'); ax[2].axis('off'); ax[2].set_title('Elliptical pump cavity (cross-section)')
+    plt.tight_layout()
+    save('L2352-1-laser-pumping')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
