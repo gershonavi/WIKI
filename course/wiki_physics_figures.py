@@ -66700,6 +66700,37 @@ def _l3463():
     plt.tight_layout()
     save('L3463-1-london')
 
+@fig('H3029-1-gluon')
+def _h3029():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; s = np.sqrt(3) / 2
+    q = {'r': np.array([.5, s / 3]), 'g': np.array([-.5, s / 3]), 'b': np.array([0, -2 * s / 3])}; col = {'r': RED, 'g': GREEN, 'b': BLUE}
+    for i in 'rgb':
+        a.plot(*q[i], 'o', color=col[i], ms=9, alpha=.35)
+        for j in 'rgb':
+            if i != j:
+                w = q[i] - q[j]; a.plot(*w, 'o', color=INK, ms=11); a.plot([0, w[0]], [0, w[1]], color=GREY, lw=.9)
+                a.text(w[0] * 1.24, w[1] * 1.2, f'$\\mathrm{{{i}\\bar{{{j}}}}}$', fontsize=15, ha='center', va='center')
+    a.plot(0, 0, 'o', color=INK, ms=11); a.plot(0, 0, 'o', ms=19, mfc='none', mec=INK, mew=1.6); a.text(.1, -.2, 'two gluons', fontsize=10)
+    a.axhline(0, color=GREY, lw=.5); a.axvline(0, color=GREY, lw=.5); a.set_xlim(-1.45, 1.45); a.set_ylim(-1.25, 1.25); a.set_aspect('equal')
+    a.set_xlabel('colour charge T$_3$'); a.set_ylabel('colour charge T$_8$'); a.set_title('The eight gluons (faint: the three quark colours)')
+    b = ax[1]; th = [0, 154.8, 360 - 131.8]; E = [.9, .7, .4]; nm = ['quark jet, 13.5 GeV', 'antiquark jet, 10.5 GeV', 'gluon jet, 6 GeV']; cs = [BLUE, BLUE, RED]; rng = np.random.default_rng(5)
+    for t, x, n_, c_ in zip(th, E, nm, cs):
+        t = np.radians(t); u = np.array([np.cos(t), np.sin(t)])
+        for _ in range(9):
+            d_ = t + rng.normal(0, .13); L = x * rng.uniform(.45, 1.05); b.plot([0, L * np.cos(d_)], [0, L * np.sin(d_)], color=c_, lw=1, alpha=.45)
+        b.annotate('', x * u, (0, 0), arrowprops=dict(arrowstyle='-|>', color=c_, lw=2.8, mutation_scale=17))
+    b.text(.3, .16, nm[0], fontsize=10, color=BLUE); b.text(-1.0, .48, nm[1], fontsize=10, color=BLUE); b.text(-.2, -.4, nm[2], fontsize=10, color=RED)
+    b.text(-.02, .1, '155°', fontsize=9.5); b.text(-.34, -.06, '73°', fontsize=9.5); b.text(.06, -.13, '132°', fontsize=9.5)
+    b.set_xlim(-1.05, 1.1); b.set_ylim(-.75, .75); b.set_aspect('equal'); b.axis('off'); b.set_title('Three jets at 30 GeV: a radiated gluon')
+    d = ax[2]; Q = np.logspace(.7, 3, 200); al = .118
+    for lab, b0, c_ in [('with gluon self-coupling (QCD, 5 flavours)', 11 - 10 / 3, BLUE), ('quarks alone (no self-coupling)', -10 / 3, RED)]:
+        d.semilogx(Q, al / (1 + b0 / (2 * np.pi) * al * np.log(Q / 91.19)), color=c_, lw=2.6, label=lab)
+    d.plot(91.19, al, 'ko', ms=8); d.text(30, .108, 'Z mass: 0.118', fontsize=10); d.set_xlim(5, 1000); d.set_ylim(.07, .24)
+    d.set_xlabel('energy scale Q (GeV)'); d.set_ylabel('strong coupling (one loop)'); d.set_title('Gluons make the force weaken with energy'); d.legend(fontsize=9.5, loc='upper right')
+    plt.tight_layout()
+    save('H3029-1-gluon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

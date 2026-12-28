@@ -6436,3 +6436,7 @@ Status: proposed, not yet edited.
 ## 1531. London equations
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1532. Gluon
+- No errors found.
+- Status: proposed, not yet edited.
