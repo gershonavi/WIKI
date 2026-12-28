@@ -69201,6 +69201,30 @@ def _l2351():
     plt.tight_layout()
     save('L2351-1-treatise')
 
+@fig('L2349-1-orthogonal-group')
+def _l2349():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]; F = np.array([[0.0, 0], [0, 1], [0.6, 1], [0.6, 0.8], [0.2, 0.8], [0.2, 0.6], [0.5, 0.6], [0.5, 0.4], [0.2, 0.4], [0.2, 0]]) * 0.8 + np.array([1.9, -0.45])
+    ref = lambda P, t: P @ np.array([[np.cos(2 * t), np.sin(2 * t)], [np.sin(2 * t), -np.cos(2 * t)]])
+    t1, t2 = np.radians(15), np.radians(50)
+    for t, n in ((t1, 'mirror 1'), (t2, 'mirror 2')):
+        a.plot([-0.8 * np.cos(t), 3.3 * np.cos(t)], [-0.8 * np.sin(t), 3.3 * np.sin(t)], 'k--', lw=1.5); a.text(3.0 * np.cos(t) - 0.1, 3.0 * np.sin(t) + 0.15, n, fontsize=10, rotation=np.degrees(t), ha='center')
+    for P, c, n in ((F, BLUE, 'start'), (ref(F, t1), 'lightgray', 'after mirror 1'), (ref(ref(F, t1), t2), RED, 'after mirror 2')): a.fill(P[:, 0], P[:, 1], color=c, label=n)
+    a.set_aspect('equal'); a.set_xlim(-1.2, 3.6); a.set_ylim(-1.3, 3.2); a.legend(fontsize=10, loc='upper left'); a.set_title('Two mirrors 35 deg apart: turn by 70 deg'); a.set_xticks([]); a.set_yticks([])
+    b = ax[1]; f = (F - np.array([1.9, -0.45])) * 0.75
+    for i in range(8):
+        cx, cy = (i % 4) * 1.5, -(i // 4) * 1.7; sq = np.array([[-.55, -.55], [.55, -.55], [.55, .55], [-.55, .55], [-.55, -.55]]); b.plot(cx + sq[:, 0], cy + sq[:, 1], color='gray')
+        P = f - np.array([0.2, 0.3])
+        P = ref(P, 0.0) if i >= 4 else P
+        r = np.pi / 2 * (i % 4); P = P @ np.array([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]]); b.fill(cx + P[:, 0], cy + P[:, 1], color=BLUE if i < 4 else RED)
+    b.text(2.25, 0.75, 'rotations, det = +1', color=BLUE, ha='center', fontsize=11); b.text(2.25, -2.6, 'reflections, det = -1', color=RED, ha='center', fontsize=11); b.set_aspect('equal'); b.axis('off'); b.set_title('Symmetries of the square'); b.set_ylim(-3, 1.2)
+    c = ax[2]; u = np.linspace(-1.6, 1.6, 200); th = np.linspace(0, 2 * np.pi, 200)
+    c.plot(np.cos(th), np.sin(th), color='gray', ls='--', label='O(2): circle')
+    c.plot(np.cosh(u), np.sinh(u), color=BLUE, lw=2.5, label='O(1,1): hyperbola'); c.plot(-np.cosh(u), np.sinh(u), color=BLUE, lw=2.5); c.plot(np.sinh(u), np.cosh(u), color=RED, lw=2.5); c.plot(np.sinh(u), -np.cosh(u), color=RED, lw=2.5)
+    c.plot([-2.6, 2.6], [-2.6, 2.6], color='lightgray'); c.plot([-2.6, 2.6], [2.6, -2.6], color='lightgray'); c.set_aspect('equal'); c.set_xlim(-2.7, 2.7); c.set_ylim(-2.7, 2.7); c.legend(fontsize=9, loc='lower center'); c.set_title('Changing a sign opens the circle'); c.set_xticks([]); c.set_yticks([])
+    plt.tight_layout()
+    save('L2349-1-orthogonal-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
