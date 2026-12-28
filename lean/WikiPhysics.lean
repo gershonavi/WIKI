@@ -1657,3 +1657,4 @@ import WikiPhysics.Radionuclide
 import WikiPhysics.CanonicalCommutation
 import WikiPhysics.SquareMetreBasics
 import WikiPhysics.AeronauticsBasics
+import WikiPhysics.GalileiGroup
