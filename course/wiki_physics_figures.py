@@ -67454,6 +67454,25 @@ def _l2335():
     plt.tight_layout()
     save('L2335-1-rotating-wave')
 
+@fig('L3472-1-pseudoscalar')
+def _l3472():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    pr = lambda v: (v[0] - 0.35 * v[1], 0.8 * v[2] - 0.25 * v[1] - 0.12 * v[0])
+    for s, dx in ((1, 0.8), (-1, -0.8)):
+        for v, col, n in (((1.6, 0, 0), RED, 'a'), ((0.8, 1.8, 0), GREEN, 'b'), ((0, 0.6, 2), BLUE, 'c')):
+            x, y = pr(v); x *= s; a.annotate('', xy=(dx + x, y), xytext=(dx, 0), arrowprops=dict(arrowstyle='->', color=col, lw=2.8)); a.text(dx + 1.13 * x + 0.02, 1.13 * y - (0.05 if n != 'c' else 0), n + ("'" if s < 0 else ''), color=col, fontsize=12)
+    a.axvline(0, color='k', ls='--', lw=1.5); a.text(0, 1.95, 'mirror', ha='center'); a.text(1.6, -0.95, 'volume +6', ha='center', fontsize=11); a.text(-1.6, -0.95, 'volume -6', ha='center', fontsize=11); a.set_xlim(-3, 3); a.set_ylim(-1.2, 2.2); a.axis('off'); a.set_title('Same shape, opposite sign')
+    b = ax[1]
+    t = np.linspace(0, 6 * np.pi, 400)
+    for y0, sg, col, n in ((1.1, 1, BLUE, 'spin along momentum: positive'), (-1.1, -1, RED, 'mirror image: negative')):
+        b.plot(t / 6 + 0.12 * np.cos(t), y0 + sg * 0.4 * np.sin(t), color=col, lw=2.2); b.annotate('', xy=(4.1, y0), xytext=(3.35, y0), arrowprops=dict(arrowstyle='->', color='k', lw=2)); b.text(1.6, y0 + 0.62, n, ha='center', color=col, fontsize=10)
+    b.axhline(0, color='k', ls='--', lw=1.2); b.text(4.1, 0.08, 'mirror', ha='right', fontsize=9); b.set_xlim(-0.4, 4.3); b.set_ylim(-2, 2.1); b.axis('off'); b.set_title('Helicity is a pseudoscalar')
+    c = ax[2]
+    th = np.linspace(0, 180, 200); c.plot(th, 1 + np.cos(np.radians(th)), color=BLUE, lw=2.5, label='V-A theory: parity broken fully'); c.axhline(1, color='0.5', ls='--', lw=2, label='mirror-symmetric laws'); c.set_xticks([0, 45, 90, 135, 180]); c.set_ylim(0, 2.6); c.set_xlabel('angle between muon spin and positron (deg)'); c.set_ylabel('rate at the highest energy'); c.legend(fontsize=9); c.set_title('Decay of a polarised muon')
+    plt.tight_layout()
+    save('L3472-1-pseudoscalar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

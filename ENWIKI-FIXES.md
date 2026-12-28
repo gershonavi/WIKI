@@ -6577,3 +6577,7 @@ Status: proposed, not yet edited.
 ## 1566. Rotating-wave approximation
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1567. Pseudoscalar
+- No errors found.
+- Status: proposed, not yet edited.
