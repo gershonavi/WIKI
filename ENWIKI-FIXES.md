@@ -7969,3 +7969,7 @@ Status: proposed, not yet edited.
 ## 1906. Stefan–Boltzmann law
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1907. Galois extension
+- No errors found.
+- Status: proposed, not yet edited.

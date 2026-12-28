@@ -74131,6 +74131,28 @@ def _h5032():
     plt.tight_layout()
     save('H5032-1-stefan-boltzmann')
 
+@fig('H4033-1-galois-extension')
+def _h4033():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 200); c = 2 ** (1 / 3)
+    a.plot(c * np.cos(t), c * np.sin(t), color=GREY, lw=1); a.axhline(0, color=RED, lw=2, alpha=.5); a.axvline(0, color=INK, lw=.6)
+    for k in range(3): z = c * np.exp(2j * np.pi * k / 3); a.plot(z.real, z.imag, 'o', ms=12, color=RED if k == 0 else BLUE)
+    a.text(1.35, .16, r'$\sqrt[3]{2}$', color=RED, fontsize=15); a.text(-1.25, 1.2, r'$\sqrt[3]{2}\,\omega$', color=BLUE, fontsize=15); a.text(-1.35, -1.45, r'$\sqrt[3]{2}\,\omega^2$', color=BLUE, fontsize=15); a.text(-1.9, -.26, 'the field is inside the real line', color=RED, fontsize=10); a.set_xlim(-2, 2); a.set_ylim(-1.8, 1.8); a.set_aspect('equal'); a.axis('off'); a.set_title(r'Roots of $x^3-2$')
+    b = ax[1]; p = [np.sqrt(2 + 2 ** .5), np.sqrt(2 - 2 ** .5)]; N = [(p[0], 1), (p[1], 1), (-p[0], 1), (-p[1], 1)]
+    b.axhline(1, color=GREY, lw=1); b.axhline(-1, color=GREY, lw=1)
+    for x, y in N: b.plot(x, y, 'o', color=GREEN, ms=11)
+    for (x0, x1, rad) in ((N[0][0], N[1][0], .7), (N[1][0], N[2][0], .45), (N[2][0], N[3][0], .7), (N[3][0], N[0][0], -.45)): b.add_patch(FancyArrowPatch((x0, 1.05 if rad > 0 else .95), (x1, 1.05 if rad > 0 else .95), connectionstyle=f'arc3,rad={rad if rad > 0 else rad * -1}', arrowstyle='-|>', mutation_scale=15, color=GREEN, lw=1.5))
+    b.text(0, 2.05, r'$\sqrt{2+\sqrt{2}}$: four conjugates, all in the field', ha='center', fontsize=12, color=GREEN)
+    g, h_ = np.sqrt(1 + 2 ** .5), np.sqrt(2 ** .5 - 1)
+    b.plot([-g, g], [-1, -1], 'o', color=RED, ms=11); b.plot([0, 0], [-1 - h_, -1 + h_], 'o', color=BLUE, ms=11, mfc='w', mew=2); b.text(.15, -1 + h_ - .03, 'imaginary: missing', color=BLUE, fontsize=11); b.text(0, -2.15, r'$\sqrt{1+\sqrt{2}}$: only two of four in the field', ha='center', fontsize=12, color=RED)
+    b.set_xlim(-2.4, 2.4); b.set_ylim(-2.4, 2.4); b.axis('off'); b.set_title('Two fields of degree 4')
+    r = ax[2]; P = [q for q in range(5, 10000) if all(q % d for d in range(2, int(q ** .5) + 1))]; n = [0, 0, 0]
+    for q in P: k = 1 if q % 3 == 2 else (3 if pow(2, (q - 1) // 3, q) == 1 else 0); n[{3: 0, 1: 1, 0: 2}[k]] += 1
+    s = np.array(n) / len(P) * 100; r.bar(range(3), s, color=[BLUE, RED, GREEN], width=.6)
+    for i, x in enumerate(s): r.text(i, x + 1, f'{x:.1f}%', ha='center', fontsize=12)
+    r.set_xticks(range(3)); r.set_xticklabels(['1+1+1\nGalois closure:\n1+1+1+1+1+1', '1+2\n\n2+2+2', '3\n\n3+3']); r.set_ylim(0, 60); r.set_ylabel('primes'); r.set_title(r'Factor degrees of $p$ for $x^3-2$')
+    plt.tight_layout()
+    save('H4033-1-galois-extension')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
