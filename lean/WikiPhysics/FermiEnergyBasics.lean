@@ -8,6 +8,8 @@ import WikiPhysics.Basic
   `copper_outside_error_bar`: the free-electron value with T_F = 81600 K is not (the electrons there have a larger effective mass).
 * `ten_electrons`, `counting`, `mean_energy`: the derivation steps. `copper`, `nucleus`: E_F³ = (ħ²/2m)³(3π²n)² between bounds.
 * `heat_room`, `pressure`: worked numbers.
+* `two_dim`, `one_dim`: the counting in lower dimensions. `free_path`: mean free path of copper from ρ = 1.68e-8 Ω m (given).
+* `bulk_modulus`: (5/3)(2/5) = 2/3. `mass_ratios`: measured/free heat-capacity coefficients (handbook values, no bars quoted there).
 -/
 
 namespace WikiPhysics.FermiEnergyBasics
@@ -59,6 +61,25 @@ theorem heat_room : (0.15 : ℝ) < gammaFree 81600 * 300 / 1000 ∧ gammaFree 81
 
 theorem pressure : (38e9 : ℝ) < 2 / 5 * 8.47e28 * (7.03 * e) ∧ 2 / 5 * 8.47e28 * (7.03 * e) < (38.3e9 : ℝ) := by
   unfold e; constructor <;> norm_num
+
+theorem two_dim (N L k : ℝ) (hL : L ≠ 0) (h : N = 2 * (1 / 4) * (Real.pi * k ^ 2) * (L ^ 2 / Real.pi ^ 2)) :
+    k ^ 2 = 2 * Real.pi * (N / L ^ 2) := by
+  have hp := Real.pi_ne_zero
+  rw [h]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem one_dim (N L k : ℝ) (hL : L ≠ 0) (h : N = 2 * (k * L / Real.pi)) : k = Real.pi * (N / L) / 2 := by
+  have hp := Real.pi_ne_zero
+  rw [h]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem bulk_modulus (n E : ℝ) : 5 / 3 * (2 / 5 * n * E) = 2 / 3 * n * E := by ring
+
+theorem free_path : |(9.10938e-31 / (8.47e28 * 1.602177e-19 ^ 2 * 1.68e-8) * 1.57e6 : ℝ) - 39.2e-9| < 0.1e-9 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem mass_ratios : |(0.695 / 0.505 : ℝ) - 1.38| < 0.01 ∧ |(1.38 / 1.094 : ℝ) - 1.26| < 0.01 ∧ |(1.35 / 0.912 : ℝ) - 1.48| < 0.01 := by
+  refine ⟨?_, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
 
 end
 
