@@ -1688,3 +1688,4 @@ import WikiPhysics.PerturbationTheoryBasics
 import WikiPhysics.PhotonSphere
 import WikiPhysics.ClathrateHydrate
 import WikiPhysics.IdealGasFull
+import WikiPhysics.TangentLine
