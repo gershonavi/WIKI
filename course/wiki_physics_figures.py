@@ -74325,6 +74325,25 @@ def _l6117():
     plt.tight_layout()
     save('L6117-1-conformal-bootstrap')
 
+@fig('L6119-1-s-process')
+def _l6119():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.25, 0.9, 1]}); a = ax[0]
+    st = {50: [116, 117, 118, 119, 120, 122, 124], 51: [121, 123], 52: [122, 123, 124, 125, 126, 128, 130], 53: [127]}; nm = {50: 'Sn', 51: 'Sb', 52: 'Te', 53: 'I'}
+    so = {(52, 122), (52, 123), (52, 124)}
+    for Z, L in st.items():
+        for A in L: s = (Z, A) in so; a.add_patch(plt.Rectangle((A - Z - 0.44, Z - 0.44), 0.88, 0.88, fc='#f4b6b6' if s else '#cfe0fb', ec='k', lw=1)); a.text(A - Z, Z, '%s\n%d' % (nm[Z], A), ha='center', va='center', fontsize=9)
+    path = [(50, 118), (50, 119), (50, 120), (50, 121), (51, 121), (51, 122), (52, 122), (52, 123), (52, 124), (52, 125), (52, 126), (52, 127), (53, 127)]
+    for (z1, a1), (z2, a2) in zip(path, path[1:]): a.annotate('', xy=(a2 - z2, z2), xytext=(a1 - z1, z1), arrowprops=dict(arrowstyle='->', color=BLUE if z1 == z2 else GREEN, lw=2.2, alpha=0.75))
+    a.plot([], [], color=BLUE, label='neutron capture'); a.plot([], [], color=GREEN, label='beta decay'); a.plot([], [], 's', color='#f4b6b6', ms=10, label='made only by the s-process'); a.legend(fontsize=10, loc='upper left'); a.set_xlim(65, 79.6); a.set_ylim(49.2, 55.2); a.set_yticks([50, 51, 52, 53]); a.set_xlabel('neutrons'); a.set_ylabel('protons'); a.set_title('A piece of the path')
+    a = ax[1]; x = np.arange(3); s = np.array([295, 832, 155]); n = np.array([0.124, 0.0428, 0.229]); w = 0.26
+    a.bar(x - w, s / s.max(), w, color=BLUE, label='cross section'); a.bar(x, n / n.max(), w, color='#e08a00', label='abundance'); a.bar(x + w, s * n / (s * n).max(), w, color=RED, label='product')
+    for i in range(3): a.text(x[i] + w, s[i] * n[i] / (s * n).max() + 0.02, '%.1f' % (s[i] * n[i]), ha='center', fontsize=11, color=RED)
+    a.set_xticks(x); a.set_xticklabels(['Te-122', 'Te-123', 'Te-124']); a.set_ylim(0, 1.45); a.set_ylabel('relative value'); a.set_title('Three tellurium isotopes'); a.legend(fontsize=10, loc='upper center', ncol=3, columnspacing=0.8, handlelength=1.2)
+    a = ax[2]; t = np.logspace(3, 7.5, 300); a.semilogx(t, 100 * 2**(-t / 2.111e5), color=BLUE, lw=2.6); a.axvspan(1e5, 1e6, color=GREEN, alpha=0.18); a.text(1.12e5, 88, 'mixing in\nred giants', fontsize=11, color=GREEN); a.plot(2.111e5, 50, 'o', color=RED, ms=9); a.text(2.6e5, 51, 'half-life: 211,000 years', color=RED, fontsize=11)
+    a.set_xlabel('years since it was made'); a.set_ylabel('technetium-99 left (%)'); a.set_title('Seen in stars, so made recently'); a.set_ylim(0, 105)
+    plt.tight_layout()
+    save('L6119-1-s-process')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -8006,3 +8006,8 @@ Status: proposed, not yet edited.
 ## 1915. Conformal bootstrap
 - The text dates the solution of two-dimensional theories by Belavin, Polyakov and Zamolodchikov to 1983, while the paper cited for it appeared in 1984.
 - Status: proposed, not yet edited.
+
+## 1916. S-process
+- The text calls the "total neutron flux" a number of neutrons per unit area; that quantity is the time-integrated flux (fluence, neutron exposure), not the flux.
+- The reference to Merrill 1952 gives page 484, while its bibcode and DOI point to page 479.
+- Status: proposed, not yet edited.
