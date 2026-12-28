@@ -6980,3 +6980,7 @@ Status: proposed, not yet edited.
 ## 1665. Abstract algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1666. Fermi energy
+- No errors found.
+- Status: proposed, not yet edited.

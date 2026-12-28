@@ -69447,6 +69447,26 @@ def _h2059():
     plt.tight_layout()
     save('H2059-1-abstract-algebra')
 
+@fig('H3057-1-fermi-energy')
+def _h3057():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    for E, st, oc in [(2, 1, 2), (5, 2, 4), (8, 1, 2), (10, 2, 2), (13, 2, 0)]:
+        for i in range(st):
+            x0 = (i - (st - 1) / 2) * 1.5; a.plot([x0 - .55, x0 + .55], [E, E], color=INK, lw=2)
+            for j in range(2):
+                if 2 * i + j < oc: a.annotate('', (x0 - .2 + .4 * j, E + (.75 if j == 0 else -.75)), (x0 - .2 + .4 * j, E - (.75 if j == 0 else -.75)), arrowprops=dict(arrowstyle='-|>', color=[BLUE, ORANGE][j], lw=2.4))
+        a.text(1.75, E, {2: '(1,1)', 5: '(1,2) (2,1)', 8: '(2,2)', 10: '(1,3) (3,1)', 13: '(2,3) (3,2)'}[E], va='center', fontsize=10.5)
+    a.axhline(10, color=RED, ls='--', lw=1.4, xmax=.62); a.text(-2.6, 10.35, 'Fermi energy', color=RED, fontsize=11); a.set_xlim(-2.7, 3.4); a.set_ylim(0, 14.5); a.set_xticks([]); a.set_ylabel('energy (units of h$^2$/8mL$^2$)'); a.set_title('Ten electrons in a square box')
+    b = ax[1]; E = np.linspace(0, 10, 2000); EF = 7.04; g = 1.5 * np.sqrt(E) / EF ** 1.5; b.plot(E, g, color=GREY, lw=1.5, ls='--', label='available states'); b.fill_between(E, 0, g * (E < EF), color=BLUE, alpha=.3, label='occupied at 0 K'); f = 1 / (np.exp((E - EF) / .02585) + 1); b.plot(E, g * f, color=BLUE, lw=2, label='occupied at 300 K'); f = 1 / (np.exp((E - EF) / .43) + 1); b.plot(E, g * f, color=RED, lw=2, label='5,000 K'); b.axvline(.6 * EF, color=GREEN, ls=':'); b.text(.6 * EF - .1, .02, 'mean 4.2 eV', color=GREEN, fontsize=10.5, rotation=90, ha='right', va='bottom'); b.set_ylim(0, .36); b.set_xlim(0, 10); b.set_xlabel('energy (eV)'); b.set_ylabel('electrons per eV (per electron)'); b.legend(fontsize=9.5, loc='upper left'); b.set_title('Copper: only the edge responds to heat')
+    d = ax[2]; hb, me, e_ = 1.054571817e-34, 9.109e-31, 1.602e-19; n = np.logspace(27, 45, 200)
+    for m, col, s in [(1, BLUE, 'electrons'), (1838.7, GREEN, 'neutrons'), (5497, ORANGE, 'helium-3 atoms')]:
+        p = hb * (3 * np.pi ** 2 * n) ** (1 / 3) * 299792458 / e_; M = m * .511e6; d.loglog(n, p * p / (np.sqrt(p * p + M * M) + M), color=col, lw=2.2, label=s)
+    for x, m, s, ha, fx, fy in [(8.49e28, 1, 'copper, 7 eV', 'left', 2.5, .35), (3e35, 1, 'white dwarf,\n0.14 MeV', 'right', .4, 1.5), (8e43, 1838.7, 'nucleus, 37 MeV', 'right', .5, 2.5), (1.63e28, 5497, 'liquid helium-3,\n5 K', 'left', 3, .12)]:
+        p = hb * (3 * np.pi ** 2 * x) ** (1 / 3) * 299792458 / e_; M = m * .511e6; y = p * p / (np.sqrt(p * p + M * M) + M); d.plot(x, y, 'o', color=RED, ms=9); d.text(x * fx, y * fy, s, ha=ha, fontsize=10.5)
+    d.set_xlabel('density (particles/m$^3$)'); d.set_ylabel('Fermi energy (eV)'); d.legend(fontsize=10, loc='lower right'); d.set_ylim(1e-5, 1e10); d.set_title('One formula, from a cold liquid to a nucleus')
+    plt.tight_layout()
+    save('H3057-1-fermi-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
