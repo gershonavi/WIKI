@@ -1729,3 +1729,4 @@ import WikiPhysics.SelectionRules
 import WikiPhysics.LaurentSeries
 import WikiPhysics.PlanckConstantBasics
 import WikiPhysics.VietaFormulas
+import WikiPhysics.SpacetimeAlgebra
