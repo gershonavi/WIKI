@@ -67166,6 +67166,24 @@ def _l4446():
     plt.tight_layout()
     save('L4446-1-sackur-tetrode')
 
+@fig('L3469-1-fano')
+def _l3469():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    e = np.linspace(-8, 8, 800)
+    for q, c in ((0, 'k'), (1, GREEN), (2, BLUE), (-2, RED)): a.plot(e, (e + q) ** 2 / (1 + e ** 2), color=c, lw=2.5, label=f'q = {q}')
+    a.plot([-2, 0.5], [0, 5], 'o', color='k', ms=6); a.set_ylim(-0.1, 5.6); a.set_xlabel('reduced energy'); a.set_ylabel('cross-section / background'); a.legend(fontsize=9); a.set_title('One formula, many shapes')
+    b = ax[1]
+    e = np.tan(np.linspace(-np.pi / 2 + 1e-3, np.pi / 2 - 1e-3, 600))
+    for q, c in ((2, BLUE), (0, 'k')): A = (e + q) / (e + 1j); b.plot(A.real, A.imag, color=c, lw=2.5, label=f'q = {q}')
+    b.plot(0, 0, 'o', color=RED, ms=9); b.text(-0.15, -0.35, 'zero', color=RED, ha='right'); b.plot(1, 0, 's', color=GREEN, ms=8); b.text(1.1, 0.12, 'far from resonance', color=GREEN, fontsize=9)
+    b.axhline(0, color='0.7', lw=0.8); b.axvline(0, color='0.7', lw=0.8); b.set_aspect('equal'); b.set_xlim(-1.4, 3.2); b.set_ylim(-2.6, 1.2); b.set_xlabel('real part of the amplitude'); b.set_ylabel('imaginary part'); b.legend(fontsize=9, loc='lower right'); b.set_title('The amplitude runs along a circle')
+    c = ax[2]
+    E = np.linspace(60.0, 60.35, 800); x = (E - 60.15) / 0.0185; c.plot(E, (x - 2.75) ** 2 / (1 + x ** 2), color=BLUE, lw=2.5); c.axhline(1, color='0.5', ls='--', lw=1); c.text(60.27, 1.15, 'direct ionisation', fontsize=9)
+    c.plot([60.2009, 60.1433], [0, 8.56], 'o', color=RED); c.text(60.206, 0.25, 'zero, 60.20 eV', fontsize=9, color=RED); c.text(60.152, 8.4, 'peak, 60.143 eV', fontsize=9, color=RED); c.ticklabel_format(useOffset=False); c.set_xlabel('photon energy (eV)'); c.set_ylabel('absorption / background'); c.set_title('Helium, both electrons excited')
+    plt.tight_layout()
+    save('L3469-1-fano')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
