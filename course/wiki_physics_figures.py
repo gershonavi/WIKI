@@ -68105,6 +68105,26 @@ def _h3039():
     plt.tight_layout()
     save('H3039-1-hii-region')
 
+@fig('L3476-1-metric')
+def _l3476():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for r in (4, 2.5, 1.6, 1.0, 0.55):
+        b = 1 / np.sqrt(r); h = 0.32
+        a.fill([r, r + (1 - b) * h, r + (-1 - b) * h], [0.2, 0.2 + h, 0.2 + h], color=BLUE, alpha=0.3); a.plot([r, r + (1 - b) * h], [0.2, 0.2 + h], color=RED, lw=2.5); a.plot([r, r + (-1 - b) * h], [0.2, 0.2 + h], color=GREEN, lw=2.5); a.plot(r, 0.2, 'ko', ms=5)
+    a.axvline(1, color='k', ls='--', lw=1.5); a.text(1.06, 0.72, 'horizon', fontsize=10); a.plot([], [], color=RED, lw=2.5, label='light sent outward'); a.plot([], [], color=GREEN, lw=2.5, label='light sent inward')
+    a.set_xlim(0, 4.6); a.set_ylim(0.1, 0.95); a.set_yticks([]); a.set_xlabel('r / r_s'); a.set_ylabel('time'); a.legend(fontsize=9, loc='upper right'); a.set_title('Light cones near a black hole')
+    b = ax[1]
+    x = np.linspace(1, 6, 300); b.plot(x, 0.8756 / x, color=BLUE, lw=2.5, label='time part only (gamma = 0)'); b.plot(x, 1.7512 / x, color=RED, lw=2.8, label='time + space (gamma = 1)'); b.fill_between(x, 0.8756 / x, 1.7512 / x, color=RED, alpha=0.12)
+    b.plot([1, 1], [0.8756, 1.7512], 'ko', ms=6); b.text(1.12, 1.74, '1.75', fontsize=11); b.text(1.0, 0.68, '0.88', fontsize=11); b.set_ylim(0, 2.3); b.set_xlabel('closest approach (solar radii)'); b.set_ylabel('deflection (arcsec)'); b.legend(fontsize=9); b.set_title('Bending of light by the Sun')
+    c = ax[2]
+    v = [16, 10, 6, 2]; n = ['4 x 4\nmatrix', 'symmetric', 'minus 4\ncoordinates', 'minus 4\nconstraints']
+    c.bar(range(4), v, color=['0.6', BLUE, GREEN, RED], alpha=0.85)
+    for i, k in enumerate(v): c.text(i, k + 0.3, str(k), ha='center', fontsize=13)
+    c.set_xticks(range(4)); c.set_xticklabels(n, fontsize=10); c.set_ylim(0, 18.5); c.set_ylabel('functions'); c.text(3, 3.4, 'two wave\npolarizations', ha='center', fontsize=10); c.set_title('How much of the metric is free')
+    plt.tight_layout()
+    save('L3476-1-metric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

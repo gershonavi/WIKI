@@ -6700,3 +6700,7 @@ Status: proposed, not yet edited.
 ## 1596. H II region
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1597. Metric tensor (general relativity)
+- No errors found.
+- Status: proposed, not yet edited.
