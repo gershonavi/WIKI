@@ -71156,6 +71156,38 @@ def _l8005():
     plt.tight_layout()
     save('L8005-1-paschen')
 
+@fig('H5001-1-algebraic-number-theory')
+def _h5001():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]
+    def isp(n): return n > 1 and all(n % q for q in range(2, int(n ** .5) + 1))
+    R = 11
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            n = x * x + y * y
+            if isp(n): a.scatter([x], [y], s=26, color=GREEN if n == 2 else BLUE, zorder=3)
+            elif x * y == 0 and isp(abs(x + y)) and abs(x + y) % 4 == 3: a.scatter([x], [y], s=34, marker='s', color=RED, zorder=3)
+            else: a.scatter([x], [y], s=2, color=GREY)
+    a.annotate('$8+3i$, norm 73', (8, 3), (3.4, 12.0), fontsize=11, color=BLUE, arrowprops=dict(arrowstyle='-', color=BLUE))
+    a.set_aspect('equal'); a.set_xlim(-R - .6, R + .6); a.set_ylim(-R - .6, R + 2.2); a.set_xlabel('real part'); a.set_ylabel('imaginary part'); a.set_title('Which primes split?  (algebraic)')
+    b = ax[1]; N = 1000; P = [p for p in range(3, N + 1) if isp(p)]; X = np.arange(3, N + 1)
+    c1 = np.cumsum([p in set(q for q in P if q % 4 == 1) for p in X]); c3 = np.cumsum([p in set(q for q in P if q % 4 == 3) for p in X])
+    b.step(X, c3, where='post', color=RED, lw=1.8, label='primes $\\equiv 3$ (mod 4)'); b.step(X, c1, where='post', color=BLUE, lw=1.8, label='primes $\\equiv 1$ (mod 4)')
+    from scipy.integrate import quad
+    li = np.array([quad(lambda t: 1 / np.log(t), 2, x)[0] / 2 for x in X[::20]])
+    b.plot(X[::20], X[::20] / 2 / np.log(X[::20]), color=INK, ls='--', lw=1.3, label='$X/(2\\ln X)$'); b.plot(X[::20], li, color=INK, ls=':', lw=1.6, label='$\\frac{1}{2}\\int dt/\\ln t$')
+    b.set_xlabel('$X$'); b.set_ylabel('number of primes up to $X$'); b.legend(frameon=False); b.set_title('How many?  (analytic)'); b.set_xlim(0, N); b.set_ylim(0, 95)
+    q = ax[2]; s5 = 5 ** .5
+    for off, col, cond, name, basis in ((0, BLUE, lambda x, y: True, 'principal class: $(1)$', ((1, 0), (0, s5))), (7.2, RED, lambda x, y: (x + y) % 2 == 0, 'other class: $(2,\\,1+\\sqrt{-5})$', ((2, 0), (1, s5)))):
+        for x in range(0, 7):
+            for y in range(0, 4):
+                if cond(x, y): q.scatter([x + off], [y * s5], s=30, color=col, zorder=3)
+                else: q.scatter([x + off], [y * s5], s=16, facecolors='none', edgecolors=GREY)
+        o = np.array([off + (2 if off else 2), 2 * s5 if off else s5]); o = np.array([off + 2, 0.]) if off else o; u, v = np.array(basis[0]), np.array(basis[1])
+        q.add_patch(Polygon([o, o + u, o + u + v, o + v], closed=True, fc=col, alpha=.18, ec=col, lw=1.6)); q.text(off + 3, 7.6, name, ha='center', fontsize=11, color=col)
+    q.set_aspect('equal'); q.set_xlim(-.6, 14); q.set_ylim(-.8, 8.6); q.axis('off'); q.set_title('Two ideal classes in $\\mathbb{Z}[\\sqrt{-5}]$')
+    plt.tight_layout()
+    save('H5001-1-algebraic-number-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7358,3 +7358,7 @@ Status: proposed, not yet edited.
 ## 1757. Friedrich Paschen
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1758. Algebraic number theory
+- No errors found.
+- Status: proposed, not yet edited.
