@@ -74437,6 +74437,45 @@ def _l6120():
     plt.tight_layout()
     save('L6120-1-magnesium-fluoride')
 
+@fig('H4039-1-bsd')
+def _h4039():
+    from scipy.special import gammaincc, gamma
+    from fractions import Fraction as Fr
+    def sieve(n): return [p for p in range(2, n + 1) if all(p % d for d in range(2, int(p ** .5) + 1))]
+    def ap(E, p):
+        a1, a2, a3, a4, a6 = E
+        if p == 2: return 2 - sum((y * y + a1 * x * y + a3 * y - (x ** 3 + a2 * x * x + a4 * x + a6)) % 2 == 0 for x in range(2) for y in range(2))
+        x = np.arange(p, dtype=np.int64); b2, b4, b6 = a1 * a1 + 4 * a2, 2 * a4 + a1 * a3, a3 * a3 + 4 * a6
+        f = ((((4 * x + b2) % p * x + 2 * b4) % p) * x + b6) % p; s = np.zeros(p, dtype=np.int64); s[x * x % p] = 1; s = 2 * s - 1; s[0] = 0
+        return -int(s[f].sum())
+    C = [((0, 0, 0, -1, 0), 32, 1, BLUE, 'rank 0'), ((0, 0, 1, -1, 0), 37, -1, ORANGE, 'rank 1'), ((0, 1, 1, -2, 0), 389, 1, RED, 'rank 2')]; pr = sieve(10000)
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    x = np.linspace(-1.2, 2.3, 3000); d = x ** 3 - x + .25; m = d >= 0; s = np.sqrt(np.where(m, d, 0))
+    for sg in (1, -1): a.plot(x, np.where(m, -.5 + sg * s, np.nan), color=GREY, lw=2)
+    P = Q = (Fr(0), Fr(0)); L = [P]
+    for n in range(2, 11):
+        (x1, y1), (x2, y2) = P, Q; l = (3 * x1 * x1 - 1) / (2 * y1 + 1) if n == 2 else (y2 - y1) / (x2 - x1); x3 = l * l - x1 - x2; Q = (x3, -(y1 + l * (x3 - x1)) - 1); L.append(Q)
+    for n, q in enumerate(L, 1):
+        X, Y = map(float, q)
+        if X < 2.3: a.plot(X, Y, 'o', color=RED, ms=6); a.text(X + .06, Y + .1, f'{n}P' if n > 1 else 'P', fontsize=11)
+    a.set_title('$y^2+y=x^3-x$: multiples of $P$'); a.set_xlabel('$x$'); a.set_ylabel('$y$')
+    b, r = ax[1], ax[2]; S = np.linspace(.4, 1.7, 131)
+    for E, N, w, c, lab in C:
+        A = {p: ap(E, p) for p in pr}; v = np.cumprod([(p + (1 if N % p else 0) - A[p]) / p for p in pr]); b.loglog(np.log(pr), v, color=c, lw=1.4, label=lab)
+        M = 160; an = [0, 1] + [0] * M
+        for n in range(2, M + 1):
+            p = next(q for q in pr if n % q == 0); k = n; e = 0
+            while k % p == 0: k //= p; e += 1
+            u = [1, A[p]]
+            for _ in range(e): u.append(A[p] * u[-1] - (p if N % p else 0) * u[-2])
+            an[n] = u[e] * an[k]
+        n = np.arange(1, M + 1); an = np.array(an[1:M + 1], float); q = 2 * np.pi * n / N ** .5
+        r.plot(S, [np.sum(an * (q ** -s * gammaincc(s, q) * gamma(s) + w * q ** (s - 2) * gammaincc(2 - s, q) * gamma(2 - s))) * (2 * np.pi / N ** .5) ** s / gamma(s) for s in S], color=c, lw=2.3, label=lab)
+    t = np.array([2.2, 9.2]); b.loglog(t, 7.6 * t, color=ORANGE, ls=':'); b.loglog(t, 7 * t ** 2, color=RED, ls=':'); b.set_xticks([1, 2, 4, 8]); b.set_xticklabels(['1', '2', '4', '8']); b.minorticks_off(); b.set_xlabel(r'$\ln X$'); b.set_ylabel(r'$\prod_{p\leq X}N_p/p$'); b.legend(frameon=False, loc='upper left'); b.set_title('Counting points modulo primes')
+    r.axhline(0, color=INK, lw=.8); r.axvline(1, color=GREY, ls='--', lw=1); r.set_ylim(-.35, .95); r.set_xlabel('$s$'); r.set_ylabel('$L(E,s)$'); r.legend(frameon=False, loc='lower right'); r.set_title('Order of vanishing at $s=1$')
+    plt.tight_layout()
+    save('H4039-1-bsd')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

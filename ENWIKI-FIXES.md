@@ -8032,3 +8032,7 @@ Status: proposed, not yet edited.
 ## 1921. Magnesium fluoride
 - The solubility (0.013 g per 100 mL) and the solubility product (5.16e-11) in the infobox do not fit together: the latter corresponds to about 0.0015 g per 100 mL, nine times less.
 - Status: proposed, not yet edited.
+
+## 1922. Birch and Swinnerton-Dyer conjecture
+- References: the citation for the OpenAI preprint on abelian varieties over number fields carries the title of the preprint on the strong form over Q (the same title as the reference before it), although the link goes to the abelian-varieties paper. The title should be corrected. Check against the live text before editing.
+- Status: proposed, not yet edited.
