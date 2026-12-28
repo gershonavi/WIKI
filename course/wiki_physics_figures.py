@@ -68017,6 +68017,27 @@ def _h1033():
     plt.tight_layout()
     save('H1033-1-conduction-band')
 
+@fig('L3475-1-contamination')
+def _l3475():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.logspace(0, 5, 500)
+    for n, A, T, c in (('I-131 (8.02 d)', 1760, 8.02, RED), ('Cs-137 (30.1 y)', 85, 10987, BLUE), ('Cs-134 (2.07 y)', 47, 754, GREEN), ('Sr-90 (28.8 y)', 10, 10519, '0.5')):
+        a.plot(t, A * 0.5 ** (t / T), color=c, lw=2.5, label=n)
+    a.plot([35], [85], 'ko', ms=7); a.annotate('equal after\n35 days', (35, 85), (90, 400), fontsize=10, arrowprops=dict(arrowstyle='->'))
+    a.set_xscale('log'); a.set_yscale('log'); a.set_ylim(0.1, 4000); a.set_xlabel('days after release'); a.set_ylabel('activity (PBq)'); a.legend(fontsize=9, loc='lower left'); a.set_title('Chernobyl releases (approximate)')
+    b = ax[1]
+    d = np.linspace(0, 40, 300)
+    b.plot(d, 0.5 ** (d / 80), color=GREEN, lw=2.2, ls='--', label='excretion only, 80 d'); b.plot(d, 0.5 ** (d / 8.02), color=RED, lw=2.2, ls='--', label='decay only, 8.02 d'); b.plot(d, 0.5 ** (d / 7.29), color='k', lw=2.8, label='both, 7.3 d')
+    b.fill_between(d, 0.5 ** (d / 7.29), color='0.85'); b.text(3, 0.12, 'area = number\nof decays', fontsize=10)
+    b.set_ylim(0, 1.3); b.set_xlim(0, 40); b.set_xlabel('days'); b.set_ylabel('fraction in the thyroid'); b.legend(fontsize=9, loc='upper right'); b.set_title('Iodine-131 in the thyroid')
+    c = ax[2]
+    n = np.arange(0, 6); c.bar(n, [300] * 6, color=RED, alpha=0.75, label='fixed'); c.bar(n, 700 * 0.1 ** n, bottom=300, color=BLUE, alpha=0.75, label='removable')
+    for i in range(4): c.text(i, 300 + 700 * 0.1 ** i + 20, f'{300 + 700 * 0.1 ** i:.4g}', ha='center', fontsize=10)
+    c.set_ylim(0, 1150); c.set_xlabel('number of washes'); c.set_ylabel('contamination (arbitrary units)'); c.legend(fontsize=10); c.set_title('Washing removes only the free part')
+    plt.tight_layout()
+    save('L3475-1-contamination')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
