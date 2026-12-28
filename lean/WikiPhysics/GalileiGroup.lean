@@ -14,6 +14,7 @@ sticking collision `collision`. `plane_wave_phase`: the boost phase shifts the e
 `cocycle`: the two orders of boost and translation differ by the phase `m v a/ħ`; numbers for a neutron.
 
 Not checked: rotations, the Lie algebra, that the phase cannot be removed (Bargmann's theorem), the contraction limit.
+* `inverse_example`: a = 500, v = 20, s = 10 gives −300. `available_energy`: E − p²/(2(m+M)) = E M/(m+M). `lagrangian_shift`: ½m(u+v)² = ½mu² + mvu + ½mv². `landau_speed`: roton parameters (rounded, from memory) give 59 m/s.
 -/
 
 namespace WikiPhysics.GalileiGroup
@@ -95,6 +96,16 @@ theorem neutron_phase : (0.0158 : ℝ) < 1.67493e-27 * 1 * 1e-9 / 1.0545718e-34 
 theorem train : (5.0e-15 : ℝ) < 30 ^ 2 / 299792458 ^ 2 / 2 ∧ 30 ^ 2 / 299792458 ^ 2 / 2 < (5.1e-15 : ℝ) ∧
     (3.3e-13 : ℝ) < 30 * 1000 / 299792458 ^ 2 ∧ 30 * 1000 / 299792458 ^ 2 < (3.4e-13 : ℝ) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem inverse_example : G (-20) (-500 + 20 * 10) (-10) * G 20 500 10 = 1 := inverse 20 500 10
+
+theorem available_energy (E m M : ℝ) (h : m + M ≠ 0) : E - 2 * m * E / (2 * (m + M)) = E * (M / (m + M)) := by
+  field_simp
+  ring
+
+theorem lagrangian_shift (m u v : ℝ) : 1 / 2 * m * (u + v) ^ 2 = 1 / 2 * m * u ^ 2 + (m * v * u + 1 / 2 * m * v ^ 2) := by ring
+
+theorem landau_speed : |(8.65 * 1.380649e-23 / (1.0545718e-34 * 1.92e10) : ℝ) - 59| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
