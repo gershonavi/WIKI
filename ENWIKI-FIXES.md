@@ -7965,3 +7965,7 @@ Status: proposed, not yet edited.
 ## 1905. Global field
 - "Hasse–Minkowski theorem": the theorem is stated for quadratic forms over an arbitrary global field without the hypothesis that the characteristic is not 2, which the standard statement needs. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1906. Stefan–Boltzmann law
+- No errors found.
+- Status: proposed, not yet edited.

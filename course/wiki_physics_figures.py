@@ -74116,6 +74116,21 @@ def _h4034():
     plt.tight_layout()
     save('H4034-1-global-field')
 
+@fig('H5032-1-stefan-boltzmann')
+def _h5032():
+    sg = 2 * np.pi ** 5 * kB ** 4 / (15 * h ** 3 * c ** 2); f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; T = np.logspace(.2, 4.5, 200); a.loglog(T, sg * T ** 4, color=BLUE, lw=2.4)
+    for t, n, dx, dy, ha in ((2.725, 'cosmic background', 1.5, .5, 'left'), (77, 'liquid nitrogen', 1.4, .35, 'left'), (288, 'room, Earth', 1.35, .2, 'left'), (1473, 'glowing platinum', .8, 2.5, 'right'), (2800, 'light bulb', 1.25, .12, 'left'), (5772, 'Sun', .75, 3, 'right'), (9940, 'Sirius', 1.3, .4, 'left')): a.scatter([t], [sg * t ** 4], color=RED, s=42, zorder=4); a.text(t * dx, sg * t ** 4 * dy, n, fontsize=10.5, ha=ha)
+    a.plot([10, 100], [sg * 1e4 * 60, sg * 1e4 * 60], color=GREY, lw=1); a.plot([100, 100], [sg * 1e4 * 60, sg * 1e8 * 60], color=GREY, lw=1); a.plot([10, 100], [sg * 1e4 * 60, sg * 1e8 * 60], color=GREY, lw=1); a.text(118, sg * 2e7 * 60, '$\\times10^4$', color=GREY); a.text(22, sg * 1e4 * 7, '$\\times10$', color=GREY)
+    a.set_xlabel('temperature (K)'); a.set_ylabel('radiated power (W/m$^2$)'); a.set_title('Ten times hotter, 10,000 times more')
+    b = ax[1]; L = np.linspace(.1, 3, 600) * 1e-6
+    for t, c_ in ((4000, RED), (5000, ORANGE), (6000, BLUE)): y = 2 * np.pi * h * c ** 2 / L ** 5 / np.expm1(h * c / (L * kB * t)) * 1e-6 / 1e6; b.plot(L * 1e6, y, color=c_, lw=2.2, label=f'{t} K: area {sg * t ** 4 / 1e6:.1f} MW/m$^2$'); b.fill_between(L * 1e6, 0, y, color=c_, alpha=.10)
+    b.set_xlabel('wavelength (micrometres)'); b.set_ylabel('MW/m$^2$ per micrometre'); b.legend(frameon=False); b.set_ylim(0); b.set_title('The law is the area under Planck\'s curve')
+    q = ax[2]; t = np.linspace(200, 330, 200); q.plot(t, sg * t ** 4, color=BLUE, lw=2.4, label='emitted by a bare Earth'); q.plot(t, sg * t ** 4 / 2, color=GREEN, lw=2.4, label='escaping through one absorbing layer'); q.axhline(238.2, color=ORANGE, lw=2.2, label='absorbed sunlight: 238')
+    for x_ in (254.6, 302.7): q.plot([x_, x_], [0, 238.2], color=GREY, ls=':', lw=1.4); q.scatter([x_], [238.2], color=RED, s=50, zorder=5); q.text(x_ + 1.5, 60, f'{x_:.0f} K', color=RED, fontsize=12)
+    q.axvline(288, color=INK, lw=1, ls='--'); q.text(286.5, 20, 'measured 288 K', ha='right', fontsize=10.5); q.set_ylim(0, 640); q.set_xlabel('surface temperature (K)'); q.set_ylabel('W/m$^2$'); q.legend(frameon=False, loc='upper left', fontsize=10.5); q.set_title('Energy balance sets the temperature')
+    plt.tight_layout()
+    save('H5032-1-stefan-boltzmann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
