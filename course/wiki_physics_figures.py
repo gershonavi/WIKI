@@ -67473,6 +67473,27 @@ def _l3472():
     plt.tight_layout()
     save('L3472-1-pseudoscalar')
 
+@fig('H2043-1-molecular-physics')
+def _h2043():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; R = np.linspace(.9, 8, 300); S = np.exp(-R) * (1 + R + R * R / 3); J = 1 / R - np.exp(-2 * R) * (1 + 1 / R); K = np.exp(-R) * (1 + R)
+    for s, l, col in [(1, 'bonding', BLUE), (-1, 'antibonding', RED)]: a.plot(R * .0529, (1 / R - (J + s * K) / (1 + s * S)) * 27.211, color=col, lw=2.4, label=l)
+    a.axhline(0, color='0.6', lw=1); a.plot(.132, -1.76, 'o', color='k'); a.text(.14, -2.35, 'minimum: 0.132 nm, -1.76 eV', fontsize=10)
+    a.set_ylim(-3, 8); a.set_xlim(.04, .42); a.set_xlabel('distance between the protons (nm)'); a.set_ylabel('energy (eV), separated = 0'); a.legend(fontsize=11); a.set_title('Hydrogen molecular ion')
+    b = ax[1]; De = 5.25; r = np.linspace(.8, 4, 400); al = 1.75; V = De * (1 - np.exp(-al * (r - 1.275))) ** 2
+    b.plot(r, V, color='k', lw=2.2); b.plot(r, .5 * 2 * De * al ** 2 * (r - 1.275) ** 2, color='0.6', ls='--', lw=1.3, label='perfect spring')
+    for v in range(28):
+        E = (2991 * (v + .5) - 52.8 * (v + .5) ** 2) / 8065.5
+        if E < De: q = np.sqrt(E / De); b.plot([1.275 - np.log(1 + q) / al, 1.275 - np.log(1 - q) / al if q < .999 else 4], [E, E], color=BLUE, lw=.9)
+    b.axhline(De, color=RED, ls=':', lw=1.4); b.text(3.2, De + .12, 'bond breaks', color=RED, fontsize=10)
+    b.set_xlim(.8, 4); b.set_ylim(0, 6.3); b.set_xlabel('bond length (0.1 nm)'); b.set_ylabel('energy (eV)'); b.legend(fontsize=10, loc='lower right'); b.set_title('HCl: vibration levels crowd together')
+    c = ax[2]; Js = np.arange(0, 26); f = 115.271 * (Js + 1)
+    for T, col, dx in [(20, BLUE, -18), (300, RED, 18)]:
+        w = (2 * Js + 1) * np.exp(-2.766 * Js * (Js + 1) / T); c.bar(f + dx, w / w.max(), width=34, color=col, label=f'{T} K')
+    c.set_xlabel('frequency (GHz)'); c.set_ylabel('population of the lower level'); c.legend(fontsize=11); c.set_xlim(0, 3000); c.set_title('CO rotation lines are equally spaced')
+    plt.tight_layout()
+    save('H2043-1-molecular-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
