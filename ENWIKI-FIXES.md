@@ -6528,3 +6528,7 @@ Status: proposed, not yet edited.
 ## 1554. Fano resonance
 - The article says that when the direct scattering amplitude vanishes, the parameter q becomes zero and the formula reduces to the Breit-Wigner (Lorentzian) shape. Since q is the ratio of the resonant to the direct amplitude, it diverges in that limit; the Lorentzian is the limit |q| → ∞ (after division by q²), while q = 0 gives a symmetric dip (window resonance).
 - Status: proposed, not yet edited.
+
+## 1555. Kramers' theorem
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.

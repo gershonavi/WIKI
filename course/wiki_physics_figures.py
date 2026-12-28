@@ -67184,6 +67184,36 @@ def _l3469():
     plt.tight_layout()
     save('L3469-1-fano')
 
+@fig('L2334-1-kramers-theorem')
+def _l2334():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ions = [('Ce', 2.5), ('Pr', 4), ('Nd', 4.5), ('Sm', 2.5), ('Gd', 3.5), ('Tb', 6), ('Dy', 7.5), ('Ho', 8), ('Er', 7.5), ('Tm', 6), ('Yb', 3.5)]
+    x = np.arange(len(ions)); n = np.array([(2 * j + 1) if j == int(j) else j + 0.5 for _, j in ions]); k = np.array([j != int(j) for _, j in ions])
+    ax[0].bar(x, [2 * j + 1 for _, j in ions], 0.75, color='lightgray', label='states, 2J + 1')
+    ax[0].bar(x[k], n[k], 0.45, color=BLUE, label='levels left: odd number of electrons'); ax[0].bar(x[~k], n[~k], 0.45, color=RED, label='levels left: even number')
+    ax[0].set_xticks(x); ax[0].set_xticklabels([i for i, _ in ions]); ax[0].set_ylim(0, 25); ax[0].set_ylabel('count'); ax[0].set_xlabel('trivalent rare-earth ion'); ax[0].set_title('An electric field can only go so far'); ax[0].legend(fontsize=9, loc='upper left')
+    def op(j):
+        m = np.arange(j, -j - 1, -1); d = len(m); sp = np.zeros((d, d))
+        for i in range(d - 1): sp[i, i + 1] = np.sqrt(j * (j + 1) - m[i + 1] * (m[i + 1] + 1))
+        return np.diag(m), (sp + sp.T) / 2, (sp - sp.T) / 2j
+    B = np.linspace(0, 2, 150)
+    for I, off, c in [(0.5, 0, RED), (1.0, 4.6, BLUE)]:
+        S = op(0.5); J = op(I); dS = 2; dI = int(2 * I + 1)
+        H0 = sum(np.kron(a, b) for a, b in zip(S, J)); Z = np.kron(S[0], np.eye(dI))
+        E = np.array([np.linalg.eigvalsh(H0 + b * Z) for b in B])
+        ax[1].plot(B, E + off, color=c, lw=2)
+    ax[1].text(-0.08, 0.25, '3', ha='right', va='center', fontsize=12, color=RED); ax[1].text(-0.08, -0.75, '1', ha='right', va='center', fontsize=12, color=RED)
+    ax[1].text(-0.08, 5.1, '4', ha='right', va='center', fontsize=12, color=BLUE); ax[1].text(-0.08, 3.6, '2', ha='right', va='center', fontsize=12, color=BLUE)
+    ax[1].text(0.1, 6.4, 'deuterium: 3 fermions', fontsize=11, color=BLUE); ax[1].text(0.1, 1.55, 'hydrogen: 2 fermions', fontsize=11, color=RED)
+    ax[1].set_xlim(-0.25, 2.05); ax[1].set_ylim(-2, 7); ax[1].set_yticks([]); ax[1].set_xlabel('magnetic field'); ax[1].set_ylabel('energy (shifted)'); ax[1].set_title('Hyperfine levels and their degeneracy')
+    q = np.linspace(-np.pi, np.pi, 400)
+    ax[2].fill_between(q, 1.2 + 0.5 * (1 - np.cos(q)), 3.2, color='lightgray'); ax[2].fill_between(q, -3.2, -1.2 - 0.5 * (1 - np.cos(q)), color='lightgray')
+    ax[2].plot(q, 1.3 * np.sin(q) * 1.0 + 0.25 * q, color=BLUE, lw=2.5, label='spin up'); ax[2].plot(q, -1.3 * np.sin(q) - 0.25 * q, color=RED, lw=2.5, label='spin down')
+    ax[2].plot(0, 0, 'ko', ms=8); ax[2].text(0.25, -0.12, 'Kramers pair', fontsize=11, va='top')
+    ax[2].set_xlim(-1.6, 1.6); ax[2].set_ylim(-2.6, 2.6); ax[2].set_xlabel('wave number along the edge'); ax[2].set_ylabel('energy'); ax[2].set_yticks([]); ax[2].set_title('Edge of a topological insulator'); ax[2].legend(fontsize=10, loc='lower right')
+    plt.tight_layout()
+    save('L2334-1-kramers-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
