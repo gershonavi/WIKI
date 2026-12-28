@@ -70779,6 +70779,21 @@ def _h1062():
     plt.tight_layout()
     save('H1062-1-molecular-cloud')
 
+@fig('H2075-1-mach-principle')
+def _h2075():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; r = np.linspace(-10, 10, 200)
+    for n, c in [(0, '0.5'), (1, BLUE), (1.5, RED)]:
+        z = (2 * np.pi * n) ** 2 * (r / 100) ** 2 / 19.62 * 100; z = z - z.max() / 2; a.plot(r, 10 + z, color=c, lw=2.5, label=f'{n} turns per second')
+    a.plot([-10, -10, 10, 10], [16, 0, 0, 16], color='k', lw=3); a.fill_between(r, 0, 10 + ((2 * np.pi) ** 2 * (r / 100) ** 2 / 19.62 * 100 - 1.0), color=BLUE, alpha=.12); a.set_xlim(-12, 12); a.set_ylim(-1, 20); a.set_aspect('equal'); a.set_xlabel('cm'); a.set_ylabel('cm'); a.legend(fontsize=10, loc='upper center'); a.set_title("Newton's bucket")
+    b = ax[1]; b.errorbar(37.2, 1, xerr=7.2, fmt='o', color=RED, capsize=7, ms=9, lw=2.4); b.text(37.2, 1.12, 'Gravity Probe B, 2011: 37.2 +- 7.2', ha='center', fontsize=11.5, color=RED); b.plot(39.2, .6, 'D', color=BLUE, ms=9); b.text(39.2, .45, 'general relativity: 39.2', ha='center', fontsize=11.5, color=BLUE); b.axvline(39.2, color=BLUE, ls=':'); b.plot(0, .6, 's', color='0.5', ms=9); b.text(1, .45, 'no dragging: 0', fontsize=11.5, color='0.4', ha='center')
+    b.set_xlim(-9, 56); b.set_ylim(.2, 1.5); b.set_yticks([]); b.set_xlabel('gyroscope drift (thousandths of an arcsecond per year)'); b.set_title("The Earth drags space around it")
+    c = ax[2]; L = [('Earth', -9.15), ('Sun', -8.0), ('Milky Way', -6), ('observable Universe', .21)]
+    for i, (n, e) in enumerate(L): c.barh(3 - i, e + 11, left=-11, color=RED if i == 3 else BLUE, height=.55); c.text(-10.8, 3 - i, n, va='center', fontsize=12, color='white')
+    c.axvline(0, color='k', ls='--'); c.text(-.1, 3.55, 'needed: 1', ha='right', fontsize=11); c.set_xlim(-11, 1.5); c.set_ylim(-.6, 3.9); c.set_yticks([]); c.set_xlabel(r'$\log_{10}\,(GM/Rc^2)$'); c.set_title("Who could make inertia?")
+    plt.tight_layout()
+    save('H2075-1-mach-principle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
