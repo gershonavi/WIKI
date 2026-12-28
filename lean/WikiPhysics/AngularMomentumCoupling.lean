@@ -1,69 +1,84 @@
 import WikiPhysics.Basic
 
 /-!
-# Angular momentum coupling — LS/jj counting, Landé factors, and the sodium 3p lifetimes
+# Angular momentum coupling (צימוד תנע זוויתי)
 
-* Experimental axioms: lifetimes of the sodium 3p fine-structure levels (as compiled by Steck,
-  "Sodium D Line Data"): τ(3p ²P₁/₂) = 16.299 ± 0.021 ns, τ(3p ²P₃/₂) = 16.2492 ± 0.0077 ns.
-* Test: coupling l = 1 with s = 1/2 leaves the radial matrix element common to both levels, and
-  the Clebsch–Gordan sum rule makes the total decay strength of every sublevel to 3s the same;
-  the only difference in the decay rates is the ν³ factor. Hence τ₁/₂/τ₃/₂ = (ν_D2/ν_D1)³ with
-  ν_D1 = 16956.170 cm⁻¹, ν_D2 = 16973.366 cm⁻¹, i.e. 1.003045. This lies inside the range allowed
-  by the two bars (`within_error_bar`), and equal lifetimes are excluded (τ₁/₂ > τ₃/₂ for all values
-  in the bars). The test is weak: the bars allow the ratio from 1.0013 to 1.0048.
-* Theory (arithmetic): state counting 6 = 2 + 4 for p ⊗ ½, 9 = 1 + 3 + 5 for p ⊗ p, the 15 states of
-  np² in LS and jj coupling; L·S for ²P; Landé g = 4/3 and 2/3; the interval rule.
+* `count_step`, `count`: `2J + 1 = (J+1)² − J²` and `(j₁+j₂+1)² − (j₁−j₂)² = (2j₁+1)(2j₂+1)`;
+* `weights`: the weights 2/3 and 1/3 of `|3/2, 1/2⟩` follow from the lowering factors √2, 1, √3;
+* `LS`: `L·S = ½[J(J+1) − L(L+1) − S(S+1)]`; `sodium_upper`, `sodium_lower`, `centre`; `interval`: Landé's rule;
+* `lande_upper`, `lande_lower`: g = 4/3 and 2/3;
+* `trace_free_gap`: the squared difference of the eigenvalues of the J = 0 matrix is `(15F + ζ)² + 8ζ²`.
+
+Data: levels of lead, cm⁻¹ (NIST): 7819.26 (J = 1), 10650.33 and 21457.80 (J = 2); axiom `gapPb`, the distance of the two
+J = 0 levels, 29466.83. The spectroscopic error is tiny; the bar ± 100 is **ours**, the accuracy asked of a two-parameter model.
+`lead_within_error_bar`: F and ζ taken from the sums of levels predict the distance inside the bar.
+
+Not checked: the coupling matrices (from the literature), the J = 2 pair.
 -/
 
 namespace WikiPhysics.AngularMomentumCoupling
 
-def tauHalf : Bar := ⟨16.299 - 0.021, 16.299 + 0.021⟩
-def tauThreeHalf : Bar := ⟨16.2492 - 0.0077, 16.2492 + 0.0077⟩
+noncomputable section
 
-axiom tau1 : ℝ
-axiom tau1_measured : tauHalf.mem tau1
-axiom tau3 : ℝ
-axiom tau3_measured : tauThreeHalf.mem tau3
+open Real
 
-/-- The ν³ ratio lies between the smallest and largest lifetime ratios allowed by the bars. -/
-theorem within_error_bar :
-    (16.299 - 0.021) / (16.2492 + 0.0077) ≤ ((16973.366 : ℝ) / 16956.170)^3 ∧
-    ((16973.366 : ℝ) / 16956.170)^3 ≤ (16.299 + 0.021) / (16.2492 - 0.0077) := by
-  constructor <;> norm_num
+theorem count_step (J : ℝ) : 2 * J + 1 = (J + 1) ^ 2 - J ^ 2 := by ring
+theorem count (a b : ℝ) : (a + b + 1) ^ 2 - (a - b) ^ 2 = (2 * a + 1) * (2 * b + 1) := by ring
 
-/-- Equal lifetimes are excluded: every value in the first bar exceeds every value in the second. -/
-theorem equal_lifetimes_excluded (a b : ℝ) (ha : tauHalf.mem a) (hb : tauThreeHalf.mem b) :
-    b < a := by
-  obtain ⟨h1, _⟩ := ha
-  obtain ⟨_, h2⟩ := hb
-  have h1' : (16.299 - 0.021 : ℝ) ≤ a := h1
-  have h2' : b ≤ (16.2492 + 0.0077 : ℝ) := h2
-  linarith
+theorem weights : (√2 / √3) ^ 2 = (2 / 3 : ℝ) ∧ (1 / √3) ^ 2 = (1 / 3 : ℝ) := by
+  constructor
+  · rw [div_pow, Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num)]
+  · rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
 
-/-- Counting: (2l+1)(2s+1) = Σ (2j+1). -/
-theorem p_times_half : 3 * 2 = 2 + 4 := by norm_num
-theorem p_times_p : 3 * 3 = 1 + 3 + 5 := by norm_num
+def LS (J L S : ℝ) : ℝ := (J * (J + 1) - L * (L + 1) - S * (S + 1)) / 2
 
-/-- np²: LS terms ¹S + ³P + ¹D = 1 + 9 + 5; jj: (½,½)₀ + (½,3/2)₁,₂ + (3/2,3/2)₀,₂ = 1 + 8 + 6;
-both equal C(6,2) = 15. -/
-theorem np2_states : 1 + 3 * 3 + 5 = 15 ∧ 1 + (3 + 5) + (1 + 5) = 15 ∧ Nat.choose 6 2 = 15 := by
-  decide
+theorem sodium_upper : LS (3 / 2) 1 (1 / 2) = 1 / 2 := by unfold LS; norm_num
+theorem sodium_lower : LS (1 / 2) 1 (1 / 2) = -1 := by unfold LS; norm_num
+theorem centre : 4 * LS (3 / 2) 1 (1 / 2) + 2 * LS (1 / 2) 1 (1 / 2) = 0 := by
+  rw [sodium_upper, sodium_lower]; norm_num
+theorem interval (J L S : ℝ) : LS J L S - LS (J - 1) L S = J := by unfold LS; ring
 
-/-- L·S = [J(J+1) − L(L+1) − S(S+1)]/2 for L = 1, S = 1/2. -/
-theorem ls_dot (J : ℝ) : (J * (J + 1) - 1 * 2 - (1/2) * (3/2)) / 2 = (J * (J + 1) - 11/4) / 2 := by
-  ring
+theorem two_spins : LS 1 (1 / 2) (1 / 2) = 1 / 4 ∧ LS 0 (1 / 2) (1 / 2) = -(3 / 4) := by
+  unfold LS; constructor <;> norm_num
 
-theorem ls_values : ((3/2 : ℝ) * (5/2) - 11/4) / 2 = 1/2 ∧ ((1/2 : ℝ) * (3/2) - 11/4) / 2 = -1 := by
-  norm_num
+def lande (J L S : ℝ) : ℝ := 1 + (J * (J + 1) + S * (S + 1) - L * (L + 1)) / (2 * (J * (J + 1)))
+theorem lande_upper : lande (3 / 2) 1 (1 / 2) = 4 / 3 := by unfold lande; norm_num
+theorem lande_lower : lande (1 / 2) 1 (1 / 2) = 2 / 3 := by unfold lande; norm_num
 
-/-- Landé g_J = 1 + [J(J+1) + S(S+1) − L(L+1)] / (2J(J+1)). -/
-theorem lande_P32 : (1 : ℝ) + ((3/2) * (5/2) + (1/2) * (3/2) - 1 * 2) / (2 * ((3/2) * (5/2))) = 4/3 := by
-  norm_num
+/-- `x, y` roots of the characteristic polynomial of `!![−5F−ζ, −√2ζ; −√2ζ, 10F]` -/
+theorem trace_free_gap (F z x y : ℝ) (hs : x + y = 5 * F - z) (hp : x * y = (-5 * F - z) * (10 * F) - 2 * z ^ 2) :
+    (x - y) ^ 2 = (15 * F + z) ^ 2 + 8 * z ^ 2 := by
+  have e : (x - y) ^ 2 = (x + y) ^ 2 - 4 * (x * y) := by ring
+  rw [e, hs, hp]; ring
 
-theorem lande_P12 : (1 : ℝ) + ((1/2) * (3/2) + (1/2) * (3/2) - 1 * 2) / (2 * ((1/2) * (3/2))) = 2/3 := by
-  norm_num
+/-! ## Lead -/
 
-/-- Landé interval rule: E(J) − E(J−1) ∝ J(J+1) − (J−1)J = 2J. -/
-theorem interval_rule (J : ℝ) : J * (J + 1) - (J - 1) * J = 2 * J := by ring
+def E1 : ℝ := 7819.26
+def S2 : ℝ := 10650.33 + 21457.80
+def S0 : ℝ := 0 + 29466.83
+/-- from `S2 − S0 = −9F + 3ζ/2` and `S2 − 2E1 = 6F + 3ζ/2` -/
+def F : ℝ := ((S2 - 2 * E1) - (S2 - S0)) / 15
+def ζ : ℝ := ((S2 - 2 * E1) - 6 * F) * (2 / 3)
+
+theorem parameters : (921 : ℝ) < F ∧ F < 923 ∧ (7291 : ℝ) < ζ ∧ ζ < 7293 := by
+  unfold ζ F S0 S2 E1
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+axiom gapPb : ℝ
+axiom gapPb_bar : (pm 29467 100).mem gapPb
+
+theorem lead_within_error_bar : (pm 29467 100).mem √((15 * F + ζ) ^ 2 + 8 * ζ ^ 2) := by
+  have v : (29367 : ℝ) ^ 2 < (15 * F + ζ) ^ 2 + 8 * ζ ^ 2 ∧ (15 * F + ζ) ^ 2 + 8 * ζ ^ 2 < (29567 : ℝ) ^ 2 := by
+    unfold ζ F S0 S2 E1
+    constructor <;> norm_num
+  constructor
+  · show (29467 : ℝ) - 100 ≤ _
+    have := (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 29367)).mpr v.1
+    linarith
+  · show _ ≤ (29467 : ℝ) + 100
+    have := (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 29567)).mpr v.2
+    linarith
+
+end
 
 end WikiPhysics.AngularMomentumCoupling
