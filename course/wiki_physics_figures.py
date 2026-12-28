@@ -68678,6 +68678,20 @@ def _h2053():
     plt.tight_layout()
     save('H2053-1-phase-transition')
 
+@fig('H3046-1-operational')
+def _h3046():
+    from matplotlib.patches import Circle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; t = np.linspace(-20, 150, 300); A, B_ = 3.908e-3, -5.775e-7; p = 100 * (A * t + B_ * t * t) / (100 * A + 1e4 * B_)
+    a.plot(t, p - t, color=BLUE, lw=2.6); a.axhline(0, color=GREY, lw=1); a.plot([0, 100], [0, 0], 'o', color=INK, ms=8); a.plot(50, .375, 'o', color=RED, ms=9); a.text(50, .42, '+0.38 at 50 °C', color=RED, ha='center', fontsize=11); a.text(2, -.13, 'ice point', fontsize=10); a.text(102, .04, 'steam point', fontsize=10)
+    a.set_ylim(-1.2, .6); a.set_xlabel('gas thermometer (°C)'); a.set_ylabel('platinum scale minus gas scale (°C)'); a.set_title('Two definitions of temperature')
+    b = ax[1]; z = np.linspace(0, 3, 200); Z = np.linspace(0, 3, 3001); E = np.sqrt(.315 * (1 + Z) ** 3 + .685); chi = np.concatenate([[0], np.cumsum((1 / E[1:] + 1 / E[:-1]) / 2 * (Z[1] - Z[0]))]) * 299792.458 / 67.4 * 3.2616e-3
+    b.plot(Z, chi * (1 + Z), color=RED, lw=2.6, label='from brightness'); b.plot(Z, chi / (1 + Z), color=BLUE, lw=2.6, label='from apparent size'); b.set_ylim(0, 60); b.set_xlim(0, 3); i = 1000; b.plot([1, 1], [chi[i] / 2, chi[i] * 2], 'o--', color=INK, ms=7, lw=1); b.text(1.06, chi[i] * 1.15, 'ratio 4\nat redshift 1', fontsize=11); b.set_xlabel('redshift'); b.set_ylabel('"distance" (billion light-years)'); b.legend(fontsize=10.5, loc='upper left'); b.set_title('Two definitions of distance')
+    d = ax[2]; q = np.linspace(2.4, 6, 200); d.plot(q, 6000 / (np.pi * 10 * (10 - np.sqrt(100 - q ** 2))), color=GREEN, lw=2.6); d.plot(4, 228.8, 'o', color=RED, ms=9); d.text(4.1, 250, 'd = 4 mm: HB 229', color=RED, fontsize=11); d.set_xlabel('diameter of the dent (mm)'); d.set_ylabel('Brinell hardness'); d.set_title('Hardness = what this test gives (10 mm ball, 3,000 kgf)', fontsize=11.5); d.set_ylim(0, 700)
+    s = d.inset_axes([.52, .5, .44, .42]); s.add_patch(Circle((0, 4.4), 5, fc='#d9dde3', ec=INK, lw=1.5)); th = np.linspace(-2.2, 2.2, 50); s.fill_between([-8, -2.93, *np.linspace(-2.93, 2.93, 40), 2.93, 8], [0, 0, *(4.4 - np.sqrt(25 - np.linspace(-2.93, 2.93, 40) ** 2) + 0.35 * 0), 0, 0], -4, color=ORANGE, alpha=.45)
+    s.annotate('', (0, 6.2), (0, 9.6), arrowprops=dict(arrowstyle='->', color=RED, lw=2.4)); s.text(.5, 7.9, 'F', color=RED, fontsize=12); s.set_xlim(-8, 8); s.set_ylim(-4, 10); s.set_aspect('equal'); s.axis('off')
+    plt.tight_layout()
+    save('H3046-1-operational')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

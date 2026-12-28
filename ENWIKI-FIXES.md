@@ -6813,3 +6813,7 @@ Status: proposed, not yet edited.
 ## 1624. Phase transition
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1625. Operational definition
+- (check in the source before editing) The origin of operationalism seems to be dated to 1914; Bridgman's programme was published in "The Logic of Modern Physics" (1927).
+- Status: proposed, not yet edited.
