@@ -9,6 +9,8 @@ dimensions of torque and energy, `ε₀ μ₀ c²` and the Reynolds number havin
 and the logarithmic numbers (decibels, bits, binary prefixes).
 
 **No experimental axiom**: a system of quantities is a convention.
+* `force_basis`, `speed_not_basis`: determinants of two choices of three base dimensions; `planck_length_exponents`.
+* `statcoulomb`: 1 C corresponds to 2.998e9 statC (square of the number); `sprint`, `neper`, `fifth`, `levels_60_70`, `lbf_s`.
 -/
 
 namespace WikiPhysics.SystemOfQuantities
@@ -71,6 +73,26 @@ theorem bit_in_nats : 0.693 < Real.log 2 ∧ Real.log 2 < 0.694 := by
   constructor <;> linarith
 theorem tebibyte : |(2 : ℝ) ^ 40 / 10 ^ 12 - 1.0995| < 0.0001 ∧ |(10 : ℝ) ^ 12 / 2 ^ 40 - 0.909| < 0.001 := by
   constructor <;> rw [abs_lt] <;> constructor <;> norm_num
+
+theorem force_basis : Matrix.det !![1, 0, 0; 1, 1, -2; 0, 0, (1 : ℤ)] = 1 := by
+  rw [Matrix.det_fin_three]; decide
+theorem speed_not_basis : Matrix.det !![1, 0, 0; 1, 0, -1; 0, 0, (1 : ℤ)] = 0 := by
+  rw [Matrix.det_fin_three]; decide
+
+theorem planck_length_exponents (a b g : ℚ) (hM : a - g = 0) (hT : -a - b - 2 * g = 0) (hL : 2 * a + b + 3 * g = 1) :
+    a = 1 / 2 ∧ b = -3 / 2 ∧ g = 1 / 2 := by
+  refine ⟨by linarith, by linarith, by linarith⟩
+
+/-- (1 C)²/(4πε₀) in dyn·cm² is the square of 2.998e9 -/
+theorem statcoulomb : (2.997e9 : ℝ) ^ 2 < 8.98755e9 * 1e5 * 100 ^ 2 ∧ 8.98755e9 * 1e5 * 100 ^ 2 < (2.999e9 : ℝ) ^ 2 := by
+  constructor <;> norm_num
+theorem sprint : |(3.6 * (100 / 9.58) : ℝ) - 37.6| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem neper : |(20 / 2.302585 : ℝ) - 8.686| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+/-- a pure fifth is slightly more than seven semitones: 1.5¹² > 2⁷ -/
+theorem fifth : (2 : ℝ) ^ 7 < 1.5 ^ 12 ∧ (1.5 : ℝ) ^ 12 < 2 ^ 7 * 1.02 := by constructor <;> norm_num
+/-- 10^6 + 10^7 = 1.1·10^7 lies between 10^7.04 and 10^7.05 (hundredth powers) -/
+theorem levels_60_70 : (10 : ℝ) ^ 4 < 1.1 ^ 100 ∧ (1.1 : ℝ) ^ 100 < 10 ^ 5 := by constructor <;> norm_num
+theorem lbf_s : |(0.45359237 * 9.80665 : ℝ) - 4.448| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
