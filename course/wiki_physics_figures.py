@@ -73613,6 +73613,33 @@ def _h5023():
     plt.tight_layout()
     save('H5023-1-geodesic')
 
+@fig('L6107-1-term-symbol')
+def _l6107():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw={'width_ratios': [1.1, 1, 0.9]})
+    a = ax[0]; ev = 8065.544; C = {'3P': BLUE, '1D': RED, '1S': GREEN}
+    a.plot([0, 1], [1.1, 1.1], 'k', lw=2.5); a.text(0.5, 1.18, 'configuration 2p2', ha='center', fontsize=11)
+    for n, E, c, l in (('3P', 0.0037, BLUE, '3P   (9 states)'), ('1D', 10192.66 / ev, RED, '1D   (5 states)'), ('1S', 21648.02 / ev, GREEN, '1S   (1 state)')):
+        a.plot([1.6, 2.6], [E, E], color=c, lw=2.5); a.plot([1, 1.6], [1.1, E], 'k:', lw=1); a.text(2.1, E + 0.07, l, ha='center', fontsize=11, color=c)
+    for J, E in ((0, 0), (1, 16.41671), (2, 43.41350)):
+        y = -0.2 + E / ev * 100; a.plot([3.2, 4.0], [y, y], color=BLUE, lw=2.5); a.plot([2.6, 3.2], [0.0037, y], ':', color=BLUE, lw=1); a.text(4.08, y, '3P%d' % J, va='center', fontsize=11, color=BLUE)
+    a.text(3.55, 0.55, 'x 100', ha='center', color=BLUE, fontsize=11); a.set_xlim(-0.1, 4.7); a.set_ylim(-0.4, 3.1); a.set_xticks([]); a.set_ylabel('energy (eV)'); a.set_title('Carbon: one configuration, five levels')
+    a = ax[1]
+    for ML in range(-2, 3):
+        for i, MS in enumerate((1, 0, -1)):
+            k = []
+            if abs(ML) <= 1: k.append(BLUE)
+            if MS == 0: k.append(RED)
+            if MS == 0 and ML == 0: k.append(GREEN)
+            for j, c in enumerate(k): a.plot(ML + 0.22 * (j - (len(k) - 1) / 2), MS, 's', color=c, ms=13)
+    for x in np.arange(-2.5, 3): a.axvline(x, color='#dddddd', lw=1)
+    for y in (-1.5, -0.5, 0.5, 1.5): a.axhline(y, color='#dddddd', lw=1)
+    a.set_xticks(range(-2, 3)); a.set_yticks((-1, 0, 1)); a.set_xlim(-2.5, 2.5); a.set_ylim(-1.5, 1.95); a.set_xlabel('projection of L'); a.set_ylabel('projection of S'); a.set_title('The 15 states of 2p2')
+    for x, n, c in ((-2.2, '3P: 9', BLUE), (-0.4, '1D: 5', RED), (1.3, '1S: 1', GREEN)): a.text(x, 1.68, n, color=c, fontsize=12, weight='bold')
+    a = ax[2]; a.bar([0, 1], [27.00 / 16.42, 105.88 / 52.16], color=[RED, BLUE], width=0.55); a.axhline(2, color='k', ls='--', lw=2); a.text(-0.35, 2.05, 'interval rule: 2', fontsize=11)
+    a.text(0, 1.5, '1.64', ha='center', color='white', fontsize=13); a.text(1, 1.86, '2.03', ha='center', color='white', fontsize=13); a.set_xticks([0, 1]); a.set_xticklabels(['carbon', 'calcium']); a.set_ylabel('second interval / first interval'); a.set_title('Splitting inside a triplet'); a.set_ylim(0, 2.4)
+    plt.tight_layout()
+    save('L6107-1-term-symbol')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

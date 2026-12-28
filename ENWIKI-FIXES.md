@@ -7868,3 +7868,7 @@ Status: proposed, not yet edited.
 ## 1881. Geodesic
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1882. Term symbol
+- No errors found.
+- Status: proposed, not yet edited.
