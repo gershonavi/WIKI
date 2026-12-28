@@ -8217,3 +8217,7 @@ Status: proposed, not yet edited.
 - The Boltzmann factor for 500 cm−1 is written "0.089 cm−1": the factor is dimensionless, the unit belongs to the energy.
 - The caption or list value 0.089 is truncated: exp(−500/207.2) = 0.0896 at 298 K, so it should read 0.090 (9.0 %).
 - Status: proposed, not yet edited.
+
+## 1965. Thomas Jefferson National Accelerator Facility
+- The staff number is 675 in the infobox and "more than 750" in the text.
+- Status: proposed, not yet edited.

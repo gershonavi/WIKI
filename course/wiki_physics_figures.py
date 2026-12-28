@@ -75228,6 +75228,22 @@ def _l6130():
     plt.tight_layout()
     save('L6130-1-molecular-geometry')
 
+@fig('L6132-1-jlab')
+def _l6132():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.35, 1, 1]})
+    a = ax[0]; t = np.linspace(-np.pi / 2, np.pi / 2, 60)
+    for d in (0, 0.05, 0.1): a.plot(2 + (0.9 + d) * np.cos(t), (0.9 + d) * np.sin(t), color=BLUE, lw=1.3); a.plot(-2 - (0.9 + d) * np.cos(t), (0.9 + d) * np.sin(t), color=BLUE, lw=1.3)
+    for y in (0.95, -0.95): a.plot([-2, 2], [y, y], color=RED, lw=7, solid_capstyle='butt')
+    a.text(0, 1.12, 'superconducting linac', ha='center', color=RED, fontsize=11); a.text(0, -1.3, 'superconducting linac', ha='center', color=RED, fontsize=11); a.text(0, 0, 'up to 5 passes\ncircumference about 1400 m', ha='center', va='center', fontsize=11)
+    for n, x, y in (('A', -3.2, -2.1), ('B', -3.9, -1.75), ('C', -4.35, -1.2)): a.plot([-2.2, x], [-0.95, y], 'k', lw=1.2); a.plot(x, y, 'o', color=GREEN, ms=24); a.text(x, y, n, color='white', ha='center', va='center', fontsize=12)
+    a.plot([2, 4.1], [0.95, 1.5], 'k', lw=1.2); a.plot(4.1, 1.5, 'o', color=GREEN, ms=24); a.text(4.1, 1.5, 'D', color='white', ha='center', va='center', fontsize=12); a.set_xlim(-4.9, 4.7); a.set_ylim(-2.6, 2); a.set_aspect('equal'); a.axis('off'); a.set_title('The CEBAF accelerator (not to scale)')
+    a = ax[1]; E = np.logspace(-1, 2, 100); a.loglog(E, 1.24 / E, color=BLUE, lw=2.5); a.axhspan(1.5, 1.9, color=RED, alpha=0.25); a.text(0.12, 1.02, 'proton diameter', color=RED, fontsize=11)
+    for e in (6, 12): a.plot(e, 1.24 / e, 'o', color=GREEN, ms=8); a.text(e * 1.15, 1.24 / e * 1.05, '%d GeV: %.2f fm' % (e, 1.24 / e), fontsize=10.5)
+    a.set_xlabel('electron energy (GeV)'); a.set_ylabel('wavelength (fm)'); a.set_title('What the beam can resolve'); a.set_xlim(0.1, 100)
+    a = ax[2]; x = [1995, 2000, 2012]; a.step([1995, 2000, 2012, 2012.01, 2014, 2016.9, 2026], [4, 6, 0, 0, 10.5, 12, 12], where='post', color=BLUE, lw=2.5); a.text(2001.5, 6.3, '6 GeV', fontsize=11); a.text(1995, 4.3, '4 GeV', fontsize=11, ha='left'); a.text(2018, 12.3, '12 GeV', fontsize=11); a.text(2009.2, 0.4, 'upgrade', fontsize=10.5, color=RED, ha='center'); a.set_ylim(0, 13.8); a.set_xlabel('year'); a.set_ylabel('beam energy (GeV)'); a.set_title('Beam energy')
+    plt.tight_layout()
+    save('L6132-1-jlab')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
