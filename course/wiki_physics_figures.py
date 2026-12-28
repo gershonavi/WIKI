@@ -71519,6 +71519,22 @@ def _l8012():
     plt.tight_layout()
     save('L8012-1-functional-derivative')
 
+@fig('L8014-1-gell-mann')
+def _l8014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]; a.set_aspect('equal'); a.set_xlim(-1.9, 1.9); a.set_ylim(-1.75, 1.25); s = 1 / np.sqrt(3); P = [(1, s), (-1, s), (0, -2 * s)]
+    for (i, j, t, dx, dy) in ((0, 1, 'lambda 1, 2', 0, 0.14), (0, 2, 'lambda 4, 5', 0.55, 0), (1, 2, 'lambda 6, 7', -0.55, 0)):
+        p, q = np.array(P[i]), np.array(P[j]); u = (q - p) / 2 * 0.24; a.annotate('', q - u, p + u, arrowprops=dict(arrowstyle='<->', lw=2.2, color='gray')); m = (p + q) / 2; a.text(m[0] + dx, m[1] + dy, t, ha='center', fontsize=11)
+    for p, c, n in zip(P, (RED, GREEN, BLUE), ('red', 'green', 'blue')): a.plot(*p, 'o', ms=22, color=c); a.text(p[0], p[1] + (0.28 if p[1] > 0 else -0.35), n, ha='center', fontsize=12, color=c)
+    a.set_xlabel('value of lambda 3'); a.set_ylabel('value of lambda 8'); a.set_title('Three states, six arrows, two numbers')
+    a = ax[1]; v = [-4 / 3, 1 / 6, -2 / 3, 1 / 3]; a.bar(range(4), v, color=[GREEN if x < 0 else RED for x in v]); a.axhline(0, color='black', lw=1); a.set_xticks(range(4)); a.set_xticklabels(['q + anti-q\ncolourless', 'q + anti-q\ncoloured', 'two quarks\nantisymmetric', 'two quarks\nsymmetric'], fontsize=10)
+    for i, (x, t) in enumerate(zip(v, ('-4/3', '+1/6', '-2/3', '+1/3'))): a.text(i, x + (0.04 if x > 0 else -0.12), t, ha='center', fontsize=12)
+    a.set_ylim(-1.6, 0.6); a.set_ylabel('colour factor'); a.set_title('Negative = attraction')
+    a = ax[2]; n = [0, 1, 2]; m = [1232, 1384.6, 1533.4]; a.plot(n, m, 'o', ms=10, color=BLUE, label='known in 1962'); a.plot([1, 3], [1384.6, 1682.2], '--', color='gray', label='equal steps'); a.plot([3], [1682.2], 's', ms=11, mfc='white', mec=RED, mew=2, label='prediction: 1682'); a.plot([3], [1672.45], '*', ms=15, color=GREEN, label='measured: 1672.45')
+    a.set_xticks([0, 1, 2, 3]); a.set_xticklabels(['Delta', 'Sigma*', 'Xi*', 'Omega']); a.set_xlabel('number of strange quarks: 0 to 3'); a.set_ylabel('mass (MeV)'); a.set_title('The missing particle'); a.legend(fontsize=10)
+    plt.tight_layout()
+    save('L8014-1-gell-mann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

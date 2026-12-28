@@ -7436,3 +7436,7 @@ Status: proposed, not yet edited.
 ## 1776. Functional derivative
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1777. Gell-Mann matrices
+- No errors found.
+- Status: proposed, not yet edited.
