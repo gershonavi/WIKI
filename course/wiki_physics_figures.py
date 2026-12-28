@@ -68353,6 +68353,22 @@ def _l2342():
     plt.tight_layout()
     save('L2342-1-fracture-toughness')
 
+@fig('H3043-1-emissivity')
+def _h3043():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    M = [('polished silver', .02), ('aluminium foil', .03), ('polished copper', .04), ('oxidised aluminium', .2), ('oxidised copper', .87), ('white paint', .9), ('brick', .9), ('glass', .95), ('water', .96), ('human skin', .98)]
+    a.barh([m[0] for m in M], [m[1] for m in M], color=[BLUE] * 4 + [ORANGE] * 6)
+    for i, m in enumerate(M): a.text(m[1] + .015, i, f'{m[1]:.2f}', va='center', fontsize=10)
+    a.set_xlim(0, 1.12); a.set_xlabel('emissivity near room temperature'); a.set_title('Shiny metals emit little, almost everything else a lot')
+    b = ax[1]; s_ = 5.670374e-8; e_ = np.linspace(.01, .95, 300); q = 1 / (1 / .95 + 1 / e_ - 1) * s_ * (293.15 ** 4 - 273.15 ** 4); b.plot(e_, q, color=BLUE, lw=2.6)
+    for x, n_, dx, dy in [(.95, 'plain glass:\n93 W/m$^2$', -.04, -40), (.04, 'low-E coating:\n4 W/m$^2$', .09, -3)]: y = 1 / (1 / .95 + 1 / x - 1) * s_ * (293.15 ** 4 - 273.15 ** 4); b.plot(x, y, 'o', color=RED, ms=9); b.text(x + dx, y + dy, n_, color=RED, fontsize=11, ha='right' if x > .5 else 'left')
+    b.set_xlim(0, 1); b.set_ylim(0, 105); b.set_xlabel('emissivity of one pane (the other is 0.95)'); b.set_ylabel('radiated heat between the panes (W/m$^2$)'); b.set_title('A double window, 20 °C and 0 °C')
+    d = ax[2]; x = np.linspace(0, 1, 300); T = (x * 373.15 ** 4 + (1 - x) * 293.15 ** 4) ** .25 - 273.15; d.plot(x, T, color=RED, lw=2.6); d.axhline(100, color=GREY, ls='--'); d.text(.02, 101.5, 'true temperature', color=GREY, fontsize=10.5)
+    for v, n_, dx, dy, ha in [(.05, 'polished pot: reads 26 °C', .04, -3, 'left'), (.95, 'with tape: reads 97 °C', .0, -40, 'right')]: y = (v * 373.15 ** 4 + (1 - v) * 293.15 ** 4) ** .25 - 273.15; d.plot(v, y, 'o', color=INK, ms=9); d.text(v + dx, y + dy, n_, fontsize=11, ha=ha)
+    d.set_xlim(0, 1); d.set_ylim(15, 110); d.set_xlabel('true emissivity'); d.set_ylabel('temperature shown by the camera (°C)'); d.set_title('Infrared camera that assumes a black surface')
+    plt.tight_layout()
+    save('H3043-1-emissivity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

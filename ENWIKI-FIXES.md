@@ -6749,3 +6749,7 @@ Status: proposed, not yet edited.
 ## 1608. Fracture toughness
 - In the section on material values the text says that toughness varies by "approximately 4 orders of magnitude", while the table on the same page runs from 0.0008 (silica aerogel) to 175 MPa·m^1/2 (maraging steel), a factor of about 2·10^5, i.e. more than 5 orders of magnitude.
 - Status: proposed, not yet edited.
+
+## 1609. Emissivity
+- (check in the source before editing) In the history section, the year 1884 appears to be given for Stefan's inference of the T^4 law from Tyndall's data; Stefan published it in 1879, and 1884 is the year of Boltzmann's derivation.
+- Status: proposed, not yet edited.
