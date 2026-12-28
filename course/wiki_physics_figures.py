@@ -73215,6 +73215,21 @@ def _h5016():
     plt.tight_layout()
     save('H5016-1-class-field')
 
+@fig('H4021-1-action')
+def _h4021():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); g, T = 9.81, 2.; t = np.linspace(0, T, 400); x = g / 2 * t * (T - t); a = ax[0]
+    A = (-3, -1.5, 1.5, 3); C = (GREEN, ORANGE, '#8250df', RED)
+    for k, c in zip(A, C): a.plot(t, x + k * np.sin(np.pi * t / T), color=c, lw=1.6, ls='--')
+    a.plot(t, x, color=BLUE, lw=3, label='true path'); a.plot([0, 1, 2], [0, 4.905, 0], color=GREY, lw=1.6, label='two straight segments'); a.scatter([0, 2], [0, 0], color=INK, s=60, zorder=5); a.set_xlabel('time (s)'); a.set_ylabel('height (m)'); a.set_title('Which path does the ball take?'); a.legend(frameon=False, loc='lower center')
+    b = ax[1]; d = np.linspace(-3.6, 3.6, 200); b.plot(d, -32.08 + np.pi ** 2 / 8 * d ** 2, color=INK, lw=2); b.scatter([0], [-32.08], color=BLUE, s=90, zorder=5)
+    for k, c in zip(A, C): b.scatter([k], [-32.08 + np.pi ** 2 / 8 * k ** 2], color=c, s=60, zorder=5)
+    b.text(0, -30.4, 'true path:\n$S=-32.08$ J s', ha='center', fontsize=11, color=BLUE); b.set_xlabel('height deviation $a$ (m)'); b.set_ylabel('action $S$ (J s)'); b.set_title('The action is stationary at the true path')
+    q = ax[2]; n = 61; d = np.linspace(-6, 6, n); z = np.exp(1j * d ** 2 * 1.0); w = 12 / (n - 1); P = np.cumsum(z) * w; P = np.concatenate([[0], P]); q.plot(P.real, P.imag, color=GREY, lw=1)
+    for i in range(n): near = abs(d[i]) < 1.3; q.plot([P[i].real, P[i + 1].real], [P[i].imag, P[i + 1].imag], color=BLUE if near else GREY, lw=3 if near else 1.4)
+    arrow(q, (0, 0), (P[-1].real, P[-1].imag), c=RED, lw=2.2, ms=16); q.text(P[-1].real * .5 + .1, P[-1].imag * .5 - .25, 'sum', color=RED, fontsize=12); q.text(.95, .28, 'paths near\nthe true one', color=BLUE, fontsize=11); q.set_aspect('equal'); q.axis('off'); q.set_title(r'Adding the arrows $e^{iS/\hbar}$')
+    plt.tight_layout()
+    save('H4021-1-action')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

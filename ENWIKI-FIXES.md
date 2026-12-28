@@ -7788,3 +7788,7 @@ Status: proposed, not yet edited.
 ## 1862. Class field theory
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1863. Action (physics)
+- No errors found.
+- Status: proposed, not yet edited.
