@@ -1926,3 +1926,4 @@ import WikiPhysics.LogarithmMain
 import WikiPhysics.BlochTheoremMain
 import WikiPhysics.HiggsMechanismMain
 import WikiPhysics.FermatNumberMain
+import WikiPhysics.ArithmeticFunctionMain
