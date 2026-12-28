@@ -69251,6 +69251,23 @@ def _h3055():
     plt.tight_layout()
     save('H3055-1-moseley')
 
+@fig('H2058-1-philosophy-of-physics')
+def _h2058():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 90, 300); S = np.abs(3 * np.cos(np.radians(t)) - np.cos(np.radians(3 * t)))
+    a.axhspan(0, 2, color='0.88'); a.text(4, .9, 'allowed if outcomes are fixed\nin advance and local', ha='left', fontsize=11, color='0.35'); a.plot(t, S, color=BLUE, lw=2.5, label='quantum theory'); a.axhline(2, color='k', lw=1, ls='--')
+    a.errorbar(45, 2.42, yerr=.2, fmt='o', color=RED, capsize=6, ms=8, lw=2, label='experiment, Delft 2015'); a.plot(45, 2 * 2 ** .5, 'D', color=BLUE); a.text(48, 2.9, '2.83', fontsize=11, color=BLUE)
+    a.set_xlim(0, 90); a.set_ylim(0, 3.7); a.set_xlabel('angle between neighbouring directions (deg)'); a.set_ylabel('|S|'); a.legend(fontsize=11, loc='upper right'); a.set_title("Bell: a philosophical question, measured")
+    b = ax[1]; tt = np.linspace(0, 10, 400); b.plot(tt, 0 * tt, color='k', lw=2.4, label='stays forever')
+    for T, c in [(0, RED), (2, GREEN), (4, BLUE)]: b.plot(tt, np.where(tt > T, (tt - T) ** 4 / 144, 0), color=c, lw=2.2, label=f'starts at T = {T}')
+    b.set_xlim(0, 10); b.set_ylim(-.7, 12); b.set_xlabel('time'); b.set_ylabel('distance from the top'); b.legend(fontsize=11); b.set_title("Norton's dome: one start, many futures")
+    ins = b.inset_axes([.05, .27, .3, .2]); r = np.linspace(-1, 1, 200); ins.plot(r, -np.abs(r) ** 1.5, color='0.4', lw=2.5); ins.plot(0, .1, 'o', color=RED, ms=7); ins.set_ylim(-1.1, .5); ins.axis('off')
+    c = ax[2]; x = np.linspace(0, 2.6, 50); d = 1.4 / 299792458 * 365.25 * 1e6
+    c.plot(x, d * x, color=RED, lw=2.4, label='now of A (walks towards it)'); c.plot(x, -d * x, color=BLUE, lw=2.4, label='now of B (walks away)'); c.axhline(0, color='0.6', ls=':', label='now of someone sitting'); c.axvline(2.5, color='0.4', lw=1); c.text(2.46, -7.3, 'Andromeda', ha='right', fontsize=11)
+    c.annotate('', (2.5, 4.26), (2.5, -4.26), arrowprops=dict(arrowstyle='<->', lw=1.8)); c.text(2.42, .4, '8.5 days', ha='right', fontsize=12); c.set_xlim(0, 2.7); c.set_ylim(-8, 9); c.set_xlabel('distance (million light years)'); c.set_ylabel('time there (days)'); c.legend(fontsize=10.5, loc='upper left'); c.set_title('Whose now?')
+    plt.tight_layout()
+    save('H2058-1-philosophy-of-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

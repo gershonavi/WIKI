@@ -6940,3 +6940,7 @@ Status: proposed, not yet edited.
 ## 1655. Moseley's law
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1656. Philosophy of physics
+- No errors found.
+- Status: proposed, not yet edited.
