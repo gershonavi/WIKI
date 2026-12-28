@@ -16,6 +16,8 @@ import Mathlib
 Experimental axiom: Johnson's 1928 value, 1.27e-23 J/K with an uncertainty of 0.17e-23. Both numbers are
 quoted from memory.
 Not proved: the Wiener–Khinchin theorem, the improper integral, the statistics of the periodogram.
+* `rc_filter`: |1 + iωRC|² = 1 + (ωRC)². `shot_noise`: 2eI for 1 mA. `quantum_corner`: k_BT/h at 300 K is 6.25 THz. `ar1`: values of 1/(1 − 2a cos ω + a²) for a = 0.9.
+* `line_height`, `vibration`, `delay`: worked numbers. `exponential_tail`: d/dP of the exponential tail is −(1/2s²) times itself.
 -/
 
 namespace WikiPhysics.SpectralDensity
@@ -99,6 +101,32 @@ theorem centroid_vs_median : ((3 : ℝ) * 100 + 1 * 1000) / (3 + 1) = 325 ∧ (3
   constructor <;> norm_num
 
 theorem wave_height : 4 * (0.5 : ℝ) = 2 ∧ (0.5 : ℝ) ^ 2 = 0.25 := by constructor <;> norm_num
+
+theorem rc_filter (x : ℝ) : Complex.normSq (1 + x * Complex.I) = 1 + x ^ 2 := by
+  rw [Complex.normSq_apply]; simp; ring
+
+theorem shot_noise : (1.78e-11 : ℝ) ^ 2 < 2 * 1.602176634e-19 * 1e-3 ∧ 2 * 1.602176634e-19 * 1e-3 < (1.8e-11 : ℝ) ^ 2 := by
+  constructor <;> norm_num
+
+theorem quantum_corner : |(1.380649e-23 * 300 / 6.62607015e-34 / 1e12 : ℝ) - 6.25| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem ar1 : (1 / (1 - 2 * 0.9 * 1 + 0.9 ^ 2) : ℝ) = 100 ∧ |(1 / (1 - 2 * 0.9 * (-1) + 0.9 ^ 2) : ℝ) - 0.28| < 0.01 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+
+theorem line_height : ((10 : ℝ) ^ 2 * 10 / 2) / 4 ^ 2 = 31.25 := by norm_num
+
+theorem vibration : |((2 * 3.14159 * 10) ^ 4 * 1e-12 : ℝ) - 1.56e-5| < 0.01e-5 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem delay : (36 / 360 / 100 : ℝ) = 1e-3 := by norm_num
+
+theorem exponential_tail (s P : ℝ) : HasDerivAt (fun p => Real.exp (-(1 / (2 * s ^ 2)) * p)) (-(1 / (2 * s ^ 2)) * Real.exp (-(1 / (2 * s ^ 2)) * P)) P := by
+  have h1 : HasDerivAt (fun p : ℝ => -(1 / (2 * s ^ 2)) * p) (-(1 / (2 * s ^ 2))) P := by
+    have h := (hasDerivAt_id' P).const_mul (-(1 / (2 * s ^ 2)))
+    rwa [mul_one] at h
+  convert h1.exp using 1
+  ring
 
 end
 
