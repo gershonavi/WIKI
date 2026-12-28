@@ -7464,3 +7464,7 @@ Status: proposed, not yet edited.
 ## 1783. Root system
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1784. Potential vorticity
+- The text dates the quasi-geostrophic result of Charney and Stern to 1960, the reference list gives 1962 (J. Atmos. Sci. 19, 159–172, 1962).
+- Status: proposed, not yet edited.

@@ -71612,6 +71612,22 @@ def _l8019():
     plt.tight_layout()
     save('L8019-1-root-system')
 
+@fig('L8020-1-potential-vorticity')
+def _l8020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); x = np.linspace(0, 10, 300); H = 2.2 * np.exp(-((x - 5) / 1.3) ** 2)
+    a = ax[0]; a.fill_between(x, 0, H, color='#b9a58c'); a.plot([0, 10], [10, 10], color='gray', lw=2); a.set_ylim(-0.2, 12.8); a.set_xlim(0, 10)
+    for xc, w, s, c in ((1.2, 1.0, 'spin = f', GREEN), (5.0, 1.12, 'spin = 0.8 f', RED), (8.8, 1.0, 'spin = f', GREEN)):
+        b = 2.2 * np.exp(-((xc - 5) / 1.3) ** 2); a.fill([xc - w / 2, xc + w / 2, xc + w / 2, xc - w / 2], [b + 0.05, b + 0.05, 10, 10], color=c, alpha=0.35, ec=c); a.text(xc, 10.6, s, ha='center', fontsize=11, color=c)
+    a.annotate('', (3.9, 6), (2.0, 6), arrowprops=dict(arrowstyle='->', lw=2)); a.annotate('', (8.0, 6), (6.1, 6), arrowprops=dict(arrowstyle='->', lw=2)); a.set_xticks([]); a.set_ylabel('height (km)'); a.set_title('Shorter and wider column: slower spin')
+    be, U, f0 = 1.62e-11, 15.0, 1.031e-4; X = np.linspace(-3e6, 1.5e7, 20000); d = X[1] - X[0]; h = 1 - 0.1 * np.exp(-(X / 4e5) ** 2); y = v = 0.0; Y = []
+    for i in range(X.size):
+        z = h[i] * f0 - (f0 + be * y); v += z / U * d; y += v * d; Y.append(y)
+    a = ax[1]; a.plot(X / 1e6, np.array(Y) / 1e6, color=BLUE, lw=2.5); a.axvspan(-0.4, 0.4, color='#b9a58c', alpha=0.7); a.axhline(0, color='gray', ls=':'); a.text(-0.55, 0.88, 'ridge,\n1 km', fontsize=11, transform=a.get_xaxis_transform(), ha='right', va='bottom'); a.annotate('', (12.05, -0.0), (6.0, -0.0), arrowprops=dict(arrowstyle='<->', color=RED)); a.text(9, 0.08, '6050 km', color=RED, ha='center', fontsize=11)
+    a.set_xlabel('distance east (1000 km)'); a.set_ylabel('displacement north (1000 km)'); a.set_title('Westerly wind after a ridge')
+    a = ax[2]; z = np.linspace(1, 16, 300); rho = 1.225 * np.exp(-z / 9.0); th = 3.5e-3 + 11.5e-3 / (1 + np.exp(-(z - 10.5) / 0.35)); q = 1e-4 * th / rho * 1e6; a.plot(q, z, color=BLUE, lw=2.5); a.axvline(2, color=RED, ls='--'); a.text(2.3, 3, '2 PVU:\ntropopause', color=RED, fontsize=12); a.text(5.5, 14.6, 'stratosphere', fontsize=12, ha='right'); a.set_xlabel('potential vorticity (PVU)'); a.set_ylabel('height (km)'); a.set_title('A label for stratospheric air')
+    plt.tight_layout()
+    save('L8020-1-potential-vorticity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
