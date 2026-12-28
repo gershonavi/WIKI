@@ -8,6 +8,7 @@ import WikiPhysics.Basic
 * `example_unitary`, `eigen_plus`, `eigen_minus`: the matrix (1/5)(3, 4i; 4i, 3).
 * `norm_two`: the general 2×2 form preserves length. `hadamard_sq`, `parameters`, `parseval`, `cayley`, `average`.
 * The spectral theorem and the parameter count as a dimension are not proved here (the count is only the arithmetic).
+* `rabi_unitary`: cos² + sin² = 1 for the two-level evolution. `householder`: the reflection taking (3,4) to (5,0), and P² = I.
 -/
 
 namespace WikiPhysics.UnitaryMatrixBasics
@@ -70,6 +71,15 @@ theorem average (t : ℝ) : (((Real.cos t + Real.cos (-t)) / 2 : ℝ)) = Real.co
   constructor
   · rw [Real.cos_neg]; ring
   · rw [Real.sin_neg]; ring
+
+theorem rabi_unitary (x : ℝ) : Real.cos x ^ 2 + Real.sin x ^ 2 = 1 ∧ Real.sin (Real.pi / 2) ^ 2 = 1 := by
+  constructor
+  · rw [add_comm]; exact Real.sin_sq_add_cos_sq x
+  · rw [Real.sin_pi_div_two]; norm_num
+
+theorem householder : (0.6 * 3 + 0.8 * 4 : ℚ) = 5 ∧ (0.8 * 3 - 0.6 * 4 : ℚ) = 0 ∧ (0.6 ^ 2 + 0.8 ^ 2 : ℚ) = 1 ∧
+    (0.6 * 0.8 + 0.8 * (-0.6) : ℚ) = 0 ∧ (1 - 2 * (-2) ^ 2 / 20 : ℚ) = 0.6 ∧ (0 - 2 * ((-2) * 4) / 20 : ℚ) = 0.8 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
 
 end
 
