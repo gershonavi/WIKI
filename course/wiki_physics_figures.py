@@ -74385,6 +74385,27 @@ def _h4040():
     plt.tight_layout()
     save('H4040-1-hydrogen-bond')
 
+@fig('H5033-1-zeeman')
+def _h5033():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for y0, name, L in ((1.55, 'D$_1$ (589.6 nm)', [(-4/3, 3, 0), (-2/3, 3, 1), (2/3, 3, 1), (4/3, 3, 0)]), (0, 'D$_2$ (589.0 nm)', [(-5/3, 1, 0), (-1, 3, 0), (-1/3, 4, 1), (1/3, 4, 1), (1, 3, 0), (5/3, 1, 0)])):
+        a.axhline(y0, color=INK, lw=1); a.text(-2.25, y0 + .3, name, fontsize=12)
+        for x, w, pi in L: a.plot([x, x], [y0, y0 + (.15 * w if pi else -.15 * w)], color=RED if pi else BLUE, lw=4)
+    a.axvline(0, color=GREY, ls=':', lw=1.2); a.text(-2.25, 2.35, 'up (red): $\\pi$, polarised along $B$', color=RED, fontsize=11); a.text(-2.25, -.85, 'down (blue): $\\sigma$, polarised across $B$', color=BLUE, fontsize=11)
+    a.set_xlim(-2.3, 2.3); a.set_ylim(-1, 2.6); a.set_yticks([]); a.spines['left'].set_visible(False); a.set_xticks([-5/3, -1, -1/3, 1/3, 1, 5/3]); a.set_xticklabels(['-5/3', '-1', '-1/3', '1/3', '1', '5/3']); a.set_xlabel('shift in units of $\\mu_B B$'); a.set_title('Sodium lines in a weak field')
+    b = ax[1]; x = np.linspace(0, 3.2, 300); b.plot(x, .5 + 2 * x, color=BLUE, lw=2); b.plot(x, .5 - 2 * x, color=BLUE, lw=2)
+    r = np.sqrt((x + .5) ** 2 + 2); q = np.sqrt((x - .5) ** 2 + 2)
+    b.plot(x, .5 * (x - .5 + r), color=BLUE, lw=2); b.plot(x, .5 * (x - .5 - r), color=RED, lw=2); b.plot(x, .5 * (-x - .5 + q), color=BLUE, lw=2); b.plot(x, .5 * (-x - .5 - q), color=RED, lw=2)
+    b.text(-.08, .5, '$P_{3/2}$', ha='right', color=BLUE, fontsize=12); b.text(-.08, -1, '$P_{1/2}$', ha='right', color=RED, fontsize=12)
+    for y, s in ((6.9, '2'), (3.2, '1'), (-.62, '0'), (-3.42, '-1'), (-5.9, '-2')): b.text(3.28, y, s, fontsize=12, va='center')
+    b.text(3.0, 7.7, '$m_l+2m_s$', fontsize=11); b.set_xlim(-.55, 3.7); b.set_ylim(-6.3, 8.2); b.set_xlabel('$\\mu_B B/A$'); b.set_ylabel('energy / $A$'); b.set_title('From weak field (Zeeman)\nto strong field (Paschen-Back)')
+    c_ = ax[2]; d = np.linspace(-30, 30, 800); s = 4.05 / 2.3548; pr = lambda u: np.exp(-u * u / 2 / s / s)
+    for k, (B, off) in enumerate(((0, 0), (.1, 1.1), (.3, 2.2))):
+        D = 46.36 * B; y = 1 - .8 * (.5 * pr(d) + .25 * pr(d - D) + .25 * pr(d + D)); c_.plot(d, y + off, color=(INK, GREEN, BLUE)[k], lw=2); c_.text(-29, off + 1.05, f'$B={B:g}$ T', color=(INK, GREEN, BLUE)[k], fontsize=12)
+    c_.set_ylim(0, 3.6); c_.set_yticks([]); c_.set_xlabel('distance from 630.25 nm (picometres)'); c_.set_ylabel('brightness (curves shifted up)'); c_.set_title('An iron absorption line, $g=2.5$,\nseen from the side of the field')
+    plt.tight_layout()
+    save('H5033-1-zeeman')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

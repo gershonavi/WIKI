@@ -8020,3 +8020,7 @@ Status: proposed, not yet edited.
 - Strength: the article gives 1–2 kJ/mol as the lower end of the range in one place and 4.2 kJ/mol (1 kcal/mol) in another; the two should be made consistent. Check against the live text before editing.
 - Bifurcated hydrogen bonds: the energy is given as "−14 or 167 kJ/mol" for two systems; the second value has the opposite sign and is as large as the strongest known hydrogen bonds, so it needs checking against the source.
 - Status: proposed, not yet edited.
+
+## 1919. Zeeman effect
+- No errors found (the copy that was read had lost most of its formulas, so only the text and the Lyman-alpha tables were checked).
+- Status: proposed, not yet edited.
