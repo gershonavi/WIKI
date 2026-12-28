@@ -67494,6 +67494,26 @@ def _h2043():
     plt.tight_layout()
     save('H2043-1-molecular-physics')
 
+@fig('L2336-1-constitutive-equation')
+def _l2336():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e = np.linspace(0, 1, 300)
+    ax[0].plot(e, e, color=BLUE, lw=2.5, label='linear elastic (Hooke)')
+    ax[0].plot(e, np.minimum(e, 0.4 + 0.06 * (e - 0.4)), color=RED, lw=2.5, label='elastic, then plastic')
+    x0 = 0.8; s0 = 0.4 + 0.06 * (x0 - 0.4); ax[0].plot([x0, x0 - s0], [s0, 0], color=RED, ls='--', lw=1.5); ax[0].text(0.5, 0.02, 'unloading', color=RED, fontsize=10)
+    ax[0].plot(e, 0.25 * e + 0.55 * e ** 5, color=GREEN, lw=2.5, label='rubber-like')
+    ax[0].set_xlabel('strain (scaled)'); ax[0].set_ylabel('stress (scaled)'); ax[0].set_title('Solids: stress follows strain'); ax[0].legend(fontsize=10)
+    g = np.linspace(0, 3, 300)
+    for y, c, s in [(g, BLUE, 'Newtonian: water, oil'), (1.6 * g ** 0.4, RED, 'shear-thinning: paint'), (0.35 * g ** 2, GREEN, 'shear-thickening: starch in water'), (1.0 + 0.45 * g, 'gray', 'yield stress: toothpaste')]:
+        ax[1].plot(g, y, color=c, lw=2.5, label=s)
+    ax[1].set_xlabel('shear rate (scaled)'); ax[1].set_ylabel('shear stress (scaled)'); ax[1].set_title('Fluids: stress follows the rate'); ax[1].legend(fontsize=10); ax[1].set_ylim(0, 4.6)
+    t = np.linspace(0, 5, 300)
+    ax[2].plot(t, np.exp(-t), color=BLUE, lw=2.5, label='Maxwell: stress at fixed strain'); ax[2].plot(t, 1 - np.exp(-t), color=RED, lw=2.5, label='Kelvin-Voigt: strain at fixed stress')
+    ax[2].plot([1, 1], [0, 1 - np.exp(-1)], 'k:'); ax[2].plot([1, 1], [np.exp(-1), 1 - np.exp(-1)], 'ko', ms=6); ax[2].text(1.12, 0.38, '37%', fontsize=11); ax[2].text(1.12, 0.55, '63%', fontsize=11)
+    ax[2].set_xlabel('time / relaxation time'); ax[2].set_ylabel('fraction of the initial or final value'); ax[2].set_title('In between: time matters'); ax[2].legend(fontsize=10, loc='center right')
+    plt.tight_layout()
+    save('L2336-1-constitutive-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

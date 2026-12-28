@@ -6585,3 +6585,7 @@ Status: proposed, not yet edited.
 ## 1568. Molecular physics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1569. Constitutive equation
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.
