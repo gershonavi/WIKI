@@ -1553,3 +1553,4 @@ import WikiPhysics.ScrewTheory
 import WikiPhysics.CoulombBlockade
 import WikiPhysics.DarkEnergyBasics
 import WikiPhysics.SpaceChargeBasics
+import WikiPhysics.QuantumMonteCarlo
