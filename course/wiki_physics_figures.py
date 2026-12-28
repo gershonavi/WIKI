@@ -67825,6 +67825,22 @@ def _l2338():
     plt.tight_layout()
     save('L2338-1-sunyaev-zeldovich')
 
+@fig('L5447-1-opticks')
+def _l5447():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); from matplotlib.patches import Polygon
+    a = ax[0]
+    for x0, s in [(2.2, 1), (7.3, 1)]: a.add_patch(Polygon([[x0-0.7, 2.2], [x0+0.7, 2.2], [x0, 4.0]], fc='#dbe9ff', ec=BLUE, lw=1.5))
+    a.plot([0, 1.95], [1.95, 3.0], color=INK, lw=4, alpha=0.6); cols = ['#d1242f', '#e16f24', '#e0b000', '#1a7f37', '#1f6feb', '#6f42c1']
+    for i, c_ in enumerate(cols): a.plot([2.4, 5.0], [3.05, 3.75-0.45*i-0.35], color=c_, lw=2.2)
+    a.plot([5, 5], [4.6, 2.13], color=INK, lw=4); a.plot([5, 5], [1.97, 0.4], color=INK, lw=4); a.plot([5.0, 7.05], [2.05, 2.85], color=cols[3], lw=2.4); a.plot([7.5, 9.8], [2.85, 1.7], color=cols[3], lw=2.4)
+    a.text(0.0, 1.45, 'sunlight', fontsize=10); a.text(5.0, 4.75, 'screen with a hole', ha='center', fontsize=10); a.text(8.2, 1.2, 'still green', fontsize=11, color=cols[3]); a.set_xlim(0, 10); a.set_ylim(0, 5.3); a.axis('off'); a.set_title('The crucial experiment')
+    a = ax[1]; r = np.linspace(-1, 1, 500); X, Y = np.meshgrid(r, r); D = (X**2+Y**2)*4.2; a.imshow(np.sin(np.pi*D)**2*np.where(X**2+Y**2 < 1, 1, np.nan), cmap='YlOrBr_r', extent=(-1, 1, -1, 1)); a.axis('off')
+    for m, s in [(0.5, '1'), (1.5, '3'), (2.5, '5'), (3.5, '7')]: a.text(np.sqrt(m/4.2), 0, s, ha='center', va='center', fontsize=9, color=INK, bbox=dict(fc='white', ec='none', pad=0.8, alpha=0.8))
+    a.set_title('Rings: squared radii 1 : 3 : 5 : 7')
+    a = ax[2]; D_ = np.linspace(1, 15, 100); a.semilogy(D_, D_*10/55, color=RED, lw=2.4, label="Newton: 1/55 of the lens"); a.semilogy(D_, 2.44*550e-9*1.0/(D_/100)*1000, color=BLUE, lw=2.4, label='diffraction, focal length 1 m'); a.plot(10, 1.82, 'o', color=INK); a.text(9.7, 2.5, '1.8 mm', ha='right', fontsize=10); a.set_ylim(3e-3, 30); a.set_xlabel('lens diameter (cm)'); a.set_ylabel('smallest spot (mm)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Why Newton turned to mirrors')
+    plt.tight_layout()
+    save('L5447-1-opticks')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
