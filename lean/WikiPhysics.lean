@@ -1886,3 +1886,4 @@ import WikiPhysics.StefanBoltzmannBasics
 import WikiPhysics.GlobalFieldMain
 import WikiPhysics.EddingtonExperiment
 import WikiPhysics.GaloisExtensionMain
+import WikiPhysics.FundamentalArithmeticMain
