@@ -7252,3 +7252,7 @@ Status: proposed, not yet edited.
 ## 1731. Debye length
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1732. Angle of attack
+- No errors found.
+- Status: proposed, not yet edited.

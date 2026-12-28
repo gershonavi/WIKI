@@ -70734,6 +70734,23 @@ def _h1063():
     plt.tight_layout()
     save('H1063-1-debye-length')
 
+@fig('H2074-1-angle-of-attack')
+def _h2074():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); th = np.radians(12); ga = np.radians(-9); s = np.linspace(0, 1, 100); y = .55 * (.2969 * np.sqrt(s) - .126 * s - .3516 * s ** 2 + .2843 * s ** 3 - .1036 * s ** 4); X = np.r_[s, s[::-1]] * 3; Y = np.r_[y, -.6 * y[::-1]] * 3
+    X = 3 - X; R = lambda px, py, t: (px * np.cos(t) - py * np.sin(t), px * np.sin(t) + py * np.cos(t)); a.fill(*R(X, Y, th), color='0.75', ec='k'); L = 4.6
+    for t, c, n in [(0, '0.5', 'horizon'), (th, 'k', 'chord (nose)'), (ga, BLUE, 'motion')]: a.plot([0, L * np.cos(t)], [0, L * np.sin(t)], color=c, lw=1.8, ls='--' if t == 0 else '-'); a.text(L * np.cos(t) + .08, L * np.sin(t), n, va='center', fontsize=11.5, color=c)
+    a.annotate('', (L * np.cos(ga), L * np.sin(ga)), (3.6 * np.cos(ga), 3.6 * np.sin(ga)), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.5))
+    for r, t0, t1, c, l in [(4.2, ga, th, RED, r'$\alpha$'), (3.7, 0, th, 'k', r'$\theta$'), (3.45, ga, 0, BLUE, r'$\gamma$')]: q = np.linspace(t0, t1, 30); a.plot(r * np.cos(q), r * np.sin(q), color=c, lw=2); a.text((r + .14) * np.cos((t0 + t1) / 2 + (.045 if c == RED else 0)), (r + .14) * np.sin((t0 + t1) / 2 + (.045 if c == RED else 0)), l, fontsize=15, color=c, va='center')
+    a.set_xlim(-.2, 6.3); a.set_ylim(-1.6, 2.1); a.set_title(r'$\alpha=\theta-\gamma$')
+    b = ax[1]; d = np.linspace(-4, 26, 400); inf = 2 * np.pi * np.radians(d + 2); f = .0817 * (d + 2); st = np.where(d < 14, f, 0); k = d >= 14; st[k] = 1.307 + .29 * np.sin(np.clip((d[k] - 14) / 3.5, 0, 1) * np.pi / 2) - .75 * np.clip((d[k] - 17.5) / 6, 0, 1) ** .8
+    b.plot(d[d < 14], inf[d < 14], color='0.5', ls='--', lw=2, label=r'infinite wing, $2\pi$ per radian'); b.plot(d, st, color=BLUE, lw=2.6, label='light aircraft wing'); b.plot(d[d > 0], 2 * np.sin(np.radians(d[d > 0])) ** 2, color=GREEN, lw=1.8, ls=':', label="Newton's impact theory"); b.axvspan(17.5, 26, color=RED, alpha=.1); b.text(21.8, .25, 'stalled', color=RED, fontsize=12, ha='center'); b.axhline(0, color='k', lw=.8)
+    b.set_xlim(-4, 26); b.set_ylim(-.3, 2.1); b.set_xlabel('angle of attack (deg)'); b.set_ylabel('lift coefficient'); b.legend(fontsize=10.5, loc='upper left'); b.set_title('Lift grows, then collapses')
+    c = ax[2]; v = np.linspace(25.96, 75, 200); al = lambda v, n=1: 2 * 10700 * n / (1.225 * v ** 2 * 16.2) / .0817 - 2; c.plot(v, al(v), color=BLUE, lw=2.5, label='level flight'); w = v[v > 36.7]; c.plot(w, al(w, 2), color=RED, lw=2.5, label='60 deg banked turn (double load)'); c.axhline(17.6, color='k', ls=':'); c.text(74, 17.9, 'critical angle', ha='right', fontsize=11); c.plot([25.96, 36.7], [17.6, 17.6], 'o', color='k'); c.text(26.5, 16.2, '26 m/s', fontsize=11); c.text(37.6, 16.2, '37 m/s', fontsize=11)
+    c.set_xlim(20, 75); c.set_ylim(-2, 21); c.set_xlabel('speed (m/s)'); c.set_ylabel('angle of attack needed (deg)'); c.legend(fontsize=11, loc='center right'); c.set_title('Slower means steeper')
+    plt.tight_layout()
+    save('H2074-1-angle-of-attack')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
