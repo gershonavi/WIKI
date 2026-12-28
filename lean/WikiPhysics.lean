@@ -1563,3 +1563,4 @@ import WikiPhysics.TransitionMetalBasics
 import WikiPhysics.Diffeomorphism
 import WikiPhysics.SackurTetrodeEquation
 import WikiPhysics.MieScattering
+import WikiPhysics.EinsteinSolidModel
