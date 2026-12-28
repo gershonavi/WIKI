@@ -6512,3 +6512,7 @@ Status: proposed, not yet edited.
 ## 1550. Diffeomorphism
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1551. Alvin M. Weinberg
+- The article says the Homogeneous Reactor Experiment "went into operation in 1950". The ORNL page "ORNL's Thirteen Nuclear Reactors" describes it as going critical in 1952 (that page itself carries an inconsistent heading year, 1957); 1950 is likely the start of construction. Verify with an ORNL report and correct the year.
+- Status: proposed, not yet edited.

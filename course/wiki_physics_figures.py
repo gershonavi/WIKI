@@ -67085,6 +67085,30 @@ def _h1032():
     plt.tight_layout()
     save('H1032-1-diffeomorphism')
 
+@fig('L4447-1-weinberg')
+def _l4447():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.6, 1]})
+    a = ax[0]
+    ev = [(1915, 'born in Chicago (April 20)'), (1939, 'PhD in mathematical biophysics, University of Chicago'),
+          (1941, 'joins the Metallurgical Laboratory; works with Eugene Wigner'), (1945, 'moves to Oak Ridge'),
+          (1948, 'director of research, Oak Ridge National Laboratory'), (1954, 'Aircraft Reactor Experiment: first molten-salt reactor'),
+          (1955, 'director of the laboratory (until 1973)'), (1958, 'textbook with Wigner on neutron chain reactors'),
+          (1965, 'Molten-Salt Reactor Experiment begins'), (1967, 'book: Reflections on Big Science'),
+          (1972, 'article: Science and Trans-Science'), (1973, 'removed as director'),
+          (1975, 'founds the Institute for Energy Analysis'), (1980, 'Enrico Fermi Award'), (2006, 'dies in Oak Ridge (October 18)')]
+    a.axvline(0, color='k', lw=1.5); n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        a.plot(0, n - i, 'o', color=BLUE); a.text(0.03, n - i, f'{y}   {t}', va='center', fontsize=10)
+    a.set_xlim(-0.05, 1); a.set_ylim(0.3, n + 0.7); a.axis('off'); a.set_title('Alvin Weinberg: life and work')
+    b = ax[1]
+    v = [0.0013, 0.0035, 0.66]
+    b.barh(['heavy water\n(per molecule)', 'graphite\n(per atom)', 'ordinary water\n(per molecule)'], v, color=[GREEN, 'gray', BLUE], height=0.55)
+    b.set_xscale('log'); b.set_xlim(5e-4, 3)
+    for i, x in enumerate(v): b.text(x * 1.15, i, f'{x} barn', va='center', fontsize=10)
+    b.set_xlabel('absorption of slow neutrons (approximate)'); b.set_title('Why cooling a reactor with water was disputed')
+    plt.tight_layout()
+    save('L4447-1-weinberg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
