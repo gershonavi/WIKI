@@ -1808,3 +1808,4 @@ import WikiPhysics.XRaysMain
 import WikiPhysics.DiffractionLimit
 import WikiPhysics.PolynomialMain
 import WikiPhysics.PyrometerBasics
+import WikiPhysics.FlashLamp
