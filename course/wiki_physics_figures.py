@@ -72592,6 +72592,26 @@ def _l7023():
     plt.tight_layout()
     save('L7023-1-shubnikov')
 
+@fig('L7012-1-lambda-point')
+def _l7012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    s = np.linspace(0, 1, 60); T = 1.762 + (2.1768 - 1.762) * (1 - s); x = (2.1768 - T); P = 0.0498 + 113.6 * x - (113.6 * 0.4148 - 29.675) / 0.4148**2 * x**2
+    a.plot(T, P, color=RED, lw=2.8, label='lambda line')
+    tm = np.array([1.0, 1.4, 1.762, 2.0, 2.5, 3.0, 3.5]); pm = np.array([25.0, 25.9, 29.73, 37, 54, 74, 97]); a.plot(tm, pm, color='k', lw=2.2, label='freezing')
+    a.plot([1, 1.5, 2.1768, 2.6, 3, 3.5, 4.2222, 4.7, 5.195], [0.0002, 0.0047, 0.0498, 0.123, 0.237, 0.466, 1.0, 1.52, 2.24], color=BLUE, lw=2.2, label='boiling')
+    a.plot([2.1768, 1.762], [0.0498, 29.725], 'o', color=RED, ms=9); a.text(1.12, 11, 'helium II', fontsize=12); a.text(3.1, 16, 'helium I', fontsize=12); a.text(1.15, 34.5, 'solid', fontsize=12)
+    a.set_xlim(1, 5.3); a.set_ylim(-1, 40); a.set_xlabel('temperature (K)'); a.set_ylabel('pressure (atm)'); a.legend(loc='upper right'); a.set_title('Phases of helium-4')
+    b = ax[1]; al = -0.0127; t = np.logspace(-9, -1.6, 300)
+    f = lambda A, t: A * (t**(-al) - 1) / al
+    b.plot(-t * 2.1768e3, f(1.0, t) + 4.2, color=BLUE, lw=2.6); b.plot(t * 2.1768e3, f(1.053, t) + 0.1, color=RED, lw=2.6)
+    b.set_xlim(-40, 40); b.set_ylim(0, 24); b.set_xlabel('T - transition temperature (mK)'); b.set_ylabel('specific heat (relative units)'); b.text(-36, 12, 'helium II', color=BLUE); b.text(17, 7, 'helium I', color=RED); b.set_title('The lambda shape')
+    d = ax[2]
+    for i, (v, e, c) in enumerate(((-0.0127, 0.0003, RED), (2 - 3 * 0.67169, 0.00021, BLUE), (2 - 3 / (3 - 1.51136), 3 * 0.00022 / (3 - 1.51136)**2, GREEN))): d.errorbar(i, v, e, fmt='o', color=c, ms=9, capsize=7, lw=2)
+    d.set_xticks(range(3)); d.set_xticklabels(['Space Shuttle\nexperiment', 'computer\nsimulation', 'conformal\nbootstrap']); d.set_xlim(-0.6, 2.6); d.set_ylim(-0.0165, -0.0115); d.set_ylabel('critical exponent alpha'); d.set_title('An open disagreement')
+    plt.tight_layout()
+    save('L7012-1-lambda-point')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
