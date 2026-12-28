@@ -7839,3 +7839,7 @@ Status: proposed, not yet edited.
 ## 1874. Local field
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1875. Hamiltonian mechanics
+- No errors found.
+- Status: proposed, not yet edited.

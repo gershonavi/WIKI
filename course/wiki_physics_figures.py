@@ -73479,6 +73479,31 @@ def _h5020():
     plt.tight_layout()
     save('H5020-1-local-field')
 
+@fig('H5021-1-hamiltonian')
+def _h5021():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    q = np.linspace(-1.6 * np.pi, 1.6 * np.pi, 400); p = np.linspace(-3.4, 3.4, 300); Q, P = np.meshgrid(q, p); H = P ** 2 / 2 - np.cos(Q)
+    a.contour(Q, P, H, levels=[-.8, -.4, .1, .6], colors=BLUE, linewidths=1.3); a.contour(Q, P, H, levels=[1.0], colors=RED, linewidths=2.4); a.contour(Q, P, H, levels=[1.7, 2.8, 4.2], colors=GREEN, linewidths=1.3)
+    g1, g2 = np.meshgrid(np.linspace(-4.6, 4.6, 14), np.linspace(-3, 3, 11)); a.quiver(g1, g2, g2, -np.sin(g1), color=GREY, alpha=.75, width=.0028, scale=60)
+    a.text(0, .08, 'swinging', color=BLUE, ha='center', fontsize=11, bbox=dict(fc='white', ec='none', pad=1)); a.text(0, 2.78, 'going round', color=GREEN, ha='center', fontsize=11, bbox=dict(fc='white', ec='none', pad=1)); a.text(2.2, 1.35, 'separatrix', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=1))
+    a.set_xlabel('angle $q$'); a.set_ylabel('momentum $p$'); a.set_title('Pendulum: contours of $H$ are the motions'); a.set_xticks([-np.pi, 0, np.pi]); a.set_xticklabels([r'$-\pi$', '0', r'$\pi$'])
+    b = ax[1]; b.contour(Q, P, H, levels=[-.6, 0, .6, 1.0, 1.8], colors=GREY, linewidths=.7)
+    th = np.linspace(0, 2 * np.pi, 400); x = .9 + .45 * np.cos(th); y = .9 + .45 * np.sin(th)
+    def adv(x, y, T, n=400):
+        d = T / n
+        for _ in range(n): y = y - d / 2 * np.sin(x); x = x + d * y; y = y - d / 2 * np.sin(x)
+        return x, y
+    for T, c_ in ((0, BLUE), (1.6, ORANGE), (3.4, GREEN), (6.2, RED)):
+        X, Y = adv(x, y, T); ar = .5 * abs(np.sum(X * np.roll(Y, -1) - np.roll(X, -1) * Y)); b.fill(X, Y, color=c_, alpha=.45); b.plot(X, Y, color=c_, lw=1.4, label=f't = {T}, area {ar:.3f}')
+    b.set_xlim(-3.4, 3.6); b.set_ylim(-2.6, 2.9); b.legend(frameon=False, fontsize=10, loc='upper left', ncol=2); b.set_xlabel('angle $q$'); b.set_ylabel('momentum $p$'); b.set_title('A blob of initial states: new shape, same area')
+    r = ax[2]; h_ = .1; N = 400; q1, p1, q2, p2 = 1., 0., 1., 0.; e1, e2 = [.5], [.5]
+    for _ in range(N):
+        q1, p1 = q1 + h_ * p1, p1 - h_ * q1; p2 -= h_ * q2; q2 += h_ * p2; e1.append((q1 ** 2 + p1 ** 2) / 2); e2.append((q2 ** 2 + p2 ** 2) / 2)
+    t = np.arange(N + 1) * h_; r.semilogy(t, e1, color=RED, lw=2, label='ordinary step (Euler)'); r.semilogy(t, e2, color=BLUE, lw=2, label='step that keeps areas'); r.axhline(.5, color=GREY, ls='--', lw=1)
+    r.set_xlabel('time'); r.set_ylabel('computed energy (true value 0.5)'); r.legend(frameon=False); r.set_title('Oscillator on a computer, step 0.1')
+    plt.tight_layout()
+    save('H5021-1-hamiltonian')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
