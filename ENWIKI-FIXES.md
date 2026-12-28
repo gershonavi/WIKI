@@ -7292,3 +7292,7 @@ Status: proposed, not yet edited.
 ## 1741. Wavenumber
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1742. Euler's totient function
+- No errors found.
+- Status: proposed, not yet edited.

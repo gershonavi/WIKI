@@ -70884,6 +70884,26 @@ def _h1067():
     plt.tight_layout()
     save('H1067-1-wavenumber')
 
+@fig('H1068-1-euler-totient')
+def _h1068():
+    N = 1000; ph = np.arange(N + 1)
+    for p in range(2, N + 1):
+        if ph[p] == p: ph[p::p] -= ph[p::p] // p
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; n = np.arange(1, N + 1); pr = np.array([ph[k] == k - 1 for k in n]); th = n % 30 == 0; a.plot(n, ph[1:], '.', color=GREY, ms=3); a.plot(n[pr], ph[1:][pr], '.', color=BLUE, ms=4.5, label='primes: $n-1$'); a.plot(n[th], ph[1:][th], '.', color=RED, ms=7, label='multiples of 30'); a.plot(n, 6 / np.pi ** 2 * n, color=GREEN, lw=1.6, label='average: $6n/\\pi^2$'); a.legend(frameon=False); a.set_xlabel('$n$'); a.set_ylabel(r'$\varphi(n)$'); a.set_title('Values up to 1000')
+    b = ax[1]; th = lambda k: np.pi / 2 - 2 * np.pi * k / 12
+    for x0, s, col in ((-1.45, 5, BLUE), (1.45, 4, RED)):
+        P = [(x0 + np.cos(th(k)), np.sin(th(k))) for k in range(12)]; path = [0]
+        while True:
+            path.append((path[-1] + s) % 12)
+            if path[-1] == 0: break
+        for u, v in zip(path, path[1:]): b.plot(*zip(P[u], P[v]), color=col, lw=1.4)
+        for k in range(12): c0 = np.gcd(k, 12) == 1; b.plot(*P[k], 'o', color=GREEN if c0 else '#c9ced6', ms=17); b.text(*P[k], str(k if k else 12), ha='center', va='center', color='white' if c0 else INK, fontsize=9.5)
+        b.text(x0, -1.5, 'steps of %d: %s' % (s, 'all 12 hours' if s == 5 else 'only 3 hours'), ha='center', color=col)
+    b.set_xlim(-2.8, 2.8); b.set_ylim(-1.8, 1.4); b.set_aspect('equal'); b.axis('off'); b.set_title(r'$\varphi(12)=4$: 1, 5, 7, 11 (green)')
+    c_ = ax[2]; S = np.cumsum(ph[1:]) / n ** 2.; c_.semilogx(n[4:], S[4:], color=BLUE, lw=1.6); c_.axhline(3 / np.pi ** 2, color=RED, ls='--'); c_.text(6, 3 / np.pi ** 2 - .012, r'$3/\pi^2=0.3040$', color=RED); c_.set_ylim(.26, .45); c_.set_xlabel('$N$'); c_.set_ylabel(r'$\frac{1}{N^2}\sum_{n\leq N}\varphi(n)$', fontsize=13); c_.set_title('Average size')
+    plt.tight_layout()
+    save('H1068-1-euler-totient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
