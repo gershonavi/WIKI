@@ -7414,3 +7414,8 @@ Status: proposed, not yet edited.
 ## 1771. Oscillator strength
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1772. Andrew Strominger
+- The infobox dates the thesis to 1981, the text says that he received the PhD in 1982; the two should agree.
+- The text says that he moved to Santa Barbara for the founding of the Kavli Institute for Theoretical Physics, which was founded in 1979, while he joined the faculty in 1986.
+- Status: proposed, not yet edited.

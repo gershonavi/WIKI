@@ -71431,6 +71431,23 @@ def _l8009():
     plt.tight_layout()
     save('L8009-1-oscillator-strength')
 
+@fig('L8013-1-strominger')
+def _l8013():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 7.6), gridspec_kw=dict(height_ratios=[1, 1.3]))
+    a = ax[0]; a.axis('off'); a.set_xlim(1975, 2024); a.set_ylim(-1.5, 1.6)
+    for x0, x1, c, t in ((1975, 1982, '#9ec5e8', 'studies'), (1982, 1986, 'lightgray', 'IAS'), (1986, 1997, '#f4c28e', 'Santa Barbara'), (1997, 2024, '#a8d5a2', 'Harvard')):
+        a.fill_between([x0, x1], -0.13, 0.13, color=c); a.text((x0 + x1) / 2, 0, t, ha='center', va='center', fontsize=11)
+    for y, t, h in ((1985, 'Calabi-Yau\nspaces', 0.45), (1992, 'CGHS model', -0.5), (1996, 'black hole states\ncounted; SYZ', 0.6), (2001, 'dS/CFT', -0.5), (2009, 'Kerr/CFT', 0.45), (2016, 'soft hair,\nspin memory', -0.5), (2017, 'Breakthrough\nPrize', 0.45)):
+        a.plot([y, y], [0.13 * np.sign(h), h - 0.08 * np.sign(h)], color='gray', lw=1); a.text(y, h, '%d\n%s' % (y, t), ha='center', va='bottom' if h > 0 else 'top', fontsize=11)
+    N = 400; p = [1] + [0] * N
+    for k in range(1, N + 1):
+        for i in range(k, N + 1): p[i] += p[i - k]
+    b = ax[1]; n = np.array([1, 2, 5, 10, 20, 50, 100, 200, 400]); b.plot(np.sqrt(n), [np.log(float(p[i])) for i in n], 'o', color=RED, ms=9, label='counted: ways to split n units of momentum')
+    x = np.linspace(0.8, 20.5, 200); b.plot(x, 2 * np.pi * x / np.sqrt(6), color=BLUE, lw=2.5, label='leading law: 2 pi sqrt(c n / 6), c = 1'); b.plot(x, 2 * np.pi * x / np.sqrt(6) - np.log(4 * np.sqrt(3) * x ** 2), color=GREEN, lw=2, ls='--', label='with the Hardy-Ramanujan correction')
+    b.set_ylim(0, 55); b.set_xlabel('square root of n'); b.set_ylabel('entropy = log(number of states)'); b.set_title('Counting states gives an entropy that grows as a square root'); b.legend(fontsize=11)
+    plt.tight_layout()
+    save('L8013-1-strominger')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
