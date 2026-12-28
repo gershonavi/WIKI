@@ -1764,3 +1764,4 @@ import WikiPhysics.LeviCivitaConnection
 import WikiPhysics.GeoidShape
 import WikiPhysics.CoprimeIntegersBasics
 import WikiPhysics.ProofTheoryBasics
+import WikiPhysics.SIDerivedUnit
