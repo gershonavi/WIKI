@@ -1883,3 +1883,4 @@ import WikiPhysics.ModularGroupBasics
 import WikiPhysics.GellMannNishijima
 import WikiPhysics.UnitDistanceLessons
 import WikiPhysics.StefanBoltzmannBasics
+import WikiPhysics.GlobalFieldMain
