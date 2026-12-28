@@ -7191,3 +7191,7 @@ Status: proposed, not yet edited.
 ## 1716. Indium antimonide
 - The infobox lists the electron mobility as "7.7 mC·s·g−1", an unusual unit produced by a conversion; it equals 7.7 m²/(V·s), i.e. 77,000 cm²/(V·s), and should be shown in the customary unit.
 - Status: proposed, not yet edited.
+
+## 1717. Unit vector
+- No errors found.
+- Status: proposed, not yet edited.

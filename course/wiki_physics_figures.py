@@ -70430,6 +70430,24 @@ def _l4472():
     plt.tight_layout()
     save('L4472-1-indium-antimonide')
 
+@fig('H1053-1-unit-vector')
+def _h1053():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 300)
+    a.plot(np.cos(t), np.sin(t), color=GREY, lw=1.2, ls='--'); arrow(a, (0, 0), (3, 4), c=BLUE, lw=2.4, ms=18); arrow(a, (0, 0), (.6, .8), c=RED, lw=3, ms=16); a.text(3.05, 3.7, '$v=(3,4)$, length 5', color=BLUE); a.text(-.95, 1.0, '$\\hat v=(0.6,0.8)$', color=RED, fontsize=12)
+    u = np.array([np.cos(.15), np.sin(.15)]); w = np.array([4.2, 2.1]); pr = u * (w @ u); arrow(a, (0, 0), w, c=GREEN, lw=2); arrow(a, (0, 0), pr, c=ORANGE, lw=2.6); a.plot(*zip(w, pr), color=GREY, ls=':', lw=1.6); a.text(4.25, 2.15, '$w$', color=GREEN, fontsize=13); a.text(2.1, -.25, '$(w\\cdot\\hat u)\\hat u$', color=ORANGE, fontsize=12)
+    a.set_xlim(-1.4, 6); a.set_ylim(-1.2, 4.5); a.set_aspect('equal'); a.axhline(0, color=INK, lw=.7); a.axvline(0, color=INK, lw=.7); a.set_title('Normalising and projecting')
+    b = ax[1]
+    for r in (1, 2): b.plot(r * np.cos(t), r * np.sin(t), color=GREY, lw=.8, ls=':')
+    for ph in np.radians([20, 80, 150, 215, 300]):
+        P = 2 * np.array([np.cos(ph), np.sin(ph)]); b.plot([0, P[0]], [0, P[1]], color=GREY, lw=.8); b.plot(*P, 'o', color=INK, ms=5); arrow(b, P, P * 1.42, c=BLUE, lw=2.2); arrow(b, P, P + .84 * np.array([-np.sin(ph), np.cos(ph)]), c=RED, lw=2.2)
+    b.text(2.75, 1.05, '$\\hat r$', color=BLUE, fontsize=15); b.text(1.75, 1.6, '$\\hat\\varphi$', color=RED, fontsize=15); b.set_xlim(-3.2, 3.2); b.set_ylim(-3.1, 3.1); b.set_aspect('equal'); b.axis('off'); b.set_title('Polar unit vectors turn from place to place')
+    c_ = ax[2]; c_.plot(np.cos(t), np.sin(t), color=BLUE, lw=2.4, label='ordinary length'); c_.plot([1, 0, -1, 0, 1], [0, 1, 0, -1, 0], color=GREEN, lw=2.4, label='sum of $|x|,|y|$'); c_.plot([1, -1, -1, 1, 1], [1, 1, -1, -1, 1], color=ORANGE, lw=2.4, label='largest of $|x|,|y|$')
+    c_.plot([0, 1.05], [0, 1.4], color=GREY, ls='--', lw=1)
+    for x, y, col in ((.6, .8, BLUE), (3 / 7, 4 / 7, GREEN), (.75, 1, ORANGE)): c_.plot(x, y, 'o', color=col, ms=9)
+    c_.text(1.08, 1.33, 'direction (3,4)', fontsize=10); c_.set_xlim(-1.5, 2); c_.set_ylim(-1.75, 1.6); c_.set_aspect('equal'); c_.legend(frameon=False, loc='lower center', ncol=3, fontsize=8.5, columnspacing=1, handlelength=1.3); c_.set_title('Unit vectors in three norms')
+    plt.tight_layout()
+    save('H1053-1-unit-vector')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

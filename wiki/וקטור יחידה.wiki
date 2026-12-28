@@ -1,0 +1,105 @@
+'''וקטור יחידה''' (באנגלית: '''Unit vector''') הוא [[וקטור]] שאורכו 1. הוא אינו אומר "כמה", אלא רק "לאן": צפונה, ימינה, לאורך המדרון, החוצה מפני השטח. מסמנים אותו בכובע, <math>\hat u</math>. כל וקטור אחר הוא גודל כפול כיוון:
+:<math>\vec v=|\vec v|\,\hat v .</math>
+"רוח של 30 קמ"ש לכיוון מזרח" היא בדיוק מכפלה כזאת: 30 קמ"ש כפול וקטור היחידה של המזרח. לווקטור היחידה עצמו אין יחידות מידה; היחידות נמצאות בגודל.
+
+[[קובץ:H1053-1-unit-vector.svg|ממוזער|900px|משמאל: נרמול של הווקטור (3,4), והיטל של וקטור על כיוון. במרכז: וקטורי היחידה של קואורדינטות קוטביות משתנים ממקום למקום. מימין: "מעגל היחידה" בשלוש דרכים למדוד אורך.]]
+
+== נרמול ==
+כדי לקבל את הכיוון של וקטור מחלקים אותו באורכו:
+:<math>\hat v=\frac{\vec v}{|\vec v|}.</math>
+'''מדוע זה עובד?''' כשכופלים וקטור במספר <math>c</math> האורך נכפל ב-<math>|c|</math>. כאן <math>c=1/|\vec v|</math>, ולכן <math>|\hat v|=\dfrac{1}{|\vec v|}|\vec v|=1</math>. המספר חיובי, ולכן הכיוון לא התהפך. לווקטור האפס אין כיוון, והוא היחיד שאי אפשר לנרמל.
+
+'''דוגמה במישור.''' <math>\vec v=(3,4)</math>. לפי [[משפט פיתגורס]] <math>|\vec v|=\sqrt{9+16}=5</math>, ולכן <math>\hat v=(0.6,\,0.8)</math>. בדיקה: <math>0.36+0.64=1</math>.
+
+'''דוגמה במרחב.''' <math>\vec v=(2,-1,2)</math>, <math>|\vec v|=\sqrt{4+1+4}=3</math>, ו-<math>\hat v=\left(\tfrac23,-\tfrac13,\tfrac23\right)</math>. יש גם וקטור יחידה הפוך, <math>-\hat v</math>, על אותו ישר.
+
+'''דוגמה, כוח.''' חוט מושך בכוח של 100 ניוטון מנקודה <math>(1,0,2)</math> אל <math>(3,3,8)</math>. ההפרש הוא <math>(2,3,6)</math>, אורכו 7, ולכן <math>\vec F=100\cdot\tfrac17(2,3,6)=(28.6,\,42.9,\,85.7)</math> ניוטון. בלי הנרמול היה הכוח תלוי באורך החוט, וזו טעות נפוצה.
+
+== צירים וקוסינוסים ==
+שלושת וקטורי היחידה לאורך הצירים, <math>\hat x=(1,0,0)</math>, <math>\hat y=(0,1,0)</math> ו-<math>\hat z=(0,0,1)</math>, מסומנים גם <math>\hat\imath,\hat\jmath,\hat k</math> או <math>\hat e_1,\hat e_2,\hat e_3</math>. הם מאונכים זה לזה ומהווים [[בסיס אורתונורמלי]]:
+:<math>\hat e_i\cdot\hat e_j=\delta_{ij},\qquad\hat e_1\times\hat e_2=\hat e_3 .</math>
+<math>\delta_{ij}</math> הוא 1 כשהמספרים שווים ו-0 אחרת. המכפלה הווקטורית של <math>\hat e_2</math> ב-<math>\hat e_3</math> היא <math>\hat e_1</math>, וכן הלאה במעגל; בסדר הפוך הסימן מתהפך.
+
+'''איך מוצאים רכיב.''' כותבים <math>\vec v=a_1\hat e_1+a_2\hat e_2+a_3\hat e_3</math> וכופלים סקלרית ב-<math>\hat e_1</math>. שני איברים מתאפסים, ונשאר <math>a_1=\vec v\cdot\hat e_1</math>. זה נכון לכל בסיס אורתונורמלי, גם מסובב.
+
+=== קוסינוסי כיוון ===
+המכפלה הסקלרית היא <math>\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta</math>. בין שני וקטורי יחידה היא פשוט <math>\cos\theta</math>. לכן רכיבי <math>\hat v</math> הם הקוסינוסים של הזוויות שלו עם שלושת הצירים:
+:<math>\hat v=(\cos\alpha,\cos\beta,\cos\gamma),\qquad\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.</math>
+לאלכסון של קובייה <math>\hat v=\tfrac1{\sqrt3}(1,1,1)</math>, והזווית עם כל מקצוע היא <math>\arccos0.577=54.7^\circ</math>.
+
+=== היטל ===
+החלק של <math>\vec v</math> שנמצא לאורך כיוון <math>\hat u</math> הוא <math>(\vec v\cdot\hat u)\hat u</math>, והשארית <math>\vec v-(\vec v\cdot\hat u)\hat u</math> מאונכת ל-<math>\hat u</math>. בדיקה: <math>\hat u\cdot\vec v-(\vec v\cdot\hat u)(\hat u\cdot\hat u)=0</math>. כאן נעזרנו בכך שאורכו של <math>\hat u</math> הוא 1.
+
+'''דוגמה, מדרון.''' גוף במשקל 50 ניוטון על מדרון של 30 מעלות. המשקל <math>\vec W=(0,-50)</math>, והכיוון במורד <math>\hat u=(\cos30^\circ,-\sin30^\circ)=(0.866,-0.5)</math>. הרכיב לאורך המדרון הוא <math>\vec W\cdot\hat u=25</math> ניוטון. השארית, 43.3 ניוטון, לוחצת על המדרון.
+
+== נורמל ומשיק ==
+* '''[[נורמל (גאומטריה)|נורמל]] למישור''' <math>ax+by+cz=d</math> הוא <math>\hat n=\dfrac{(a,b,c)}{\sqrt{a^2+b^2+c^2}}</math>. '''הסיבה:''' אם שתי נקודות במישור, ההפרש ביניהן <math>\vec w</math> מקיים <math>(a,b,c)\cdot\vec w=d-d=0</math>. המרחק של נקודה <math>P</math> מהמישור הוא אורך ההיטל על <math>\hat n</math>: מהנקודה <math>(1,1,1)</math> למישור <math>2x-y+2z=9</math> המרחק הוא <math>\dfrac{|2-1+2-9|}{3}=2</math>.
+* '''משיק למסלול:''' <math>\hat t=\vec v/|\vec v|</math>. אורכו קבוע, ולכן <math>\hat t\cdot\hat t=1</math>. גוזרים: <math>2\hat t\cdot\dfrac{d\hat t}{ds}=0</math>. '''השינוי של וקטור יחידה תמיד מאונך לו.''' כיוון השינוי הוא הנורמל <math>\hat n</math>, וגודלו לכל יחידת דרך הוא העקמומיות <math>1/R</math>. הווקטור השלישי, <math>\hat b=\hat t\times\hat n</math>, משלים בסיס שנע עם הגוף ([[נוסחאות פרנה-סרה]]).
+* '''קרן שנשברת או מוחזרת:''' קרן בכיוון <math>\hat d</math> שפוגעת במראה עם נורמל <math>\hat n</math> חוזרת בכיוון <math>\hat d-2(\hat d\cdot\hat n)\hat n</math>. הרכיב הניצב מתהפך והאחר נשמר. כך מחשבים תאורה בגרפיקה ממוחשבת.
+
+== כשהכיוונים עצמם משתנים ==
+=== קואורדינטות קוטביות ===
+במישור מתארים נקודה לפי מרחק <math>r</math> וזווית <math>\varphi</math>. שני הכיוונים הטבעיים הם החוצה ובכיוון הסיבוב:
+:<math>\hat r=(\cos\varphi,\sin\varphi),\qquad\hat\varphi=(-\sin\varphi,\cos\varphi).</math>
+בשונה מ-<math>\hat x</math> ו-<math>\hat y</math>, הם תלויים במקום. גוזרים לפי הזווית:
+:<math>\frac{d\hat r}{d\varphi}=\hat\varphi,\qquad\frac{d\hat\varphi}{d\varphi}=-\hat r .</math>
+מי ששוכח את הנגזרות האלה מקבל תוצאות שגויות. בעזרתן נגזור את התאוצה:
+# '''מקום:''' <math>\vec r=r\hat r</math>.
+# '''מהירות:''' <math>\dot{\vec r}=\dot r\hat r+r\dot\varphi\hat\varphi</math>, כי <math>\dfrac{d\hat r}{dt}=\dot\varphi\hat\varphi</math>.
+# '''תאוצה:''' גוזרים שוב את שלושת הגורמים:
+:<math>\ddot{\vec r}=\left(\ddot r-r\dot\varphi^2\right)\hat r+\left(r\ddot\varphi+2\dot r\dot\varphi\right)\hat\varphi .</math>
+האיבר <math>-r\dot\varphi^2</math> הוא [[תאוצה צנטריפטלית|התאוצה למרכז]], ו-<math>2\dot r\dot\varphi</math> קשור ל[[אפקט קוריוליס]]. שניהם באו רק מכך שהכיוונים מסתובבים.
+
+'''דוגמה, קרוסלה.''' ילד מתרחק מהמרכז ב-1 מטר לשנייה על קרוסלה שמסתובבת ב-0.5 רדיאן לשנייה, וכעת הוא במרחק 2 מטרים. התאוצה: <math>-2\cdot0.25=-0.5</math> בכיוון הרדיוס, ו-<math>2\cdot1\cdot0.5=1</math> הצידה, במטרים לשנייה בריבוע. דווקא הדחיפה הצידה גדולה יותר.
+
+'''דוגמה, שטחים שווים.''' על כוכב לכת פועל כוח רק בכיוון <math>\hat r</math>, אל השמש. לכן הרכיב של התאוצה בכיוון <math>\hat\varphi</math> הוא אפס, <math>r\ddot\varphi+2\dot r\dot\varphi=0</math>. כופלים ב-<math>r</math> ומזהים נגזרת של מכפלה: <math>r^2\ddot\varphi+2r\dot r\dot\varphi=\dfrac{d}{dt}\left(r^2\dot\varphi\right)=0</math>. הגודל <math>\tfrac12r^2\dot\varphi</math> הוא השטח שהקו מהשמש לכוכב הלכת עובר בשנייה, והוא קבוע. קיבלנו את החוק השני של [[חוקי קפלר|קפלר]] בלי לדעת דבר על גודל הכוח. כדור הארץ קרוב לשמש בינואר, 147.1 מיליון קילומטר, ורחוק ביולי, 152.1. לכן המהירות הזוויתית בינואר גדולה פי <math>(152.1/147.1)^2=1.07</math>.
+
+=== גליל וכדור ===
+ב[[קואורדינטות גליליות]] מוסיפים <math>\hat z</math> קבוע. ב[[קואורדינטות כדוריות]], כאשר <math>\theta</math> נמדדת מציר <math>z</math>:
+:<math>\begin{aligned}\hat r&=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)\\\hat\theta&=(\cos\theta\cos\varphi,\ \cos\theta\sin\varphi,\ -\sin\theta)\\\hat\varphi&=(-\sin\varphi,\ \cos\varphi,\ 0)\end{aligned}</math>
+חמש נגזרות אינן אפס:
+:<math>\frac{\partial\hat r}{\partial\theta}=\hat\theta,\quad\frac{\partial\hat\theta}{\partial\theta}=-\hat r,\quad\frac{\partial\hat r}{\partial\varphi}=\sin\theta\,\hat\varphi,\quad\frac{\partial\hat\theta}{\partial\varphi}=\cos\theta\,\hat\varphi,\quad\frac{\partial\hat\varphi}{\partial\varphi}=-\sin\theta\,\hat r-\cos\theta\,\hat\theta .</math>
+שימו לב: בספרי מתמטיקה <math>\theta</math> ו-<math>\varphi</math> מוחלפות לעתים.
+
+'''דוגמה.''' בתל אביב (קו רוחב 32.1, קו אורך 34.8) <math>\theta=57.9^\circ</math>. הכיוון "למעלה" הוא <math>\hat r=(0.696,\,0.483,\,0.531)</math>. בסידני (33.9 דרום, 151.2 מזרח) הוא <math>(-0.727,\,0.400,\,-0.558)</math>. המכפלה הסקלרית היא <math>-0.609</math>, הזווית 127.5 מעלות, כלומר 2.226 רדיאנים. כפול רדיוס כדור הארץ, 6371 קילומטר, מתקבל מרחק של 14,200 קילומטר. כך מחשבים מרחקי טיסה.
+
+'''באופן כללי,''' בכל מערכת קואורדינטות <math>q_i</math> וקטור היחידה הוא <math>\hat e_i=\dfrac1{h_i}\dfrac{\partial\vec r}{\partial q_i}</math>, כאשר <math>h_i=\left|\dfrac{\partial\vec r}{\partial q_i}\right|</math> אומר כמה מטרים עוברים ליחידת <math>q_i</math>. בקוטביות <math>h_r=1</math> ו-<math>h_\varphi=r</math>.
+
+== הכללות ==
+=== אורך אחר, יחידה אחרת ===
+"אורך 1" תלוי בדרך המדידה. במרחב עם [[נורמה (מתמטיקה)|נורמה]] כלשהי, נרמול של <math>(3,4)</math> נותן:
+* אורך רגיל (5): <math>(0.6,0.8)</math>.
+* סכום ערכים מוחלטים (7): <math>(0.43,0.57)</math>.
+* הערך הגדול ביותר (4): <math>(0.75,1)</math>.
+אוסף וקטורי היחידה הוא מעגל במקרה הראשון, מעוין בשני וריבוע בשלישי.
+
+=== מצבים קוונטיים ===
+ב[[מכניקת הקוונטים]] מצב הוא וקטור יחידה מרוכב, והרכיבים הם משרעות. לדוגמה, <math>\tfrac15(3,4i)</math>: ההסתברויות הן <math>\tfrac9{25}</math> ו-<math>\tfrac{16}{25}</math>, וסכומן 1. הדרישה שההסתברות הכוללת תהיה 1 היא הדרישה שהווקטור יהיה וקטור יחידה, וההתפתחות בזמן, שהיא [[אופרטור אוניטרי|אוניטרית]], שומרת עליו כזה.
+
+=== שורשים של מינוס אחת ===
+[[ויליאם רואן המילטון|המילטון]] זיהה וקטור במרחב עם [[קווטרניון]] בלי חלק ממשי. במכפלה שלו <math>\vec v\,\vec v=-|\vec v|^2</math>, ולכן '''לכל וקטור יחידה''' <math>\hat v^2=-1</math>. במקום שני שורשים, <math>i</math> ו-<math>-i</math>, יש כדור שלם. וכמו ש-<math>e^{i\theta}</math> מסובב במישור, <math>e^{\hat v\theta}=\cos\theta+\hat v\sin\theta</math> מתאר סיבוב סביב <math>\hat v</math> (בזווית <math>2\theta</math>).
+
+=== במחשב ===
+נרמול הוא פעולה נפוצה בגרפיקה וברובוטיקה, ויש בה שתי מלכודות. הראשונה: וקטור קצר מאוד, שהאורך שלו מורכב בעיקר משגיאות עיגול, מקבל אחרי נרמול כיוון חסר משמעות. לכן בודקים קודם שהאורך גדול מסף כלשהו. השנייה: אחרי אלפי סיבובים האורך סוטה מעט מ-1 ויש לנרמל מחדש. אם <math>|\vec v|^2=1+\varepsilon</math> ו-<math>\varepsilon</math> קטן, אפשר בלי שורש: <math>\hat v\approx\left(1-\tfrac\varepsilon2\right)\vec v</math>, כי <math>\dfrac1{\sqrt{1+\varepsilon}}\approx1-\dfrac\varepsilon2</math>. עם <math>\varepsilon=0.001</math> השגיאה שנשארת היא פחות מחלק למיליון.
+
+=== כיוון אקראי ===
+איך מגרילים כיוון אחיד במרחב? אם מגרילים נקודה בקובייה ומנרמלים, הפינות מקבלות ייצוג יתר: המרחק לפינה גדול פי <math>\sqrt3</math> מהמרחק לאמצע הפאה, והצפיפות באותו כיוון, שגדלה כמו המרחק בחזקת שלוש, גדולה פי 5.2. הדרך הנכונה: מגרילים שלושה מספרים מ[[התפלגות נורמלית]] ומנרמלים, כי צפיפות המכפלה <math>e^{-(x^2+y^2+z^2)/2}</math> תלויה רק באורך.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/UnitVector.lean UnitVector.lean]. בקובץ מוכחים: שנרמול נותן אורך 1 בכל מרחב עם נורמה; שהשארית אחרי היטל מאונכת לכיוון ההיטל; שהנגזרת של וקטור יחידה מאונכת לו; הנגזרות של הכיוונים הקוטביים והאלגברה של נוסחת התאוצה; שכיווני הקואורדינטות הכדוריות הם באורך 1 ומאונכים; ושהריבוע של קווטרניון יחידה בלי חלק ממשי הוא <math>-1</math>. זו מתמטיקה טהורה, ולכן אין אקסיומה ניסיונית. נוסחאות פרנה, המרחק בין הערים והגרלת הכיוון אינם מוכחים בקובץ.
+
+== ראו גם ==
+* [[וקטור]]
+* [[מכפלה סקלרית]]
+* [[מכפלה וקטורית]]
+* [[בסיס אורתונורמלי]]
+* [[קואורדינטות כדוריות]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* G. B. Arfken, H. J. Weber, ''Mathematical Methods for Physicists'', Academic Press
+* M. R. Spiegel, S. Lipschutz, D. Spellman, ''Vector Analysis'', 2nd ed., Schaum's Outlines, McGraw-Hill, 2009
+</div>
+
+[[קטגוריה:וקטורים]]
+[[קטגוריה:אלגברה לינארית]]
