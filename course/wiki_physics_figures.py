@@ -73556,6 +73556,24 @@ def _l6105():
     plt.tight_layout()
     save('L6105-1-bevatron')
 
+@fig('H5022-1-euler-product')
+def _h5022():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    N = 20000; s = np.ones(N, bool); s[:2] = False
+    for i in range(2, 142):
+        if s[i]: s[i * i::i] = False
+    P = np.nonzero(s)[0].astype(float)
+    a.semilogx(P, np.cumprod(1 / (1 - 1 / P)), color=RED, lw=2, label='$s=1$: grows for ever'); a.semilogx(P, np.exp(.5772157) * np.log(P), color=RED, lw=1.2, ls=':', label='$1.781\\,\\ln P$')
+    a.semilogx(P, np.cumprod(1 / (1 - P ** -1.5)), color=GREEN, lw=2, label='$s=1.5$: tends to 2.612'); a.semilogx(P, np.cumprod(1 / (1 - P ** -2)), color=BLUE, lw=2, label='$s=2$: tends to $\\pi^2/6$')
+    a.set_ylim(0, 18); a.set_xlabel('product over primes up to $P$'); a.set_ylabel('partial product'); a.legend(frameon=False, loc='upper left'); a.set_title('Euler products of zeta')
+    b = ax[1]; Q = P[(P > 2) & (P < 3000)]; x = np.where(Q % 4 == 1, 1., -1.); v = np.cumprod(1 / (1 - x / Q)); b.semilogx(Q, v, color=GREY, lw=1); b.scatter(Q[x > 0], v[x > 0], s=12, color=BLUE, label='$p=4k+1$: up', zorder=3); b.scatter(Q[x < 0], v[x < 0], s=12, color=RED, label='$p=4k+3$: down', zorder=3); b.axhline(np.pi / 4, color=INK, ls='--', lw=1); b.text(900, .80, r'$\pi/4$', fontsize=14)
+    b.set_xlabel('product over odd primes up to $P$'); b.set_title(r'$\prod(1-\chi(p)/p)^{-1}$ approaches $\pi/4$'); b.legend(frameon=False)
+    q = ax[2]; n = 30; G = np.array([[np.gcd(i, j) for i in range(1, n + 1)] for j in range(1, n + 1)]); i, j = np.meshgrid(range(1, n + 1), range(1, n + 1))
+    q.scatter(i[G == 1], j[G == 1], s=15, color=BLUE); q.scatter(i[G % 2 == 0], j[G % 2 == 0], s=15, color='#f3b8bd'); m = (G > 1) & (G % 2 == 1); q.scatter(i[m], j[m], s=15, color=ORANGE, alpha=.6)
+    q.set_aspect('equal'); q.set_xlabel('$a$'); q.set_ylabel('$b$'); q.set_title(f'Coprime pairs: {(G == 1).sum()} of {n * n}, that is {100 * (G == 1).mean():.1f}%')
+    plt.tight_layout()
+    save('H5022-1-euler-product')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

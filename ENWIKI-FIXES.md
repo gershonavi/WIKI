@@ -7856,3 +7856,7 @@ Status: proposed, not yet edited.
 - The maximum energy is given as 13 GeV. The design and operating maximum for protons was 6.2 GeV of kinetic energy, the value that the same article uses for the antiproton threshold.
 - The LHC beam energy is said to be nearly 11,000 times that of the Bevatron. 6.8 TeV / 6.2 GeV is about 1,100.
 - Status: proposed, not yet edited.
+
+## 1879. Euler product
+- No errors found.
+- Status: proposed, not yet edited.
