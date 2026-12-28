@@ -1831,3 +1831,4 @@ import WikiPhysics.BiomaterialBasics
 import WikiPhysics.ParityMain
 import WikiPhysics.EulerMascheroniConstant
 import WikiPhysics.EarnshawTheorem
+import WikiPhysics.UniversalityClass
