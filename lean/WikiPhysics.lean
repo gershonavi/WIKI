@@ -1517,3 +1517,4 @@ import WikiPhysics.ContactResistance
 import WikiPhysics.EvanescentWave
 import WikiPhysics.RotationsFourDimensions
 import WikiPhysics.SpecialOrthogonalGroup
+import WikiPhysics.ScalarPotentialArticle
