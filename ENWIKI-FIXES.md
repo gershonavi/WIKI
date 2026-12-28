@@ -6683,3 +6683,8 @@ Status: proposed, not yet edited.
 ## 1592. Radioactive contamination
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1593. Thin film
+- Growth modes: layer-by-layer (Frank–van der Merwe) growth is described as "balanced" adsorbate–surface and adsorbate–adsorbate interactions; the usual criterion is that the adsorbate–surface interaction is at least as strong. To be checked against the cited source.
+- The heading or text "Ostwald repining" should read "Ostwald ripening".
+- Status: proposed, not yet edited.

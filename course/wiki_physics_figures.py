@@ -68038,6 +68038,23 @@ def _l3475():
     plt.tight_layout()
     save('L3475-1-contamination')
 
+@fig('H1036-1-thin-film')
+def _h1036():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; w = np.linspace(380, 780, 400)
+    def R(n1, d, ns=1.52): r1 = (1 - n1) / (1 + n1); r2 = (n1 - ns) / (n1 + ns); p = np.exp(4j * np.pi * n1 * d / w); return np.abs((r1 + r2 * p) / (1 + r1 * r2 * p)) ** 2 * 100
+    a.axhline(4.26, color=GREY, lw=2, label='bare glass'); a.plot(w, R(1.38, 99.6), color=BLUE, lw=2.5, label='MgF2, 100 nm (quarter wave)'); a.plot(w, R(1.38, 199.3), color=GREEN, lw=1.8, ls='--', label='MgF2, 199 nm (half wave)'); a.plot(w, R(1.38, 398.6), color=ORANGE, lw=1.5, ls=':', label='MgF2, 399 nm')
+    a.set_ylim(0, 6.5); a.set_xlabel('wavelength (nm)'); a.set_ylabel('reflected light (%)'); a.legend(fontsize=9, ncol=2); a.set_title('Reflection from coated glass')
+    b = ax[1]; P = np.logspace(-9, 3, 100); J = P / np.sqrt(2 * np.pi * 28 * 1.6605e-27 * kB * 300); b.loglog(P, 1e19 / J, color=BLUE, lw=2.5, label='time to cover a surface (s)'); b.loglog(P, kB * 300 / (np.sqrt(2) * np.pi * (3.7e-10) ** 2 * P), color=RED, lw=2.5, label='mean free path (m)')
+    b.axhline(3600, color=BLUE, ls=':', lw=1); b.text(3e-3, 5e3, '1 hour', color=BLUE, fontsize=9); b.axhline(1, color=RED, ls=':', lw=1); b.text(2e1, 1.6, '1 metre', color=RED, fontsize=9); b.set_xlabel('pressure (Pa)'); b.legend(fontsize=9); b.set_title('Why films are made in vacuum (nitrogen, 300 K)')
+    c_ = ax[2]; c_.axis('off'); c_.set_xlim(0, 10); c_.set_ylim(0, 10)
+    for y, t in ((7.2, 'layer by layer\n(Frank-van der Merwe)'), (3.9, 'layers, then islands\n(Stranski-Krastanov)'), (.6, 'islands\n(Volmer-Weber)')): c_.add_patch(Rectangle((0, y), 5.6, .7, fc='#d0d7de', ec=INK)); c_.text(5.9, y + .8, t, va='center', fontsize=10.5)
+    for i in range(3): c_.add_patch(Rectangle((0, 7.9 + .3 * i), 5.6 if i < 2 else 2.6, .3, fc=BLUE, ec='white', lw=.8))
+    c_.add_patch(Rectangle((0, 4.6), 5.6, .3, fc=BLUE, ec='white'))
+    for x, r, y in ((1.2, .75, 4.9), (4.1, .75, 4.9), (.9, .8, 1.3), (2.9, .6, 1.3), (4.7, .7, 1.3)): t = np.linspace(0, np.pi, 60); c_.add_patch(Polygon(np.c_[x + r * np.cos(t), y + r * 1.4 * np.sin(t)], fc=BLUE, ec='white'))
+    c_.set_title('Three ways a film can grow')
+    plt.tight_layout()
+    save('H1036-1-thin-film')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
