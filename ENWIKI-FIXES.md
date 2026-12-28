@@ -7138,3 +7138,7 @@ Status: proposed, not yet edited.
 ## 1703. Antiparticle
 - "The antiproton and antineutron were found by Emilio Segrè and Owen Chamberlain in 1955": only the antiproton was found then by their group; the antineutron was observed in 1956 by B. Cork, G. R. Lambertson, O. Piccioni and W. A. Wenzel, also at Berkeley.
 - Status: proposed, not yet edited.
+
+## 1704. Characteristic polynomial
+- No errors found.
+- Status: proposed, not yet edited.

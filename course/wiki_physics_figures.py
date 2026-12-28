@@ -70167,6 +70167,23 @@ def _h1052():
     plt.tight_layout()
     save('H1052-1-antiparticle')
 
+@fig('H2068-1-characteristic-polynomial')
+def _h2068():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-.1, 4.1, 300); a.plot(x, x ** 3 - 6 * x ** 2 + 10 * x - 4, color=BLUE, lw=2.5); a.axhline(0, color='k', lw=1); r = [2 - 2 ** .5, 2, 2 + 2 ** .5]; a.plot(r, [0] * 3, 'o', color=RED, ms=9)
+    for q, t in zip(r, [r'$2-\sqrt{2}$', '$2$', r'$2+\sqrt{2}$']): a.text(q + .06, .28, t, fontsize=13, color=RED)
+    a.set_xlabel(r'$\lambda$'); a.set_ylabel(r'$p(\lambda)$'); a.set_title(r'$\lambda^3-6\lambda^2+10\lambda-4$'); a.set_xlim(-.1, 4.1); a.set_ylim(-4.6, 4.6)
+    b = ax[1]; b.axis('off'); s = 2 ** .5
+    for i, (v, w) in enumerate([((1, s, 1), .765), ((1, 0, -1), 1.414), ((1, -s, 1), 1.848)]):
+        y0 = 2 - i; p = np.array([0, *[.27 * k for k in v], 0]); b.plot(range(5), y0 + 0 * p, color='0.8', lw=1); b.plot(range(5), y0 + p, color=BLUE, lw=2); b.plot(range(5), y0 - p, color=BLUE, lw=1, ls=':'); b.plot([1, 2, 3], y0 + p[1:4], 'o', color=RED, ms=13); b.plot([0, 4], [y0, y0], 's', color='k', ms=7); b.text(4.25, y0, rf'$\omega={w}$', fontsize=13, va='center')
+    b.set_xlim(-.2, 5.4); b.set_ylim(-.55, 2.6); b.set_title('Each root is a way to vibrate')
+    c = ax[2]; K = np.linspace(0, 20, 500); R = np.array([sorted(np.roots([1, 2, 3, k]), key=lambda z: z.imag) for k in K]); c.axvspan(0, 1.2, color=RED, alpha=.1); c.axvline(0, color='k', lw=1); c.axhline(0, color='0.8', lw=.8)
+    for j in range(3): c.plot(R[:, j].real, R[:, j].imag, color=BLUE, lw=2.4)
+    for k, m, col in [(0, 'x', 'k'), (6, 'o', RED), (20, 's', '0.4')]: z = np.roots([1, 2, 3, k]); c.plot(z.real, z.imag, m, color=col, ms=9, label=f'K = {k}')
+    c.text(.6, 0, 'unstable', ha='center', fontsize=12, color=RED, rotation=90, va='center'); c.set_xlim(-3.4, 1.2); c.set_ylim(-3, 3); c.set_xlabel('real part'); c.set_ylabel('imaginary part'); c.legend(fontsize=11, loc='upper left'); c.set_title(r'Roots of $\lambda^3+2\lambda^2+3\lambda+K$')
+    plt.tight_layout()
+    save('H2068-1-characteristic-polynomial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
