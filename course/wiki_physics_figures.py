@@ -72759,6 +72759,26 @@ def _h4011():
     plt.tight_layout()
     save('H4011-1-lie-group')
 
+@fig('H4012-1-galois-group')
+def _h4012():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; r = 2 ** (1 / 3); t = np.linspace(0, 2 * np.pi, 200); a.plot(r * np.cos(t), r * np.sin(t), color=GREY, lw=1, ls='--')
+    P = [r * np.exp(2j * np.pi * k / 3) for k in range(3)]; a.add_patch(Polygon([(p.real, p.imag) for p in P], fc='#f3f7fd', ec=BLUE, lw=2)); a.axhline(0, color=INK, lw=.7); a.axvline(0, color=INK, lw=.7)
+    for p, s, dx, dy in zip(P, (r'$\sqrt[3]{2}$', r'$\sqrt[3]{2}\,\omega$', r'$\sqrt[3]{2}\,\omega^2$'), (.28, -.3, -.3), (.2, .15, -.2)): a.scatter([p.real], [p.imag], color=RED, s=80, zorder=5); a.text(p.real + dx, p.imag + dy, s, ha='center', va='center', fontsize=14)
+    for k in range(3):
+        u = np.linspace(2 * np.pi * k / 3 + .35, 2 * np.pi * (k + 1) / 3 - .35, 30); a.plot(1.5 * np.cos(u), 1.5 * np.sin(u), color=ORANGE, lw=2); arrow(a, (1.5 * np.cos(u[-3]), 1.5 * np.sin(u[-3])), (1.5 * np.cos(u[-1]), 1.5 * np.sin(u[-1])), c=ORANGE, lw=2, ms=15)
+    a.annotate('', (-.63, .85), (-.63, -.85), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=2.2)); a.text(-.5, .3, 'conjugation', color=GREEN, fontsize=11); a.text(1.05, 1.32, 'rotation', color=ORANGE, fontsize=11); a.set_xlim(-1.9, 2); a.set_ylim(-1.75, 1.75); a.set_aspect('equal'); a.axis('off'); a.set_title('The roots of $x^3-2$: group $S_3$')
+    b = ax[1]; b.axis('off'); b.set_xlim(-2.6, 7.6); b.set_ylim(-.6, 4.7)
+    def node(x, y, s, c): b.text(x, y, s, ha='center', va='center', fontsize=11.5, bbox=dict(boxstyle='round,pad=.32', fc=c, ec=GREY), zorder=3)
+    for x0, top, mids, side, bot, c in ((0, '$S_3$', [r'$\{e,\kappa\}$'] * 3, '$C_3$', '$1$', '#ffd8b8'), (5.1, r'$\mathbb{Q}$', [r'$\mathbb{Q}(a)$', r'$\mathbb{Q}(a\omega)$', r'$\mathbb{Q}(a\omega^2)$'], r'$\mathbb{Q}(\omega)$', r'$\mathbb{Q}(a,\omega)$', '#dbe9ff')):
+        for k in range(3): xx = x0 + (k - 1.6) * (.95 if x0 == 0 else 1.35) ; yy = 1.4 + .0 * k - 0; b.plot([x0, xx], [4, yy], color=GREY, lw=1); b.plot([xx, x0], [yy, 0], color=GREY, lw=1); node(xx, yy, mids[k] if x0 else [r'$\langle\kappa\rangle$', r'$\langle\kappa_1\rangle$', r'$\langle\kappa_2\rangle$'][k], c)
+        b.plot([x0, x0 + 1.5], [4, 2.7], color=GREY, lw=1); b.plot([x0 + 1.5, x0], [2.7, 0], color=GREY, lw=1); node(x0 + 1.5, 2.7, side, c); node(x0, 4, top, c); node(x0, 0, bot, c)
+    b.text(6.2, 0, r'$a=\sqrt[3]{2}$', fontsize=12); b.set_title('Subgroups (left) and fields fixed by them (right)')
+    q = ax[2]; x = np.arange(3); q.bar(x - .2, [100 * v / 1005 for v in (337, 510, 158)], .4, color=BLUE, label='primes from 5 to 8000 (1005 primes)'); q.bar(x + .2, [100 / 3, 50, 100 / 6], .4, color='#ffd8b8', ec=ORANGE, label='share in $S_3$')
+    for i, v in enumerate((337, 510, 158)): q.text(i - .2, 100 * v / 1005 + 1, f'{100 * v / 1005:.1f}%', ha='center', fontsize=10.5)
+    q.set_xticks(x); q.set_xticklabels(['0 roots\n(rotations)', '1 root\n(exchanges)', '3 roots\n(identity)']); q.set_ylabel('percent'); q.set_ylim(0, 68); q.set_title('$x^3-2$ modulo primes'); q.legend(frameon=False, loc='upper right')
+    plt.tight_layout()
+    save('H4012-1-galois-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7694,3 +7694,7 @@ Status: proposed, not yet edited.
 ## 1839. Lie group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1840. Galois group
+- No errors found.
+- Status: proposed, not yet edited.
