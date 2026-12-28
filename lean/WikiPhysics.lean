@@ -1814,3 +1814,4 @@ import WikiPhysics.DiophantineEquationBasics
 import WikiPhysics.FrameDragging
 import WikiPhysics.SpinEcho
 import WikiPhysics.SpallationReaction
+import WikiPhysics.SquareNumberMain
