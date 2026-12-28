@@ -1874,3 +1874,4 @@ import WikiPhysics.RecurrenceRelationMain
 import WikiPhysics.BernoulliNumberBasics
 import WikiPhysics.TorusMain
 import WikiPhysics.HydrogenMolecule
+import WikiPhysics.CooperPairBasics
