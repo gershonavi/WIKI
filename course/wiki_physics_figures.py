@@ -71865,6 +71865,24 @@ def _h4003():
     plt.tight_layout()
     save('H4003-1-modular-arithmetic')
 
+@fig('L6004-1-four-current')
+def _l6004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.fill_between([-1.9, 0, 1.9], [1.9, 0, 1.9], [1.9, 1.9, 1.9], color='gold', alpha=0.2); a.plot([-1.9, 0, 1.9], [1.9, 0, 1.9], color='goldenrod', lw=1.5)
+    def arr(x, y, c, s, tx, ty):
+        a.annotate('', xy=(x, y), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=c, lw=2.8)); a.text(tx, ty, s, color=c, fontsize=11)
+    arr(0, 1, BLUE, 'cloud at rest', -0.95, 0.8); arr(0.75, 1.25, GREEN, 'same cloud\nat 0.6 c', 0.42, 1.4); arr(1.2, 0, RED, 'neutral wire', 0.55, -0.2)
+    b = np.linspace(-0.9, 0.9, 100); a.plot(np.sinh(b), np.cosh(b), color='gray', ls=':', lw=1.5)
+    a.set_xlim(-1.5, 1.7); a.set_ylim(-0.4, 1.9); a.set_xlabel('current density J'); a.set_ylabel('c x charge density'); a.set_title('Inside or outside the light cone')
+    b = np.linspace(0, 0.95, 200); g = 1 / np.sqrt(1 - b ** 2)
+    ax[1].plot(b, g, color=BLUE, lw=2.5, label='charge density / rest value'); ax[1].plot(b, g * b, color=RED, lw=2.5, label='current / (c x rest density)'); ax[1].plot(b, np.sqrt(g ** 2 - (g * b) ** 2), color='gray', ls='--', lw=2, label='invariant length')
+    ax[1].plot([0.6, 0.6], [1.25, 0.75], 'o', color='black', ms=6); ax[1].text(0.4, 1.42, '1.25'); ax[1].text(0.62, 0.62, '0.75'); ax[1].set_xlabel('speed / c'); ax[1].set_title('A charged cloud in motion'); ax[1].legend(fontsize=10, loc='upper left')
+    v = np.logspace(0, 8, 100); lam = v * 10 / 299792458 ** 2 / np.sqrt(1 - (v / 299792458) ** 2)
+    ax[2].loglog(v, lam, color=BLUE, lw=2.5); ax[2].plot([100], [1.113e-14], 'o', color=RED, ms=9); ax[2].text(300, 4e-15, 'example: 100 m/s,\n1.1e-14 C/m', color=RED, fontsize=11); ax[2].axhline(1.602e-19 * 1e3, color='gray', ls=':'); ax[2].text(1.5e4, 5e-17, 'one electron per mm', color='gray', fontsize=10)
+    ax[2].set_xlabel('speed of the observer (m/s)'); ax[2].set_ylabel('charge per length (C/m)'); ax[2].set_title('A neutral 10 A wire, seen in motion')
+    plt.tight_layout()
+    save('L6004-1-four-current')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
