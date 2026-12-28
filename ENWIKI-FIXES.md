@@ -6861,3 +6861,7 @@ Status: proposed, not yet edited.
 ## 1636. Bismuth germanate
 - The BGO section gives the radiation hardness as "5.104 Gy". This is a formatting error for 5·10^4 Gy.
 - Status: proposed, not yet edited.
+
+## 1637. Negative binomial distribution
+- No errors found.
+- Status: proposed, not yet edited.

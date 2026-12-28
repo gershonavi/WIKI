@@ -68888,6 +68888,19 @@ def _l3487():
     plt.tight_layout()
     save('L3487-1-bgo')
 
+@fig('H3050-1-negbin')
+def _h3050():
+    from math import lgamma
+    nb = lambda k, r, p: np.exp(np.array([lgamma(i + r) - lgamma(r) - lgamma(i + 1) for i in k]) + r * np.log(p) + k * np.log(1 - p))
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; k = np.arange(0, 21)
+    for r, col in [(1, ORANGE), (3, BLUE), (8, GREEN)]: a.plot(k, nb(k, r, .5), 'o-', color=col, lw=1.8, ms=6, label=f'{r} success' + ('es' if r > 1 else ''))
+    a.set_xticks(range(0, 21, 4)); a.set_xlabel('failures before the last success'); a.set_ylabel('probability'); a.legend(title='fair coin, waiting for', fontsize=10.5); a.set_title('How long do we wait?')
+    b = ax[1]; O = np.array([447, 132, 42, 21, 3, 2]); mu = 301 / 647; x = np.arange(6); r = .955; f = 647 * nb(x, r, r / (r + mu)); po = 647 * np.exp(-mu + x * np.log(mu) - np.array([lgamma(i + 1) for i in x]))
+    b.bar(x - .27, O, .27, color=INK, label='observed'); b.bar(x, f, .27, color=BLUE, label='negative binomial'); b.bar(x + .27, po, .27, color=ORANGE, label='Poisson'); b.set_yscale('log'); b.set_ylim(.5, 900); b.set_xlabel('accidents per worker'); b.set_ylabel('number of workers (log scale)'); b.legend(fontsize=10.5); b.set_title('647 munition workers, 1920')
+    d = ax[2]; r = np.logspace(-1.3, 2, 200); d.semilogx(r, 100 * (1 + 2 / r) ** (-r), color=RED, lw=2.6); d.axhline(100 * np.exp(-2), color=GREY, ls='--'); d.text(.055, 16, 'Poisson: 14%', color=GREY, fontsize=10.5); y = 100 * (1 + 2 / .16) ** (-.16); d.plot(.16, y, 'o', color=INK, ms=9); d.text(.19, y + 1, 'SARS 2003, r = 0.16:\n66% infect nobody', fontsize=11); d.set_ylim(0, 100); d.set_xlabel('r  (small = very unequal, large = all alike)'); d.set_ylabel('patients who infect nobody (%)'); d.set_title('Same mean of 2 infections per patient')
+    plt.tight_layout()
+    save('H3050-1-negbin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
