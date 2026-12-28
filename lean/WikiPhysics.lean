@@ -1924,3 +1924,4 @@ import WikiPhysics.QuasarBasics
 import WikiPhysics.DifferentialEquationMain
 import WikiPhysics.LogarithmMain
 import WikiPhysics.BlochTheoremMain
+import WikiPhysics.HiggsMechanismMain
