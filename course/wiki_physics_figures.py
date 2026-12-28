@@ -72686,6 +72686,22 @@ def _l6017():
     plt.tight_layout()
     save('L6017-1-kayser')
 
+@fig('L6013-1-heat-transfer-coefficient')
+def _l6013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = [('gas, free', 2, 25), ('liquid, free', 50, 1000), ('gas, forced', 25, 250), ('liquid, forced', 100, 20000), ('boiling and\ncondensation', 2500, 100000)]
+    for i, (n, lo, hi) in enumerate(r): ax[0].barh([i], [hi - lo], left=[lo], color=[BLUE, BLUE, GREEN, GREEN, RED][i], height=0.55); ax[0].text(hi * 1.25, i, '%s - %s' % (format(lo, ','), format(hi, ',')), va='center', fontsize=10)
+    ax[0].set_xscale('log'); ax[0].set_yticks(range(5)); ax[0].set_yticklabels([x[0] for x in r]); ax[0].set_xlim(1, 3e6); ax[0].set_xlabel('h (W per m2 per K)'); ax[0].set_title('Typical values')
+    R = [0.13, 0.004, 0.04]; q = 20 / sum(R); x = [0, 3, 3.4, 5]; T = [20, 20 - q * R[0], 20 - q * (R[0] + R[1]), 0]
+    ax[1].axvspan(3, 3.4, color=BLUE, alpha=0.25); ax[1].plot([-1.2, 0], [20, 20], color=RED, lw=2.8); ax[1].plot(x, T, color=RED, lw=2.8); ax[1].plot([5, 6.2], [0, 0], color=RED, lw=2.8)
+    ax[1].text(0.4, 18.6, 'room 20 C', fontsize=11); ax[1].text(4.6, 1.2, 'street 0 C', fontsize=11); ax[1].text(3.5, 5.3, 'glass: 5.1 to 4.6 C', fontsize=11); ax[1].text(2.95, 15, 'glass', color=BLUE, fontsize=11)
+    ax[1].text(-0.9, 8, 'air layer:\n75% of the\nresistance', fontsize=11, color='gray'); ax[1].set_xticks([]); ax[1].set_ylabel('temperature (C)'); ax[1].set_title('Single window (not to scale)')
+    r = np.linspace(1, 60, 400) * 1e-3; a = np.log(r / 1e-3) / (2 * np.pi * 0.2); b = 1 / (2 * np.pi * r * 10)
+    ax[2].plot(r * 1e3, a + b, color=BLUE, lw=2.8, label='total'); ax[2].plot(r * 1e3, a, color=GREEN, ls='--', label='insulation'); ax[2].plot(r * 1e3, b, color=RED, ls='--', label='surface'); ax[2].plot([20], [3.18], 'o', color='black', ms=8); ax[2].text(17, 4.0, 'critical radius\nk / h = 20 mm', fontsize=11)
+    ax[2].set_ylim(0, 16.5); ax[2].set_xlabel('outer radius of the insulation (mm)'); ax[2].set_ylabel('thermal resistance (K m / W)'); ax[2].set_title('Insulating a 1 mm wire'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L6013-1-heat-transfer-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

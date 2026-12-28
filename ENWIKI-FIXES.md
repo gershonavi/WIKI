@@ -7677,3 +7677,8 @@ Status: proposed, not yet edited.
 - The article says that in 1868, during a solar eclipse, Kayser detected a new spectral line that revealed helium in the Earth's atmosphere. The 1868 line was seen in the solar spectrum by Janssen and Lockyer, when Kayser was fifteen; Kayser found helium in the Earth's atmosphere in 1895, after Ramsay had isolated it.
 - The infobox names Wilhelm Roentgen as doctoral advisor. Kayser took his doctorate in Berlin in 1879 after studying mainly under Kundt, Helmholtz and Kirchhoff (Dictionary of Scientific Biography); the infobox entry needs a source.
 - Status: proposed, not yet edited.
+
+## 1836. Heat transfer coefficient
+- The fouling section says that the thermal resistance of a deposit is found as the product of its average thickness and its thermal conductivity. It is the quotient: thickness divided by conductivity.
+- The Dittus-Boelter section gives the exponent of the Prandtl number for cooling as 0.33; the correlation is normally quoted with 0.3 for cooling and 0.4 for heating (e.g. Incropera, Fundamentals of Heat and Mass Transfer).
+- Status: proposed, not yet edited.
