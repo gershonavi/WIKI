@@ -71656,6 +71656,35 @@ def _h5003():
     plt.tight_layout()
     save('H5003-1-coprime')
 
+@fig('L6002-1-ibn-sahl')
+def _l6002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; n = 1.5
+    a.fill_between([-1.2, 2.6], [0, 0], [-1.5, -1.5], color=BLUE, alpha=0.15)
+    si = 1 / 3; ci = np.sqrt(1 - si ** 2); G = 1.0
+    H = G * ci / si; E = np.sqrt(4 - 1)
+    a.plot([-1.3 * si / ci, 0], [-1.3, 0], color=RED, lw=2.5); a.plot([0, G], [0, H], color=RED, lw=1.6, ls='--'); a.plot([0, G], [0, E], color=RED, lw=2.5)
+    a.plot([G, G], [0, H + 0.1], color='black', lw=1.5); a.plot([-1.2, 2.6], [0, 0], color=BLUE, lw=2)
+    for x, y, s in ((-0.22, 0.08, 'C'), (1.06, 0.06, 'G'), (1.07, H - 0.05, 'H'), (1.07, E - 0.05, 'E')): a.text(x, y, s, fontsize=13)
+    a.text(1.35, 1.0, 'CE / CH = 2 / 3\n= 1 / n', fontsize=12); a.text(1.3, -0.8, 'crystal', color=BLUE, fontsize=12); a.text(-1.1, 2.6, 'air', fontsize=12)
+    a.set_aspect('equal'); a.set_xlim(-1.2, 2.6); a.set_ylim(-1.3, 3.1); a.axis('off'); a.set_title('The fixed ratio')
+    ys = np.linspace(-6, 6, 9)
+    yy = np.linspace(-6.5, 6.5, 200)
+    xh = 12 * np.sqrt(1 + yy ** 2 / 180) - 12
+    ax[1].fill_betweenx(yy, -4, -xh, color=BLUE, alpha=0.2)
+    for y in ys:
+        x = -(12 * np.sqrt(1 + y ** 2 / 180) - 12); ax[1].plot([-8, x, 30, 34], [y, y, 0, -y * 4 / (30 - x)], color=RED, lw=1.3)
+    ax[1].set_title('Hyperbolic lens: one focus')
+    xs = 15 - np.sqrt(225 - yy ** 2)
+    ax[2].fill_betweenx(yy, -4, -xs, color=BLUE, alpha=0.2)
+    for y in ys:
+        x = -(15 - np.sqrt(225 - y ** 2)); d = np.arcsin(n * y / 15) - np.arcsin(y / 15); xe = 34
+        ax[2].plot([-8, x, xe], [y, y, y - np.tan(d) * (xe - x)], color=RED, lw=1.3)
+    ax[2].set_title('Spherical lens: a blur')
+    for a in ax[1:]: a.axvline(30, color='gray', ls=':', lw=1); a.set_xlim(-8, 34); a.set_ylim(-7, 7); a.set_xlabel('distance from the vertex (cm)'); a.set_ylabel('height (cm)')
+    plt.tight_layout()
+    save('L6002-1-ibn-sahl')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

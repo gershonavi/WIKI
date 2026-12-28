@@ -7472,3 +7472,7 @@ Status: proposed, not yet edited.
 ## 1785. Coprime integers
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1786. Ibn Sahl (mathematician)
+- The article describes Ibn Sahl as the discoverer of the law of refraction, while its own sources are more careful: Rashed (1990) shows that the fixed ratio used in the construction is equivalent to Snell's law, but that Ibn Sahl never states it as a separate law.
+- Status: proposed, not yet edited.
