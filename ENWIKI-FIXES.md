@@ -8185,3 +8185,7 @@ Status: proposed, not yet edited.
 - The text dates the Ph.D. to 1950, while the infobox gives 1951 for the thesis; one of the two should be corrected or explained.
 - The directorship of the Center for Advanced Study is given as 1967-70 in one place and 1968-70 in another.
 - Status: proposed, not yet edited.
+
+## 1958. Impedance of free space
+- No errors found.
+- Status: proposed, not yet edited.

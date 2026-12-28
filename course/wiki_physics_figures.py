@@ -75088,6 +75088,20 @@ def _l6128():
     plt.tight_layout()
     save('L6128-1-pines')
 
+@fig('L9014-1-impedance')
+def _l9014():
+    fig_ = plt.figure(figsize=(16, 5)); a = fig_.add_subplot(1, 3, 1, projection='3d'); x = np.linspace(0, 4 * np.pi, 200); s = np.sin(x); o = 0 * x
+    a.plot(x, o, s, color=RED, lw=2.4); a.plot(x, s, o, color=BLUE, lw=2.4); a.plot(x, o, o, color='black', lw=1)
+    for i in range(0, 200, 8): a.plot([x[i]] * 2, [0, 0], [0, s[i]], color=RED, lw=0.9); a.plot([x[i]] * 2, [0, s[i]], [0, 0], color=BLUE, lw=0.9)
+    a.text(1.2, 0, 1.25, 'E', color=RED, fontsize=14); a.text(1.2, 1.4, 0.1, 'H', color=BLUE, fontsize=14); a.set_xticks([]); a.set_yticks([]); a.set_zticks([]); a.set_title('E / H = 376.7 ohm, always'); a.view_init(22, -62)
+    b = fig_.add_subplot(1, 3, 2); R = np.logspace(0.5, 5, 400); Z = 376.73; b.semilogx(R, (2 * R / (2 * R + Z))**2, color=GREEN, lw=2.4, label='transmitted'); b.semilogx(R, (Z / (2 * R + Z))**2, color=BLUE, lw=2.4, label='reflected'); b.semilogx(R, 4 * R * Z / (2 * R + Z)**2, color='#e07b00', lw=2.8, label='absorbed')
+    b.axvline(Z / 2, color='#888888', ls=':'); b.axhline(0.5, color='#888888', ls=':'); b.plot(16434, 4 * 16434 * Z / (2 * 16434 + Z)**2, 'o', color=RED, ms=9); b.text(6500, 0.09, 'graphene', color=RED)
+    b.set_xlabel('sheet resistance (ohm)'); b.set_ylabel('fraction of the power'); b.set_title('A thin conducting sheet'); b.legend(loc='center left', fontsize=9)
+    c = fig_.add_subplot(1, 3, 3); n = ['radio station, far away', '100 W antenna at 100 m', 'indoor light', 'sunlight', 'laser pointer, 1 mW on 1 mm2', 'welding laser, 1 kW on 1 mm2']; S = np.array([1e-9, 100 / (4 * np.pi * 1e4), 1, 1361, 1e3, 1e9]); E = np.sqrt(2 * S * Z)
+    c.barh(n, E, color=BLUE); c.set_xscale('log'); c.set_xlabel('peak electric field (V/m)'); c.set_xlim(1e-4, 1e7); c.set_title('From intensity to field')
+    plt.tight_layout()
+    save('L9014-1-impedance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
