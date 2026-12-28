@@ -8,6 +8,7 @@ import WikiPhysics.Basic
 * `platinum`: the linear platinum scale reads 50.37 at 50 °C. `distances`: (1+z)² for z = 0.01 and 1.
 * `brinell_formula`: F/(πDh) with h = (D − s)/2 is 2F/(πD(D − s)). `brinell`: 229 (s² = 84).
 * `unemployment`: two definitions, two rates. Not proved: d_L = (1+z)² d_A.
+* `kappa_balanced`, `kappa_skewed`: Cohen's kappa for the same 80 % agreement with two different base rates. `piston`: pressure under a 10 kg load on 1 cm².
 -/
 
 namespace WikiPhysics.OperationalDefinition
@@ -49,6 +50,13 @@ theorem brinell : (228 : ℝ) < 6000 / (3.14159 * 10 * (10 - 9.1651)) ∧
 
 theorem unemployment : (0.047 : ℝ) < 0.25 / 5.25 ∧ 0.25 / 5.25 < (0.048 : ℝ) ∧ (0.074 : ℝ) < 0.4 / 5.4 ∧
     0.4 / 5.4 < (0.0745 : ℝ) := by refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem kappa_balanced : ((0.8 - (0.5 * 0.5 + 0.5 * 0.5)) / (1 - (0.5 * 0.5 + 0.5 * 0.5)) : ℚ) = 0.6 := by norm_num
+
+theorem kappa_skewed : |((0.8 - (0.9 * 0.9 + 0.1 * 0.1)) / (1 - (0.9 * 0.9 + 0.1 * 0.1)) : ℝ) - (-0.11)| < 0.002 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem piston : (10 * 9.81 / 1e-4 : ℝ) = 981000 := by norm_num
 
 end
 
