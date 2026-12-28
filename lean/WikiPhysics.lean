@@ -1610,3 +1610,4 @@ import WikiPhysics.MetricTensorGR
 import WikiPhysics.ClassicalPhysics
 import WikiPhysics.HydrocarbonChem
 import WikiPhysics.HIIRegion
+import WikiPhysics.BiocompatibilityBasics
