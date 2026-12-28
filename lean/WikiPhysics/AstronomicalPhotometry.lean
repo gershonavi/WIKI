@@ -15,6 +15,8 @@ Experiment (one axiom):
 
 Worked numbers: magnitude steps, transit depths, photon noise, reddening. The colours of the other stars in the
 article's table are rounded values from memory.
+* `pair_of_stars` (tenth powers), `giant_radius`, `snr`, `exposure`, `transit_time`: worked numbers. The zero point (1000 photons per cm² s Å) is a rounded value from memory.
+* `distance_error`: 10^{0.02} between 1.047 and 1.048 (fiftieth powers), 10^{0.05} between 1.122 and 1.123 (twentieth powers).
 -/
 
 namespace WikiPhysics.AstronomicalPhotometry
@@ -66,6 +68,16 @@ theorem photon_noise : (244 : ℝ) < √60000 ∧ √60000 < (245 : ℝ) ∧ (60
   · rw [Real.sqrt_lt' (by norm_num)]; norm_num
 
 theorem reddening : (3.1 * 0.3 : ℝ) = 0.93 := by norm_num
+
+theorem pair_of_stars : (10 : ℝ) ^ 3 < 2 ^ 10 ∧ (2 : ℝ) ^ 100 < 10 ^ 31 ∧ (2.5 * 0.3 : ℝ) = 0.75 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+theorem giant_radius : |(10 * (5772 / 4000) ^ 2 : ℝ) - 20.8| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem snr : (50000 + 100 * (100 + 5 ^ 2) : ℝ) = 250 ^ 2 ∧ (50000 / 250 : ℝ) = 200 := by constructor <;> norm_num
+theorem exposure : |(7850 * 880 * 1000 * 1e-8 * 0.3 : ℝ) - 20.7| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem transit_time : |(1391400 / 29.8 / 3600 : ℝ) - 13| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem distance_error : (1.047 : ℝ) ^ 50 < 10 ∧ (10 : ℝ) < 1.048 ^ 50 ∧ (1.122 : ℝ) ^ 20 < 10 ∧ (10 : ℝ) < 1.123 ^ 20 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
 
 end
 
