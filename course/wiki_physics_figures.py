@@ -66684,6 +66684,22 @@ def _l3462():
     plt.tight_layout()
     save('L3462-1-magnetostriction')
 
+@fig('L3463-1-london')
+def _l3463():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 6, 300); a.plot([-2, 0], [1, 1], color=BLUE, lw=2.5); a.plot(x, np.exp(-x), color=BLUE, lw=2.5, label='magnetic field'); a.plot(x, 0.75 * np.exp(-x), color=RED, lw=2, ls='--', label='supercurrent (scaled)')
+    a.axvspan(0, 6, color='0.85', alpha=0.5); a.plot([1, 1], [0, np.exp(-1)], 'k:', lw=1.2); a.text(1.05, 0.4, '37% at one depth', fontsize=9); a.text(3.6, 0.8, 'superconductor', ha='center'); a.text(-1, 0.8, 'vacuum', ha='center')
+    a.set_ylim(0, 1.15); a.set_xlabel('depth / penetration depth'); a.set_ylabel('B / B0'); a.legend(fontsize=9, loc='center right'); a.set_title('Meissner effect')
+    b = ax[1]
+    for d, c in ((1, RED), (4, GREEN), (10, BLUE)): x = np.linspace(-0.5, 0.5, 300); b.plot(x, np.cosh(x * d) / np.cosh(d / 2), color=c, lw=2.5, label=f'thickness {d} depths')
+    b.plot([0, 0], [1 / np.cosh(0.5), 1 / np.cosh(5)], 'o', color='k', ms=5); b.text(0.03, 0.82, '0.89', fontsize=9); b.text(0.03, 0.04, '0.013', fontsize=9); b.set_ylim(0, 1.3); b.set_xlabel('position / thickness'); b.set_ylabel('B / B0'); b.legend(fontsize=9, loc='upper center', ncol=1); b.set_title('A thin film lets the field in')
+    c = ax[2]
+    t = np.linspace(0, 0.995, 400); c.plot(t, 1 / np.sqrt(1 - t ** 4), color=BLUE, lw=2.5, label='penetration depth'); c.plot(t, 1 - t ** 4, color=RED, lw=2.5, label='superconducting density'); c.plot(0.9, 1.705, 'o', color='k'); c.text(0.6, 1.75, '1.7 at 0.9 Tc', fontsize=9)
+    c.set_ylim(0, 5); c.set_xlabel('T / Tc'); c.set_ylabel('relative to T = 0'); c.legend(fontsize=9); c.set_title('Two-fluid temperature dependence')
+    plt.tight_layout()
+    save('L3463-1-london')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
