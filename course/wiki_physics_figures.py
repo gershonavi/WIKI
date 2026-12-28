@@ -66552,6 +66552,19 @@ def _l4442():
     plt.tight_layout()
     save('L4442-1-witt-algebra')
 
+@fig('L5442-1-transmittance')
+def _l5442():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(0, 10, 100)
+    for d, c_ in [(0.05, GREEN), (0.2, BLUE), (0.5, RED)]: a.semilogy(x, 100*10**(-d*x), color=c_, lw=2.3, label=f'optical density {d} per mm')
+    a.set_ylim(1e-3, 150); a.set_xlabel('thickness (mm)'); a.set_ylabel('internal transmittance (%)'); a.legend(fontsize=9, loc='lower left'); a.set_title('Inside the material')
+    a = ax[1]; N = np.arange(0, 21); a.plot(N, 100*0.96**(2*N), 'o-', color=RED, lw=1.5, ms=5, label='bare glass, 4% per surface'); a.plot(N, 100*0.987**(2*N), 's-', color=BLUE, lw=1.5, ms=5, label='one coating, 1.3%'); a.plot(N, 100*0.998**(2*N), '^-', color=GREEN, lw=1.5, ms=5, label='multilayer, 0.2%')
+    a.text(15.3, 32, '29%', fontsize=10); a.text(15.3, 96.5, '94%', fontsize=10); a.set_ylim(0, 105); a.set_xlabel('number of glass elements'); a.set_ylabel('transmitted light (%)'); a.legend(fontsize=9, loc='lower left'); a.set_title('A stack of lenses')
+    a = ax[2]; l = np.linspace(380, 780, 300); n1, n = 1.38, 1.52; d = np.pi/2*550/l; r1 = (1-n1)/(1+n1); r2 = (n1-n)/(n1+n); r = (r1+r2*np.exp(-2j*d))/(1+r1*r2*np.exp(-2j*d)); a.plot(l, 100*abs(r)**2, color=BLUE, lw=2.4, label='with magnesium fluoride'); a.axhline(100*(0.52/2.52)**2, color=RED, ls='--', lw=1.8, label='bare glass')
+    a.plot(550, 1.26, 'o', color=INK); a.text(550, 0.75, '1.3% at 550 nm', ha='center', fontsize=10); a.set_ylim(0, 5.6); a.set_xlabel('wavelength (nm)'); a.set_ylabel('reflected light, one surface (%)'); a.legend(fontsize=9, loc='upper center'); a.set_title('Quarter-wave coating')
+    plt.tight_layout()
+    save('L5442-1-transmittance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

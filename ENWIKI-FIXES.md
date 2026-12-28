@@ -6404,3 +6404,7 @@ Status: proposed, not yet edited.
 ## 1523. Witt algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1524. Transmittance
+- No errors found.
+- Status: proposed, not yet edited.
