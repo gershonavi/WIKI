@@ -6821,3 +6821,7 @@ Status: proposed, not yet edited.
 ## 1626. X-ray scattering techniques
 - In the table of inelastic techniques the Compton row lists an incident energy of 100 keV and an energy transfer of 1,000 eV. By the Compton formula a 100 keV photon loses about 16 keV at 90 degrees and about 28 keV at 180 degrees, so a transfer of 1 keV holds only for small angles. The entry should be corrected or explained.
 - Status: proposed, not yet edited.
+
+## 1627. Titanium dioxide
+- No errors found.
+- Status: proposed, not yet edited.

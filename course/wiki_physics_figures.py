@@ -68709,6 +68709,18 @@ def _l3483():
     plt.tight_layout()
     save('L3483-1-xrays')
 
+@fig('H3047-1-tio2')
+def _h3047():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; n = np.linspace(1, 2.8, 300); R = lambda n: 100 * ((n - 1.5) / (n + 1.5)) ** 2
+    a.plot(n, R(n), color=BLUE, lw=2.6)
+    for x, s, dx, dy, ha in [(1.6, 'chalk 0.1%', .0, .55, 'center'), (2., 'zinc white 2.0%', -.04, .35, 'right'), (2.49, 'anatase 6.2%', -.04, .3, 'right'), (2.6, 'rutile 7.2%', -.04, .5, 'right')]: a.plot(x, R(x), 'o', color=RED, ms=9); a.text(x + dx, R(x) + dy, s, ha=ha, fontsize=11)
+    a.axvline(1.5, color=GREY, ls='--', lw=1); a.text(1.48, 6, 'resin 1.5', color=GREY, ha='right', fontsize=10); a.set_ylim(0, 9); a.set_xlabel('refractive index of the grain'); a.set_ylabel('light reflected at each surface (%)'); a.set_title('Why it is so white')
+    b = ax[1]; E = np.linspace(1.6, 4.4, 300); b.axvspan(1.65, 3.1, color='#fff3b0', alpha=.8); b.axvspan(3.1, 4.4, color='#cdbcf0', alpha=.6)
+    al = lambda E, g: np.where(E > g, np.sqrt(np.maximum(E - g, 0)), 0); b.plot(E, al(E, 3.0), color=RED, lw=2.6, label='rutile, gap 3.0 eV (413 nm)'); b.plot(E, al(E, 3.2), color=BLUE, lw=2.6, label='anatase, gap 3.2 eV (387 nm)'); b.text(2.4, .5, 'visible light:\npasses', ha='center', fontsize=12); b.text(3.85, .22, 'ultraviolet:\nabsorbed', ha='center', fontsize=12); b.set_xlim(1.6, 4.4); b.set_ylim(0, 1.6); b.set_yticks([]); b.legend(fontsize=10, loc='upper left'); b.set_xlabel('photon energy (eV)'); b.set_ylabel('absorption (schematic)'); b.set_title('Transparent to light, black to ultraviolet')
+    d = ax[2]; N = np.arange(0, 11); Y = (2.4 / 1.46) ** (2 * N) * 2.4 ** 2 / 1.52; r = ((1 - Y) / (1 + Y)) ** 2; d.semilogy(N, 100 * (1 - r), 'o-', color=GREEN, lw=2.2, ms=7); d.plot(7, 100 * (1 - r[7]), 'o', color=RED, ms=11); d.text(6.8, .045, '7 pairs:\n99.90% reflected', color=RED, ha='right', fontsize=11); d.axhline(2, color=GREY, ls='--'); d.text(10, 2.3, 'polished silver', color=GREY, ha='right', fontsize=10); d.set_xlabel('number of TiO$_2$/SiO$_2$ layer pairs'); d.set_ylabel('light not reflected (%)'); d.set_title('A laser mirror from two transparent oxides')
+    plt.tight_layout()
+    save('H3047-1-tio2')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
