@@ -12,10 +12,13 @@ import Mathlib
 * `alpha_rate`: the measured half-life of Bi-209 gives 0.17 to 0.22 decays per day and gram.
 * `stable_excluded`: the half-life is finite, below 2.2e19 years.
 
-Experimental axioms (from memory).
+Experimental axioms (published values, looked up).
 * Density 7.13 g/cm³; the bar ± 0.02 is ours.
 * Half-life of Bi-209, (1.9 ± 0.2)e19 years, published 2003.
 The attenuation coefficients 0.96 and 0.34 per cm, the cell edge and the light yield are inputs.
+* Density 7.13 and lattice constants were looked up (arXiv:1001.5461, 7.13; English Wikipedia, 7.12).
+* Third experimental axiom: half-life of Bi-209 from the 2012 measurement, (2.01 ± 0.08)e19 years (arXiv:1110.3138, published error). `halflives_agree`: the two intervals overlap. `events_within_error_bar`: 889.09 g, 374.6 h, efficiency 0.87 give between 2199 − 66 and 2199 + 66 events.
+* `sillenite_density`, `compton_edge`, `first_photon`, `half_wave`: worked numbers. `quenching`: τ = 1/(k_r + k_nr) and η = k_r τ.
 -/
 
 namespace WikiPhysics.BismuthGermanate
@@ -130,6 +133,37 @@ theorem stable_excluded : Tbi < (2.2e19 : ℝ) := by
   linarith [b.2]
 
 theorem crystal_depth : (21 : ℝ) < 24 / 1.12 ∧ (24 : ℝ) / 1.12 < 22 := by constructor <;> norm_num
+
+axiom Tbi2 : ℝ
+axiom Tbi2_bar : |Tbi2 - 2.01e19| ≤ 0.08e19
+
+theorem halflives_agree : |Tbi2 - 1.9e19| ≤ 0.2e19 := by
+  have h := abs_le.mp Tbi2_bar
+  rw [abs_le]; constructor <;> linarith [h.1, h.2]
+
+/-- expected number of observed decays at the central half-life -/
+def events : ℝ := Real.log 2 * (889.09 * (4 * NA / M)) / 2.01e19 * (374.6 / 8766) * 0.87
+
+theorem events_within_error_bar : |events - 2199| ≤ 66 := by
+  have h1 := Real.log_two_gt_d9
+  have h2 := Real.log_two_lt_d9
+  have e : events = Real.log 2 * ((889.09 * (4 * NA / M)) / 2.01e19 * (374.6 / 8766) * 0.87) := by unfold events; ring
+  have a : (3160 : ℝ) < (889.09 * (4 * NA / M)) / 2.01e19 * (374.6 / 8766) * 0.87 := by unfold NA M; norm_num
+  have b : (889.09 * (4 * NA / M)) / 2.01e19 * (374.6 / 8766) * 0.87 < (3200 : ℝ) := by unfold NA M; norm_num
+  rw [e, abs_le]
+  constructor <;> nlinarith
+
+theorem sillenite_density : |(2 * (12 * 208.9804 + 72.630 + 20 * 15.999) / (6.02214076e23 * (1.01454e-7) ^ 3) : ℝ) - 9.22| < 0.01 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem compton_edge : |(662 - 662 / (1 + 2 * 662 / 511) : ℝ) - 478| < 1 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem first_photon : |(300 / (0.511 * 8500 * 0.16) : ℝ) - 0.43| < 0.01 ∧ |(40 / (3 * 0.511 * 8500 * 0.16) : ℝ) - 0.019| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem half_wave : |(633e-9 / (2 * 2.54 ^ 3 * 3.3e-12) : ℝ) - 5850| < 30 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem quenching (kr kn : ℝ) (h : kr + kn ≠ 0) : kr * (1 / (kr + kn)) = kr / (kr + kn) := by ring
 
 end
 
