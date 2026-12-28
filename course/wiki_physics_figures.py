@@ -68086,6 +68086,25 @@ def _h3038():
     plt.tight_layout()
     save('H3038-1-hydrocarbon')
 
+@fig('H3039-1-hii-region')
+def _h3039():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); pc = 3.0857e18; aB = 2.6e-13; Q = 1e49; n = 100.; sg = 6.3e-18
+    r = np.linspace(.02, 4, 60000) * pc; dr = r[1] - r[0]; S = Q; X = np.zeros_like(r); tau = 0.
+    Rs = (3 * Q / (4 * np.pi * n ** 2 * aB)) ** (1 / 3)
+    for i, ri in enumerate(r):
+        q = S * sg / (4 * np.pi * ri ** 2 * n * aB); x = (-q + np.sqrt(q * q + 4 * q)) / 2 if q > 0 else 0; x = min(x, 1.); X[i] = x
+        S = S * np.exp(-max(1 - x, 0) * n * sg * dr) if q > 1e-9 else 0.
+    a = ax[0]; a.fill_between(r / pc, 0, 100 * X, color=RED, alpha=.25); a.plot(r / pc, 100 * X, color=RED, lw=2.4); a.axvline(Rs / pc, color=INK, ls=':'); a.text(Rs / pc + .06, 60, 'Strömgren\nradius 3.15 pc', fontsize=10.5)
+    a.text(1.3, 45, 'ionised gas (H II)\n10,000 K', ha='center', fontsize=12); a.text(3.62, 20, 'neutral\n(H I)', ha='center', fontsize=12); a.set_xlim(0, 4); a.set_ylim(0, 108); a.set_xlabel('distance from the star (parsec)'); a.set_ylabel('hydrogen ionised (%)'); a.set_title('A sharp edge: 10$^{49}$ photons/s, 100 atoms/cm$^3$')
+    b = ax[1]; nn = np.logspace(0, 6.5, 100)
+    for q, s, col in [(5e49, 'O3 star, 5×10$^{49}$ photons/s', BLUE), (1e49, 'O6 star, 10$^{49}$', GREEN), (3e47, 'B0 star, 3×10$^{47}$', ORANGE)]: b.loglog(nn, (3 * q / (4 * np.pi * nn ** 2 * aB)) ** (1 / 3) / pc, color=col, lw=2.4, label=s)
+    b.plot(100, 3.15, 'o', color=RED, ms=9); b.text(140, 3.6, 'example', color=RED, fontsize=10.5); b.axvspan(1e6, 3.2e6, color=GREY, alpha=.3); b.text(8e5, 25, 'ultra-compact', ha='right', fontsize=10); b.set_xlim(1, 3.2e6); b.set_xlabel('gas density (atoms/cm$^3$)'); b.set_ylabel('radius of the ionised sphere (parsec)'); b.legend(fontsize=9.5, loc='lower left'); b.set_title('Denser gas, smaller region')
+    d = ax[2]; L = [(372.7, 1.5, '[O II]', 'purple'), (434.0, .47, 'Hγ', '#4b2fd0'), (486.1, 1, 'Hβ', '#0a9ad0'), (495.9, 1.05, '', '#0aa88a'), (500.7, 3.1, '[O III] 500.7', '#11a050'), (587.6, .13, 'He I', '#c9a400'), (656.3, 2.86, 'Hα 656.3', RED), (658.4, .6, '', '#a01020'), (671.7, .15, '[S II]', '#a01020')]
+    for l_, i, s, col in L: d.plot([l_, l_], [0, i], color=col, lw=3); d.text(l_, i + .07, s, ha='center', fontsize=10.5, color=col)
+    d.axhline(0, color=INK, lw=1); d.set_xlim(355, 700); d.set_ylim(0, 3.6); d.set_xlabel('wavelength (nm)'); d.set_ylabel('strength relative to Hβ'); d.set_title('Light in a few narrow lines (typical values)')
+    plt.tight_layout()
+    save('H3039-1-hii-region')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

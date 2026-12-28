@@ -6696,3 +6696,7 @@ Status: proposed, not yet edited.
 ## 1595. Hydrocarbon
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1596. H II region
+- No errors found.
+- Status: proposed, not yet edited.
