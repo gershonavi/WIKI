@@ -7,6 +7,8 @@ import WikiPhysics.Basic
   rounding of the four vapour-pressure coefficients). `ammonia_within_error_bar`: the crossing of the two lines is inside.
 * `gibbs`: P(C−1)+2 − C(P−1) = C − P + 2. `crossing`: two lines in 1/T cross at one temperature only.
 * `latent`, `slopes`, `freeze_dry` (ln 6.117 is a given number, 1.811), `ice_point`: worked numbers.
+* `melting_slope`, `depth`: Clapeyron slope −7.4e-8 K/Pa from the specific volumes and latent heat (given values), and −0.73 mK per metre of water.
+* `straight_line_failure`: a straight melting line predicts −15.6 °C at 209.9 MPa; the tabulated triple point is at −22 °C. `heat_leak`: 1 kJ melts 3 g.
 -/
 
 namespace WikiPhysics.TriplePointPhases
@@ -57,6 +59,22 @@ theorem ice_point : |(0.0075 + 0.0024 : ℝ) - 0.01| < 0.0002 := by rw [abs_lt];
 
 theorem gas_thermometer : (373.15 : ℝ) < 273.16 * 1.3661 ∧ 273.16 * 1.3661 < (373.17 : ℝ) := by
   constructor <;> norm_num
+
+def meltSlope : ℝ := 273.16 * (1 / 999.8 - 1 / 916.7) / 333500
+
+theorem melting_slope : (-7.45e-8 : ℝ) < meltSlope ∧ meltSlope < (-7.40e-8 : ℝ) := by
+  unfold meltSlope; constructor <;> norm_num
+
+theorem depth : |meltSlope * (999.8 * 9.81) - (-0.73e-3)| < 0.01e-3 ∧ |meltSlope * (999.8 * 9.81) * 0.265 - (-0.19e-3)| < 0.01e-3 := by
+  unfold meltSlope; refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
+
+theorem straight_line_failure : |meltSlope * 209.9e6 - (-15.6)| < 0.1 ∧ meltSlope * 209.9e6 > (-22 : ℝ) := by
+  unfold meltSlope
+  constructor
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+
+theorem heat_leak : |(1000 / 333.5 : ℝ) - 3| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
