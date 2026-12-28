@@ -1661,3 +1661,4 @@ import WikiPhysics.GalileiGroup
 import WikiPhysics.GroupRepresentation
 import WikiPhysics.LondonPenetrationDepth
 import WikiPhysics.WasteHeat
+import WikiPhysics.OrthogonalGroupReflections
