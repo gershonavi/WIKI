@@ -67681,6 +67681,20 @@ def _l5445():
     plt.tight_layout()
     save('L5445-1-spr')
 
+@fig('L5450-1-sterile-neutrino')
+def _l5450():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.logspace(-2, 5, 6000)
+    for dm, s, c_, n in [(1.0, 0.1, RED, 'sterile? 1 eV squared'), (2.5e-3, 0.97, BLUE, 'atmospheric'), (7.5e-5, 0.85, ORANGE, 'solar')]:
+        ph = 1.267*dm*x; p = s*0.5*(1-np.cos(2*ph)*np.exp(-(ph/7)**2)); a.semilogx(x, p, color=c_, lw=2, label=n)
+    a.axvline(0.75, color=INK, ls=':', lw=1.3); a.text(0.68, 0.55, 'LSND', rotation=90, fontsize=10, ha='right'); a.set_ylim(0, 1.3); a.set_xlabel('distance / energy (m / MeV)'); a.set_ylabel('oscillation probability (illustrative mixing)'); a.legend(fontsize=9, loc='upper left', ncol=2); a.set_title('Three oscillation lengths need four states')
+    a = ax[1]; M = np.logspace(3, 16, 100)
+    for mD, c_, n in [(0.000511, GREY, 'Dirac mass = electron mass'), (1.0, BLUE, '1 GeV'), (100, RED, '100 GeV')]: a.loglog(M, mD**2/M*1e9, color=c_, lw=2.2, label=n)
+    a.axhspan(0.008, 0.06, color=GREEN, alpha=0.25); a.text(2e3, 0.016, 'observed mass scale', fontsize=9, color=GREEN); a.plot(2e14, 0.05, 'o', color=INK); a.set_ylim(1e-6, 1e6); a.set_xlabel('heavy partner mass (GeV)'); a.set_ylabel('light neutrino mass (eV)'); a.legend(fontsize=9, loc='upper right'); a.set_title('Seesaw')
+    a = ax[2]; a.errorbar([2.996, 2.99], [1, 0], xerr=[0.007, 0.17], fmt='o', color=INK, capsize=6, ms=8, lw=2); a.axvline(3.0, color=GREEN, lw=1.8, ls='--'); a.axvline(4.0, color=RED, lw=1.8, ls='--'); a.text(3.02, 1.55, 'three', color=GREEN, fontsize=11); a.text(3.98, 1.55, 'one more', color=RED, fontsize=11, ha='right'); a.set_yticks([0, 1]); a.set_yticklabels(['early universe\n(counts sterile too)', 'Z boson width\n(active only)']); a.set_ylim(-0.7, 1.8); a.set_xlim(2.6, 4.3); a.set_xlabel('number of light neutrino species'); a.set_title('Counting neutrinos')
+    plt.tight_layout()
+    save('L5450-1-sterile-neutrino')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
