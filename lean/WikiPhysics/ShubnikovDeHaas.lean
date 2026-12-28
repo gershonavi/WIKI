@@ -14,6 +14,8 @@ Numbers: GaAs layer with `3 × 10¹⁵` electrons per m² (6.20 T), cyclotron en
 the masses 0.067 and 1, and the spacing in copper.
 
 Not checked: the damping factor `X/sinh X`, the phase shift by one half, and the model curves in the figure.
+* `degeneracy`: centres spaced h/(eBL) in a width W give eBWL/h states. `bismuth_selenide`: slope 0.00618 per tesla (Cao et al. 2012, as quoted by the English Wikipedia) gives 7.8e16 m⁻². `gaas_ratio`: E_F/ħω_c equals B_F/B for one spin-degenerate parabolic band.
+* `dirac_mass`: A = πE²/(ħ²v²) has dA/dE = 2πE/(ħ²v²), so m = E/v²; `graphene_mass`: 0.0205 m_e at 10¹⁶ m⁻². `thermal_exponents`: X = 0.49 and 1.38. The factor X/sinh X and the Dingle factor are not derived.
 -/
 
 namespace WikiPhysics.ShubnikovDeHaas
@@ -90,6 +92,31 @@ theorem thermal_argument : (1.37 : ℝ) < 2 * Real.pi ^ 2 * 0.36193 / 5.1836 ∧
 /-- copper: `B²/B_F` at 10 T with `B_F ≈ 58000 T`, in mT -/
 theorem copper_spacing : (1.7 : ℝ) < 10 ^ 2 / 58000 * 1000 ∧ 10 ^ 2 / 58000 * 1000 < (1.8 : ℝ) := by
   constructor <;> norm_num
+
+theorem degeneracy (W L e' B h' : ℝ) (hL : L ≠ 0) (hB : B ≠ 0) (he : e' ≠ 0) (hh : h' ≠ 0) : W / (h' / (e' * B * L)) = e' * B * W * L / h' := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem bismuth_selenide : |(2 * 1.602177e-19 / (6.62607e-34 * 0.00618) / 1e16 : ℝ) - 7.8| < 0.05 := by rw [abs_lt]; constructor <;> norm_num
+
+/-- `k² = 2πn`; `E_F/(ħω) = ħ² k²/(2m)/(ħ e B/m)` equals `h n/(2e)/B` with `h = 2πħ` -/
+theorem gaas_ratio (hb n m e' B p : ℝ) (hh : hb ≠ 0) (hm : m ≠ 0) (he : e' ≠ 0) (hB : B ≠ 0) :
+    (hb ^ 2 * (2 * p * n) / (2 * m)) / (hb * e' * B / m) = (2 * p * hb) * n / (2 * e') / B := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem dirac_mass (E v hb p : ℝ) (hv : v ≠ 0) (hh : hb ≠ 0) (hp : p ≠ 0) :
+    hb ^ 2 / (2 * p) * (2 * p * E / (hb ^ 2 * v ^ 2)) = E / v ^ 2 := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem graphene_mass : (0.0204 * 9.1094e-31 * 1e6 / 1.05457e-34 : ℝ) ^ 2 < Real.pi * 1e16 ∧
+    Real.pi * 1e16 < (0.0206 * 9.1094e-31 * 1e6 / 1.05457e-34 : ℝ) ^ 2 := by
+  have h1 := Real.pi_gt_d4
+  have h2 := Real.pi_lt_d4
+  constructor
+  · refine lt_trans (b := 3.1415 * 1e16) (by norm_num) (by linarith)
+  · refine lt_trans (b := 3.1416 * 1e16) (by linarith) (by norm_num)
+
+theorem thermal_exponents : |(14.693 * 0.067 * 1.5 / 3 : ℝ) - 0.49| < 0.01 ∧ |(14.693 * 0.067 * 4.2 / 3 : ℝ) - 1.38| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
