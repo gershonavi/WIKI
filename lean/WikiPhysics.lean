@@ -1771,3 +1771,4 @@ import WikiPhysics.Potassium40
 import WikiPhysics.RingCharacteristic
 import WikiPhysics.CzochralskiMethod
 import WikiPhysics.DresselhausEffect
+import WikiPhysics.VaporPressureGeneral
