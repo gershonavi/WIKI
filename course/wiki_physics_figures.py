@@ -66268,6 +66268,15 @@ def _l5440():
     plt.tight_layout()
     save('L5440-1-photovoltaics')
 
+@fig('H1028-1-melting')
+def _h1028():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; Q = [0, 2.1, 35.455, 43.83]; T = [-10, 0, 0, 20]
+    a.plot(Q, T, color=BLUE, lw=3); a.axvspan(2.1, 35.455, color=BLUE, alpha=.1); a.text(18.5, 1.2, 'ice and water together: 33.4 kJ', ha='center'); a.text(3.2, -7, 'ice: 2.1 kJ'); a.text(28.5, 14, 'water: 8.4 kJ'); a.set_xlabel('heat supplied to 100 g (kJ)'); a.set_ylabel('temperature (C)'); a.set_title('Heating curve')
+    b = ax[1]; t = np.linspace(-40, 40, 100); b.plot(t, 0 * t, color=BLUE, lw=2.6, label='ice (reference)'); b.plot(t, -22.0 * t, color=RED, lw=2.6, label='water'); b.plot(0, 0, 'o', color='k', ms=8); b.text(-38, -260, 'ice is lower:\nice is stable', color=BLUE); b.text(6, 120, 'water is lower:\nwater is stable', color=RED); b.text(-2, -120, 'melting point', ha='right'); b.set_ylim(-1000, 1000); b.legend(loc='upper right'); b.set_xlabel('temperature (C)'); b.set_ylabel('free energy difference (J/mol)'); b.set_title('The lower free energy wins')
+    c_ = ax[2]; L = [('iron', 7.63), ('lead', 7.94), ('gold', 9.38), ('tungsten', 9.55), ('copper', 9.77), ('aluminium', 11.47), ('gallium', 18.45), ('water', 22.0)]; c_.barh(range(8), [v / 8.314 for _, v in L], color=[BLUE] * 6 + [RED] * 2); c_.set_yticks(range(8)); c_.set_yticklabels([n for n, _ in L]); c_.axvline(1, color='k', ls='--'); c_.set_xlabel('entropy of melting / gas constant R'); c_.set_title("Richards' rule: about R for metals")
+    plt.tight_layout()
+    save('H1028-1-melting')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

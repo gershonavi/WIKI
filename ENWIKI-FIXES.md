@@ -6356,3 +6356,7 @@ Status: proposed, not yet edited.
 ## 1511. Photovoltaics
 - The article pairs a global capacity of over 1 TW in 2022 with a yearly production of "over 500 TWh" (about 2 % of demand). That is a capacity factor below 6 %; at the usual world average of about 14 % one terawatt yields roughly 1,200 TWh, which matches the reported production for 2022. The production figure belongs to an earlier year and should be updated.
 - Status: proposed, not yet edited.
+
+## 1512. Melting
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.
