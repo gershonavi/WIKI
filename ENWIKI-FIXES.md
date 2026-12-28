@@ -7106,3 +7106,7 @@ Status: proposed, not yet edited.
 ## 1695. Intensive and extensive properties
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1696. Bijection
+- No errors found.
+- Status: proposed, not yet edited.

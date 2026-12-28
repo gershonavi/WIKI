@@ -69991,6 +69991,25 @@ def _h2066():
     plt.tight_layout()
     save('H2066-1-extensive-intensive')
 
+@fig('H3063-1-bijection')
+def _h3063():
+    fig_ = plt.figure(figsize=(16, 5)); gs = fig_.add_gridspec(2, 4, width_ratios=[1, 1, 2, 2])
+    K = [('injective only', 3, 4, {0: 0, 1: 1, 2: 2}, BLUE), ('surjective only', 3, 2, {0: 0, 1: 0, 2: 1}, GREEN), ('bijective', 3, 3, {0: 1, 1: 0, 2: 2}, RED), ('neither', 3, 3, {0: 0, 1: 0, 2: 1}, GREY)]
+    for k, (n, p, q, m, c) in enumerate(K):
+        a = fig_.add_subplot(gs[k // 2, k % 2]); yl = lambda i, N: -(i - (N - 1) / 2)
+        for i, j in m.items(): a.annotate('', (.93, yl(j, q)), (.07, yl(i, p)), arrowprops=dict(arrowstyle='->', color=c, lw=2))
+        a.plot([0] * p, [yl(i, p) for i in range(p)], 'o', color=INK, ms=9); a.plot([1] * q, [yl(j, q) for j in range(q)], 'o', color=INK, ms=9); a.set_xlim(-.2, 1.2); a.set_ylim(-1.9, 1.9); a.axis('off'); a.set_title(n, fontsize=12, color=c if c != GREY else INK)
+    b = fig_.add_subplot(gs[:, 2]); x = np.linspace(-1.8, 1.8, 300); b.plot(x, x ** 3, color=RED, lw=2.4, label=r'$x^3$: one hit on every line'); b.plot(x, x ** 2, color=BLUE, lw=2.4, label=r'$x^2$: two hits or none')
+    for y in (2, -2): b.axhline(y, color=GREY, ls='--', lw=1.2); b.plot(np.cbrt(y), y, 'o', color=RED, ms=9)
+    b.plot([-2 ** .5, 2 ** .5], [2, 2], 'o', color=BLUE, ms=9); b.set_ylim(-4, 5.4); b.legend(loc='upper left', fontsize=10.5); b.set_xlabel('x'); b.set_ylabel('y'); b.set_title('Horizontal line test')
+    d = fig_.add_subplot(gs[:, 3]); n = 5
+    for s in range(n):
+        P = [(s - q, q) for q in range(s + 1)]; d.plot([p[0] for p in P], [p[1] for p in P], color='#8fb3ee', lw=2, zorder=1)
+        for (u, v) in P: d.plot(u, v, 'o', color='white', mec=BLUE, ms=25, zorder=2); d.text(u, v, str(s * (s + 1) // 2 + v), ha='center', va='center', fontsize=12)
+    d.set_xticks(range(5)); d.set_yticks(range(5)); d.set_xlim(-.5, 4.6); d.set_ylim(-.5, 4.6); d.set_aspect('equal'); d.set_xlabel('a'); d.set_ylabel('b'); d.set_title('Numbering all pairs (a, b)')
+    plt.tight_layout()
+    save('H3063-1-bijection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
