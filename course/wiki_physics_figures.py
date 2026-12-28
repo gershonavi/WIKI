@@ -69321,6 +69321,33 @@ def _h3056():
     plt.tight_layout()
     save('H3056-1-chempot')
 
+@fig('L4455-1-galilei-group')
+def _l4455():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = 0.5
+    for x0 in range(-3, 7):
+        a.plot([x0, x0], [0, 4], color='lightgray', lw=1)
+        a.plot([x0, x0 + v * 4], [0, 4], color=BLUE, lw=1.2)
+    for t in range(5): a.plot([-3, 8], [t, t], color=RED, lw=1.2)
+    a.annotate('lines of equal time do not tilt', (1.5, 3), xytext=(-0.5, 4.35), color=RED, fontsize=10)
+    a.text(3.4, -0.55, 'lines of equal place tilt', color=BLUE, fontsize=10, ha='center')
+    a.set_xlim(-1, 6); a.set_ylim(-0.8, 4.7); a.set_xlabel('place x', labelpad=2); a.set_ylabel('time t'); a.set_title('A Galilean boost is a shear')
+    b = ax[1]
+    t = np.linspace(0, 20, 10)
+    b.plot(t, 20 * t + 200, color=BLUE, lw=2, label='clock shift first, then boost')
+    b.plot(t, 20 * t, color=GREEN, lw=2, label='boost first, then clock shift')
+    b.annotate('', (12, 440), xytext=(12, 240), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.6)); b.text(8, 60, 'gap: 200 m = 20 m/s × 10 s', color=RED, fontsize=10)
+    b.set_xlabel('time t (s)'); b.set_ylabel('new position of the point x = 0 (m)'); b.set_ylim(0, 720); b.legend(fontsize=9, loc='upper left'); b.set_title('Two orders, two results')
+    c = ax[2]
+    be = np.linspace(0, 1, 100)
+    c.plot(be, 2.99792 * (1 + be), color=RED, lw=2, label='Galilei: c + u')
+    c.axhline(2.99792, color=BLUE, lw=2, label='relativity: c')
+    c.errorbar([0.99975], [2.9977], yerr=[0.0004], fmt='o', color=GREEN, ms=9, zorder=5, label='Alväger et al., 1964 (bar smaller than dot)')
+    c.set_ylim(0, 7); c.set_xlabel('speed of the source / c'); c.set_ylabel('speed of its light (10⁸ m/s)'); c.legend(fontsize=9, loc='lower left'); c.set_title('Where Galilei fails')
+    plt.tight_layout()
+    save('L4455-1-galilei-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

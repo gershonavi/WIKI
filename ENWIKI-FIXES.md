@@ -6956,3 +6956,7 @@ Status: proposed, not yet edited.
 ## 1659. Chemical potential
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1660. Galilean transformation
+- No errors found.
+- Status: proposed, not yet edited.
