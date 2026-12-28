@@ -6544,3 +6544,7 @@ Status: proposed, not yet edited.
 ## 1558. First observation of gravitational waves
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1559. Geometrical optics
+- No errors found.
+- Status: proposed, not yet edited.

@@ -67289,6 +67289,26 @@ def _l5449():
     plt.tight_layout()
     save('L5449-1-gw150914')
 
+@fig('H3030-1-geometrical-optics')
+def _h3030():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(0, 40, 400); t = np.hypot(30, x) / 7 + np.hypot(20, 40 - x) / 1.5
+    a.plot(x, t, color=BLUE, lw=2.6)
+    for x0, n_, c_, dx, dy in [(24, 'straight line\n22.6 s', INK, -14, -.6), (36.64, 'fastest: 20.29 s', RED, -17, -.55), (40, 'shortest swim\n20.48 s', GREEN, -5.5, 1.1)]:
+        y = np.hypot(30, x0) / 7 + np.hypot(20, 40 - x0) / 1.5; a.plot(x0, y, 'o', color=c_, ms=9); a.text(x0 + dx, y + dy, n_, color=c_, fontsize=10)
+    a.set_xlim(0, 42); a.set_ylim(19, 34); a.set_xlabel('entry point along the shore (m)'); a.set_ylabel('total time (s)'); a.set_title("Fermat's principle: a lifeguard's path")
+    b = ax[1]; th = np.linspace(-.75, .75, 100); b.plot(np.cos(th), np.sin(th), color=INK, lw=3)
+    for h_ in np.arange(-.6, .61, .1):
+        if abs(h_) < .01: continue
+        p = np.arcsin(h_); P = np.array([np.cos(p), h_]); xf = 1 / (2 * np.cos(p)); u = np.array([xf, 0]) - P; u /= np.hypot(*u); Q = P + u * 1.0
+        c_ = BLUE if abs(h_) < .25 else RED; b.plot([-.2, P[0]], [h_, h_], color=c_, lw=1.2); b.plot([P[0], Q[0]], [P[1], Q[1]], color=c_, lw=1.2)
+    b.plot(.5, 0, 'k*', ms=13); b.text(-.15, -.68, 'star: focus at R/2 from the mirror', fontsize=11); b.set_xlim(-.2, 1.08); b.set_ylim(-.72, .72); b.set_aspect('equal'); b.set_xlabel('x / R'); b.set_ylabel('y / R'); b.set_title('Spherical mirror: outer rays miss the focus')
+    d = ax[2]; D = np.linspace(.08, 2, 300); w = 2.44 * 550e-6 * 200 / D
+    d.plot(D, D, color=RED, lw=2.2, ls='--', label='ray optics: the size of the hole'); d.plot(D, w, color=GREEN, lw=2.2, ls='--', label='diffraction'); d.plot(D, np.hypot(D, w), color=BLUE, lw=2.6, label='combined (estimate)')
+    d.axvline(.518, color=GREY, ls=':'); d.text(.56, .15, 'best hole: 0.5 mm', fontsize=10); d.set_xlim(0, 2); d.set_ylim(0, 3); d.set_xlabel('pinhole diameter (mm)'); d.set_ylabel('blur on a screen 20 cm away (mm)'); d.set_title('Where rays stop being enough'); d.legend(fontsize=9.5, loc='upper right')
+    plt.tight_layout()
+    save('H3030-1-geometrical-optics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
