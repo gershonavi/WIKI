@@ -14,6 +14,9 @@ Derivations: `twist_energy` (scaling `L^{d−2}` for d = 1, 2, 3), `mode_sum_2d`
 
 Not checked: the theorem itself (Bogoliubov's inequality for the spin model), the Gaussian average of the cosine, the
 numbers with logarithms in the article, the vortex transition.
+* `vortex_balance`: E − TS = (πρ − 2kT) ln(L/a) vanishes at ρ = (2/π) kT; `exponent_quarter`: kT/(2πρ) = 1/4 there. `magnon_primitive`: ln(1 − e^{−x}) is an antiderivative of 1/(eˣ − 1).
+* `complete_square`: the identity behind ⟨cos θ⟩ = e^{−s²/2}.
+* `graphene_displacement`: elastic constants 9.9 and 22.2 eV/Å² (rounded, from memory) and ln(L/a) = 17.5 give 0.10 Å.
 -/
 
 namespace WikiPhysics.MerminWagner
@@ -90,6 +93,46 @@ theorem fluctuations_unbounded_1d (g B : ℝ) (hg : 0 < g) : ∃ L : ℝ, B < g 
 
 /-- 100 independent steps of variance 0.1 -/
 theorem walk : (100 : ℝ) * 0.1 = 10 := by norm_num
+
+theorem vortex_balance (kT l : ℝ) : (Real.pi * (2 / Real.pi * kT) - 2 * kT) * l = 0 := by
+  have h := Real.pi_ne_zero
+  have e : Real.pi * (2 / Real.pi * kT) = 2 * kT := by
+    rw [← mul_assoc, mul_div_cancel₀ _ h]
+  rw [e, sub_self, zero_mul]
+
+theorem exponent_quarter (kT : ℝ) (hk : kT ≠ 0) : kT / (2 * Real.pi * (2 / Real.pi * kT)) = 1 / 4 := by
+  have h := Real.pi_ne_zero
+  have e : 2 * Real.pi * (2 / Real.pi * kT) = 4 * kT := by
+    have : Real.pi * (2 / Real.pi) = 2 := by rw [mul_div_cancel₀ _ h]
+    calc 2 * Real.pi * (2 / Real.pi * kT) = 2 * (Real.pi * (2 / Real.pi)) * kT := by ring
+      _ = 4 * kT := by rw [this]; ring
+  rw [e, div_eq_div_iff (mul_ne_zero (by norm_num) hk) (by norm_num)]
+  ring
+
+theorem magnon_primitive (x : ℝ) (hx : 0 < x) : HasDerivAt (fun s => Real.log (1 - Real.exp (-s))) (1 / (Real.exp x - 1)) x := by
+  have h0 : Real.exp (-x) < 1 := by rw [Real.exp_lt_one_iff]; linarith
+  have h1 : HasDerivAt (fun s : ℝ => -s) (-1) x := hasDerivAt_neg x
+  have h2 := (h1.exp.const_sub 1).log (by linarith)
+  convert h2 using 1
+  have h3 : Real.exp x ≠ 0 := (Real.exp_pos x).ne'
+  have h4 : Real.exp x - 1 ≠ 0 := by
+    have : 1 < Real.exp x := Real.one_lt_exp_iff.mpr hx
+    linarith
+  have h5 : 1 - Real.exp (-x) ≠ 0 := by linarith
+  rw [div_eq_div_iff h4 h5, Real.exp_neg]
+  field_simp
+  try ring
+
+theorem complete_square (t s : ℂ) (hs : s ≠ 0) :
+    Complex.I * t - t ^ 2 / (2 * s ^ 2) = -((t - Complex.I * s ^ 2) ^ 2 / (2 * s ^ 2)) - s ^ 2 / 2 := by
+  have h : Complex.I ^ 2 = -1 := Complex.I_sq
+  have e : (t - Complex.I * s ^ 2) ^ 2 = t ^ 2 - 2 * Complex.I * t * s ^ 2 - s ^ 4 := by linear_combination s ^ 4 * h
+  rw [e]
+  field_simp
+  ring
+
+theorem graphene_displacement : (0.099 : ℝ) ^ 2 < 0.02585 / (2 * 3.14159) * (1 / 9.9 + 1 / 22.2) * 17.5 ∧
+    0.02585 / (2 * 3.14159) * (1 / 9.9 + 1 / 22.2) * 17.5 < (0.105 : ℝ) ^ 2 := by constructor <;> norm_num
 
 end
 
