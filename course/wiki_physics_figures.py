@@ -71217,6 +71217,20 @@ def _h5002():
     plt.tight_layout()
     save('H5002-1-number-field')
 
+@fig('H3069-1-geoid')
+def _h3069():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; x = np.linspace(-500, 500, 400); GMx = 6.674e-11 * 1.5708e17; N = GMx / (np.hypot(x, 100) * 1e3) / 9.81
+    a.plot(x, N, color=BLUE, lw=2.6, label='geoid'); a.axhline(0, color=GREY, ls='--', label='smooth ellipsoid'); a.fill(38 * np.cos(np.linspace(0, 7, 90)), -7.4 + 1.9 * np.sin(np.linspace(0, 7, 90)), color=ORANGE, alpha=.85); a.text(58, -7.8, 'extra mass,\n100 km deep\n(not to scale)', fontsize=10.5, va='center')
+    for u in (-300, -150, 0, 150, 300): n = GMx / (np.hypot(u, 100) * 1e3) / 9.81; a.annotate('', (u * .82, n - 4.2), (u, n), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8))
+    a.set_ylim(-11, 15); a.legend(loc='upper left', fontsize=10.5); a.set_xlabel('distance (km)'); a.set_ylabel('height of the geoid (m)'); a.set_title('Water rises over extra mass')
+    b = ax[1]; x = np.linspace(0, 10, 300); el = .05 * (x - 5) ** 2 * -.35 + 1.4; ge = el - .9 - .35 * np.sin(x * .9); gr = ge + 1.5 + .9 * np.exp(-(x - 6.5) ** 2 / 1.6) + .12 * np.sin(5 * x)
+    b.fill_between(x, -2, gr, color='#e6d3b3'); b.plot(x, gr, color='#8a5a2b', lw=2.4); b.plot(x, el, '--', color=INK, lw=1.8); b.plot(x, ge, color=BLUE, lw=2.6); i = np.argmin(abs(x - 6.5)); d = .0
+    b.annotate('', (6.5, gr[i]), (6.5, ge[i]), arrowprops=dict(arrowstyle='<->', color=BLUE, lw=2)); b.annotate('', (7.3, gr[np.argmin(abs(x - 7.3))]), (7.3, el[np.argmin(abs(x - 7.3))]), arrowprops=dict(arrowstyle='<->', color=RED, lw=2)); b.annotate('', (3, el[np.argmin(abs(x - 3))]), (3, ge[np.argmin(abs(x - 3))]), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=2))
+    b.text(6.3, 1.0, 'H = 80', color=BLUE, ha='right', fontsize=12); b.text(7.55, 1.75, 'h = 50 (GPS)', color=RED, fontsize=12); b.text(3.2, .55, 'N = -30', color=GREEN, fontsize=12); b.text(.1, el[0] + .13, 'ellipsoid', fontsize=11); b.text(.1, ge[0] - .4, 'geoid', color=BLUE, fontsize=11); b.set_ylim(-1.3, 4); b.axis('off'); b.set_title('Three surfaces: h = H + N')
+    c = ax[2]; n = np.arange(2, 361); c.loglog(n, 6.371e6 * 1e-4 / 9.81 / (n - 1), color=RED, lw=2.4); c.plot([2, 100], [64.9, .656], 'o', color=BLUE, ms=9); c.text(2.4, 66, '65 m (degree 2)', fontsize=11.5); c.text(26, .33, '0.66 m\n(degree 100)', fontsize=11.5); c.set_ylim(.1, 200); c.set_xlabel('spherical-harmonic degree n (narrower features to the right)'); c.set_ylabel('geoid height for a 10 mGal anomaly (m)'); c.set_title('The geoid favours broad features')
+    plt.tight_layout()
+    save('H3069-1-geoid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

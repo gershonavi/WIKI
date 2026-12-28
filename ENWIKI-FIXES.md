@@ -7366,3 +7366,7 @@ Status: proposed, not yet edited.
 ## 1759. Algebraic number field
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1760. Geoid
+- No errors found.
+- Status: proposed, not yet edited.
