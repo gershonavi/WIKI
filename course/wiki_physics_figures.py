@@ -74591,6 +74591,30 @@ def _h4043():
     plt.tight_layout()
     save('H4043-1-birefringence')
 
+@fig('H5034-1-wavevector')
+def _h5034():
+    from scipy.special import j0
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    X, Y = np.meshgrid(np.linspace(-.6, 3, 400), np.linspace(-.6, 3, 400)); a.imshow(np.cos(3 * X + 4 * Y), origin='lower', extent=(-.6, 3, -.6, 3), cmap='RdBu_r', alpha=.55, interpolation='bilinear', rasterized=True)
+    arrow(a, (0, 0), (1.2, 1.6), lw=2.6, ms=20); a.text(1.25, 1.6, '$\\mathbf{k}=(3,4)$', fontsize=14, bbox=dict(fc='white', ec='none', pad=1.5))
+    a.plot([0, 2 * np.pi / 3], [0, 0], color=GREEN, lw=3); a.plot([0, 0], [0, np.pi / 2], color=GREEN, lw=3); a.text(.55, -.32, '$2\\pi/3=2.09$ m', color=GREEN, fontsize=12, bbox=dict(fc='white', ec='none', pad=1)); a.text(-.5, 1.75, '$2\\pi/4=1.57$ m', color=GREEN, fontsize=12, bbox=dict(fc='white', ec='none', pad=1))
+    L = 2 * np.pi / 5; a.plot([1.9, 1.9 + .6 * L], [.5, .5 + .8 * L], color=INK, lw=2, ls='-'); a.text(2.2, .55, '$\\lambda=1.26$ m', fontsize=12, bbox=dict(fc='white', ec='none', pad=1))
+    a.set_xlabel('$x$ (m)'); a.set_ylabel('$y$ (m)'); a.set_title('One arrow describes the wave')
+    b = ax[1]; t = np.linspace(0, np.pi, 200); b.plot(1.5 * np.cos(t), -1.5 * np.sin(t), color=BLUE, lw=2); b.plot(np.cos(t), np.sin(t), color=BLUE, lw=2); b.axhline(0, color=INK, lw=1.5)
+    for th, col in ((25, GREEN), (45, RED)):
+        s = np.sin(np.radians(th)); k = 1.5 * s; arrow(b, (0, -0), (k, -1.5 * np.cos(np.radians(th))), c=col, lw=1, ms=1); arrow(b, (-k, -1.5 * np.cos(np.radians(th))), (0, 0), c=col, lw=2.4, ms=16)
+        if k < 1: arrow(b, (0, 0), (k, np.sqrt(1 - k * k)), c=col, lw=2.4, ms=16)
+        b.plot([k, k], [-1.5 * np.cos(np.radians(th)), 1.2], color=col, ls='--', lw=1.2)
+    b.text(-1.9, 1.1, 'air: $|\\mathbf{k}|=k_0$', fontsize=12); b.text(-.55, -1.68, 'glass: $|\\mathbf{k}|=1.5\\,k_0$', fontsize=12); b.text(.66, 1.12, '0.63', color=GREEN); b.text(1.09, 1.12, '1.06: no arrow\nthat long in air', color=RED, fontsize=11, va='top')
+    b.set_aspect('equal'); b.set_xlim(-1.95, 2.1); b.set_ylim(-1.8, 1.35); b.set_xlabel('$k$ along the boundary / $k_0$'); b.set_ylabel('$k$ across the boundary / $k_0$'); b.set_title('Refraction: the part of $\\mathbf{k}$\nalong the boundary is kept')
+    q = ax[2]; x = np.linspace(0, 90, 800); y = 1 - j0(2 * .21686 * x); q.plot(x, y, color=BLUE, lw=2.2); q.axhline(1, color=GREY, ls=':', lw=1)
+    i = [j for j in range(1, 799) if y[j] > y[j - 1] and y[j] > y[j + 1]]; p, r = x[i[1]], x[i[2]]
+    for u in (p, r): q.plot([u, u], [y[i[1]], 1.5], color=RED, lw=1, ls='--')
+    q.annotate('', (p, 1.45), (r, 1.45), arrowprops=dict(arrowstyle='<->', color=RED)); q.text(r + 2, 1.42, '$\\pi/k_F=14.5$ Å', color=RED, fontsize=13)
+    q.set_ylim(0, 1.6); q.set_xlabel('distance from the step (Å)'); q.set_ylabel('density of states (far away = 1)'); q.set_title('Electron waves near a step on Cu(111)')
+    plt.tight_layout()
+    save('H5034-1-wavevector')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -8064,3 +8064,7 @@ Status: proposed, not yet edited.
 ## 1929. Birefringence
 - Table of uniaxial materials, magnesium fluoride: the indices 1.380 and 1.385 give Δn = +0.005, while the table shows +0.006. Check the source and the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1930. Wave vector
+- No errors found (the copy that was read had lost most of its formulas, so only the text was checked).
+- Status: proposed, not yet edited.
