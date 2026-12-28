@@ -7300,3 +7300,7 @@ Status: proposed, not yet edited.
 ## 1743. Unitary operator
 - In the argument that a norm-preserving operator with dense range is unitary, the text says that dense range "ensures it has a bounded inverse". Dense range alone is not enough: the step that is missing is that an isometry has closed range, so a dense range is the whole space.
 - Status: proposed, not yet edited.
+
+## 1744. Boolean satisfiability problem
+- The unit propagation of Horn formulas is described as "a single step"; the procedure is repeated until no unit clause is left.
+- Status: proposed, not yet edited.

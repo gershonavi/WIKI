@@ -70924,6 +70924,22 @@ def _h1061():
     plt.tight_layout()
     save('H1061-1-unitary-operator')
 
+@fig('H1069-1-boolean-satisfiability')
+def _h1069():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    N = {'root': (0, 3, '?'), 'a1': (-1.6, 2, 'a = true'), 'a0': (1.6, 2, 'a = false'), 'x': (-1.6, .7, 'forced: c, d\nCONFLICT'), 's': (1.6, .7, 'forced: b, c, d\nSOLUTION')}
+    for u, v, col in (('root', 'a1', RED), ('root', 'a0', GREEN), ('a1', 'x', RED), ('a0', 's', GREEN)): a.plot([N[u][0], N[v][0]], [N[u][1], N[v][1]], color=col, lw=2, zorder=1)
+    for k, (x, y, t) in N.items(): a.text(x, y, t, ha='center', va='center', fontsize=11, bbox=dict(boxstyle='round,pad=.45', fc={'x': '#f7dadd', 's': '#dcf1e1'}.get(k, '#eaf2fe'), ec=INK))
+    a.text(0, -.35, '$(a\\vee b)(\\bar a\\vee c)(\\bar b\\vee c)(\\bar c\\vee d)(\\bar c\\vee\\bar d\\vee\\bar a)$', ha='center', fontsize=13); a.set_xlim(-3.2, 3.2); a.set_ylim(-.8, 3.5); a.axis('off'); a.set_title('Search with pruning: 2 branches, not 16')
+    # numerical experiment (random 3-SAT, simple DPLL), stored results: clauses per variable, share satisfiable, median number of branchings
+    al = [2, 3, 3.4, 3.8, 4.0, 4.2, 4.4, 4.6, 5, 5.5, 6.5, 8]
+    D = [(20, [1.0, 0.998, 0.995, 0.912, 0.84, 0.755, 0.645, 0.448, 0.312, 0.13, 0.013, 0.0], [8, 6, 6, 6, 6, 6, 6, 6, 6, 5, 4, 4]), (60, [1.0, 1.0, 1.0, 0.98, 0.887, 0.667, 0.473, 0.207, 0.027, 0.013, 0.0, 0.0], [23, 16, 14, 17, 19, 28, 33, 32, 26, 20, 13, 9]), (120, [1.0, 1.0, 1.0, 1.0, 0.967, 0.75, 0.233, 0.017, 0.0, 0.0, 0.0, 0.0], [46, 30, 26, 36, 96, 238, 410, 363, 187, 125, 60, 28])]
+    for (n, s, m), col in zip(D, (GREEN, BLUE, RED)): ax[1].plot(al, s, 'o-', color=col, ms=5, label='%d variables' % n); ax[2].semilogy(al, np.maximum(m, 1), 'o-', color=col, ms=5, label='%d variables' % n)
+    for b in ax[1:]: b.axvline(4.267, color=INK, ls='--', lw=1.2); b.set_xlabel('clauses per variable'); b.legend(frameon=False)
+    ax[1].text(4.35, .9, '4.267', fontsize=10.5); ax[1].set_ylabel('share of satisfiable formulas'); ax[1].set_title('Random 3-SAT: a sharp change'); ax[2].set_ylabel('branchings (median)'); ax[2].set_title('The hardest formulas sit at the change')
+    plt.tight_layout()
+    save('H1069-1-boolean-satisfiability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
