@@ -67004,6 +67004,23 @@ def _h2042():
     plt.tight_layout()
     save('H2042-1-space-charge')
 
+@fig('L3466-1-relativistic')
+def _l3466():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    Z = np.linspace(1, 118, 300); v = Z / 137.036; a.plot(Z, 100 * v, color=BLUE, lw=2.5, label='speed, % of c'); a.plot(Z, 100 * (1 - np.sqrt(1 - v ** 2)), color=RED, lw=2.5, label='contraction of the orbital, %')
+    for z, n in ((47, 'Ag'), (79, 'Au'), (92, 'U')): q = 100 * z / 137.036; a.plot(z, q, 'o', color='k', ms=5); a.text(z - 2, q + 2.5, f'{n} {q:.0f}%', ha='right', fontsize=9)
+    a.plot(79, 18.3, 'o', color='k', ms=5); a.text(80, 13.5, '18%', fontsize=9); a.set_xlabel('atomic number Z'); a.set_ylabel('percent'); a.legend(fontsize=9); a.set_title('The innermost electron')
+    b = ax[1]
+    Z = np.linspace(40, 100, 200); x = (Z / 137.036) ** 2; b.plot(Z, 511 * x / 2, color='0.5', ls='--', lw=2.2, label='Bohr'); b.plot(Z, 511 * (1 - np.sqrt(1 - x)), color=BLUE, lw=2.5, label='Dirac'); b.plot(92, 131.82, 'o', color=RED, ms=9, label='measured, uranium with one electron')
+    b.text(90.5, 133, '131.8', ha='right', fontsize=9); b.text(93, 109, '115.2', fontsize=9); b.set_xlabel('atomic number Z'); b.set_ylabel('binding energy (keV)'); b.legend(fontsize=9); b.set_title('A test with a single electron')
+    c = ax[2]
+    c.axvspan(1.65, 3.1, color='#ffd54f', alpha=0.35); c.text(2.37, 3.35, 'visible light', ha='center')
+    for y, n, e, col in ((2.4, 'silver', 3.9, '0.55'), (1.2, 'gold', 2.4, '#c9960c'), (0.2, 'gold without relativity (rough)', 3.8, '#c9b98a')): c.barh(y, 5 - e, left=e, height=0.5, color=col); c.text(1.55, y, n, ha='right', va='center', fontsize=9); c.text(e - 0.05, y, f'{e} eV', ha='right', va='center', fontsize=9)
+    c.set_xlim(-0.6, 5); c.set_ylim(-0.3, 3.7); c.set_yticks([]); c.set_xticks([1, 2, 3, 4, 5]); c.set_xlabel('photon energy (eV); bars: absorbed'); c.set_title('Why gold is yellow')
+    plt.tight_layout()
+    save('L3466-1-relativistic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
