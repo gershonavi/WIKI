@@ -8096,3 +8096,7 @@ Status: proposed, not yet edited.
 ## 1937. Voltage
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1938. Transcendental number
+- Properties: the text says that e is not a Liouville number although the partial quotients of its continued fraction are unbounded. The two facts are not in tension (unbounded partial quotients are necessary for a Liouville number, not sufficient); the sentence would be clearer with the reason, namely that the partial quotients of e grow too slowly. To be checked against the current text before editing.
+- Status: proposed, not yet edited.

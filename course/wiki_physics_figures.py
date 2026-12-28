@@ -74738,6 +74738,37 @@ def _h4045():
     plt.tight_layout()
     save('H4045-1-voltage')
 
+@fig('H5036-1-transcendental')
+def _h5036():
+    from matplotlib.patches import Ellipse
+    from fractions import Fraction
+    from decimal import Decimal, getcontext
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; a.axis('off'); a.set_xlim(0, 10); a.set_ylim(0, 8)
+    a.add_patch(Rectangle((.1, .1), 9.8, 7.6, fc='#fdf1ea', ec=ORANGE, lw=2)); a.add_patch(Ellipse((4.1, 3.1), 7.2, 5.4, fc='#e8f1fd', ec=BLUE, lw=2)); a.add_patch(Ellipse((3.4, 2.5), 4, 2.9, fc='#e6f4ea', ec=GREEN, lw=2))
+    a.text(.4, 7.15, 'real numbers: almost all are transcendental', color=ORANGE, fontsize=12); a.text(4.1, 5.15, 'algebraic', color=BLUE, fontsize=12, ha='center'); a.text(3.4, 3.35, 'rational', color=GREEN, fontsize=12, ha='center')
+    a.text(3.4, 2.1, '$0,\\ -7,\\ 3/5$', fontsize=15, ha='center'); a.text(4.1, 4.3, '$\\sqrt{2},\\ \\cos20^\\circ$', fontsize=14, ha='center'); a.text(5.55, 2.4, '$\\sqrt{2}+\\sqrt{3}$', fontsize=13)
+    for x, y, s in ((7.6, 5.9, '$\\pi$'), (8.8, 4.9, '$e$'), (8.3, 3.7, '$e^{\\pi}$'), (8.35, 2.5, '$\\ln 2$'), (7.9, 1.0, '$2^{\\sqrt{2}}$'), (1.0, 6.0, '$\\sin 1$')): a.text(x, y, s, fontsize=17, ha='center')
+    a.set_title('Three steps')
+    b = ax[1]; getcontext().prec = 60
+    r2 = Decimal(2).sqrt(); qs, er = [], []; p, q = 1, 1
+    for _ in range(14): qs.append(np.log10(q)); er.append(float(abs(r2 - Decimal(p) / Decimal(q)).log10())); p, q = p + 2 * q, p + q
+    b.plot(qs, er, 'o-', color=BLUE, ms=5, label='$\\sqrt{2}$: error about $1/q^2$')
+    b.plot([1, 2, 6], [-2 + np.log10(1.0001), -6, -24], 's-', color=RED, ms=7, label="Liouville's number")
+    x = np.linspace(0, 6.5, 10)
+    for n in (3, 4): b.plot(x, -n * x, color=GREY, ls='--', lw=1); b.text(5.3, -n * 5.3 + 1.0, f'$1/q^{n}$', color=GREY, fontsize=12)
+    b.set_xlabel('digits in the denominator, $\\log_{10}q$'); b.set_ylabel('$\\log_{10}$ of the error'); b.legend(frameon=False, loc='lower left'); b.set_xlim(0, 6.6); b.set_ylim(-26, 1); b.set_title('How well fractions can approach a number')
+    q_ = ax[2]; P = np.arange(2, 10); v = []
+    from math import factorial, comb
+    getcontext().prec = 80; E_ = sum(Decimal(1) / Decimal(factorial(k)) for k in range(60))
+    for p in P:
+        p = int(p); c0 = {p - 1 + k: comb(p, k) * (-1) ** (p - k) for k in range(p + 1)}; F0 = sum(factorial(m) * x for m, x in c0.items()) // factorial(p - 1)
+        c1 = {p + k: comb(p - 1, k) for k in range(p)}; F1 = sum(factorial(m) * x for m, x in c1.items()) // factorial(p - 1); v.append(float(abs(E_ * F0 - F1)))
+    q_.semilogy(P, v, 'o-', color=GREEN, lw=2); q_.axhline(1, color=RED, ls='--'); q_.text(5.2, 1.6, 'a non-zero integer is at least 1', color=RED, fontsize=11); q_.set_ylim(1e-13, 30)
+    for x, s in ((2, '8/3'), (3, '87/32'), (4, '1264/465')): q_.annotate(s, (x, v[x - 2]), (x + .15, v[x - 2] * 2.2), fontsize=11)
+    q_.set_xlabel('$p$'); q_.set_ylabel('$|e\\,F(0)-F(1)|$'); q_.set_title("Hermite's integers: $F(1)/F(0)\\to e$")
+    plt.tight_layout()
+    save('H5036-1-transcendental')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
