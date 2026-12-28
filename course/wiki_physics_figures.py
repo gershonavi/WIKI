@@ -69893,6 +69893,20 @@ def _h1048():
     plt.tight_layout()
     save('H1048-1-boltzmann-equation')
 
+@fig('L2360-1-radiative-forcing')
+def _l2360():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    m = [('CO2', 2.16), ('methane', .54), ('ozone', .47), ('halogenated gases', .41), ('N2O', .21), ('aerosols, direct', -.22), ('aerosols via clouds', -.84), ('land use', -.20), ('Sun', -.02), ('all human causes', 2.72)]
+    ax[0].barh([a for a, _ in m][::-1], [b for _, b in m][::-1], color=['black'] + [BLUE if b < 0 else RED for _, b in m][::-1][1:]); ax[0].axvline(0, color='gray', lw=1); ax[0].errorbar([2.72], [0], xerr=[[0.76], [0.76]], color='orange', capsize=5, lw=2.5)
+    ax[0].set_xlabel('effective forcing 1750-2019 (W per m2)'); ax[0].set_title('The budget (IPCC AR6)')
+    C = np.linspace(180, 1200, 300); ax[1].plot(C, 5.35 * np.log(C / 278.3), color=BLUE, lw=2.5, label='5.35 ln(C/C0)'); ax[1].errorbar([409.9], [2.16], yerr=[0.26], fmt='o', color=RED, ms=8, capsize=5, label='IPCC, 2019')
+    for i, x in enumerate((278.3, 556.6, 1113.2)): ax[1].plot([x, x], [-3, 3.708 * i], color='gray', ls=':'); ax[1].plot([180, x], [3.708 * i] * 2, color='gray', ls=':')
+    ax[1].text(300, -2.1, '278', fontsize=10); ax[1].text(570, -2.1, 'x 2', fontsize=10); ax[1].text(1050, -2.1, 'x 4', fontsize=10); ax[1].set_ylim(-2.6, 8.2); ax[1].set_xlim(180, 1200); ax[1].set_xlabel('CO2 (parts per million)'); ax[1].set_ylabel('forcing (W per m2)'); ax[1].set_title('Each doubling adds the same'); ax[1].legend(fontsize=10, loc='upper left')
+    F = np.linspace(0, 5, 100); ax[2].plot(F, F / 3.76, color=BLUE, lw=2.5, label='no feedbacks'); ax[2].plot(F, F / 1.26, color=RED, lw=2.5, label='with feedbacks'); ax[2].fill_between(F, F * 2.5 / 3.93, F * 4 / 3.93, color=RED, alpha=0.15, label='likely range (IPCC)'); ax[2].axvline(3.71, color='gray', ls=':'); ax[2].text(3.76, 0.25, 'CO2 x 2', fontsize=10, color='gray')
+    ax[2].set_xlabel('forcing (W per m2)'); ax[2].set_ylabel('eventual warming (C)'); ax[2].set_title('From forcing to temperature'); ax[2].legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('L2360-1-radiative-forcing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

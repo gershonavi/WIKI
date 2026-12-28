@@ -7079,3 +7079,8 @@ Status: proposed, not yet edited.
 ## 1689. Boltzmann equation
 - The article calls f a probability density, but its integral over a region of phase space gives the number of molecules there; the normalisation (to N or to 1) should be stated once and used throughout.
 - Status: proposed, not yet edited.
+
+## 1690. Radiative forcing
+- The text gives the total greenhouse-gas forcing of 2016 as 3.027 W/m², while the table on the same page lists 3.161 W/m² for that year.
+- The text gives the AGGI for 2013 as 1.34 (a 34% increase since 1990), the table 1.326.
+- Status: proposed, not yet edited.
