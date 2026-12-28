@@ -8212,3 +8212,8 @@ Status: proposed, not yet edited.
 ## 1963. Minimal polynomial (field theory)
 - No factual error found in "Minimal polynomial (field theory)" at the time of writing.
 - Status: proposed, not yet edited.
+
+## 1964. Molecular geometry
+- The Boltzmann factor for 500 cm−1 is written "0.089 cm−1": the factor is dimensionless, the unit belongs to the energy.
+- The caption or list value 0.089 is truncated: exp(−500/207.2) = 0.0896 at 298 K, so it should read 0.090 (9.0 %).
+- Status: proposed, not yet edited.

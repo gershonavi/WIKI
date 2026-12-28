@@ -75210,6 +75210,24 @@ def _h4055():
     plt.tight_layout()
     save('H4055-1-minimal-polynomial')
 
+@fig('L6130-1-molecular-geometry')
+def _l6130():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.1, 1, 1]})
+    a = ax[0]; t = np.linspace(91.5, 180, 300); s = -np.cos(np.radians(t)) / (1 - np.cos(np.radians(t))) * 100; a.plot(t, s, color=BLUE, lw=2.5)
+    for th, n, dx, dy in ((104.5, 'H2O', 4, -2.5), (106.8, 'NH3', 4, -2), (109.47, 'CH4', 4, -1), (120, 'BF3', 3, -2.5), (180, 'CO2', -8, -4), (92.1, 'H2S', 4, -0.5)):
+        c = np.cos(np.radians(th)); y = -c / (1 - c) * 100; a.plot(th, y, 'o', color=RED, ms=8); a.text(th + dx, y + dy, n, fontsize=11, va='center')
+    a.set_xlabel('bond angle (degrees)'); a.set_ylabel('s character of the bond orbital (%)'); a.set_title('Angle and hybridization'); a.set_ylim(0, 54)
+    a = ax[1]; x, h = 0.7589, 0.5812; a.plot([-x, 0, x], [-h, 0, -h], color='k', lw=5, zorder=1); a.plot([0], [0], 'o', color=RED, ms=44); a.plot([-x, x], [-h, -h], 'o', color=BLUE, ms=26)
+    a.text(0, 0, 'O', color='white', ha='center', va='center', fontsize=15); [a.text(q, -h, 'H', color='white', ha='center', va='center', fontsize=13) for q in (-x, x)]
+    a.plot([0, 0], [-h - 0.15, 0.45], 'k--', lw=1.2); yc = -h * 2.01565 / 18.010565; a.plot([-1.15, 1.15], [yc, yc], '--', color=GREEN, lw=1.5); a.text(1.16, yc + 0.05, 'a', color=GREEN, fontsize=13); a.text(0.04, 0.42, 'b', fontsize=13)
+    a.annotate('', (0, -h - 0.1), (x, -h - 0.1), arrowprops=dict(arrowstyle='<->')); a.text(x / 2, -h - 0.23, 'x = 0.759', ha='center', fontsize=11); a.text(0.03, -0.46, 'h = 0.581', fontsize=11); a.text(0, -1.05, 'A = 835840 MHz, B = 435352 MHz\nangle = 105.1 deg, r = 0.956 angstrom', ha='center', fontsize=11)
+    a.set_xlim(-1.3, 1.35); a.set_ylim(-1.2, 0.65); a.set_aspect('equal'); a.axis('off'); a.set_title('Water from two rotational constants')
+    a = ax[2]; e = np.linspace(100, 2000, 200); a.semilogy(e, np.exp(-e / 207.2), color=BLUE, lw=2.5)
+    for v in (500, 1000, 1500): a.plot(v, np.exp(-v / 207.2), 'o', color=RED, ms=7); a.text(v + 40, np.exp(-v / 207.2) * 1.25, '%.2g' % np.exp(-v / 207.2), fontsize=11)
+    a.set_xlabel('vibration energy (1/cm)'); a.set_ylabel('relative population at 298 K'); a.set_title('Most molecules do not vibrate thermally')
+    plt.tight_layout()
+    save('L6130-1-molecular-geometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
