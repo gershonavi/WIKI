@@ -1548,3 +1548,4 @@ import WikiPhysics.GluonArticle
 import WikiPhysics.LandauerPrinciple
 import WikiPhysics.Autoclave
 import WikiPhysics.ReducingSugar
+import WikiPhysics.Technetium99m
