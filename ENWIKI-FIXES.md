@@ -7480,3 +7480,7 @@ Status: proposed, not yet edited.
 ## 1787. Length contraction
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1788. Cosmic microwave background
+- No errors found.
+- Status: proposed, not yet edited.

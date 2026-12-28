@@ -71705,6 +71705,28 @@ def _l6001():
     plt.tight_layout()
     save('L6001-1-lorentz-contraction')
 
+@fig('H5004-1-cmb')
+def _h5004():
+    from scipy.interpolate import PchipInterpolator
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; T = 2.72548
+    B = lambda nu: 2 * h * nu ** 3 / c ** 2 / np.expm1(h * nu / kB / T) / 1e-20
+    nu = np.linspace(1e9, 700e9, 600); a.plot(nu / 1e9, B(nu), color=BLUE, lw=2.4); a.axvline(160.23, color=GREY, ls=':', lw=1.2)
+    a.text(168, 60, 'peak at\n160.2 GHz', fontsize=11); a.scatter([4.08], [B(4.08e9)], s=70, color=RED, zorder=4); a.annotate('Penzias & Wilson\n4.08 GHz', (4.08, B(4.08e9)), (190, 8), color=RED, fontsize=11, arrowprops=dict(arrowstyle='-', color=RED))
+    a.set_xlim(-8, 700); a.set_ylim(-8, 420); a.set_xlabel('frequency (GHz)'); a.set_ylabel('brightness (MJy/sr)'); a.set_title('A blackbody at 2.7255 K')
+    b = ax[1]
+    TT = np.array([[220.6, .6, 5733, 39], [416.3, 1.1, 1713, 20], [538.1, 1.3, 2586, 23], [675.5, 1.2, 1799, 14], [809.8, 1, 2518, 17], [1001.1, 1.8, 1049, 9], [1147.8, 2.3, 1227, 9], [1290, 1.8, 747, 5], [1446.8, 1.6, 799, 5], [1623.8, 2.1, 399, 3], [1779, 3, 378, 3], [1919, 4, 249, 3], [2075, 8, 227, 6], [2241, 24, 120, 6]])
+    EE = np.array([[145, 3, 1.11, .04], [195, 5.4, .79, .08], [398.3, 1, 21.45, .31], [522, 1.1, 7.18, .29], [690.4, 1.2, 38.1, .6], [831.8, 1.1, 12.6, .4], [993.1, 1.8, 42.6, .8], [1158.8, 2.6, 12, 1.1], [1296.4, 4.3, 31.5, 1.3]])
+    for D, k, col, lab in ((TT, 1, BLUE, 'temperature'), (EE, 50, RED, r'polarization (E) $\times 50$')):
+        L = np.linspace(D[0, 0], D[-1, 0], 500); b.plot(L, PchipInterpolator(D[:, 0], D[:, 2] * k)(L), color=col, lw=1, alpha=.55)
+        b.errorbar(D[:, 0], D[:, 2] * k, xerr=D[:, 1], yerr=D[:, 3] * k, fmt='o', ms=5, color=col, capsize=2, label=lab)
+    for x in (398.3, 690.4, 993.1): b.axvline(x, color=RED, ls=':', lw=.9)
+    b.set_ylim(0, 6300); b.set_xlim(0, 2350); b.set_xlabel(r'multipole $\ell$  (angle $\approx 180^\circ/\ell$)'); b.set_ylabel(r'$\mathcal{D}_\ell$ ($\mu$K$^2$)'); b.legend(frameon=False); b.set_title('Peaks and troughs measured by Planck')
+    q = ax[2]; z = np.linspace(0, 7.5, 50); q.plot(1 + z, T * (1 + z), color=INK, lw=1.6, label=r'$T=2.725\,(1+z)$')
+    q.errorbar([1.0], [T], fmt='o', color=BLUE, ms=7, label='today, FIRAS'); q.errorbar([2.7293], [7.2], yerr=[.8], fmt='s', color=GREEN, capsize=4, ms=6, label='gas cloud, $z=1.73$')
+    q.plot([7.34, 7.34], [16.4, 30.2], color=RED, lw=3, label='water in HFLS3, $z=6.34$ (range)'); q.set_xlabel('$1+z$'); q.set_ylabel('temperature (K)'); q.set_ylim(0, 33); q.legend(frameon=False, loc='upper left'); q.set_title('The radiation was hotter in the past')
+    plt.tight_layout()
+    save('H5004-1-cmb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
