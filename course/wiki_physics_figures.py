@@ -67733,6 +67733,21 @@ def _l2337():
     plt.tight_layout()
     save('L2337-1-configuration-space')
 
+@fig('L5451-1-isq')
+def _l5451():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.4), gridspec_kw={'width_ratios': [1.1, 1]})
+    a = ax[0]; n = ['speed', 'acceleration', 'force', 'pressure', 'energy, torque', 'power', 'electric charge', 'voltage', 'resistance', 'refractive index']
+    m = np.array([[1, 0, -1, 0], [1, 0, -2, 0], [1, 1, -2, 0], [-1, 1, -2, 0], [2, 1, -2, 0], [2, 1, -3, 0], [0, 0, 1, 1], [2, 1, -3, -1], [2, 1, -3, -2], [0, 0, 0, 0]])
+    a.imshow(m, cmap='RdBu_r', vmin=-4, vmax=4, aspect='auto')
+    for i in range(10):
+        for j in range(4): a.text(j, i, f'{m[i, j]:+d}' if m[i, j] else '0', ha='center', va='center', fontsize=12, color=INK if m[i, j] else GREY)
+    a.set_xticks(range(4)); a.set_xticklabels(['length L', 'mass M', 'time T', 'current I']); a.set_yticks(range(10)); a.set_yticklabels(n); a.set_title('Exponents: the identity card of a quantity')
+    a = ax[1]; p = np.logspace(-5, 2, 100); a.semilogx(p, 20*np.log10(p/2e-5), color=BLUE, lw=2.4)
+    for x, s in [(2e-5, 'hearing threshold, 0 dB'), (2e-2, 'conversation, 60 dB'), (1, '1 Pa, 94 dB'), (20, 'pain, 120 dB')]: a.plot(x, 20*np.log10(x/2e-5), 'o', color=ORANGE, ms=8); a.text(x/1.6 if x > 0.01 else x*1.7, 20*np.log10(x/2e-5)+(2 if x > 0.01 else -3), s, ha='right' if x > 0.01 else 'left', fontsize=10)
+    a.set_xlabel('sound pressure (Pa)'); a.set_ylabel('level (dB)'); a.set_title('A logarithmic quantity')
+    plt.tight_layout()
+    save('L5451-1-isq')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

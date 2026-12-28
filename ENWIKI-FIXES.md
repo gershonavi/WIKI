@@ -6626,3 +6626,7 @@ Status: proposed, not yet edited.
 ## 1578. Configuration space (physics)
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1579. International System of Quantities
+- No errors found.
+- Status: proposed, not yet edited.
