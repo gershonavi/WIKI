@@ -68692,6 +68692,23 @@ def _h3046():
     plt.tight_layout()
     save('H3046-1-operational')
 
+@fig('L3483-1-xrays')
+def _l3483():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    q = np.linspace(0, 8, 300); f = 1 / (1 + (q * 0.529) ** 2 / 4) ** 2
+    a.plot(q, f, color=BLUE, lw=2.8, label='amplitude f'); a.plot(q, f ** 2, color=RED, lw=2.4, label='intensity f squared'); a.plot(2 / 0.529, 0.25, 'ko', ms=7); a.text(3.95, 0.27, 'q = 2/a:  f = 1/4', fontsize=11); a.set_xlabel('q (1/angstrom)'); a.set_ylabel('relative to one electron'); a.set_ylim(0, 1.08); a.legend(fontsize=10); a.set_title('One hydrogen atom')
+    b = ax[1]
+    q = np.linspace(0.01, 16, 600); x = q * 1.5
+    b.plot(q, 1 + np.sin(x) / x, color=BLUE, lw=2.8); b.axhline(1, color='0.6', lw=1, ls='--'); b.axvline(7.725 / 1.5, color=RED, lw=1.8, ls='--'); b.text(5.4, 1.35, 'peak at q = 5.15\ngives r = 1.50 angstrom', fontsize=11, color=RED); b.set_ylim(0.6, 2.1); b.set_xlabel('q (1/angstrom)'); b.set_ylabel('intensity per atom'); b.set_title('Pairs of atoms in random directions')
+    c = ax[2]
+    q = np.linspace(0.005, 2.2, 900)
+    for R, col in ((5, BLUE), (10, RED)):
+        x = q * R; F = 3 * (np.sin(x) - x * np.cos(x)) / x ** 3; c.semilogy(q, F ** 2 + 1e-7, color=col, lw=2.2, label=f'sphere, R = {R} nm'); g = np.linspace(0, 1.8 / (R * 0.775), 50); c.semilogy(g, np.exp(-g ** 2 * 0.6 * R ** 2 / 3), 'k--', lw=1.6, label='Guinier' if R == 5 else None)
+    c.set_ylim(1e-6, 2); c.set_xlabel('q (1/nm)'); c.set_ylabel('relative intensity'); c.legend(fontsize=10); c.set_title('Small angles measure size')
+    plt.tight_layout()
+    save('L3483-1-xrays')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
