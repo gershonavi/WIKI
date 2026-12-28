@@ -7961,3 +7961,7 @@ Status: proposed, not yet edited.
 ## 1904. John C. Slater
 - The year of the doctorate appears as 1923 in the infobox, while the text dates the dissertation to 1924.
 - Status: proposed, not yet edited.
+
+## 1905. Global field
+- "Hasse–Minkowski theorem": the theorem is stated for quadratic forms over an arbitrary global field without the hypothesis that the characteristic is not 2, which the standard statement needs. Check against the live text before editing.
+- Status: proposed, not yet edited.

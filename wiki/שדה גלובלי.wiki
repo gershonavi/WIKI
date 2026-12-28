@@ -1,0 +1,139 @@
+'''שדה גלובלי''' (באנגלית: '''Global field''') הוא שדה מאחד משני סוגים:
+* '''[[שדה מספרים]]''': הרחבה סופית של המספרים הרציונליים <math>\mathbb Q</math>, למשל <math>\mathbb Q(i)</math>;
+* '''שדה פונקציות''': הרחבה סופית של <math>\mathbb F_q(t)</math>, שדה השברים של פולינומים במשתנה אחד מעל [[שדה סופי]]. אלה הפונקציות על עקום מעל שדה סופי.
+במבט ראשון אין קשר בין מספרים לפולינומים. אבל חלוקה עם שארית, פירוק לראשוניים, [[פונקציית זטא של רימן|פונקציית זטא]] ו[[הדדיות ארטין|חוקי הדדיות]] קיימים בשני העולמות, כמעט באותן מילים. השם "שדה גלובלי" מאפשר לנסח משפט אחד לשניהם.
+
+הדמיון הזה הוא כלי עבודה. בעולם הפולינומים יש גאומטריה, אפשר לגזור, וכמעט הכול קל יותר. שם הוכחו [[השערת רימן]] לעקומים, השערת abc ו[[המשפט האחרון של פרמה]], שניים מהם בחצי עמוד. לכן שואלים על כל בעיה קשה במספרים: מה קורה אצל הפולינומים, ומה חסר כדי להעתיק את ההוכחה?
+
+[[קובץ:H4034-1-global-field.svg|ממוזער|900px|משמאל: הגודל של 12/35 בכל אחד מהמקומות של הרציונליים; סכום העמודות (לוגריתמים) הוא אפס. במרכז: מספר הפולינומים הראשוניים מעל השדה בן שני האיברים מול הקירוב 2 בחזקת n חלקי n. מימין: האפסים של פונקציית הזטא של עקום מעל השדה בן 5 האיברים, כולם על מעגל אחד.]]
+
+== המילון ==
+{| class="wikitable" style="text-align:center"
+! מספרים !! פולינומים
+|-
+| <math>\mathbb Z</math> || <math>\mathbb F_q[t]</math>
+|-
+| <math>\mathbb Q</math> || <math>\mathbb F_q(t)</math>
+|-
+| ראשוני <math>p</math> || פולינום אי-פריק מתוקן <math>P</math>
+|-
+| גודל <math>|n|</math>, מספר השאריות מודולו <math>n</math> || <math>|f|=q^{\deg f}</math>, מספר השאריות מודולו <math>f</math>
+|-
+| <math>\pm1</math> || הקבועים <math>\mathbb F_q^\times</math>
+|-
+| <math>\mathbb Z/p=\mathbb F_p</math> || <math>\mathbb F_q[t]/P=\mathbb F_{q^{\deg P}}</math>
+|-
+| <math>\mathbb Q_p</math> || טורים <math>\sum a_nP^n</math>
+|-
+| <math>\mathbb R</math> || <math>\mathbb F_q((1/t))</math>
+|-
+| שדה מספרים, חוג השלמים || פונקציות על עקום, פונקציות בלי קטבים מחוץ לאינסוף
+|}
+'''דוגמה, אוקלידס לפולינומים.''' מעל <math>\mathbb F_2</math>: <math>t^3+t+1=t\,(t^2+t+1)+(t^2+1)</math>, <math>t^2+t+1=1\cdot(t^2+1)+t</math>, <math>t^2+1=t\cdot t+1</math>. המחלק המשותף הוא 1. הדרגה יורדת בכל צעד, כמו השארית ב[[אלגוריתם אוקלידס]]. מכאן פירוק יחיד לאי-פריקים, באותה הוכחה כמו ב[[המשפט היסודי של האריתמטיקה]].
+
+== מקומות: כל הדרכים למדוד גודל ==
+[[ערך מוחלט (אלגברה)|ערך מוחלט]] על שדה הוא פונקציה <math>|x|\ge0</math> עם <math>|xy|=|x||y|</math> ו-<math>|x+y|\le|x|+|y|</math>, שמתאפסת רק ב-0. '''מקום''' הוא מחלקה של ערכים מוחלטים שמגדירים אותה קרבה.
+
+ב-<math>\mathbb Q</math> יש הערך הרגיל <math>|x|_\infty</math>, ולכל ראשוני הערך ה-<math>p</math>-אדי: אם <math>x=p^k\tfrac ab</math> ו-<math>p</math> אינו מחלק את <math>a,b</math>, אז <math>|x|_p=p^{-k}</math>. מספר "קטן" אם הוא מתחלק בחזקה גבוהה של <math>p</math>. [[משפט אוסטרובסקי]] אומר שאין אחרים.
+
+ב-<math>\mathbb F_q(t)</math> לכל אי-פריק <math>P</math> ממעלה <math>d</math>: <math>|f|_P=q^{-dk}</math>, כאשר <math>k</math> החזקה של <math>P</math> ב-<math>f</math>. ויש עוד אחד, <math>|f|_\infty=q^{\deg f}</math>. גאומטרית, <math>|f|_P</math> מודד אפסים וקטבים בנקודה אחת על הישר, ו-<math>\infty</math> היא הנקודה שבאינסוף. בהצבה <math>t=\tfrac1s</math> היא נעשית הנקודה הרגילה <math>s=0</math>. כאן אין הבדל עקרוני בין המקומות. ב-<math>\mathbb Q</math> המקום האינסופי שונה מכולם, וזה מקור רוב הקשיים.
+
+=== נוסחת המכפלה ===
+'''משפט.''' לכל <math>x\ne0</math>, <math>\prod_v|x|_v=1</math>, כאשר <math>v</math> עובר על כל המקומות.
+# שני הצדדים כפליים, ולכן די לבדוק יחידות ואי-פריקים.
+# ל-<math>x=p</math>: <math>|p|_\infty=p</math>, <math>|p|_p=\tfrac1p</math>, והשאר 1. ל-<math>\pm1</math> הכול 1.
+# בפולינומים, ל-<math>x=P</math> ממעלה <math>d</math>: <math>|P|_\infty=q^d</math> ו-<math>|P|_P=q^{-d}</math>.
+'''דוגמאות.''' <math>x=\tfrac{12}{35}</math>: הגדלים ב-<math>\infty,2,3,5,7</math> הם <math>\tfrac{12}{35},\tfrac14,\tfrac13,5,7</math>, ומכפלתם 1. ב-<math>\mathbb F_5(t)</math>, <math>f=\tfrac{t^2+2}{t^3}</math>: ב-<math>t^2+2</math> <math>5^{-2}</math>, ב-<math>t</math> <math>5^3</math>, באינסוף <math>5^{-1}</math>. המכפלה 1. בשפה של עקומים זה המשפט "לפונקציה יש אותו מספר אפסים וקטבים".
+
+'''שימוש.''' אין שלם שונה מאפס שקטן מ-1 ב-<math>\infty</math>, כי כל שאר הגורמים אינם עולים על 1. העובדה הטריוויאלית הזאת, "שלם שאינו אפס גדול או שווה 1", היא לב כל ההוכחות ב[[תורת המספרים הטרנסצנדנטיים]].
+
+=== ההגדרה בלי שני סוגים ===
+[[אמיל ארטין]] וג'ורג' וייפלס הוכיחו ב-1945 שאפשר להפוך את הסדר. שדה עם אוסף מקומות שמקיים את נוסחת המכפלה, שבו כל <math>x\neq0</math> גודלו 1 כמעט בכל מקום, ולפחות מקום אחד הוא ארכימדי או בעל שדה שאריות סופי, הוא בהכרח שדה מספרים או שדה פונקציות מעל שדה סופי. שני העולמות הם אפוא כל הפתרונות של רשימת דרישות אחת.
+
+== מקומי וגלובלי ==
+=== השלמות ===
+משלימים את <math>K</math> לפי מקום <math>v</math>, כמו שבונים את <math>\mathbb R</math> מ-<math>\mathbb Q</math>, ומקבלים [[שדה מקומי]] <math>K_v</math>: <math>\mathbb R</math>, <math>\mathbb C</math>, הרחבות של <math>\mathbb Q_p</math>, או טורים <math>\mathbb F_q((u))</math>. בכולם אפשר לפתור משוואות בקירובים.
+
+'''עקרון האסה''' שואל: אם למשוואה יש פתרון בכל <math>K_v</math>, האם יש פתרון ב-<math>K</math>? ל[[תבנית ריבועית|משוואות ריבועיות הומוגניות]] התשובה כן, [[משפט האסה–מינקובסקי]], לכל שדה גלובלי שמאפיינו אינו 2.
+
+'''דוגמה, <math>x^2+y^2=3z^2</math>.'''
+# מעל <math>\mathbb R</math> יש פתרון. מעל <math>\mathbb Q_p</math>, <math>p\ne2,3</math>, יש פתרון מודולו <math>p</math> שעולה לפתרון מלא.
+# מעל <math>\mathbb Q_3</math> אין: מודולו 3, <math>x^2+y^2\equiv0</math> מחייב <math>x\equiv y\equiv0</math>, ואז גם <math>3\mid z</math>, ומצמצמים בלי סוף.
+# מעל <math>\mathbb Q_2</math> אין: מודולו 4, <math>x^2+y^2\equiv3z^2</math> מחייב שלושתם זוגיים.
+המשוואה נכשלת בשני מקומות. מספר הכישלונות '''תמיד זוגי'''. זו נוסחת מכפלה ל[[סמל הילברט]], ובה מקופל [[חוק ההדדיות הריבועית]].
+
+=== אדלים ===
+[[חוג האדלים]] <math>\mathbb A_K</math> מאחד את כל ההשלמות: איבר הוא בחירה של <math>x_v\in K_v</math> לכל <math>v</math>, שלמה כמעט בכולם. <math>K</math> יושב בפנים, <math>x\mapsto(x,x,\dots)</math>. '''דוגמה:''' נתונה דרישה, "להיות קרוב ל-<math>\tfrac12</math> ב-<math>\mathbb Q_2</math>, ל-<math>\tfrac13</math> ב-<math>\mathbb Q_3</math>, ושלם בשאר". המספר <math>\tfrac56</math> מתאים: <math>\tfrac56-\tfrac12=\tfrac13</math> שלם ב-2, <math>\tfrac56-\tfrac13=\tfrac12</math> שלם ב-3. זה [[פירוק לשברים חלקיים]], ובאופן כללי כל אדל נבדל ממספר רציונלי יחיד באיבר של <math>[0,1)\times\prod\mathbb Z_p</math>. לכן <math>\mathbb A_K/K</math> [[מרחב קומפקטי|קומפקטי]], כמו <math>\mathbb R/\mathbb Z</math>. שתי העובדות, <math>K</math> בדיד והמנה קומפקטית, נכונות לכל שדה גלובלי, ומהן נגזרות במכה אחת סופיות [[חבורת המחלקות]], [[משפט היחידות של דיריכלה|משפט היחידות]], והמשכה של פונקציות זטא ([[עבודת הדוקטורט של טייט]]).
+
+'''דוגמה ליחידות.''' ב-<math>\mathbb Z[\sqrt2]</math> היחידה <math>1+\sqrt2</math>, נורמה <math>1-2=-1</math>. ב-<math>\mathbb F_q[t][\sqrt{t^2+1}]</math> היחידה <math>t+\sqrt{t^2+1}</math>, נורמה <math>t^2-(t^2+1)=-1</math>. [[משוואת פל]] נפתרת בשני העולמות.
+
+== ראשוניים וזטא אצל הפולינומים ==
+=== ספירה מדויקת ===
+# יש בדיוק <math>q^n</math> פולינומים מתוקנים ממעלה <math>n</math>, ולכל אחד גודל <math>q^n</math>. לכן
+#:<math>\zeta(s)=\sum_f\frac1{|f|^s}=\sum_{n\ge0}q^n\cdot q^{-ns}=\frac1{1-q^{1-s}}.</math>
+# מפירוק יחיד, <math>\zeta(s)=\prod_P\dfrac1{1-|P|^{-s}}</math>. נסמן <math>u=q^{-s}</math> ו-<math>N_d</math> מספר האי-פריקים ממעלה <math>d</math>: <math>\dfrac1{1-qu}=\prod_d(1-u^d)^{-N_d}</math>.
+# לוקחים <math>u\tfrac d{du}\ln</math> משני הצדדים. משמאל <math>\sum_nq^nu^n</math>, מימין <math>\sum_ddN_d\sum_ku^{dk}</math>. משווים מקדמים:
+:<math>\sum_{d\mid n}d\,N_d=q^n,\qquad N_n=\frac1n\sum_{d\mid n}\mu(d)\,q^{n/d}.</math>
+'''דוגמה, <math>q=2</math>.''' <math>N_1=2</math> (<math>t,\ t+1</math>), <math>N_2=\tfrac{4-2}2=1</math> (<math>t^2+t+1</math>), <math>N_3=\tfrac{8-2}3=2</math>, <math>N_4=\tfrac{16-4}4=3</math>, <math>N_8=\tfrac{256-16}8=30</math>. בדיקה: <math>1\cdot2+2\cdot1+4\cdot3=16</math>.
+
+האיבר הראשי הוא <math>\dfrac{q^n}n=\dfrac x{\log_qx}</math> עם <math>x=q^n</math>. זה [[משפט המספרים הראשוניים]], והשגיאה לכל היותר בסדר גודל <math>\sqrt x</math>, מה ש[[השערת רימן]] אומרת על המספרים. כאן זה חישוב של שלוש שורות, כי ל-<math>\zeta(s)=\tfrac1{1-q^{1-s}}</math> אין אפסים כלל.
+
+=== הדדיות בחמש שורות ===
+[[שארית ריבועית|סימן לז'נדר]] מוגדר גם לפולינומים, <math>q</math> אי-זוגי: <math>\left(\tfrac PQ\right)=1</math> אם <math>P</math> ריבוע מודולו <math>Q</math>, ו-<math>-1</math> אם לא. החוק הוא <math>\left(\tfrac PQ\right)\left(\tfrac QP\right)=(-1)^{\frac{q-1}2\deg P\deg Q}</math>, בדיוק הצורה של גאוס. אבל כאן יש הוכחה קצרה, כי לפולינום יש שורשים:
+# יהיו <math>\alpha_i</math> שורשי <math>P</math> ו-<math>\beta_j</math> שורשי <math>Q</math>, מתוקנים. <math>P</math> מודולו <math>Q</math> הוא האיבר <math>P(\beta_1)</math> בשדה בן <math>q^d</math> איברים, <math>d=\deg Q</math>.
+# איבר <math>x</math> שם הוא ריבוע בדיוק כאשר <math>x^{(q^d-1)/2}=1</math>. הביטוי הזה הוא <math>N(x)^{(q-1)/2}</math>, כאשר <math>N(x)=x^{1+q+\cdots+q^{d-1}}</math> היא מכפלת הצמודים. לכן די לשאול אם <math>N(x)</math> ריבוע ב-<math>\mathbb F_q</math>.
+# הצמודים של <math>P(\beta_1)</math> הם <math>P(\beta_j)</math>, ולכן הנורמה היא <math>\prod_jP(\beta_j)=\prod_{i,j}(\beta_j-\alpha_i)</math>.
+# כשמחליפים בין <math>P</math> ל-<math>Q</math> מתקבל <math>\prod_{i,j}(\alpha_i-\beta_j)</math>: אותה מכפלה, כפול <math>(-1)^{\deg P\deg Q}</math>.
+# <math>-1</math> עצמו תורם <math>(-1)^{(q-1)/2}</math>. מכאן החוק.
+'''דוגמה''' מעל <math>\mathbb F_3</math>: <math>t</math> מודולו <math>t+1</math> הוא <math>-1=2</math>, שאינו ריבוע. <math>t+1</math> מודולו <math>t</math> הוא 1, ריבוע. המכפלה <math>-1</math>, כמצופה ממעלות 1 ו-1.
+
+=== עקומים והשערת רימן ===
+לשדה פונקציות כללי יש אפסים. לעקום <math>C</math> מ[[גנוס (מתמטיקה)|גנוס]] <math>g</math>,
+:<math>\zeta_C=\frac{P(u)}{(1-u)(1-qu)},</math>
+כאשר <math>P</math> פולינום ממעלה <math>2g</math>. [[אנדרה וייל]] הוכיח שכל אפסיו מקיימים <math>|u|=q^{-1/2}</math>, כלומר <math>\mathrm{Re}(s)=\tfrac12</math>. [[הלמוט האסה|האסה]] הוכיח קודם לכן את המקרה <math>g=1</math>.
+
+'''דוגמה, <math>y^2=x^3-x</math> מעל <math>\mathbb F_5</math>.''' הערכים של <math>x^3-x</math> ב-<math>x=0,1,2,3,4</math> הם <math>0,0,1,4,0</math>. ל-0 יש <math>y</math> אחד, ול-1 ול-4 שניים. בסך הכול <math>3+4=7</math>, ועם הנקודה באינסוף 8. לכן <math>a=5+1-8=-2</math> ו-<math>P(u)=1+2u+5u^2</math>. השורשים <math>\tfrac{-1\pm2i}5</math>, וערכם המוחלט <math>\tfrac{\sqrt5}5=5^{-1/2}</math>. כל שאר הספירות נקבעות: מעל <math>\mathbb F_{25}</math> יש <math>25+1-(a^2-2\cdot5)=32</math> נקודות. ראו [https://github.com/gershonavi/WIKI/blob/main/course/22-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%96%D7%98%D7%90-%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%95%D7%AA.md שיעור 22].
+
+== נגזרת: מה שיש רק לפולינומים ==
+'''משפט מייסון–סטות'רס''' (abc לפולינומים). <math>a+b=c</math> פולינומים זרים, לא כולם קבועים, במאפיין 0. אז המעלה הגדולה מביניהם קטנה ממספר השורשים השונים של <math>abc</math>.
+# נגדיר <math>W=ab'-a'b</math>. מציבים <math>b=c-a</math>, ומתקבל גם <math>W=ac'-a'c</math>. <math>W\ne0</math>, אחרת המנה <math>\tfrac ab</math> קבועה.
+# שורש של <math>a</math> מריבוי <math>k</math> הוא שורש של <math>a'</math> מריבוי <math>k-1</math>, ולכן של <math>W</math> מריבוי <math>k-1</math> לפחות. כך גם ל-<math>b</math> ול-<math>c</math>, והשורשים שונים כי הפולינומים זרים.
+# נסמן <math>r</math> מספר השורשים השונים של <math>abc</math>. סכום הריבויים פחות 1: <math>\deg a+\deg b+\deg c-r\le\deg W\le\deg a+\deg b-1</math>.
+# מצמצמים: <math>\deg c\le r-1</math>. לפי הסימטריה כך גם ל-<math>a</math> ול-<math>b</math>.
+'''פרמה לפולינומים.''' נניח <math>f^n+g^n=h^n</math>, זרים ולא קבועים. מספר השורשים השונים לכל היותר <math>\deg f+\deg g+\deg h</math>. לכן <math>n\deg f</math>, <math>n\deg g</math> ו-<math>n\deg h</math> קטנים ממנו. מחברים: <math>n(\deg f+\deg g+\deg h)<3(\deg f+\deg g+\deg h)</math>, ולכן <math>n<3</math>. ל-<math>n=2</math> יש פתרון, <math>(1-t^2)^2+(2t)^2=(1+t^2)^2</math>.
+
+למספרים אין נגזרת. [[השערת abc]] פתוחה, והמשפט של פרמה דרש את [[אנדרו ויילס]]. במאפיין <math>p</math> גם לפולינומים צריך זהירות: <math>(t+1)^p=t^p+1</math>, ולכן <math>f^p+g^p=h^p</math> נפתר, כי הנגזרות מתאפסות.
+
+== מה משותף, ומה לא ==
+* '''[[תורת שדות המחלקה]]''' נכונה לשני הסוגים. ההרחבות החילופיות של <math>K</math> נקבעות לפי <math>\mathbb A_K^\times/K^\times</math>.
+* '''[[תוכנית לנגלנדס]]''' ל-<math>GL_n</math> הוכחה לשדות פונקציות: [[ולדימיר דרינפלד]] ל-<math>n=2</math>, ו[[לורן לפורג]] לכל <math>n</math> (2002). לשדות מספרים ידועים מקרים בלבד.
+* '''קבועים.''' <math>\mathbb F_q(t)</math> מכיל שדה סופי שאפשר להגדיל. לכן אפשר לעבור לסגור האלגברי ולעשות גאומטריה. ל-<math>\mathbb Z</math> אין "קבועים", והרעיון של [[שדה בעל איבר אחד]] הוא ניסיון להמציא אותם.
+* '''[[השערת בירץ' וסווינרטון-דייר]]''' לשדות פונקציות: ידוע שהדרגה אינה עולה על סדר האפס, וששוויון גורר את הנוסחה המלאה.
+* '''[[תורת איוואסאווה]]''' נולדה מניסיון לחקות במגדלי <math>\mathbb Q(\zeta_{p^n})</math> את הגדלת שדה הקבועים.
+
+== היסטוריה ==
+[[ריכרד דדקינד]] והיינריך ובר פיתחו ב-1882 את תורת הפונקציות האלגבריות בכלים של תורת המספרים. ארטין חקר בעבודת הדוקטור שלו (1921) הרחבות ריבועיות של <math>\mathbb F_p(t)</math> וניסח להן השערת רימן. האסה הוכיח את המקרה האליפטי בשנות ה-30, ווייל את הכללי בשנות ה-40. ספרו ''Basic Number Theory'' (1967) בונה את כל תורת שדות המחלקה לשני הסוגים יחד.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/GlobalFieldMain.lean GlobalFieldMain.lean]. מוכחים שם: נוסחת המכפלה לשתי הדוגמאות; <math>\sum q^nu^n=\tfrac1{1-qu}</math>; הזהות <math>\sum_{d\mid n}dN_d=2^n</math> עד מעלה 8; ספירת הנקודות על <math>y^2=x^3-x</math> מעל <math>\mathbb F_5</math> והעובדה ששני האפסים מקיימים <math>|u|^2=\tfrac15</math>; המכשולים מודולו 3 ו-4 למשוואה <math>x^2+y^2=3z^2</math>; זהות הנגזרות וספירת המעלות שבמשפט מייסון–סטות'רס, והמסקנה <math>n<3</math>. זו מתמטיקה טהורה, ולכן אין אקסיומה ניסיונית. לא מוכחים בקובץ: משפט אוסטרובסקי, משפט ארטין–וייפלס, משפט האסה–מינקובסקי, השערת רימן לעקום כללי ותורת שדות המחלקה.
+
+== ראו גם ==
+* [[שדה מספרים]]
+* [[שדה מקומי]]
+* [[חוג האדלים]]
+* [[פונקציית זטא של האסה–וייל]]
+* [[הדדיות ארטין]]
+* [[השערות וייל]]
+* בקורס: [https://github.com/gershonavi/WIKI/blob/main/course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md שיעור 19: תורת המספרים האלגברית], [https://github.com/gershonavi/WIKI/blob/main/course/19%D7%90-%D7%AA%D7%95%D7%A8%D7%AA-%D7%A9%D7%93%D7%95%D7%AA-%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%94.md שיעור 19א: תורת שדות המחלקה], [https://github.com/gershonavi/WIKI/blob/main/course/22-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%96%D7%98%D7%90-%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%95%D7%AA.md שיעור 22: פונקציות זטא גאומטריות]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* A. Weil, ''Basic Number Theory'', Springer, 1967
+* M. Rosen, ''Number Theory in Function Fields'', Springer, 2002
+* J. W. S. Cassels, A. Fröhlich (eds.), ''Algebraic Number Theory'', Academic Press, 1967
+* J. Neukirch, ''Algebraic Number Theory'', Springer, 1999
+* E. Artin, G. Whaples, ''Axiomatic characterization of fields by the product formula for valuations'', Bulletin of the American Mathematical Society '''51''' (1945), pp. 469–492
+</div>
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:תורת השדות]]

@@ -74102,6 +74102,20 @@ def _l6118():
     plt.tight_layout()
     save('L6118-1-slater')
 
+@fig('H4034-1-global-field')
+def _h4034():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; v = [12 / 35, 1 / 4, 1 / 3, 5, 7, 1, 1]
+    y = np.log(v); a.bar(range(7), y, color=[RED] + [BLUE if q < 0 else GREEN for q in y[1:]], width=.6); a.axhline(0, color=INK, lw=.9)
+    for i, (q, s) in enumerate(zip(y, ['12/35', '1/4', '1/3', '5', '7', '1', '1'])): a.text(i, q + (.1 if q >= 0 else -.24), s, ha='center', fontsize=12)
+    a.set_xticks(range(7)); a.set_xticklabels([r'$\infty$', '2', '3', '5', '7', '11', '13']); a.set_ylim(-1.9, 2.4); a.set_xlabel('place $v$'); a.set_ylabel(r'$\ln|x|_v$'); a.set_title('Sizes of 12/35: product 1')
+    b = ax[1]; N = []
+    for n in range(1, 15): N.append((2 ** n - sum(d * N[d - 1] for d in range(1, n) if n % d == 0)) // n)
+    x = np.arange(1, 15); b.semilogy(x, N, 'o', color=BLUE, ms=8, label='irreducible polynomials'); b.semilogy(x, 2. ** x / x, color=RED, lw=1.6, label='$2^n/n$'); b.set_xlabel('degree $n$'); b.legend(frameon=False); b.set_title(r'Primes of $\mathbb{F}_2[t]$')
+    r = ax[2]; t = np.linspace(0, 2 * np.pi, 200); c = 5 ** -.5; r.plot(c * np.cos(t), c * np.sin(t), color=GREY); r.axhline(0, color=INK, lw=.6); r.axvline(0, color=INK, lw=.6)
+    r.plot([-.2, -.2], [.4, -.4], 'o', color=RED, ms=11); r.plot([1, .2], [0, 0], 'x', color=BLUE, ms=10, mew=2.5); r.text(-.17, .47, r'zero $\frac{-1+2i}{5}$', color=RED, fontsize=13); r.text(.72, .07, 'poles', color=BLUE, fontsize=11); r.text(-.62, -.56, r'$|u|=5^{-1/2}$', color=GREY, fontsize=12); r.set_aspect('equal'); r.set_xlim(-.7, 1.15); r.set_ylim(-.65, .65); r.set_xlabel(r'Re $u$'); r.set_ylabel(r'Im $u$'); r.set_title(r'$y^2=x^3-x$ over $\mathbb{F}_5$')
+    plt.tight_layout()
+    save('H4034-1-global-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
