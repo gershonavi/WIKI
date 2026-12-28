@@ -1662,3 +1662,4 @@ import WikiPhysics.GroupRepresentation
 import WikiPhysics.LondonPenetrationDepth
 import WikiPhysics.WasteHeat
 import WikiPhysics.OrthogonalGroupReflections
+import WikiPhysics.GasState
