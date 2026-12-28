@@ -1717,3 +1717,4 @@ import WikiPhysics.Dioptre
 import WikiPhysics.UnderwaterAcoustics
 import WikiPhysics.InternalEnergyBasics
 import WikiPhysics.Stereopsis
+import WikiPhysics.PerfectFluid
