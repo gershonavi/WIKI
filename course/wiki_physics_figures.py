@@ -67109,6 +67109,36 @@ def _l4447():
     plt.tight_layout()
     save('L4447-1-weinberg')
 
+@fig('H3032-1-mie-scattering')
+def _h3032():
+    from scipy.special import spherical_jn as j, spherical_yn as y
+    def ab(x, m):
+        N = int(x + 4 * x ** (1 / 3) + 4); n = np.arange(1, N + 1); mx = m * x
+        psi = lambda z: z * j(n, z); dpsi = lambda z: j(n, z) + z * j(n, z, True)
+        xi = x * (j(n, x) + 1j * y(n, x)); dxi = (j(n, x) + 1j * y(n, x)) + x * (j(n, x, True) + 1j * y(n, x, True))
+        return n, (m * psi(mx) * dpsi(x) - psi(x) * dpsi(mx)) / (m * psi(mx) * dxi - xi * dpsi(mx)), (psi(mx) * dpsi(x) - m * psi(x) * dpsi(mx)) / (psi(mx) * dxi - m * xi * dpsi(mx))
+    def Q(x, m):
+        n, a, b = ab(x, m); return 2 / x ** 2 * np.sum((2 * n + 1) * (abs(a) ** 2 + abs(b) ** 2))
+    def S(x, m, th):
+        n, a, b = ab(x, m); mu = np.cos(th); s1 = s2 = 0; p0 = np.zeros_like(mu); p1 = np.ones_like(mu)
+        for k in range(len(n)):
+            q = k + 1; tau = q * mu * p1 - (q + 1) * p0; f = (2 * q + 1) / (q * (q + 1))
+            s1 = s1 + f * (a[k] * p1 + b[k] * tau); s2 = s2 + f * (a[k] * tau + b[k] * p1); p0, p1 = p1, ((2 * q + 1) * mu * p1 - (q + 1) * p0) / q
+        return (abs(s1) ** 2 + abs(s2) ** 2) / 2
+    plt.figure(figsize=(16, 4.8)); m = 1.333
+    a_ = plt.subplot(1, 3, 1); X = np.logspace(-1, 2, 900)
+    a_.loglog(X, [Q(x, m) for x in X], color=BLUE, lw=2.4, label='Mie, water drop'); a_.loglog(X, 8 / 3 * X ** 4 * ((m * m - 1) / (m * m + 2)) ** 2, color=RED, ls='--', lw=2, label='Rayleigh: x$^4$')
+    a_.axhline(2, color=GREEN, ls=':', lw=1.8, label='large drops: 2'); a_.set_ylim(1e-5, 20); a_.set_xlim(.1, 100); a_.set_xlabel('size parameter x = 2$\\pi$a / $\\lambda$'); a_.set_ylabel('scattering efficiency Q'); a_.set_title('From air molecules to cloud drops'); a_.legend(fontsize=10, loc='lower right')
+    b_ = plt.subplot(1, 3, 2); X = np.linspace(.05, 30, 700); p = 2 * X * (m - 1)
+    b_.plot(X, [Q(x, m) for x in X], color=BLUE, lw=2.4, label='exact series'); b_.plot(X, 2 - 4 / p * np.sin(p) + 4 / p ** 2 * (1 - np.cos(p)), color=ORANGE, lw=2.2, ls='--', label='van de Hulst formula')
+    b_.axhline(2, color=GREEN, ls=':', lw=1.6); b_.set_xlim(0, 30); b_.set_ylim(0, 4.6); b_.set_xlabel('size parameter x'); b_.set_ylabel('scattering efficiency Q'); b_.set_title('Oscillations: light through the drop interferes'); b_.legend(fontsize=10)
+    c_ = plt.subplot(1, 3, 3, projection='polar'); th = np.linspace(0, 2 * np.pi, 721)
+    for x, col in [(.1, RED), (1, GREEN), (3, BLUE)]:
+        s = S(x, m, th); c_.plot(th, s / s[0], color=col, lw=2.2, label=f'x = {x}')
+    c_.set_yticks([.5, 1]); c_.set_yticklabels(['', '']); c_.set_title('Intensity by direction (light goes right)'); c_.legend(fontsize=10, loc='lower left', bbox_to_anchor=(-.22, -.08))
+    plt.tight_layout()
+    save('H3032-1-mie-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
