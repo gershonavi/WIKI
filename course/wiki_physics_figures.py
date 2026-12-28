@@ -71597,6 +71597,21 @@ def _l8017():
     plt.tight_layout()
     save('L8017-1-hubbard')
 
+@fig('L8019-1-root-system')
+def _l8019():
+    fig_, ax = plt.subplots(1, 4, figsize=(16, 4.4)); s3 = np.sqrt(3)
+    hexa = lambda R, o: [(R * np.cos(o + k * np.pi / 3), R * np.sin(o + k * np.pi / 3)) for k in range(6)]
+    S = [('A1 x A1: 4 roots, 90 deg', [(1, 0), (-1, 0), (0, 1), (0, -1)], []), ('A2: 6 roots, 60 deg', hexa(1, 0), []), ('B2: 8 roots, 45 deg', [(1, 0), (-1, 0), (0, 1), (0, -1)], [(1, 1), (1, -1), (-1, 1), (-1, -1)]), ('G2: 12 roots, 30 deg', hexa(1, 0), hexa(s3, np.pi / 6))]
+    for a, (t, sh, lo) in zip(ax, S):
+        a.set_aspect('equal'); a.axis('off'); L = 1.95; a.set_xlim(-L, L); a.set_ylim(-L, L)
+        for x, y in sh + lo:
+            n = np.hypot(x, y); a.plot([-L * y / n, L * y / n], [L * x / n, -L * x / n], color='lightgray', lw=1, ls='--')
+        for x, y in lo: a.annotate('', (x, y), (0, 0), arrowprops=dict(arrowstyle='-|>', lw=2.2, color=RED, shrinkA=0, shrinkB=0))
+        for x, y in sh: a.annotate('', (x, y), (0, 0), arrowprops=dict(arrowstyle='-|>', lw=2.6, color=BLUE, shrinkA=0, shrinkB=0))
+        a.set_title(t)
+    plt.tight_layout()
+    save('L8019-1-root-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

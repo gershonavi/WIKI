@@ -7460,3 +7460,7 @@ Status: proposed, not yet edited.
 ## 1782. Hubbard model
 - In the paragraph on rare-earth pyrochlores the text says that the lattice parameter increases as the rare-earth atomic number increases. Because of the lanthanide contraction the ionic radius, and with it the lattice parameter of the pyrochlores, decreases along the series.
 - Status: proposed, not yet edited.
+
+## 1783. Root system
+- No errors found.
+- Status: proposed, not yet edited.
