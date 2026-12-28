@@ -9,6 +9,9 @@ base-unit column of the table, `ohm · farad = second`, the pairs of units with 
 Conversions: kWh, km/h, litre-atmosphere. `josephson_hall`: with the exact SI constants `(2e/h)² (h/e²) = 4/h`.
 
 No experimental axiom: every number here is fixed by definition.
+* `sound_exponents`, `sound_number`, `electric_field` (V/m = N/C), `surface_tension` (N/m = J/m²); numbers: insulation, lamp, dose, refrigerator, cubic centimetre.
+* The years of adoption quoted in the article were compared with NIST SP 330, Appendix 1.
+* `motor`, `enzyme_unit`, `faraday`.
 -/
 
 namespace WikiPhysics.SIDerivedUnit
@@ -83,6 +86,21 @@ theorem josephson_hall : (2 * WikiPhysics.e / WikiPhysics.h) ^ 2 * (WikiPhysics.
 theorem josephson_value : (4.8359784e14 : ℝ) < 2 * WikiPhysics.e / WikiPhysics.h ∧
     2 * WikiPhysics.e / WikiPhysics.h < (4.8359785e14 : ℝ) := by
   unfold WikiPhysics.e WikiPhysics.h; constructor <;> norm_num
+
+theorem sound_exponents : pascal - (kg - (m + m + m)) = (m - s) + (m - s) := by decide
+theorem electric_field : volt - m = newton - coulomb := by decide
+theorem surface_tension : newton - m = joule - (m + m) := by decide
+theorem sound_number : (343 : ℝ) ^ 2 < 1.4 * 101325 / 1.20 ∧ (1.4 * 101325 / 1.20 : ℝ) < 344 ^ 2 := by constructor <;> norm_num
+theorem insulation : (0.04 * (10 * 20 / 0.1) : ℝ) = 80 := by norm_num
+theorem lamp : |(800 / (4 * 3.14159) : ℝ) - 63.7| < 0.1 ∧ |(800 / (4 * 3.14159) / 2 ^ 2 : ℝ) - 15.9| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem dose : |(5 / 4186 : ℝ) - 0.0012| < 0.00001 := by rw [abs_lt]; constructor <;> norm_num
+theorem fridge : |(300 * 3.6e6 / 3.156e7 : ℝ) - 34.2| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem cubic_centimetre : ((1e-2 : ℝ)) ^ 3 = 1e-6 ∧ (1e-3 / 1e-6 : ℝ) = 1000 := by constructor <;> norm_num
+
+theorem motor : |(10 * (2 * 3.14159 * 50) : ℝ) - 3141.6| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem enzyme_unit : |(1e-6 / 60 * 1e9 : ℝ) - 16.7| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem faraday : |(1.602176634e-19 * 6.02214076e23 : ℝ) - 96485.33| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
