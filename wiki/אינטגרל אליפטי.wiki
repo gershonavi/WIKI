@@ -1,0 +1,115 @@
+'''אינטגרל אליפטי''' (באנגלית: '''Elliptic integral''') הוא אינטגרל מסוג שמופיע כשמנסים לחשב דברים פשוטים למראה, כמו ההיקף של [[אליפסה]] או זמן המחזור של [[מטוטלת]], ומגלים שאין נוסחה. ליתר דיוק, זה אינטגרל של פונקציה רציונלית ב-<math>x</math> ובשורש של פולינום ממעלה 3 או 4. האינטגרלים <math>\int\dfrac{dx}{\sqrt{1-x^2}}</math> נותנים זוויות, אבל <math>\int\dfrac{dx}{\sqrt{(1-x^2)(1-k^2x^2)}}</math> כבר אינו ניתן לביטוי בחזקות, בלוגריתמים ובפונקציות טריגונומטריות.
+
+הפתרון היה לתת לאינטגרלים האלה שמות ולחקור אותם. התברר שאפשר לחשב אותם מהר מאוד, ושהם פותחים דלת אל [[עקום אליפטי|עקומים אליפטיים]] ואל תורת המספרים המודרנית.
+
+[[קובץ:H1066-1-elliptic-integral.svg|ממוזער|900px|משמאל: האינטגרלים השלמים K ו-E כתלות במודול k. במרכז: זמן המחזור של מטוטלת גדל עם זווית ההטיה, והקירוב לזוויות קטנות. מימין: הממוצע האריתמטי–גאומטרי מתכנס; מספר הספרות הנכונות מוכפל בכל צעד.]]
+
+== שלושת הסוגים ==
+[[אדריאן-מארי לז'נדר|לז'נדר]] הראה שכל אינטגרל אליפטי אפשר לכתוב כצירוף של פונקציות רגילות ושל שלוש צורות. <math>k</math>, ה'''מודול''', הוא בין 0 ל-1:
+:<math>F(\varphi,k)=\int_0^\varphi\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}},\qquad E(\varphi,k)=\int_0^\varphi\sqrt{1-k^2\sin^2\theta}\;d\theta,</math>
+:<math>\Pi(n;\varphi,k)=\int_0^\varphi\frac{d\theta}{(1-n\sin^2\theta)\sqrt{1-k^2\sin^2\theta}} .</math>
+ההצבה <math>x=\sin\theta</math> מחזירה את הצורה עם השורש. כש-<math>\varphi=\tfrac\pi2</math> אומרים '''אינטגרל שלם''', ומסמנים <math>K(k)</math> ו-<math>E(k)</math>.
+
+'''זהירות בסימון.''' ספרים ותוכנות רבים משתמשים בפרמטר <math>m=k^2</math>. ב-Mathematica וב-SciPy, למשל, הפונקציה מקבלת את <math>m</math>. מי שמעביר <math>k</math> מקבל תשובה שגויה בלי אזהרה.
+
+== היקף של אליפסה ==
+אליפסה עם חצאי צירים <math>a>b</math>: <math>x=a\sin\theta</math>, <math>y=b\cos\theta</math>.
+# אורך קטע קטן: <math>ds=\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}\;d\theta</math>.
+# מציבים <math>\cos^2\theta=1-\sin^2\theta</math>: <math>ds=a\sqrt{1-\dfrac{a^2-b^2}{a^2}\sin^2\theta}\;d\theta</math>.
+# <math>k^2=\dfrac{a^2-b^2}{a^2}</math> הוא ריבוע האקסצנטריות. רבע ההיקף הוא <math>a\,E(k)</math>, והיקף שלם:
+:<math>L=4a\,E(k).</math>
+'''דוגמה.''' <math>a=5</math>, <math>b=3</math>, <math>k=0.8</math>. <math>E(0.8)=1.27635</math>, ו-<math>L=25.527</math>. קירוב ידוע של [[סריניוואסה רמנוג'ן|רמנוג'ן]], <math>\pi\left[3(a+b)-\sqrt{(3a+b)(a+3b)}\right]</math>, נותן 25.52699, הפרש של חלק לשני מיליון.
+
+'''כדור הארץ.''' חתך דרך הקטבים הוא אליפסה עם <math>a=6378.137</math> קילומטר ו-<math>k^2=0.006694</math> (מודל WGS84). המרחק מקו המשווה לקוטב הוא <math>aE=10{,}001.97</math> קילומטר. המטר הוגדר ב-1791 כך שהמרחק הזה יהיה 10,000 בדיוק, והמודדים טעו ב-0.02%.
+
+== המטוטלת ==
+מטוטלת באורך <math>\ell</math> משוחררת מזווית <math>\theta_0</math>.
+# [[חוק שימור האנרגיה|שימור אנרגיה]]: <math>\tfrac12\ell^2\dot\theta^2=g\ell(\cos\theta-\cos\theta_0)</math>.
+# עם <math>\cos\theta=1-2\sin^2\tfrac\theta2</math> ו-<math>k=\sin\tfrac{\theta_0}2</math>: <math>\dot\theta=2\sqrt{\dfrac g\ell}\sqrt{k^2-\sin^2\tfrac\theta2}</math>.
+# רבע מחזור הוא <math>\displaystyle\int_0^{\theta_0}\frac{d\theta}{\dot\theta}</math>. מציבים <math>\sin\tfrac\theta2=k\sin\phi</math>. אז השורש הוא <math>k\cos\phi</math>, ומגזירה <math>\tfrac12\cos\tfrac\theta2\,d\theta=k\cos\phi\,d\phi</math>.
+# <math>\cos\tfrac\theta2=\sqrt{1-k^2\sin^2\phi}</math>, הכול מצטמצם, ונשאר
+:<math>T=4\sqrt{\frac\ell g}\;K\!\left(\sin\tfrac{\theta_0}2\right).</math>
+כש-<math>\theta_0</math> קטן <math>K\approx\tfrac\pi2</math> וחוזרים ל-<math>T_0=2\pi\sqrt{\ell/g}</math>.
+{| class="wikitable" style="text-align:center"
+! <math>\theta_0</math> !! 10° !! 30° !! 60° !! 90° !! 150° !! 170°
+|-
+| <math>T/T_0</math> || 1.0019 || 1.0174 || 1.0732 || 1.1803 || 1.762 || 2.439
+|}
+שעון שמתנדנד ב-10 מעלות מפגר ביחס לתנודות זעירות ב-0.19%, 2.7 דקות ביממה. לכן בשעונים טובים ההטיה קטנה וקבועה. ב-180 מעלות <math>K</math> אינסופי: מטוטלת הפוכה בדיוק יכולה לעמוד לנצח.
+
+== להביא לצורה סטנדרטית ==
+אורך הקשת של ה[[למניסקטה]], עקומה בצורת 8, הוא <math>\displaystyle\int_0^1\frac{dx}{\sqrt{1-x^4}}</math> לרבע ממנה. איך מגיעים ל-<math>K</math>?
+# <math>1-x^4=(1-x^2)(1+x^2)</math>. מציבים <math>x=\cos\phi</math>, אז <math>dx=-\sin\phi\,d\phi</math> ו-<math>\sqrt{1-x^2}=\sin\phi</math>.
+# נשאר <math>\displaystyle\int_0^{\pi/2}\frac{d\phi}{\sqrt{1+\cos^2\phi}}</math>.
+# <math>1+\cos^2\phi=2-\sin^2\phi=2\left(1-\tfrac12\sin^2\phi\right)</math>. לכן האינטגרל שווה <math>\dfrac1{\sqrt2}K\!\left(\dfrac1{\sqrt2}\right)=\dfrac{1.85407}{1.41421}=1.31103</math>.
+היקף הלמניסקטה כולה הוא 5.2441. התהליך הכללי דומה: בוחרים הצבה שמסדרת את שורשי הפולינום שמתחת לשורש, ומפרידים את מה שנשאר לשלוש הצורות. ההוכחה שאי אפשר לעשות זאת בפונקציות אלמנטריות באה מ[[ז'וזף ליוביל|ליוביל]], בשנות ה-30 של המאה ה-19: הוא הראה איזו צורה חייבת להיות לאינטגרל אלמנטרי, ושכאן היא אינה אפשרית.
+
+== איך מחשבים ==
+=== טור ===
+מפתחים את השורש ב[[הבינום של ניוטון|בינום]] ומשתמשים ב-<math>\displaystyle\int_0^{\pi/2}\sin^{2n}\theta\,d\theta=\frac\pi2\cdot\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}</math>:
+:<math>K=\frac\pi2\left[1+\left(\frac12\right)^2k^2+\left(\frac{1\cdot3}{2\cdot4}\right)^2k^4+\dots\right],\qquad E=\frac\pi2\left[1-\frac14k^2-\frac3{64}k^4-\dots\right].</math>
+עבור <math>k=0.5</math> סכומי הביניים הם 1.5708, 1.6690, 1.6828, 1.6852, והערך 1.6858. ליד <math>k=1</math> הטור איטי מאוד.
+
+=== הדרך של גאוס ===
+לוקחים שני מספרים, <math>a_0</math> ו-<math>b_0</math>, ובכל צעד מחליפים אותם בממוצע הרגיל ובממוצע הגאומטרי: <math>a_{n+1}=\tfrac12(a_n+b_n)</math>, <math>b_{n+1}=\sqrt{a_nb_n}</math>. שניהם מתקרבים לאותו מספר, '''[[ממוצע אריתמטי-גאומטרי|הממוצע האריתמטי–גאומטרי]]''' <math>\mathrm{agm}(a_0,b_0)</math>. גאוס גילה ש-
+:<math>K(k)=\frac{\pi}{2\,\mathrm{agm}\left(1,\sqrt{1-k^2}\right)} .</math>
+'''הרעיון:''' נגדיר <math>I(a,b)=\displaystyle\int_0^{\pi/2}\frac{d\theta}{\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}}</math>. ההצבה <math>t=b\tan\theta</math> הופכת אותו ל-<math>\tfrac12\displaystyle\int_{-\infty}^\infty\frac{dt}{\sqrt{(a^2+t^2)(b^2+t^2)}}</math>. ההצבה הבאה, <math>u=\tfrac12\left(t-\dfrac{ab}t\right)</math>, מחזירה אינטגרל מאותה צורה עם <math>\dfrac{a+b}2</math> ו-<math>\sqrt{ab}</math>, כי <math>(a^2+t^2)(b^2+t^2)=t^2\left[(a+b)^2+4u^2\right]</math> ו-<math>u^2+ab=\tfrac14\left(t+\dfrac{ab}t\right)^2</math>. לכן <math>I</math> '''אינו משתנה''' בצעד. בגבול <math>a=b=M</math>, והאינטגרל הוא <math>\dfrac\pi{2M}</math>.
+
+'''דוגמה:''' <math>k=\tfrac1{\sqrt2}</math>, כלומר <math>1</math> ו-<math>0.70710678</math>.
+{| class="wikitable" style="text-align:center"
+! צעד !! <math>a</math> !! <math>b</math>
+|-
+| 1 || 0.85355339 || 0.84089642
+|-
+| 2 || 0.84722490 || 0.84720127
+|-
+| 3 || 0.8472130848 || 0.8472130848
+|}
+שלושה צעדים ויש 10 ספרות. ההפרש בכל צעד הוא בערך ריבוע ההפרש הקודם חלקי 8, ולכן '''מספר הספרות הנכונות מוכפל'''. התוצאה <math>K=\dfrac{\pi}{2\cdot0.84721308}=1.8540747</math>. באותו רעיון מחשבים היום את [[פאי|<math>\pi</math>]] למיליארדי ספרות.
+
+== יחסים ==
+'''נגזרות.''' גוזרים את <math>E</math> מתחת לסימן האינטגרל: <math>\dfrac{dE}{dk}=\displaystyle\int\frac{-k\sin^2\theta}{\sqrt{1-k^2\sin^2\theta}}d\theta</math>. כותבים <math>-k^2\sin^2\theta=(1-k^2\sin^2\theta)-1</math> ומקבלים
+:<math>\frac{dE}{dk}=\frac{E-K}{k},\qquad\frac{dK}{dk}=\frac{E}{k(1-k^2)}-\frac Kk .</math>
+'''יחס לז'נדר.''' נסמן <math>k'=\sqrt{1-k^2}</math>, <math>K'=K(k')</math>, <math>E'=E(k')</math>. אז לכל <math>k</math>
+:<math>EK'+E'K-KK'=\frac\pi2 .</math>
+מהנגזרות אפשר לבדוק שהאגף השמאלי קבוע, ומהגבול <math>k\to0</math> מוצאים את ערכו. ל-<math>k=\tfrac1{\sqrt2}</math> שני הזוגות זהים, ומתקבל <math>2EK-K^2=\tfrac\pi2</math>: עם <math>K=1.85407</math> יוצא <math>E=1.35064</math>.
+
+'''ערכים מיוחדים.''' ב-<math>k=\tfrac1{\sqrt2}</math> מתקבל <math>K=\dfrac{\Gamma(1/4)^2}{4\sqrt\pi}</math>, עם [[פונקציית גמא]]. ערכים כאלה קיימים לכל <math>k</math> שבו <math>K'/K</math> הוא שורש של מספר רציונלי.
+
+== מהאינטגרל לפונקציה ==
+האינטגרל <math>\int\dfrac{dx}{\sqrt{1-x^2}}</math> הוא <math>\arcsin</math>, אבל נוח יותר לעבוד עם ההופכי שלו, הסינוס. בשנות ה-20 של המאה ה-19 הבינו [[נילס הנריק אבל|אבל]] ו[[קרל גוסטב יעקב יעקובי|יעקובי]] שאותו דבר נכון כאן. ההופכי של <math>u=F(\varphi,k)</math> הוא <math>\mathrm{sn}(u)=\sin\varphi</math>, [[פונקציות אליפטיות של יעקובי|פונקציה אליפטית]]. היא מחזורית כמו סינוס, עם מחזור <math>4K</math>, אבל במישור המרוכב יש לה '''מחזור שני''', מדומה, <math>2iK'</math>. התנועה המדויקת של המטוטלת היא <math>\sin\tfrac\theta2=k\,\mathrm{sn}</math>.
+
+שני המחזורים יוצרים רשת של מקביליות. כל מקבילית, אם מדביקים צלעות נגדיות, היא [[טורוס]], והטורוס הזה הוא [[עקום אליפטי]] <math>y^2=(1-x^2)(1-k^2x^2)</math>. נוסחת החיבור שמצא [[לאונרד אוילר|אוילר]] לאינטגרלים היא, בשפה של היום, חיבור נקודות על העקום. כך קיבלו העקומים האליפטיים את שמם, אף שאינם אליפסות.
+
+== שימושים נוספים ==
+* '''טבעות זרם:''' ההשראות ההדדית של שתי טבעות על ציר משותף, ברדיוסים <math>a,b</math> ובמרחק <math>d</math>, היא (מקסוול)
+:<math>M=\mu_0\sqrt{ab}\left[\left(\frac2k-k\right)K(k)-\frac2kE(k)\right],\qquad k^2=\frac{4ab}{(a+b)^2+d^2} .</math>
+:'''דוגמה:''' שתי טבעות ברדיוס 10 סנטימטר, במרחק 10. <math>k^2=\tfrac4{4+1}=0.8</math>, <math>K=2.2572</math>, <math>E=1.1785</math>. הסוגריים <math>1.3416\cdot2.2572-2.2361\cdot1.1785=0.393</math>, ו-<math>M=1.2566\cdot10^{-6}\cdot0.1\cdot0.393=49</math> ננו-הנרי. כך מתכננים טעינה אלחוטית של טלפון.
+* '''ניווט:''' מרחקים על כדור הארץ, שאינו כדור מדויק.
+* '''גוף מסתובב''' בלי כוחות חיצוניים, קפיץ כפוף ושרשרת של סוליטונים: התנועה מתוארת בפונקציות אליפטיות.
+* '''[[מודל איזינג]]''' בשני ממדים: האנרגיה המדויקת של אונסגר כוללת את <math>K</math>, וההתבדרות שלו ב-<math>k=1</math> היא מעבר הפאזה.
+בתוכנות מחשבים לרוב לפי הצורות הסימטריות של קרלסון, <math>R_F(x,y,z)=\tfrac12\displaystyle\int_0^\infty\frac{dt}{\sqrt{(t+x)(t+y)(t+z)}}</math>, שיציבות בכל התחום. <math>K(k)=R_F(0,1-k^2,1)</math>.
+
+== היסטוריה ==
+ג'וליו פניאנו הראה בסביבות 1718 איך לחלק קשת של [[למניסקטה]] לחלקים שווים, ואוילר הפך זאת בשנות ה-50 לנוסחת חיבור כללית. לז'נדר הקדיש 40 שנה לטבלאות ולמיון. [[קרל פרידריך גאוס|גאוס]] רשם ביומנו ב-1799 שהממוצע של 1 ו-<math>\sqrt2</math> מתאים לאורך הלמניסקטה עד 11 ספרות, וכתב שהוכחה לכך תפתח תחום חדש. הוא צדק, אבל לא פרסם.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/EllipticIntegral.lean EllipticIntegral.lean]. בקובץ מוגדרים <math>K</math> ו-<math>E</math> ומוכחים: ערכם ב-<math>k=0</math>; הצורה של אורך קשת באליפסה; משוואת האנרגיה של המטוטלת בזווית חצויה; שתי הזהויות שעליהן עומדת ההצבה של גאוס; שהממוצע הגאומטרי אינו גדול מהאריתמטי וההפרש מצטמצם בריבוע; והדוגמאות המספריות של הטור ושל יחס לז'נדר ב-<math>k=\tfrac1{\sqrt2}</math>. זו מתמטיקה, ולכן אין אקסיומה ניסיונית; מידות כדור הארץ הן של מודל WGS84. יחס לז'נדר הכללי, שוויון האינטגרלים לאחר ההצבה ונוסחת החיבור אינם מוכחים בקובץ.
+
+== ראו גם ==
+* [[פונקציות אליפטיות של יעקובי]]
+* [[פונקציות אליפטיות למניסקטיות]]
+* [[הפונקציה האליפטית של ויירשטראס]]
+* [[מטוטלת]]
+* [[עקום אליפטי]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* E. T. Whittaker, G. N. Watson, ''A Course of Modern Analysis'', 4th ed., Cambridge, 1927
+* J. M. Borwein, P. B. Borwein, ''Pi and the AGM'', Wiley, 1987
+* M. Abramowitz, I. A. Stegun, ''Handbook of Mathematical Functions'', Dover, 1965, ch. 17
+* B. C. Carlson, ''Numerical computation of real or complex elliptic integrals'', Numerical Algorithms '''10''' (1995), pp. 13–26
+</div>
+
+[[קטגוריה:פונקציות מיוחדות]]
+[[קטגוריה:אינטגרלים]]

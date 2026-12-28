@@ -7284,3 +7284,7 @@ Status: proposed, not yet edited.
 ## 1739. Josephson effect
 - The history section says Josephson was a 23-year-old graduate student in 1962. He was born on 4 January 1940, so he was 22 throughout 1962.
 - Status: proposed, not yet edited.
+
+## 1740. Elliptic integral
+- The paper of S. Chowla and A. Selberg (Proc. Natl. Acad. Sci. 35, 1949) is cited once with page 373, while its bibcode points to page 371, the first page of the paper. The two should agree.
+- Status: proposed, not yet edited.

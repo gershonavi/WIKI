@@ -70858,6 +70858,18 @@ def _h2078():
     plt.tight_layout()
     save('H2078-1-josephson')
 
+@fig('H1066-1-elliptic-integral')
+def _h1066():
+    from scipy.special import ellipk, ellipe
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; k = np.linspace(0, .9999, 600); a.plot(k, ellipk(k ** 2), color=BLUE, lw=2.4, label='$K(k)$, first kind'); a.plot(k, ellipe(k ** 2), color=RED, lw=2.4, label='$E(k)$, second kind'); a.axhline(np.pi / 2, color=GREY, ls=':'); a.text(.02, 1.63, r'$\pi/2$', color=GREY); a.axvline(1, color=GREY, ls='--', lw=1); a.set_ylim(0, 5); a.set_xlabel('modulus $k$'); a.legend(frameon=False); a.set_title('Complete elliptic integrals')
+    b = ax[1]; t = np.linspace(0, 178, 400); b.plot(t, ellipk(np.sin(np.radians(t) / 2) ** 2) * 2 / np.pi, color=BLUE, lw=2.4, label=r'exact: $\frac{2}{\pi}K(\sin\frac{\theta_0}{2})$'); b.plot(t, 1 + np.radians(t) ** 2 / 16, color=ORANGE, ls='--', lw=1.8, label=r'$1+\theta_0^2/16$'); b.axhline(1, color=GREY, ls=':'); b.set_ylim(.9, 3.2); b.set_xticks(range(0, 181, 30)); b.set_xlabel(r'release angle $\theta_0$ (degrees)'); b.set_ylabel('period / small-angle period'); b.legend(frameon=False); b.set_title('A pendulum slows down with amplitude')
+    c_ = ax[2]; from decimal import Decimal, getcontext; getcontext().prec = 80; A, B = Decimal(1), Decimal('0.5').sqrt(); d = []
+    for i in range(6): d.append(float((A - B).log10())); A, B = (A + B) / 2, (A * B).sqrt()
+    c_.bar(range(6), [-x for x in d], color=GREEN, width=.55); c_.set_yscale('log'); c_.set_yticks([1, 3, 10, 30]); c_.set_yticklabels(['1', '3', '10', '30']); c_.set_xlabel('step'); c_.set_ylabel('correct digits: $-\\log_{10}(a_n-b_n)$'); c_.set_title('AGM of 1 and 0.7071: digits double')
+    for i, x in enumerate(d): c_.text(i, -x * 1.07, '%.1f' % -x, ha='center', fontsize=10)
+    plt.tight_layout()
+    save('H1066-1-elliptic-integral')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
