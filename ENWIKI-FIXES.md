@@ -6678,6 +6678,7 @@ Status: proposed, not yet edited.
 ## 1591. Theorem of corresponding states
 - The table lists helium twice with identical critical constants but with critical compressibility factors 0.31 and 0.30; the listed constants give about 0.30. Merge or correct the row.
 - The table gives 0.29 for neon, but the listed values (2.73 MPa, 44.5 K, 2.066e-3 m3/kg) with M = 20.18 g/mol give about 0.31. Check the critical volume.
+- Critical pressures in the table are a little low against the NIST WebBook: water 21.817 (22.06 MPa), CO2 7.290 (7.38), N2 3.354 (3.40), O2 5.014 (5.04), propane 4.21 (4.25). To be checked on the live page.
 - Status: proposed, not yet edited.
 
 ## 1592. Radioactive contamination
