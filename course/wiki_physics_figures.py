@@ -67591,6 +67591,27 @@ def _l4448():
     plt.tight_layout()
     save('L4448-1-shubnikov-de-haas')
 
+@fig('H2048-1-equation-of-state')
+def _h2048():
+    R = 8.314462; a_, b_ = .364, 4.267e-5
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; V = np.linspace(6e-5, 6e-4, 500)
+    for T, col in [(280, BLUE), (304, GREEN), (340, RED)]:
+        a.plot(V * 1e3, (R * T / (V - b_) - a_ / V ** 2) / 1e5, color=col, lw=2.2, label=f'{T} K'); a.plot(V * 1e3, R * T / V / 1e5, color=col, lw=1, ls=':')
+    a.plot(.128, 74, 'o', color='k'); a.text(.135, 80, 'critical point', fontsize=10); a.plot([], [], color='0.4', ls=':', label='ideal gas')
+    a.set_ylim(20, 160); a.set_xlim(.05, .6); a.set_xlabel('volume of one mole (litres)'); a.set_ylabel('pressure (bar)'); a.legend(fontsize=10); a.set_title('Carbon dioxide, van der Waals')
+    b = ax[1]; p = np.linspace(0, 100, 100) * 1e5
+    for s, B, col in [('helium', 11.8e-6, RED), ('hydrogen', 14.5e-6, '0.4'), ('nitrogen', -4.5e-6, BLUE), ('methane', -42e-6, GREEN)]: b.plot(p / 1e5, 1 + B * p / (R * 300), color=col, lw=2.2, label=s)
+    b.axhline(1, color='k', lw=1, ls=':'); b.set_xlim(0, 100); b.set_xlabel('pressure (bar), 300 K'); b.set_ylabel('Z = pV / RT'); b.legend(fontsize=10); b.set_title('Real gases differ from Z = 1')
+    c = ax[2]; r = np.logspace(3, 3.6, 60); c.loglog(r, 2.2e9 / 7 * ((r / 1e3) ** 7 - 1) + 1e5, color=BLUE, lw=2.3, label='water (Murnaghan form)')
+    r = 7874 * np.logspace(0.003, .32, 60); c.loglog(r, 1.66e11 / 5 * ((r / 7874) ** 5 - 1), color='0.4', lw=2.3, label='iron (Murnaghan form)')
+    r = np.logspace(7, 9.6, 60); n = r / (2 * 1.6605e-27); hb = 1.0546e-34; me = 9.109e-31; pF = hb * (3 * np.pi ** 2 * n) ** (1 / 3); x = pF / (me * 2.998e8)
+    P = me ** 4 * 2.998e8 ** 5 / (24 * np.pi ** 2 * hb ** 3) * (x * (2 * x ** 2 - 3) * np.sqrt(1 + x ** 2) + 3 * np.arcsinh(x)); c.loglog(r, P, color=RED, lw=2.3, label='white dwarf: electron pressure')
+    c.plot(1.5e5, 3.2e16, 'o', color='k'); c.text(2e5, 1.2e16, "Sun's centre (hot gas)", fontsize=10); c.plot(1.3e4, 3.6e11, 's', color='k'); c.text(1.8e4, 2.4e11, "Earth's centre", fontsize=10)
+    c.set_ylim(1e5, 1e24); c.set_xlabel('density (kg/m$^3$)'); c.set_ylabel('pressure (Pa)'); c.legend(fontsize=9.5, loc='upper left'); c.set_title('From water to stars')
+    plt.tight_layout()
+    save('H2048-1-equation-of-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6601,3 +6601,7 @@ Status: proposed, not yet edited.
 ## 1572. Shubnikov–de Haas effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1573. Equation of state
+- No errors found.
+- Status: proposed, not yet edited.
