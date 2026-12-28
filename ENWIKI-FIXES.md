@@ -7037,3 +7037,9 @@ Status: proposed, not yet edited.
 ## 1679. Perturbation theory
 - The section on historical development dates the prediction and discovery of Neptune (Le Verrier, Galle) to 1848; Galle observed the planet on 23 September 1846.
 - Status: proposed, not yet edited.
+
+## 1680. Lothar Nordheim
+- Death date is inconsistent: the lead gives 5 October 1985, the infobox 10 October 1985.
+- Birthplace is given as "Munich, Bavaria, Weimar Republic"; in 1899 Bavaria was part of the German Empire.
+- The 1928 paper on the mathematical foundations of quantum mechanics was written by D. Hilbert, J. von Neumann and L. Nordheim ("Über die Grundlagen der Quantenmechanik", Math. Ann. 98, 1928), not with Wigner. (Check the exact wording before editing.)
+- Status: proposed, not yet edited.

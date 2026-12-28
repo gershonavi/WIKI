@@ -69703,6 +69703,30 @@ def _h2062():
     plt.tight_layout()
     save('H2062-1-perturbation')
 
+@fig('L4461-1-lothar-nordheim')
+def _l4461():
+    fig_ = plt.figure(figsize=(16, 7)); gs = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.38)
+    a = fig_.add_subplot(gs[0, :]); a.axhline(0, color='k', lw=1.5)
+    ev = [(1899, 'born in\nMunich'), (1923, 'PhD with\nMax Born'), (1928, 'Fowler–\nNordheim'), (1931, 'rule for\nalloys'), (1934, 'emigrates\nto the USA'), (1937, 'Duke\nUniversity'), (1945, 'heads physics\nat Oak Ridge'), (1951, 'nuclear shell\nreview'), (1956, 'General\nAtomics'), (1985, 'dies in\nCalifornia')]
+    for i, (y, t) in enumerate(ev):
+        s = 1 if i % 2 == 0 else -1
+        a.plot([y, y], [0, 0.45 * s], color=BLUE, lw=1.2); a.plot([y], [0], 'o', color=RED)
+        a.text(y, 0.52 * s, f'{y}\n{t}', ha='center', va='bottom' if s > 0 else 'top', fontsize=9.5)
+    a.set_ylim(-1.7, 1.7); a.set_xlim(1895, 1990); a.axis('off'); a.set_title('Lothar Nordheim, 1899–1985')
+    b = fig_.add_subplot(gs[1, 0])
+    x = np.linspace(0, 2.2, 200)
+    b.fill_between([-1, 0], -8, 0, color='gold', alpha=0.4); b.text(-0.5, -1.6, 'electrons\nin the metal', ha='center')
+    b.plot([-1, 0, 0], [-8, -8, 4.5], color='k', lw=0)
+    for F, col in [(4, BLUE), (8, RED)]:
+        b.plot(np.r_[0, 0, x], np.r_[0, 4.5, 4.5 - F * x], color=col, lw=2.2, label=f'field {F} V/nm')
+        b.annotate('', (4.5 / F, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=col, lw=1.6))
+    b.set_ylim(-4, 6); b.set_xlim(-1, 2.2); b.set_xlabel('distance from the surface (nm)'); b.set_ylabel('energy (eV)'); b.legend(fontsize=9); b.set_title('A strong field makes the wall thin')
+    c = fig_.add_subplot(gs[1, 1])
+    y = np.linspace(0, 1, 200); c.plot(y, y * (1 - y), color=BLUE, lw=2.4)
+    for q in (0.1, 0.5): c.plot([q], [q * (1 - q)], 'o', color=RED); c.text(q + 0.02, q * (1 - q) - 0.02, f'{q * (1 - q):.2f}', color=RED)
+    c.set_xlabel('fraction x of the second metal'); c.set_ylabel('extra resistivity (relative): x(1 − x)'); c.set_title("Nordheim's rule for disordered alloys")
+    save('L4461-1-lothar-nordheim')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
