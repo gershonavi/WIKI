@@ -1697,3 +1697,4 @@ import WikiPhysics.RadiativeForcing
 import WikiPhysics.SemiMajorAxis
 import WikiPhysics.MerminWagner
 import WikiPhysics.MatrixMinorBasics
+import WikiPhysics.BohrMagneton
