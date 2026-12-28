@@ -69478,6 +69478,23 @@ def _h3058():
     a.set_title('Energies from the coldest light to the strongest cosmic ray', fontsize=14); plt.tight_layout()
     save('H3058-1-electronvolt')
 
+@fig('L2356-1-infrared')
+def _l2356():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B, al, nu0, kT = 10.5933, 0.307, 2885.3, 0.6950348 * 298; B0, B1 = B - al / 2, B - 1.5 * al
+    for J in range(0, 12):
+        p = np.exp(-B0 * J * (J + 1) / kT)
+        nR = nu0 + B1 * (J + 1) * (J + 2) - B0 * J * (J + 1); ax[0].plot([nR, nR], [0, p * (J + 1)], color=BLUE, lw=2.2)
+        if J > 0: nP = nu0 + B1 * J * (J - 1) - B0 * J * (J + 1); ax[0].plot([nP, nP], [0, p * J], color=RED, lw=2.2)
+    ax[0].axvline(nu0, color='gray', ls=':'); ax[0].text(nu0 + 3, 3.05, 'no line here', fontsize=10, color='gray'); ax[0].set_ylim(0, 3.3); ax[0].invert_xaxis(); ax[0].set_xlabel('wavenumber (1/cm)'); ax[0].set_ylabel('absorption (scaled)'); ax[0].set_title('HCl gas: vibration with rotation')
+    t = np.linspace(0, 40, 600); w = 2 * np.pi * 2.998e10 * 1e-15
+    ax[1].plot(t, np.cos(w * 2990.9 * t) + 1.3, color=BLUE, lw=2.5); ax[1].plot(t, np.cos(w * 2145.1 * t) - 1.3, color=RED, lw=2.5); ax[1].text(0.3, 2.55, 'HCl: 11.2 fs', color=BLUE, fontsize=11); ax[1].text(0.3, -2.75, 'DCl: 15.5 fs  (ratio 0.7172)', color=RED, fontsize=11); ax[1].set_ylim(-3.1, 3.1); ax[1].set_yticks([]); ax[1].set_xlabel('time (femtoseconds)'); ax[1].set_ylabel('bond length'); ax[1].set_title('Heavier atom, slower vibration')
+    b = [('O-H, N-H stretch', 3200, 3600), ('C-H stretch', 2850, 3100), ('CO2 stretch', 2320, 2380), ('C=-C, C=-N triple', 2100, 2260), ('C=O stretch', 1650, 1750), ('C=C stretch', 1600, 1680), ('C-O stretch', 1000, 1300), ('CO2 bend', 640, 695)]
+    for i, (n, lo, hi) in enumerate(b[::-1]): ax[2].barh(i, hi - lo, left=lo, color=BLUE if 'CO2' not in n else GREEN)
+    ax[2].axvspan(400, 1500, color='orange', alpha=0.2); ax[2].text(1440, 7.45, 'fingerprint region', fontsize=10); ax[2].set_ylim(-0.6, 8.1); ax[2].set_yticks(range(len(b))); ax[2].set_yticklabels([n.replace('=-', '#') for n, _, _ in b[::-1]]); ax[2].set_xlim(3800, 400); ax[2].set_xlabel('wavenumber (1/cm)'); ax[2].set_title('Which bond absorbs where')
+    plt.tight_layout()
+    save('L2356-1-infrared')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
