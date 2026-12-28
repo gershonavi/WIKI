@@ -73128,6 +73128,22 @@ def _l7020():
     plt.tight_layout()
     save('L7020-1-biomaterial')
 
+@fig('L7021-1-pseudo-riemannian')
+def _l7021():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; th = np.linspace(0, 2 * np.pi, 300); s = np.linspace(-1.5, 1.5, 200)
+    a.plot(np.cos(th), np.sin(th), color=BLUE, lw=2.6, label='(2,0): square = +1')
+    for k in (1, -1): a.plot(k * np.cosh(s), np.sinh(s), color=RED, lw=2.6, label='(1,1): square = +1' if k == 1 else None); a.plot(np.sinh(s), k * np.cosh(s), color=GREEN, lw=2.6, label='(1,1): square = -1' if k == 1 else None)
+    a.plot([-2.2, 2.2], [-2.2, 2.2], 'k:', lw=1.2, label='square = 0'); a.plot([-2.2, 2.2], [2.2, -2.2], 'k:', lw=1.2); a.set_xlim(-2.3, 2.3); a.set_ylim(-2.3, 3.6); a.set_aspect('equal'); a.legend(fontsize=9, loc='upper center', ncol=2); a.set_xlabel('x'); a.set_ylabel('y or t'); a.set_title('What "distance one" looks like')
+    b = ax[1]; q = -np.cos(2 * th)
+    for i in range(len(th) - 1): b.plot(np.cos(th[i:i + 2]), np.sin(th[i:i + 2]), color=RED if q[i] < 0 else BLUE, lw=4)
+    for k in range(4): b.plot([np.cos(np.pi / 4 + k * np.pi / 2)], [np.sin(np.pi / 4 + k * np.pi / 2)], 'ko', ms=10)
+    b.plot([], [], color=BLUE, lw=4, label='space-like'); b.plot([], [], color=RED, lw=4, label='time-like'); b.plot([], [], 'ko', label='degenerate'); b.set_xlim(-1.5, 1.5); b.set_ylim(-1.3, 1.9); b.set_aspect('equal'); b.legend(loc='upper center', ncol=3, fontsize=9); b.set_xlabel('x'); b.set_ylabel('t'); b.set_title('A circle in the Lorentzian plane')
+    d = ax[2]; g = np.linspace(-2, 2, 300); X, U = np.meshgrid(g, g); Z = X**2 - U**2
+    cs = d.contourf(X, U, Z, levels=np.linspace(-4, 4, 17), cmap='RdBu'); d.contour(X, U, Z, levels=[1], colors='k', linewidths=2.2); d.contour(X, U, Z, levels=[0], colors='gray', linestyles=':'); plt.colorbar(cs, ax=d, label='determinant = squared length'); d.set_xlabel('(a + d) / 2'); d.set_ylabel('(a - d) / 2'); d.set_title('Diagonal 2 x 2 matrices; black: det = 1')
+    plt.tight_layout()
+    save('L7021-1-pseudo-riemannian')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
