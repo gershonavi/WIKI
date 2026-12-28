@@ -6376,3 +6376,7 @@ Status: proposed, not yet edited.
 ## 1516. Maxwell–Boltzmann distribution
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1517. Very-long-baseline interferometry
+- No errors found.
+- Status: proposed, not yet edited.

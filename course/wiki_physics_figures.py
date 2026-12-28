@@ -66365,6 +66365,26 @@ def _h2038():
     plt.tight_layout()
     save('H2038-1-maxwell-boltzmann')
 
+@fig('L3460-1-vlbi')
+def _l3460():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    B = np.logspace(2, 9, 200); k = 180 / np.pi * 3600 * 1e3
+    for l, n, c in ((0.18, '18 cm', GREEN), (0.036, '3.6 cm', BLUE), (0.0013, '1.3 mm', RED)): a.loglog(B / 1e3, l / B * k, color=c, lw=2.5, label=n)
+    a.axvline(12742, color='k', ls='--', lw=1); a.text(10500, 3e4, 'Earth diameter', rotation=90, fontsize=9, ha='right', va='center')
+    a.plot(10700, 0.0251, 'o', color='k'); a.text(6e3, 0.009, 'EHT: 25 uas', fontsize=9, ha='right'); a.plot(8600, 0.863, 'o', color='k'); a.text(5e3, 0.35, 'VLBA: 0.86 mas', fontsize=9, ha='right')
+    a.set_xlabel('baseline (km)'); a.set_ylabel('resolution (milliarcsec)'); a.legend(fontsize=9); a.set_title('Longer baseline, finer detail')
+    b = ax[1]
+    h = np.linspace(0, 24, 400)
+    for d, c in ((0, BLUE), (40, GREEN), (75, RED)): b.plot(h, 6e6 / 2.998e8 * 1e3 * (np.cos(np.radians(d)) * np.cos(np.radians(15 * h)) * 0.9 + 0.436 * np.sin(np.radians(d))), color=c, lw=2.5, label=f'declination {d} deg')
+    b.axhline(0, color='k', lw=0.7); b.set_xticks(range(0, 25, 6)); b.set_ylim(-20, 28); b.set_xlabel('time (hours)'); b.set_ylabel('geometric delay (ms)'); b.legend(fontsize=9, loc='upper center', ncol=1); b.set_title('Delay on a 6000 km baseline')
+    c = ax[2]
+    t = np.radians(np.linspace(0.27, 175, 600)); d = 4.0720 * (1 + np.cos(t)) / np.sin(t); c.semilogy(np.degrees(t), d, color=BLUE, lw=2.5, label='general relativity'); c.semilogy(np.degrees(t), d / 2, color='0.5', ls='--', lw=2, label='Newtonian value')
+    c.plot(90, 4.072, 'o', color='k'); c.text(93, 5, '4.07 mas at 90 deg', fontsize=9); c.plot(0.27, 1728, 'o', color=RED); c.text(6, 1500, '1.75 arcsec at the limb', color=RED, fontsize=9)
+    c.axhline(0.1, color=GREEN, ls=':', lw=2); c.text(20, 0.115, 'typical precision, 0.1 mas', color=GREEN, fontsize=9); c.set_ylim(0.05, 4000); c.set_xlabel('angle from the Sun (deg)'); c.set_ylabel('deflection (milliarcsec)'); c.legend(fontsize=9); c.set_title('Bending of radio waves by the Sun')
+    plt.tight_layout()
+    save('L3460-1-vlbi')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
