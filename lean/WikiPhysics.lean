@@ -1592,3 +1592,4 @@ import WikiPhysics.MobiusFunctionExamples
 import WikiPhysics.QuantumFourierBasics
 import WikiPhysics.Femtosecond
 import WikiPhysics.DiracConeGraphene
+import WikiPhysics.SunyaevZeldovich
