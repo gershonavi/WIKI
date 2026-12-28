@@ -7,6 +7,7 @@ import WikiPhysics.Basic
   `rutile_within_error_bar`: the unit cell (4.594, 4.594, 2.959 Å, Z = 2) gives a value inside.
 * `anatase`, `chalk`, `rutile_reflection`, `ratio`, `opacity`, `gap_anatase`, `gap_rutile`, `mirror`, `water`,
   `ilmenite`: worked numbers from rounded literature inputs.
+* `grains_met`: a straight ray through a layer meets 3φL/(2d) spheres. `sixty`: the paint film of the example. `area_per_gram`: 6/(ρd).
 -/
 
 namespace WikiPhysics.TitaniumDioxide
@@ -56,6 +57,21 @@ theorem water : (0.019 : ℝ) < 0.05 * (1.23 / 3.2) ∧ 0.05 * (1.23 / 3.2) < (0
 
 theorem ilmenite : (0.526 : ℝ) < 79.87 / 151.7 ∧ 79.87 / 151.7 < (0.527 : ℝ) ∧ (1 : ℝ) < 151.9 / 151.7 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+theorem grains_met (f L d : ℝ) (hd : d ≠ 0) :
+    f * L / (Real.pi * d ^ 3 / 6) * (Real.pi * d ^ 2 / 4) = 3 * f * L / (2 * d) := by
+  have hp := Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem sixty : (3 * 0.2 * 50 / (2 * 0.25) : ℝ) = 60 ∧ (0.928 : ℝ) ^ 120 < 0.0002 := by constructor <;> norm_num
+
+theorem area_per_gram (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
+    Real.pi * d ^ 2 / (r * (Real.pi * d ^ 3 / 6)) = 6 / (r * d) := by
+  have hp := Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem areas : |(6 / (4.25e6 * 250e-9) : ℝ) - 5.65| < 0.01 ∧ |(6 / (3.89e6 * 10e-9) : ℝ) - 154| < 1 := by
+  refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
 
 end
 
