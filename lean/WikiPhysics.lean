@@ -1620,3 +1620,4 @@ import WikiPhysics.PhysicalConstant
 import WikiPhysics.ChargeCarrier
 import WikiPhysics.DiatomicMolecule
 import WikiPhysics.AsphericLens
+import WikiPhysics.FractureToughness
