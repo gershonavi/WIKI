@@ -71398,6 +71398,20 @@ def _h3073():
     plt.tight_layout()
     save('H3073-1-vapor-pressure')
 
+@fig('L8007-1-dresselhaus')
+def _l8007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    t = np.linspace(0, 2 * np.pi, 16, endpoint=False); x, y = np.cos(t), np.sin(t); c = np.linspace(0, 2 * np.pi, 200)
+    for a, (al, be), n in ((ax[0], (0, 1), 'Dresselhaus alone'), (ax[1], (0.5, 0.5), 'Rashba = Dresselhaus')):
+        u, v = al * y - be * x, be * y - al * x
+        a.plot(np.cos(c), np.sin(c), color='lightgray'); a.quiver(x, y, u, v, color=BLUE if be == 1 else RED, pivot='mid', scale=3.4, width=0.011, scale_units='width' if False else 'xy', angles='xy')
+        a.set_aspect('equal'); a.set_xlim(-1.5, 1.5); a.set_ylim(-1.5, 1.5); a.set_xlabel('kx'); a.set_ylabel('ky'); a.set_title(n + ': field on the spin')
+    w = np.linspace(5, 32, 200); a = ax[2]; g = lambda s: s * (np.pi / (10 * w)) ** 2 * 1000
+    a.fill_between(w, g(9), g(13), color=BLUE, alpha=0.2); a.semilogy(w, g(11), color=BLUE, lw=2.5, label='infinitely deep well, gamma = 11 +- 2'); a.semilogy([6, 8, 10, 15, 20, 30], [9.0, 7.4, 5.2, 1.6, 2.0, 1.2], 'o', color=RED, ms=8, label='measured (2012)')
+    a.set_xlabel('thickness of the GaAs layer (nm)'); a.set_ylabel('linear coefficient beta (meV Angstrom)'); a.set_title('Thin layers: strong linear effect'); a.legend(fontsize=10)
+    plt.tight_layout()
+    save('L8007-1-dresselhaus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

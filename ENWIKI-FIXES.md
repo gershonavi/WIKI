@@ -7406,3 +7406,7 @@ Status: proposed, not yet edited.
 ## 1769. Vapor pressure
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1770. Dresselhaus effect
+- No errors found.
+- Status: proposed, not yet edited.
