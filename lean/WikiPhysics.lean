@@ -1879,3 +1879,4 @@ import WikiPhysics.RayleighScatteringMain
 import WikiPhysics.TorqueBasics
 import WikiPhysics.LewisNumber
 import WikiPhysics.GroupVelocityMain
+import WikiPhysics.ModularGroupBasics
