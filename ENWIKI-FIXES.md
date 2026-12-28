@@ -7633,3 +7633,7 @@ Status: proposed, not yet edited.
 ## 1825. Square number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1826. Spallation
+- The text credits Glenn T. Seaborg with coining the nuclear term in 1947, while its first reference is cited for a 1937 dissertation; the two dates should be reconciled or the sentence reworded.
+- Status: proposed, not yet edited.

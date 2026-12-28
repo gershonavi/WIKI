@@ -72498,6 +72498,23 @@ def _h4009():
     plt.tight_layout()
     save('H4009-1-square-number')
 
+@fig('L7011-1-spallation')
+def _l7011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([800, 1200, 1600], [14.0, 17.4, 19.0], 'o-', color=BLUE, ms=9, lw=2.2, label='lead'); a.plot([800, 1200, 1600], [4.3, 5.0, 5.5], 's-', color=RED, ms=9, lw=2.2, label='iron')
+    for n, y, c in (('thorium', 21.4, 'k'), ('tungsten', 15.9, 'purple'), ('zirconium', 7.6, GREEN), ('aluminium', 2.7, 'gray')): a.plot([1200], [y], 'D', color=c, ms=8); a.text(1230, y - 0.35, n, color=c)
+    a.set_ylim(0, 24); a.set_xlabel('proton energy (MeV)'); a.set_ylabel('neutrons per struck nucleus'); a.legend(loc='upper left'); a.set_title('Heavy targets give more')
+    b = ax[1]; r = [('fission', 200, RED), ('spallation', 30, BLUE), ('d-t fusion', 17.6, GREEN)]
+    b.bar(range(3), [v for _, v, _ in r], 0.55, color=[c for *_, c in r]); b.set_xticks(range(3)); b.set_xticklabels([n for n, *_ in r]); b.set_ylabel('heat per useful neutron (MeV)')
+    for i, (_, v, _) in enumerate(r): b.text(i, v + 4, f'{v:g}', ha='center')
+    b.set_title('Heat limits a neutron source')
+    d = ax[2]; x = np.linspace(0, 20, 200)
+    d.plot(x, 20 * x / 20, color=BLUE, lw=2.8, label='tension behind the free face'); d.axhline(3, color=RED, ls='--', lw=2, label='tensile strength of concrete'); d.plot([3], [3], 'ko', ms=9); d.axvspan(0, 3, color='gray', alpha=0.3); d.text(3.6, 1.2, 'layer that flies off: 3 cm', fontsize=10)
+    d.set_xlabel('depth behind the free surface (cm)'); d.set_ylabel('stress (MPa)'); d.set_xlim(0, 20); d.set_ylim(0, 22); d.legend(loc='upper left'); d.set_title('Spalling of a wall')
+    plt.tight_layout()
+    save('L7011-1-spallation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
