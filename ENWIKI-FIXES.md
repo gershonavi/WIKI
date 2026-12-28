@@ -6630,3 +6630,7 @@ Status: proposed, not yet edited.
 ## 1579. International System of Quantities
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1580. Quantum Fourier transform
+- No errors found.
+- Status: proposed, not yet edited.

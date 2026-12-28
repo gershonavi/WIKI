@@ -67748,6 +67748,21 @@ def _l5451():
     plt.tight_layout()
     save('L5451-1-isq')
 
+@fig('H2047-1-quantum-fourier-transform')
+def _h2047():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = 64; psi = np.zeros(N); psi[np.arange(2, 64, 5)] = 1; psi /= np.linalg.norm(psi)
+    a = ax[0]; a.bar(np.arange(N), psi ** 2, color=BLUE, width=.8); a.set_xlabel('value x of the register (6 qubits)'); a.set_ylabel('probability'); a.set_ylim(0, .11); a.set_title('Before: every fifth value, starting at 2')
+    b = ax[1]; F = np.abs(np.fft.ifft(psi) * np.sqrt(N)) ** 2; b.bar(np.arange(N), F, color=RED, width=.8)
+    for j in range(1, 5): b.axvline(j * 12.8, color='0.6', ls=':', lw=1.2)
+    for k in (0, 13, 26, 38, 51): b.text(k, F[k] + .005, str(k), ha='center', fontsize=10)
+    b.text(32, .225, 'dotted: multiples of 64/5', ha='center', fontsize=10); b.set_ylim(0, .245); b.set_xlabel('value y of the register'); b.set_ylabel('probability'); b.set_title('After: peaks reveal the period')
+    c = ax[2]; n = np.arange(1, 61); c.semilogy(n, n * 2. ** n, color='0.4', lw=2.3, label='classical fast transform'); c.semilogy(n, n * (n + 1) / 2, color=BLUE, lw=2.3, label='quantum gates'); c.plot(50, 1275, 'o', color=BLUE); c.plot(50, 50 * 2. ** 50, 'o', color='0.4')
+    c.text(49, 1.2e4, '1275', ha='right', fontsize=10); c.text(48, 1e17, '5.6 x 10$^{16}$', ha='right', fontsize=10)
+    c.set_xlabel('number of qubits n (data size 2$^n$)'); c.set_ylabel('operations'); c.legend(fontsize=10.5, loc='center left'); c.set_title('Cost of the transform')
+    plt.tight_layout()
+    save('H2047-1-quantum-fourier-transform')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
