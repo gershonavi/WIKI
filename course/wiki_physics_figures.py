@@ -74369,6 +74369,22 @@ def _l9003():
     plt.tight_layout()
     save('L9003-1-kronig-penney')
 
+@fig('H4040-1-hydrogen-bond')
+def _h4040():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.1, 1, .8]}); a = ax[0]; x = [2, 3, 4, 5]
+    for y, n, c, off in (([100, -60, -41, -2], [r'H$_2$O', r'H$_2$S', r'H$_2$Se', r'H$_2$Te'], BLUE, 8), ([20, -85, -67, -35], ['HF', 'HCl', 'HBr', 'HI'], ORANGE, 7), ([-33, -88, -62, -17], [r'NH$_3$', r'PH$_3$', r'AsH$_3$', r'SbH$_3$'], GREEN, -15), ([-161, -112, -88, -52], [r'CH$_4$', r'SiH$_4$', r'GeH$_4$', r'SnH$_4$'], GREY, -15)):
+        a.plot(x, y, 'o-', color=c, lw=1.8); a.text(x[0] - .1, y[0] + off * .3, n[0], color=c, fontsize=12, ha='right'); a.text(x[3] + .1, y[3] - 4, n[3], color=c, fontsize=11)
+    a.set_xticks(x); a.set_xticklabels(['2', '3', '4', '5']); a.set_xlim(1.4, 5.7); a.set_xlabel('period'); a.set_ylabel('boiling point (°C)'); a.set_title('Hydrides'); a.axhline(25, color=INK, ls=':', lw=1); a.text(3.6, 30, 'room temperature', fontsize=10)
+    b = ax[1]; R = np.linspace(2.45, 6, 300); d, an, qO, qH = .9572, np.radians(104.52), -.834, .417
+    def E(r):
+        t = np.radians(55); h = an / 2; ab = np.array([np.cos(t), 0, np.sin(t)]); y = np.array([0, 1, 0]); O2 = np.array([r, 0, 0])
+        A = [(qO, np.zeros(3)), (qH, np.array([d, 0, 0])), (qH, d * np.array([np.cos(an), 0, -np.sin(an)]))]; B = [(qO, O2), (qH, O2 + d * (np.cos(h) * ab + np.sin(h) * y)), (qH, O2 + d * (np.cos(h) * ab - np.sin(h) * y))]
+        return sum(1389.35 * p * q / np.linalg.norm(u - v) for p, u in A for q, v in B) + 4 * .6364 * ((3.1506 / r) ** 12 - (3.1506 / r) ** 6)
+    e = np.array([E(r) for r in R]); b.plot(R, e, color=BLUE, lw=2.4); b.axhline(0, color=INK, lw=.8); i = e.argmin(); b.plot(R[i], e[i], 'o', color=RED); b.text(R[i] + .2, e[i] - 1.2, f'{e[i]:.0f} kJ/mol', color=RED, fontsize=12); b.axhline(-13.2, color=GREEN, ls='--'); b.text(3.9, -15.6, 'measured to break: 13.2', color=GREEN, fontsize=11); b.set_ylim(-30, 12); b.set_xlabel('distance between oxygens (Å)'); b.set_ylabel('energy (kJ/mol)'); b.set_title('Two water molecules, charge model')
+    r = ax[2]; r.errorbar([0], [.82], yerr=[.05], fmt='o', color=INK, capsize=8, ms=9, lw=2); r.plot([1], [.8057], 's', color=RED, ms=11); r.plot([2], [0], 's', color=BLUE, ms=11); r.axhspan(.77, .87, color=GREY, alpha=.2); r.set_xticks([0, 1, 2]); r.set_xticklabels(['measured\n1936', r'$R\,\ln(3/2)$', 'ordered\ncrystal']); r.set_xlim(-.6, 2.6); r.set_ylim(-.05, 1); r.set_ylabel('cal/(mol K)'); r.set_title('Entropy left in ice')
+    plt.tight_layout()
+    save('H4040-1-hydrogen-bond')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
