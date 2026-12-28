@@ -73054,6 +73054,31 @@ def _h4017():
     plt.tight_layout()
     save('H4017-1-dirichlet-series')
 
+@fig('L7017-1-universality')
+def _l7017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = [('fluid', 0.324, 0.002, BLUE), ('fluid', 0.341, 0.002, BLUE), ('mixture', 0.327, 0.002, GREEN), ('mixture', 0.329, 0.002, GREEN), ('mixture', 0.336, 0.030, GREEN), ('magnet', 0.325, 0.002, RED), ('magnet', 0.331, 0.006, RED), ('magnet', 0.315, 0.015, RED)]
+    for i, (n, v, e, c) in enumerate(r): a.errorbar(v, i, xerr=e, fmt='o', color=c, ms=8, capsize=4)
+    a.axvline(0.32648, color='k', lw=1.8, label='Ising, calculated: 0.3265'); a.axvline(0.5, color='gray', ls='--', lw=1.8, label='mean field: 0.5'); a.set_yticks(range(8)); a.set_yticklabels([x[0] for x in r]); a.set_xlim(0.28, 0.52); a.set_ylim(-0.6, 9.3); a.set_xlabel('exponent beta'); a.legend(loc='upper right', fontsize=9); a.set_title('Three kinds of matter, one number')
+    b = ax[1]
+    def conv(p, n):
+        q = np.array([1.0])
+        for _ in range(n): q = np.convolve(q, p)
+        return q
+    for p, c, t in ((np.array([0.5, 0.5]), BLUE, 'coin'), (np.ones(6) / 6, RED, 'die'), (np.array([0.55, 0.3, 0.05, 0.1]), GREEN, 'lopsided')):
+        q = conv(p, 30); k = np.arange(len(q)); m = (k * q).sum(); s = np.sqrt(((k - m)**2 * q).sum()); w = q > 1e-7 * q.max(); step = 1
+        b.plot(((k - m) / s)[w], (q * s / step)[w], 'o-', ms=3, lw=1.2, color=c, label=t)
+    b.set_xlim(-4, 4); b.set_xlabel('sum of 30, in standard deviations'); b.set_ylabel('probability density'); b.legend(); b.set_title('Different throws, one bell')
+    d = ax[2]; p = np.linspace(0, 1, 200); f = lambda p: p**3 + 3 * p**2 * (1 - p)
+    d.plot(p, f(p), color=BLUE, lw=2.8, label='majority of three'); d.plot(p, p, color='gray', lw=1.5)
+    for x0, c in ((0.46, RED), (0.54, GREEN)):
+        x = x0
+        for _ in range(9): y = f(x); d.plot([x, x, y], [x, y, y], color=c, lw=1.5); x = y
+    d.plot([0, 0.5, 1], [0, 0.5, 1], 'ko', ms=7); d.set_xlabel('probability p'); d.set_ylabel('probability after one step'); d.legend(loc='upper left'); d.set_title('Flow away from the critical point')
+    plt.tight_layout()
+    save('L7017-1-universality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
