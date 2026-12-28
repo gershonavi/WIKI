@@ -67779,6 +67779,31 @@ def _l3474():
     plt.tight_layout()
     save('L3474-1-femtosecond')
 
+@fig('L4451-1-dirac-cone')
+def _l4451():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    r, t = np.meshgrid(np.linspace(0, 1, 14), np.linspace(0, 2 * np.pi, 37))
+    a.plot_surface(r * np.cos(t), r * np.sin(t), r, color='#7ea6f0', alpha=0.75, lw=0.2, edgecolor='white')
+    a.plot_surface(r * np.cos(t), r * np.sin(t), -r, color='#f0948c', alpha=0.75, lw=0.2, edgecolor='white')
+    a.set_xlabel('kx'); a.set_ylabel('ky'); a.set_zlabel('energy'); a.set_xticks([]); a.set_yticks([]); a.set_zticks([]); a.view_init(12, -60)
+    a.set_title('Empty states (blue) meet filled states (red)')
+    b = fig_.add_subplot(1, 3, 2)
+    B = np.linspace(0, 16, 300)
+    for n in range(-3, 4):
+        b.plot(B, np.sign(n) * 37.4 * np.sqrt(abs(n) * B), color=RED if n == 0 else BLUE, lw=2, label='graphene' if n == 1 else None)
+    for n in range(0, 4): b.plot(B, 1.728 * B * (n + 0.5), color='gray', lw=1, ls='--', label='ordinary electrons (GaAs)' if n == 0 else None)
+    b.axhspan(-25.9, 25.9, color=GREEN, alpha=0.15); b.text(8.6, -20, 'thermal energy, 300 K', fontsize=9, color=GREEN)
+    b.set_xlabel('magnetic field (T)'); b.set_ylabel('energy (meV)'); b.legend(fontsize=9, loc='upper left'); b.set_ylim(-270, 330); b.set_title('Levels in a magnetic field')
+    c = fig_.add_subplot(1, 3, 3)
+    q = np.linspace(-0.5, 0.5, 300)
+    for D, col, l in [(0, BLUE, 'no gap: massless'), (100, RED, 'gap of 200 meV: massive')]:
+        E = np.sqrt((678 * q)**2 + D**2); c.plot(q, E, color=col, lw=2, label=l); c.plot(q, -E, color=col, lw=2)
+    c.set_xlabel('distance from the Dirac point (1/nm)'); c.set_ylabel('energy (meV)'); c.legend(fontsize=9, loc='upper center'); c.set_ylim(-380, 480)
+    c.set_title('Breaking the symmetry opens a gap')
+    plt.tight_layout()
+    save('L4451-1-dirac-cone')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

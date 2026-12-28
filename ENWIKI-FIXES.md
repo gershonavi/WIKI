@@ -6638,3 +6638,7 @@ Status: proposed, not yet edited.
 ## 1581. Femtosecond
 - The article gives 300 fs for the vibration of the iodine molecule without saying for which state. In the electronic ground state the vibration (about 214.5 cm⁻¹) has a period of 156 fs; about 300 fs applies to the electronically excited B state observed in pump-probe experiments. The state should be named.
 - Status: proposed, not yet edited.
+
+## 1582. Dirac cone
+- The dimensionality section describes Dirac cones as three-dimensional objects that are a feature of two-dimensional materials; the sentence is confusing. Suggest: the cone is a surface in the three-dimensional space (kx, ky, E), and it describes a two-dimensional material.
+- Status: proposed, not yet edited.
