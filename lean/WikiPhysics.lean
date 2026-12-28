@@ -1840,3 +1840,4 @@ import WikiPhysics.AdmMass
 import WikiPhysics.MedicalImplant
 import WikiPhysics.DirichletSeriesMain
 import WikiPhysics.PeriodicBoundary
+import WikiPhysics.FirstLawMain
