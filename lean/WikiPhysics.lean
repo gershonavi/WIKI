@@ -1791,3 +1791,4 @@ import WikiPhysics.ModularArithmeticMain
 import WikiPhysics.StrangenessNumber
 import WikiPhysics.FourCurrent
 import WikiPhysics.HeatCapacityBasics
+import WikiPhysics.WavelengthBasics
