@@ -12,6 +12,8 @@ import WikiPhysics.Basic
 
 No experimental axiom: the unit is a definition. The absorption coefficients 1.388 and 1.882 per cm are quoted from the NOAA handbook page
 on Dobson absorption coefficients and enter only as worked numbers.
+* `surface_ozone`, `langley_line`, `slant_path` (squares), `catalysis` (the two steps add up to O + O₃ → 2 O₂, atom counts), `bond_wavelength`.
+* The exponent 1.2 of the rule of thumb and the bond energy 498 kJ/mol are rounded values from memory.
 -/
 
 namespace WikiPhysics.DobsonUnit
@@ -58,6 +60,18 @@ theorem transmission (T : ℝ) (h0 : 0 < T) (h : T ^ 10 = 10 ^ (-1.882 : ℝ)) :
   norm_num
 
 theorem ratio_value : (2.3 : ℝ) < 0.648 / 0.272 ∧ (0.648 : ℝ) / 0.272 < 2.4 := by constructor <;> norm_num
+
+theorem surface_ozone : |(50e-9 * 2.5e25 * 1500 / 2.687e20 : ℝ) - 7| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem langley_line : |((0.875 - 0.250) / 1.5 / 1.388 : ℝ) - 0.300| < 0.001 ∧ (0.875 + (0.875 - 0.250) / 1.5 * 1.5 : ℝ) = 1.5 := by
+  constructor
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+theorem slant_path : (5.2 : ℝ) ^ 2 < 1 / (1 - (6371 / 6393 * 0.98481) ^ 2) ∧
+    1 / (1 - (6371 / 6393 * 0.98481) ^ 2) < (5.22 : ℝ) ^ 2 := by constructor <;> norm_num
+/-- (Cl, O₃, ClO, O₂, O) changes of the two steps -/
+theorem catalysis : (![-1, -1, 1, 1, 0] : Fin 5 → ℤ) + ![1, 0, -1, 1, -1] = ![0, -1, 0, 2, -1] := by decide
+theorem bond_wavelength : |(6.62607e-34 * 2.99792e8 * 6.02214e23 / 498e3 * 1e9 : ℝ) - 240.2| < 0.1 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
