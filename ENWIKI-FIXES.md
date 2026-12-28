@@ -6299,3 +6299,7 @@ Status: proposed, not yet edited.
 ## 1497. Regularization (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1498. Water vapor
+- "Density and molar mass": the text gives an average molar mass of 28.57 g/mol for air and a dry-air density of 1.27 g/L at STP. Dry air has 28.97 g/mol and, at 0 °C and 1 atm, 1.293 g/L. The value for saturated air at 0 °C (0.6 % vapor) should then be about 28.90 g/mol, not 28.51.
+- Status: proposed, not yet edited.

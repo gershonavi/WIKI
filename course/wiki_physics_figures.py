@@ -65970,6 +65970,21 @@ def _l4439():
     plt.tight_layout()
     save('L4439-1-regularization')
 
+@fig('H1024-1-water-vapor')
+def _h1024():
+    es = lambda t: 611.2 * np.exp(17.67 * t / (t + 243.5)); f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; t = np.linspace(-20, 40, 300); rho = lambda t, e: e / 461.5 / (t + 273.15) * 1e3
+    a.plot(t, rho(t, es(t)), color=BLUE, lw=2.6, label='saturation'); a.fill_between(t, rho(t, es(t)), 56, color=BLUE, alpha=.10); a.text(-10, 30, 'fog and drops', color=BLUE)
+    e0 = .5 * es(22); a.plot(22, rho(22, e0), 'o', color=RED, ms=8); a.annotate('', (11.1, rho(11.1, e0)), (22, rho(22, e0)), arrowprops=dict(arrowstyle='->', color=RED, lw=2)); a.text(22.8, 7.8, 'room: 22 C, 50 %', color=RED, fontsize=9); a.text(-1, 11.5, 'dew at 11 C', color=RED, fontsize=9)
+    a.set_ylim(0, 56); a.set_xlabel('temperature (C)'); a.set_ylabel('water vapor (g per cubic metre)'); a.legend(loc='upper left'); a.set_title('How much vapor can there be?')
+    b = ax[1]; t = np.linspace(0, 120, 300); p = 133.322 * 10 ** (8.07131 - 1730.63 / (233.426 + t)); b.semilogy(t, p / 1000, color=BLUE, lw=2.6)
+    for x, y, s in ((100, 101.3, 'sea level: 100 C'), (90, 70.2, '3000 m: 90 C'), (71, 33.0, 'Everest: about 71 C')): b.plot([0, x, x], [y, y, .3], color=GREY, lw=1, ls=':'); b.plot(x, y, 'o', color=RED); b.text(3, y * 1.04, s, fontsize=9)
+    b.set_ylim(.5, 250); b.set_xlim(0, 120); b.set_xlabel('temperature (C)'); b.set_ylabel('saturation pressure (kPa)'); b.set_title('Boiling: vapor pressure = air pressure')
+    c_ = ax[2]; L = [('helium, 20 C', .166), ('steam, 100 C', .598), ('air, 100 C', .946), ('humid air, 30 C', 1.146), ('dry air, 30 C', 1.164), ('dry air, 20 C', 1.204)]; c_.barh(range(6), [v for _, v in L], color=[GREY, RED, GREY, BLUE, GREY, GREY]); c_.set_yticks(range(6)); c_.set_yticklabels([n for n, _ in L])
+    for i, (_, v) in enumerate(L): c_.text(v + .02, i, f'{v:.3f}', va='center', fontsize=9)
+    c_.set_xlim(0, 1.45); c_.set_xlabel('density at 1 atm (kg per cubic metre)'); c_.set_title('Vapor is lighter than air')
+    plt.tight_layout()
+    save('H1024-1-water-vapor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
