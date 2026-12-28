@@ -66161,6 +66161,31 @@ def _h1027():
     plt.tight_layout()
     save('H1027-1-positron')
 
+@fig('H3026-1-net-force')
+def _h3026():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ar = lambda a, p, q, col, lw=2.4: a.annotate('', q, p, arrowprops=dict(arrowstyle='-|>', color=col, lw=lw, mutation_scale=16, shrinkA=0, shrinkB=0))
+    a = ax[0]; P = np.zeros(2); t = np.linspace(0, 1, 5)
+    for F, th, col, nm, off in [(10, 0, BLUE, '10 N', (4.3, -.9)), (8, 120, GREEN, '8 N', (8.6, 3.6)), (6, 225, ORANGE, '6 N', (2.4, 5.4))]:
+        Q = P + F * np.array([np.cos(np.radians(th)), np.sin(np.radians(th))]); ar(a, P, Q, col); a.text(*off, nm, color=col, fontsize=12); P = Q
+    ar(a, (0, 0), P, RED, 3); a.text(-2.6, 1.9, 'net 3.21 N', color=RED, fontsize=12)
+    a.set_xlim(-3, 11.5); a.set_ylim(-1.8, 8.2); a.set_aspect('equal'); a.set_xlabel('x (N)'); a.set_ylabel('y (N)'); a.set_title('Tip to tail: the arrow that closes the gap')
+    b = ax[1]; th = np.radians(30); u = np.array([np.cos(th), np.sin(th)]); n = np.array([-np.sin(th), np.cos(th)])
+    b.plot([0, 8, 8, 0], [0, 8 * np.tan(th), 0, 0], color=INK, lw=1.8); c0 = 4.6 * u + .55 * n
+    b.add_patch(Polygon([c0 + s * .8 * u + q * .55 * n for s, q in [(-1, -1), (1, -1), (1, 1), (-1, 1)]], closed=True, fc='#d8e2ee', ec=INK))
+    s = 2.6
+    ar(b, c0, c0 + s * np.array([0, -1]), BLUE); b.text(c0[0] + .2, c0[1] - 1.75, 'weight mg', color=BLUE, fontsize=11)
+    ar(b, c0, c0 + s * np.cos(th) * n, GREEN); b.text(1.1, 5.3, 'normal', color=GREEN, fontsize=11)
+    ar(b, c0, c0 + s * .2 * np.cos(th) * u, ORANGE); b.text(4.6, 3.75, 'friction', color=ORANGE, fontsize=11)
+    ar(b, c0, c0 - s * (np.sin(th) - .2 * np.cos(th)) * u, RED, 3.2); b.text(1.6, 2.35, 'net', color=RED, fontsize=12)
+    b.set_xlim(-.3, 8.4); b.set_ylim(-.5, 6); b.set_aspect('equal'); b.axis('off'); b.set_title('Sliding down a 30 degree slope, friction 0.2')
+    d = ax[2]; v = np.linspace(0, 50, 200); W = 80 * 9.81; D = .42 * v ** 2
+    d.plot(v, 0 * v + W, color=BLUE, lw=2.4, label='weight, 785 N down'); d.plot(v, D, color=ORANGE, lw=2.4, label='air drag, up'); d.plot(v, W - D, color=RED, lw=2.8, label='net force')
+    d.axhline(0, color=INK, lw=.8); d.plot(43.2, 0, 'o', color=RED, ms=8); d.text(24, -130, 'terminal speed 43 m/s', fontsize=10.5)
+    d.set_xlim(0, 50); d.set_ylim(-260, 1330); d.set_xlabel('falling speed (m/s)'); d.set_ylabel('force (N)'); d.set_title('Skydiver, 80 kg'); d.legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('H3026-1-net-force')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
