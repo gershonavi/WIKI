@@ -1829,3 +1829,4 @@ import WikiPhysics.HodgeStar
 import WikiPhysics.VectorSpaceBasics
 import WikiPhysics.BiomaterialBasics
 import WikiPhysics.ParityMain
+import WikiPhysics.EulerMascheroniConstant
