@@ -6727,7 +6727,7 @@ Status: proposed, not yet edited.
 - Status: proposed, not yet edited.
 
 ## 1603. Physical constant
-- No errors found.
+- Methanol lines in a distant galaxy: a limit of 10⁻⁷ on the proton-to-electron mass ratio over 7 billion years is given as about 10⁻¹⁶ per year; 10⁻⁷ / (7×10⁹ yr) = 1.4×10⁻¹⁷ per year. To be checked on the live page first (seen only in an outline of the page).
 - Status: proposed, not yet edited.
 
 ## 1604. Covariant derivative
