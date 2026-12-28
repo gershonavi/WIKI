@@ -1912,3 +1912,4 @@ import WikiPhysics.NonlinearSchrodinger
 import WikiPhysics.MultiplicativeFunctionMain
 import WikiPhysics.TranscendentalNumberMain
 import WikiPhysics.Sonochemistry
+import WikiPhysics.VoltageMain
