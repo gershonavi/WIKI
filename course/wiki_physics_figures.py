@@ -72982,6 +72982,21 @@ def _l6019():
     plt.tight_layout()
     save('L6019-1-earnshaw')
 
+@fig('L6022-1-pound')
+def _l6022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].axhline(1, color=GREEN, lw=2, label='equivalence principle'); ax[0].errorbar([0], [1.05], yerr=[0.10], fmt='o', color=BLUE, ms=10, capsize=8, lw=2.5); ax[0].errorbar([1], [0.999], yerr=[0.0076], fmt='o', color=RED, ms=10, capsize=8, lw=2.5)
+    ax[0].text(0.06, 1.10, '1.05 +/- 0.10', fontsize=12, color=BLUE); ax[0].text(0.72, 1.025, '0.9990 +/- 0.0076', fontsize=12, color=RED); ax[0].set_xlim(-0.5, 1.6); ax[0].set_ylim(0.85, 1.22); ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(['Pound, Rebka\n1960', 'Pound, Snider\n1965']); ax[0].set_ylabel('measured shift / predicted shift'); ax[0].set_title('Light climbing 22.6 metres'); ax[0].legend(fontsize=10)
+    x = np.linspace(-3, 3, 300); f = 1 / (1 + np.exp(x)); ax[1].plot(x, 100 * f, color=RED, lw=2.8, label='upper level'); ax[1].plot(x, 100 * (1 - f), color=BLUE, lw=2.8, label='lower level'); ax[1].invert_xaxis(); ax[1].axvline(0, color='gray', ls=':'); ax[1].axvspan(-3, 0, color=RED, alpha=0.08)
+    ax[1].text(2.8, 54, 'positive temperature', fontsize=11); ax[1].text(-0.35, 54, 'negative temperature', fontsize=11); ax[1].text(-0.08, 6, 'T infinite', fontsize=10, color='gray', rotation=90, va='bottom'); ax[1].plot([-0.405], [60], 'o', color='black', ms=8)
+    ax[1].set_xlabel('level spacing / kT (hotter to the right)'); ax[1].set_ylabel('share of the spins (%)'); ax[1].set_title('Hotter than infinity (1951)'); ax[1].legend(fontsize=10, loc='lower left')
+    ev = [(1919, 'born, Ridgeway'), (1942, 'MIT Radiation Laboratory'), (1945, 'nuclear resonance in paraffin'), (1951, 'negative temperature'), (1960, 'Pound-Rebka'), (1965, 'Pound-Snider'), (1983, 'method applied to lasers'), (1990, 'National Medal of Science'), (2010, 'died')]
+    b = ax[2]; b.plot([0, 0], [1917, 2012], color=BLUE, lw=3)
+    for y, s in ev: b.plot([0], [y], 'o', color=RED if y == 1960 else BLUE, ms=9); b.text(0.12, y + {1942: -1.0, 1945: 0.8}.get(y, 0), '%d  %s' % (y, s), va='center', fontsize=11, color=RED if y == 1960 else 'black')
+    b.set_xlim(-0.2, 3); b.set_ylim(2014, 1915); b.axis('off'); b.set_title('Timeline')
+    plt.tight_layout()
+    save('L6022-1-pound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

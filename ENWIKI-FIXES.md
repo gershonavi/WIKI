@@ -7739,3 +7739,7 @@ Status: proposed, not yet edited.
 - The proof section says that at a minimum of the energy the Laplacian must be greater than zero. At a minimum it can also be zero (for example x^4 + y^4 + z^4), so the correct necessary condition is that it is not negative; the case of a vanishing Laplacian needs the mean value property.
 - The title of Earnshaw's 1842 paper is given with "luminferous" instead of "luminiferous".
 - Status: proposed, not yet edited.
+
+## 1851. Robert Pound
+- No errors found.
+- Status: proposed, not yet edited.
