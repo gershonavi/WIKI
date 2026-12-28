@@ -72943,6 +72943,29 @@ def _h4014():
     plt.tight_layout()
     save('H4014-1-composite-number')
 
+@fig('H4016-1-cyclic-group')
+def _h4016():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for x0, s, col in ((0, 5, BLUE), (2.7, 3, RED)):
+        p = [(x0 + np.sin(2 * np.pi * k / 12), np.cos(2 * np.pi * k / 12)) for k in range(12)]; seen = {(s * k) % 12 for k in range(12)}; k = 0
+        while True:
+            n = (k + s) % 12; A, B = np.array(p[k]), np.array(p[n]); d = (B - A) / np.linalg.norm(B - A); arrow(a, A + .1 * d, B - .1 * d, c=col, lw=1.5, ms=10); k = n
+            if k == 0: break
+        for i, (x, y) in enumerate(p): a.text(x0 + 1.17 * (x - x0), 1.17 * y, str(i), ha='center', va='center', fontsize=11, color=col if i in seen else GREY); a.scatter([x], [y], s=26, color=col if i in seen else GREY, zorder=5)
+        a.text(x0, -1.55, f'steps of {s}: {len(seen)} hours', ha='center', fontsize=12, color=col)
+    a.set_xlim(-1.35, 4.05); a.set_ylim(-1.75, 1.35); a.set_aspect('equal'); a.axis('off'); a.set_title('Generators of the clock $C_{12}$')
+    b = ax[1]; pos = {1: (0, 0), 2: (-1, 1), 3: (1, 1), 4: (-1.6, 2), 6: (0, 2), 12: (-.6, 3)}; el = {1: '{0}', 2: '{0,6}', 3: '{0,4,8}', 4: '{0,3,6,9}', 6: '{0,2,4,6,8,10}', 12: 'all'}
+    for x, y in ((1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)): b.plot([pos[x][0], pos[y][0]], [pos[x][1], pos[y][1]], color=GREY, lw=2, zorder=1)
+    for n, (x, y) in pos.items(): b.text(x, y, f'$C_{{{n}}}$  ' + el[n], ha='center', va='center', fontsize=11.5, bbox=dict(boxstyle='round,pad=.4', fc='#dbe9ff', ec=BLUE))
+    b.set_xlim(-2.6, 2); b.set_ylim(-.4, 3.4); b.axis('off'); b.set_title('One subgroup for each divisor of 12')
+    q = ax[2]; N = [x for x in range(64) if all(x <= int(format(x, '06b')[k:] + format(x, '06b')[:k], 2) for k in range(6))]; N.sort(key=lambda x: bin(x).count('1'))
+    for i, x in enumerate(N):
+        cx, cy = i % 5, 2 - i // 5; s = format(x, '06b'); t = np.linspace(0, 2 * np.pi, 60); q.plot(cx + .32 * np.cos(t), cy + .32 * np.sin(t), color=GREY, lw=1, zorder=1)
+        for k in range(6): q.scatter([cx + .32 * np.sin(2 * np.pi * k / 6)], [cy + .32 * np.cos(2 * np.pi * k / 6)], s=62, color=ORANGE if s[k] == '1' else 'white', ec=INK, zorder=3)
+    q.set_xlim(-.5, 4.5); q.set_ylim(-.55, 2.55); q.set_aspect('equal'); q.axis('off'); q.set_title(f'{len(N)} necklaces of 6 beads, 2 colours')
+    plt.tight_layout()
+    save('H4016-1-cyclic-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

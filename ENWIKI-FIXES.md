@@ -7730,3 +7730,7 @@ Status: proposed, not yet edited.
 ## 1848. Composite number
 - The text says "the first 25 composite numbers (all up to 36)", but there are only 24 composite numbers up to 36 (4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36). Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1849. Cyclic group
+- No errors found.
+- Status: proposed, not yet edited.
