@@ -69907,6 +69907,22 @@ def _l2360():
     plt.tight_layout()
     save('L2360-1-radiative-forcing')
 
+@fig('L2364-1-semi-major-axis')
+def _l2364():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2 * np.pi, 400); a, b = 2.0, 1.3; c = np.sqrt(a * a - b * b); x = ax[0]
+    x.plot(a * np.cos(t), b * np.sin(t), color=BLUE, lw=2.5); x.plot([0, a], [0, 0], color=RED, lw=3); x.plot([0, 0], [0, b], color=GREEN, lw=3); x.plot([-c, 0], [0, b], color=RED, lw=2, ls='--'); x.plot([-c, c], [0, 0], 'o', color='black', ms=8)
+    x.text(1.0, 0.08, 'a', fontsize=17, color=RED); x.text(0.08, 0.6, 'b', fontsize=17, color=GREEN); x.text(-1.0, 0.75, 'a', fontsize=17, color=RED); x.text(-c, -0.28, 'focus', ha='center', fontsize=11); x.text(c, -0.28, 'focus', ha='center', fontsize=11); x.set_aspect('equal'); x.axis('off'); x.set_title('Semi-major (a) and semi-minor (b) axis')
+    y = ax[1]
+    for e, col in ((0, BLUE), (0.5, GREEN), (0.85, RED)): y.plot(np.cos(t) - e, np.sqrt(1 - e * e) * np.sin(t), color=col, lw=2.5, label=f'e = {e}')
+    y.plot([0], [0], 'o', color='gold', ms=16, mec='k'); y.set_aspect('equal'); y.legend(fontsize=10, loc='upper right'); y.set_xlabel('distance / a'); y.set_title('Same a, same period'); y.set_xlim(-2.0, 1.7); y.set_ylim(-1.25, 1.45)
+    A = np.array([.387, .723, 1, 1.524, 5.204, 9.583, 19.22, 30.11, 17.83]); T = np.array([.2408, .6152, 1, 1.8809, 11.862, 29.457, 84.02, 164.8, 75.3]); n = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Halley']
+    z = ax[2]; g = np.logspace(-0.6, 1.7, 50); z.loglog(g, g ** 1.5, color='gray', lw=1.5); z.loglog(A[:8], T[:8], 'o', color=BLUE, ms=8); z.loglog(A[8:], T[8:], 'D', color=RED, ms=9)
+    for p, q, s in zip(A, T, n): z.annotate(s, (p, q), textcoords='offset points', xytext=(9, -9) if s != 'Halley' else (-48, 4), fontsize=10)
+    z.set_xlabel('semi-major axis (AU)'); z.set_ylabel('period (years)'); z.set_title('Kepler: period squared = a cubed')
+    plt.tight_layout()
+    save('L2364-1-semi-major-axis')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

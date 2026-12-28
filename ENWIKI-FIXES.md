@@ -7084,3 +7084,8 @@ Status: proposed, not yet edited.
 - The text gives the total greenhouse-gas forcing of 2016 as 3.027 W/m², while the table on the same page lists 3.161 W/m² for that year.
 - The text gives the AGGI for 2013 as 1.34 (a 34% increase since 1990), the table 1.326.
 - Status: proposed, not yet edited.
+
+## 1691. Semi-major and semi-minor axes
+- The text says that the time-averaged distance can differ from the semi-major axis "by 50–100%"; since the average is a(1 + e²/2), it exceeds a by at most 50%.
+- In the table of planets the difference between a and b for Mercury is given as 2.2%; with a = 0.38700 and b = 0.37870 it is 2.1%.
+- Status: proposed, not yet edited.
