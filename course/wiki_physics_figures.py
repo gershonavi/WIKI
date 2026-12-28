@@ -72134,6 +72134,25 @@ def _h4005():
     plt.tight_layout()
     save('H4005-1-root-of-unity')
 
+@fig('L7006-1-differential-operator')
+def _l7006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-4, 4, 500); f = np.exp(-x**2 / 2)
+    d1 = -x * f; d2 = (x**2 - 1) * f; d3 = -(x**3 - 3 * x) * f; d4 = (x**4 - 6 * x**2 + 3) * f; s = 0.8
+    a.plot(x, f, color='gray', lw=2, label='f(x)'); a.plot(x, np.exp(-(x + s)**2 / 2), color='k', lw=3, alpha=0.35, label='f(x + 0.8)')
+    a.plot(x, f + s * d1, color=GREEN, lw=1.8, ls=':', label='1 + aD'); a.plot(x, f + s * d1 + s**2 / 2 * d2, color=BLUE, lw=1.8, ls='--', label='up to second order'); a.plot(x, f + s * d1 + s**2 / 2 * d2 + s**3 / 6 * d3 + s**4 / 24 * d4, color=RED, lw=1.8, label='up to fourth order')
+    a.set_ylim(-0.35, 1.9); a.legend(fontsize=9, ncol=2, loc='upper center'); a.set_xlabel('x'); a.set_title('A shift built from derivatives (a = 0.8)')
+    b = ax[1]; k = np.linspace(0, 3, 200)
+    b.plot(k, k, color=GREEN, lw=2.5, label='D : |k|'); b.plot(k, k**2, color=BLUE, lw=2.5, label='-D² : k²'); b.plot(k, 1 + k**2, color=RED, lw=2.5, label='1 - D² : 1 + k²'); b.plot(k, np.ones_like(k), color='gray', ls='--', lw=2, label='shift : 1')
+    b.set_ylim(0, 8); b.set_xlabel('wave number k'); b.set_ylabel('size of the symbol'); b.legend(); b.set_title('Fast waves are amplified')
+    d = ax[2]; g = np.linspace(-2.2, 2.2, 300); X, Y = np.meshgrid(g, g)
+    d.contour(X, Y, X**2 + Y**2, [1], colors=[BLUE], linewidths=2.5); d.contour(X, Y, X**2 - Y**2, [1], colors=[RED], linewidths=2.5); d.contour(X, Y, X**2 + Y, [1], colors=[GREEN], linewidths=2.5)
+    d.plot(g, g, color=RED, lw=1, ls=':'); d.plot(g, -g, color=RED, lw=1, ls=':')
+    for c, t in ((BLUE, 'elliptic: Laplace'), (RED, 'hyperbolic: waves'), (GREEN, 'parabolic: heat')): d.plot([], [], color=c, lw=2.5, label=t)
+    d.set_aspect('equal'); d.set_xlabel('first wave number'); d.set_ylabel('second wave number'); d.legend(fontsize=9, loc='lower center'); d.set_title('Three types of second order')
+    plt.tight_layout()
+    save('L7006-1-differential-operator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

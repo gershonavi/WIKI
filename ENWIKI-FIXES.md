@@ -7560,3 +7560,7 @@ Status: proposed, not yet edited.
 ## 1807. Root of unity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1808. Differential operator
+- No errors found in the parts read.
+- Status: proposed, not yet edited.
