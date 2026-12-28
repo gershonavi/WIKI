@@ -1640,3 +1640,4 @@ import WikiPhysics.TitaniumDioxide
 import WikiPhysics.LorentzForce
 import WikiPhysics.PoissonEquationBasics
 import WikiPhysics.SpectralDensity
+import WikiPhysics.LinearCombination
