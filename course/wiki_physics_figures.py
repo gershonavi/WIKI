@@ -73094,6 +73094,27 @@ def _l7018():
     plt.tight_layout()
     save('L7018-1-adm-mass')
 
+@fig('L6023-1-periodic-boundary')
+def _l6023():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; P = np.array([[0.12, 0.55], [0.88, 0.72], [0.45, 0.2], [0.6, 0.86]])
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            c = (i == 0 and j == 0); a.add_patch(plt.Rectangle((i, j), 1, 1, fc=BLUE if c else 'white', alpha=0.15 if c else 1, ec='gray', lw=1.5))
+            a.plot(P[:, 0] + i, P[:, 1] + j, 'o', color=BLUE if c else 'lightgray', ms=9)
+    a.plot([P[0, 0], P[1, 0] - 1], [P[0, 1], P[1, 1]], color=GREEN, lw=3); a.plot([P[0, 0], P[1, 0]], [P[0, 1], P[1, 1]], color='gray', lw=1.5, ls=':'); a.text(-0.95, 1.12, 'nearest image', color=GREEN, fontsize=11)
+    a.annotate('', xy=(1.25, 0.35), xytext=(0.75, 0.35), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); a.annotate('', xy=(0.25, 0.35), xytext=(-0.25, 0.35), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); a.text(1.08, 0.03, 'leaves right,\nenters left', color=RED, fontsize=10)
+    a.set_xlim(-1, 2); a.set_ylim(-1, 2); a.set_aspect('equal'); a.axis('off'); a.set_title('A box and its copies')
+    o = -2 * np.cos(np.pi * np.arange(1, 5) / 5); r = [-2, 0, 0, 2]
+    for y in o: ax[1].plot([0.1, 0.9], [y, y], color=RED, lw=3); ax[1].text(0.95, y - 0.05, '%.2f' % y, fontsize=11)
+    for y, x0, x1 in ((-2, 2.1, 2.9), (0, 2.1, 2.47), (0, 2.53, 2.9), (2, 2.1, 2.9)): ax[1].plot([x0, x1], [y, y], color=BLUE, lw=3)
+    for y, s in ((-2, '-2'), (0, '0 (two states)'), (2, '2')): ax[1].text(2.95, y - 0.05, s, fontsize=11)
+    ax[1].set_xlim(-0.1, 4.0); ax[1].set_xticks([0.5, 2.5]); ax[1].set_xticklabels(['open chain', 'ring']); ax[1].set_ylabel('energy (units of t)'); ax[1].set_title('Four sites')
+    n = np.logspace(np.log10(3), 6, 100); ax[2].loglog(n ** 3, 100 * (1 - (1 - 2 / n) ** 3), color=BLUE, lw=2.6)
+    for m, s in ((10, '1000 atoms: 49%'), (1e6, 'grain of salt: 0.0006%')): ax[2].plot([m ** 3], [100 * (1 - (1 - 2 / m) ** 3)], 'o', color=RED, ms=9)
+    ax[2].text(3e3, 60, '1000 atoms: 49%', fontsize=11, color=RED); ax[2].text(2e16, 7e-4, 'grain of salt:\n0.0006%', fontsize=11, color=RED, ha='right', va='center'); ax[2].set_xlabel('number of atoms in a cube'); ax[2].set_ylabel('atoms on the surface (%)'); ax[2].set_title('What the walls cost')
+    plt.tight_layout()
+    save('L6023-1-periodic-boundary')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

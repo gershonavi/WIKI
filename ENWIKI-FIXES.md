@@ -7768,3 +7768,7 @@ Status: proposed, not yet edited.
 ## 1857. Mass in general relativity
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1858. Periodic boundary conditions
+- No errors found.
+- Status: proposed, not yet edited.
