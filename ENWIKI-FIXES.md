@@ -7941,3 +7941,7 @@ Status: proposed, not yet edited.
 ## 1899. Group velocity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1900. Lewis number
+- No errors found.
+- Status: proposed, not yet edited.

@@ -73987,6 +73987,20 @@ def _l6111():
     plt.tight_layout()
     save('L6111-1-hydrogen-molecule')
 
+@fig('L6112-1-lewis-number')
+def _l6112():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.1, 0.9, 1]}); a = ax[0]
+    d = [('hydrogen in air', 0.3), ('water vapour in air', 0.87), ('methane in air', 1.0), ('CO2 in air', 1.4), ('propane in air', 2.0), ('oxygen in water', 70), ('salt in water', 90), ('sugar in water', 280)]
+    y = np.arange(len(d))[::-1]; a.barh(y, [v - 0.0 for _, v in d], left=0, color=[GREEN if 'air' in n else BLUE for n, _ in d]); a.set_xscale('log'); a.set_xlim(0.1, 2000); a.axvline(1, color='k', ls='--')
+    for yy, (n, v) in zip(y, d): a.text(v * 1.2, yy, '%g' % v, va='center', fontsize=11, bbox=dict(fc='white', ec='none', pad=0.5))
+    a.set_yticks(y); a.set_yticklabels([n for n, _ in d]); a.set_xlabel('Lewis number = heat / mass diffusivity'); a.set_title('Gases near 1, liquids far above')
+    a = ax[1]; a.axhspan(6.50, 6.78, color=RED, alpha=0.3); a.text(0.03, 6.62, 'measured, ventilated (WMO)', fontsize=11, color=RED, transform=a.get_yaxis_transform()); L = np.linspace(0.5, 1.5, 100); a.plot(L, 6.601 * L**(2 / 3), color=BLUE, lw=2.6, label='Lewis relation'); a.plot(0.87, 6.02, 'o', color=BLUE, ms=10); a.text(0.9, 5.75, 'water vapour: 6.0', color=BLUE, fontsize=11)
+    a.set_ylim(4, 9); a.set_xlabel('Lewis number'); a.set_ylabel('psychrometer coefficient (1e-4 per K)'); a.set_title('Wet-bulb thermometer'); a.legend(loc='lower right', fontsize=11)
+    a = ax[2]; L = np.linspace(0.25, 2.2, 200); a.plot(L, 25 + 328 / L, color=BLUE, lw=2.6); a.axhline(353, color='gray', ls='--'); a.text(1.15, 385, 'ordinary flame: 353', fontsize=11, color='#555555'); a.plot(0.3, 25 + 328 / 0.3, 'o', color=RED, ms=10); a.text(0.36, 1110, 'hydrogen', color=RED, fontsize=12)
+    a.set_xlabel('Lewis number of the fuel'); a.set_ylabel('temperature of a flame ball (Celsius)'); a.set_title('A mixture that heats by only 328 degrees'); a.set_ylim(0, 1400)
+    plt.tight_layout()
+    save('L6112-1-lewis-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
