@@ -7957,3 +7957,7 @@ Status: proposed, not yet edited.
 ## 1903. Douglas Hartree
 - "Life": the text names Ernest Rutherford as Hartree's doctoral adviser, while the infobox gives Ralph H. Fowler; one of the two needs a source.
 - Status: proposed, not yet edited.
+
+## 1904. John C. Slater
+- The year of the doctorate appears as 1923 in the infobox, while the text dates the dissertation to 1924.
+- Status: proposed, not yet edited.

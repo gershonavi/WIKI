@@ -74083,6 +74083,25 @@ def _l9001():
     plt.tight_layout()
     save('L9001-1-hartree')
 
+@fig('L6118-1-slater')
+def _l6118():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [0.9, 1.15, 1.1]}); a = ax[0]
+    x = np.linspace(0, 1, 200); X, Y = np.meshgrid(x, x); p1 = lambda t: np.sqrt(2) * np.sin(np.pi * t); p2 = lambda t: np.sqrt(2) * np.sin(2 * np.pi * t)
+    D = (p1(X) * p2(Y) - p2(X) * p1(Y))**2 / 2; im = a.imshow(D, origin='lower', extent=[0, 1, 0, 1], cmap='Blues'); a.plot([0, 1], [0, 1], '--', color=RED, lw=2); a.text(0.3, 0.2, 'never together', color=RED, fontsize=12, rotation=45); a.set_xlabel('position of electron 1'); a.set_ylabel('position of electron 2'); a.set_title('Slater determinant in a box'); plt.colorbar(im, ax=a, shrink=0.8)
+    a = ax[1]; IE = [13.60, 24.59, 5.39, 9.32, 8.30, 11.26, 14.53, 13.62, 17.42, 21.56]; sy = 'H He Li Be B C N O F Ne'.split()
+    def E(Z, N):
+        n1 = min(N, 2); n2 = N - n1; e = 0
+        if n1: e -= n1 * 13.6057 * (Z - 0.30 * (n1 - 1))**2
+        if n2: e -= n2 * 13.6057 * (Z - 0.35 * (n2 - 1) - 0.85 * 2)**2 / 4
+        return e
+    z = np.arange(1, 11); a.plot(z, [E(k, k - 1) - E(k, k) for k in z], 's-', color=BLUE, lw=2, ms=7, label="Slater's rules"); a.plot(z, IE, 'o-', color=RED, lw=2, ms=7, label='measured'); a.set_xticks(z); a.set_xticklabels(sy); a.set_ylabel('ionisation energy (eV)'); a.set_title('Shielding rules of 1930'); a.legend(fontsize=11); a.set_ylim(0, 30)
+    ev = [(1900, 'born in Oak Park, Illinois'), (1923, 'doctorate at Harvard'), (1924, 'Copenhagen: Bohr-Kramers-Slater'), (1929, 'the determinant'), (1930, 'head of physics at MIT; shielding'), (1937, 'augmented plane waves'), (1951, 'averaged exchange'), (1970, 'National Medal of Science'), (1976, 'dies in Florida')]
+    a = ax[2]; a.plot([0, 0], [-0.5, 8.5], color='#888888', lw=2)
+    for i, (y, s) in enumerate(ev): a.plot(0, 8 - i, 'o', color=BLUE, ms=9); a.text(-0.06, 8 - i, str(y), ha='right', va='center', fontsize=11); a.text(0.06, 8 - i, s, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1.3); a.axis('off'); a.set_title('Life')
+    plt.tight_layout()
+    save('L6118-1-slater')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
