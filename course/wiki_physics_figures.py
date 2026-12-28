@@ -69069,6 +69069,28 @@ def _h3053():
     plt.tight_layout()
     save('H3053-1-aeronautics')
 
+@fig('L4457-1-gregory-breit')
+def _l4457():
+    fig_ = plt.figure(figsize=(16, 7)); gs = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.38)
+    a = fig_.add_subplot(gs[0, :])
+    a.axhline(0, color='k', lw=1.5)
+    ev = [(1899, 'born'), (1915, 'moves to\nthe USA'), (1921, 'PhD at 22'), (1925, 'radio echo of\nthe ionosphere'), (1929, 'Breit\nequation'), (1931, 'Breit–Rabi'), (1934, 'Breit–\nWheeler'), (1936, 'Breit–\nWigner'), (1942, 'leaves the\nbomb project'), (1947, 'Yale'), (1967, 'National Medal\nof Science'), (1981, 'dies in\nOregon')]
+    for i, (y, t) in enumerate(ev):
+        s = 1 if i % 2 == 0 else -1
+        a.plot([y, y], [0, 0.45 * s], color=BLUE, lw=1.2); a.plot([y], [0], 'o', color=RED)
+        a.text(y, 0.52 * s, f'{y}\n{t}', ha='center', va='bottom' if s > 0 else 'top', fontsize=9.5)
+    a.set_ylim(-1.7, 1.7); a.set_xlim(1895, 1985); a.axis('off'); a.set_title('Gregory Breit, 1899–1981')
+    b = fig_.add_subplot(gs[1, 0])
+    x = np.linspace(-4, 4, 500); f = 0.25 / (x**2 + 0.25)
+    b.plot(x, f, color=BLUE, lw=2.4); b.annotate('', (0.5, 0.5), xytext=(-0.5, 0.5), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.6)); b.text(0.65, 0.5, 'width Γ at half height', color=RED, va='center')
+    b.set_xlabel('(energy − resonance energy) / Γ'); b.set_ylabel('relative cross section'); b.set_title('Breit–Wigner resonance')
+    c = fig_.add_subplot(gs[1, 1])
+    t = np.linspace(-0.3, 2.2, 900); g = lambda m, w: np.exp(-((t - m) / w)**2)
+    c.plot(t, g(0.05, 0.05), color=BLUE, lw=2, label='direct pulse'); c.plot(t, 0.55 * g(1.05, 0.07), color=RED, lw=2, label='echo')
+    c.annotate('', (1.05, 0.75), xytext=(0.05, 0.75), arrowprops=dict(arrowstyle='<->', color='k')); c.text(0.55, 0.79, '1 ms  →  height 150 km', ha='center')
+    c.set_xlabel('time (ms)'); c.set_ylabel('signal (schematic)'); c.legend(fontsize=9); c.set_title('Measuring the ionosphere by echo')
+    save('L4457-1-gregory-breit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
