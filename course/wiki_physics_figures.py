@@ -73833,6 +73833,22 @@ def _h4030():
     plt.tight_layout()
     save('H4030-1-recurrence-relation')
 
+@fig('H5027-1-power-series')
+def _h5027():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; x = np.linspace(-.999, 2.2, 600); a.axvspan(-1, 1, color=GREEN, alpha=.10); a.plot(x, np.log(1 + x), color=INK, lw=2.8, label='$\\ln(1+x)$')
+    for n, c_ in ((2, ORANGE), (5, BLUE), (12, RED)): a.plot(x, sum((-1) ** (k + 1) * x ** k / k for k in range(1, n + 1)), color=c_, lw=1.7, label=f'{n} terms')
+    a.set_ylim(-3, 2.4); a.set_xlabel('$x$'); a.legend(frameon=False, loc='lower right'); a.text(0, 2.05, 'converges here', color=GREEN, ha='center', fontsize=12); a.set_title('Good inside $|x|<1$, useless outside')
+    b = ax[1]; b.axhline(0, color=GREY, lw=.8); b.axvline(0, color=GREY, lw=.8); b.add_patch(Circle((0, 0), 1, fc=BLUE, alpha=.15, ec=BLUE, lw=1.8)); b.add_patch(Circle((1, 0), 2 ** .5, fc=GREEN, alpha=.12, ec=GREEN, lw=1.8)); b.scatter([0, 0], [1, -1], color=RED, s=90, marker='x', lw=3, zorder=5); b.text(-.14, 1.12, '$i$', color=RED, fontsize=15, ha='right'); b.text(-.14, -1.3, '$-i$', color=RED, fontsize=15, ha='right')
+    b.scatter([0, 1], [0, 0], color=INK, zorder=5); b.plot([0, 0], [0, 1], color=BLUE, lw=1.6); b.plot([1, 0], [0, 1], color=GREEN, lw=1.6); b.text(-.38, .42, '$R=1$', color=BLUE, fontsize=13); b.text(.62, .55, '$R=\\sqrt{2}$', color=GREEN, fontsize=13)
+    b.set_aspect('equal'); b.set_xlim(-1.4, 2.6); b.set_ylim(-1.6, 1.6); b.set_xlabel('real part'); b.set_ylabel('imaginary part'); b.set_title('$1/(1+x^2)$: the radius is the distance\nto the nearest singular point')
+    q = ax[2]; N = np.arange(1, 21); L = np.log(2)
+    def err(f): s = 0.; r = []; [r.append(s := s + f(k)) for k in range(1, 21)]; return np.array(r)
+    q.semilogy(N, np.abs(err(lambda k: (-1) ** (k + 1) / k) - L), 'o-', color=RED, ms=4, label='$\\ln 2=1-\\frac{1}{2}+\\frac{1}{3}-\\ldots$'); q.semilogy(N, np.maximum(np.abs(err(lambda k: 2 / ((2 * k - 1) * 3. ** (2 * k - 1))) - L), 1e-17), 'o-', color=BLUE, ms=4, label='$\\ln 2=2(\\frac{1}{3}+\\frac{1}{3\\cdot 3^3}+\\ldots)$')
+    from math import factorial
+    q.semilogy(N, np.maximum(np.abs(err(lambda k: 1 / factorial(k - 1)) - np.e), 1e-17), 'o-', color=GREEN, ms=4, label='$e=1+1+\\frac{1}{2!}+\\ldots$'); q.set_ylim(1e-15, 3); q.set_xticks(range(0, 21, 5)); q.set_xlabel('number of terms'); q.set_ylabel('error'); q.legend(frameon=False, loc='lower left', fontsize=11); q.set_title('How fast? It depends on $|x|/R$')
+    plt.tight_layout()
+    save('H5027-1-power-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
