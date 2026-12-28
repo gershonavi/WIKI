@@ -12,6 +12,7 @@ import WikiPhysics.Basic
 
 No experimental axiom: this is a calculation device. The viscosity of water (8.9e-4 Pa s) and the constant 2.837 are from memory.
 Not checked: the limit -4/π, the table for 10 and 100 sites (computed numerically), the conservation laws.
+* `roots_sum`: 1 + i + i² + i³ = 0. `madelung_partial`: partial sums 2, 1, 5/3 of the alternating series; `madelung_limit`: 2 ln 2 lies between 1.386 and 1.387 (the summation of the series is not proved). `box_bcc`, `box_fcc`: volume per copy at fixed nearest distance, squared to avoid roots.
 -/
 
 namespace WikiPhysics.PeriodicBoundary
@@ -69,6 +70,32 @@ theorem wrapping : (10.5 : ℝ) - 10 * 1 = 0.5 ∧ (-1.3 : ℝ) - 10 * (-1) = 8.
 
 theorem diffusion : (2.3e-10 : ℝ) < 2.837 * 1.380649e-23 * 298 / (6 * 3.1416 * 8.9e-4 * 3e-9) ∧
     (2.837 : ℝ) * 1.380649e-23 * 298 / (6 * 3.1415 * 8.9e-4 * 3e-9) < 2.4e-10 := by constructor <;> norm_num
+
+theorem roots_sum : (1 : ℂ) + I + I ^ 2 + I ^ 3 = 0 := by
+  have h : I ^ 2 = -1 := I_sq
+  have h3 : I ^ 3 = -I := by rw [pow_succ, h]; ring
+  rw [h, h3]; ring
+
+theorem madelung_partial : (2 * 1 : ℝ) = 2 ∧ (2 * (1 - 1 / 2) : ℝ) = 1 ∧ (2 * (1 - 1 / 2 + 1 / 3) : ℝ) = 5 / 3 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+theorem madelung_limit : (1.386 : ℝ) < 2 * Real.log 2 ∧ 2 * Real.log 2 < 1.387 := by
+  have h1 := Real.log_two_gt_d9
+  have h2 := Real.log_two_lt_d9
+  constructor <;> linarith
+
+/-- bcc: `d² = 3a²/4`, `V = a³/2`, so `V² = (16/27) d⁶` -/
+theorem box_bcc (a d : ℝ) (h : d ^ 2 = 3 / 4 * a ^ 2) : (a ^ 3 / 2) ^ 2 = 16 / 27 * d ^ 6 := by
+  have e : d ^ 6 = (d ^ 2) ^ 3 := by ring
+  rw [e, h]; ring
+
+/-- fcc: `d² = a²/2`, `V = a³/4`, so `V² = d⁶/2` -/
+theorem box_fcc (a d : ℝ) (h : d ^ 2 = a ^ 2 / 2) : (a ^ 3 / 4) ^ 2 = d ^ 6 / 2 := by
+  have e : d ^ 6 = (d ^ 2) ^ 3 := by ring
+  rw [e, h]; ring
+
+theorem box_ratio : (0.769 : ℝ) ^ 2 < 16 / 27 ∧ (16 / 27 : ℝ) < 0.770 ^ 2 ∧ (0.707 : ℝ) ^ 2 < 1 / 2 ∧ (1 / 2 : ℝ) < 0.708 ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
 
 end
 
