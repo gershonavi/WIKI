@@ -73922,6 +73922,25 @@ def _h5029():
     plt.tight_layout()
     save('H5029-1-cooper-pair')
 
+@fig('H4031-1-rayleigh-scattering')
+def _h4031():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); N = 2.5469e25
+    a = ax[0]; l = np.linspace(350, 720, 300)
+    n1 = 2.68e-4 * (1 + 5.6e3 / l ** 2) / (1 + 5.6e3 / 532 ** 2); n = 1 + n1
+    s = 24 * np.pi ** 3 / ((l * 1e-9) ** 4 * N ** 2) * ((n * n - 1) / (n * n + 2)) ** 2
+    a.plot(l, s * 1e31 * (l / 532) ** 4, color=BLUE, lw=2.2, label='theory, from the refractive index')
+    m = np.linspace(560, 650, 60); fit = 19.89e-45 * (1e7 / m) ** 4.0615 * 1e-4 * 1e31 * (m / 532) ** 4
+    a.fill_between(m, fit * .99, fit * 1.01, color=RED, alpha=.35, label='Naus and Ubachs 2000, 1%'); a.legend(frameon=False); a.set_xlabel('wavelength (nm)'); a.set_ylabel(r'$\sigma\,(\lambda/532)^4$   ($10^{-31}$ m$^2$)'); a.set_title('Argon: nearly constant after removing $\\lambda^{-4}$'); a.set_ylim(0, 6)
+    b = ax[1]; l = np.linspace(380, 750, 300); nn = 1 + 2.782e-4 * (1 + 5.7e3 / l ** 2) / (1 + 5.7e3 / 532 ** 2)
+    t = 24 * np.pi ** 3 / ((l * 1e-9) ** 4 * N ** 2) * ((nn * nn - 1) / (nn * nn + 2)) ** 2 * 1.049 * 2.15e29
+    b.plot(l, 100 * np.exp(-t), color=ORANGE, lw=2.4); b.plot(l, 100 * np.exp(-38 * t), color=RED, lw=2.4); b.text(560, 80, 'overhead Sun', color=ORANGE, fontsize=12); b.text(600, 20, 'sunset', color=RED, fontsize=12, ha='right')
+    for x0, x1, c in ((380, 450, '#7a4fd0'), (450, 495, '#2f6be0'), (495, 570, '#2ea043'), (570, 620, '#f0b429'), (620, 750, '#d1242f')): b.axvspan(x0, x1, color=c, alpha=.1, lw=0)
+    b.set_xlabel('wavelength (nm)'); b.set_ylabel('light transmitted (%)'); b.set_title('Through clean air'); b.set_ylim(0, 103)
+    ax[2].remove(); r = f_.add_subplot(1, 3, 3, projection='polar'); th = np.linspace(0, 2 * np.pi, 400)
+    r.plot(th, 0 * th + 1, color=GREEN, lw=1.8, label='perpendicular'); r.plot(th, np.cos(th) ** 2, color=ORANGE, lw=1.8, label='in plane'); r.plot(th, .5 * (1 + np.cos(th) ** 2), color=BLUE, lw=2.6, label='unpolarized'); r.set_yticks([.5, 1]); r.set_yticklabels(['', '']); r.set_title('Intensity by direction'); r.legend(frameon=False, loc='lower center', bbox_to_anchor=(.5, -.3), ncol=3, fontsize=10)
+    plt.tight_layout()
+    save('H4031-1-rayleigh-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

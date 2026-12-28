@@ -7929,3 +7929,7 @@ Status: proposed, not yet edited.
 ## 1896. Cooper pair
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1897. Rayleigh scattering
+- "History": the text says that Rayleigh published two papers on the colour and polarization of skylight in 1871, while the reference list gives three papers of 1871 (Philosophical Magazine, series 4, vol. 41, issues 271, 273 and 275). The number in the text should be three, or the third paper should be described separately. Check against the live text before editing.
+- Status: proposed, not yet edited.
