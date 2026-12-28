@@ -1596,3 +1596,4 @@ import WikiPhysics.SunyaevZeldovich
 import WikiPhysics.NewtonOpticks
 import WikiPhysics.SheetResistanceBasics
 import WikiPhysics.CounterexampleGallery
+import WikiPhysics.PhysicalField
