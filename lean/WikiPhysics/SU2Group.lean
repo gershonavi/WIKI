@@ -13,6 +13,9 @@ Checked: `form_closed`, `det_form` (matrices `(a, −b̄; b, ā)` are closed und
 
 Not checked: that every element has this form, the exponential series, the covering map, the classification of
 representations, the isospin ratio as a measured value.
+* `pseudo_real`: `σ_y Ū σ_y = U`; `hadamard_square`.
+* `character_product`: `(2cos(θ/2))² = 1 + (1 + 2cos θ)`; `ladder_spin_one`; `character_norm`: the class integral of `|χ_{1/2}|²` is 1.
+* `hopf_unit`: the three spin averages form a unit vector.
 -/
 
 namespace WikiPhysics.SU2Group
@@ -90,6 +93,34 @@ theorem ladder_bottom (j m : ℝ) (h : j * (j + 1) = m * (m - 1)) (hm : m ≤ j)
   · exfalso; linarith
 
 theorem products : 2 * 2 = 3 + 1 ∧ 3 * 2 = 4 + 2 := by constructor <;> norm_num
+
+theorem pseudo_real (a b : ℂ) :
+    sy * !![(starRingEnd ℂ) a, -b; (starRingEnd ℂ) b, a] * sy = U a b := by
+  unfold sy U
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> simp [Complex.I_sq]
+
+theorem character_product (t : ℝ) : (2 * Real.cos (t / 2)) ^ 2 = 1 + (1 + 2 * Real.cos t) := by
+  have h2 := Real.cos_two_mul (t / 2)
+  have e : 2 * (t / 2) = t := by ring
+  rw [e] at h2
+  linarith
+
+theorem ladder_spin_one : (1 * (1 + 1) - 0 * (0 + 1) : ℝ) = 2 ∧ (1 * (1 + 1) - (-1) * (-1 + 1) : ℝ) = 2 ∧
+    (1 * (1 + 1) - 1 * (1 + 1) : ℝ) = 0 := by norm_num
+
+theorem character_norm : 1 / Real.pi * (∫ t in (0 : ℝ)..(2 * Real.pi), Real.sin t ^ 2) = 1 := by
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  rw [integral_sin_sq]
+  simp
+  try field_simp
+
+/-- 1/2·(1,1;1,−1)² = 1, so the square of `−i H` is `−1` -/
+theorem hadamard_square : (!![1, 1; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 1; 1, -1] = !![2, 0; 0, 2] := by decide
+
+theorem hopf_unit (a1 a2 b1 b2 : ℝ) (h : a1 ^ 2 + a2 ^ 2 + b1 ^ 2 + b2 ^ 2 = 1) :
+    (2 * (a1 * b1 + a2 * b2)) ^ 2 + (2 * (a1 * b2 - a2 * b1)) ^ 2 + (a1 ^ 2 + a2 ^ 2 - b1 ^ 2 - b2 ^ 2) ^ 2 = 1 := by
+  linear_combination (a1 ^ 2 + a2 ^ 2 + b1 ^ 2 + b2 ^ 2 + 1) * h
 
 end
 
