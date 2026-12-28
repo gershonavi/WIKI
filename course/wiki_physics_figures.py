@@ -68901,6 +68901,29 @@ def _h3050():
     plt.tight_layout()
     save('H3050-1-negbin')
 
+@fig('L2343-1-wick-rotation')
+def _l2343():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.axhline(0, color='lightgray'); a.axvline(0, color='lightgray')
+    a.annotate('', (2.4, 0), (-2.4, 0), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.5)); a.annotate('', (0, 2.4), (0, -2.4), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2.5))
+    for s in (0, np.pi):
+        t = np.linspace(s + 0.15, s + np.pi / 2 - 0.15, 60); a.plot(1.9 * np.cos(t), 1.9 * np.sin(t), color='gray', ls='--', lw=1.5)
+        a.annotate('', (1.9 * np.cos(t[-1]), 1.9 * np.sin(t[-1])), (1.9 * np.cos(t[-6]), 1.9 * np.sin(t[-6])), arrowprops=dict(arrowstyle='-|>', color='gray'))
+    a.plot([1.2, -1.2], [-0.25, 0.25], 'x', color=RED, ms=13, mew=3)
+    a.text(0.75, -0.75, r'$E-i\epsilon$', color=RED, fontsize=13); a.text(-1.85, 0.5, r'$-E+i\epsilon$', color=RED, fontsize=13)
+    a.text(1.55, 0.15, 'real', color=BLUE, fontsize=11); a.text(0.1, 2.15, 'imaginary', color=GREEN, fontsize=11)
+    a.set_xlim(-2.6, 2.6); a.set_ylim(-2.6, 2.6); a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_title('Rotating the energy contour')
+    t = np.linspace(0, 12, 400)
+    ax[1].plot(t, np.cos(t), color=BLUE, lw=2.5, label='real time: cos(Et)'); ax[1].plot(t, np.exp(-t), color=RED, lw=2.5, label='imaginary time: exp(-E tau)')
+    ax[1].axhline(0, color='lightgray'); ax[1].set_xlabel('E t   or   E tau'); ax[1].set_ylabel('amplitude'); ax[1].set_title('Oscillation becomes decay'); ax[1].legend(fontsize=10, loc='lower right')
+    b = np.linspace(0.7, 12, 300)
+    ax[2].plot(b, 0.5 + np.log(1 - np.exp(-b)) / b, color=BLUE, lw=2.5, label='-ln Z / beta'); ax[2].axhline(0.5, color='gray', ls='--', label='ground-state energy 1/2')
+    ax[2].plot([1, 3, 10], [0.5 + np.log(1 - np.exp(-x)) / x for x in (1, 3, 10)], 'o', color=RED, ms=8)
+    ax[2].set_xlabel('imaginary time beta (units of 1/omega)'); ax[2].set_ylabel('energy (units of hbar omega)'); ax[2].set_title('Long imaginary time selects the ground state'); ax[2].legend(fontsize=10, loc='lower right')
+    plt.tight_layout()
+    save('L2343-1-wick-rotation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

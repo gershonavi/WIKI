@@ -6865,3 +6865,7 @@ Status: proposed, not yet edited.
 ## 1637. Negative binomial distribution
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1638. Wick rotation
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.
