@@ -7207,3 +7207,7 @@ Status: proposed, not yet edited.
 ## 1720. Wiedemann–Franz law
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1721. Ampere
+- No errors found.
+- Status: proposed, not yet edited.

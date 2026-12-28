@@ -70544,6 +70544,21 @@ def _l4470():
     plt.tight_layout()
     save('L4470-1-wiedemann-franz')
 
+@fig('H2070-1-ampere')
+def _h2070():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; L = [('one ion channel', 1e-12), ('quartz watch', 1e-6), ('LED', 1.5e-2), ('residual-current breaker trips', 3e-2), ('phone charger', 2), ('kettle', 8.7), ('car starter', 300), ('lightning', 3e4), ('tokamak', 1.5e7)]
+    for i, (n, v) in enumerate(L): a.plot(v, i, 'o', color=RED if v == 3e-2 else BLUE, ms=8); a.text(v * 4 if i < 5 else v / 4, i, n, ha='left' if i < 5 else 'right', va='center', fontsize=11)
+    a.set_xscale('log'); a.set_xlim(1e-13, 1e9); a.set_ylim(-.6, 8.6); a.set_yticks([]); a.axvline(1, color=GREEN, ls=':'); a.set_xlabel('current (A)'); a.set_title('Currents')
+    b = ax[1]; d = np.logspace(-3, 1, 100); b.loglog(d, 2e-7 / d, color=BLUE, lw=2.4, label='1 A in both wires'); b.loglog(d, 2e-7 * 1e8 / d, color=RED, lw=2.4, label='short circuit: 10,000 A'); b.plot(1, 2e-7, 'o', color=GREEN, ms=10); b.text(.8, 3.5e-8, 'old definition:\n1 m, $2\\times10^{-7}$ N/m', fontsize=11, ha='right', color=GREEN); b.plot(.01, 2000, 'o', color=RED); b.text(.013, 2600, '2000 N/m', fontsize=11, color=RED)
+    b.set_xlabel('distance between the wires (m)'); b.set_ylabel('force per metre (N/m)'); b.legend(fontsize=11, loc='center right'); b.set_ylim(5e-9, 1e5); b.set_title(r'$F/\ell=\mu_0I^2/2\pi d$')
+    c = ax[2]; c.axis('off'); c.set_xlim(0, 10); c.set_ylim(0, 10); P = {'frequency f': (5, 8.6), 'voltage V': (1.7, 2.2), 'current I': (8.3, 2.2)}
+    for t, (x, y) in P.items(): c.text(x, y, t, ha='center', va='center', fontsize=14, bbox=dict(boxstyle='round,pad=.5', fc='#e8f0fb', ec=BLUE, lw=1.6))
+    for (x1, y1), (x2, y2) in [((4.3, 7.7), (2.1, 3.2)), ((3.2, 2.2), (6.8, 2.2)), ((5.7, 7.7), (7.9, 3.2))]: c.annotate('', (x2, y2), (x1, y1), arrowprops=dict(arrowstyle='<->', color=RED, lw=2))
+    c.text(2.75, 6.1, 'Josephson effect\n$V=n\\,(h/2e)\\,f$', ha='right', va='center', fontsize=12); c.text(7.25, 6.1, 'electron pump\n$I=e\\,f$', ha='left', va='center', fontsize=12); c.text(5, 1.0, 'quantum Hall effect\n$R=h/ie^2$', ha='center', va='center', fontsize=12); c.set_title('Three quantum roads to the ampere')
+    plt.tight_layout()
+    save('H2070-1-ampere')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
