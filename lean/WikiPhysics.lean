@@ -1693,3 +1693,4 @@ import WikiPhysics.AirMass
 import WikiPhysics.SynchrotronBasics
 import WikiPhysics.BoltzmannEquation
 import WikiPhysics.JouleUnit
+import WikiPhysics.RadiativeForcing
