@@ -68281,6 +68281,32 @@ def _l2341():
     plt.tight_layout()
     save('L2341-1-covariant-derivative')
 
+@fig('L3477-1-continuous')
+def _l3477():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 360, 1441); f = (t + 45) % 90 - 45
+    a.plot(t, 1 / np.cos(np.radians(f)), color=BLUE, lw=2.5, label='square: repeats every 90 degrees'); a.plot(t, np.ones_like(t), color=RED, lw=2.8, label='circle: any angle')
+    a.set_xticks(range(0, 361, 90)); a.set_ylim(0.8, 1.75); a.set_xlabel('angle (degrees)'); a.set_ylabel('radius of the outline'); a.legend(fontsize=9); a.set_title('Discrete against continuous')
+    b = ax[1]
+    th = np.linspace(0, 1, 100); b.plot(np.cos(th), np.sin(th), 'k', lw=2.5, label='exact rotation, 1 rad')
+    for n, c in ((1, RED), (2, GREEN), (4, BLUE)):
+        p = [(1.0, 0.0)]
+        for i in range(n): x, y = p[-1]; p.append((x - y / n, y + x / n))
+        b.plot(*zip(*p), 'o-', color=c, lw=1.8, ms=5, label=f'{n} small step' + ('s' if n > 1 else ''))
+    b.set_aspect('equal'); b.set_xlim(0.2, 1.75); b.set_ylim(-0.05, 1.15); b.set_xlabel('x'); b.set_ylabel('y'); b.legend(fontsize=9, loc='center right'); b.set_title('Many small steps build a rotation')
+    c = ax[2]
+    def run(k, n=40000, T=20.0):
+        h = T / n; s = np.array([1.0, 0.0, 0.0, 0.8]); out = []
+        F = lambda s: np.array([s[2], s[3], *(-s[0:2] * np.array([1.0, k]) / (s[0] ** 2 + s[1] ** 2) ** 1.5)])
+        for i in range(n):
+            if i % 100 == 0: out.append((i * h, s[0] * s[3] - s[1] * s[2]))
+            m = F(s + h / 2 * F(s)); s = s + h * m
+        return np.array(out)
+    r = run(1.0); c.plot(r[:, 0], r[:, 1], color=RED, lw=2.8, label='central force'); r = run(1.05); c.plot(r[:, 0], r[:, 1], color=BLUE, lw=2, label='5% stronger pull along y'); c.set_ylim(0.5, 1.15); c.set_xlabel('time'); c.set_ylabel('angular momentum'); c.legend(fontsize=9); c.set_title('Symmetry gives a conserved quantity')
+    plt.tight_layout()
+    save('L3477-1-continuous')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
