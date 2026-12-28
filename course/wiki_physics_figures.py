@@ -68255,6 +68255,32 @@ def _h3041():
     plt.tight_layout()
     save('H3041-1-constants')
 
+@fig('L2341-1-covariant-derivative')
+def _l2341():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for r in (1.0, 2.0):
+        th = np.linspace(0, np.pi / 2, 100); a.plot(r * np.cos(th), r * np.sin(th), color='lightgray', lw=1)
+        for t in np.radians([10, 40, 70]):
+            x, y = r * np.cos(t), r * np.sin(t)
+            a.annotate('', (x + 0.55, y), (x, y), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.5))
+            for dx, dy in ((np.cos(t), np.sin(t)), (-np.sin(t), np.cos(t))):
+                a.annotate('', (x + 0.33 * dx, y + 0.33 * dy), (x, y), arrowprops=dict(arrowstyle='->', color=RED, lw=1.4))
+    a.plot([], [], color=BLUE, lw=2.5, label='constant field'); a.plot([], [], color=RED, lw=1.4, label='local polar axes')
+    a.set_xlim(0, 2.9); a.set_ylim(0, 2.6); a.set_aspect('equal'); a.legend(fontsize=10, loc='upper right'); a.set_title('The field is constant, the axes are not'); a.set_xlabel('x'); a.set_ylabel('y')
+    p = np.linspace(0, 360, 400)
+    for t, c in ((90, 'gray'), (75, GREEN), (60, RED), (30, BLUE)):
+        ax[1].plot(p, p * np.cos(np.radians(t)), color=c, lw=2.5, label=f'polar angle {t} deg')
+    ax[1].plot([360], [180], 'o', color=RED, ms=8); ax[1].text(235, 172, 'arrow reversed', color=RED, fontsize=11)
+    ax[1].set_xlabel('longitude travelled (deg)'); ax[1].set_ylabel('arrow turned relative to local axes (deg)'); ax[1].set_title('Parallel transport along a latitude circle'); ax[1].legend(fontsize=10)
+    GM, c = 3.986004e14, 299792458.0
+    r = np.linspace(6.45e6, 12e6, 300); w = 1.5 * GM ** 1.5 / (c ** 2 * r ** 2.5) * 3.15576e7 / 4.84813681e-9
+    ax[2].plot(r / 1e6, w / 1000, color=BLUE, lw=2.5, label='geodetic effect, circular orbit')
+    ax[2].errorbar([7.0274], [6.6018], yerr=[0.0183], fmt='o', color=RED, ms=8, capsize=4, label='Gravity Probe B, 6.602 +/- 0.018')
+    ax[2].set_xlabel('orbit radius (1000 km)'); ax[2].set_ylabel('gyroscope drift (arcsec per year)'); ax[2].set_title('Parallel transport in curved spacetime'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2341-1-covariant-derivative')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
