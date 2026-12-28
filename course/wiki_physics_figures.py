@@ -71823,6 +71823,30 @@ def _h4002():
     plt.tight_layout()
     save('H4002-1-natural-numbers')
 
+@fig('L7003-1-strangeness')
+def _l7003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    B = [(1, 0, 'p'), (0, 0, 'n'), (1, -1, r'$\Sigma^+$'), (0, -1, r'$\Sigma^0\ \Lambda$'), (-1, -1, r'$\Sigma^-$'), (0, -2, r'$\Xi^0$'), (-1, -2, r'$\Xi^-$'), (-1, -3, r'$\Omega^-$')]
+    M = [(1, 1, r'$K^+$'), (0, 1, r'$K^0$'), (1, 0, r'$\pi^+$'), (0, 0, r'$\pi^0$'), (-1, 0, r'$\pi^-$'), (0, -1, r'$\bar K^0$'), (-1, -1, r'$K^-$')]
+    for i, (q, s, t) in enumerate(B):
+        a.plot(q - 0.13, s, 'o', color=BLUE, ms=11, label='baryons' if i == 0 else None); a.text(q - 0.13, s + 0.14, t, color=BLUE, ha='center')
+    for i, (q, s, t) in enumerate(M):
+        a.plot(q + 0.13, s, 's', color=RED, ms=9, label='mesons' if i == 0 else None); a.text(q + 0.13, s - 0.36, t, color=RED, ha='center')
+    a.set_xticks([-1, 0, 1]); a.set_yticks(range(-3, 2)); a.set_xlim(-1.6, 1.6); a.set_ylim(-3.5, 1.5); a.set_xlabel('electric charge'); a.set_ylabel('strangeness'); a.legend(loc='lower right'); a.set_title('Charge and strangeness')
+    b = ax[1]
+    L = [(r'$K^*(892)$', 6.582e-22 / 47.3, RED), (r'$\Sigma(1385)$', 6.582e-22 / 36, RED), (r'$\Sigma^0$', 7.4e-20, GREEN), (r'$\Omega^-$', 8.21e-11, BLUE), (r'$K^0_S$', 8.954e-11, BLUE), (r'$\Xi^-$', 1.639e-10, BLUE), (r'$\Lambda$', 2.617e-10, BLUE), (r'$K^+$', 1.238e-8, BLUE)]
+    for i, (n, t, c) in enumerate(L): b.barh(i, np.log10(t) + 25, left=-25, color=c, height=0.6)
+    b.set_yticks(range(len(L))); b.set_yticklabels([n for n, _, _ in L]); b.set_xlim(-25, -6); b.set_xlabel('log10 of the mean life in seconds')
+    b.text(-21.3, 0.35, 'strong', color=RED); b.text(-18.3, 1.95, 'electromagnetic', color=GREEN); b.text(-24.6, 5.9, 'weak: strangeness changes', color='white', fontsize=10); b.set_title('Three forces, three time scales')
+    d = ax[2]; mp, mpi = 938.272, 139.570
+    R = [(r'$\pi^- p\to\Lambda K^0$', 1115.683 + 497.611, BLUE), (r'$\pi^- p\to\Sigma^- K^+$', 1197.449 + 493.677, BLUE), (r'$\pi^- p\to K^-K^+n$', 2 * 493.677 + 939.565, RED)]
+    for i, (n, m, c) in enumerate(R):
+        T = (m**2 - mpi**2 - mp**2) / (2 * mp) - mpi; d.bar(i, T, 0.55, color=c); d.text(i, T + 20, f'{T:.0f}', ha='center')
+    d.set_xticks(range(3)); d.set_xticklabels([n for n, _, _ in R]); d.set_ylim(0, 1600); d.set_ylabel('pion kinetic energy at threshold (MeV)'); d.set_title('Price of a strange particle')
+    plt.tight_layout()
+    save('L7003-1-strangeness')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
