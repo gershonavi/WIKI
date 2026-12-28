@@ -1903,3 +1903,4 @@ import WikiPhysics.WaveVectorBasics
 import WikiPhysics.PhosphorMaterial
 import WikiPhysics.PrimeIdealMain
 import WikiPhysics.OpticalTheorem
+import WikiPhysics.ShockWaveBasics
