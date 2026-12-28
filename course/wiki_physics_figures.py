@@ -71034,6 +71034,19 @@ def _h1074():
     plt.tight_layout()
     save('H1074-1-ohm-law')
 
+@fig('H3064-1-germanium')
+def _h3064():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); k = 8.617333e-5; a = ax[0]; T = np.linspace(1, 600, 300)
+    ge = lambda T: .742 - 4.8e-4 * T ** 2 / (T + 235); si = lambda T: 1.17 - 4.73e-4 * T ** 2 / (T + 636)
+    a.plot(T, ge(T), color=RED, lw=2.4, label='germanium'); a.plot(T, si(T), color=BLUE, lw=2.4, label='silicon'); a.plot(300, ge(300), 'o', color=RED, ms=8); a.text(312, .69, '0.661 eV at 300 K', color=RED, fontsize=11); a.set_ylim(0, 1.3); a.set_xlabel('temperature (K)'); a.set_ylabel('band gap (eV)'); a.legend(loc='lower left', fontsize=11); a.set_title('The gap shrinks on heating')
+    b = ax[1]; T = np.linspace(220, 600, 200); ng = np.sqrt(1.98e15 * 9.6e14) * T ** 1.5 * np.exp(-ge(T) / (2 * k * T)); ns = np.sqrt(6.2e15 * 3.5e15) * T ** 1.5 * np.exp(-si(T) / (2 * k * T))
+    b.semilogy(1000 / T, ng, color=RED, lw=2.4, label='germanium'); b.semilogy(1000 / T, ns, color=BLUE, lw=2.4, label='silicon'); b.axvline(1000 / 300, color=GREY, ls='--', lw=1.2); b.text(3.36, 3e16, '300 K', color=INK, fontsize=11); b.set_xlabel('1000 / temperature (1/K)'); b.set_ylabel('intrinsic carriers (per cm³)'); b.legend(loc='lower left', fontsize=11); b.set_title('Thermal carriers in a pure crystal')
+    c = ax[2]; A = [70, 72, 73, 74, 76]; p = [20.5, 27.4, 7.76, 36.5, 7.75]; c.bar(A, p, width=.7, color=[BLUE] * 4 + [ORANGE])
+    for x, y in zip(A, p): c.text(x, y + .7, f'{y:g}%', ha='center', fontsize=11)
+    c.text(76, 12.5, 'double beta\ndecay', ha='center', color=ORANGE, fontsize=11); c.set_xticks(A); c.set_ylim(0, 42); c.set_xlabel('mass number'); c.set_ylabel('natural abundance (%)'); c.set_title('Five natural isotopes')
+    plt.tight_layout()
+    save('H3064-1-germanium')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
