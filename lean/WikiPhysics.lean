@@ -1601,3 +1601,4 @@ import WikiPhysics.GeometricAlgebra
 import WikiPhysics.GaussLawGravity
 import WikiPhysics.ConductionBand
 import WikiPhysics.CorrespondingStates
+import WikiPhysics.ScalarPhysics
