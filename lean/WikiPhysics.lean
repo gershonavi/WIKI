@@ -1671,3 +1671,4 @@ import WikiPhysics.LaserPumping
 import WikiPhysics.ChemicalPotentialBasics
 import WikiPhysics.ShockleyQueisser
 import WikiPhysics.ParticleJets
+import WikiPhysics.WeakLocalization
