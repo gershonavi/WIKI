@@ -7004,3 +7004,7 @@ Status: proposed, not yet edited.
 ## 1671. John Scott Russell
 - The article converts six feet to 1.85 m (draught on Lake Constance); six feet is 1.83 m.
 - Status: proposed, not yet edited.
+
+## 1672. Propeller
+- No errors found.
+- Status: proposed, not yet edited.

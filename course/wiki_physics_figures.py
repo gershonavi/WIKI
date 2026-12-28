@@ -69538,6 +69538,26 @@ def _l2359():
     plt.tight_layout()
     save('L2359-1-scott-russell')
 
+@fig('H2060-1-propeller')
+def _h2060():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-3, 3, 400); w = 1 + x / np.sqrt(1 + x ** 2); v = 1 + .5 * w; R = 1 / np.sqrt(v)
+    a.fill_between(x, -R * 1.2, R * 1.2, color=BLUE, alpha=.13); a.plot(x, R * 1.2, color=BLUE, lw=1.5); a.plot(x, -R * 1.2, color=BLUE, lw=1.5); a.plot([0, 0], [-.98, .98], color='k', lw=5)
+    for xx in (-2.6, -.75, 1.0, 2.3):
+        vv = np.interp(xx, x, v)
+        for y in (-.45, 0, .45): a.annotate('', (xx + .33 * vv, y), (xx - .1, y), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.8))
+    a.plot(x, 1.75 + .35 * v, color=RED, lw=2.2); a.text(-2.9, 2.22, 'speed', color=RED, fontsize=11); pr = np.where(x < 0, 1 - v ** 2, 4 - v ** 2); a.plot(x[x < 0], 3.1 + .22 * pr[x < 0], color=GREEN, lw=2.2); a.plot(x[x > 0], 3.1 + .22 * pr[x > 0], color=GREEN, lw=2.2); a.plot([0, 0], [3.1 - .22 * 1.25, 3.1 + .22 * 1.75], color=GREEN, lw=1.2, ls=':'); a.text(-2.9, 3.2, 'pressure', color=GREEN, fontsize=11)
+    a.text(-3, -1.55, 'V', fontsize=12); a.text(-.25, -1.55, 'V + a', fontsize=12); a.text(2.15, -1.55, 'V + 2a', fontsize=12); a.set_xlim(-3.1, 3.4); a.set_ylim(-1.8, 3.9); a.axis('off'); a.set_title('Flow through an ideal propeller')
+    b = ax[1]; C = np.logspace(-2, 1.5, 200); f = lambda c: 200 / (1 + np.sqrt(1 + c)); b.semilogx(C, f(C), color=BLUE, lw=2.5, label='upper limit'); b.fill_between(C, .8 * f(C), .9 * f(C), color=BLUE, alpha=.15, label='good propellers')
+    for c, y, t, dx, col in [(.669, f(.669), 'container ship', 1.15, 'k'), (2.68, f(2.68), 'same ship, half diameter', 1.12, 'k'), (.748, 66, 'Wright 1903 (their estimate)', 1.0, RED)]:
+        b.plot(c, y, 'o', color=col, ms=8); b.text(c * dx * 1.05, y + 1.5 if col == 'k' else y - 6, t, fontsize=10.5, color=col, ha='left' if col == 'k' else 'right')
+    b.set_xlim(.01, 60); b.set_ylim(0, 104); b.set_xlabel('thrust loading C'); b.set_ylabel('efficiency (%)'); b.legend(fontsize=11, loc='lower left'); b.set_title('Bigger and slower is better')
+    c = ax[2]; r = np.linspace(.12, .95, 200)
+    for V, col in [(60, BLUE), (30, GREEN)]: c.plot(r * 100, np.degrees(np.arctan(V / (2400 * 2 * np.pi / 60 * r))), color=col, lw=2.4, label=f'{V} m/s (' + ('cruise)' if V == 60 else 'climb)'))
+    c.plot([30, 95], [38.5, 14.1], 'o', color=RED); c.text(32, 40, '38.5 deg', fontsize=11); c.text(82, 16.5, '14 deg', fontsize=11); c.set_ylim(0, 70); c.set_xlim(10, 97); c.set_xlabel('distance from the shaft (cm)'); c.set_ylabel('angle of the flow (deg)'); c.legend(fontsize=11); c.set_title('Why a blade is twisted (2,400 rpm)')
+    plt.tight_layout()
+    save('H2060-1-propeller')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
