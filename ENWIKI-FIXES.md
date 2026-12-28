@@ -6885,3 +6885,8 @@ Status: proposed, not yet edited.
 ## 1642. Locally compact group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1643. Radionuclide
+- The table of notable radionuclides lists the decay mode of krypton-81 as β⁺. Its decay energy (about 0.28 MeV) is below the 1.022 MeV threshold for positron emission, so it decays by electron capture only.
+- The same table lists fluorine-18 as "Cosmogenic", while the text presents it as synthetic; the F-18 in use is made in cyclotrons.
+- Status: proposed, not yet edited.

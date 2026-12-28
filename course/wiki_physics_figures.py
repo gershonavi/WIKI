@@ -68990,6 +68990,25 @@ def _h3052():
     plt.tight_layout()
     save('H3052-1-locally-compact')
 
+@fig('L2345-1-radionuclide')
+def _l2345():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Y = 3.15576e7; NA = 6.02214076e23
+    m = [('F-18', 18, 110 * 60), ('Tc-99m', 99, 6 * 3600), ('Rn-222', 222, 3.82 * 86400), ('I-131', 131, 8.02 * 86400), ('Po-210', 210, 138.4 * 86400), ('Cs-137', 137, 30.1 * Y), ('Ra-226', 226, 1600 * Y), ('C-14', 14, 5700 * Y), ('Pu-239', 239, 24110 * Y), ('K-40', 40, 1.25e9 * Y), ('U-238', 238, 4.468e9 * Y), ('Bi-209', 209, 2.01e19 * Y)]
+    for i, (n, _, t) in enumerate(m): ax[0].plot([1e3, t], [i, i], color='lightgray', lw=2); ax[0].plot([t], [i], 'o', color=BLUE, ms=8)
+    ax[0].set_xscale('log'); ax[0].set_yticks(range(len(m))); ax[0].set_yticklabels([x[0] for x in m]); ax[0].axvline(13.8e9 * Y, color=RED, ls='--'); ax[0].text(13.8e9 * Y * 3, 1, 'age of the\nUniverse', color=RED, fontsize=10); ax[0].set_xlabel('half-life (s)'); ax[0].set_title('Half-lives'); ax[0].set_xlim(1e3, 1e29)
+    for n, A, t in [x for x in m if x[0] not in ('I-131', 'C-14')]:
+        ax[1].loglog([t], [np.log(2) / t * NA / A], 'o', color=RED if n == 'Ra-226' else BLUE, ms=8); ax[1].annotate(n, (t, np.log(2) / t * NA / A), textcoords='offset points', xytext=(8, 4), fontsize=9)
+    ax[1].axhline(3.7e10, color='gray', ls=':'); ax[1].text(1e16, 6e10, '1 curie', fontsize=10, color='gray'); ax[1].set_xlabel('half-life (s)'); ax[1].set_ylabel('activity of 1 gram (Bq)'); ax[1].set_title('Short-lived means intense'); ax[1].set_xlim(1e3, 1e30)
+    l1, l2 = np.log(2) / 66, np.log(2) / 6; T = np.linspace(0, 120, 2401); dt = T[1]; n2 = np.zeros_like(T); x = 0.0
+    for i, t in enumerate(T):
+        if i % 480 == 0 and i > 0: x = 0.0
+        n2[i] = x * l2; x += (np.exp(-l1 * t) * l1 - l2 * x) * dt
+    ax[2].plot(T, np.exp(-l1 * T), color=BLUE, lw=2.5, label='Mo-99 (66 h)'); ax[2].plot(T, n2 / l1, color=RED, lw=2.5, label='Tc-99m (6 h)')
+    ax[2].set_xlabel('hours'); ax[2].set_ylabel('activity / initial Mo-99 activity'); ax[2].set_title('Generator, milked every 24 h'); ax[2].set_ylim(0, 1.15); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2345-1-radionuclide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
