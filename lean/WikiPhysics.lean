@@ -1811,3 +1811,4 @@ import WikiPhysics.PyrometerBasics
 import WikiPhysics.FlashLamp
 import WikiPhysics.GrapheneBasics
 import WikiPhysics.DiophantineEquationBasics
+import WikiPhysics.FrameDragging
