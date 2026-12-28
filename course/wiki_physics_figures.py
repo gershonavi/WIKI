@@ -71945,6 +71945,30 @@ def _l7008():
     plt.tight_layout()
     save('L7008-1-heinz-london')
 
+@fig('H4004-1-finite-field')
+def _h4004():
+    f_ = plt.figure(figsize=(16, 5)); g = f_.add_gridspec(1, 4, width_ratios=[.8, .8, 1.1, 1.2])
+    names = ['0', '1', r'$\omega$', r'$\omega{+}1$']; col = ['#f3f7fd', '#cfe2ff', '#ffd8b8', '#cdeccf']
+    add = [[i ^ j for j in range(4)] for i in range(4)]; mul = [[0] * 4, [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]]
+    for j, (T, s) in enumerate(((add, '+'), (mul, r'$\times$'))):
+        a = f_.add_subplot(g[j])
+        for y in range(4):
+            for x in range(4): a.add_patch(Rectangle((x, 3 - y), 1, 1, fc=col[T[y][x]], ec='white', lw=2)); a.text(x + .5, 3.5 - y, names[T[y][x]], ha='center', va='center', fontsize=13)
+            a.text(-.35, 3.5 - y, names[y], ha='center', va='center', fontsize=12, color=BLUE); a.text(y + .5, 4.25, names[y], ha='center', va='center', fontsize=12, color=BLUE)
+        a.text(-.35, 4.25, s, ha='center', va='center', fontsize=15, color=RED); a.set_xlim(-.7, 4); a.set_ylim(0, 4.6); a.set_aspect('equal'); a.axis('off'); a.set_title('Four elements: ' + ('addition' if j == 0 else 'multiplication'), fontsize=11)
+    b = f_.add_subplot(g[2]); P = [(1, 0), (1, 1), (0, 2), (1, 2), (2, 0), (2, 2), (0, 1), (2, 1)]
+    lab = lambda p: ('' if p[0] == 0 else str(p[0])) + ('+' if p[0] and p[1] else '') + ('' if p[1] == 0 else ('' if p[1] == 1 else '2') + '$i$')
+    for k, p in enumerate(P):
+        t = np.pi / 2 - k * np.pi / 4; b.text(np.cos(t), np.sin(t), lab(p), ha='center', va='center', fontsize=13, bbox=dict(boxstyle='circle,pad=.45', fc='#cdeccf' if k % 2 else '#f3f7fd', ec=BLUE)); b.text(.58 * np.cos(t), .58 * np.sin(t), f'$g^{k}$', ha='center', va='center', fontsize=12, color=GREY)
+        u = np.linspace(t - .24, t - .54, 20); b.plot(1.0 * np.cos(u), np.sin(u), color=ORANGE, lw=2); arrow(b, (np.cos(u[-3]), np.sin(u[-3])), (np.cos(u[-1]), np.sin(u[-1])), c=ORANGE, lw=2, ms=14)
+    b.text(0, 0, r'$\times(1{+}i)$', ha='center', va='center', fontsize=13, color=ORANGE); b.set_xlim(-1.35, 1.35); b.set_ylim(-1.35, 1.35); b.set_aspect('equal'); b.axis('off'); b.set_title('Nine elements: powers of $g=1+i$\n(green: primitive)', fontsize=11)
+    q = f_.add_subplot(g[3]); pos = {1: (0, 0), 2: (-1, 1), 3: (1, 1), 4: (-1.6, 2), 6: (0, 2), 12: (-.6, 3)}
+    for x, y in ((1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)): q.plot([pos[x][0], pos[y][0]], [pos[x][1], pos[y][1]], color=GREY, lw=2, zorder=1)
+    for n, (x, y) in pos.items(): q.text(x, y, r'$\mathbb{F}_{%d}$' % 2 ** n, ha='center', va='center', fontsize=15, bbox=dict(boxstyle='round,pad=.4', fc='#dbe9ff', ec=BLUE)); q.text(x + .38, y - .05, f'n={n}', fontsize=10, color=RED, va='center')
+    q.set_xlim(-2.4, 1.9); q.set_ylim(-.5, 3.5); q.axis('off'); q.set_title(r'Subfields of $\mathbb{F}_{4096}=\mathbb{F}_{2^{12}}$', fontsize=11)
+    plt.tight_layout()
+    save('H4004-1-finite-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

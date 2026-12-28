@@ -7524,3 +7524,7 @@ Status: proposed, not yet edited.
 ## 1798. Heinz London
 - The text says that he developed a method to separate "O-13 and O-18" by distilling carbon monoxide. The isotopes are carbon-13 and oxygen-18; the Dictionary of Scientific Biography entry says that the Harwell column supplied carbon-13.
 - Status: proposed, not yet edited.
+
+## 1799. Finite field
+- No errors found.
+- Status: proposed, not yet edited.
