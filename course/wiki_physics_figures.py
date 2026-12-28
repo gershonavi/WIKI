@@ -72898,6 +72898,26 @@ def _h5015():
     plt.tight_layout()
     save('H5015-1-euler-constant')
 
+@fig('H4015-1-parity')
+def _h4015():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for x in range(8):
+        for y in range(8):
+            if (x, y) in ((0, 0), (7, 7)): a.add_patch(Rectangle((x, y), 1, 1, fc='white', ec=RED, lw=1.5, ls='--')); continue
+            a.add_patch(Rectangle((x, y), 1, 1, fc='#8fb4e8' if (x + y) % 2 else '#eef4fd', ec='white'))
+    for (x, y, w, h) in ((2, 5, 2, 1), (5, 2, 1, 2), (1, 2, 2, 1)): a.add_patch(Rectangle((x + .1, y + .1), w - .2, h - .2, fc=ORANGE, ec=INK, alpha=.75))
+    a.set_xlim(-.2, 8.2); a.set_ylim(-1.2, 8.2); a.set_aspect('equal'); a.axis('off'); a.text(4, -.7, '32 dark, 30 light: no tiling', ha='center', fontsize=12); a.set_title('Two corners removed')
+    b = ax[1]; M = np.array([[1, 0, 1, 1], [0, 1, 1, 0], [1, 1, 0, 1]]); R = M.sum(1) % 2; C = M.sum(0) % 2; E = M.copy(); E[1, 2] ^= 1
+    for r in range(3):
+        for k in range(4): bad = (r, k) == (1, 2); b.add_patch(Rectangle((k, 3 - r), .94, .94, fc='#ffd0d3' if bad else '#eef4fd', ec=RED if bad else 'white', lw=2)); b.text(k + .47, 3.47 - r, str(E[r, k]), ha='center', va='center', fontsize=16, color=RED if bad else INK)
+        ok = E[r].sum() % 2 == R[r]; b.add_patch(Rectangle((4.3, 3 - r), .94, .94, fc='#cdeccf' if ok else '#ffd0d3', ec='white')); b.text(4.77, 3.47 - r, str(R[r]), ha='center', va='center', fontsize=16); b.text(5.5, 3.47 - r, 'ok' if ok else 'wrong', va='center', fontsize=12, color=GREEN if ok else RED)
+    for k in range(4): ok = E[:, k].sum() % 2 == C[k]; b.add_patch(Rectangle((k, -.3), .94, .94, fc='#cdeccf' if ok else '#ffd0d3', ec='white')); b.text(k + .47, .17, str(C[k]), ha='center', va='center', fontsize=16); b.text(k + .47, -.65, 'ok' if ok else 'wrong', ha='center', fontsize=11, color=GREEN if ok else RED)
+    b.set_xlim(-.2, 6.6); b.set_ylim(-1, 4.2); b.set_aspect('equal'); b.axis('off'); b.set_title('Parity bits locate one flipped bit')
+    q = ax[2]; x = np.linspace(-2.2, 2.2, 300); q.plot(x, x ** 2, color=BLUE, lw=2.4, label='$x^2$ (even)'); q.plot(x, x ** 3 / 2, color=RED, lw=2.4, label='$x^3/2$ (odd)'); q.axhline(0, color=INK, lw=.8); q.axvline(0, color=INK, lw=.8)
+    q.plot([-1.5, 1.5], [2.25, 2.25], color=BLUE, ls=':', lw=1.4); q.scatter([-1.5, 1.5], [2.25] * 2, color=BLUE, zorder=5); q.plot([-1.6, 1.6], [-2.048, 2.048], color=RED, ls=':', lw=1.4); q.scatter([-1.6, 1.6], [-2.048, 2.048], color=RED, zorder=5); q.set_ylim(-4.5, 4.8); q.set_xlabel('$x$'); q.set_title('Even and odd functions'); q.legend(frameon=False, loc='lower right')
+    plt.tight_layout()
+    save('H4015-1-parity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
