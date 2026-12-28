@@ -8233,3 +8233,7 @@ Status: proposed, not yet edited.
 ## 1968. Edwin Bidwell Wilson
 - The years of the two Navy civilian awards are exchanged between the text (Superior 1960, Distinguished 1964) and the infobox (Distinguished 1960, Superior 1964).
 - Status: proposed, not yet edited.
+
+## 1969. Spontaneous emission
+- No factual error found in "Spontaneous emission". Technical point: one internal link still uses a section anchor for the year 2022 in the article on quantum foundations timelines; check that the anchor exists.
+- Status: proposed, not yet edited.

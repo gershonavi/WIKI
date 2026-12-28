@@ -75312,6 +75312,20 @@ def _l9015():
     plt.tight_layout()
     save('L9015-1-invariant')
 
+@fig('H4056-1-spontaneous-emission')
+def _h4056():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    t = np.sort(np.random.default_rng(4).exponential(1.6, 60)); a.step(np.r_[0, t], 60 - np.arange(61), where='post', color=BLUE, lw=1.8, label='60 atoms (simulation)')
+    x = np.linspace(0, 9, 200); a.plot(x, 60 * np.exp(-x / 1.6), color=RED, lw=2, label='exp(-t/τ), τ = 1.6 ns'); a.set_xlim(0, 9); a.set_ylim(0, 62); a.legend(frameon=False, fontsize=11); a.set_xlabel('time (ns)'); a.set_ylabel('excited atoms'); a.set_title('Hydrogen 2p')
+    b = ax[1]; l = np.logspace(-7, 0, 400)
+    for T, c, s in ((2.7, BLUE, '2.7 K'), (300, GREEN, '300 K'), (5772, ORANGE, '5772 K')):
+        q = h * 2.998e8 / l / 1.380649e-23 / T; b.loglog(l, 1 / np.expm1(np.minimum(q, 600)), color=c, lw=2.2, label=s)
+    b.axhline(1, color=INK, lw=1, ls='--'); b.set_ylim(1e-6, 1e6); b.set_xlim(1e-7, 1); b.text(1.4e-7, 3e3, 'stimulated\nemission wins', fontsize=11); b.text(3e-2, 2e-5, 'spontaneous\nemission wins', fontsize=11, ha='center'); b.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, .22), fontsize=11); b.set_xlabel('wavelength (m)'); b.set_ylabel('photons per mode'); b.set_title('Thermal light')
+    r = ax[2]; D = [('H 2p', 1.6e-9), ('Na 3p', 1.62e-8), ('Rb 5p', 2.62e-8), ('H 2s (two photons)', .122), ('Ca⁺ 3d', 1.17), ('Al⁺ clock state', 20.6), ('H 21 cm line', 3.49e14)]
+    r.barh(range(len(D)), [v for _, v in D], left=1e-10, color=[RED] * 3 + [ORANGE] * 3 + [BLUE], height=.6); r.set_xscale('log'); r.set_xlim(1e-10, 1e17); r.set_yticks(range(len(D))); r.set_yticklabels([n for n, _ in D]); r.invert_yaxis(); r.axvline(3.156e7, color=GREY, ls=':'); r.text(5e7, .1 + 1, '1 year', color=GREY, fontsize=11); r.set_xlabel('mean life (s)'); r.set_title('Allowed and forbidden transitions')
+    plt.tight_layout()
+    save('H4056-1-spontaneous-emission')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
