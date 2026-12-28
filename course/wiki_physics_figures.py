@@ -70022,6 +70022,28 @@ def _h1049():
     plt.tight_layout()
     save('H1049-1-angstrom')
 
+@fig('H1051-1-perpendicular-bisector')
+def _h1051():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]
+    for x in (-4, 4): t = np.radians(np.linspace(-58, 58, 90) + (180 if x > 0 else 0)); a.plot(x + 5 * np.cos(t), 5 * np.sin(t), color=GREEN, lw=1.5)
+    a.plot([-4, 4], [0, 0], color=BLUE, lw=3); a.plot([0, 0], [-4.6, 4.6], color=RED, lw=2.4); a.plot([0, .45, .45], [.45, .45, 0], color=INK, lw=1)
+    for y in (3, -3): a.plot([-4, 0, 4], [0, y, 0], color=GREY, ls='--', lw=1.1); a.plot(0, y, 'o', color=INK, ms=6)
+    for x, y, t in ((-4.45, -.25, 'A'), (4.15, -.25, 'B'), (.2, 3.3, 'P'), (.2, -3.8, 'Q'), (.2, -.75, 'M')): a.text(x, y, t, fontsize=13)
+    a.text(-2.6, 1.75, '5', color=GREY, fontsize=12); a.text(2.4, 1.75, '5', color=GREY, fontsize=12); a.set_aspect('equal'); a.axis('off'); a.set_title('Two equal arcs give the bisector')
+    b = ax[1]; T = np.array([[5, 12], [0, 0], [14, 0], [5, 12]], float); b.plot(T[:, 0], T[:, 1], color=BLUE, lw=2.6); O = np.array([7, 4.125]); b.add_patch(Circle(O, 8.125, fill=False, ec=GREEN, lw=1.8))
+    for i in range(3):
+        m = (T[i] + T[i + 1]) / 2; d = T[i + 1] - T[i]; n = np.array([-d[1], d[0]]) / np.hypot(*d); s = [m + n * k for k in (-3, 9)] if np.dot(O - m, n) > 0 else [m + n * k for k in (3, -9)]; b.plot(*zip(*s), color=RED, lw=1.5)
+    b.plot(*O, 'o', color=INK); b.text(7.4, 4.5, 'O', fontsize=13); b.text(1.2, 6.6, '13', color=BLUE, ha='right', fontsize=12); b.text(8.2, -1.2, '14', color=BLUE, fontsize=12); b.text(10.2, 6.6, '15', color=BLUE, fontsize=12); b.set_aspect('equal'); b.axis('off'); b.set_title('Circumcircle, R = 8.125')
+    c_ = ax[2]; P = np.array([[1, 1.2], [4.2, .8], [2.6, 3], [.8, 4.6], [5.1, 3.6], [3.2, 5.3], [6.3, 1.7], [6.2, 5.4]]); X, Y = np.meshgrid(np.linspace(0, 7, 500), np.linspace(0, 6.2, 440)); I = ((X[..., None] - P[:, 0]) ** 2 + (Y[..., None] - P[:, 1]) ** 2).argmin(-1)
+    from matplotlib.colors import ListedColormap
+    from scipy.spatial import Voronoi
+    c_.pcolormesh(X, Y, I, cmap=ListedColormap(['#dbe9fb', '#fde4d3', '#dcf1e1', '#f7dadd', '#ece5f8', '#fdf3cf', '#e4eef0', '#f0e8df']), shading='auto', rasterized=True); far = P.mean(0) + 60 * np.array([[1, 0], [0, 1], [-1, 0], [0, -1]]); V = Voronoi(np.r_[P, far])
+    for r in V.ridge_vertices:
+        if -1 not in r: c_.plot(*V.vertices[r].T, color=RED, lw=1.8)
+    c_.plot(P[:, 0], P[:, 1], 'o', color=INK, ms=7); c_.set_xlim(0, 7); c_.set_ylim(0, 6.2); c_.set_aspect('equal'); c_.axis('off'); c_.set_title('Nearest antenna: Voronoi cells')
+    plt.tight_layout()
+    save('H1051-1-perpendicular-bisector')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
