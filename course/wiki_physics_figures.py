@@ -69611,6 +69611,22 @@ def _l4459():
     plt.tight_layout()
     save('L4459-1-phosphorescence')
 
+@fig('L2358-1-photometry')
+def _l2358():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    l = np.linspace(300, 900, 600); pl = lambda T: (l / 550.0) ** -5 / (np.exp(14387.77e3 / (l * T)) - 1) * (np.exp(14387.77e3 / (550 * T)) - 1)
+    for T, c, n in ((10000, BLUE, 'hot, 10000 K'), (5772, 'goldenrod', 'Sun, 5772 K'), (3600, RED, 'cool, 3600 K')): ax[0].plot(l, pl(T), color=c, lw=2.5, label=n)
+    ax[0].axvspan(395, 490, color='royalblue', alpha=0.18); ax[0].axvspan(505, 595, color='green', alpha=0.15); ax[0].text(436, 3.6, 'B', fontsize=14); ax[0].text(543, 3.6, 'V', fontsize=14); ax[0].set_ylim(0, 4); ax[0].set_xlabel('wavelength (nm)'); ax[0].set_ylabel('light, equal at 550 nm'); ax[0].set_title('Two filters give a colour'); ax[0].legend(fontsize=10, loc='upper right')
+    X = np.linspace(0, 2.6, 10); ax[1].plot(X, 10 + 0.25 * X, color=BLUE, lw=2, ls='--'); xs = np.array([1.0, 1.15, 1.35, 1.6, 2.0, 2.4]); ax[1].plot(xs, 10 + 0.25 * xs, 'o', color=BLUE, ms=8, label='measured during the night'); ax[1].plot([0], [10], 'D', color=RED, ms=10, label='above the atmosphere: 10.00'); ax[1].invert_yaxis(); ax[1].set_xlabel('air mass'); ax[1].set_ylabel('magnitude'); ax[1].set_title('Removing the atmosphere'); ax[1].legend(fontsize=10)
+    t = np.linspace(-4, 4, 1201)
+    def lc(k, dur):
+        x = np.abs(t) / dur * 1.0; z = x * (1 + k); d = np.where(z < 1 - k, k * k, 0.0)
+        m = (z >= 1 - k) & (z < 1 + k); zz = z[m]; a1 = np.arccos(np.clip((k * k + zz ** 2 - 1) / (2 * k * zz), -1, 1)); a0 = np.arccos(np.clip((1 + zz ** 2 - k * k) / (2 * zz), -1, 1))
+        d[m] = (k * k * a1 + a0 - 0.5 * np.sqrt(np.maximum(0, 4 * zz ** 2 - (1 + zz ** 2 - k * k) ** 2))) / np.pi; return 1 - d
+    ax[2].plot(t, 100 * lc(0.10049, 1.6), color=BLUE, lw=2.5, label='Jupiter-size planet: 1.0%'); ax[2].plot(t, 100 * (1 - 50 * (1 - lc(0.009158, 1.6))), color=GREEN, lw=2.5, label='Earth-size: 0.0084% (drawn x 50)'); ax[2].set_ylim(98.7, 100.45); ax[2].set_xlabel('hours from mid-transit'); ax[2].set_ylabel('star brightness (%)'); ax[2].set_title('A planet crosses a Sun-like star'); ax[2].legend(fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('L2358-1-photometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
