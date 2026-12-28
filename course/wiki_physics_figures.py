@@ -69805,6 +69805,23 @@ def _l4464():
     plt.tight_layout()
     save('L4464-1-air-mass')
 
+@fig('H2063-1-synchrotron')
+def _h2063():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 1.3, 600); m = .93827; p0, p1 = .310, 2.142
+    p = np.interp(t, [0, .1, .6, .75, .95, 1.2, 1.3], [p0, p0, p1, p1, p0, p0, p0]); v = p / np.sqrt(p ** 2 + m ** 2)
+    a.plot(t, p / p1, color=BLUE, lw=2.5, label='magnetic field and momentum'); up = t < .75; a.plot(t[up], v[up] / v.max(), color=RED, lw=2.5, label='speed and RF frequency')
+    a.axvspan(0, .1, color='0.9'); a.axvspan(.6, .75, color='0.9'); a.text(.05, .06, 'inject', ha='center', fontsize=10, rotation=90); a.text(.675, .06, 'extract', ha='center', fontsize=10, rotation=90); a.text(1.08, .3, 'reset', fontsize=10, ha='center'); a.set_ylim(0, 1.3); a.set_xlim(0, 1.3); a.set_xlabel('time (s)'); a.set_ylabel('relative to the maximum'); a.legend(fontsize=11, loc='upper right'); a.set_title('One cycle: protons, 50 to 1400 MeV')
+    b = ax[1]; E = np.logspace(-1, 4.2, 200)
+    for r, n, col in [(3096, 'electrons, LEP ring', RED), (23.4, 'electrons, 23 m radius', '0.5')]: b.loglog(E, 88.46e-6 * E ** 4 / r / E * 100, color=col, lw=2.3, label=n)
+    b.loglog(E, 7.78e-18 * E ** 3 / 2804 * 100, color=BLUE, lw=2.3, label='protons, LHC ring'); b.plot(104.5, 3.26, 'o', color=RED); b.text(120, 1.2, 'LEP: 3% per turn', fontsize=10.5, color=RED); b.plot(7000, 6.66e-6 / 7000 * 100, 'o', color=BLUE); b.text(5000, 4e-7, 'LHC', fontsize=10.5, color=BLUE, ha='right')
+    b.axhline(100, color='k', ls=':'); b.set_ylim(1e-11, 1e6); b.set_xlim(.1, 2e4); b.set_xlabel('energy (GeV)'); b.set_ylabel('lost per turn (% of the energy)'); b.legend(fontsize=10.5, loc='upper left'); b.set_title('Radiation: fourth power of E / m')
+    c = ax[2]; P = np.logspace(2.5, 4, 200); f = lambda q: 2.3494 / q ** 2 * 400.789e6; c.loglog(P, f(P), color=BLUE, lw=2.3, label=r'$\Delta f=f\,(\mu^2-m_p^2)/2P^2$'); c.plot(450, 4644.2, 'o', color=RED, ms=8); c.errorbar(4000, 59.21, yerr=.78, fmt='o', color=RED, ms=8, label='measured, 2013'); c.text(500, 5200, '4644 Hz', fontsize=11); c.text(4300, 66, '59.2 Hz', fontsize=11)
+    q = c.inset_axes([.13, .13, .4, .36]); s = np.linspace(3900, 4100, 50); q.plot(s, f(s), color=BLUE); q.errorbar(4000, 59.21, yerr=.78, fmt='o', color=RED, capsize=4); q.tick_params(labelsize=8); q.set_title('zoom at 4000 GeV', fontsize=9)
+    c.set_xlabel('proton momentum (GeV/c)'); c.set_ylabel('frequency difference (Hz)'); c.legend(fontsize=10.5); c.set_title('Weighing the LHC beam with lead ions')
+    plt.tight_layout()
+    save('H2063-1-synchrotron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

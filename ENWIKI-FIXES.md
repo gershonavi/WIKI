@@ -7059,3 +7059,7 @@ Status: proposed, not yet edited.
 ## 1684. Air mass (astronomy)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1685. Synchrotron
+- The article says the Superconducting Super Collider was cancelled in 1994; the US Congress voted to end the project in October 1993.
+- Status: proposed, not yet edited.
