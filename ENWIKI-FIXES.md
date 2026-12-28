@@ -7584,3 +7584,8 @@ Status: proposed, not yet edited.
 ## 1813. X-ray
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1814. Johann Josef Loschmidt
+- The article says that Loschmidt's 1865 value for the diameter of an air molecule was about twice the true size. He obtained 0.97 nm, while the modern value is about 0.3 nm, so it was about three times too large (Physics Today feature "Joseph Loschmidt, Physicist and Chemist").
+- The article gives a professorship in 1868; the same feature and the Loschmidt Laboratories biography give a university post in 1866 and a full professorship in 1872. The dates should be checked.
+- Status: proposed, not yet edited.

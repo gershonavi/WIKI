@@ -72250,6 +72250,35 @@ def _h4008():
     plt.tight_layout()
     save('H4008-1-x-rays')
 
+@fig('L6011-1-loschmidt')
+def _l6011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; rng = np.random.default_rng(3)
+    a.add_patch(plt.Rectangle((0, 0), 4, 4, fill=False, lw=2)); P = []
+    while len(P) < 14:
+        p = rng.uniform(0.25, 3.75, 2)
+        if all(np.hypot(*(p - q)) > 0.75 for q in P): P.append(p)
+    for p in P: a.add_patch(plt.Circle(p, 0.14, color=BLUE))
+    ok = [(p, q) for p in P for q in P if 1.6 < np.hypot(*(p - q)) < 3 and all(abs((q - p)[0] * (r - p)[1] - (q - p)[1] * (r - p)[0]) / np.hypot(*(q - p)) > 0.25 or np.dot(q - p, r - p) < 0 or np.dot(p - q, r - q) < 0 for r in P if r is not p and r is not q)]
+    PA, PB = ok[0]
+    a.annotate('', xy=PB, xytext=PA, arrowprops=dict(arrowstyle='->', color=RED, lw=2)); a.text(0, -0.45, 'gas: free path 140 nm', fontsize=11, color=RED)
+    a.add_patch(plt.Rectangle((5, 0), 1.12, 1.12, fill=False, lw=2)); k = 0
+    for i in range(4):
+        for j in range(4):
+            if k < 14: a.add_patch(plt.Circle((5.14 + 0.28 * i, 0.14 + 0.28 * j), 0.14, color=BLUE)); k += 1
+    a.text(4.6, 1.35, 'liquid: molecules\nin contact', fontsize=11); a.text(4.35, 2.9, 'd = 8 x (8.66e-4) x 140 nm\n   = 0.97 nm', fontsize=11)
+    a.set_xlim(-0.2, 7.6); a.set_ylim(-0.7, 4.3); a.set_aspect('equal'); a.axis('off'); a.set_title('Two measurable numbers, one unknown size')
+    nm = ['from his\ndata, 140 nm', 'with the path\nof Maxwell', 'exact today\n(SI)']; d1 = 0.97e-7; v = [6 * 8.66e-4 / (np.pi * d1 ** 3), 1.9e19, 2.687e19]
+    ax[1].bar(nm, v, color=['gray', BLUE, GREEN], width=0.6); ax[1].set_yscale('log'); ax[1].set_ylim(5e17, 1e20)
+    for i, s in enumerate(('1.8e18', '1.9e19', '2.687e19')): ax[1].text(i, v[i] * 1.15, s, ha='center', fontsize=11)
+    ax[1].set_ylabel('molecules per cm3 of gas'); ax[1].set_title('The Loschmidt constant')
+    ev = [(1821, 'born near Karlsbad'), (1846, 'Vienna Polytechnic'), (1856, 'school teacher'), (1861, 'structural formulas'), (1865, 'size of a molecule'), (1872, 'full professor'), (1876, 'gravity and heat papers'), (1891, 'retires'), (1895, 'died')]
+    a = ax[2]; a.plot([0, 0], [1819, 1897], color=BLUE, lw=3)
+    for y, s in ev:
+        c = RED if y == 1865 else 'black'; a.plot([0], [y], 'o', color=RED if y == 1865 else BLUE, ms=9); a.text(0.12, y, '%d  %s' % (y, s), va='center', fontsize=11, color=c)
+    a.set_xlim(-0.2, 3); a.set_ylim(1899, 1817); a.axis('off'); a.set_title('Timeline')
+    plt.tight_layout()
+    save('L6011-1-loschmidt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
