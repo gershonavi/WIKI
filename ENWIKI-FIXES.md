@@ -6745,3 +6745,7 @@ Status: proposed, not yet edited.
 ## 1607. Diatomic molecule
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1608. Fracture toughness
+- In the section on material values the text says that toughness varies by "approximately 4 orders of magnitude", while the table on the same page runs from 0.0008 (silica aerogel) to 175 MPa·m^1/2 (maraging steel), a factor of about 2·10^5, i.e. more than 5 orders of magnitude.
+- Status: proposed, not yet edited.

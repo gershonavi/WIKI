@@ -68334,6 +68334,25 @@ def _h1040():
     c_.set_title('Bond order, energy and length'); plt.tight_layout()
     save('H1040-1-diatomic')
 
+@fig('L2342-1-fracture-toughness')
+def _l2342():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = np.logspace(-6, -1, 300)
+    for K, sy, c, s in ((0.75, None, BLUE, 'glass, K = 0.75'), (4, None, GREEN, 'alumina, K = 4'), (25, 500, RED, 'aluminium 7075, K = 25, yield 500'), (150, 250, 'gray', 'mild steel, K = 150, yield 250')):
+        y = K / np.sqrt(np.pi * a); y = y if sy is None else np.minimum(y, sy)
+        ax[0].loglog(a * 1000, y, color=c, lw=2.5, label=s)
+    ax[0].plot([3.18], [250], 'o', color=RED, ms=8); ax[0].set_ylim(0.8, 3e4); ax[0].set_xlabel('half crack length (mm)'); ax[0].set_ylabel('stress at failure (MPa)'); ax[0].set_title('A longer crack fails at a lower stress'); ax[0].legend(fontsize=9)
+    x = np.linspace(0, 2.4, 300)
+    ax[1].plot(x, 2 * x, color=GREEN, lw=2, label='cost: new surface'); ax[1].plot(x, -x ** 2, color=BLUE, lw=2, label='gain: released elastic energy'); ax[1].plot(x, 2 * x - x ** 2, color=RED, lw=3, label='total')
+    ax[1].plot([1], [1], 'ko'); ax[1].plot([1, 1], [-6, 1], 'k:'); ax[1].text(1.05, 1.25, 'critical length', fontsize=11); ax[1].axhline(0, color='lightgray', lw=1)
+    ax[1].set_xlabel('crack length / critical length'); ax[1].set_ylabel('energy (scaled)'); ax[1].set_title('Griffith balance'); ax[1].legend(fontsize=10, loc='lower left')
+    m = [('silica aerogel', .0008, .0048), ('concrete', .2, 1.4), ('soda-lime glass', .7, .8), ('silicon (111)', .83, 1.0), ('PMMA', .7, 1.6), ('alumina', 3, 5), ('Al 7075', 20, 35), ('titanium alloy', 84, 107), ('maraging steel', 170, 180)]
+    for i, (n, lo, hi) in enumerate(m):
+        ax[2].barh(i, hi - lo, left=lo, color=BLUE, height=0.6)
+    ax[2].set_xscale('log'); ax[2].set_yticks(range(len(m))); ax[2].set_yticklabels([n for n, _, _ in m]); ax[2].set_xlim(4e-4, 500); ax[2].set_xlabel('fracture toughness (MPa sqrt m)'); ax[2].set_title('Five orders of magnitude')
+    plt.tight_layout()
+    save('L2342-1-fracture-toughness')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
