@@ -6307,3 +6307,7 @@ Status: proposed, not yet edited.
 ## 1499. Atomic force microscopy
 - No errors found (nearly the whole page was read; formulas were not visible).
 - Status: proposed, not yet edited.
+
+## 1500. Contact resistance
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.

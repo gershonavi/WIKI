@@ -65997,6 +65997,38 @@ def _h1026():
     plt.tight_layout()
     save('H1026-1-afm')
 
+@fig('L2328-1-contact-resistance')
+def _l2328():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = 1.0
+    X, Z = np.meshgrid(np.linspace(-4, 4, 500), np.linspace(-3, 3, 400))
+    s = X ** 2 + Z ** 2 - a ** 2
+    mu = np.sqrt((s + np.sqrt(s ** 2 + 4 * a ** 2 * Z ** 2)) / 2)
+    phi = np.sign(Z) * np.arctan(mu / a) / np.pi
+    ax[0].contour(X, Z, phi, levels=[-0.42, -0.36, -0.29, -0.2, -0.1, 0.1, 0.2, 0.29, 0.36, 0.42], colors='gray', linewidths=1, linestyles='--')
+    m = np.linspace(-6, 6, 400)
+    for f in [0.2, 0.4, 0.6, 0.8, 0.95]:
+        x = f * np.sqrt(1 + m ** 2); z = m * np.sqrt(1 - f ** 2)
+        for sg in (1, -1): ax[0].plot(sg * x, z, color=BLUE, lw=1.4)
+    ax[0].plot([0, 0], [-3, 3], color=BLUE, lw=1.4)
+    ax[0].plot([-4, -1], [0, 0], color='k', lw=4); ax[0].plot([1, 4], [0, 0], color='k', lw=4)
+    ax[0].set_xlim(-4, 4); ax[0].set_ylim(-3, 3); ax[0].set_aspect('equal')
+    ax[0].set_xlabel('x / a'); ax[0].set_ylabel('z / a'); ax[0].set_title('Current squeezed through one spot')
+    F = np.logspace(-3, 4, 200); H = 1.18e9; rho = 1.7e-8
+    R = rho / 2 * np.sqrt(np.pi * H / F)
+    ax[1].loglog(F, R * 1e3, color=RED, lw=2.5, label='clean copper, one plastic spot')
+    aa = np.sqrt(F / np.pi / H); ax[1].loglog(F, rho / (2 * aa) * (1 / np.sqrt(10) + 0.1) * 1e3, color=GREEN, lw=2, ls='--', label='same area in 10 separated spots')
+    ax[1].plot([1, 100], [0.517, 0.0517], 'ko'); ax[1].text(1.5, 0.62, '1 N: 0.52', fontsize=11); ax[1].text(150, 0.062, '100 N: 0.052', fontsize=11)
+    ax[1].set_xlabel('contact force F (N)'); ax[1].set_ylabel('constriction resistance (milliohm)'); ax[1].set_title('Harder pressing helps as 1/sqrt(F)'); ax[1].legend(fontsize=9)
+    L = 2.443e-8; T = np.linspace(293, 2000, 200)
+    ax[2].plot(T, 2 * np.sqrt(L * (T ** 2 - 293 ** 2)), color=BLUE, lw=2.5, label='V = 2 sqrt( L (T$^2$ - T0$^2$) )')
+    for n, t, v, dx, dy in [('Sn', 505, .13, 25, -.03), ('Pb', 601, .19, -70, .015), ('Zn', 693, .17, 20, -.03), ('Al', 933, .30, -70, .015), ('Ag', 1235, .37, 25, -.03), ('Au', 1337, .43, -75, .015), ('Cu', 1358, .43, 30, -.02), ('Pd', 1828, .57, 25, -.03)]:
+        ax[2].plot(t, v, 'o', color=RED, ms=7); ax[2].text(t + dx, v + dy, n, fontsize=11)
+    ax[2].plot([], [], 'o', color=RED, label='tabulated melting voltage')
+    ax[2].set_xlabel('melting temperature (K)'); ax[2].set_ylabel('voltage across the contact (V)'); ax[2].set_title('Voltage alone sets the hottest point'); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2328-1-contact-resistance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
