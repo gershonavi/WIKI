@@ -1,76 +1,67 @@
 import WikiPhysics.Basic
 
 /-!
-# Piezoelectricity — פיזואלקטריות
+# Piezoelectricity — פיאזואלקטריות
 
-Exact checks of the derivations in the article:
-* `centrosymmetric_no_piezo`: if inversion maps the coefficient `d` to `−d` (polarization odd,
-  stress even) and the crystal is invariant, `d = −d`, then `d = 0`;
-* `constitutive_from_gibbs`: from `G(T, E) = −½ s T² − d T E − ½ ε E²`, the strain
-  `S = −∂G/∂T = sT + dE` and the displacement `D = −∂G/∂E = dT + εE` contain the same `d`
-  (Maxwell relation), stated as two `HasDerivAt` facts;
-* `clamped_compliance`: `s − d²/ε = s (1 − k²)` with `k² = d²/(sε)`;
-* numbers: `quartz_cube_voltage` (d = 2.3 pC/N, F = 2 kN, ε_r = 4.5, 1 cm cube: V ∈ (11.5, 11.6) kV),
-  `pzt_coupling` (PZT-5A datasheet-type inputs d₃₃ = 374 pC/N, s₃₃ = 18.8·10⁻¹² m²/N,
-  ε₃₃ = 1700 ε₀: k₃₃² ∈ (0.49, 0.50)), `stack_stroke` (100 layers × 500 pm/V × 150 V = 7.5 µm),
-  `watch_crystal` (2¹⁵ = 32768), `lbf` (2000 N ≈ 449.6 lbf, not 500).
-  ε₀ = 8.8541878188·10⁻¹² F/m is used as a fixed input (CODATA 2022 central value).
+* `no_dipole_at_rest`, `arm_model`: the three-arm model: sum of heights is zero at 30°, and p = −3 q L ε to first order.
+* `inversion_forbids`: if P = dσ and also −P = dσ, then P = 0.
+* `cube_voltage`, `stack`, `coupling`: numbers of the article; `watch`: 2^15.
 
-**Experimental axiom (our bar).** The piezoelectric coefficient of α-quartz,
-`d11 ∈ [2.2, 2.4]` pC/N (our bar around the usual 2.3). `quartz_voltage_range`: the open-circuit
-voltage of the 1 cm cube under 2 kN then lies in (11.0, 12.1) kV.
+**Experimental axioms (bars are OURS)**: published values for α-quartz differ from laboratory to laboratory, and the source (The Constants of Alpha Quartz, IEEE UFFC) gives no
+error bands. The bar is the RANGE of the values listed there: d₁₁ between 2.25 and 2.30, d₁₄ between 0.57 and 0.85 (1e−12 C/N), e₁₁ between 0.171 and 0.180 C/m².
+The stiffnesses c₆₆ = 39.88 and |c₁₄| = 17.91 GPa from the same source are plain numbers.
+`e11_from_d`: the value of e₁₁ derived from d₁₁, d₁₄ lies between 0.164 and 0.174; `e11_within_error_bar`: for the values quoted in the
+article it is 0.1714, inside the bar of e₁₁.
+
+**Not checked:** the 32 classes, ceramics, resonator theory.
 -/
 
 namespace WikiPhysics.Piezoelectricity
 
-theorem centrosymmetric_no_piezo (d : ℝ) (h : d = -d) : d = 0 := by linarith
+noncomputable section
 
-theorem constitutive_from_gibbs (s d ε T E : ℝ) :
-    HasDerivAt (fun T' => -(-(1 / 2) * s * T' ^ 2 - d * T' * E - (1 / 2) * ε * E ^ 2)) (s * T + d * E) T ∧
-    HasDerivAt (fun E' => -(-(1 / 2) * s * T ^ 2 - d * T * E' - (1 / 2) * ε * E' ^ 2)) (d * T + ε * E) E := by
-  constructor
-  · have h1 := ((hasDerivAt_pow 2 T).const_mul (-(1 / 2) * s))
-    have h2 := ((hasDerivAt_id' T).const_mul d).mul_const E
-    have h := ((h1.sub h2).sub_const ((1 / 2) * ε * E ^ 2)).neg
-    convert h using 1 <;> first | ring | (norm_num; ring) | norm_num | (funext x; ring)
-  · have h1 := ((hasDerivAt_id' E).const_mul (d * T))
-    have h2 := ((hasDerivAt_pow 2 E).const_mul ((1 / 2) * ε))
-    have h := ((h1.const_sub (-(1 / 2) * s * T ^ 2)).sub h2).neg
-    convert h using 1 <;> first | ring | (norm_num; ring) | norm_num | (funext x; ring)
+theorem no_dipole_at_rest (L : ℝ) : L - 2 * (L * Real.sin (Real.pi / 6)) = 0 := by
+  rw [Real.sin_pi_div_six]; ring
 
-theorem clamped_compliance (s d ε : ℝ) (hs : s ≠ 0) (he : ε ≠ 0) :
-    s - d ^ 2 / ε = s * (1 - d ^ 2 / (s * ε)) := by
-  first | (field_simp; ring) | field_simp
+/-- a = √3 stands for the geometry of 30°: p = −a q L δ and ε = δ/a -/
+theorem arm_model (q L δ ε a : ℝ) (ha : a ^ 2 = 3) (ha0 : a ≠ 0) (h : ε = δ / a) : -(a * q * L * δ) = -(3 * q * L * ε) := by
+  have : δ = a * ε := by rw [h]; first | (field_simp; done) | (field_simp; ring1)
+  rw [this]
+  linear_combination -(q * L * ε) * ha
 
-def eps0 : ℝ := 8.8541878188e-12
+theorem inversion_forbids (P d σ : ℝ) (h1 : P = d * σ) (h2 : -P = d * σ) : P = 0 := by linarith
 
-theorem quartz_cube_voltage :
-    (11.5e3 : ℝ) < 2.3e-12 * 2000 / (4.5 * eps0 * 1e-4 / 0.01) ∧
-    2.3e-12 * 2000 / (4.5 * eps0 * 1e-4 / 0.01) < 11.6e3 := by
-  unfold eps0; norm_num
+theorem cube_voltage : (11500 : ℝ) < 2.3e-12 * 2000 / (4.5 * 8.854e-12 * (1e-4 / 1e-2)) ∧
+    (2.3e-12 * 2000 / (4.5 * 8.854e-12 * (1e-4 / 1e-2)) : ℝ) < 11600 := by constructor <;> norm_num
 
-theorem pzt_coupling : (0.49 : ℝ) < (374e-12) ^ 2 / (18.8e-12 * (1700 * eps0)) ∧
-    (374e-12 : ℝ) ^ 2 / (18.8e-12 * (1700 * eps0)) < 0.50 := by
-  unfold eps0; norm_num
+theorem stack : (100 * (400e-12) * 100 : ℝ) = 4e-6 := by norm_num
 
-theorem stack_stroke : (100 : ℝ) * (500e-12 * 150) = 7.5e-6 := by norm_num
+theorem coupling : (0.0103 : ℝ) < (2.3e-12) ^ 2 / (4.5 * 8.854e-12 * 12.77e-12) ∧ ((2.3e-12) ^ 2 / (4.5 * 8.854e-12 * 12.77e-12) : ℝ) < 0.0105 := by
+  constructor <;> norm_num
 
-theorem watch_crystal : (2 : ℕ) ^ 15 = 32768 := by norm_num
+theorem watch : (2 : ℕ) ^ 15 = 32768 := by norm_num
 
-theorem lbf : (449 : ℝ) < 2000 / 4.4482216152605 ∧ 2000 / 4.4482216152605 < (450 : ℝ) := by norm_num
-
-/-- Piezoelectric coefficient d₁₁ of α-quartz (C/N). -/
 axiom d11 : ℝ
-/-- Our bar around 2.3 pC/N. -/
-axiom d11_bar : (2.2e-12 : ℝ) ≤ d11 ∧ d11 ≤ 2.4e-12
+axiom d14 : ℝ
+axiom e11 : ℝ
+/-- 1e−12 C/N; range of published values (our bar) -/
+axiom d11_bar : (2.25 : ℝ) ≤ d11 ∧ d11 ≤ 2.30
+axiom d14_bar : (0.57 : ℝ) ≤ d14 ∧ d14 ≤ 0.85
+/-- C/m²; range of published values (our bar) -/
+axiom e11_bar : (0.171 : ℝ) ≤ e11 ∧ e11 ≤ 0.180
 
-theorem quartz_voltage_range :
-    (11.0e3 : ℝ) < d11 * 2000 / (4.5 * eps0 * 1e-4 / 0.01) ∧
-    d11 * 2000 / (4.5 * eps0 * 1e-4 / 0.01) < 12.1e3 := by
+/-- units: GPa · 1e−12 C/N = 1e−3 C/m² -/
+def ePred (a b : ℝ) : ℝ := (2 * 39.88 * a - 17.91 * b) * 1e-3
+
+theorem e11_from_d : (0.164 : ℝ) < ePred d11 d14 ∧ ePred d11 d14 < (0.174 : ℝ) := by
   obtain ⟨a, b⟩ := d11_bar
-  have hC : (0 : ℝ) < 4.5 * eps0 * 1e-4 / 0.01 := by unfold eps0; norm_num
-  constructor
-  · rw [lt_div_iff₀ hC]; unfold eps0; nlinarith
-  · rw [div_lt_iff₀ hC]; unfold eps0; nlinarith
+  obtain ⟨p, q⟩ := d14_bar
+  unfold ePred
+  constructor <;> linarith
+
+theorem e11_within_error_bar : (0.171 : ℝ) ≤ ePred 2.30 0.67 ∧ ePred 2.30 0.67 ≤ (0.180 : ℝ) := by
+  unfold ePred; constructor <;> norm_num
+
+end
 
 end WikiPhysics.Piezoelectricity
