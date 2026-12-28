@@ -72036,6 +72036,25 @@ def _l6003():
     plt.tight_layout()
     save('L6003-1-skyrmion')
 
+@fig('L7005-1-loschmidt')
+def _l7005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); kb = 1.380649e-23
+    a = ax[0]; T = np.linspace(200, 400, 200)
+    for p, c in ((0.5, GREEN), (1, BLUE), (2, RED)): a.plot(T - 273.15, p * 101325 / (kb * T) / 1e25, color=c, lw=2.5, label=f'{p:g} atm')
+    a.plot([0], [2.68678], 'ko', ms=9); a.annotate('Loschmidt constant\n2.687', (0, 2.687), (-8, 6.2), arrowprops=dict(arrowstyle='->')); a.set_ylim(0, 8); a.set_xlabel('temperature (°C)'); a.set_ylabel('molecules per cubic metre (10²⁵)'); a.legend(); a.set_title('Any ideal gas')
+    b = ax[1]
+    r = [('1865\nfrom his size', 0.181, RED), ('same method,\nbetter input', 1.75, 'gray'), ('1873\nMaxwell', 1.9, GREEN), ('today\n(exact)', 2.68678, BLUE)]
+    b.bar(range(4), [v for _, v, _ in r], 0.6, color=[c for *_, c in r])
+    for i, (_, v, _) in enumerate(r): b.text(i, v + 0.05, f'{v:.3g}', ha='center')
+    b.set_xticks(range(4)); b.set_xticklabels([n for n, *_ in r]); b.set_ylim(0, 3.1); b.set_ylabel('molecules per cubic metre (10²⁵)'); b.set_title('Counting molecules')
+    d = ax[2]
+    r = [('interstellar gas', 1e6), ('accelerator vacuum', 2.4e10), ('air at 100 km', 1e19), ('air, 0 °C, 1 atm', 2.687e25), ('liquid nitrogen', 1.73e28), ('water', 3.34e28)]
+    d.barh(range(6), [np.log10(v) for _, v in r], color=[BLUE] * 3 + [RED] + [BLUE] * 2, height=0.6)
+    for i, (n, v) in enumerate(r): d.text(np.log10(v) + 0.4, i, f'{np.log10(v):.1f}', va='center')
+    d.set_yticks(range(6)); d.set_yticklabels([n for n, _ in r]); d.set_xlim(0, 32); d.set_xlabel('log10 of molecules per cubic metre'); d.set_title('Number densities')
+    plt.tight_layout()
+    save('L7005-1-loschmidt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

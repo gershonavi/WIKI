@@ -7540,3 +7540,7 @@ Status: proposed, not yet edited.
 ## 1802. Skyrmion
 - The section on recent developments dates the electric-field-driven skyrmion work of Ma et al. to 2019, while the cited paper (Nano Letters 19, 353-361) was published online in 2018; the year in the text and in the reference should be made consistent.
 - Status: proposed, not yet edited.
+
+## 1803. Loschmidt constant
+- No errors found in the parts read.
+- Status: proposed, not yet edited.
