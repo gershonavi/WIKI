@@ -8084,3 +8084,7 @@ Status: proposed, not yet edited.
 ## 1934. Onsager reciprocal relations
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1935. No-communication theorem
+- No errors recorded; the formulas of the article could not be read in the retrieved copy.
+- Status: proposed, not yet edited.

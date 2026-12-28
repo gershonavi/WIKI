@@ -74687,6 +74687,22 @@ def _l9006():
     plt.tight_layout()
     save('L9006-1-onsager')
 
+@fig('L9007-1-no-communication')
+def _l9007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    a.add_patch(plt.Circle((0, 0), 1, fill=False, color='#888888')); a.set_aspect('equal'); a.set_xlim(-1.35, 1.35); a.set_ylim(-1.35, 1.35); a.axis('off')
+    for (x, z), c, t, dx, dz in (((0, 1), BLUE, '|0>, 0.8', 0.07, 0.08), ((0, -1), BLUE, '|1>, 0.2', 0.07, -0.16), ((0.8, 0.6), RED, '0.5', 0.07, 0.05), ((-0.8, 0.6), RED, '0.5', -0.22, 0.05)):
+        a.annotate('', (x, z), (0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2)); a.text(x + dx, z + dz, t, color=c, fontsize=12)
+    a.plot([-0.8, 0.8], [0.6, 0.6], color=RED, ls=':'); a.plot(0, 0.6, 'o', color='black', ms=11); a.text(0.08, -0.45, 'black dot:\nthe average, the same'); a.set_title("Bob's qubit after Alice's choice")
+    b = ax[1]; t = np.linspace(0, 180, 200); s = np.sin(np.radians(t) / 2)**2 / 2
+    b.plot(t, s, color=BLUE, lw=2.4, label='both +'); b.plot(t, 0.5 - s, color=GREEN, lw=2.4, label='Alice -, Bob +'); b.plot(t, 0 * t + 0.5, color='black', lw=3, label='Bob +, all together')
+    b.set_xlabel('angle between the two directions (degrees)'); b.set_ylabel('probability'); b.set_ylim(0, 0.6); b.set_title('Singlet pair'); b.legend(loc='lower center')
+    c = ax[2]; v = [-0.077, -0.066, 0.086, 0.052]; e = [0.041, 0.039, 0.040, 0.040]
+    c.errorbar(range(4), v, yerr=e, fmt='o', color=RED, capsize=5, ms=8, label='measured, one standard error'); c.axhline(0, color='black', lw=1.5); c.set_xticks(range(4)); c.set_xticklabels(['A on B0', 'A on B1', 'B on A0', 'B on A1'])
+    c.set_xlim(-0.6, 3.6); c.set_ylim(-0.2, 0.2); c.set_ylabel('shift of the average'); c.set_title('Signalling test, Delft data (1242 events)'); c.legend(loc='upper left')
+    plt.tight_layout()
+    save('L9007-1-no-communication')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
