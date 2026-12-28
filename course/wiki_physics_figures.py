@@ -70132,6 +70132,26 @@ def _l2362():
     plt.tight_layout()
     save('L2362-1-wick-theorem')
 
+@fig('H1050-1-crystal')
+def _h1050():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; rng = np.random.default_rng(3)
+    g = np.array([(i, j) for i in range(8) for j in range(9)], float); a.scatter(g[:, 0], g[:, 1], s=95, color=BLUE)
+    a.add_patch(Rectangle((2, 3), 1, 1, fill=False, ec=RED, lw=2.4)); a.text(3.5, 9.0, 'crystal', ha='center', color=BLUE)
+    p = g + np.array([9.6, 0]) + rng.normal(0, .16, g.shape); lo, hi = np.array([9.6, 0]), np.array([16.6, 8])
+    for _ in range(900):
+        d = p[:, None] - p[None]; r = np.sqrt((d ** 2).sum(-1)) + np.eye(len(p)); f = np.where(r < 1.0, 1.0 - r, 0) - np.eye(len(p)) * 0; np.fill_diagonal(f, 0); p += .3 * (d / r[..., None] * f[..., None]).sum(1) + rng.normal(0, .055 if _ < 700 else 0, p.shape); p = np.clip(p, lo, hi)
+    a.scatter(p[:, 0], p[:, 1], s=95, color=ORANGE); a.text(13.1, 9.0, 'glass', ha='center', color=ORANGE); a.set_xlim(-.6, 17.2); a.set_ylim(-.6, 9.8); a.set_aspect('equal'); a.axis('off'); a.set_title('Order and disorder (unit cell in red)')
+    b = ax[1]; s = 'L'
+    while len(s) < 60: s = ''.join('LS' if ch == 'L' else 'L' for ch in s)
+    ph = (1 + 5 ** .5) / 2; st = np.array([ph if ch == 'L' else 1 for ch in s[:59]]); st /= st.mean(); x1 = np.arange(60.); x2 = np.r_[0, np.cumsum(st)]; x3 = np.sort(rng.uniform(0, 59, 60)); q = np.linspace(.12, 2.5, 5000)
+    for x, col, lab, o in ((x1, BLUE, 'periodic', 2.2), (x2, GREEN, 'Fibonacci', 1.1), (x3, ORANGE, 'random', 0)):
+        I = abs(np.exp(2j * np.pi * np.outer(q, x)).sum(1)) ** 2 / 3600; b.plot(q, I + o, color=col, lw=1.3); b.text(2.52, o + .3, lab, color=col, ha='right', fontsize=11, bbox=dict(fc='white', ec='none', pad=1, alpha=.8))
+    b.set_xlabel(r'$q\bar a/2\pi$'); b.set_ylabel(r'intensity $/N^2$ (shifted)'); b.set_ylim(-.05, 3.35); b.set_title('Diffraction from 60 atoms in a row')
+    c_ = ax[2]; r = np.linspace(2.05, 7, 400); K = 14.39964; A = 1.74756 * K; r0 = 2.82; B = A * r0 ** 7 / 8
+    c_.plot(r, -A / r, color=BLUE, ls='--', label='attraction (Madelung)'); c_.plot(r, B / r ** 8, color=RED, ls='--', label='repulsion'); c_.plot(r, -A / r + B / r ** 8, color=INK, lw=2.4, label='total'); c_.plot(r0, -A / r0 * 7 / 8, 'o', color=GREEN, ms=9); c_.text(r0 + .15, -A / r0 * 7 / 8 - .9, '2.82 A, -7.8 eV', color=GREEN); c_.axhline(0, color=GREY, lw=.8); c_.set_ylim(-11, 6); c_.set_xlabel('Na-Cl distance (angstrom)'); c_.set_ylabel('energy per ion pair (eV)'); c_.set_title('What holds salt together'); c_.legend(frameon=False)
+    plt.tight_layout()
+    save('H1050-1-crystal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

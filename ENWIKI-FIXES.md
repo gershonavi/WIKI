@@ -7130,3 +7130,7 @@ Status: proposed, not yet edited.
 ## 1701. Wick's theorem
 - "There are any other possible definitions of normal ordering" should read "There are many other possible definitions".
 - Status: proposed, not yet edited.
+
+## 1702. Crystal
+- Wax is listed among the amorphous solids in the lead part, while the section on bonding gives fats, lipids and wax as examples of molecular crystals. One of the two statements needs a qualification (most waxes are partly crystalline).
+- Status: proposed, not yet edited.
