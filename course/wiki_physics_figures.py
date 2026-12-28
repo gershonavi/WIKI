@@ -70609,6 +70609,24 @@ def _l4471():
     plt.tight_layout()
     save('L4471-1-neutron-flux')
 
+@fig('H1057-1-selection-rules')
+def _h1057():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; y = {1: 0, 2: 6.2, 3: 9.2, 4: 11}
+    for l in range(4):
+        for n in range(max(1, l + 1), 5): a.plot([l * 1.3, l * 1.3 + .8], [y[n]] * 2, color=INK, lw=2.4); a.text(l * 1.3 + .4, y[n] + .18, '%d%s' % (n, 'spdf'[l]), ha='center', fontsize=10)
+    for (n1, l1), (n2, l2) in (((2, 1), (1, 0)), ((3, 1), (1, 0)), ((3, 0), (2, 1)), ((3, 2), (2, 1)), ((4, 3), (3, 2)), ((4, 1), (3, 2))): arrow(a, (l1 * 1.3 + .4, y[n1] - .05), (l2 * 1.3 + (.7 if l2 < l1 else .3), y[n2] + .05), c=BLUE, lw=1.5)
+    arrow(a, (.12, 6.15), (.12, .1), c=RED, lw=1.8, ls='--'); a.text(.18, 3, '2s-1s\nforbidden', color=RED, fontsize=10); a.set_xlim(-.2, 5); a.set_ylim(-.6, 12.2); a.axis('off'); a.set_title(r'Hydrogen: $\Delta\ell=\pm1$ (levels not to scale)')
+    b = ax[1]; z = np.linspace(-10, 10, 600); r = abs(z); s1 = np.exp(-r); s2 = (1 - r / 2) * np.exp(-r / 2); p2 = z * np.exp(-r / 2) / 2
+    F1, F2 = s1 * z * s2, s1 * z * p2
+    b.plot(z, F1 * 2, color=RED, lw=2, label='1s $\\cdot z\\cdot$ 2s  (odd)'); b.fill_between(z, F1 * 2, color=RED, alpha=.2); b.plot(z, F2 + .9, color=BLUE, lw=2, label='1s $\\cdot z\\cdot$ 2p  (even)'); b.fill_between(z, F2 + .9, .9, color=BLUE, alpha=.2); b.axhline(0, color=GREY, lw=.8); b.axhline(.9, color=GREY, lw=.8); b.set_xlim(-8, 8); b.set_ylim(-.65, 1.75); b.set_yticks([]); b.set_xlabel('$z$ (Bohr radii)'); b.legend(frameon=False, loc='upper left'); b.set_title('Why the integral vanishes'); b.text(4.2, 1.0, 'area > 0', color=BLUE); b.text(4.2, .1, 'area = 0', color=RED)
+    c_ = ax[2]; B0, B1, nu0 = 10.44, 10.136, 2885.98; kT = .695 * 300
+    for J in range(0, 12):
+        w = lambda j: np.exp(-B0 * j * (j + 1) / kT); R = nu0 + 2 * B1 + (3 * B1 - B0) * J + (B1 - B0) * J * J; c_.plot([R, R], [0, (J + 1) * w(J)], color=BLUE, lw=2.2)
+        if J: Pp = nu0 - (B0 + B1) * J + (B1 - B0) * J * J; c_.plot([Pp, Pp], [0, J * w(J)], color=GREEN, lw=2.2)
+    c_.annotate('no line here\n($\\Delta J=0$)', (nu0, .05), (nu0, 2.55), ha='center', color=RED, arrowprops=dict(arrowstyle='->', color=RED)); c_.text(2755, 2.1, '$\\Delta J=-1$', color=GREEN); c_.text(2985, 2.45, '$\\Delta J=+1$', color=BLUE); c_.set_xlim(2600, 3110); c_.set_ylim(0, 3.1); c_.set_xlabel('wavenumber (1/cm)'); c_.set_ylabel('absorption (calculated)'); c_.set_title('HCl vibration-rotation band')
+    plt.tight_layout()
+    save('H1057-1-selection-rules')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
