@@ -73157,6 +73157,17 @@ def _h4018():
     plt.tight_layout()
     save('H4018-1-first-law')
 
+@fig('H4020-1-youngs-modulus')
+def _h4020():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; e = np.linspace(0, .012, 400)
+    a.plot(e * 100, np.where(e < .0018, 200 * e, .36 + .02 * (1 - np.exp(-(e - .0018) / .002)) * np.ones_like(e)) * 1e3, color=BLUE, lw=2.4, label='steel ($E=200$ GPa)'); a.plot(e * 100, np.where(e < .003, 69 * e, .207 + .05 * (1 - np.exp(-(e - .003) / .004))) * 1e3, color=GREEN, lw=2.4, label='aluminium alloy (69)'); g = e[e < .0009 * 1]; g = np.linspace(0, .0011, 50); a.plot(g * 100, 70 * g * 1e3, color=RED, lw=3, ls='--', label='glass (70, then breaks)'); a.scatter([.11], [77], color=RED, marker='x', s=80, zorder=5)
+    a.plot(e * 100, .05 * e * 1e3, color=ORANGE, lw=2.4, label='rubber (0.05)'); a.plot([.04, .14, .14], [80, 80, 280], color=INK, lw=1.2, ls=':'); a.text(.17, 290, 'slope $=E$', fontsize=11); a.set_xlabel('strain (%)'); a.set_ylabel('stress (MPa)'); a.set_title('Stress and strain (schematic)'); a.legend(frameon=False, loc='upper right', fontsize=10, bbox_to_anchor=(1, .52)); a.set_ylim(-8, 430)
+    b = ax[1]; b.axis('off'); b = f_.add_subplot(1, 3, 2, projection='polar'); c11, c12, c44 = 165.7, 63.9, 79.6; D = (c11 - c12) * (c11 + 2 * c12); s11, s12, s44 = (c11 + c12) / D, -c12 / D, 1 / c44; t = np.linspace(0, 2 * np.pi, 400); u = np.array([np.cos(t), np.sin(t), 0 * t]); E = lambda u: 1 / (s11 - 2 * (s11 - s12 - s44 / 2) * (u[0] ** 2 * u[1] ** 2 + u[1] ** 2 * u[2] ** 2 + u[2] ** 2 * u[0] ** 2))
+    b.plot(t, E(u), color=BLUE, lw=2.6); b.scatter([0, np.pi / 4], [E(np.array([1, 0, 0.])), E(np.array([1, 1, 0.]) / np.sqrt(2))], color=RED, zorder=5, s=45); b.text(.0, 142, '130', color=RED, fontsize=11, va='bottom'); b.text(np.pi / 4, 182, '169', color=RED, fontsize=11); b.set_rmax(200); b.set_rticks([50, 100, 150]); b.set_rlabel_position(200); b.set_xticks(np.arange(4) * np.pi / 2); b.set_xticklabels(['[100]', '[010]', '', '']); b.set_title('Silicon crystal: $E$ (GPa) by direction', pad=14)
+    q = ax[2]; q.errorbar([162], [2], xerr=[14], fmt='o', color=RED, ms=9, capsize=6, lw=2); q.scatter([165.86], [1], s=90, color=BLUE, marker='s'); q.scatter([159.55], [0], s=90, color=GREEN, marker='s'); q.axvspan(148, 176, color=RED, alpha=.08); q.set_yticks([0, 1, 2]); q.set_yticklabels(['computed:\nsame stress', 'computed:\nsame strain', 'measured\n(43 specimens)']); q.set_ylim(-.6, 2.6); q.set_xlim(140, 184); q.set_xlabel('Young\'s modulus (GPa)'); q.set_title('Polycrystalline silicon')
+    plt.tight_layout()
+    save('H4020-1-youngs-modulus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
