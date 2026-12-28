@@ -74833,6 +74833,24 @@ def _l6124():
     plt.tight_layout()
     save('L6124-1-sonochemistry')
 
+@fig('L6125-1-special-unitary-group')
+def _l6125():
+    fig_ = plt.figure(figsize=(16, 4.9)); a = fig_.add_subplot(1, 3, 1); N = np.arange(1, 6); a.bar(N, 2 / 3 * N * 1.1, color=[RED if n == 3 else '#b9c7dd' for n in N], width=0.6); a.axhspan(2.224 - 0.108, 2.224 + 0.108, color='#e08a00', alpha=0.45); a.text(0.6, 2.42, 'measured: 2.22 +- 0.09', color='#b36b00', fontsize=12)
+    for n in N: a.text(n, 2 / 3 * n * 1.1 / 2, '%.2f' % (2 / 3 * n * 1.1), ha='center', color='white' if n == 3 else 'k', fontsize=11)
+    a.set_xlabel('number of colours N'); a.set_ylabel('hadrons / muon pairs (R)'); a.set_title('Counting colours at 3.65 GeV')
+    a = fig_.add_subplot(1, 3, 2); x = np.arange(2, 9); a.plot(x, x**2 - 1, 'o-', color=BLUE, lw=2.2, label='number of gluons, N$^2$ - 1'); a.set_ylabel('number of gluons', color=BLUE); a.set_xlabel('N'); b = a.twinx(); b.plot(x, x, 's-', color=RED, lw=2.2, label='force on a gluon, N'); b.plot(x, (x**2 - 1) / 2 / x, '^-', color=GREEN, lw=2.2, label='force on a quark, (N$^2$ - 1)/2N'); b.set_ylabel('colour factor'); b.set_ylim(0, 12); a.set_ylim(0, 90); a.axvline(3, color='gray', ls=':'); h1, l1 = a.get_legend_handles_labels(); h2, l2 = b.get_legend_handles_labels(); a.legend(h1 + h2, l1 + l2, fontsize=10.5, loc='upper left'); a.set_title('How things grow with N')
+    a = fig_.add_subplot(1, 3, 3, projection='3d')
+    E = np.eye(4); B = np.array([[1, -1, 0, 0], [1, 1, -2, 0], [1, 1, 1, -3]]) / np.sqrt([[2], [6], [12]])
+    P = {(i, j): B @ (E[i] - E[j]) for i in range(4) for j in range(4) if i != j}
+    k = list(P)
+    for i in range(len(k)):
+        for j in range(i):
+            if abs(np.linalg.norm(P[k[i]] - P[k[j]]) - np.sqrt(2)) < 1e-6: q = np.array([P[k[i]], P[k[j]]]); a.plot(*q.T, color='#999999', lw=0.9)
+    for (i, j), v in P.items(): a.scatter(*v, color=RED if i < 3 and j < 3 else BLUE, s=70, depthshade=False)
+    a.scatter([], [], [], color=RED, s=60, label='the six of SU(3)'); a.scatter([], [], [], color=BLUE, s=60, label='six more in SU(4)'); a.legend(fontsize=10.5, loc='upper right'); a.set_title('Root systems'); a.view_init(20, 28); a.set_xticks([]); a.set_yticks([]); a.set_zticks([])
+    plt.tight_layout()
+    save('L6125-1-special-unitary-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
