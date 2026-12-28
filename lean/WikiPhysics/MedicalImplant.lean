@@ -16,6 +16,8 @@ The two numbers come from different groups of patients, so this is a statement a
 
 Not checked: the biological response of bone, fatigue. The moduli are quoted in the English article; wear rate, debris size, joint force
 and battery figures are typical values from memory.
+* `stem_stress`, `stem_share`: bending stress of a 14 mm stem alone and with the bone; `weibull_ratio`: 0.579 lies between 0.894⁵ and 0.894^{4.8}, and 4.88 between (5/3)³ and (5/3)⁴;
+* `resonant_wire`. The lever arm 40 mm, the fatigue limits and the tissue permittivity are rounded typical values from memory.
 -/
 
 namespace WikiPhysics.MedicalImplant
@@ -71,6 +73,15 @@ theorem constant_rate_outside_error_bar : 2 * S25 ^ 3 < S15 ^ 5 := by
 
 /-- the constant-rate extrapolation 0.83: 0.83³ = 0.572 is close to 0.894⁵ = 0.571 -/
 theorem extrapolation : (0.829 : ℝ) ^ 3 < 0.894 ^ 5 ∧ (0.894 : ℝ) ^ 5 < 0.830 ^ 3 := by constructor <;> norm_num
+
+theorem stem_stress : |(80 * 0.007 / (3.14159 * 0.014 ^ 4 / 64) / 1e6 : ℝ) - 297| < 1 := by rw [abs_lt]; constructor <;> norm_num
+theorem stem_share : |(110 * 14 ^ 4 / (18 * (30 ^ 4 - 14 ^ 4) + 110 * 14 ^ 4) : ℝ) - 0.233| < 0.001 ∧
+    |(210 * 14 ^ 4 / (18 * (30 ^ 4 - 14 ^ 4) + 210 * 14 ^ 4) : ℝ) - 0.367| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem weibull_ratio : (0.894 : ℝ) ^ 5 < 0.579 ∧ (0.579 : ℝ) ^ 5 < 0.894 ^ 24 ∧ (5 / 3 : ℝ) ^ 3 < 4.88 ∧ (4.88 : ℝ) < (5 / 3) ^ 4 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+theorem resonant_wire : (0.52 : ℝ) ^ 2 < (2.998e8 / 6.39e7) ^ 2 / 80 ∧ ((2.998e8 / 6.39e7) ^ 2 / 80 : ℝ) < 0.53 ^ 2 := by
+  constructor <;> norm_num
 
 end
 
