@@ -6448,3 +6448,7 @@ Status: proposed, not yet edited.
 ## 1534. Larmor precession
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1535. Marian Smoluchowski
+- No errors found.
+- Status: proposed, not yet edited.

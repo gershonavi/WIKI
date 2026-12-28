@@ -66792,6 +66792,19 @@ def _h2036():
     plt.tight_layout()
     save('H2036-1-larmor-precession')
 
+@fig('L5446-1-smoluchowski')
+def _l5446():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={'width_ratios': [1.25, 1]})
+    a = ax[0]; ev = [(1872, 'born near Vienna', 0), (1895, 'doctorate, University of Vienna', 0), (1899, 'moves to Lwow', 0), (1904, 'density fluctuations in gases', 1), (1906, 'theory of Brownian motion', 1), (1908, 'critical opalescence; Haitinger Prize', 1), (1912, 'the mechanical demon fails', 1), (1913, 'chair in Krakow', 0), (1916, 'coagulation equation', 1), (1917, 'dies in an epidemic, aged 45', 0)]
+    y = np.arange(len(ev))[::-1]; a.plot([0, 0], [-0.4, len(ev)-0.6], color=GREY, lw=2)
+    for yy, (yr, t, s) in zip(y, ev): a.plot(0, yy, 'o', color=RED if s else BLUE, ms=9); a.text(-0.04, yy, str(yr), ha='right', va='center', fontsize=11); a.text(0.04, yy, t, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1); a.axis('off'); a.set_title('Marian Smoluchowski (science in red)')
+    a = ax[1]; rng = np.random.default_rng(11); n = np.arange(501)
+    for c_ in (BLUE, GREEN, ORANGE, RED): a.plot(n, np.r_[0, np.cumsum(rng.choice([-1, 1], 500))], color=c_, lw=1.4)
+    a.plot(n, np.sqrt(n), color=INK, lw=2, ls='--', label='square root of the number of steps'); a.plot(n, -np.sqrt(n), color=INK, lw=2, ls='--'); a.set_xlabel('steps'); a.set_ylabel('distance from the start (steps)'); a.legend(fontsize=10, loc='upper left'); a.set_ylim(-62, 72); a.set_title('Random kicks do not cancel')
+    plt.tight_layout()
+    save('L5446-1-smoluchowski')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
