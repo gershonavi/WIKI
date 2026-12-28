@@ -73115,6 +73115,19 @@ def _l6023():
     plt.tight_layout()
     save('L6023-1-periodic-boundary')
 
+@fig('L7020-1-biomaterial')
+def _l7020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = [('brain', 5e2, BLUE), ('hydrogel', 1e4, RED), ('cartilage', 1e6, BLUE), ('silicone', 2e6, RED), ('polyethylene', 1e9, RED), ('cortical bone', 1.8e10, BLUE), ('titanium alloy', 1.1e11, RED), ('cobalt-chrome', 2.3e11, RED), ('alumina', 3.8e11, RED)]
+    for i, (n, v, c) in enumerate(r): a.barh(i, np.log10(v) - 2, left=2, color=c, height=0.6)
+    a.set_yticks(range(len(r))); a.set_yticklabels([n for n, *_ in r]); a.set_xlabel("log10 of Young's modulus in pascal"); a.plot([], [], color=BLUE, lw=6, label='tissue'); a.plot([], [], color=RED, lw=6, label='biomaterial'); a.legend(loc='lower right'); a.set_xlim(2, 13.5); a.set_title('Soft and stiff')
+    b = ax[1]; p = np.linspace(0, 0.9, 200); b.plot(p * 100, 110 * (1 - p)**2, color=BLUE, lw=2.8, label='porous titanium'); b.axhspan(12, 20, color=GREEN, alpha=0.3, label='cortical bone'); b.plot([59.5], [18], 'o', color=RED, ms=9); b.set_xlabel('empty space (%)'); b.set_ylabel("Young's modulus (GPa)"); b.legend(); b.set_title('Holes make metal softer')
+    d = ax[2]; t = np.linspace(0, 40, 300); M = 100 * 0.5**(t / 4)
+    d.plot(t, M, color=BLUE, lw=2.8, label='chain length'); s = np.clip(1 - 12.5 / M, 0, None) / (1 - 0.125) * 100; d.plot(t, s, color=RED, lw=2.8, label='strength (model)'); d.plot(t, 100 / (1 + np.exp((t - 26) / 2.5)), color=GREEN, lw=2.8, label='mass (sketch)'); d.axvline(12, color='gray', ls=':'); d.set_xlabel('weeks in the body'); d.set_ylabel('% of the initial value'); d.legend(loc='upper right'); d.set_title('A screw that disappears')
+    plt.tight_layout()
+    save('L7020-1-biomaterial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

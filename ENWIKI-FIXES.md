@@ -7772,3 +7772,7 @@ Status: proposed, not yet edited.
 ## 1858. Periodic boundary conditions
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1859. Biomaterial
+- No errors found in the parts read.
+- Status: proposed, not yet edited.
