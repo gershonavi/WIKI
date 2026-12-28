@@ -66534,6 +66534,24 @@ def _l2330():
     plt.tight_layout()
     save('L2330-1-strange-attractor')
 
+@fig('L4442-1-witt-algebra')
+def _l4442():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.2))
+    g = np.linspace(-1.9, 1.9, 60); X, Y = np.meshgrid(g, g); Z = X + 1j * Y
+    th = np.linspace(0, 2 * np.pi, 400); w = np.exp(1j * th)
+    for a, n, t, name in [(ax[0], 0, 0.35, 'n = 0: stretching'), (ax[1], 1, 0.35, 'n = 1: circles stay circles'), (ax[2], 2, 0.16, 'n = 2: the circle is bent')]:
+        V = Z**(n + 1)
+        a.streamplot(X, Y, V.real, V.imag, color='#b8c4d8', density=0.9, linewidth=0.8, arrowsize=0.9)
+        a.plot(w.real, w.imag, color=BLUE, lw=2, label='unit circle')
+        if n == 0: q = w * np.exp(t)
+        else:
+            q = w / (1 - n * t * w**n)**(1 / n)
+        a.plot(q.real, q.imag, color=RED, lw=2, label='after a short flow')
+        a.set_xlim(-1.9, 1.9); a.set_ylim(-1.9, 1.9); a.set_aspect('equal'); a.set_title(name); a.set_xticks([-1, 0, 1]); a.set_yticks([-1, 0, 1])
+        a.legend(fontsize=9, loc='upper left')
+    plt.tight_layout()
+    save('L4442-1-witt-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
