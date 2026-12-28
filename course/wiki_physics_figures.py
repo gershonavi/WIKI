@@ -69822,6 +69822,18 @@ def _h2063():
     plt.tight_layout()
     save('H2063-1-synchrotron')
 
+@fig('H3060-1-joule')
+def _h3060():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5), gridspec_kw=dict(width_ratios=[1.5, 1, 1])); a = ax[0]
+    D = [('photon of green light', 3.7e-19), ('flying mosquito', 1.6e-7), ('LHC proton (7 TeV)', 1.12e-6), ('apple lifted 1 m', 1), ('AA battery', 1.35e4), ('car at 100 km/h', 3.86e5), ('1 kWh', 3.6e6), ('food for a day', 8.4e6), ('1 tonne of TNT', 4.184e9), ('Hiroshima bomb', 6.3e13), ('world energy use, 2021', 4.39e20), ('Sun, one second', 4e26)]
+    y = np.arange(len(D)); v = [d[1] for d in D]; a.hlines(y, 1e-21, v, color='#c9d7f0', lw=3); a.plot(v, y, 'o', color=BLUE, ms=8); a.set_xscale('log'); a.set_yticks(y); a.set_yticklabels([d[0] for d in D]); a.axvline(1, color=RED, ls='--', lw=1.2); a.set_xlim(1e-21, 1e29); a.set_xlabel('energy (J)'); a.set_title('Forty-five powers of ten')
+    b = ax[1]; b.fill_between([0, 1], [1, 1], color=BLUE, alpha=.3); b.plot([0, 1], [1, 1], color=BLUE, lw=2.4, label='constant force 1 N: 1 J'); x = np.linspace(1.3, 2.3, 50); b.fill_between(x, 2 * (x - 1.3), color=GREEN, alpha=.3); b.plot(x, 2 * (x - 1.3), color=GREEN, lw=2.4, label='spring, 0 to 2 N: 1 J')
+    b.text(.5, .5, '1 J', ha='center', fontsize=15); b.text(1.95, .5, '1 J', ha='center', fontsize=15); b.set_xticks([0, 1, 1.3, 2.3]); b.set_xticklabels(['0', '1', '0', '1']); b.set_ylim(0, 2.7); b.set_xlabel('distance (m)'); b.set_ylabel('force (N)'); b.legend(loc='upper left', fontsize=10); b.set_title('Work is the area under the force')
+    c = ax[2]; J = [('water', 772.692), ('mercury 1', 772.814), ('mercury 2', 775.352), ('cast iron 1', 776.045), ('cast iron 2', 773.930)]
+    c.plot([q[1] for q in J], range(5), 'o', color=RED, ms=9); c.set_yticks(range(5)); c.set_yticklabels([q[0] for q in J]); c.axvline(777.95, color=BLUE, lw=2, label='modern value, water at 15 °C'); c.set_xlim(770, 780); c.set_ylim(-.6, 5.4); c.legend(loc='upper left', fontsize=10); c.set_xlabel('ft·lbf to heat 1 lb of water by 1 °F'); c.set_title("Joule's five series, 1850")
+    plt.tight_layout()
+    save('H3060-1-joule')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
