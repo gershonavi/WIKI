@@ -66186,6 +66186,23 @@ def _h3026():
     plt.tight_layout()
     save('H3026-1-net-force')
 
+@fig('L5439-1-geostrophic-wind')
+def _l5439():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; f = 1.0313e-4; ug = 10; t = np.linspace(0, 45*3600, 3000)
+    a.plot(ug*(t-np.sin(f*t)/f)/1e3, ug*(1-np.cos(f*t))/f/1e3, color=BLUE, lw=2.3, label='no friction')
+    k = 5e-5; u = v = 0.0; x = y = 0.0; X = []; Y = []; dt = t[1]
+    for _ in t: X.append(x); Y.append(y); du = f*v-k*u; dv = f*(ug-u)-k*v; u += dt*du; v += dt*dv; x += dt*u; y += dt*v
+    a.plot(np.array(X)/1e3, np.array(Y)/1e3, color=RED, lw=2.3, label='with friction')
+    for yy in range(0, 901, 150): a.axhline(yy, color=GREY, lw=0.7)
+    a.text(1580, 905, 'low pressure', ha='right', fontsize=10); a.text(1580, -75, 'high pressure', ha='right', fontsize=10); a.set_ylim(-110, 1000); a.set_xlabel('distance along the isobars (km)'); a.set_ylabel('distance towards low pressure (km)'); a.legend(fontsize=9, loc='upper left', framealpha=1); a.set_title('Air released from rest')
+    a = ax[1]; L = np.linspace(4, 80, 300); a.plot(L, 400/3e5/1.2/(2*7.2921e-5*np.sin(np.radians(L))), color=BLUE, lw=2.4); a.axvspan(0, 15, color=RED, alpha=0.12); a.text(7.5, 5, 'not\nvalid', ha='center', color=RED, fontsize=10); a.plot(45, 10.77, 'o', color=INK); a.text(46, 13, '10.8 m/s at 45 degrees', fontsize=10)
+    a.set_xlim(0, 80); a.set_ylim(0, 80); a.set_xlabel('latitude (degrees)'); a.set_ylabel('geostrophic wind (m/s)'); a.set_title('4 hPa per 300 km')
+    a = ax[2]; b = f*5e5; g = np.linspace(0, 40, 300); a.plot(g, g, color=GREY, ls='--', lw=1.8, label='geostrophic'); a.plot(g, -b/2+np.sqrt(b*b/4+b*g), color=BLUE, lw=2.4, label='around a low'); gg = np.linspace(0, b/4, 300); a.plot(gg, b/2-np.sqrt(np.maximum(b*b/4-b*gg, 0)), color=RED, lw=2.4, label='around a high'); a.plot(b/4, b/2, 'o', color=RED); a.text(b/4+1, b/2, 'no solution beyond\n12.9 m/s', fontsize=10, va='center')
+    a.set_xlabel('geostrophic wind (m/s)'); a.set_ylabel('actual wind (m/s)'); a.legend(fontsize=10); a.set_title('Curved flow, radius 500 km')
+    plt.tight_layout()
+    save('L5439-1-geostrophic-wind')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
