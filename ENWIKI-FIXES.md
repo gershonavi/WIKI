@@ -8060,3 +8060,7 @@ Status: proposed, not yet edited.
 ## 1928. Optical theorem
 - The reference to Jackson, Classical Electrodynamics (3rd ed.), names "Hamilton Printing Company" as the publisher; that is the printer, the publisher is Wiley.
 - Status: proposed, not yet edited.
+
+## 1929. Birefringence
+- Table of uniaxial materials, magnesium fluoride: the indices 1.380 and 1.385 give Δn = +0.005, while the table shows +0.006. Check the source and the live text before editing.
+- Status: proposed, not yet edited.

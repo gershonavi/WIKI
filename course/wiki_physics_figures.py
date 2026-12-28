@@ -74578,6 +74578,19 @@ def _l6122():
     plt.tight_layout()
     save('L6122-1-optical-theorem')
 
+@fig('H4043-1-birefringence')
+def _h4043():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; o, e_ = 1.6584, 1.4864
+    a.add_patch(Polygon([(0, 0), (5, 0), (5.6, 2), (.6, 2)], fc='#dcecfb', ec=INK, lw=1.4)); sh = 2 * np.tan(np.radians(6.23)) * 1
+    a.plot([2.8, 2.8], [3, 0], color=BLUE, lw=2.6); arrow(a, (2.8, 0), (2.8, -.9), c=BLUE, lw=2.6, ms=18); a.plot([2.8, 2.8 + sh], [2, 0], color=RED, lw=2.6); arrow(a, (2.8 + sh, 0), (2.8 + sh, -.9), c=RED, lw=2.6, ms=18)
+    a.text(1.05, -.7, 'ordinary', color=BLUE, fontsize=13); a.text(3.2, -.7, 'extraordinary', color=RED, fontsize=13); arrow(a, (4.35, .55), (5.0, 1.21), c=GREEN, lw=2); a.text(3.6, .25, 'optic axis', color=GREEN, fontsize=12); a.text(3.1, 1.35, r'$6.2^\circ$', color=RED, fontsize=13); a.set_xlim(-.2, 6); a.set_ylim(-1.1, 3.1); a.set_aspect('equal'); a.axis('off'); a.set_title('Calcite, normal incidence')
+    b = ax[1]; t = np.radians(np.linspace(0, 90, 200)); n = 1 / np.sqrt(np.cos(t) ** 2 / o ** 2 + np.sin(t) ** 2 / e_ ** 2); b.axhline(o, color=BLUE, lw=2.4); b.plot(np.degrees(t), n, color=RED, lw=2.4); b.text(50, 1.664, '$n_o=1.658$', color=BLUE, fontsize=12); b.text(20, 1.56, r'$n(\theta)$, extraordinary', color=RED, fontsize=12); b.set_ylim(1.46, 1.69); b.set_xlabel('angle from the optic axis (degrees)'); b.set_ylabel('refractive index'); b.set_title('Two indices')
+    r = ax[2]; d = np.linspace(0, 1500, 600)
+    for l, c in ((450, '#2f6be0'), (550, '#2ea043'), (650, '#d1242f')): r.plot(d, np.sin(np.pi * d / l) ** 2, color=c, lw=2, label=f'{l} nm')
+    r.axvline(450, color=GREY, ls='--', lw=1.2); r.text(465, 1.03, 'tape: 450 nm', fontsize=10); r.set_ylim(0, 1.25); r.legend(frameon=False, loc='upper right', ncol=3, fontsize=10); r.set_xlabel(r'retardation $\Delta n\,d$ (nm)'); r.set_ylabel('transmitted fraction'); r.set_title('Between crossed polarizers')
+    plt.tight_layout()
+    save('H4043-1-birefringence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
