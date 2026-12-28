@@ -7043,3 +7043,7 @@ Status: proposed, not yet edited.
 - Birthplace is given as "Munich, Bavaria, Weimar Republic"; in 1899 Bavaria was part of the German Empire.
 - The 1928 paper on the mathematical foundations of quantum mechanics was written by D. Hilbert, J. von Neumann and L. Nordheim ("Über die Grundlagen der Quantenmechanik", Math. Ann. 98, 1928), not with Wigner. (Check the exact wording before editing.)
 - Status: proposed, not yet edited.
+
+## 1681. Ernest Marsden
+- The place of birth is inconsistent: the infobox has Rishton, Lancashire, the text Manchester.
+- Status: proposed, not yet edited.

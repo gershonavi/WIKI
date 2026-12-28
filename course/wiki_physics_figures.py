@@ -69727,6 +69727,28 @@ def _l4461():
     c.set_xlabel('fraction x of the second metal'); c.set_ylabel('extra resistivity (relative): x(1 − x)'); c.set_title("Nordheim's rule for disordered alloys")
     save('L4461-1-lothar-nordheim')
 
+@fig('L4462-1-ernest-marsden')
+def _l4462():
+    fig_ = plt.figure(figsize=(16, 7)); gs = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.38)
+    a = fig_.add_subplot(gs[0, :]); a.axhline(0, color='k', lw=1.5)
+    ev = [(1889, 'born in\nLancashire'), (1909, 'alphas\nbounce back'), (1913, 'test of the\nscattering law'), (1915, 'professor in\nWellington'), (1926, 'heads the new\nresearch department'), (1939, 'radioactive tracers,\nthen radar'), (1947, 'liaison officer\nin London'), (1958, 'knighted'), (1970, 'dies near\nWellington')]
+    for i, (y, t) in enumerate(ev):
+        s = 1 if i % 2 == 0 else -1
+        a.plot([y, y], [0, 0.45 * s], color=BLUE, lw=1.2); a.plot([y], [0], 'o', color=RED)
+        a.text(y, 0.52 * s, f'{y}\n{t}', ha='center', va='bottom' if s > 0 else 'top', fontsize=9.5)
+    a.set_ylim(-1.7, 1.7); a.set_xlim(1885, 1975); a.axis('off'); a.set_title('Ernest Marsden, 1889–1970')
+    th = np.linspace(8, 175, 400); f = 1 / np.sin(np.radians(th) / 2)**4; f0 = 1 / np.sin(np.radians(45))**4
+    soft = np.exp(-(th / 9.0)**2) * f[0] / np.exp(-(th[0] / 9.0)**2)
+    b = fig_.add_subplot(gs[1, 0])
+    b.semilogy(th, f / f0, color=BLUE, lw=2.4, label='nucleus: Rutherford formula'); b.semilogy(th, soft / f0, color=RED, lw=2, ls='--', label='spread-out charge (illustration)')
+    q = np.array([15, 45, 90, 150]); b.semilogy(q, 1 / np.sin(np.radians(q) / 2)**4 / f0, 'o', color='k')
+    b.set_ylim(1e-1, 2e4); b.set_xlabel('scattering angle (degrees)'); b.set_ylabel('particles per detector area (90° = 1)'); b.legend(fontsize=9); b.set_title('How many reach each angle')
+    c = fig_.add_subplot(gs[1, 1])
+    s4 = np.sin(np.radians(th) / 2)**4
+    c.plot(th, f * s4, color=BLUE, lw=2.4, label='nucleus: a constant'); c.plot(th, soft * s4, color=RED, lw=2, ls='--', label='spread-out charge')
+    c.set_ylim(0, 1.6); c.set_xlabel('scattering angle (degrees)'); c.set_ylabel('count × sin⁴(angle / 2)'); c.legend(fontsize=9); c.set_title('The test: does the product stay constant?')
+    save('L4462-1-ernest-marsden')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
