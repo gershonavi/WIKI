@@ -1801,3 +1801,4 @@ import WikiPhysics.ThermalWavelength
 import WikiPhysics.AlgebraicNumberMain
 import WikiPhysics.DifferentialOperator
 import WikiPhysics.RootOfUnityMain
+import WikiPhysics.RadiationLength
