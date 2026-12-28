@@ -71468,6 +71468,24 @@ def _l8010():
     plt.tight_layout()
     save('L8010-1-photocatalysis')
 
+@fig('L8011-1-fiber-bundle')
+def _l8011():
+    fig_ = plt.figure(figsize=(16, 5)); a = fig_.add_subplot(1, 3, 1); t = np.linspace(0, 1, 200)
+    a.fill_between([0, 1], -1, 1, color='#e6eaf0'); a.axhline(0, color='gray', ls='--', lw=1)
+    a.annotate('', (0, 1), (0, -1), arrowprops=dict(arrowstyle='->', lw=3, color=GREEN)); a.annotate('', (1, -1), (1, 1), arrowprops=dict(arrowstyle='->', lw=3, color=GREEN))
+    a.plot(t, 0.75 * np.cos(np.pi * t), color=BLUE, lw=2.5); a.plot(t, -0.35 + 0.7 * t ** 2 + 0.55 * np.sin(np.pi * t) * np.sin(3 * np.pi * t), color=RED, lw=2.5)
+    a.set_xlim(-0.08, 1.08); a.set_ylim(-1.15, 1.15); a.set_xlabel('once around the circle (green ends are glued, reversed)'); a.set_ylabel('position in the fibre'); a.set_title('Mobius band: every section crosses zero')
+    b = fig_.add_subplot(1, 3, 2, projection='3d'); s = np.linspace(0, 2 * np.pi, 300)
+    for th, ph, c in ((1.2, 0.0, BLUE), (1.2, 2.1, RED), (1.2, 4.2, GREEN)):
+        z1 = np.cos(th / 2) * np.exp(1j * (s + ph)); z2 = np.sin(th / 2) * np.exp(1j * s); w = 1 - z2.imag
+        b.plot(z1.real / w, z1.imag / w, z2.real / w, color=c, lw=3)
+    b.set_xticks([]); b.set_yticks([]); b.set_zticks([]); b.view_init(38, 30); b.set_title('Three fibres of the Hopf bundle')
+    d = fig_.add_subplot(1, 3, 3); x = np.linspace(0, 360, 200)
+    for n, c in ((0, 'gray'), (1, BLUE), (2, RED)): d.plot(x, n * x / 360, color=c, lw=2.5, label='n = %d' % n)
+    d.set_xticks([0, 90, 180, 270, 360]); d.set_yticks([0, 1, 2]); d.set_xlabel('angle along the equator (degrees)'); d.set_ylabel('phase of the transition function (turns)'); d.set_title('Gluing two caps of a sphere'); d.legend(fontsize=11)
+    plt.tight_layout()
+    save('L8011-1-fiber-bundle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

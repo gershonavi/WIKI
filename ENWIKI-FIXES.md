@@ -7424,3 +7424,7 @@ Status: proposed, not yet edited.
 - History: "Doodeve and Kitchener" should be "Goodeve and Kitchener" (C. F. Goodeve and J. A. Kitchener, Trans. Faraday Soc. 34, 570, 1938), as in the reference itself.
 - History: "Tanaka and Blyholde" should be "Tanaka and Blyholder" (K. Tanaka and G. Blyholder, 1970).
 - Status: proposed, not yet edited.
+
+## 1774. Fiber bundle
+- "History" gives the pages of Whitney, "Sphere spaces" (Proc. Natl. Acad. Sci. 21, 1935) as 464–468 in one citation and 462–468 in another. The PNAS article is 464–468; the two citations should agree.
+- Status: proposed, not yet edited.
