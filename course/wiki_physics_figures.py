@@ -74901,6 +74901,25 @@ def _l9012():
     plt.tight_layout()
     save('L9012-1-correlation')
 
+@fig('H4049-1-differential-equation')
+def _h4049():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; T, Y = np.meshgrid(np.linspace(0, 10, 19), np.linspace(-.15, 1.4, 15)); s = Y * (1 - Y); n = np.hypot(1, s * 6); a.quiver(T, Y, 1 / n, s * 6 / n, color='#b0b8c1', angles='uv', scale=30, width=.0035, headwidth=4)
+    t = np.linspace(0, 10, 300)
+    for y0, c in ((.01, RED), (.1, ORANGE), (.4, GREEN), (1.35, BLUE)): a.plot(t, 1 / (1 + (1 / y0 - 1) * np.exp(-t)), color=c, lw=2.3)
+    a.set_ylim(-.15, 1.42); a.set_xlabel('$t$'); a.set_ylabel('$y$'); a.set_title("$y'=y(1-y)$")
+    b = ax[1]; t = np.linspace(0, 2.6, 600); w0 = 10
+    for c, col, l in ((1000, RED, 'worn damper'), (6000, GREEN, 'critical'), (18000, BLUE, 'too stiff')):
+        g = c / 600; d = g * g - w0 * w0
+        if d < 0: w = np.sqrt(-d); x = np.exp(-g * t) * (np.cos(w * t) + g / w * np.sin(w * t))
+        elif d == 0: x = np.exp(-g * t) * (1 + g * t)
+        else: q = np.sqrt(d); r1, r2 = -g + q, -g - q; x = (r1 * np.exp(r2 * t) - r2 * np.exp(r1 * t)) / (r1 - r2)
+        b.plot(t, x, color=col, lw=2.3, label=l)
+    b.axhline(0, color=INK, lw=.7); b.legend(frameon=False); b.set_xlabel('seconds'); b.set_ylabel('displacement'); b.set_title('Car suspension after a bump')
+    r = ax[2]; N = np.array([2, 5, 10, 20, 50, 100, 200, 500]); h_ = 1 / N
+    r.loglog(h_, np.e - (1 + h_) ** N, 'o-', color=RED, label='Euler'); r.loglog(h_, np.e - (1 + h_ + h_ ** 2 / 2) ** N, 's-', color=ORANGE, label='midpoint'); v = np.e - (1 + h_ + h_ ** 2 / 2 + h_ ** 3 / 6 + h_ ** 4 / 24) ** N; r.loglog(h_[:7], v[:7], 'D-', color=BLUE, label='Runge-Kutta 4'); r.set_xlabel('step $h$'); r.set_ylabel("error at $t=1$"); r.set_title("Solving $y'=y$ numerically"); r.legend(frameon=False)
+    plt.tight_layout()
+    save('H4049-1-differential-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

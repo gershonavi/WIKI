@@ -8131,3 +8131,7 @@ Status: proposed, not yet edited.
 - References: Onsager's first paper of 1931 is cited with volume 38, article 405, while its DOI and bibcode are those of volume 37, page 405; the volume should be 37.
 - "Zwanzig" is misspelled "Zwangzig" in one in-text citation.
 - Status: proposed, not yet edited.
+
+## 1946. Differential equation
+- No errors found.
+- Status: proposed, not yet edited.
