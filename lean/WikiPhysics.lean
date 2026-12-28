@@ -1790,3 +1790,4 @@ import WikiPhysics.NaturalNumberMain
 import WikiPhysics.ModularArithmeticMain
 import WikiPhysics.StrangenessNumber
 import WikiPhysics.FourCurrent
+import WikiPhysics.HeatCapacityBasics
