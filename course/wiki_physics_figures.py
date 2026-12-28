@@ -71385,6 +71385,19 @@ def _l8006():
     plt.tight_layout()
     save('L8006-1-czochralski')
 
+@fig('H3073-1-vapor-pressure')
+def _h3073():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); k = .133322; W = lambda t: 10 ** (8.07131 - 1730.63 / (233.426 + t)) * k; E = lambda t: 10 ** (8.20417 - 1642.89 / (230.3 + t)) * k
+    a = ax[0]; t = np.linspace(0, 105, 200); a.plot(t[t < 88], E(t[t < 88]), color=RED, lw=2.4, label='ethanol'); a.plot(t, W(t), color=BLUE, lw=2.4, label='water'); a.axhline(101.325, color=INK, ls='--', lw=1.2); a.text(2, 104, '1 atmosphere', fontsize=10.5)
+    for x, c, n in [(78.32, RED, '78.3 °C'), (100, BLUE, '100 °C')]: a.plot(x, 101.325, 'o', color=c, ms=9); a.plot([x, x], [0, 101.3], ':', color=c); a.text(x - 1.5, 6, n, color=c, ha='right', fontsize=11)
+    a.set_ylim(0, 125); a.set_xlabel('temperature (°C)'); a.set_ylabel('vapor pressure (kPa)'); a.legend(loc='upper left', bbox_to_anchor=(0, .8), fontsize=11); a.set_title('Boiling: the curve meets the outside pressure')
+    b = ax[1]; T = np.array([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]); P = np.array([.6113, 1.2281, 2.3388, 4.2455, 7.3814, 12.344, 19.932, 31.176, 47.373, 70.117, 101.32]); b.plot(1000 / (T + 273.15), np.log(P), 'o', color=BLUE, ms=8, label='water, handbook values'); x = np.array([1 / 373.15, 1 / 273.15]); b.plot(1000 * x, np.log(101.32) - 42845 / 8.314462 * (x - 1 / 373.15), color=RED, lw=1.8, label='straight line, L = 42.8 kJ/mol'); b.set_xlabel('1000 / temperature (1/K)'); b.set_ylabel('ln (pressure / kPa)'); b.legend(fontsize=10.5); b.set_title('Almost a straight line')
+    c = ax[2]; x = np.linspace(0, 1, 100); c.plot(x, 4 + 8 * x, color=INK, lw=2.4, label="ideal (Raoult's law)")
+    for w, col, n in [(1.1, RED, 'positive deviation'), (-1.1, BLUE, 'negative deviation')]: c.plot(x, 12 * x * np.exp(w * (1 - x) ** 2) + 4 * (1 - x) * np.exp(w * x ** 2), color=col, lw=2.2, label=n)
+    c.plot(.5, 8, 'o', color=INK, ms=8); c.set_ylim(0, 17); c.set_xlabel('mole fraction of the volatile component'); c.set_ylabel('total pressure (kPa)'); c.legend(fontsize=10.5, loc='upper left'); c.set_title('A mixture of two liquids (model)')
+    plt.tight_layout()
+    save('H3073-1-vapor-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
