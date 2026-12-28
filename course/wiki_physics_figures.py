@@ -71924,6 +71924,27 @@ def _l7004():
     plt.tight_layout()
     save('L7004-1-neutron-interferometer')
 
+@fig('L7008-1-heinz-london')
+def _l7008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1907, 'born in Bonn'), (1934, 'doctorate, Breslau'), (1935, 'London equations, Oxford'), (1939, 'high-frequency losses, Bristol'), (1940, 'interned, then war work'), (1946, 'Harwell'), (1951, 'idea of dilution cooling'), (1961, 'Fellow of the Royal Society'), (1965, 'dilution refrigerators at work'), (1970, 'dies in Oxford')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1935, 1939, 1951) else BLUE
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]; f = np.logspace(1.5, 3.7, 100)
+    b.loglog(f, (f / 1500)**2, color=BLUE, lw=2.8); b.plot([150], [0.01], 'o', color='gray', ms=10); b.text(165, 0.0055, '150 MHz: nothing seen', color='gray'); b.plot([1500], [1], 'o', color=RED, ms=10); b.text(180, 1.15, '1500 MHz: found, 1939', color=RED)
+    b.set_xlabel('frequency (MHz)'); b.set_ylabel('loss relative to 1500 MHz'); b.set_title('Superconductor in alternating current')
+    d = ax[2]; T = np.linspace(0.05, 1, 200)
+    v = T**-1 * np.exp(-2.5 / T)
+    d.semilogy(T, np.exp(-2.5 / T) / np.exp(-2.5), color=RED, lw=2.8, label='evaporation: vapour density')
+    d.semilogy(T, T**2, color=BLUE, lw=2.8, label='dilution: cooling power, as T squared')
+    d.set_ylim(1e-12, 3); d.set_xlabel('temperature (K)'); d.set_ylabel('relative to the value at 1 K'); d.legend(loc='lower right'); d.set_title('Why dilution wins')
+    plt.tight_layout()
+    save('L7008-1-heinz-london')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

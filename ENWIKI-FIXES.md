@@ -7520,3 +7520,7 @@ Status: proposed, not yet edited.
 ## 1797. Neutron interferometer
 - The history section says that the first neutron interferometer experiments were performed in the 1980s, after the same section describes the 1975 gravity experiment of Colella, Overhauser and Werner. The perfect-crystal instrument was first operated in 1974 (Rauch, Treimer, Bonse, Phys. Lett. A 47, 369), and the 4-pi spinor rotation was also measured in 1975 (Rauch et al., Phys. Lett. A 54, 425).
 - Status: proposed, not yet edited.
+
+## 1798. Heinz London
+- The text says that he developed a method to separate "O-13 and O-18" by distilling carbon monoxide. The isotopes are carbon-13 and oxygen-18; the Dictionary of Scientific Biography entry says that the Harwell column supplied carbon-13.
+- Status: proposed, not yet edited.
