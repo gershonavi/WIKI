@@ -68924,6 +68924,24 @@ def _l2343():
     plt.tight_layout()
     save('L2343-1-wick-rotation')
 
+@fig('H1045-1-linear-combination')
+def _h1045():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; u = np.array([2, 1.]); v = np.array([1, 3.]); A = dict(arrowstyle='-|>', lw=2.4, shrinkA=0, shrinkB=0)
+    for i in range(-3, 7): a.plot(*np.array([i * u - 6 * v, i * u + 6 * v]).T, color='#d0d7de', lw=.8, zorder=0); a.plot(*np.array([i * v - 6 * u, i * v + 8 * u]).T, color='#d0d7de', lw=.8, zorder=0)
+    for k in range(3): a.annotate('', (k + 1) * u, k * u, arrowprops=dict(color=BLUE, **A))
+    for k in range(2): a.annotate('', 3 * u + (k + 1) * v, 3 * u + k * v, arrowprops=dict(color=RED, **A))
+    a.annotate('', (8, 9), (0, 0), arrowprops=dict(color=INK, **A)); a.text(3.2, .7, '3 u', color=BLUE, fontsize=13); a.text(7.4, 5.2, '2 v', color=RED, fontsize=13); a.text(3, 5.2, 'w = 3u + 2v', fontsize=13, ha='center'); a.set_xlim(-1, 10); a.set_ylim(-1, 10); a.set_aspect('equal'); a.set_title('u = (2, 1), v = (1, 3), w = (8, 9)')
+    b = ax[1]; T = np.array([[0, 0], [4, 0], [0, 4.]]); b.add_patch(Polygon(T, fc=BLUE, alpha=.2, ec=BLUE, lw=2)); g = np.arange(5) / 4.
+    for i in g:
+        for j in g:
+            if i + j <= 1.0001: P = (1 - i - j) * T[0] + i * T[1] + j * T[2]; b.plot(*P, 'o', color=BLUE, ms=5)
+    b.plot(1, 1, 'o', color=RED, ms=11); b.annotate('1/2, 1/4, 1/4', (1, 1), (1.9, 2.5), color=RED, fontsize=11, arrowprops=dict(arrowstyle='->', color=RED)); b.plot([-1, 5], [5, -1], color=GREY, ls='--', lw=1.2); b.text(3.1, 1.6, 'line: weights\nsum to 1', fontsize=9.5, color=GREY); b.set_xlim(-.8, 5.2); b.set_ylim(-.8, 5.2); b.set_aspect('equal'); b.set_title('Weights that are positive and sum to 1')
+    c_ = ax[2]; t = np.linspace(0, 2 * np.pi, 1500); c_.plot(t, np.sign(np.sin(t)), color=GREY, lw=1.5)
+    for N, col in ((1, ORANGE), (3, GREEN), (15, BLUE)): c_.plot(t, sum(4 / np.pi * np.sin((2 * k + 1) * t) / (2 * k + 1) for k in range(N)), color=col, lw=1.8, label=f'{N} sine' + ('s' if N > 1 else ''))
+    c_.legend(); c_.set_xlabel('t'); c_.set_ylim(-1.5, 1.6); c_.set_title('A square wave as a combination of sines')
+    plt.tight_layout()
+    save('H1045-1-linear-combination')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
