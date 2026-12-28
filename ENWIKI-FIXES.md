@@ -8153,3 +8153,7 @@ Status: proposed, not yet edited.
 ## 1950. Higgs mechanism
 - Lead: the masses of the W and Z bosons are described together as "around 80 GeV/c²"; the Z mass is 91.19 GeV/c². It should say about 80 and 91 GeV/c². Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1951. Fermat number
+- No errors found.
+- Status: proposed, not yet edited.

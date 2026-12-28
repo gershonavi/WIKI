@@ -74972,6 +74972,23 @@ def _h4050():
     plt.tight_layout()
     save('H4050-1-higgs-mechanism')
 
+@fig('H4051-1-fermat-number')
+def _h4051():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 18); a.plot(np.cos(t), np.sin(t), color=BLUE, lw=2.2); a.plot(np.cos(t), np.sin(t), 'o', color=BLUE, ms=6); s = np.linspace(0, 2 * np.pi, 200); a.plot(np.cos(s), np.sin(s), color=GREY, lw=.8)
+    Q = {1, 2, 4, 8, 9, 13, 15, 16}
+    for k in Q: a.plot([0, np.cos(2 * np.pi * k / 17)], [0, np.sin(2 * np.pi * k / 17)], color=ORANGE, lw=1.2)
+    a.text(0, -1.28, 'orange: exponents that are squares mod 17', ha='center', fontsize=10, color=ORANGE); a.set_aspect('equal'); a.axis('off'); a.set_title('Regular 17-gon')
+    b = ax[1]; n = np.arange(0, 13); d = np.ceil(2. ** n * np.log10(2) + 1e-9); b.bar(n, d, color=[GREEN if i < 5 else RED for i in n], width=.7); b.set_yscale('log')
+    for i in n: b.text(i, d[i] * 1.15, f'{int(d[i])}', ha='center', fontsize=10)
+    b.set_xticks(n); b.set_xlabel('$n$'); b.set_ylabel('decimal digits'); b.set_ylim(.8, 4000); b.set_title('$F_n$: prime (green), composite (red)')
+    r = ax[2]; from math import gcd
+    phi = lambda m: sum(gcd(m, k) == 1 for k in range(1, m + 1))
+    for m in range(1, 101):
+        ok = m > 2 and bin(phi(m)).count('1') == 1; x, y = (m - 1) % 10, (m - 1) // 10; r.add_patch(Rectangle((x - .47, -y - .47), .94, .94, fc=GREEN if ok else '#eef1f4')); r.text(x, -y, m, ha='center', va='center', fontsize=10, color='w' if ok else '#8a8a8a')
+    r.set_xlim(-.6, 9.6); r.set_ylim(-9.6, .6); r.set_aspect('equal'); r.axis('off'); r.set_title('Constructible polygons (green)')
+    plt.tight_layout()
+    save('H4051-1-fermat-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
