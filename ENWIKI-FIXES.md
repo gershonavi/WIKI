@@ -6416,3 +6416,7 @@ Status: proposed, not yet edited.
 ## 1526. Ricci flow
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1527. Homogeneous space
+- No errors found.
+- Status: proposed, not yet edited.

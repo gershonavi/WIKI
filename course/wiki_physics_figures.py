@@ -66603,6 +66603,26 @@ def _l3461():
     plt.tight_layout()
     save('L3461-1-ricci')
 
+@fig('L5441-1-homogeneous')
+def _l5441():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 2*np.pi, 300); el = np.radians(25); a.plot(np.cos(t), np.sin(t), color=INK, lw=1.8)
+    for la in (-60, -30, 0, 30, 60):
+        l = np.radians(la); x = np.cos(l)*np.sin(t); y = np.cos(l)*np.cos(t); z = np.sin(l); Y = z*np.cos(el)-y*np.sin(el)*1; D = y*np.cos(el)+z*np.sin(el)
+        a.plot(np.where(D > 0, x, np.nan), np.where(D > 0, z*np.cos(el)-y*np.sin(el), np.nan), color=BLUE, lw=1.9); a.plot(np.where(D <= 0, x, np.nan), np.where(D <= 0, z*np.cos(el)-y*np.sin(el), np.nan), color=BLUE, lw=0.8, ls=':')
+    a.plot(0, np.cos(el), 'o', color=RED, ms=10); a.text(0.08, np.cos(el)+0.13, 'fixed point', color=RED, fontsize=11); a.set_aspect('equal'); a.set_xlim(-1.3, 1.3); a.set_ylim(-1.15, 1.25); a.axis('off'); a.set_title('Sphere: rotations that fix the pole')
+    a = ax[1]
+    for k in range(-1, 4):
+        y0 = 2.0**k; w = y0
+        n = int(np.ceil(8/w))
+        for j in range(n): a.add_patch(plt.Rectangle((-4+j*w, y0), w, y0, fc=[BLUE, ORANGE][(j+k) % 2], ec='white', alpha=0.35))
+    a.plot(0, 1, 'o', color=RED, ms=8); a.text(0.12, 1.02, 'i', fontsize=12, color=RED); a.plot(3, 4, 'o', color=INK, ms=8); a.text(3.1, 4.1, '3 + 4i', fontsize=11); a.annotate('', xy=(2.9, 3.9), xytext=(0.1, 1.1), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.8)); a.set_xlim(-4, 4); a.set_ylim(0, 7.5); a.axhline(0, color=INK, lw=2); a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('Upper half plane: all tiles congruent')
+    a = ax[2]; n = np.arange(1, 8); a.bar(n-0.18, n, width=0.34, color=GREY, label='minimum for homogeneity'); a.bar(n+0.18, n*(n+1)//2, width=0.34, color=BLUE, label='maximum'); 
+    for k in n: a.text(k+0.18, k*(k+1)//2+0.4, str(k*(k+1)//2), ha='center', fontsize=10)
+    a.annotate('Minkowski, de Sitter:\n10', xy=(4.05, 10.2), xytext=(1.0, 17), fontsize=10, arrowprops=dict(arrowstyle='-', color=GREY)); a.set_ylim(0, 34); a.set_xlabel('dimension'); a.set_ylabel('independent symmetries (Killing vectors)'); a.legend(fontsize=9, loc='upper left'); a.set_title('How symmetric can a space be')
+    plt.tight_layout()
+    save('L5441-1-homogeneous')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
