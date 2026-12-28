@@ -72918,6 +72918,31 @@ def _h4015():
     plt.tight_layout()
     save('H4015-1-parity')
 
+@fig('H4014-1-composite-number')
+def _h4014():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; C = {2: '#cfe2ff', 3: '#ffd8b8', 5: '#cdeccf', 7: '#e6d8fb'}
+    for n in range(1, 101):
+        x, y = (n - 1) % 10, 9 - (n - 1) // 10; p = next((q for q in (2, 3, 5, 7) if n % q == 0 and n > q), None); a.add_patch(Rectangle((x, y), .94, .94, fc=C.get(p, 'white'), ec=GREY if p is None else 'white', lw=.8)); a.text(x + .47, y + .45, str(n), ha='center', va='center', fontsize=9.5, color=INK if p else RED if n > 1 else GREY, fontweight=None if p else 'bold')
+    a.set_xlim(-.1, 10.1); a.set_ylim(-1.1, 10.1); a.set_aspect('equal'); a.axis('off')
+    for i, p in enumerate(C): a.add_patch(Rectangle((.3 + 2.5 * i, -.85), .5, .5, fc=C[p])); a.text(.95 + 2.5 * i, -.6, f'by {p}', va='center', fontsize=10)
+    a.set_title('Smallest prime factor; primes in red')
+    b = ax[1]; N = 10 ** 6; S = np.ones(N + 1, bool); S[:2] = False
+    for i in range(2, 1001):
+        if S[i]: S[i * i::i] = False
+    n = np.unique(np.logspace(1, 6, 200).astype(int)); c = 1 - np.cumsum(S)[n] / n; b.semilogx(n, 100 * c, color=BLUE, lw=2.4, label='composites (and 1) up to $N$'); b.semilogx(n, 100 * (1 - 1 / np.log(n)), color=RED, lw=1.6, ls='--', label=r'$1-1/\ln N$'); b.axhline(100, color=GREY, ls=':', lw=1); b.set_ylim(45, 103); b.set_xlabel('$N$'); b.set_ylabel('percent'); b.set_title('Most numbers are composite'); b.legend(frameon=False, loc='lower right')
+    q = ax[2]; L = []; x = 2
+    while x not in L: L.append(x); x = (x * x + 1) % 97
+    k = L.index(x); m = len(L) - k; P = {}
+    for i in range(m): t = -np.pi / 2 + 2 * np.pi * i / m; P[L[k + i]] = (np.cos(t), 1.2 + np.sin(t))
+    for i in range(k): P[L[i]] = (0, .2 - .75 * (k - i))
+    Q = L + [x]
+    for u, v in zip(Q, Q[1:]):
+        A, B = np.array(P[u]), np.array(P[v]); d = (B - A) / np.linalg.norm(B - A); arrow(q, A + .17 * d, B - .17 * d, c=ORANGE, lw=2, ms=13)
+    for v, (X, Y) in P.items(): q.text(X, Y, str(v), ha='center', va='center', fontsize=12, bbox=dict(boxstyle='circle,pad=.32', fc='#dbe9ff', ec=BLUE), zorder=4)
+    q.set_xlim(-2, 2); q.set_ylim(min(v[1] for v in P.values()) - .4, 2.7); q.set_aspect('equal'); q.axis('off'); q.set_title('$x\\to x^2+1$ modulo 97: a tail and a loop')
+    plt.tight_layout()
+    save('H4014-1-composite-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
