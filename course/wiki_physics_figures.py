@@ -73042,6 +73042,18 @@ def _l7014():
     plt.tight_layout()
     save('L7014-1-hodge-star')
 
+@fig('H4017-1-dirichlet-series')
+def _h4017():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; a.axvspan(1, 3, color='#cdeccf'); a.axvspan(0, 1, color='#ffe9d6'); a.axvspan(-2, 0, color='#eeeeee'); a.axvline(0, color=ORANGE, lw=2); a.axvline(1, color=GREEN, lw=2); a.axhline(0, color=INK, lw=.8)
+    a.text(2, 1.5, 'converges\nabsolutely', ha='center', fontsize=12, color=GREEN); a.text(.5, -1.6, 'converges\nconditionally', ha='center', fontsize=11, color='#b3530b', rotation=90, va='center'); a.text(-1, 1.5, 'series\ndiverges', ha='center', fontsize=12, color='#666666'); a.text(.04, -3.3, r'$\sigma_c=0$', fontsize=12); a.text(1.04, -3.3, r'$\sigma_a=1$', fontsize=12)
+    a.set_xlim(-2, 3); a.set_ylim(-3.6, 3); a.set_xlabel(r'$\sigma$'); a.set_ylabel('$t$'); a.set_title(r'$1-2^{-s}+3^{-s}-\cdots$: where it converges')
+    b = ax[1]; n = np.arange(0, 26); s = np.cumsum((-1.) ** n / (2 * n + 1)); b.plot(2 * n + 1, s, 'o-', color=BLUE, lw=1, ms=5); b.axhline(np.pi / 4, color=RED, lw=1.8, ls='--'); b.text(40, np.pi / 4 + .012, r'$\pi/4$', color=RED, fontsize=13); b.set_xlabel('last denominator used'); b.set_ylabel('partial sum'); b.set_title(r'$L(1,\chi_4)=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots$')
+    q = ax[2]; N = 100; d = np.zeros(N + 1)
+    for k in range(1, N + 1): d[k::k] += 1
+    x = np.linspace(1, N, 2000); D = np.cumsum(d)[np.floor(x).astype(int)]; q.plot(x, D, color=BLUE, lw=2, label=r'$\sum_{n\leq x} d(n)$'); q.plot(x, x * np.log(x) + (2 * .5772157 - 1) * x, color=RED, lw=1.8, ls='--', label=r'$x\,\ln x+(2\gamma-1)x$'); q.set_xlabel('$x$'); q.set_title(r'Main term from the pole of $\zeta(s)^2$'); q.legend(frameon=False)
+    plt.tight_layout()
+    save('H4017-1-dirichlet-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

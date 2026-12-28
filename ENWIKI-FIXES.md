@@ -7756,3 +7756,7 @@ Status: proposed, not yet edited.
 ## 1854. Hodge star operator
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1855. Dirichlet series
+- No errors found.
+- Status: proposed, not yet edited.
