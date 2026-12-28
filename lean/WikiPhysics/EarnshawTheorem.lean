@@ -18,6 +18,7 @@ up to the bar; `lies_above_centre`: the ferromagnetic guess that the sphere sits
 The field product needed for water, 1400 T²/m, is computed from handbook constants.
 
 Not checked: Gauss's law and the mean value property for harmonic functions in space, the traps in the table.
+* `thomson_spring`, `paul_average` (product of the forced ripple with the drive: coefficient −k²/(2mΩ²) with mean cos² = 1/2), `penning_drift`, `train_time`.
 -/
 
 namespace WikiPhysics.EarnshawTheorem
@@ -98,6 +99,18 @@ theorem lies_above_centre : (0 : ℝ) < zLow ∧ (15 : ℝ) ≤ zHigh - zLow := 
   have h2 : zLow ≤ (69 + 1 : ℝ) := zLow_bar.2
   have h3 : (86 - 1 : ℝ) ≤ zHigh := zHigh_bar.1
   constructor <;> linarith
+
+theorem thomson_spring : |(8.98755e9 * (1.602177e-19) ^ 2 / (1e-10) ^ 3 : ℝ) - 231| < 1 ∧
+    (2.5e15 * (2 * 3.1416)) ^ 2 < (231 / 9.109e-31 : ℝ) ∧ (231 / 9.109e-31 : ℝ) < (2.55e15 * (2 * 3.1415)) ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+  · norm_num
+theorem paul_average (k X m W : ℝ) (hm : m ≠ 0) (hW : W ≠ 0) :
+    k * (-(k * X) / (m * W ^ 2)) * (1 / 2) = -(k ^ 2 / (2 * m * W ^ 2)) * X := by
+  field_simp
+theorem penning_drift : |(190.7 ^ 2 / (2 * 139953) : ℝ) - 0.13| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+theorem train_time : (0.0225 : ℝ) ^ 2 < 0.01 / (2 * 9.81) ∧ (0.01 / (2 * 9.81) : ℝ) < 0.0226 ^ 2 := by constructor <;> norm_num
 
 end
 
