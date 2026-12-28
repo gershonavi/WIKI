@@ -1647,3 +1647,4 @@ import WikiPhysics.BismuthGermanate
 import WikiPhysics.EinsteinRelationBasics
 import WikiPhysics.StrainedSilicon
 import WikiPhysics.NegativeBinomial
+import WikiPhysics.WickRotation
