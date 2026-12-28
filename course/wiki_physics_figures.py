@@ -71749,6 +71749,30 @@ def _l7001():
     plt.tight_layout()
     save('L7001-1-fet')
 
+@fig('L7002-1-uhlenbeck')
+def _l7002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1900, 'born in Batavia'), (1922, 'Rome'), (1925, 'electron spin, Leiden'), (1927, 'Ann Arbor'), (1930, 'Ornstein-Uhlenbeck process'), (1935, 'Utrecht'), (1939, 'back to Ann Arbor'), (1943, 'radar work, MIT'), (1960, 'Rockefeller Institute'), (1979, 'Wolf Prize'), (1988, 'dies in Boulder')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1925, 1930) else BLUE
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.6); a.axis('off'); a.set_title('Life')
+    b = ax[1]; rng = np.random.default_rng(3); dt = 0.01; t = np.arange(0, 6, dt)
+    for v0, c in ((4, RED), (4, RED), (0, BLUE), (-3, GREEN)):
+        v = np.empty(len(t)); v[0] = v0
+        for i in range(1, len(t)): v[i] = v[i - 1] * np.exp(-dt) + np.sqrt(1 - np.exp(-2 * dt)) * rng.normal()
+        b.plot(t, v, color=c, lw=1.1, alpha=0.85)
+    b.axhspan(-1, 1, color='gray', alpha=0.2); b.text(3.4, 3.6, 'grey band: thermal speed', fontsize=10)
+    b.set_xlabel('time / relaxation time'); b.set_ylabel('velocity / thermal velocity'); b.set_title('Velocity forgets its start')
+    d = ax[2]; x = np.logspace(-2, 3, 200)
+    d.loglog(x, np.sqrt(2 * (x - (1 - np.exp(-x)))), color=BLUE, lw=2.8, label='Uhlenbeck and Ornstein')
+    d.loglog(x, np.sqrt(2 * x), color=RED, ls='--', lw=1.8, label='Einstein (random walk)'); d.loglog(x, x, color=GREEN, ls=':', lw=2, label='free flight')
+    d.set_ylim(5e-3, 200); d.set_xlabel('time / relaxation time'); d.set_ylabel('rms distance (thermal speed x relaxation time)'); d.legend(fontsize=10); d.set_title('From flight to random walk')
+    plt.tight_layout()
+    save('L7002-1-uhlenbeck')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
