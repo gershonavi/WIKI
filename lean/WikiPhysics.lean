@@ -1816,3 +1816,4 @@ import WikiPhysics.SpinEcho
 import WikiPhysics.SpallationReaction
 import WikiPhysics.SquareNumberMain
 import WikiPhysics.LambdaPoint
+import WikiPhysics.PauliMatricesMain
