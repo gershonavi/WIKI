@@ -70297,6 +70297,33 @@ def _l4466():
     plt.tight_layout()
     save('L4466-1-many-body-problem')
 
+@fig('L4473-1-underwater-acoustics')
+def _l4473():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    D = np.linspace(0, 5000, 600)
+    T = 2 + 18 * np.exp(-(D / 450.0)**1.0)
+    mac = lambda T, D: 1448.96 + 4.591 * T - 5.304e-2 * T**2 + 2.374e-4 * T**3 + 1.630e-2 * D + 1.675e-7 * D**2 - 7.139e-13 * T * D**3
+    c = mac(T, D); k = np.argmin(c)
+    a = ax[0]; a.plot(c, D, color=BLUE, lw=2.4); a.plot([c[k]], [D[k]], 'o', color=RED)
+    a.text(c[k] + 4, D[k] + 60, 'sound channel axis', color=RED); a.text(1512, 420, 'warm water', fontsize=10); a.text(1500, 3950, 'high pressure', fontsize=10, ha='center')
+    a.set_ylim(5000, 0); a.set_xlabel('speed of sound (m/s)'); a.set_ylabel('depth (m)'); a.set_title('Sound speed in a warm ocean (model)')
+    b = ax[1]
+    z0 = D[k]; cz = lambda z: np.interp(z, D, c); dc = np.gradient(c, D); gz = lambda z: np.interp(z, D, dc)
+    for th0 in (-12, -9, -6, -3, 3, 6, 9, 12):
+        x, z, th = 0.0, z0, np.radians(th0); X, Z = [x], [z]; h = 20.0
+        for _ in range(6000):
+            th -= h * gz(z) * np.cos(th) / cz(z); x += h * np.cos(th); z += h * np.sin(th)
+            X.append(x); Z.append(z)
+            if x > 1.2e5 or z < 0 or z > 5000: break
+        b.plot(np.array(X) / 1000, Z, color=BLUE, lw=0.9)
+    b.axhline(z0, color=RED, lw=0.8, ls=':'); b.set_ylim(5000, 0); b.set_xlim(0, 120); b.set_xlabel('distance (km)'); b.set_ylabel('depth (m)'); b.set_title('Rays trapped in the channel')
+    d = ax[2]
+    Tt = np.linspace(0, 30, 100); d.plot(Tt, 1402.5 + 5 * Tt - 5.44e-2 * Tt**2 + 2.1e-4 * Tt**3, color=BLUE, lw=2.4, label='modern formula, fresh water')
+    d.errorbar([8], [1435], yerr=[14.35], fmt='o', color=GREEN, capsize=6, ms=9, label='Colladon and Sturm, 1826 (bar: ours, 1%)')
+    d.set_ylim(1380, 1540); d.set_xlabel('temperature (°C)'); d.set_ylabel('speed of sound (m/s)'); d.legend(fontsize=9, loc='upper left'); d.set_title('A bell in Lake Geneva')
+    plt.tight_layout()
+    save('L4473-1-underwater-acoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
