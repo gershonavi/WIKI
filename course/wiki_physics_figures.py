@@ -74650,6 +74650,23 @@ def _h5035():
     plt.tight_layout()
     save('H5035-1-shock')
 
+@fig('L6121-1-nls')
+def _l6121():
+    N, L = 1024, 40.; t = np.linspace(-L / 2, L / 2, N, endpoint=False); w = 2 * np.pi * np.fft.fftfreq(N, L / N)
+    def run(u, zmax, n, keep):
+        h = zmax / n; out = [np.abs(u)]; e = np.exp(-0.25j * w * w * h)
+        for i in range(1, n + 1):
+            u = np.fft.ifft(e * np.fft.fft(u)); u = u * np.exp(1j * np.abs(u)**2 * h); u = np.fft.ifft(e * np.fft.fft(u))
+            if i % (n // keep) == 0: out.append(np.abs(u))
+        return np.array(out)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; s = 1 / np.cosh(t)
+    lo = run(0.05 * s + 0j, 4, 2000, 4) / 0.05; hi = run(s + 0j, 4, 2000, 4)
+    a.plot(t, s**2, color='k', lw=3, alpha=0.35, label='at the start'); a.plot(t, hi[-1]**2, '--', color=BLUE, lw=2.4, label='soliton power, after 4 units'); a.plot(t, lo[-1]**2, color=RED, lw=2.4, label='low power, after 4 units (scaled)'); a.set_xlim(-12, 12); a.set_ylim(0, 1.45); a.set_xlabel('time (pulse widths)'); a.set_ylabel('power (relative to the peak)'); a.set_title('Spread or balance'); a.legend(fontsize=10.5)
+    a = ax[1]; q = run(2 * s + 0j, np.pi, 6000, 120); im = a.imshow(q**2, extent=[-L / 2, L / 2, 0, 2], origin='lower', aspect='auto', cmap='magma'); a.set_xlim(-4, 4); a.set_xlabel('time (pulse widths)'); a.set_ylabel('distance (soliton periods)'); a.set_title('Twice as high: N = 2'); plt.colorbar(im, ax=a, label='power')
+    a = ax[2]; x = np.linspace(-4, 4, 300); z = np.linspace(-1.6, 1.6, 200); X, Z = np.meshgrid(x, z); P = np.abs(1 - 4 * (1 + 2j * Z) / (1 + 4 * X**2 + 4 * Z**2)); im = a.imshow(P, extent=[-4, 4, -1.6, 1.6], origin='lower', aspect='auto', cmap='viridis'); a.set_xlabel('time'); a.set_ylabel('distance'); a.set_title('Peregrine: from nowhere to 3 times higher'); plt.colorbar(im, ax=a, label='height (background = 1)')
+    plt.tight_layout()
+    save('L6121-1-nls')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

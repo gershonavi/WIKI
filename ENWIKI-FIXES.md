@@ -8076,3 +8076,7 @@ Status: proposed, not yet edited.
 ## 1932. Shock wave
 - Lead of the subsection on sonic booms: a sonic boom is described as "a sound wave produced by constructive interference"; the same article later describes it, more accurately, as what a shock wave degrades into far from the aircraft. The first wording should be aligned with the second. To be checked against the current text before editing.
 - Status: proposed, not yet edited.
+
+## 1933. Nonlinear Schrödinger equation
+- The sentence "the NLSE never describes the time evolution of a quantum state" is tagged as unsourced; the mean-field (Gross-Pitaevskii) equation of a Bose condensate has exactly this form for the one-particle state, so "never" is too strong.
+- Status: proposed, not yet edited.
