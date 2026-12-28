@@ -1768,3 +1768,4 @@ import WikiPhysics.SIDerivedUnit
 import WikiPhysics.ImpulseMechanics
 import WikiPhysics.FaradayRotationBasics
 import WikiPhysics.Potassium40
+import WikiPhysics.RingCharacteristic
