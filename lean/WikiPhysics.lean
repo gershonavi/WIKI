@@ -1686,3 +1686,4 @@ import WikiPhysics.MinimalCoupling
 import WikiPhysics.AstronomicalPhotometry
 import WikiPhysics.PerturbationTheoryBasics
 import WikiPhysics.PhotonSphere
+import WikiPhysics.ClathrateHydrate
