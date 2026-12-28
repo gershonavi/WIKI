@@ -66385,6 +66385,32 @@ def _l3460():
     plt.tight_layout()
     save('L3460-1-vlbi')
 
+@fig('H3028-1-vacuum-tube')
+def _h3028():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; rng = np.random.default_rng(3)
+    from matplotlib.patches import FancyBboxPatch
+    a.add_patch(FancyBboxPatch((.6, .4), 8.8, 7.2, boxstyle='round,pad=0.2,rounding_size=1.2', fc='#f4f8fc', ec=INK, lw=2))
+    a.add_patch(Rectangle((2.2, 1), 5.6, .45, fc=RED, ec=INK)); a.text(5, .42, 'hot cathode', ha='center', fontsize=10.5)
+    a.add_patch(Rectangle((2.2, 6.4), 5.6, .45, fc='#b8c4d0', ec=INK)); a.text(5, 7.05, 'anode, +250 V', ha='center', fontsize=10.5)
+    for x in np.linspace(2.4, 7.6, 9): a.add_patch(Circle((x, 3.1), .13, fc=GREEN, ec=INK))
+    a.text(7.95, 2.75, 'grid\n-4 V', fontsize=10.5, color=GREEN)
+    a.scatter(rng.uniform(2.3, 7.7, 60), 1.6 + np.abs(rng.normal(0, .45, 60)), s=12, color=BLUE)
+    for x in (3.05, 5.0, 6.95): a.annotate('', (x, 6.3), (x, 2.4), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=1.8))
+    a.set_xlim(0, 10); a.set_ylim(0, 8); a.set_aspect('equal'); a.axis('off'); a.set_title('Triode: the grid controls the electron flow')
+    b = ax[1]; V = np.linspace(0, 300, 400); mu, K = 20, .5
+    for g_, c_ in [(0, INK), (-2, BLUE), (-4, RED), (-6, GREEN), (-8, ORANGE)]:
+        I = K * np.maximum(0, g_ + V / mu) ** 1.5; b.plot(V, I, color=c_, lw=2.2); j = np.searchsorted(I, 9.3) if I[-1] > 9.3 else 399
+        b.text(min(V[j], 291) - 4, min(I[j], 9.3), f'{g_} V', color=c_, fontsize=10, ha='right')
+    b.plot([0, 250], [250 / 30, 0], color=GREY, lw=2.2, ls='--'); b.text(8, 5.9, 'load line\n30 k$\\Omega$', color='#555555', fontsize=10); b.plot(150.57, 3.314, 'o', color=RED, ms=9)
+    b.set_xlim(0, 305); b.set_ylim(0, 10); b.set_xlabel('anode voltage (V)'); b.set_ylabel('anode current (mA)'); b.set_title('Model triode, amplification factor 20')
+    d = ax[2]; T = np.linspace(700, 2700, 400)
+    for n, W, A, c_ in [('oxide coated, 1.0 eV', 1.0, 100, RED), ('thoriated tungsten, 2.6 eV', 2.6, 3e4, GREEN), ('tungsten, 4.5 eV', 4.5, 6e5, BLUE)]:
+        d.semilogy(T, A * T ** 2 * np.exp(-W * e / (kB * T)) / 1e4, color=c_, lw=2.4, label=n)
+    d.set_ylim(1e-6, 1e2); d.set_xlim(700, 2700); d.set_xlabel('cathode temperature (K)'); d.set_ylabel('emission (A/cm$^2$)'); d.set_title('Thermionic emission'); d.legend(fontsize=9.5, loc='lower right')
+    plt.tight_layout()
+    save('H3028-1-vacuum-tube')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
