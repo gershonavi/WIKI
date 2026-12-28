@@ -1941,3 +1941,4 @@ import WikiPhysics.MinimalPolynomialMain
 import WikiPhysics.MolecularGeometry
 import WikiPhysics.TwinPrimeMain
 import WikiPhysics.FalseVacuum
+import WikiPhysics.BraggPeak
