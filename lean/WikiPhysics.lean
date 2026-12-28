@@ -1627,3 +1627,4 @@ import WikiPhysics.QuarkBasics
 import WikiPhysics.CyclotomicPolynomial
 import WikiPhysics.SupergravityCounting
 import WikiPhysics.StoneTheorem
+import WikiPhysics.WeberUnit
