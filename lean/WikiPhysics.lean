@@ -1937,3 +1937,4 @@ import WikiPhysics.FreezingPointDepression
 import WikiPhysics.GeometryOverviewMain
 import WikiPhysics.PellEquationMain
 import WikiPhysics.TopologicalInvariantPhysics
+import WikiPhysics.MinimalPolynomialMain
