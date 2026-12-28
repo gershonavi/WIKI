@@ -68853,6 +68853,22 @@ def _h2055():
     plt.tight_layout()
     save('H2055-1-einstein-relation')
 
+@fig('L3484-1-strongcp')
+def _l3484():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    yr = [1957, 1968, 1977, 1986, 1999, 2006, 2020]; lim = [5e-20, 3e-22, 3e-24, 2.6e-25, 6.3e-26, 2.9e-26, 1.8e-26]
+    a.semilogy(yr, lim, 'o-', color=BLUE, lw=2.2, ms=8); a.axhline(2.4e-16, color=RED, lw=2.5, ls='--'); a.text(1956, 6e-16, 'expected for angle = 1', color=RED, fontsize=11); a.annotate('', (2020, 3e-26), (2020, 1.8e-16), arrowprops=dict(arrowstyle='<->', color='0.4')); a.text(2017, 1e-21, 'ten orders\nof magnitude', ha='right', fontsize=11, color='0.3')
+    a.set_ylim(1e-27, 1e-14); a.set_xlabel('year'); a.set_ylabel('upper limit on neutron EDM (e cm)'); a.set_title('The neutron stays round')
+    b = ax[1]
+    t = np.linspace(-2 * np.pi, 2 * np.pi, 600); k = 4 * 0.47 / 1.47 ** 2
+    b.plot(t / np.pi, 1 - np.sqrt(1 - k * np.sin(t / 2) ** 2), color=BLUE, lw=2.8); b.plot([0], [0], 'o', color=GREEN, ms=11); b.plot([0.6], [1 - np.sqrt(1 - k * np.sin(0.3 * np.pi) ** 2)], 'o', color=RED, ms=11); b.annotate('', (0.12, 0.05), (0.5, 0.33), arrowprops=dict(arrowstyle='-|>', color='0.3', lw=2)); b.text(0.68, 0.3, 'any value\nallowed', color=RED, fontsize=10); b.text(-0.18, -0.1, 'observed', color=GREEN, fontsize=10, ha='center')
+    b.set_ylim(-0.15, 0.85); b.set_xlabel('angle / pi'); b.set_ylabel('vacuum energy (units of m_pi^2 f_pi^2)'); b.set_title('Zero has the lowest energy')
+    c = ax[2]
+    x = np.linspace(1, 40, 1200); c.plot(x, np.cos(x - 1) * x ** -0.75 * 0.9, color=BLUE, lw=2); c.plot(x, x ** -0.75 * 0.9, 'k--', lw=1.3); c.plot(x, -x ** -0.75 * 0.9, 'k--', lw=1.3); c.axhline(0, color='0.6', lw=1); c.set_xlabel('time (units of 1 / axion mass)'); c.set_ylabel('angle (rad)'); c.set_ylim(-1, 1); c.set_title('With an axion the angle relaxes')
+    plt.tight_layout()
+    save('L3484-1-strongcp')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

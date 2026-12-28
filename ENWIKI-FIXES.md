@@ -6853,3 +6853,7 @@ Status: proposed, not yet edited.
 ## 1634. Einstein relation (kinetic theory)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1635. Strong CP problem
+- The section on solutions says that the Peccei–Quinn symmetry is "spontaneously broken at low energies". The breaking scale f_a is high: above roughly 10^8 GeV by astrophysical limits. What happens at low energies (around the QCD scale) is the explicit breaking by the anomaly that gives the axion its potential. The wording should be corrected.
+- Status: proposed, not yet edited.
