@@ -7337,3 +7337,8 @@ Status: proposed, not yet edited.
 ## 1752. Bremsstrahlung
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1753. Seismology
+- "Surface waves": "their energy decays less rapidly than body waves (1/distance² vs. 1/distance³)" is wrong. By geometric spreading, the energy flux of body waves falls as 1/r² and that of surface waves as 1/r (amplitudes 1/r and 1/√r).
+- "Prediction": the L'Aquila earthquake is dated April 5, 2009; it struck on 6 April 2009 at 03:32 local time (01:32 UTC), as in the article "2009 L'Aquila earthquake".
+- Status: proposed, not yet edited.

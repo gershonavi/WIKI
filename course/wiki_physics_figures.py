@@ -71060,6 +71060,25 @@ def _h1075():
     plt.tight_layout()
     save('H1075-1-bremsstrahlung')
 
+@fig('H3066-1-seismology')
+def _h3066():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.1)); a = ax[0]
+    Lp = [(0, 1221.5, (11.2622, 0, -6.3640)), (1221.5, 3480, (11.0487, -4.0362, 4.8023, -13.5732)), (3480, 3630, (15.3891, -5.3181, 5.5242, -2.5514)), (3630, 5600, (24.9520, -40.4673, 51.4832, -26.6419)), (5600, 5701, (29.2766, -23.6027, 5.5242, -2.5514)), (5701, 5771, (19.0957, -9.8672)), (5771, 5971, (39.7027, -32.6166)), (5971, 6151, (20.3926, -12.2569)), (6151, 6346.6, (4.1875, 3.9382)), (6346.6, 6356, (6.8,)), (6356, 6371, (5.8,))]
+    Ls = [(0, 1221.5, (3.6678, 0, -4.4475)), (1221.5, 3480, (0,)), (3480, 3630, (6.9254, 1.4672, -2.0834, .9783)), (3630, 5600, (11.1671, -13.7818, 17.4575, -9.2777)), (5600, 5701, (22.3459, -17.2473, -2.0834, .9783)), (5701, 5771, (9.9839, -4.9324)), (5771, 5971, (22.3512, -18.5856)), (5971, 6151, (8.9496, -4.4597)), (6151, 6346.6, (2.1519, 2.3481)), (6346.6, 6356, (3.9,)), (6356, 6371, (3.2,))]
+    for Lx, c, n in [(Lp, RED, 'P waves'), (Ls, BLUE, 'S waves')]:
+        X, Y = [], []
+        for r0, r1, co in Lx: r = np.linspace(r0, r1, 60); Y += list(sum(k * (r / 6371) ** i for i, k in enumerate(co)) * np.ones(60)); X += list(6371 - r)
+        a.plot(X, Y, color=c, lw=2.4, label=n)
+    for d in (2891, 5149.5): a.axvline(d, color=GREY, ls='--', lw=1)
+    for x, t in [(1450, 'mantle'), (4020, 'liquid outer core'), (5760, 'inner core')]: a.text(x, 14.6, t, ha='center', fontsize=10)
+    a.set_ylim(-.5, 15.6); a.set_xlabel('depth (km)'); a.set_ylabel('speed (km/s)'); a.legend(loc='center left', fontsize=10.5, bbox_to_anchor=(.42, .4)); a.set_title('Wave speeds inside the Earth (PREM)')
+    b = ax[1]; th = np.linspace(0, 2 * np.pi, 200)
+    for (x, y, r, n), c in zip([(0, 0, 50, 'A: 7.0 s'), (100, 0, 80.62, 'B: 11.3 s'), (0, 100, 67.08, 'C: 9.4 s')], (BLUE, GREEN, ORANGE)): b.plot(x + r * np.cos(th), y + r * np.sin(th), color=c, lw=1.8); b.plot(x, y, '^', color=c, ms=12); b.text(x + 4, y - 11, n, color=c, fontsize=11)
+    b.plot(30, 40, '*', color=RED, ms=19); b.text(36, 44, 'epicentre (30, 40)', color=RED, fontsize=11); b.set_aspect('equal'); b.set_xlim(-75, 185); b.set_ylim(-85, 172); b.set_xlabel('x (km)'); b.set_ylabel('y (km)'); b.set_title('Three S-P delays locate an earthquake')
+    c = ax[2]; x = np.linspace(0, 350, 100); c.plot(x, x / 6.5, color=BLUE, lw=2.4, label='direct wave, 6.5 km/s'); xx = np.linspace(95, 350, 100); c.plot(xx, xx / 8.1 + 6.4259, color=RED, lw=2.4, label='along the mantle, 8.1 km/s'); c.plot(211.45, 211.45 / 6.5, 'o', color=INK, ms=9); c.text(222, 22, 'crossover 211 km\ncrust 35 km thick', fontsize=11); c.legend(loc='upper left', fontsize=10.5); c.set_ylim(0, 62); c.set_xlabel('distance (km)'); c.set_ylabel('arrival time (s)'); c.set_title('The second path wins at a distance')
+    plt.tight_layout()
+    save('H3066-1-seismology')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
