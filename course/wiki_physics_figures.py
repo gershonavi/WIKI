@@ -72966,6 +72966,22 @@ def _h4016():
     plt.tight_layout()
     save('H4016-1-cyclic-group')
 
+@fig('L6019-1-earnshaw')
+def _l6019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    x = np.linspace(-0.62, 0.62, 301); X, Y = np.meshgrid(x, x); U = 1 / np.hypot(X - 1, Y) + 1 / np.hypot(X + 1, Y) - 2
+    c = a.contourf(X, Y, U, levels=np.linspace(-0.4, 1.4, 19), cmap='RdBu_r', extend='both'); a.contour(X, Y, U, levels=[0], colors='black', linewidths=1)
+    plt.colorbar(c, ax=a, fraction=0.046, label='energy relative to the centre'); a.plot([0], [0], 'o', color='black', ms=8)
+    for q in ((0.42, 0, 0.12, 0), (-0.42, 0, -0.12, 0)): a.annotate('', xy=(q[2], q[3]), xytext=(q[0], q[1]), arrowprops=dict(arrowstyle='->', lw=2.5, color=GREEN))
+    for q in ((0, 0.12, 0, 0.45), (0, -0.12, 0, -0.45)): a.annotate('', xy=(q[2], q[3]), xytext=(q[0], q[1]), arrowprops=dict(arrowstyle='->', lw=2.5, color=RED))
+    a.set_aspect('equal'); a.set_xlabel('x / a (charges at -1 and +1)'); a.set_ylabel('y / a'); a.set_title('A saddle, never a bowl')
+    u = np.linspace(0, 1, 300); w = (1 + u ** 2) ** -5.0; ax[1].plot(u, (21 * u ** 2 - 3) * w, color=BLUE, lw=2.6, label='vertical'); ax[1].plot(u, (6 - 15 * u ** 2) * w, color=RED, lw=2.6, label='horizontal'); ax[1].axhline(0, color='gray', lw=1)
+    ax[1].axvspan(1 / np.sqrt(7), np.sqrt(0.4), color=GREEN, alpha=0.2); ax[1].text(0.405, 3.2, 'stable:\n0.378 - 0.632', fontsize=11, color=GREEN); ax[1].set_xlabel('height above the loop / loop radius'); ax[1].set_ylabel('restoring strength (relative)'); ax[1].set_title('Diamagnet above a current loop'); ax[1].legend(fontsize=10); ax[1].set_ylim(-3.2, 6.3)
+    ax[2].barh([1], [20], left=[67.5], color=BLUE, height=0.45, alpha=0.8); ax[2].barh([0], [17], left=[69], color=RED, height=0.45, alpha=0.8); ax[2].errorbar([69, 86], [0, 0], xerr=1, fmt='none', ecolor='black', capsize=7, lw=2)
+    ax[2].set_yticks([0, 1]); ax[2].set_yticklabels(['observed\n(plastic sphere)', 'calculated']); ax[2].set_xlim(62, 93); ax[2].set_ylim(-0.7, 1.7); ax[2].set_xlabel('height above the magnet centre (mm)'); ax[2].set_title('Levitation in a 16 T magnet (1997)')
+    plt.tight_layout()
+    save('L6019-1-earnshaw')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
