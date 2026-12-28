@@ -7089,3 +7089,7 @@ Status: proposed, not yet edited.
 - The text says that the time-averaged distance can differ from the semi-major axis "by 50–100%"; since the average is a(1 + e²/2), it exceeds a by at most 50%.
 - In the table of planets the difference between a and b for Mercury is given as 2.2%; with a = 0.38700 and b = 0.37870 it is 2.1%.
 - Status: proposed, not yet edited.
+
+## 1692. Minor (linear algebra)
+- No errors found.
+- Status: proposed, not yet edited.

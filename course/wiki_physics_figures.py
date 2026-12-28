@@ -69923,6 +69923,29 @@ def _l2364():
     plt.tight_layout()
     save('L2364-1-semi-major-axis')
 
+@fig('H2064-1-minor')
+def _h2064():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); A = [[1, 4, 7], [3, 0, 5], [-1, 9, 11]]
+    for i in range(3):
+        for j in range(3):
+            k = i != 1 and j != 2; a.add_patch(plt.Rectangle((j, 2 - i), 1, 1, fc='#cfe0fb' if k else '0.93', ec='white', lw=3)); a.text(j + .5, 2.5 - i, str(A[i][j]), ha='center', va='center', fontsize=20, color='k' if k else '0.6'); a.text(j + .12, 2.84 - i, '+' if (i + j) % 2 == 0 else '-', ha='center', va='center', fontsize=13, color=GREEN if (i + j) % 2 == 0 else RED)
+    a.plot([0, 3], [1.5, 1.5], color=RED, lw=3, alpha=.6); a.plot([2.5, 2.5], [0, 3], color=RED, lw=3, alpha=.6)
+    a.text(1.5, -.3, r'$M_{23}=1\cdot9-4\cdot(-1)=13$', ha='center', fontsize=14); a.text(1.5, -.65, r'sign $-$ : $C_{23}=-13$', ha='center', fontsize=14); a.set_xlim(-.2, 3.2); a.set_ylim(-.85, 3.1); a.set_title('Delete row 2 and column 3')
+    b = ax[1]; b.axis('off'); b.set_title('Minors are areas of shadows: 49 + 9 + 25 = 83'); u, v = np.array([1, 3, 2.]), np.array([2, -1, 1.]); e = np.array([[-.45, -.32], [1, 0], [0, 1.]]); pr = lambda p: np.array(p) @ e
+    sq = np.array([0 * u, u, u + v, v]); f = 0.
+    def draw(P, col, al, z=1): Q = np.array([pr(p) for p in P]); b.add_patch(plt.Polygon(Q, fc=col, ec=col, alpha=al, zorder=z, lw=1.5)); return Q.mean(0)
+    c1 = sq.copy(); c1[:, 2] = -1.5; c2 = sq.copy(); c2[:, 1] = -4; c3 = sq.copy(); c3[:, 0] = -4.5
+    for P, col, t in [(c1, RED, '|-7|'), (c2, GREEN, '|-3|'), (c3, '0.5', '5')]:
+        m = draw(P, col, .35); b.text(m[0], m[1], t, ha='center', va='center', fontsize=13)
+        for q, w in zip(sq, P): x = np.array([pr(q), pr(w)]); b.plot(x[:, 0], x[:, 1], color='0.75', lw=.7, ls=':')
+    m = draw(sq, BLUE, .75, 5); b.text(m[0], m[1], r'$\sqrt{83}$', ha='center', va='center', fontsize=13, color='white', zorder=6); b.autoscale(); b.set_aspect('equal')
+    c = ax[2]; n = np.arange(2, 26); c.semilogy(n, [2.718 * factorial(int(k)) for k in n], 'o-', color=RED, ms=4, lw=2, label='expansion in minors, about e n!'); c.semilogy(n, n ** 3 / 3, 'o-', color=BLUE, ms=4, lw=2, label='row reduction, about $n^3/3$')
+    c.axhline(3.15e19, color='0.5', ls=':'); c.text(2, 6e19, 'a year at $10^{12}$ per second', fontsize=10); c.set_xlabel('size of the matrix'); c.set_ylabel('multiplications'); c.legend(fontsize=11, loc='upper left', bbox_to_anchor=(0, .98)); c.set_ylim(1, 1e33); c.set_title('Elegant, but not for computers')
+    plt.tight_layout()
+    save('H2064-1-minor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
