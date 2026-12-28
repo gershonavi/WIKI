@@ -69467,6 +69467,17 @@ def _h3057():
     plt.tight_layout()
     save('H3057-1-fermi-energy')
 
+@fig('H3058-1-electronvolt')
+def _h3058():
+    fig_, a = plt.subplots(figsize=(16, 5.2)); a.set_xlim(-4.6, 21.4); a.set_ylim(-3.6, 3.6); a.axis('off'); a.annotate('', (21.3, -.33), (-4.5, -.33), arrowprops=dict(arrowstyle='->', color=INK, lw=2))
+    for x0, x1, col, s in [(-4.4, -1, GREY, 'heat'), (-1, 1.5, BLUE, 'light and chemistry'), (1.5, 5, GREEN, 'X-rays'), (5, 8.6, ORANGE, 'nuclei'), (8.6, 13.4, RED, 'accelerators'), (13.4, 21, '#7b3fa0', 'cosmic rays')]: a.axvspan(x0, x1, ymin=.455, ymax=.545, color=col, alpha=.35, lw=0); a.text((x0 + x1) / 2, .0, s, ha='center', va='center', fontsize=11.5, weight='bold')
+    for i in range(-3, 21, 3): a.text(i, -.8, {-3: '1 meV', 0: '1 eV', 3: '1 keV', 6: '1 MeV', 9: '1 GeV', 12: '1 TeV', 15: '10$^{15}$', 18: '10$^{18}$'}[i], ha='center', fontsize=11); a.plot([i, i], [-.42, -.24], color=INK)
+    P = [(2.35e-4, 'cosmic background', 1), (.0253, 'room temperature', 2), (1.12, 'silicon gap', 3), (2.33, 'green light', 1), (13.6, 'hydrogen\nionisation', 2), (8048, 'copper X-ray line', 1), (5.11e5, 'electron mass', 2), (5e6, 'alpha particle', 3), (2e8, 'fission of uranium', 1), (9.38e8, 'proton mass', 2), (1.25e11, 'Higgs boson', 1), (1.36e13, 'LHC collision', 2), (3e20, 'strongest cosmic\nray, 48 joules', 2)]
+    for k_, (E, s, l_) in enumerate(P): x = np.log10(E); y = .45 + .85 * l_; a.plot([x, x], [.33, y], color=GREY, lw=1); a.plot(x, .33, 'o', color=INK, ms=6); a.text(x, y + .05, s, ha='center' if x < 20 else 'right', va='bottom', fontsize=11)
+    for x, s in [(-1.9, '1 eV = 11,605 K\n(temperature)'), (3.2, '1 eV = 1,240 nm\n(wavelength of a photon)'), (8.6, '1 eV per molecule\n= 96.5 kJ/mol'), (14.2, '1 GeV = 1.78×10$^{-27}$ kg\n(about one proton)')]: a.text(x, -2.2, s, ha='center', va='center', fontsize=12, bbox=dict(boxstyle='round,pad=.5', fc='#f4f6f8', ec=GREY))
+    a.set_title('Energies from the coldest light to the strongest cosmic ray', fontsize=14); plt.tight_layout()
+    save('H3058-1-electronvolt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
