@@ -71013,6 +71013,18 @@ def _h1072():
     plt.tight_layout()
     save('H1072-1-dipole-antenna')
 
+@fig('H1073-1-atp')
+def _h1073():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; RT = 8.314462618e-3 * 310.15; q = np.logspace(-6, 6, 200); a.semilogx(q, -30.5 + RT * np.log(q), color=BLUE, lw=2.4); a.fill_between(q, -33.5 + RT * np.log(q), -28 + RT * np.log(q), color=BLUE, alpha=.15); a.axhline(0, color=INK, lw=.8)
+    for x, y, t, c0, dx in ((5e-4, -50.1, 'living cell: -50', RED, 3), (1, -30.5, 'standard: -30.5', GREEN, 3), (1.37e5, 0, 'equilibrium', GREY, .2)): a.plot(x, y, 'o', color=c0, ms=9); a.text(x * dx, y - 5, t, color=c0, fontsize=10.5, ha='left' if dx > 1 else 'right', va='center')
+    a.set_xlabel('[ADP][P]/[ATP]  (mol/L)'); a.set_ylabel(r'$\Delta G$ of hydrolysis (kJ/mol)'); a.set_ylim(-70, 12); a.set_title('Energy depends on the concentrations')
+    b = ax[1]; th = np.linspace(0, 2 * np.pi, 100); b.bar([0, 1], [90, 80], color=[ORANGE, BLUE], width=.55); b.text(0, 92, '90', ha='center'); b.text(1, 82, 'about 80', ha='center'); b.set_xticks([0, 1]); b.set_xticklabels(['energy of one ATP', 'work in a 120 degree step']); b.set_ylabel('pN nm'); b.set_ylim(0, 112); b.set_title('The rotary motor F1 (Kinosita et al. 2000)')
+    c_ = ax[2]; parts = [('glycolysis', 2, GREEN), ('Krebs cycle', 2, ORANGE), ('oxidative phosphorylation', 26, BLUE)]; y = 0
+    for n, v, col in parts: c_.bar(0, v, bottom=y, color=col, width=.5); c_.text(.32, y + v / 2, '%s: %d' % (n, v), va='center', color=col, fontsize=11); y += v
+    c_.bar(-.9, 2, color=GREEN, width=.5); c_.set_xticks([-.9, 0]); c_.set_xticklabels(['no oxygen', 'with oxygen']); c_.set_xlim(-1.3, 1.9); c_.set_ylabel('ATP per glucose (approximate)'); c_.set_title('Where the ATP comes from')
+    plt.tight_layout()
+    save('H1073-1-atp')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
