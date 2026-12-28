@@ -74059,6 +74059,30 @@ def _h5031():
     plt.tight_layout()
     save('H5031-1-modular-group')
 
+@fig('L9001-1-hartree')
+def _l9001():
+    from scipy.linalg import eigh_tridiagonal
+    N = 3000; r = np.linspace(0, 16., N + 2)[1:-1]; h = r[1] - r[0]; J = np.zeros(N); us = []; Es = []
+    for it in range(8):
+        w, v = eigh_tridiagonal(1 / h**2 - 2 / r + J, -0.5 / h**2 * np.ones(N - 1), select='i', select_range=(0, 0))
+        u2 = v[:, 0]**2 / h; Jn = np.cumsum(u2) * h / r + (np.cumsum((u2 / r)[::-1])[::-1] - u2 / r) * h
+        Es.append(2 * (w[0] - (u2 * J).sum() * h) + (u2 * Jn).sum() * h); us.append(u2); J = Jn
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.1, 0.9, 1.3]})
+    for i, c, n in ((0, '#999999', 'round 0 (no repulsion)'), (1, RED, 'round 1'), (2, GREEN, 'round 2'), (7, BLUE, 'round 7')):
+        ax[0].plot(r, us[i], color=c, lw=2.2, label=n)
+    ax[0].set_xlim(0, 4); ax[0].set_xlabel('distance from the nucleus (Bohr radii)'); ax[0].set_ylabel('radial density of one electron')
+    ax[0].set_title('Helium: the cloud in each round'); ax[0].legend()
+    ax[1].plot(range(8), Es, 'o-', color=BLUE, label='self-consistent field'); ax[1].axhline(-2.9036, color=RED, ls='--', label='measured')
+    ax[1].set_xlabel('round'); ax[1].set_ylabel('total energy (hartree)'); ax[1].set_title('Convergence'); ax[1].legend()
+    ev = [(1897, 'born in Cambridge'), (1916, 'anti-aircraft ballistics'), (1926, 'doctorate'), (1928, 'self-consistent field'), (1934, 'Meccano analyser'),
+          (1939, 'magnetron and wartime computing'), (1946, 'ENIAC; chair in Cambridge'), (1952, 'Numerical Analysis'), (1958, 'dies in Cambridge')]
+    a = ax[2]; a.plot([0, 0], [-0.5, 8.5], color='#888888', lw=2)
+    for i, (y, t) in enumerate(ev):
+        a.plot(0, 8 - i, 'o', color=BLUE, ms=9); a.text(-0.06, 8 - i, str(y), ha='right', va='center', fontsize=11); a.text(0.06, 8 - i, t, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1); a.axis('off'); a.set_title('Life')
+    plt.tight_layout()
+    save('L9001-1-hartree')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

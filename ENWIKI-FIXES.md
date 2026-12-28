@@ -7953,3 +7953,7 @@ Status: proposed, not yet edited.
 ## 1902. Modular group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1903. Douglas Hartree
+- "Life": the text names Ernest Rutherford as Hartree's doctoral adviser, while the infobox gives Ralph H. Fowler; one of the two needs a source.
+- Status: proposed, not yet edited.
