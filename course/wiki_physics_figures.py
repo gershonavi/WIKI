@@ -71847,6 +71847,24 @@ def _l7003():
     plt.tight_layout()
     save('L7003-1-strangeness')
 
+@fig('H4003-1-modular-arithmetic')
+def _h4003():
+    f_ = plt.figure(figsize=(16, 5)); g = f_.add_gridspec(1, 4, width_ratios=[1.05, 1, .87, 1.35]); a = f_.add_subplot(g[0])
+    a.add_patch(Circle((0, 0), 1, fc='#f3f7fd', ec=INK, lw=2)); ang = lambda k: np.pi / 2 - 2 * np.pi * k / 12
+    for k in range(12): a.text(.82 * np.cos(ang(k)), .82 * np.sin(ang(k)), '12≡0' if k == 0 else str(k), ha='center', va='center', fontsize=12, color=BLUE if k == 7 else RED if k == 3 else INK, fontweight='bold' if k in (3, 7) else None)
+    t = np.linspace(ang(7.15), ang(14.85), 200); r = np.linspace(.5, .62, 200); a.plot(r * np.cos(t), r * np.sin(t), color=ORANGE, lw=2.5); arrow(a, (r[-4] * np.cos(t[-4]), r[-4] * np.sin(t[-4])), (.66 * np.cos(ang(15)), .66 * np.sin(ang(15))), c=ORANGE, lw=2.5, ms=18)
+    a.text(0, 0, '+8 hours', ha='center', va='center', color=ORANGE, fontsize=12); a.set_xlim(-1.1, 1.1); a.set_ylim(-1.1, 1.1); a.set_aspect('equal'); a.axis('off'); a.set_title(r'$7+8\equiv 3\ (\mathrm{mod}\ 12)$')
+    for j, n in enumerate((7, 6)):
+        b = f_.add_subplot(g[1 + j]); M = np.outer(np.arange(n), np.arange(n)) % n; b.imshow(M, cmap='Blues', vmin=0, vmax=n * 1.6)
+        for x in range(n):
+            for y in range(n): b.text(x, y, str(M[y, x]), ha='center', va='center', fontsize=12, color=RED if (M[y, x] == 0 and x * y) else INK, fontweight='bold' if (M[y, x] == 0 and x * y) else None)
+        b.set_xticks(range(n)); b.set_yticks(range(n)); b.xaxis.tick_top(); b.tick_params(length=0); b.set_title(f'products mod {n}', pad=22)
+        for s in b.spines.values(): s.set_visible(False)
+    q = f_.add_subplot(g[3]); x = np.arange(0, 100); q.plot(x, [pow(2, int(k), 101) for k in x], '-', color=GREY, lw=.5); q.scatter(x, [pow(2, int(k), 101) for k in x], s=20, color=BLUE, zorder=3)
+    q.set_xlabel('exponent $k$'); q.set_ylabel(r'$2^k$ mod 101'); q.set_title('Powers look random')
+    plt.tight_layout()
+    save('H4003-1-modular-arithmetic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

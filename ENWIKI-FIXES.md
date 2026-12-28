@@ -7504,3 +7504,7 @@ Status: proposed, not yet edited.
 ## 1793. Strangeness
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1794. Modular arithmetic
+- No errors found.
+- Status: proposed, not yet edited.
