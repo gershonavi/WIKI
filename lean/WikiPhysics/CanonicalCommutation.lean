@@ -17,6 +17,8 @@ Checked:
 
 Not checked: the operator domains, unboundedness, the Stone–von Neumann theorem, Groenewold's theorem, the sum rule for a
 general potential, and the box matrix elements (the closed formula is used).
+* `ordering`: in any ring with x p − p x = c, c central: x p² x − ((xp + px)/2)² = −c²/4 (multiplied by 4), i.e. ħ²/4 for c = iħ;
+* `box_product` (square of 0.568, π² as an input interval); `angular_bound`: ℓ(ℓ+1) − m² ≥ m with 0 ≤ m, ℓ ≥ 0 gives m ≤ ℓ.
 -/
 
 namespace WikiPhysics.CanonicalCommutation
@@ -105,6 +107,22 @@ theorem confined_electron : (5.2e-25 : ℝ) < 1.0545718e-34 / (2 * 1e-10) ∧
     (578 : ℝ) < 1.0545718e-34 / (2 * 1e-10) / 9.1093837e-31 / 1000 ∧
     1.0545718e-34 / (2 * 1e-10) / 9.1093837e-31 / 1000 < (580 : ℝ) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem ordering_aux {A : Type*} [Ring A] (y c : A) (h : c * y = y * c) :
+    4 * ((y + c) * y) - (y + c + y) * (y + c + y) = -(c * c) := by
+  have e : 4 * ((y + c) * y) - (y + c + y) * (y + c + y) = 2 * (c * y) - 2 * (y * c) - c * c := by noncomm_ring
+  rw [e, h]; noncomm_ring
+theorem ordering {A : Type*} [Ring A] (x p c : A) (h : x * p = p * x + c) (hx : c * x = x * c) (hp : c * p = p * c) :
+    4 * ((x * p) * (p * x)) - (x * p + p * x) * (x * p + p * x) = -(c * c) := by
+  have e2 : c * (p * x) = (p * x) * c := by
+    rw [← mul_assoc, hp, mul_assoc, hx, ← mul_assoc]
+  rw [h]
+  exact ordering_aux (p * x) c e2
+theorem box_product : (0.567 : ℝ) ^ 2 < 9.8696 / 12 - 1 / 2 ∧ (9.8697 / 12 - 1 / 2 : ℝ) < 0.569 ^ 2 := by constructor <;> norm_num
+theorem angular_bound (l m : ℝ) (hl : 0 ≤ l) (hm : 0 ≤ m) (h : m ≤ l * (l + 1) - m ^ 2) : m ≤ l := by
+  by_contra hc
+  push_neg at hc
+  nlinarith
 
 end
 
