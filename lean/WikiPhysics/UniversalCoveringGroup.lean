@@ -13,7 +13,12 @@ import Mathlib
 * `period_within_error_bar`: 720° is inside the measured interval, and `period_360_excluded`.
 
 Experimental axiom: 4π-periodicity of neutrons, period 704° ± 38° (Rauch et al. 1975, published bar,
-quoted from memory). The general construction by paths and the topology of the groups are not formalised.
+looked up). The general construction by paths and the topology of the groups are not formalised.
+* `two_quarter_turns`, `cube_is_minus_one`: quaternions, (1+k)(1+i)/2 = (1+i+j+k)/2, whose cube is −1.
+* `un_kernel`: e^{ix}·e^{−ix} = 1 and e^{−2πik} = 1, the kernel of SU(n)×ℝ → U(n).
+* `boost_example`, `boost_interval`: the diagonal element of SL(2,ℂ).
+* `expected_field_path`: 4πv/γ lies in the measured 144 ± 8 G·cm (published bar, Rauch et al. 1975, looked up), 2πv/γ does not.
+* `spin_three_half`: e^{−3πi} = −1.
 -/
 
 namespace WikiPhysics.UniversalCoveringGroup
@@ -68,6 +73,62 @@ theorem period_360_excluded : period ≠ 360 := by
   intro h
   have b := (abs_le.mp period_bar).1
   rw [h] at b; norm_num at b
+
+/-- product of quaternions (a, b, c, d) = a + b i + c j + d k -/
+def qmul (p q : ℚ × ℚ × ℚ × ℚ) : ℚ × ℚ × ℚ × ℚ :=
+  (p.1 * q.1 - p.2.1 * q.2.1 - p.2.2.1 * q.2.2.1 - p.2.2.2 * q.2.2.2,
+   p.1 * q.2.1 + p.2.1 * q.1 + p.2.2.1 * q.2.2.2 - p.2.2.2 * q.2.2.1,
+   p.1 * q.2.2.1 - p.2.1 * q.2.2.2 + p.2.2.1 * q.1 + p.2.2.2 * q.2.1,
+   p.1 * q.2.2.2 + p.2.1 * q.2.2.1 - p.2.2.1 * q.2.1 + p.2.2.2 * q.1)
+
+theorem two_quarter_turns : qmul (1, 0, 0, 1) (1, 1, 0, 0) = (1, 1, 1, 1) := by
+  norm_num [qmul]
+
+theorem cube_is_minus_one :
+    qmul (qmul (1/2, 1/2, 1/2, 1/2) (1/2, 1/2, 1/2, 1/2)) (1/2, 1/2, 1/2, 1/2) = (-1, 0, 0, 0) := by
+  norm_num [qmul]
+
+theorem un_kernel (k : ℤ) (x : ℂ) : Complex.exp (x * I) * Complex.exp (-(x * I)) = 1 ∧
+    Complex.exp (-(k * (2 * Real.pi * I))) = 1 := by
+  constructor
+  · rw [← Complex.exp_add]; simp
+  · rw [Complex.exp_neg, Complex.exp_int_mul_two_pi_mul_I]; simp
+
+theorem boost_interval (t z a : ℝ) (h : a ≠ 0) : (a * (t + z)) * (a⁻¹ * (t - z)) = t ^ 2 - z ^ 2 := by
+  field_simp; ring
+
+theorem boost_example : ((2 : ℝ) + 1 / 2) / 2 = 1.25 ∧ ((2 : ℝ) - 1 / 2) / 2 = 0.75 ∧ (0.75 / 1.25 : ℝ) = 0.6 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+/-- measured field-path period, G·cm -/
+axiom BL : ℝ
+/-- 144 ± 8 (published bar) -/
+axiom BL_bar : |BL - 144| ≤ 8
+
+def BLtheory (turns : ℝ) : ℝ := turns * (2 * Real.pi) * 2174 / 1.832e8 * 1e6
+
+theorem expected_field_path : |BLtheory 2 - 144| ≤ 8 ∧ BL ≠ BLtheory 1 := by
+  have h1 := Real.pi_gt_d4
+  have h2 := Real.pi_lt_d4
+  constructor
+  · unfold BLtheory
+    rw [abs_le]; constructor
+    · have : (2 : ℝ) * (2 * Real.pi) * 2174 / 1.832e8 * 1e6 = Real.pi * (8696 * 1e6 / 1.832e8) := by ring
+      rw [this]; norm_num; linarith
+    · have : (2 : ℝ) * (2 * Real.pi) * 2174 / 1.832e8 * 1e6 = Real.pi * (8696 * 1e6 / 1.832e8) := by ring
+      rw [this]; norm_num; linarith
+  · intro h
+    have b := (abs_le.mp BL_bar).1
+    rw [h] at b
+    unfold BLtheory at b
+    have e : (1 : ℝ) * (2 * Real.pi) * 2174 / 1.832e8 * 1e6 = Real.pi * (4348 * 1e6 / 1.832e8) := by ring
+    rw [e] at b
+    norm_num at b
+    linarith
+
+theorem spin_three_half : Complex.exp (-(3 * (Real.pi * I))) = -1 := by
+  have h : -(3 * (Real.pi * I)) = Real.pi * I + ((-2 : ℤ) : ℂ) * (2 * Real.pi * I) := by push_cast; ring
+  rw [h, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one, Complex.exp_pi_mul_I]
 
 end
 
