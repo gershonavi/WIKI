@@ -1907,3 +1907,4 @@ import WikiPhysics.ShockWaveBasics
 import WikiPhysics.NoCommunication
 import WikiPhysics.BirefringenceMain
 import WikiPhysics.MeromorphicFunctionMain
+import WikiPhysics.OnsagerReciprocal
