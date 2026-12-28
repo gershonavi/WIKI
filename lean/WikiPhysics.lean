@@ -1749,3 +1749,4 @@ import WikiPhysics.BooleanSatisfiability
 import WikiPhysics.DedekindZeta
 import WikiPhysics.HorizontalGeneTransfer
 import WikiPhysics.AlgebraicTorus
+import WikiPhysics.DipoleAntenna
