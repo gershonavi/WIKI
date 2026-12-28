@@ -1762,3 +1762,4 @@ import WikiPhysics.WavefrontBasics
 import WikiPhysics.AlgebraicNumberFieldBasics
 import WikiPhysics.LeviCivitaConnection
 import WikiPhysics.GeoidShape
+import WikiPhysics.CoprimeIntegersBasics
