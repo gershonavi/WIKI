@@ -1720,3 +1720,4 @@ import WikiPhysics.Stereopsis
 import WikiPhysics.PerfectFluid
 import WikiPhysics.UnitVector
 import WikiPhysics.InverseCompton
+import WikiPhysics.ShallowWaterEquations
