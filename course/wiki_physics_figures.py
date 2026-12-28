@@ -68971,6 +68971,25 @@ def _h3049():
     plt.tight_layout()
     save('H3049-1-unitary')
 
+@fig('H3052-1-locally-compact')
+def _h3052():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; x = np.linspace(.5, 9, 400); a.plot(x, 1 / x, color=INK, lw=2.2)
+    for (p, q), col in zip([(1, 2), (2, 4), (4, 8)], [BLUE, GREEN, ORANGE]): t = np.linspace(p, q, 60); a.fill_between(t, 0, 1 / t, color=col, alpha=.5); a.text((p * q) ** .5, .06, '0.693', ha='center', fontsize=11, color='white', weight='bold')
+    a.annotate('multiply by 2', (3, .42), (1.5, .85), arrowprops=dict(arrowstyle='->', color=INK, connectionstyle='arc3,rad=-.2'), fontsize=11); a.text(4.7, .5, 'area under 1/x:\nthe same for every\ntranslate', fontsize=11); a.set_ylim(0, 1.3); a.set_xlim(.5, 9); a.set_xticks([1, 2, 4, 8]); a.set_xlabel('positive numbers, with multiplication'); a.set_ylabel('density of the Haar measure, 1/x'); a.set_title('Size that does not change under translation')
+    b = ax[1]; cols = [BLUE, ORANGE]
+    def draw(x0, w, y, lev, lab):
+        for i in range(2):
+            xx = x0 + i * w / 2; b.add_patch(plt.Rectangle((xx + .004, y), w / 2 - .008, .75, fc=cols[i], alpha=.85 - .15 * lev, ec='white')); r = lab + i * 2 ** lev
+            if lev < 3: b.text(xx + w / 4, y + .37, f'{r} mod {2 ** (lev + 1)}', ha='center', va='center', color='white', fontsize=[12, 11, 7.5][lev], weight='bold'); draw(xx, w / 2, y - 1, lev + 1, r)
+    b.add_patch(plt.Rectangle((.004, 4), .992, .75, fc=INK)); b.text(.5, 4.37, 'all 2-adic integers: measure 1', color='white', ha='center', va='center', fontsize=12); draw(0, 1, 3, 0, 0)
+    for y, s in [(3, '1/2'), (2, '1/4'), (1, '1/8'), (0, '1/16')]: b.text(1.02, y + .37, s, va='center', fontsize=11)
+    b.set_xlim(0, 1.1); b.set_ylim(-.1, 5); b.axis('off'); b.set_title('Compact, yet cut into pieces at every scale')
+    d = ax[2]; d.axis('off'); d.set_xlim(0, 10); d.set_ylim(0, 10); d.set_title('Pontryagin duality')
+    for y, l_, r_, s in [(8.2, 'circle\n(compact)', 'integers\n(discrete)', 'Fourier series'), (5.8, 'real line', 'real line', 'Fourier transform'), (3.4, 'integers mod n', 'integers mod n', 'discrete transform'), (1, 'p-adic integers\n(compact)', 'p-power roots of 1\n(discrete)', 'p-adic analysis')]:
+        d.text(2, y, l_, ha='center', va='center', fontsize=11.5, bbox=dict(boxstyle='round,pad=.45', fc='#dbe9ff', ec=BLUE)); d.text(8, y, r_, ha='center', va='center', fontsize=11.5, bbox=dict(boxstyle='round,pad=.45', fc='#ffe6d5', ec=ORANGE)); d.annotate('', (6.1, y - .15), (3.9, y - .15), arrowprops=dict(arrowstyle='<->', color=INK, lw=1.6)); d.text(5, y + .3, s, ha='center', fontsize=9.5)
+    plt.tight_layout()
+    save('H3052-1-locally-compact')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6881,3 +6881,7 @@ Status: proposed, not yet edited.
 ## 1641. Unitary matrix
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1642. Locally compact group
+- No errors found.
+- Status: proposed, not yet edited.
