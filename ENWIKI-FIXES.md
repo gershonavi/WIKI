@@ -6944,3 +6944,7 @@ Status: proposed, not yet edited.
 ## 1656. Philosophy of physics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1657. Transactional interpretation
+- The text refers to "Cramer's 2015 book", while the reference list gives The Quantum Handshake with the year 2016 (Springer). The two should be made consistent.
+- Status: proposed, not yet edited.

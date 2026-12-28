@@ -69268,6 +69268,28 @@ def _h2058():
     plt.tight_layout()
     save('H2058-1-philosophy-of-physics')
 
+@fig('L3489-1-transaction')
+def _l3489():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([1, 1], [0, 5], color='0.7', lw=6); a.plot([4, 4], [0, 5], color='0.7', lw=6)
+    a.annotate('', (3.95, 3.85), (1.05, 0.95), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=3)); a.annotate('', (1.12, 1.35), (3.95, 4.18), arrowprops=dict(arrowstyle='-|>', color=RED, lw=3, ls='--'))
+    a.plot([1, 4], [1, 4], 'ko', ms=9); a.text(2.75, 2.05, 'offer wave\n(forward in time)', color=BLUE, fontsize=11); a.text(1.15, 3.55, 'confirmation wave\n(backward in time)', color=RED, fontsize=11); a.text(1, -0.4, 'emitter', ha='center', fontsize=11); a.text(4, -0.4, 'absorber', ha='center', fontsize=11)
+    a.set_xlim(0, 5); a.set_ylim(-0.7, 5.2); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('space'); a.set_ylabel('time'); a.set_title('A transaction')
+    b = ax[1]
+    x = np.linspace(-2, 6, 800); k = 2 * np.pi; w = 0.5 * np.cos(k * x)
+    emit = np.where(x > 0, w, -w); absb = np.where(x > 4, -w, w)
+    b.plot(x, 3.3 + 0.9 * emit, color=BLUE, lw=1.8); b.plot(x, 1.85 + 0.9 * absb, color=RED, lw=1.8); b.plot(x, 0.9 * (emit + absb), color='k', lw=2.2)
+    for y, t, c in ((3.85, 'from the emitter (half each way)', BLUE), (2.4, 'from the absorber (half each way)', RED), (1.08, 'sum: only between the two', 'k')): b.text(-1.95, y, t, color=c, fontsize=10)
+    for v in (0, 4): b.axvline(v, color='0.6', ls='--', lw=1.2)
+    b.set_ylim(-1.1, 4.35); b.set_yticks([]); b.set_xticks([0, 4]); b.set_xticklabels(['emitter', 'absorber'], fontsize=11); b.set_title('Outside, the waves cancel')
+    c = ax[2]
+    c.bar([0, 1, 2], [2, 2.697, 2.828], color=['0.65', RED, BLUE], alpha=0.85); c.errorbar([1], [2.697], yerr=[0.015], color='k', capsize=7, lw=2); c.axhline(2, color='k', ls='--', lw=1.5)
+    for i, t in enumerate(('2', '2.697', '2.828')): c.text(i, (2, 2.697, 2.828)[i] + 0.05, t, ha='center', fontsize=12)
+    c.set_xticks([0, 1, 2]); c.set_xticklabels(['local limit', 'Aspect 1982', 'quantum limit'], fontsize=11); c.set_ylim(0, 3.2); c.set_ylabel('CHSH value S'); c.set_title('Entangled photons')
+    plt.tight_layout()
+    save('L3489-1-transaction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
