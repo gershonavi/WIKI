@@ -7484,3 +7484,7 @@ Status: proposed, not yet edited.
 ## 1788. Cosmic microwave background
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1789. Field-effect transistor
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

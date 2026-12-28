@@ -71727,6 +71727,28 @@ def _h5004():
     plt.tight_layout()
     save('H5004-1-cmb')
 
+@fig('L7001-1-fet')
+def _l7001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = 1.7266; v = np.linspace(0, 5, 400)
+    a = ax[0]
+    for vo, c in ((1, BLUE), (1.5, GREEN), (2, RED)):
+        i = np.where(v < vo, k * (vo * v - v**2 / 2), k * vo**2 / 2)
+        a.plot(v, i, color=c, lw=2.5, label=f'gate {vo:g} V above threshold')
+    u = np.linspace(0, 2.15, 100); a.plot(u, k * u**2 / 2, 'k--', lw=1.5, label='edge of saturation')
+    a.set_xlabel('drain voltage (V)'); a.set_ylabel('drain current (mA)'); a.set_ylim(0, 5.2); a.legend(fontsize=9, loc='upper right'); a.set_title('Output curves (W/L = 10)')
+    b = ax[1]; x = np.linspace(0, 1, 400)
+    for vd, c in ((0.1, BLUE), (0.5, GREEN), (1.0, RED)):
+        t = vd - vd**2 / 2                 # V_ov V - V^2/2 = x t
+        b.plot(x, np.sqrt(1 - 2 * x * t), color=c, lw=2.5, label=f'drain at {vd:g} V')
+    b.set_ylim(0, 1.08); b.set_xlabel('position along channel, x / L'); b.set_ylabel('mobile charge / charge at source'); b.legend(fontsize=10, loc='lower left'); b.set_title('Channel charge, gate 1 V above threshold')
+    d = ax[2]; vg = np.linspace(-0.4, 0, 100)
+    for T, m, c, l in ((300, 1, BLUE, '300 K, ideal: 59.5 mV/decade'), (300, 1.2, RED, '300 K, factor 1.2: 71 mV/decade'), (77, 1, GREEN, '77 K, ideal: 15.3 mV/decade')):
+        d.semilogy(vg, np.exp(vg / (8.617333e-5 * T * m)), color=c, lw=2.5, label=l)
+    d.set_ylim(1e-8, 2); d.set_xlabel('gate voltage below threshold (V)'); d.set_ylabel('current / current at threshold'); d.legend(fontsize=9, loc='lower right'); d.set_title('Switching off is limited by heat')
+    plt.tight_layout()
+    save('L7001-1-fet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
