@@ -1571,3 +1571,4 @@ import WikiPhysics.GeometricalOptics
 import WikiPhysics.RotatingWaveApproximation
 import WikiPhysics.UniversalCoveringGroup
 import WikiPhysics.SterileNeutrino
+import WikiPhysics.MeissnerEffect
