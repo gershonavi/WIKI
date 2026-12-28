@@ -1826,3 +1826,4 @@ import WikiPhysics.FermatLittleTheorem
 import WikiPhysics.ReynoldsNumberMain
 import WikiPhysics.FreeElectronModel
 import WikiPhysics.HodgeStar
+import WikiPhysics.VectorSpaceBasics
