@@ -66236,6 +66236,23 @@ def _l4440():
     plt.tight_layout()
     save('L4440-1-gauge-group')
 
+@fig('H2037-1-vector-field')
+def _h2037():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.2))
+    g = np.linspace(-2, 2, 11); X, Y = np.meshgrid(g, g)
+    fine = np.linspace(-2.2, 2.2, 60); U, V = np.meshgrid(fine, fine)
+    data = [(lambda x, y: (-y, x), 'Rotation (-y, x): index +1', BLUE), (lambda x, y: (x, -y), 'Saddle (x, -y): index -1', RED),
+            (lambda x, y: (x ** 2 - y ** 2, 2 * x * y), 'Dipole (x^2 - y^2, 2xy): index +2', GREEN)]
+    for a, (F, s, col) in zip(ax, data):
+        P, Q = F(U, V)
+        a.streamplot(fine, fine, P, Q, color='0.75', linewidth=1, density=.8, arrowsize=.8)
+        P, Q = F(X, Y); n = np.hypot(P, Q); n[n == 0] = 1; k = np.sqrt(n / n.max()) / n
+        a.quiver(X, Y, P * k, Q * k, color=col, scale=13, width=.0045, zorder=3)
+        a.plot(0, 0, 'o', color='k', ms=6, zorder=4)
+        a.set_xlim(-2.2, 2.2); a.set_ylim(-2.2, 2.2); a.set_aspect('equal'); a.set_title(s); a.set_xlabel('x'); a.set_ylabel('y')
+    plt.tight_layout()
+    save('H2037-1-vector-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
