@@ -71114,6 +71114,31 @@ def _h3068():
     plt.tight_layout()
     save('H3068-1-wavefront')
 
+@fig('L8001-1-lattice-gauge')
+def _l8001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); a.axis('off'); a.set_xlim(-0.6, 4.4); a.set_ylim(-0.7, 1.9)
+    def plaq(x0, s, mark):
+        P = [(x0, 0), (x0 + 1.2, 0), (x0 + 1.2, 1.2), (x0, 1.2)]
+        for i in range(4):
+            p, q = P[i], P[(i + 1) % 4]; c = BLUE if s[i] > 0 else RED
+            a.plot([p[0], q[0]], [p[1], q[1]], color=c, lw=5, solid_capstyle='round')
+            m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); d = [(0, -0.22), (0.24, 0), (0, 0.22), (-0.24, 0)][i]
+            a.text(m[0] + d[0], m[1] + d[1], '+1' if s[i] > 0 else '-1', ha='center', va='center', fontsize=13, color=c)
+        for i, p in enumerate(P): a.plot(*p, 'o', ms=15 if i == mark else 9, color=GREEN if i == mark else 'black', zorder=5)
+        a.text(x0 + 0.6, 0.6, 'P = %+d' % (s[0] * s[1] * s[2] * s[3]), ha='center', va='center', fontsize=14)
+    plaq(0, (1, -1, 1, 1), 2); plaq(2.6, (1, 1, -1, 1), 2)
+    a.annotate('', (2.15, 0.6), (1.6, 0.6), arrowprops=dict(arrowstyle='->', lw=2)); a.set_title('Gauge flip at the green site: P unchanged')
+    A = np.arange(1, 13)
+    for b, c in ((0.5, RED), (1.0, GREEN), (2.0, BLUE)): ax[1].semilogy(A, np.tanh(b) ** A, 'o-', color=c, lw=2, label='beta = %.1f' % b)
+    ax[1].set_ylim(1e-4, 1.5); ax[1].set_xlabel('area of the loop (plaquettes)'); ax[1].set_ylabel('average Wilson loop'); ax[1].set_title('Two dimensions: area law, exact'); ax[1].legend(fontsize=10)
+    b = np.linspace(0.3, 1.4, 200); ax[2].semilogy(b, -np.log(np.tanh(b)), color=BLUE, lw=2.5, label='2 dimensions: -ln tanh(beta)')
+    ax[2].errorbar([0.73107, 0.74603, 0.75180], [0.0440, 0.018943, 0.010560], yerr=[0.0003, 0.000032, 0.000018], fmt='o', color=RED, ms=7, label='3 dimensions, Monte Carlo')
+    ax[2].axvline(0.7614, color='gray', ls='--'); ax[2].text(0.78, 0.006, 'tension vanishes\nin 3 dimensions', fontsize=10, color='gray'); ax[2].set_ylim(4e-3, 3)
+    ax[2].set_xlabel('beta'); ax[2].set_ylabel('string tension per plaquette'); ax[2].set_title('Confinement and its loss'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L8001-1-lattice-gauge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

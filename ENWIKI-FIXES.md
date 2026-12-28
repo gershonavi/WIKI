@@ -7350,3 +7350,7 @@ Status: proposed, not yet edited.
 ## 1755. Wavefront
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1756. Lattice gauge theory
+- "Yang–Mills action": the text says that the Wilson action is a sum "over all lattice sites" of the real part of the trace. The sum runs over the elementary loops (plaquettes), n(n−1)/2 of them per site in n dimensions, not over the sites.
+- Status: proposed, not yet edited.
