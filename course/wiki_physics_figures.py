@@ -66253,6 +66253,21 @@ def _h2037():
     plt.tight_layout()
     save('H2037-1-vector-field')
 
+@fig('L5440-1-photovoltaics')
+def _l5440():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; V = np.linspace(0, 0.64, 600); J = 40-1e-9*np.expm1(V/0.025693); a.plot(V, J, color=BLUE, lw=2.4, label='current (mA per sq cm)'); a.plot(V, V*J, color=RED, lw=2.2, label='power (mW per sq cm)')
+    a.fill_between([0, 0.5474], 0, 38.2, color=ORANGE, alpha=0.22); a.plot(0.5474, 38.2, 'o', color=INK); a.plot(0.5474, 20.9, 'o', color=RED); a.text(0.535, 22.3, '20.9', ha='right', fontsize=10, color=RED); a.text(0.27, 29, 'maximum power:\n0.547 V x 38.2 mA', ha='center', fontsize=10)
+    a.set_ylim(0, 52); a.set_xlabel('voltage (V)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Silicon cell in full sunlight')
+    a = ax[1]; y = [1977, 2003, 2011, 2013, 2024]; p = [76.67, 3.75, 1.0, 0.74, 0.11]; a.semilogy(y, p, 'o-', color=BLUE, lw=1.6, ms=8)
+    for yy, pp, s in zip(y, p, ['77 (cells)', '3.5 to 4', '1.0', '0.74', '0.11']): a.text(yy+(1 if yy < 2012 else 0.8), pp*1.25, s, fontsize=10)
+    a.set_xlim(1973, 2031); a.set_ylim(0.05, 200); a.set_xlabel('year'); a.set_ylabel('price (US dollars per watt)'); a.set_title('Falling price')
+    a = ax[2]; G = np.linspace(900, 2600, 200)
+    for r, c_ in [(0.03, GREEN), (0.06, BLUE), (0.10, RED)]: a.plot(G, (700*r/(1-(1+r)**-25)+12)/(0.8*G)*100, color=c_, lw=2.3, label=f'interest {int(round(r*100))}%')
+    a.plot(2100, 3.97, 'o', color=INK); a.text(2110, 4.15, '4.0 cents', fontsize=10); a.set_ylim(0, 13); a.set_xlabel('sunshine on the panel (kWh per sq m per year)'); a.set_ylabel('cost of electricity (US cents / kWh)'); a.legend(fontsize=10); a.set_title('700 dollars per kW, 25 years')
+    plt.tight_layout()
+    save('L5440-1-photovoltaics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
