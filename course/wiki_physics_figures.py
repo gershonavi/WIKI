@@ -66203,6 +66203,39 @@ def _l5439():
     plt.tight_layout()
     save('L5439-1-geostrophic-wind')
 
+@fig('L4440-1-gauge-group')
+def _l4440():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    def sq(x0, links, title, flip=None):
+        P = [(0, 0), (1, 0), (1, 1), (0, 1)]
+        for i in range(4):
+            p, q = P[i], P[(i + 1) % 4]; s = links[i]
+            a.plot([x0 + p[0], x0 + q[0]], [p[1], q[1]], color=BLUE if s > 0 else RED, lw=4, zorder=1)
+            off = [(0, -0.13), (0.12, 0), (0, 0.12), (-0.12, 0)][i]
+            a.text(x0 + (p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], '+' if s > 0 else '–', ha='center', va='center', fontsize=15)
+        for i, p in enumerate(P):
+            a.plot(x0 + p[0], p[1], 'o', ms=13, color=GREEN if i == flip else 'k', zorder=2)
+        a.text(x0 + 0.5, 0.5, title, ha='center', va='center', fontsize=10)
+    sq(0, [1, 1, -1, 1], 'product\n= –1'); sq(2.1, [1, -1, 1, 1], 'product\n= –1', flip=2)
+    a.annotate('', (1.85, 0.5), (1.25, 0.5), arrowprops=dict(arrowstyle='->', lw=1.8))
+    a.text(1.55, 1.42, 'flip the green corner: both its links change sign', ha='center', fontsize=9.5)
+    a.set_xlim(-0.3, 3.4); a.set_ylim(-0.45, 1.6); a.set_aspect('equal'); a.axis('off')
+    a.set_title('The links change, the loop product does not')
+    b = ax[1]
+    b.errorbar([2.89], [1.30], xerr=[0.21], yerr=[0.09], fmt='s', color=RED, capsize=5, label='LEP: 2.89 ± 0.21, 1.30 ± 0.09')
+    for n, x, y, dx, dy in [('SU(2)', 2, 0.75, 0.1, -0.03), ('SU(3)', 3, 4 / 3, 0.1, 0.08), ('SU(4)', 4, 15 / 8, -0.55, 0.0), ('SO(3)', 0.5, 0.5, 0.1, -0.03)]:
+        b.plot(x, y, 'o', color=BLUE, ms=8); b.text(x + dx, y + dy, n, fontsize=11)
+    b.set_xlim(0, 4.4); b.set_ylim(0, 2.1); b.set_xlabel('gluon charge factor $C_A$'); b.set_ylabel('quark charge factor $C_F$')
+    b.legend(fontsize=9, loc='upper left'); b.set_title('Which group do quarks and gluons use?')
+    c = ax[2]
+    n = ['U(1)', 'SU(2)', 'SU(3)', 'all three', 'SU(5)', 'SO(10)']; d = [1, 3, 8, 12, 24, 45]
+    c.bar(n, d, color=[BLUE] * 3 + [RED] + [GREEN] * 2, width=0.65)
+    for i, v in enumerate(d): c.text(i, v + 0.8, str(v), ha='center', fontsize=11)
+    c.set_ylabel('dimension = number of gauge bosons'); c.set_ylim(0, 50); c.set_title('One boson for each direction in the group')
+    plt.tight_layout()
+    save('L4440-1-gauge-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6344,3 +6344,7 @@ Status: proposed, not yet edited.
 ## 1508. Geostrophic wind
 - The "origin" section describes a parcel starting from rest that is deflected until the Coriolis and pressure-gradient forces balance and it moves along the isobars. Without friction the parcel never settles: it follows a cycloid, u = u_g(1 − cos ft), v = u_g sin ft, and only its mean velocity is geostrophic. The balance is reached through friction or the radiation of gravity waves (geostrophic adjustment), which the section should mention.
 - Status: proposed, not yet edited.
+
+## 1509. Gauge group (mathematics)
+- No errors found.
+- Status: proposed, not yet edited.
