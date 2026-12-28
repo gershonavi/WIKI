@@ -68658,6 +68658,26 @@ def _l2344():
     plt.tight_layout()
     save('L2344-1-molar-volume')
 
+@fig('H2053-1-phase-transition')
+def _h2053():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; R = 8.314; T0, p0 = 273.16, 611.7
+    T = np.linspace(T0, 647, 200); q = 1 - T / 647.096; w = -7.85951783 * q + 1.84408259 * q ** 1.5 - 11.7866497 * q ** 3 + 22.6807411 * q ** 3.5 - 15.9618719 * q ** 4 + 1.80122502 * q ** 7.5; a.semilogy(T - 273.15, 2.2064e7 * np.exp(647.096 / T * w), color=RED, lw=2.3)
+    T = np.linspace(200, T0, 100); a.semilogy(T - 273.15, p0 * np.exp(-51000 / R * (1 / T - 1 / T0)), color=GREEN, lw=2.3)
+    p = np.logspace(np.log10(p0), 8, 100); a.semilogy(.01 - 7.43e-8 * p, p, color=BLUE, lw=2.3)
+    a.plot(.01, p0, 'ko'); a.text(12, 330, 'triple point', fontsize=10); a.plot(374, 2.2064e7, 'ko'); a.text(372, 4.5e7, 'critical point', ha='right', fontsize=10)
+    a.axhline(101325, color='0.6', ls=':'); a.text(395, 1.25e5, '1 atm', ha='right', fontsize=9, color='0.4'); a.text(-62, 2e4, 'ice', fontsize=13); a.text(70, 2e6, 'liquid water', fontsize=13); a.text(200, 6e3, 'vapour', fontsize=13)
+    a.set_xlim(-73, 400); a.set_ylim(10, 1e8); a.set_xlabel('temperature (deg C)'); a.set_ylabel('pressure (Pa)'); a.set_title('Phase map of water')
+    b = ax[1]; m = np.linspace(-1.5, 1.5, 300)
+    for t, c, l in [(.8, RED, 'above $T_c$'), (0, '0.4', 'at $T_c$'), (-1, BLUE, 'below $T_c$')]: b.plot(m, t * m ** 2 + .7 * m ** 4, color=c, lw=2.3, label=l)
+    ms = np.sqrt(1 / 1.4); b.plot([-ms, ms], [-ms ** 2 + .7 * ms ** 4] * 2, 'o', color=BLUE); b.set_ylim(-.6, 1.6); b.axhline(0, color='0.8', lw=.8); b.set_xlabel('order parameter m'); b.set_ylabel('free energy F'); b.legend(fontsize=11, loc='upper center'); b.set_title('Landau: two valleys are born')
+    c = ax[2]
+    for i, (n, v, e, col) in enumerate([('experiment in orbit\n(Lipa et al. 2003)', -.0127, .0003, RED), ('Monte Carlo 2019', -.01507, .00021, BLUE), ('conformal bootstrap 2020', -.01526, .0003, BLUE)]):
+        c.errorbar(v, 2 - i, xerr=e, fmt='o', color=col, capsize=6, ms=8, lw=2); c.text(v, 2 - i + .18, n, ha='center', fontsize=10)
+    c.set_xlim(-.0170, -.0110); c.set_ylim(-.5, 2.8); c.set_yticks([]); c.set_xlabel(r'exponent $\alpha$ of the heat capacity'); c.set_title('Helium: an open disagreement')
+    plt.tight_layout()
+    save('H2053-1-phase-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
