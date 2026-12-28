@@ -7276,3 +7276,7 @@ Status: proposed, not yet edited.
 ## 1737. Zeros and poles
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1738. Unit circle
+- No errors found.
+- Status: proposed, not yet edited.

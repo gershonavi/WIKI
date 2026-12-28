@@ -70825,6 +70825,22 @@ def _h1064():
     plt.tight_layout()
     save('H1064-1-pole-complex')
 
+@fig('H2077-1-unit-circle')
+def _h2077():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1, 1, 1.25]}); s = np.linspace(0, 2 * np.pi, 300)
+    a = ax[0]; a.set_aspect('equal'); t = np.radians(50); x, y = np.cos(t), np.sin(t); a.plot(np.cos(s), np.sin(s), color='k', lw=1.8); a.axhline(0, color='0.8', lw=1); a.axvline(0, color='0.8', lw=1)
+    a.plot([0, x], [0, y], color='0.4', lw=2); a.plot([0, x], [0, 0], color=BLUE, lw=4); a.plot([x, x], [0, y], color=RED, lw=4); a.plot([1, 1], [0, np.tan(t)], color=GREEN, lw=4); a.plot([x, 1], [y, np.tan(t)], color='0.4', lw=1, ls=':'); a.plot(x, y, 'ko', ms=7); q = np.linspace(0, t, 40); a.plot(np.cos(q), np.sin(q), color='#e8a33d', lw=5, alpha=.8)
+    a.text(x / 2, -.17, 'cos', color=BLUE, fontsize=14, ha='center'); a.text(x - .06, y / 2, 'sin', color=RED, fontsize=14, ha='right'); a.text(1.05, .65, 'tan', color=GREEN, fontsize=14); a.text(.99, .27, r'$\theta$', color='#b8761a', fontsize=16, ha='right'); a.set_xlim(-1.15, 1.45); a.set_ylim(-1.15, 1.35); a.axis('off'); a.set_title('Everything is a length')
+    b = ax[1]; b.set_aspect('equal'); b.plot(np.cos(s), np.sin(s), color='k', lw=1.6)
+    for d in range(0, 360, 15):
+        if d % 30 == 0 or d % 45 == 0: r = np.radians(d); b.plot([0, np.cos(r)], [0, np.sin(r)], color='0.85', lw=1); b.plot(np.cos(r), np.sin(r), 'o', color=RED if d % 90 == 0 else BLUE, ms=6); b.text(1.17 * np.cos(r), 1.13 * np.sin(r), f'{d}', ha='center', va='center', fontsize=10.5)
+    for d, l in [(30, r'$(\frac{\sqrt{3}}{2},\frac{1}{2})$'), (60, r'$(\frac{1}{2},\frac{\sqrt{3}}{2})$'), (135, r'$(-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2})$'), (210, r'$(-\frac{\sqrt{3}}{2},-\frac{1}{2})$')]: r = np.radians(d); b.text(.62 * np.cos(r), .62 * np.sin(r), l, ha='center', va='center', fontsize=12.5, bbox=dict(fc='white', ec='none', pad=1))
+    b.set_xlim(-1.35, 1.35); b.set_ylim(-1.3, 1.3); b.axis('off'); b.set_title('The special angles')
+    c = ax[2]; c.set_aspect('equal'); c.plot(np.cos(s) - 1.6, np.sin(s), color='k', lw=1.6); u = np.linspace(0, 2 * np.pi, 200); c.plot(u, np.sin(u), color=RED, lw=2.5); w = 2.2; c.plot([-1.6, np.cos(w) - 1.6], [0, np.sin(w)], color='0.4', lw=2); c.plot([np.cos(w) - 1.6, w], [np.sin(w)] * 2, color='0.5', ls=':', lw=1.5); c.plot([np.cos(w) - 1.6, w], [np.sin(w)] * 2, 'o', color=RED, ms=7); c.axhline(0, color='0.8', lw=1)
+    c.set_xticks([0, np.pi, 2 * np.pi]); c.set_xticklabels(['0', r'$\pi$', r'$2\pi$']); c.set_yticks([-1, 0, 1]); c.set_xlim(-2.8, 6.5); c.set_ylim(-1.9, 1.9); c.set_xlabel('angle'); c.set_title('A turning point draws a sine wave')
+    plt.tight_layout()
+    save('H2077-1-unit-circle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
