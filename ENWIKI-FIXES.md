@@ -6662,3 +6662,7 @@ Status: proposed, not yet edited.
 ## 1587. Geometric algebra
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1588. Field (physics)
+- No errors found.
+- Status: proposed, not yet edited.

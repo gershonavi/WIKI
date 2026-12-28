@@ -67909,6 +67909,23 @@ def _l2339():
     plt.tight_layout()
     save('L2339-1-geometric-algebra')
 
+@fig('H1034-1-field')
+def _h1034():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    X, Y = np.meshgrid(np.linspace(-6, 12, 240), np.linspace(-7, 11, 240)); q = ((0, 0, 1), (6, 0, -1)); Ex = 0; Ey = 0; V = 0
+    for x0, y0, s in q: r = np.hypot(X - x0, Y - y0) + 1e-9; Ex = Ex + s * (X - x0) / r ** 3; Ey = Ey + s * (Y - y0) / r ** 3; V = V + s / r
+    a.contourf(X, Y, np.clip(V, -.6, .6), levels=25, cmap='RdBu_r', alpha=.45); a.streamplot(X[0], Y[:, 0], Ex, Ey, color=GREY, linewidth=.7, density=1.1, arrowsize=.8)
+    a.plot(0, 0, 'o', color=RED, ms=11); a.plot(6, 0, 'o', color=BLUE, ms=11); a.plot(0, 8, 'o', color=INK, ms=6); k = 1 / 380
+    a.annotate('', (0, 8 + 0), (0, 8), arrowprops=dict(arrowstyle='->'))
+    for vx, vy, col in ((0, 1404, RED), (539, -719, BLUE), (539, 685, INK)): a.annotate('', (vx * k, 8 + vy * k), (0, 8), arrowprops=dict(arrowstyle='-|>', color=col, lw=2.2))
+    a.set_xlim(-6, 12); a.set_ylim(-7, 12); a.set_aspect('equal'); a.set_xlabel('x (cm)'); a.set_ylabel('y (cm)'); a.set_title('Two charges: the fields add as arrows')
+    b = ax[1]; ka = np.linspace(0, np.pi, 300); b.plot(ka / np.pi, 2 * np.sin(ka / 2), color=BLUE, lw=2.5, label='chain of masses'); b.plot(ka / np.pi, ka, color=RED, ls='--', lw=2, label='continuous field'); b.plot([.5], [np.sqrt(2)], 'o', color=BLUE); b.plot([.0628 / np.pi], [.0628], 'o', color=INK)
+    b.text(.52, 1.3, 'wavelength = 4 spacings', fontsize=9); b.text(.05, .03, 'wavelength = 100 spacings', fontsize=9); b.set_ylim(0, 3.2); b.set_xlim(0, 1); b.set_xlabel('wave number (units of pi / spacing)'); b.set_ylabel('frequency (units of sqrt(K/m))'); b.legend(); b.set_title('When does a chain look like a field?')
+    c_ = ax[2]; r = np.linspace(.2, 8, 400); c_.semilogy(r, 1 / r, color=BLUE, lw=2.5, label='massless carrier: 1/r'); c_.semilogy(r, np.exp(-r / 1.414) / r, color=RED, lw=2.5, label='pion: exp(-r / 1.41 fm) / r'); c_.axvline(1.414, color=GREY, ls=':'); c_.text(1.5, 2e-3, 'range 1.41 fm', fontsize=9)
+    c_.set_ylim(3e-4, 6); c_.set_xlabel('distance (fm)'); c_.set_ylabel('potential (relative)'); c_.legend(fontsize=9); c_.set_title('A heavy carrier gives a short range')
+    plt.tight_layout()
+    save('H1034-1-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
