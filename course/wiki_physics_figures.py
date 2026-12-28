@@ -71286,6 +71286,26 @@ def _l8002():
     plt.tight_layout()
     save('L8002-1-levi-civita')
 
+@fig('L8003-1-derived-units')
+def _l8003():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    N = ['Hz', 'rad', 'sr', 'N', 'Pa', 'J', 'W', 'C', 'V', 'F', 'ohm', 'S', 'Wb', 'T', 'H', 'deg C', 'lm', 'lx', 'Bq', 'Gy', 'Sv', 'kat']
+    M = [(-1,0,0,0,0,0,0),(0,)*7,(0,)*7,(-2,1,1,0,0,0,0),(-2,-1,1,0,0,0,0),(-2,2,1,0,0,0,0),(-3,2,1,0,0,0,0),(1,0,0,1,0,0,0),(-3,2,1,-1,0,0,0),(4,-2,-1,2,0,0,0),(-3,2,1,-2,0,0,0),(3,-2,-1,2,0,0,0),(-2,2,1,-1,0,0,0),(-2,0,1,-1,0,0,0),(-2,2,1,-2,0,0,0),(0,0,0,0,1,0,0),(0,0,0,0,0,0,1),(0,-2,0,0,0,0,1),(-1,0,0,0,0,0,0),(-2,2,0,0,0,0,0),(-2,2,0,0,0,0,0),(-1,0,0,0,0,1,0)]
+    M = np.array(M); a = ax[0]; a.imshow(M, cmap='RdBu', vmin=-5, vmax=5, aspect='auto')
+    for i in range(22):
+        for j in range(7):
+            if M[i, j]: a.text(j, i, '%+d' % M[i, j], ha='center', va='center', fontsize=10)
+    a.set_yticks(range(22)); a.set_yticklabels(N, fontsize=10); a.set_xticks(range(7)); a.set_xticklabels(['s', 'm', 'kg', 'A', 'K', 'mol', 'cd']); a.xaxis.tick_top(); a.set_title('Exponents of the base units', pad=22)
+    b = ax[1]; b.axis('off'); b.set_xlim(0, 10); b.set_ylim(0, 7)
+    P = {'J': (1.2, 5.8), 'W': (4.2, 5.8), 'V': (4.2, 3.4), 'Wb': (7.4, 3.4), 'ohm': (4.2, 1.0), 'H': (7.4, 1.0), 'C': (1.2, 3.4), 'F': (1.2, 1.0)}
+    for k, (x, y) in P.items(): b.text(x, y, k, ha='center', va='center', fontsize=18, bbox=dict(boxstyle='circle,pad=0.45', fc='white', ec=BLUE, lw=2))
+    def ar(p, q, t, dx=0, dy=0.25):
+        (x1, y1), (x2, y2) = P[p], P[q]; b.annotate('', (x2 - 0.65 * np.sign(x2 - x1), y2 - 0.7 * np.sign(y2 - y1)), (x1 + 0.65 * np.sign(x2 - x1), y1 + 0.7 * np.sign(y2 - y1)), arrowprops=dict(arrowstyle='->', lw=2, color=GREEN)); b.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, t, fontsize=12, color=GREEN, ha='center')
+    ar('J', 'W', 'divide by s'); ar('W', 'V', 'divide by A', 1.0, 0); ar('V', 'ohm', 'divide by A', 1.0, 0); ar('V', 'Wb', 'times s'); ar('Wb', 'H', 'divide by A', 1.0, 0); ar('ohm', 'H', 'times s')
+    ar('C', 'F', 'divide by V', 1.0, 0); b.text(5, -0.1, 'so  ohm x F = (V/A)(C/V) = C/A = s,   and   H / ohm = s', ha='center', fontsize=13, color=RED); b.set_title('How the electrical units are linked')
+    plt.tight_layout()
+    save('L8003-1-derived-units')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

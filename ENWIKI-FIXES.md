@@ -7382,3 +7382,7 @@ Status: proposed, not yet edited.
 ## 1763. Levi-Civita connection
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1764. SI derived unit
+- No errors found.
+- Status: proposed, not yet edited.
