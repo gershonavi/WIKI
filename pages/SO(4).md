@@ -114,7 +114,7 @@ R(\alpha,\beta)=\begin{pmatrix}\cos\alpha&-\sin\alpha&0&0\\\sin\alpha&\cos\alpha
 SO(4)\cong\frac{SU(2)\times SU(2)}{\{\pm1\} },\qquad\frac{SO(4)}{\{\pm I\} }\cong SO(3)\times SO(3).
 ```
 
- $`SU(2)\times SU(2)`$ היא [חבורת הכיסוי](https://he.wikipedia.org/wiki/%D7%97%D7%91%D7%95%D7%A8%D7%AA_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%9C%D7%99%D7%AA), הנקראת $`\text{Spin}(4)`$.
+ $`SU(2)\times SU(2)`$ היא [חבורת הכיסוי](%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%9B%D7%99%D7%A1%D7%95%D7%99%20%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%9C%D7%99%D7%AA.md), הנקראת $`\text{Spin}(4)`$.
 
 **חריגה ייחודית.** ב-SO(n) אחרות, אחרי חלוקה במרכז, אין תת-חבורות נורמליות לא טריוויאליות. SO(4) היא היחידה (עבור $`n\geq3`$) שמתפרקת.
 
