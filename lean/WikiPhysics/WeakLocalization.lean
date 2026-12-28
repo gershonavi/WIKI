@@ -16,6 +16,8 @@ Experiment (one axiom):
 * `interference_within_error_bar`: the value 2 is inside; `incoherent_outside_error_bar`: the value 1 is excluded.
 
 Not proved: the prefactor of the conductivity correction, the Hikami–Larkin–Nagaoka formula, the factor -1/2.
+* `localisation_length`: 2(e²/πh)·ln(ξ/ℓ) = (e²/h)·k_Fℓ gives ln(ξ/ℓ) = π k_Fℓ/2; `sheet_100` (exponents 405 and 4.05);
+* `spin_channels` (3 − 1)/2 = 1 and (0 − 1)/2 = −1/2; `field_example` (ψ(0.6) = −1.5406 and ln 10 = 2.3026 are inputs).
 -/
 
 namespace WikiPhysics.WeakLocalization
@@ -73,6 +75,19 @@ theorem flux_period (Φ q p : ℝ) (hq : q ≠ 0) (hp : p ≠ 0) :
     4 * π * q * (Φ + p / (2 * q)) / p = 4 * π * q * Φ / p + 2 * π := by
   field_simp
   ring
+
+theorem localisation_length (g kl x : ℝ) (hg : g ≠ 0) (H : 2 * (g / π) * x = g * kl) : x = π * kl / 2 := by
+  have hp : π ≠ 0 := Real.pi_ne_zero
+  have k : g * (2 * x) = g * (π * kl) := by
+    calc g * (2 * x) = π * (2 * (g / π) * x) := by field_simp
+      _ = π * (g * kl) := by rw [H]
+      _ = g * (π * kl) := by ring
+  have := mul_left_cancel₀ hg k
+  linarith
+theorem sheet_100 : |(25812.807 / 100 * 3.14159 / 2 : ℝ) - 405.5| < 0.1 ∧ |(25812.807 / 10000 * 3.14159 / 2 : ℝ) - 4.055| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem spin_channels : ((3 - 1) / 2 : ℝ) = 1 ∧ ((0 - 1) / 2 : ℝ) = -1 / 2 := by norm_num
+theorem field_example : |((-1.5406 + 2.3026) * 1.233e-5 : ℝ) - 9.4e-6| < 0.01e-6 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
