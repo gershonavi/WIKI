@@ -7492,3 +7492,7 @@ Status: proposed, not yet edited.
 ## 1790. George Uhlenbeck
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1791. Riemann zeta function
+- No errors found.
+- Status: proposed, not yet edited.

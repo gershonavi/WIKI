@@ -71773,6 +71773,33 @@ def _l7002():
     plt.tight_layout()
     save('L7002-1-uhlenbeck')
 
+@fig('H4001-1-riemann-zeta')
+def _h4001():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    def Z(s, N=80):
+        s = np.asarray(s, dtype=complex)[..., None]; n = np.arange(1, N)
+        return (np.exp(-s * np.log(n)).sum(-1) + (N ** (1 - s) / (s - 1) + N ** -s / 2 + s * N ** (-s - 1) / 12 - s * (s + 1) * (s + 2) * N ** (-s - 3) / 720
+                + s * (s + 1) * (s + 2) * (s + 3) * (s + 4) * N ** (-s - 5) / 30240)[..., 0])
+    from scipy.special import gamma as G
+    def Zr(x): return np.where(x > -.5, Z(np.maximum(x, -.5)).real, 2. ** x * np.pi ** (x - 1) * np.sin(np.pi * x / 2) * G(np.where(x > -.5, .5, 1 - x)) * Z(np.maximum(1 - x, 1.2)).real)
+    a = ax[0]
+    for x in (np.linspace(-9, .93, 700), np.linspace(1.05, 6, 500)): a.plot(x, Zr(x), color=BLUE, lw=2.2)
+    a.axvline(1, color=RED, ls='--', lw=1.2); a.axhline(0, color=INK, lw=.8); a.axhline(1, color=GREY, ls=':', lw=1); a.set_ylim(-6, 6); a.set_xlim(-9, 6)
+    a.scatter([2, 0, .5], [np.pi ** 2 / 6, -.5, -1.4603545], color=ORANGE, zorder=5); a.text(2.2, 1.9, r'$\pi^2/6$', fontsize=12); a.text(-1.5, -1.25, r'$-\frac{1}{2}$', fontsize=13); a.text(1.15, -5.2, 'pole at 1', color=RED, fontsize=11)
+    i = a.inset_axes([.17, .62, .42, .32]); x = np.linspace(-9, -1, 500); i.plot(x, Zr(x), color=BLUE, lw=1.8); i.axhline(0, color=INK, lw=.8); i.scatter([-2, -4, -6, -8], [0] * 4, color=RED, s=28, zorder=5); i.set_title('trivial zeros', fontsize=10); i.tick_params(labelsize=8); i.set_ylim(-.02, .011); i.set_yticks([-.02, 0, .01])
+    a.set_xlabel('real $s$'); a.set_ylabel(r'$\zeta(s)$'); a.set_title('On the real line')
+    z = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151, 49.773832, 52.970321, 56.446248, 59.347044, 60.831779, 65.112544, 67.079811, 69.546402, 72.067158, 75.704691, 77.144840, 79.337375, 82.910381, 84.735493, 87.425275, 88.809111, 92.491899, 94.651344, 95.870634, 98.831194, 101.317851]
+    b = ax[1]; t = np.linspace(0, 52, 2500); b.plot(t, abs(Z(.5 + 1j * t)), color=BLUE, lw=1.8); b.scatter(z[:10], [0] * 10, color=RED, s=30, zorder=5); b.set_ylim(-.15, 4); b.set_xlim(0, 52)
+    for k, dx, dy in ((0, -1.6, .2), (1, -1.5, .2), (3, -.9, .35)): b.text(z[k] + dx, dy, f'{z[k]:.2f}', fontsize=9, color=RED, ha='right')
+    b.set_xlabel('$t$'); b.set_ylabel(r'$|\zeta(\frac{1}{2}+it)|$'); b.set_title('On the critical line')
+    q = ax[2]; x = np.linspace(2, 32, 3000); P = [p for p in range(2, 33) if all(p % d for d in range(2, p))]
+    psi = sum(np.log(p) * (x >= p ** k) for p in P for k in range(1, 6) if p ** k <= 32)
+    base = x - np.log(2 * np.pi) - .5 * np.log(1 - x ** -2.); s = sum(2 * (np.exp((.5 + 1j * g) * np.log(x)) / (.5 + 1j * g)).real for g in z)
+    q.plot(x, base, color=GREY, ls='--', lw=1.5, label='no zeros'); q.plot(x, base - s, color=RED, lw=1.5, label='30 pairs of zeros'); q.plot(x, psi, color=BLUE, lw=2, label=r'$\psi(x)$, exact')
+    q.set_xlabel('$x$'); q.set_title('Primes from zeros'); q.legend(frameon=False, loc='upper left'); q.set_xlim(2, 32)
+    plt.tight_layout()
+    save('H4001-1-riemann-zeta')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
