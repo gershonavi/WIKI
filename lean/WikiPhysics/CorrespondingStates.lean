@@ -14,6 +14,8 @@ Derivations: `critical_point` (first and second derivatives vanish), `critical_f
 `scaling` (dimensionless form of a pair potential), and a worked reduced pressure.
 
 Not checked: the configuration integral, the coexistence curve, and the figure.
+* `lennard_jones_argon`: reduced critical constants 1.312, 0.316, 0.128 (simulation, from memory) give 157 K, 5.4 MPa and Z_c = 0.31. `de_boer_ratio`: Λ* scales as m^(−1/2).
+* `boyle`: B = b − a/(RT) vanishes at (27/8) T_c. `vaporisation`: ΔH/(R T_c) of Ar, Kr, Xe lies in 5.1–5.3 and water is above 7.5. `methane_tank`, `guggenheim_argon`: worked numbers (powers as decimal inputs).
 -/
 
 namespace WikiPhysics.CorrespondingStates
@@ -90,6 +92,29 @@ theorem reduced_example : (8 : ℝ) * 1.2 / (3 * 2 - 1) - 3 / 2 ^ 2 = 1.17 := by
 theorem boiling_ratios : (0.57 : ℝ) < 87.30 / 150.687 ∧ 87.30 / 150.687 < (0.58 : ℝ) ∧
     (0.56 : ℝ) < 165.05 / 289.733 ∧ 165.05 / 289.733 < (0.58 : ℝ) ∧ (0.81 : ℝ) < 4.22 / 5.195 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem lennard_jones_argon : |(1.312 * 119.8 : ℝ) - 157| < 0.5 ∧
+    |(0.128 * 119.8 * 1.380649e-23 / (3.405e-10) ^ 3 / 1e6 : ℝ) - 5.4| < 0.05 ∧ |(0.128 / (0.316 * 1.312) : ℝ) - 0.31| < 0.005 := by
+  refine ⟨?_, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem de_boer_ratio (x3 : ℝ) (h0 : 0 < x3) (h : x3 ^ 2 = 2.677 ^ 2 * (4.0026 / 3.016)) : |x3 - 3.08| < 0.01 := by
+  rw [abs_lt]; constructor <;> nlinarith
+
+theorem boyle (a b Rg : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hR : Rg ≠ 0) :
+    b - a / (Rg * (27 / 8 * (8 * a / (27 * b * Rg)))) = 0 := by
+  have e : Rg * (27 / 8 * (8 * a / (27 * b * Rg))) = a / b := by
+    first | (field_simp; done) | (field_simp; ring)
+  rw [e, div_div_cancel₀ ha, sub_self]
+
+theorem vaporisation : (5.1 : ℝ) < 6430 / (8.314 * 150.7) ∧ 6430 / (8.314 * 150.7) < (5.3 : ℝ) ∧
+    (5.1 : ℝ) < 9080 / (8.314 * 209.5) ∧ 9080 / (8.314 * 209.5) < (5.3 : ℝ) ∧
+    (5.1 : ℝ) < 12640 / (8.314 * 289.7) ∧ 12640 / (8.314 * 289.7) < (5.3 : ℝ) ∧ (7.5 : ℝ) < 40650 / (8.314 * 647.1) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem methane_tank : |(10e6 * 0.01604 / (8.314 * 300) : ℝ) - 64.3| < 0.1 ∧ |(64.3 / 0.8325 : ℝ) - 77| < 0.5 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem guggenheim_argon : |((1 + 3 / 4 * 0.421 + 7 / 4 * 0.7494) * 535.6 : ℝ) - 1407| < 2 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
