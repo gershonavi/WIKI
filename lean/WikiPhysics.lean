@@ -1715,3 +1715,4 @@ import WikiPhysics.ManyBodyProblem
 import WikiPhysics.AntiferromagnetismBasics
 import WikiPhysics.Dioptre
 import WikiPhysics.UnderwaterAcoustics
+import WikiPhysics.InternalEnergyBasics
