@@ -75292,6 +75292,26 @@ def _l6135():
     plt.tight_layout()
     save('L6135-1-wilson')
 
+@fig('L9015-1-invariant')
+def _l9015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 500)
+    def cur(x0, x, y, c, s): a.plot(x0 + x, y, color=c, lw=2.3); a.plot(x0, 0, 'ko', ms=8); a.text(x0, -2.0, s, ha='center', fontsize=12)
+    r = 1 + 0.28 * np.sin(3 * t) + 0.15 * np.cos(5 * t); cur(0, r * np.cos(t), r * np.sin(t), BLUE, 'W = 1')
+    r = 0.95 + 0.45 * np.cos(t); cur(3.4, r * np.cos(2 * t), r * np.sin(2 * t), RED, 'W = 2')
+    cur(6.6, 0.85 + 0.6 * np.cos(t), 0.9 * np.sin(t) + 0.2 * np.sin(2 * t), GREEN, 'W = 0'); a.set_aspect('equal'); a.axis('off'); a.set_ylim(-2.4, 1.8); a.set_title('Winding around the black point')
+    b = ax[1]
+    for v, w, c in ((0.5, 1, BLUE), (1.0, 0.5, RED)): b.plot(v + w * np.cos(t), w * np.sin(t), color=c, lw=2.6, label=f'v = {v}, w = {w}')
+    b.plot(0, 0, 'ko', ms=9); b.axhline(0, color='#aaaaaa', lw=0.8); b.axvline(0, color='#aaaaaa', lw=0.8); b.set_aspect('equal'); b.set_xlabel('real part of q(k)'); b.set_ylabel('imaginary part'); b.set_title('Same gap, different winding'); b.set_xlim(-1, 2.6); b.set_ylim(-1.3, 1.9); b.legend(loc='upper right')
+    c = ax[2]; n = 24
+    for v, w, col, off in ((0.5, 1.0, BLUE, 0), (1.0, 0.5, RED, 60)):
+        H = np.zeros((2 * n, 2 * n))
+        for i in range(2 * n - 1): H[i, i + 1] = H[i + 1, i] = v if i % 2 == 0 else w
+        e = np.linalg.eigvalsh(H); c.plot(np.arange(2 * n) + off, e, '.', color=col, ms=6, label=f'v = {v}, w = {w}')
+        if col == BLUE: c.plot([n - 1, n], e[n - 1:n + 1], 'o', color='black', ms=9, mfc='none', label='edge states')
+    c.axhline(0, color='#aaaaaa', lw=0.8); c.set_xticks([]); c.set_xlabel('states, ordered by energy'); c.set_ylabel('energy'); c.set_title('An open chain of 24 cells'); c.legend(fontsize=9, loc='lower right')
+    plt.tight_layout()
+    save('L9015-1-invariant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
