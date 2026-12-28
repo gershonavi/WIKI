@@ -68463,6 +68463,31 @@ def _h2050():
     plt.tight_layout()
     save('H2050-1-biocompatibility')
 
+@fig('H2051-1-soliton')
+def _h2051():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-33, 26, 1700); k1, k2 = 1., .5; A = ((k1 - k2) / (k1 + k2)) ** 2
+    def u(x, t):
+        # symmetric about the collision: centres shifted so that the pair meets at x = 0, t = 0
+        s = .5 * np.log(A); t1 = 2 * k1 * (x - 4 * k1 ** 2 * t) - s; t2 = 2 * k2 * (x - 4 * k2 ** 2 * t) - s
+        m = np.maximum(0, np.maximum(np.maximum(t1, t2), t1 + t2 + np.log(A)))
+        e0, e1, e2, e3 = np.exp(-m), np.exp(t1 - m), np.exp(t2 - m), A * np.exp(t1 + t2 - m); F = e0 + e1 + e2 + e3
+        a1, a2 = 2 * k1, 2 * k2; Fx = a1 * e1 + a2 * e2 + (a1 + a2) * e3; Fxx = a1 ** 2 * e1 + a2 ** 2 * e2 + (a1 + a2) ** 2 * e3
+        return 2 * (Fxx / F - (Fx / F) ** 2)
+    T = [-5, -3, -1, 1, 3, 5]; sc = .62
+    for i, t in enumerate(T): a.fill_between(x, i, i + sc * u(x, t), color=BLUE, alpha=.25); a.plot(x, i + sc * u(x, t), color=BLUE, lw=1.6); a.text(-32.5, i + .1, f't = {t}', fontsize=10)
+    d1, d2 = np.log(3) / k1 / 2, np.log(3) / k2 / 2; tt = np.array([-5.3, 5.3]); y = (tt + 5) / 2
+    a.plot(4 * tt - d1, y, color=RED, ls='--', lw=1); a.plot(tt + d2, y, color=GREEN, ls='--', lw=1)
+    a.set_xlim(-33, 26); a.set_yticks([]); a.set_xlabel('position (KdV units)'); a.set_title('A collision leaves only a shift')
+    b = ax[1]; h = 1.155; g = 9.81; aa = np.linspace(0, .7, 100); m = .44704
+    b.axhspan(8, 9, color='0.85'); b.text(.012, 8.72, "Russell: 'eight or nine miles an hour'", fontsize=10); b.axvspan(.305, .457, color=RED, alpha=.12); b.text(.31, 7.05, "'a foot to a foot\nand a half'", fontsize=10, color=RED)
+    b.plot(aa, np.sqrt(g * (h + aa)) / m, color=BLUE, lw=2.4, label=r'$\sqrt{g(h+a)}$'); b.plot(aa, np.sqrt(g * h) * (1 + aa / 2 / h) / m, color=GREEN, lw=1.8, ls='--', label='KdV'); b.set_ylim(7, 10); b.set_xlim(0, .7)
+    b.legend(fontsize=11, loc='lower right'); b.set_xlabel('height of the wave (m)'); b.set_ylabel('speed (miles per hour)'); b.set_title('Union Canal, effective depth 1.155 m')
+    c = ax[2]; x = np.linspace(-6, 6, 400); ph = 4 * np.arctan(np.exp(x)); c.plot(x, ph / 2 / np.pi, color=BLUE, lw=2.4, label='angle (turns)'); c.fill_between(x, 0, (2 / np.cosh(x)) ** 2 / 8, color=RED, alpha=.35, label='energy density (area = 8, scaled 1/8)')
+    c.set_ylim(0, 1.25); c.set_xlabel('position'); c.legend(fontsize=10, loc='upper left'); c.set_title('Topological soliton: one full turn')
+    plt.tight_layout()
+    save('H2051-1-soliton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
