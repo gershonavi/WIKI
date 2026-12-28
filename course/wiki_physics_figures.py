@@ -74001,6 +74001,23 @@ def _l6112():
     plt.tight_layout()
     save('L6112-1-lewis-number')
 
+@fig('L6114-1-gell-mann-nishijima')
+def _l6114():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); col = {1: RED, 0: '#555555', -1: BLUE}
+    a = ax[0]
+    for q in (-1, 0, 1): y = np.array([-1.6, 1.6]); a.plot(q - y / 2, y, '--', color=col[q], lw=1.5); a.text(q - 0.86, 1.68, 'Q = %+d' % q if q else 'Q = 0', color=col[q], fontsize=11, ha='center')
+    for x, y, n, q in ((0.5, 1, 'p', 1), (-0.5, 1, 'n', 0), (1, 0, 'Sigma+', 1), (-1, 0, 'Sigma-', -1), (0.5, -1, 'Xi0', 0), (-0.5, -1, 'Xi-', -1)):
+        a.plot(x, y, 'o', color=col[q], ms=15); a.text(x + 0.12, y + 0.1, n, fontsize=12)
+    a.plot([-0.05, 0.05], [0, 0], 'o', color=col[0], ms=13); a.text(-0.62, -0.32, 'Sigma0,\nLambda', fontsize=12); a.set_xlim(-2, 1.9); a.set_ylim(-1.65, 1.95); a.set_xlabel('isospin projection'); a.set_ylabel('hypercharge B + S'); a.set_title('Eight light baryons')
+    a = ax[1]
+    for q, c in ((2 / 3, RED), (-1 / 3, BLUE)): y = np.array([-1, 0.85]); a.plot(q - y / 2, y, '--', color=c, lw=1.5)
+    for x, y, n, c in ((0.5, 1 / 3, 'u: +2/3', RED), (-0.5, 1 / 3, 'd: -1/3', BLUE), (0, -2 / 3, 's: -1/3', BLUE)): a.plot(x, y, 'o', color=c, ms=17); a.text(x + 0.06, y + 0.09, n, fontsize=13)
+    a.set_xlim(-0.9, 1.2); a.set_ylim(-1, 0.85); a.set_xlabel('isospin projection'); a.set_ylabel('hypercharge B + S'); a.set_title('Three quarks')
+    a = ax[2]; a.bar([0], [1.293], color=GREEN, width=0.5); a.bar([0], [6.85], bottom=[1.293], color=BLUE, width=0.5); a.bar([1], [8.08], color=RED, width=0.5); a.errorbar([0], [8.143], yerr=[0.21], color='k', capsize=8, lw=2); a.errorbar([1], [8.08], yerr=[0.08], color='k', capsize=8, lw=2)
+    a.text(0, 0.5, 'n - p', ha='center', color='white', fontsize=12); a.text(0, 4.4, 'Xi- minus Xi0', ha='center', color='white', fontsize=12); a.text(1, 4.4, 'Sigma- minus\nSigma+', ha='center', color='white', fontsize=12); a.text(0, 8.6, '8.14', ha='center', fontsize=12); a.text(1, 8.4, '8.08', ha='center', fontsize=12); a.set_xticks([]); a.set_ylim(0, 10); a.set_ylabel('mass difference (MeV)'); a.set_title('Coleman-Glashow relation')
+    plt.tight_layout()
+    save('L6114-1-gell-mann-nishijima')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
