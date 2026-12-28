@@ -72612,6 +72612,24 @@ def _l7012():
     plt.tight_layout()
     save('L7012-1-lambda-point')
 
+@fig('L6008-1-spin-echo')
+def _l6008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    for d, c in ((-9, RED), (-4.5, 'darkorange'), (0, 'gray'), (4.5, GREEN), (9, BLUE)):
+        ax[0].plot([0, 10], [0, 10 * d], color=c, lw=2.4); ax[0].plot([10, 10], [10 * d, -10 * d], color=c, lw=1, ls=':'); ax[0].plot([10, 28], [-10 * d, 8 * d], color=c, lw=2.4)
+    ax[0].axvline(10, color='black', ls='--', lw=1); ax[0].text(10.3, 98, '180 degree pulse', fontsize=10); ax[0].plot([20], [0], 'o', color='black', ms=9); ax[0].text(18.7, 14, 'echo', fontsize=12)
+    ax[0].set_ylim(-110, 112); ax[0].set_xlabel('time (ms)'); ax[0].set_ylabel('phase (degrees)'); ax[0].set_title('Five spins')
+    t = np.linspace(0, 100, 4000); s = np.exp(-(t / 3) ** 2)
+    for k in range(1, 5): s = s + np.exp(-20 * k / 60) * np.exp(-((t - 20 * k) / 3) ** 2)
+    ax[1].plot(t, s, color=BLUE, lw=2.2, label='signal'); ax[1].plot(t, np.exp(-t / 60), color=RED, ls='--', lw=2, label='true decay, T2 = 60 ms')
+    for k in range(4): ax[1].axvline(10 + 20 * k, color='gray', lw=1, ls=':')
+    ax[1].set_xlabel('time (ms); dotted: 180 degree pulses'); ax[1].set_ylabel('signal'); ax[1].set_title('Echo train'); ax[1].legend(fontsize=10); ax[1].set_ylim(0, 1.1)
+    t = np.linspace(0, 3, 300); K = 1402.6
+    ax[2].plot(t, np.exp(-t / 2.4 - K * t ** 3 / 12), color=RED, lw=2.6, label='one echo at time t'); ax[2].plot(t, np.exp(-t / 2.4 - K * t * 0.0333 ** 2 / 12), color=BLUE, lw=2.6, label='train, 30 echoes per second'); ax[2].plot(t, np.exp(-t / 2.4), color='gray', ls='--', lw=1.8, label='T2 = 2.4 s only')
+    ax[2].axhline(np.exp(-1), color='gray', ls=':'); ax[2].text(0.33, 0.39, '0.2 s', color=RED, fontsize=11); ax[2].set_xlabel('time (s)'); ax[2].set_ylabel('echo height'); ax[2].set_title('Water at 25 C, gradient 0.28 G/cm'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L6008-1-spin-echo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
