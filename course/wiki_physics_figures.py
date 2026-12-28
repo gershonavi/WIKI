@@ -66919,6 +66919,28 @@ def _h3031():
     plt.tight_layout()
     save('H3031-1-integer-factorization')
 
+@fig('H2041-1-dark-energy')
+def _h2041():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; s = np.logspace(-3, 1, 100)
+    a.loglog(s, 9e-5 * s ** -4., color='0.5', lw=2, label='radiation'); a.loglog(s, .31 * s ** -3., color=BLUE, lw=2.2, label='matter'); a.loglog(s, .69 * s ** 0, color=RED, lw=2.4, label='dark energy')
+    a.axvline(1, color='0.6', ls=':'); a.text(1.1, 2e7, 'today', fontsize=10); a.plot((.31 / .69) ** (1 / 3), .69, 'o', color='k')
+    a.set_ylim(1e-4, 1e9); a.set_xlabel('size of the universe (today = 1)'); a.set_ylabel('density (critical density today = 1)'); a.legend(fontsize=10); a.set_title('Matter thins out, dark energy does not')
+    b = ax[1]; z = np.linspace(1e-3, 1.4, 300)
+    def I(f): y = 1 / f(z); return np.concatenate([[0], np.cumsum((y[1:] + y[:-1]) / 2 * np.diff(z))]) + z[0]
+    k = np.sqrt(.69); op = np.sinh(k * I(lambda x: np.sqrt(.31 * (1 + x) ** 3 + .69 * (1 + x) ** 2))) / k
+    lc = I(lambda x: np.sqrt(.31 * (1 + x) ** 3 + .69)); ed = I(lambda x: (1 + x) ** 1.5)
+    for y, l, col in [(lc, '31 % matter, 69 % dark energy', RED), (op, '31 % matter only (open)', GREEN), (ed, '100 % matter (flat)', BLUE)]: b.plot(z, 5 * np.log10(y / op), color=col, lw=2.2, label=l)
+    b.plot([.5, .5], [0, .211], color='k', lw=1.2, ls='--'); b.text(.52, .06, '0.21 magnitudes:\n18 % fainter', fontsize=10)
+    b.set_ylim(-.5, .55); b.set_xlabel('redshift z'); b.set_ylabel('extra faintness (magnitudes)'); b.legend(fontsize=9.5, loc='upper left'); b.set_title('Distant supernovae look too faint')
+    c = ax[2]; H = 1 / 14.443; aa = np.linspace(.001, 2.6, 400)
+    t = 2 / (3 * np.sqrt(.69)) * np.arcsinh(np.sqrt(.69 / .31) * aa ** 1.5) / H; c.plot(t - 13.797, aa, color=RED, lw=2.4, label='with dark energy')
+    t2 = 2 / 3 * aa ** 1.5 / H; c.plot(t2 - 9.629, aa, color=BLUE, lw=2.2, label='matter only')
+    c.plot(0, 1, 'o', color='k'); c.text(.6, .93, 'today', fontsize=10); c.plot(-6.16, 1 / 1.645, 's', color=RED); c.text(-5.6, .5, 'acceleration starts', color=RED, fontsize=10)
+    c.set_xlim(-14.5, 16); c.set_ylim(0, 2.6); c.set_xlabel('time from today (billion years)'); c.set_ylabel('size of the universe'); c.legend(fontsize=10); c.set_title('The curve bends upwards')
+    plt.tight_layout()
+    save('H2041-1-dark-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
