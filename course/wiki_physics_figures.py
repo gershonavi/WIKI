@@ -66957,6 +66957,32 @@ def _l3465():
     plt.tight_layout()
     save('L3465-1-gravimeter')
 
+@fig('L2332-1-technetium-99m')
+def _l2332():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for y, s, e in [(0, '9/2+', 'Tc-99 ground state, 211,000 y'), (7.0, '7/2+', '140.511 keV'), (8.6, '1/2-', '142.684 keV, 6.007 h')]:
+        a.plot([1, 6], [y, y], 'k', lw=2.5); a.text(0.85, y, s, ha='right', va='center', fontsize=12); a.text(6.15, y, e, va='center', fontsize=11)
+    a.annotate('', (2.2, 7.0), (2.2, 8.6), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); a.text(2.35, 7.8, '2.17 keV: electrons only', va='center', fontsize=10, color=RED)
+    a.annotate('', (3.0, 0), (3.0, 7.0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=4)); a.text(3.2, 3.5, '140.5 keV gamma\n89 per 100 decays', va='center', fontsize=12, color=BLUE)
+    a.annotate('', (5.88, 0), (5.88, 8.6), arrowprops=dict(arrowstyle='->', color='gray', lw=1, ls='--')); a.text(6.0, 1.5, 'M4, about 1%', fontsize=10, color='gray')
+    a.set_xlim(-0.4, 11.5); a.set_ylim(-0.8, 9.6); a.axis('off'); a.set_title('Decay scheme (energies not to scale)')
+    l1 = np.log(2) / 65.94; l2 = np.log(2) / 6.0072; k = l2 / (l2 - l1)
+    t = np.linspace(0, 72, 400)
+    ax[1].plot(t, np.exp(-l1 * t), color=GREEN, lw=2.5, label='Mo-99 (parent)')
+    ax[1].plot(t, 0.875 * k * (np.exp(-l1 * t) - np.exp(-l2 * t)), color=BLUE, lw=2.5, label='Tc-99m in the column')
+    ax[1].axvline(22.8, color='k', ls=':'); ax[1].text(24, 0.05, 'maximum: 22.8 h', fontsize=11)
+    ax[1].set_xlabel('hours after elution'); ax[1].set_ylabel('activity / initial Mo-99 activity'); ax[1].set_title('Growth after emptying the generator'); ax[1].legend(fontsize=10); ax[1].set_ylim(0, 1.05)
+    T, Y = [], []; tc = 0.0
+    for d in range(7):
+        s = np.linspace(0, 24, 100); m = np.exp(-l1 * (24 * d + s)); y = 0.875 * k * np.exp(-l1 * 24 * d) * (np.exp(-l1 * s) - np.exp(-l2 * s))
+        T += list(24 * d + s); Y += list(y)
+        ax[2].text(24 * d + 13, y[-1] * 0.45, f'{y[-1]:.2f}', ha='center', fontsize=10)
+    T = np.array(T); ax[2].plot(T, np.exp(-l1 * T), color=GREEN, lw=2.5); ax[2].plot(T, Y, color=BLUE, lw=2)
+    ax[2].set_xlabel('hours'); ax[2].set_xticks(range(0, 169, 24)); ax[2].set_ylabel('activity / initial Mo-99 activity'); ax[2].set_title('A week of daily elutions'); ax[2].set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('L2332-1-technetium-99m')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
