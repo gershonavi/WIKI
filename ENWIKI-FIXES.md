@@ -7308,3 +7308,7 @@ Status: proposed, not yet edited.
 ## 1745. Dedekind zeta function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1746. Horizontal gene transfer
+- "Jian, Rivera and Lake (1999)" in the text should be "Jain, Rivera and Lake", as in the reference; "Rivera and Lake, 2007" refers to a paper that the reference list dates 2004.
+- Status: proposed, not yet edited.

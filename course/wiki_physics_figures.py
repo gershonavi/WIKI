@@ -70961,6 +70961,31 @@ def _h1065():
     plt.tight_layout()
     save('H1065-1-dedekind-zeta')
 
+@fig('H1070-1-horizontal-gene-transfer')
+def _h1070():
+    from matplotlib.patches import FancyBboxPatch, Ellipse
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    def cell(x, y, col='#eaf2fe', w=1.9, dead=False): a.add_patch(FancyBboxPatch((x - w / 2, y - .32), w, .64, boxstyle='round,pad=.02,rounding_size=.32', fc=col, ec=INK, ls=':' if dead else '-', lw=1.4)); a.add_patch(Ellipse((x - .15, y), .9, .32, fill=False, ec=GREY, lw=1.5))
+    for y, t in ((2.6, 'transformation: free DNA'), (1.2, 'transduction: by a virus'), (-.2, 'conjugation: plasmid copy')): a.text(0, y + .5, t, ha='center', fontsize=11); cell(-2, y, dead=(y > 2)); cell(2, y)
+    a.plot([-.75, -.35, 0, .35], [2.55, 2.68, 2.5, 2.63], color=RED, lw=3); arrow(a, (.45, 2.6), (1.0, 2.6), c=RED)
+    a.add_patch(Polygon([(-.25, 1.3), (0, 1.45), (.25, 1.3), (.25, 1.08), (0, .93), (-.25, 1.08)], fc=ORANGE, ec=INK)); a.plot([-.08, .1], [1.13, 1.24], color=RED, lw=3); a.plot([.25, .45], [1.19, 1.19], color=INK, lw=2); arrow(a, (.5, 1.19), (1.0, 1.19), c=RED); arrow(a, (-1.0, 1.19), (-.35, 1.19), c=RED)
+    for x in (-1.3, 1.3 + 1.35): a.add_patch(Circle((x, -.2), .16, fill=False, ec=RED, lw=3))
+    a.plot([-1.02, 1.02], [-.17, -.17], color=INK, lw=1); a.plot([-1.02, 1.02], [-.24, -.24], color=INK, lw=1); arrow(a, (-.5, -.2), (.6, -.2), c=RED); a.set_xlim(-3.2, 3.2); a.set_ylim(-.8, 3.4); a.axis('off'); a.set_title('Three routes')
+    b = ax[1]; t = np.linspace(0, 48, 300)
+    for g, col in ((2, RED), (1, ORANGE), (.4, BLUE)): y = 1e-6 * np.exp(g * t); b.plot(t, y / (1 + y), color=col, lw=2.3, label=r'$\gamma N=%g$ per hour' % g)
+    b.axhline(.5, color=GREY, ls=':'); b.set_xlabel('hours'); b.set_ylabel('share of cells with the plasmid'); b.legend(frameon=False); b.set_title('From one in a million (model)')
+    c_ = ax[2]
+    for x0, names, ttl, col in ((0, ['bacterium 1', 'bacterium 2', 'archaeon 1', 'archaeon 2'], 'species tree', INK), (5.2, ['bacterium 1', 'archaeon 1', 'bacterium 2', 'archaeon 2'], 'tree of a moved gene', INK)):
+        Y = [3, 2, 1, 0]
+        if x0 == 0: seg = [((0, 1.5), (.4, 1.5)), ((.4, .5), (.4, 2.5)), ((.4, 2.5), (1.2, 2.5)), ((.4, .5), (1.2, .5)), ((1.2, 2), (1.2, 3)), ((1.2, 0), (1.2, 1)), ((1.2, 3), (2, 3)), ((1.2, 2), (2, 2)), ((1.2, 1), (2, 1)), ((1.2, 0), (2, 0))]
+        else: seg = [((0, .95), (.4, .95)), ((.4, 0), (.4, 1.9)), ((.4, 0), (2, 0)), ((.4, 1.9), (.9, 1.9)), ((.9, 1), (.9, 2.5)), ((.9, 1), (2, 1)), ((.9, 2.5), (1.5, 2.5)), ((1.5, 2), (1.5, 3)), ((1.5, 3), (2, 3)), ((1.5, 2), (2, 2))]
+        for p, q in seg: c_.plot([x0 + p[0], x0 + q[0]], [p[1], q[1]], color=col, lw=2.2)
+        for y, n in zip(Y, names): c_.text(x0 + 2.1, y, n, va='center', fontsize=10.5, color=RED if (x0 > 0 and n == 'archaeon 1') else INK)
+        c_.text(x0 + 1.6, 3.6, ttl, ha='center', fontsize=12)
+    c_.set_xlim(-.2, 9.4); c_.set_ylim(-.6, 4); c_.axis('off'); c_.set_title('How a transfer is noticed')
+    plt.tight_layout()
+    save('H1070-1-horizontal-gene-transfer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
