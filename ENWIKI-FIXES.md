@@ -7025,3 +7025,7 @@ Status: proposed, not yet edited.
 - The CCD section defines the differential magnitude in words as target minus comparison object, but the formula reads ΔMag = C Mag − T Mag, i.e. comparison minus target; the text and the formula should agree.
 - The section on variable stars calls relative photometry with several filters "absolute photometry", while the calibration section defines absolute photometry as calibration to a standard system.
 - Status: proposed, not yet edited.
+
+## 1677. Jet (particle physics)
+- No errors found.
+- Status: proposed, not yet edited.

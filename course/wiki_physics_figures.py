@@ -69627,6 +69627,33 @@ def _l2358():
     plt.tight_layout()
     save('L2358-1-photometry')
 
+@fig('L4458-1-particle-jets')
+def _l4458():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    c = np.linspace(0, 1, 200)
+    a.fill_between(c, 1 + 0.83 * c**2, 1 + 1.11 * c**2, color=GREEN, alpha=0.4, label='measured 1975: α = 0.97 ± 0.14')
+    a.plot(c, 1 + c**2, color=BLUE, lw=2.2, label='spin 1/2: 1 + cos²θ'); a.plot(c, 1 - c**2, color=RED, lw=2.2, label='spin 0: 1 − cos²θ')
+    a.set_xlabel('|cos θ| of the jet axis'); a.set_ylabel('rate (relative to 90°)'); a.set_ylim(0, 2.9); a.legend(fontsize=9, loc='upper left'); a.set_title('Jets reveal the spin of quarks')
+    b = ax[1]
+    pts = [(0, 100, 'A: 100 GeV'), (0.3, 20, 'B: 20 GeV'), (0.5, 1, 'C: 1 GeV')]
+    for (row, name, first, second) in [(1.0, 'anti-kT', (0, 0.3), (0.05, 0.5)), (0.0, 'kT', (0.3, 0.5), (0.31, 0))]:
+        for x, p, t in pts:
+            b.scatter([x], [row], s=30 + 6 * p, color=BLUE, zorder=3)
+            b.text(x, row - 0.2, t, ha='center', fontsize=9)
+        for (u, w), col, h, lab in [(first, RED, 0.2, 'first'), (second, GREEN, 0.38, 'second')]:
+            b.annotate('', (w, row + 0.06), xytext=(u, row + 0.06), arrowprops=dict(arrowstyle='-', color=col, lw=2, connectionstyle=f'arc3,rad={-0.45 if u < w else 0.45}'))
+            b.text((u + w) / 2, row + (0.43 if lab == 'second' else 0.06), lab, color=col, ha='center', fontsize=10)
+        b.text(-0.16, row, name, ha='right', va='center', fontsize=12)
+    b.set_xlim(-0.4, 0.62); b.set_ylim(-0.4, 1.65); b.set_yticks([]); b.set_xlabel('position (rapidity)'); b.set_title('Who merges first?')
+    d = ax[2]
+    p = np.linspace(150, 1200, 200)
+    for m, col, t in [(80.4, BLUE, 'W boson'), (125, GREEN, 'Higgs boson'), (172.6, RED, 'top quark')]: d.plot(p, 2 * m / p, color=col, lw=2.2, label=t)
+    d.axhline(0.8, color='gray', ls='--', lw=1.2); d.text(1190, 0.83, 'two jets of radius 0.4 just touch', ha='right', fontsize=9, color='gray')
+    d.set_xlabel('transverse momentum (GeV)'); d.set_ylabel('opening angle  2m / pT'); d.set_ylim(0, 2.2); d.legend(fontsize=9); d.set_title('Fast heavy particles give one fat jet')
+    plt.tight_layout()
+    save('L4458-1-particle-jets')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
