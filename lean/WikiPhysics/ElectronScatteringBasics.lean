@@ -14,6 +14,8 @@ Numbers: wavelengths at 200 keV and 100 MeV, first diffraction zero of lead, rec
 are quoted only in the article.
 
 Not checked: the form-factor integrals, the Mott cross-section, and the figure.
+* `momentum`: (T + m)² − m² = T² + 2Tm. `mott_188`: point cross-section 2.44e-5 fm²/sr with recoil; `count_rate`; `q2_188`: q² = 1.51 fm⁻² and F² = 0.68 for r = 0.84 fm (first order).
+* `bjorken`: (xP + q)² = 0 with P² neglected gives x = Q²/(2P·q); `bjorken_example`: 0.117 with sin 3° as a decimal. The Mott formula itself is not derived.
 -/
 
 namespace WikiPhysics.ElectronScatteringBasics
@@ -75,6 +77,20 @@ theorem microscope_wavelength (l : ℝ) (hl : 0 < l) (h : l ^ 2 * (200000 ^ 2 + 
 /-- `sin (θ/2) = q ħc/(2E)` for lead (7.1 fm) at 250 MeV -/
 theorem lead_zero : (0.249 : ℝ) < 4.4934 / 7.1 * 197.327 / 500 ∧ 4.4934 / 7.1 * 197.327 / 500 < (0.251 : ℝ) := by
   constructor <;> norm_num
+
+theorem momentum (T m : ℝ) : (T + m) ^ 2 - m ^ 2 = T ^ 2 + 2 * T * m := by ring
+
+theorem mott_188 : |((1.44 / (2 * 188 * (1 / 2))) ^ 2 * (1 / 2) * 0.833 / 1e-5 : ℝ) - 2.44| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem count_rate : |(6.24e12 * 1e21 * 2.44e-31 * 0.01 : ℝ) - 15| < 0.5 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem q2_188 : |(4 * 188 * 156.6 * (1 / 2) / 197.327 ^ 2 : ℝ) - 1.51| < 0.01 ∧ |((1 - 1.51 * 0.84 ^ 2 / 6) ^ 2 : ℝ) - 0.68| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem bjorken (x Pq Q2 : ℝ) (hP : Pq ≠ 0) (h : 2 * x * Pq - Q2 = 0) : x = Q2 / (2 * Pq) := by
+  rw [eq_div_iff (mul_ne_zero two_ne_zero hP)]; linarith
+
+theorem bjorken_example : |(4 * 20 * 10 * 0.052336 ^ 2 / (2 * 0.93827 * 10) : ℝ) - 0.117| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
