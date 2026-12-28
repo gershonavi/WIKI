@@ -1542,3 +1542,4 @@ import WikiPhysics.VacuumTubeArticle
 import WikiPhysics.GalliumNitridePhysics
 import WikiPhysics.HomogeneousSpace
 import WikiPhysics.RicciFlow
+import WikiPhysics.Magnetostriction
