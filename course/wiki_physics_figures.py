@@ -73252,6 +73252,22 @@ def _h5017():
     plt.tight_layout()
     save('H5017-1-gaas')
 
+@fig('H4022-1-black-body')
+def _h4022():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); h, c, k = 6.62607015e-34, 299792458., 1.380649e-23; a = ax[0]; l = np.linspace(.12, 3, 700)
+    for T, col in ((5772, BLUE), (4500, GREEN), (3000, RED)): B = 2 * h * c ** 2 / (l * 1e-6) ** 5 / (np.exp(h * c / (l * 1e-6 * k * T)) - 1); a.plot(l, B / 1e13, color=col, lw=2.4, label=f'{T} K'); m = 2897.77 / T; a.plot([m], [2 * h * c ** 2 / (m * 1e-6) ** 5 / (np.exp(h * c / (m * 1e-6 * k * T)) - 1) / 1e13], 'o', color=col)
+    a.axvspan(.38, .75, color='#ffe08a', alpha=.45); a.text(.565, 2.72, 'visible', ha='center', fontsize=10); a.set_xlabel(r'wavelength ($\mu$m)'); a.set_ylabel(r'brightness $B_\lambda$ ($10^{13}$ W m$^{-3}$ sr$^{-1}$)'); a.set_ylim(0, 2.9); a.set_title('Hotter: brighter and bluer'); a.legend(frameon=False)
+    b = ax[1]; t = np.linspace(np.radians(8), np.radians(352), 300); b.plot(np.cos(t), np.sin(t), color=INK, lw=7); rng = np.random.default_rng(3); P = [np.array([1.6, .22]), np.array([1.0, .03])]; d = P[1] - P[0]; q0 = P[1]; s = -2 * (q0 @ d) / (d @ d); P.append(q0 + s * d * .985)
+    ang = np.arctan2(P[2][1], P[2][0])
+    for w in (.62, 2.35, 4.5, 1.45, 5.3): P.append(np.array([np.cos(w), np.sin(w)]) * .96)
+    I = [1.] + [.7 ** n for n in range(0, len(P))]
+    for n in range(len(P) - 1): w = 1. if n < 2 else .62 ** (n - 1); arrow(b, tuple(P[n]), tuple(P[n + 1]), c=(0.88, .44, .14, max(w, .12)), lw=.8 + 2.6 * w, ms=13)
+    b.text(1.12, -.22, 'small hole', fontsize=11); b.text(0, -1.3, 'little light ever finds the way out', ha='center', fontsize=11); b.set_xlim(-1.25, 1.75); b.set_ylim(-1.45, 1.2); b.set_aspect('equal'); b.axis('off'); b.set_title('A hole in a cavity is black')
+    q = ax[2]; nu = np.linspace(5, 640, 400); X = h * nu * 1e9 / k; Bn = 2 * h * (nu * 1e9) ** 3 / c ** 2 / (np.exp(X / 2.725) - 1) * 1e20; q.plot(nu, Bn, color=BLUE, lw=2.6, label='black body, 2.725 K'); q.plot(nu, 2 * (nu * 1e9) ** 2 * k * 2.725 / c ** 2 * 1e20, color=GREY, ls='--', lw=1.5, label='classical physics'); q.set_ylim(0, 440); q.axvline(113.6, color=RED, lw=1.3, ls=':'); q.text(118, 398, 'CN line', color=RED, fontsize=10.5); q.set_xlabel('frequency (GHz)'); q.set_ylabel('brightness (MJy/sr)'); q.set_title('Cosmic background radiation'); q.legend(frameon=False, loc='upper right', bbox_to_anchor=(1, .93), fontsize=10)
+    i = q.inset_axes([.56, .36, .4, .27]); i.errorbar([2.729], [1], xerr=[[.031], [.023]], fmt='o', color=RED, capsize=4); i.errorbar([2.725], [0], xerr=[.002], fmt='o', color=BLUE, capsize=4); i.set_yticks([0, 1]); i.set_yticklabels(['spectrum', 'CN'], fontsize=9); i.set_ylim(-.6, 1.6); i.set_xlim(2.68, 2.77); i.set_xticks([2.70, 2.75]); i.tick_params(labelsize=9); i.set_xlabel('T (K)', fontsize=9)
+    plt.tight_layout()
+    save('H4022-1-black-body')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
