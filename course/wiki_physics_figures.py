@@ -69368,6 +69368,30 @@ def _l2354():
     plt.tight_layout()
     save('L2354-1-shockley-queisser')
 
+@fig('L4456-1-deep-inelastic-scattering')
+def _l4456():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.logspace(-6, 0, 400); M = 0.938
+    a.fill_between(x, 0.2, 4 * 27.5 * 920 * x, where=4 * 27.5 * 920 * x > 0.2, color=BLUE, alpha=0.25, label='HERA: 27.5 on 920 GeV')
+    a.fill_between(x, 0.2, 2 * M * 20 * x, where=2 * M * 20 * x > 0.2, color=RED, alpha=0.45, label='SLAC: 20 GeV on protons at rest')
+    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(1e-6, 1); a.set_ylim(0.2, 2e5)
+    a.set_xlabel('momentum fraction x'); a.set_ylabel('Q² (GeV²)'); a.legend(fontsize=9, loc='upper left'); a.set_title('Kinematic limits of two machines')
+    b = ax[1]
+    Q = np.linspace(0, 8, 300)
+    b.semilogy(Q, (1 + Q / 0.71)**-4.0, color=RED, lw=2.4, label='proton stays whole (dipole form factor)²')
+    b.semilogy(Q, np.ones_like(Q), color=BLUE, lw=2.4, label='point-like constituent (ideal scaling)')
+    b.plot([1.823], [(1 + 1.823 / 0.71)**-4.0], 'o', color='k'); b.annotate('example: 0.006', (1.823, 0.0062), xytext=(2.6, 0.02), fontsize=10, arrowprops=dict(arrowstyle='->', color='gray'))
+    b.set_xlabel('Q² (GeV²)'); b.set_ylabel('probability relative to a point'); b.set_ylim(3e-5, 8); b.legend(fontsize=9, loc='lower left'); b.set_title('Soft whole, hard parts')
+    c = ax[2]
+    v = [3, 2.694, 2.583, 2.493]
+    c.axhspan(2.42, 2.58, color=GREEN, alpha=0.3); c.axhline(2.5, color=GREEN, lw=1.6, label='measured: 2.50 ± 0.08 (CCFR)')
+    c.plot(range(4), v, 'o-', color=BLUE, ms=9, label='theory for three quarks')
+    for i, y in enumerate(v): c.text(i + 0.07, y + 0.03, f'{y:.2f}', fontsize=11)
+    c.set_xticks(range(4)); c.set_xticklabels(['free\nquarks', '+ one\ngluon', '+ second\norder', '+ neighbours']); c.set_xlim(-0.3, 3.5); c.set_ylim(2.2, 3.2); c.set_ylabel('sum rule integral'); c.legend(fontsize=9, loc='upper right'); c.set_title('Counting the quarks')
+    plt.tight_layout()
+    save('L4456-1-deep-inelastic-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

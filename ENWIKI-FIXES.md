@@ -6964,3 +6964,7 @@ Status: proposed, not yet edited.
 ## 1661. Shockley–Queisser limit
 - The band gap is given in one place as "1.09 V"; an energy gap should be in electronvolts (1.09 eV).
 - Status: proposed, not yet edited.
+
+## 1662. Deep inelastic scattering
+- The background section calls quarks the only particles affected by the strong interaction; gluons carry colour charge as well and interact strongly with quarks and with each other. (Check the exact wording before editing.)
+- Status: proposed, not yet edited.
