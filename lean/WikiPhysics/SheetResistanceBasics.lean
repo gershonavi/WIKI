@@ -15,6 +15,7 @@ Derivations: `squares` (resistance of a strip), `film_balance` (transmitted + re
 Numbers: 4.532, copper foil, graphene and implanted silicon, the van der Pauw example.
 
 Not checked: the potential of a point contact as a solution of Laplace's equation, and the figure.
+* `van_der_pauw_line`: for four contacts on the edge of a half plane the two exponentials add to 1 (the conformal map itself is not checked). `layers_in_parallel`, `contact_line`, `finger_loss`, `drude_quantum`: derivations and worked numbers.
 -/
 
 namespace WikiPhysics.SheetResistanceBasics
@@ -118,6 +119,30 @@ theorem drude_numbers : (624 : ℝ) < 1 / (1.602176634e-19 * 1e16) ∧ 1 / (1.60
 
 theorem copper_foil : (1.68e-8 : ℝ) / 35e-6 = 0.00048 ∧ (0.00048 : ℝ) * 500 = 0.24 := by
   constructor <;> norm_num
+
+theorem van_der_pauw_line (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    b * (a + b + c) / ((a + b) * (b + c)) + a * c / ((a + b) * (b + c)) = 1 := by
+  rw [← add_div, div_eq_one_iff_eq (by positivity)]
+  ring
+
+theorem layers_in_parallel : |(1 / (1 / 20 + 1 / 200) : ℝ) - 18.2| < 0.05 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem contact_line (Rc s : ℝ) (h1 : 2 * Rc + s * 10 = 16) (h2 : 2 * Rc + s * 30 = 28) : s = 0.6 ∧ Rc = 5 := by
+  constructor <;> linarith
+
+/-- `(1/S)∫ (J x)² R dx` over `(−S/2, S/2)`; the primitive is `x³/3` -/
+theorem finger_loss (J Rs S : ℝ) (hS : S ≠ 0) : J ^ 2 * Rs * ((S / 2) ^ 3 / 3 - (-(S / 2)) ^ 3 / 3) / S = J ^ 2 * Rs * S ^ 2 / 12 := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem finger_value : |(400 ^ 2 * 100 * (2e-3) ^ 2 / 12 : ℝ) - 5.33| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+/-- `n = k²/2π`, `μ = e ℓ/(ħ k)` -/
+theorem drude_quantum (k l e' hb : ℝ) (hk : k ≠ 0) (hh : hb ≠ 0) :
+    k ^ 2 / (2 * Real.pi) * e' * (e' * l / (hb * k)) = e' ^ 2 / (2 * Real.pi * hb) * (k * l) := by
+  have hp := Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem kF_l : |(25813 / 624 : ℝ) - 41.4| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
