@@ -1550,3 +1550,4 @@ import WikiPhysics.Autoclave
 import WikiPhysics.ReducingSugar
 import WikiPhysics.Technetium99m
 import WikiPhysics.ScrewTheory
+import WikiPhysics.CoulombBlockade
