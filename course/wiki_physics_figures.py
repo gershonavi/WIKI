@@ -67541,6 +67541,25 @@ def _l3473():
     plt.tight_layout()
     save('L3473-1-amplitude')
 
+@fig('H3035-1-candela')
+def _h3035():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); l = np.linspace(380, 780, 400); V = lambda l: 1.0 * np.exp(-285.4 * (l / 1000 - .559) ** 2)
+    a = ax[0]; a.plot(l, 683 * np.minimum(V(l), 1), color=INK, lw=2.4)
+    def rgb(w):
+        P = [(380, (.4, 0, .5)), (440, (.1, 0, 1)), (490, (0, 1, 1)), (510, (0, 1, 0)), (580, (1, 1, 0)), (645, (1, 0, 0)), (780, (.4, 0, 0))]
+        return tuple(np.interp(w, [p[0] for p in P], [p[1][k] for p in P]) for k in range(3))
+    for i in range(len(l) - 1): a.fill_between(l[i:i + 2], 0, 683 * np.minimum(V(l[i:i + 2]), 1), color=rgb(l[i]), alpha=.45, lw=0)
+    a.plot(555.17, 683, 'o', color=RED, ms=9); a.text(568, 690, '540 THz: 683 lm/W, exactly', color=RED, fontsize=10.5); a.set_xlim(380, 780); a.set_ylim(0, 760); a.set_xlabel('wavelength (nm)'); a.set_ylabel('luminous efficacy (lm/W)'); a.set_title('One watt of light, as the eye sees it')
+    b = ax[1]; w = np.linspace(300, 6000, 800); x = w * 1e-9; B = 2 * h * c ** 2 / x ** 5 / np.expm1(h * c / (x * kB * 2045)) / 1e9 / 1e3
+    b.plot(w, B, color=RED, lw=2.4); m = (w > 380) & (w < 780); b.fill_between(w[m], 0, B[m], color=ORANGE, alpha=.7); b.annotate('the part we see', (740, .012), (1500, .035), arrowprops=dict(arrowstyle='->', color=INK), fontsize=10.5)
+    b.set_xlim(300, 6000); b.set_ylim(0, None); b.set_xlabel('wavelength (nm)'); b.set_ylabel('radiance (kW m$^{-2}$ sr$^{-1}$ nm$^{-1}$)'); b.set_title('The 1948 standard: freezing platinum, 60 cd/cm$^2$')
+    d = ax[2]; t = np.linspace(4, 180, 400); O = 2 * np.pi * (1 - np.cos(np.radians(t))); d.semilogy(t, 800 / O, color=BLUE, lw=2.6)
+    for t0, n_ in [(15, 'spotlight 3,740 cd'), (60, 'wide beam 255 cd'), (180, 'bare bulb 64 cd')]:
+        y = 800 / (2 * np.pi * (1 - np.cos(np.radians(t0)))); d.plot(t0, y, 'o', color=RED, ms=9); d.text(t0 + 5 if t0 < 100 else t0 - 4, y * 1.18, n_, fontsize=10.5, ha='left' if t0 < 100 else 'right')
+    d.set_xlim(0, 185); d.set_ylim(40, 6e4); d.set_xlabel('half-angle of the beam (degrees)'); d.set_ylabel('luminous intensity (cd)'); d.set_title('The same 800 lumens, in different beams')
+    plt.tight_layout()
+    save('H3035-1-candela')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

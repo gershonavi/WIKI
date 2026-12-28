@@ -6593,3 +6593,7 @@ Status: proposed, not yet edited.
 ## 1570. Scattering amplitude
 - The words "centrally symmetric interaction" link to the article "Point reflection"; the intended meaning is a spherically symmetric (central) potential, so the link should go to "Central force" or "Spherically symmetric".
 - Status: proposed, not yet edited.
+
+## 1571. Candela
+- No errors found.
+- Status: proposed, not yet edited.
