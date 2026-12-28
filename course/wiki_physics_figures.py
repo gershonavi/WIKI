@@ -71326,6 +71326,27 @@ def _h3071():
     plt.tight_layout()
     save('H3071-1-faraday')
 
+@fig('L8004-1-potassium-40')
+def _l8004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_xlim(0, 10); a.set_ylim(-0.35, 1.95); a.set_xticks([]); a.set_ylabel('energy (MeV)')
+    a.plot([3.6, 6], [1.504, 1.504], color='black', lw=3); a.text(4.8, 1.56, 'K-40, spin 4', ha='center', fontsize=12)
+    a.plot([7.4, 9.8], [0.193, 0.193], color=BLUE, lw=3); a.text(8.6, 0.05, 'Ca-40, spin 0', ha='center', fontsize=11, color=BLUE)
+    a.plot([0.3, 2.7], [0, 0], color=RED, lw=3); a.text(1.5, -0.15, 'Ar-40, spin 0', ha='center', fontsize=11, color=RED); a.plot([0.3, 2.7], [1.461, 1.461], color=RED, lw=2); a.text(1.5, 1.52, 'spin 2', ha='center', fontsize=10, color=RED)
+    k = dict(arrowstyle='->', lw=2)
+    a.annotate('', (7.6, 0.21), (5.9, 1.49), arrowprops=dict(color=BLUE, **k)); a.text(7.0, 0.95, 'beta minus\n89.6%', color=BLUE, fontsize=11)
+    a.annotate('', (2.75, 1.461), (3.6, 1.5), arrowprops=dict(color=RED, **k)); a.text(2.75, 1.28, '10.3%', color=RED, fontsize=11)
+    a.annotate('', (1.2, 0.02), (1.2, 1.44), arrowprops=dict(color=GREEN, **k)); a.text(1.35, 0.85, 'gamma\n1.461 MeV', color=GREEN, fontsize=11)
+    a.annotate('', (2.72, 0.02), (4.1, 1.49), arrowprops=dict(color='gray', ls='--', **k)); a.text(3.7, 0.6, '0.1%', color='gray', fontsize=11); a.set_title('Two ways down')
+    a = ax[1]
+    a.errorbar([30.18], [3], xerr=[0.72], fmt='o', color=RED, capsize=5, ms=8, lw=2); a.errorbar([31.00], [2], xerr=[0.33], fmt='s', color=GREEN, capsize=5, ms=8, lw=2); a.plot([31.72], [1], 'D', color=BLUE, ms=9); a.plot([27.33, 31.31], [0.3, 0.3], color='gray', lw=6)
+    for x, y, t, c in ((30.18, 3.2, 'measured, gamma rays (1997)', RED), (30.6, 2.2, 'calculated in the same paper', GREEN), (31.0, 1.2, 'half-life 1.248 Gy: 31.7', BLUE), (29.3, 0.45, 'range in earlier literature', 'gray')): a.text(x, y, t, ha='center', fontsize=11, color=c)
+    a.set_ylim(0, 3.7); a.set_xlim(26.8, 33.2); a.set_yticks([]); a.set_xlabel('activity of 1 g of potassium (Bq)'); a.set_title('Natural potassium is radioactive')
+    a = ax[2]; t = np.linspace(0, 4.6, 200); y = 0.104 * (np.exp(np.log(2) * t / 1.248) - 1); a.semilogy(t, y, color=BLUE, lw=2.5); a.plot([0.165], [0.01], 'o', color=RED, ms=8); a.text(0.3, 0.0085, '165 million years', color=RED, fontsize=11); a.plot([4.54], [0.104 * (2 ** (4.54 / 1.248) - 1)], 'o', color=GREEN, ms=8); a.text(4.35, 1.5, 'age of the Earth', color=GREEN, fontsize=11, ha='right')
+    a.set_ylim(1e-3, 3); a.set_xlabel('age of the rock (billion years)'); a.set_ylabel('Ar-40 per remaining K-40 atom'); a.set_title('The potassium-argon clock')
+    plt.tight_layout()
+    save('L8004-1-potassium-40')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

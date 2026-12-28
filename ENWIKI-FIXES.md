@@ -7390,3 +7390,7 @@ Status: proposed, not yet edited.
 ## 1765. Faraday effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1766. Potassium-40
+- Infobox: excess energy −33505 keV does not agree with the isotope mass 39.963998 Da given in the same box: (39.963998 − 40) × 931494 keV = −33536 keV. AME2020 gives −33535.5 keV for K-40.
+- Status: proposed, not yet edited.
