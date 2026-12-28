@@ -13,6 +13,7 @@ Experiment (axiom):
   This value is quoted **from memory**; its published standard uncertainty is used as the bar.
 * `n0_within_error_bar`: the exact value of today lies inside it.
 * `loschmidt_1865`: the density that follows from Loschmidt's own numbers is more than ten times too small.
+* `wall_flux`: n₀ v̄/4 with v̄ = 447 m/s. `wavelength_cube`: number of molecules in a cube of 500 nm and the relative fluctuation, by squares. `viscosity_path`, `virial_shift`: worked numbers (viscosity, density and virial coefficients from memory). The 2014 CODATA value could not be found in the pages consulted.
 -/
 
 namespace WikiPhysics.LoschmidtNumber
@@ -87,6 +88,19 @@ theorem charge : (1.60e-19 : ℝ) < 96485 / (2 * (0.011207 * 2.6868e25)) ∧
     96485 / (2 * (0.011207 * 2.6868e25)) < (1.61e-19 : ℝ) := by norm_num
 
 theorem oxygen : (5.31e-26 : ℝ) < 1.429e-3 / 2.687e22 ∧ (1.429e-3 / 2.687e22 : ℝ) < (5.33e-26 : ℝ) := by norm_num
+
+theorem wall_flux : |(2.68678e25 * 447 / 4 / 1e27 : ℝ) - 3.0| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem wavelength_cube : |(2.68678e25 * (5e-7) ^ 3 / 1e6 : ℝ) - 3.36| < 0.01 ∧ (1830 : ℝ) ^ 2 < 2.68678e25 * (5e-7) ^ 3 ∧ 2.68678e25 * (5e-7) ^ 3 < (1835 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+  · norm_num
+
+theorem viscosity_path : |(3 * 1.72e-5 / (1.293 * 447) * 1e9 : ℝ) - 89| < 0.5 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem virial_shift : |(150 / 22414 : ℝ) - 0.0067| < 0.0001 ∧ |(12 / 22414 : ℝ) - 0.0005| < 0.0001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
