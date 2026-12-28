@@ -70044,6 +70044,29 @@ def _h1051():
     plt.tight_layout()
     save('H1051-1-perpendicular-bisector')
 
+@fig('L4467-1-mermin-wagner')
+def _l4467():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    L = np.logspace(0.3, 10, 300); g = 0.1
+    a.loglog(L, g * L / np.pi**2, color=RED, lw=2.2, label='one dimension: grows like L')
+    a.loglog(L, g / (2 * np.pi) * np.log(L), color=BLUE, lw=2.4, label='two dimensions: grows like log L')
+    a.loglog(L, g / (2 * np.pi**2) * np.pi * (1 - 1 / L), color=GREEN, lw=2.2, label='three dimensions: stays finite')
+    a.axhline(1, color='gray', ls=':'); a.text(3e5, 1.25, 'direction is lost', color='gray', fontsize=9)
+    a.set_ylim(2e-3, 3e2); a.set_xlabel('size of the sample L / a'); a.set_ylabel('mean square angle (rad²)'); a.legend(fontsize=9, loc='upper right'); a.set_title('Drift of the direction, kT/ρ = 0.1')
+    b = ax[1]
+    L = np.logspace(0, 60, 300)
+    for g, col in [(0.1, BLUE), (0.3, GREEN), (1.0, RED)]: b.semilogx(L, L**(-g / (4 * np.pi)), color=col, lw=2.2, label=f'kT/ρ = {g}')
+    b.axvline(1e8, color='gray', ls=':'); b.text(2e8, 0.03, '1 cm', fontsize=9, color='gray'); b.axvline(1e37, color='gray', ls=':'); b.text(2e37, 0.93, 'observable\nuniverse', fontsize=9, color='gray')
+    b.set_ylim(0, 1.05); b.set_xlabel('size of the sample L / a'); b.set_ylabel('remaining magnetisation'); b.legend(fontsize=9, loc='lower right'); b.set_title('Order decays, but very slowly')
+    c = ax[2]
+    T = np.linspace(0, 1.4, 50)
+    c.fill_between(T, 3.3 * T, 3.7 * T, color=GREEN, alpha=0.35, label='slope measured in He films: about 3.5')
+    c.plot(T, 3.491 * T, color=BLUE, lw=2.4, label='universal jump: 3.49'); c.plot(T, 5.484 * T, color=RED, lw=1.6, ls='--', label='without the factor 2/π')
+    c.set_xlabel('transition temperature (K)'); c.set_ylabel('superfluid density at the jump (10⁻⁹ g/cm²)'); c.legend(fontsize=9); c.set_title('What happens instead')
+    plt.tight_layout()
+    save('L4467-1-mermin-wagner')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

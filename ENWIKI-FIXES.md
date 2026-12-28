@@ -7118,3 +7118,7 @@ Status: proposed, not yet edited.
 ## 1698. Bisection
 - Perpendicular bisectors are said to be used in the construction of the centre of the excircle; the excentres are intersections of angle bisectors, and it is the circumcentre that is found with perpendicular bisectors.
 - Status: proposed, not yet edited.
+
+## 1699. Mermin–Wagner theorem
+- No errors found.
+- Status: proposed, not yet edited.
