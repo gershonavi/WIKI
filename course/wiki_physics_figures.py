@@ -74311,6 +74311,20 @@ def _h4038():
     plt.tight_layout()
     save('H4038-1-graphite')
 
+@fig('L6117-1-conformal-bootstrap')
+def _l6117():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; c = np.linspace(0, 26, 100); b = 3 / (2 * np.pi) + c / 6
+    a.fill_between(c, b, 6, color=RED, alpha=0.15); a.plot(c, b, color=RED, lw=2.8, label='bound derived in the text')
+    for x, y, n, dx, dy in ((0.5, 0.125, '2D Ising', 0.7, -0.12), (1, 0.5, 'free field', 0.6, 0.02), (8, 1, 'E8', 0.6, -0.12), (24, 2, 'Monster', -4.6, -0.12)): a.plot(x, y, 'o', color=BLUE, ms=9); a.text(x + dx, y + dy, n, fontsize=11, color=BLUE)
+    a.text(3, 4.4, 'impossible', color=RED, fontsize=14); a.set_ylim(0, 5.5); a.set_xlim(0, 26); a.set_xlabel('central charge c'); a.set_ylabel('lowest scaling dimension'); a.set_title('Every 2D theory has a level below the line'); a.legend(fontsize=11, loc='lower right')
+    a = ax[1]; x0 = -np.pi * 8 / 6; x = np.linspace(x0 - 0.2, 14, 400); y = x * (x - x0) * (x + x0 - 3) * np.exp(-x) ; s = np.sign(y) * np.log10(1 + np.abs(y) * 30); a.plot(x, s, color=BLUE, lw=2.6); a.axhline(0, color='k', lw=1); a.fill_between(x, 0, s, where=x > 3 - x0, color=GREEN, alpha=0.35); a.plot(x0, 0, 'o', color='k', ms=9); a.text(x0 + 0.4, 1.1, 'vacuum:\nzero by choice', fontsize=11); a.axvline(3 - x0, color=RED, ls='--', lw=2); a.text(3 - x0 + 0.2, 1.2, 'above the bound:\nalways positive', color=GREEN, fontsize=11)
+    a.set_xlabel('x = 2 pi (dimension - c/12),   c = 8'); a.set_ylabel('contribution of one level (log scale)'); a.set_title('The sum must vanish')
+    a = ax[2]; it = [('mean field', 0.5, 0, '#999999'), ('experiment\n(polymer, 2013)', 0.61, 0.03, RED), ('Monte Carlo', 0.62998, 0.00005, GREEN), ('bootstrap', 0.629971, 1.2e-7, BLUE)]
+    for i, (n, v, e, k) in enumerate(it): a.errorbar([v], [3 - i], xerr=[e], fmt='o', color=k, ms=10, capsize=7, lw=2.4); a.text(v, 3 - i + 0.2, ('%.1f' if i == 0 else '%.2f' if i == 1 else '%.5f' if i == 2 else '%.8f') % (v if i != 3 else 0.62997097), ha='center', fontsize=11, color=k)
+    a.set_yticks([3, 2, 1, 0]); a.set_yticklabels([n for n, _, _, _ in it]); a.set_ylim(-0.5, 3.6); a.set_xlim(0.46, 0.7); a.set_xlabel('exponent nu of the correlation length'); a.set_title('Ising in three dimensions')
+    plt.tight_layout()
+    save('L6117-1-conformal-bootstrap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

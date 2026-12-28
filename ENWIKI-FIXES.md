@@ -8002,3 +8002,7 @@ Status: proposed, not yet edited.
 ## 1914. Graphite
 - Occupational safety: the OSHA limit of 15 million particles per cubic foot is given with "(1.5 mg/m³)" as if it were a conversion; a particle count cannot be converted to this mass concentration without the particle size, so the source of the second number should be checked.
 - Status: proposed, not yet edited.
+
+## 1915. Conformal bootstrap
+- The text dates the solution of two-dimensional theories by Belavin, Polyakov and Zamolodchikov to 1983, while the paper cited for it appeared in 1984.
+- Status: proposed, not yet edited.
