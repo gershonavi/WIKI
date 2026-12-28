@@ -67420,6 +67420,40 @@ def _h3034():
     plt.tight_layout()
     save('H3034-1-coulomb-law')
 
+def _rwa_full(W, T, n=4000):
+    # resonant drive, w0 = w = 1; interaction picture amplitudes (g, e)
+    t = np.linspace(0, T, n); h = t[1] - t[0]; y = np.array([1 + 0j, 0j]); P = np.empty(n)
+    def f(s, y):
+        a = W / 2 * (1 + np.exp(2j * s))
+        return np.array([-1j * np.conj(a) * y[1], -1j * a * y[0]])
+    for i in range(n):
+        P[i] = abs(y[1]) ** 2
+        k1 = f(t[i], y); k2 = f(t[i] + h / 2, y + h / 2 * k1); k3 = f(t[i] + h / 2, y + h / 2 * k2); k4 = f(t[i] + h, y + h * k3)
+        y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return t, P
+
+
+@fig('L2335-1-rotating-wave')
+def _l2335():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 40, 1000)
+    ax[0].plot(t, t / 2, color=BLUE, lw=2.5, label='co-rotating term: grows')
+    ax[0].plot(t, np.sin(2 * t) / 4, color=RED, lw=1.5, label='counter-rotating term: averages out')
+    ax[0].plot(t, t / 2 + np.sin(2 * t) / 4, color='k', lw=0.9, ls=':', label='sum')
+    ax[0].set_xlabel('time x frequency'); ax[0].set_ylabel('accumulated amplitude / Rabi frequency'); ax[0].set_title('Why a fast term can be dropped'); ax[0].legend(fontsize=9)
+    for W, c, off in [(0.1, BLUE, 1.3), (0.5, RED, 0)]:
+        T = 6 * np.pi; s, P = _rwa_full(W, T / W)
+        ax[1].plot(s * W / np.pi, P + off, color=c, lw=1.8, label=f'full, ratio {W}'); ax[1].plot(s * W / np.pi, np.sin(W * s / 2) ** 2 + off, color='k', ls='--', lw=1.2)
+    ax[1].plot([], [], 'k--', label='rotating-wave approximation')
+    ax[1].set_ylim(-0.05, 3.2); ax[1].set_yticks([0, 1, 1.3, 2.3]); ax[1].set_yticklabels(['0', '1', '0', '1']); ax[1].set_xlabel('pulse area / pi'); ax[1].set_ylabel('upper-state probability'); ax[1].set_title('Exact solution against the approximation'); ax[1].legend(fontsize=9, loc='upper right')
+    R = np.logspace(-2.3, 0, 18); err = []
+    for W in R:
+        s, P = _rwa_full(W, np.pi / W, max(1500, int(30 / W))); err.append(np.max(np.abs(P - np.sin(W * s / 2) ** 2)))
+    ax[2].loglog(R, err, 'o-', color=BLUE, label='largest error in one pi pulse'); ax[2].loglog(R, R / 4, color=RED, ls='--', lw=1.5, label='ratio / 4')
+    ax[2].set_xlabel('Rabi frequency / drive frequency'); ax[2].set_ylabel('error'); ax[2].set_title('The error is proportional to the ratio'); ax[2].legend(fontsize=9)
+    plt.tight_layout()
+    save('L2335-1-rotating-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
