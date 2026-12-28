@@ -72838,6 +72838,24 @@ def _l6018():
     plt.tight_layout()
     save('L6018-1-free-electrons')
 
+@fig('H4013-1-reynolds-number')
+def _h4013():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    D = [('bacterium', 6e-5), ('honey pouring', .03), ('blood in the brain', 1e2), ('tap, 10 cm/s', 2e3), ('blood in the aorta', 3e3), ('swimmer', 3e6), ('car', 8e6), ('blue whale', 4e8), ('tropical cyclone', 1e12)]
+    for i, (s, v) in enumerate(D): a.barh(i, np.log10(v) + 6, left=-6, color=BLUE if v < 2e3 else ORANGE if v < 1e4 else RED, height=.6); a.text(np.log10(v) + .25, i, s, va='center', fontsize=10.5)
+    a.axvline(np.log10(2040), color=INK, ls='--', lw=1.2); a.text(np.log10(2040) + .15, 9.0, 'pipe transition', fontsize=10, va='center'); a.set_yticks([]); a.set_xticks(range(-6, 13, 3)); a.set_xticklabels([f'$10^{{{k}}}$' for k in range(-6, 13, 3)]); a.set_xlim(-6, 18); a.set_ylim(-.7, 9.5); a.set_xlabel('Re'); a.set_title('From bacteria to storms')
+    b = ax[1]; R = np.logspace(2, np.log10(2040), 50); b.loglog(R, 64 / R, color=BLUE, lw=2.6, label='laminar: $64/Re$'); R2 = np.logspace(np.log10(2040), 4, 40); b.loglog(R2, 64 / R2, color=BLUE, lw=1.6, ls=':', label='laminar, if undisturbed'); R3 = np.logspace(np.log10(2900), 5, 50); b.loglog(R3, .316 * R3 ** -.25, color=RED, lw=2.6, label=r'turbulent: $0.316\,Re^{-1/4}$')
+    b.axvspan(2020, 2900, color=GREY, alpha=.35); b.text(2450, .3, 'puffs', ha='center', fontsize=11); b.scatter([2e4], [.316 * 2e4 ** -.25], color=ORANGE, s=60, zorder=5); b.text(2.3e4, .031, '1 m/s in a 2 cm pipe', fontsize=10); b.set_xlabel('Re'); b.set_ylabel('friction factor $f$'); b.set_title('Friction in a smooth pipe'); b.legend(frameon=False, fontsize=10, loc='upper right'); b.set_ylim(.005, 1)
+    q = ax[2]; r = np.logspace(-6, np.log10(2.5e-3), 200); mu, ra = 1.81e-5, 1.2; vs = 2 / 9 * 1000 * 9.81 * r ** 2 / mu; V = []
+    for rr in r:
+        v = 1e-6
+        for _ in range(400): Re = max(ra * v * 2 * rr / mu, 1e-12); C = 24 / Re * (1 + .15 * Re ** .687) if Re < 1000 else .44; v = .5 * v + .5 * np.sqrt(8 * 1000 * 9.81 * rr / (3 * C * ra))
+        V.append(v)
+    q.loglog(r * 1e3, vs, color=GREY, ls='--', lw=1.8, label="Stokes' law"); q.loglog(r * 1e3, V, color=BLUE, lw=2.4, label='with measured drag'); i = np.argmin(abs(ra * np.array(V) * 2 * r / mu - 1)); q.axvline(r[i] * 1e3, color=RED, ls=':', lw=1.4); q.text(r[i] * 1e3 * 1.15, 3e-4, '$Re=1$', color=RED, fontsize=12)
+    q.scatter([.01, 1], [.012, 6.5], color=ORANGE, s=55, zorder=5); q.text(.012, .006, 'fog', fontsize=11); q.text(.62, 2.2, 'rain', fontsize=11); q.set_ylim(1e-4, 300); q.set_xlabel('drop radius (mm)'); q.set_ylabel('falling speed (m/s)'); q.set_title('Water drops in air'); q.legend(frameon=False)
+    plt.tight_layout()
+    save('H4013-1-reynolds-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
