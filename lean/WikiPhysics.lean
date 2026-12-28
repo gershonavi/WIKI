@@ -1852,3 +1852,4 @@ import WikiPhysics.LorentzTransformationBasics
 import WikiPhysics.ChineseRemainderMain
 import WikiPhysics.AcceleratorPhysics
 import WikiPhysics.LocalFieldBasics
+import WikiPhysics.BinomialCoefficientMain
