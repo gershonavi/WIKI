@@ -66029,6 +66029,37 @@ def _l2328():
     plt.tight_layout()
     save('L2328-1-contact-resistance')
 
+@fig('L2329-1-evanescent-wave')
+def _l2329():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = 500.; k0 = 2 * np.pi / lam; n = 1.5; th = np.pi / 4
+    kx = n * k0 * np.sin(th); p = n * k0 * np.cos(th); q = np.sqrt(kx ** 2 - k0 ** 2)
+    X, Z = np.meshgrid(np.linspace(0, 1500, 500), np.linspace(-1000, 800, 600))
+    r = (p - 1j * q) / (p + 1j * q); t = 1 + r
+    Zn = np.minimum(Z, 0); Zp = np.maximum(Z, 0)
+    E = np.where(Z < 0, np.exp(1j * p * Zn) + r * np.exp(-1j * p * Zn), t * np.exp(-q * Zp)) * np.exp(1j * kx * X)
+    ax[0].pcolormesh(X, Z, E.real, cmap='RdBu_r', vmin=-2, vmax=2, shading='auto', rasterized=True)
+    ax[0].axhline(0, color='k', lw=1.5); ax[0].axhline(1 / q, color='k', lw=1, ls='--')
+    ax[0].text(40, 1 / q + 25, '1/kappa = 225 nm', fontsize=11); ax[0].text(40, 690, 'air, n = 1', fontsize=11); ax[0].text(40, -950, 'glass, n = 1.5, 45 degrees', fontsize=11, bbox=dict(fc='white', ec='none', alpha=.8, pad=2))
+    ax[0].set_xlabel('along the surface (nm)'); ax[0].set_ylabel('height above the surface (nm)'); ax[0].set_title('Total reflection: the field leaks out')
+    d = np.linspace(0, 1000, 300)
+    for a, c in [(45, BLUE), (60, RED)]:
+        A = np.radians(a); P = n * np.cos(A); Q = np.sqrt((n * np.sin(A)) ** 2 - 1)
+        T = lambda x: 1 / (1 + ((P * P + Q * Q) / (2 * P * Q)) ** 2 * np.sinh(Q * k0 * x) ** 2)
+        ax[1].semilogy(d, T(d), color=c, lw=2.5, label=f'angle {a} degrees')
+        if a == 45:
+            for x, s in [(225, '21%'), (450, '2.7%'), (900, '0.05%')]:
+                ax[1].plot(x, T(x), 'ko', ms=6); ax[1].text(x + 25, T(x) * 1.25, s, fontsize=11)
+    ax[1].set_ylim(1e-6, 2); ax[1].set_xlabel('air gap between two prisms (nm)'); ax[1].set_ylabel('transmitted fraction'); ax[1].set_title('Frustrated total reflection'); ax[1].legend(fontsize=10)
+    for n1, n2, L, c, s in [(1.5, 1.0, 500, BLUE, 'glass-air, 500 nm'), (1.516, 1.334, 514.5, GREEN, 'glass-water, 514.5 nm')]:
+        tc = np.arcsin(n2 / n1); A = np.linspace(tc + 1e-4, np.pi / 2, 600)
+        ax[2].plot(np.degrees(A), L / (4 * np.pi * np.sqrt((n1 * np.sin(A)) ** 2 - n2 ** 2)), color=c, lw=2.5, label=s)
+        ax[2].axvline(np.degrees(tc), color=c, ls=':', lw=1.5)
+    ax[2].plot([45, 70.1], [112.5, 81.5], 'ko', ms=6); ax[2].text(46.5, 118, '113 nm', fontsize=11); ax[2].text(70.5, 93, '81 nm', fontsize=11)
+    ax[2].set_ylim(0, 400); ax[2].set_xlim(38, 90); ax[2].set_xlabel('angle of incidence (degrees)'); ax[2].set_ylabel('intensity penetration depth (nm)'); ax[2].set_title('Depth diverges at the critical angle'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L2329-1-evanescent-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
