@@ -69680,6 +69680,29 @@ def _l4460():
     plt.tight_layout()
     save('L4460-1-minimal-coupling')
 
+@fig('H2062-1-perturbation')
+def _h2062():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; d = np.linspace(0, 120, 100); A = np.radians(d)
+    def K(k):
+        x, y = np.ones_like(k), np.sqrt(1 - k ** 2)
+        for _ in range(12): x, y = (x + y) / 2, np.sqrt(x * y)
+        return 1 / x
+    a.plot(d, K(np.sin(A / 2)), color='k', lw=2.6, label='exact'); a.plot(d, 1 + A ** 2 / 16, color=BLUE, lw=2.2, ls='--', label=r'first correction, $1+A^2/16$'); a.plot(d, 0 * d + 1, color=RED, lw=2, ls=':', label='no correction')
+    a.plot(30, 1.0174, 'o', color=BLUE); a.text(24, 1.05, '30 deg: 1.017', fontsize=10.5); a.set_ylim(.95, 1.45); a.set_xlim(0, 120); a.set_xlabel('swing amplitude (deg)'); a.set_ylabel('period / period of tiny swings'); a.legend(fontsize=11); a.set_title('Pendulum')
+    b = ax[1]; t = np.linspace(0, 60, 600001)
+    for g, col in [(.1, BLUE), (.2, RED)]:
+        f = np.exp(-t) / (1 + g * t); ex = (f.sum() - .5 * (f[0] + f[-1])) * (t[1] - t[0]); S, e = 0., []
+        for n in range(17): S += (-1) ** n * factorial(n) * g ** n; e.append(abs(S - ex))
+        b.semilogy(range(17), e, 'o-', color=col, lw=1.8, label=f'g = {g}')
+    b.set_ylim(5e-5, 30); b.set_xlabel('last term kept'); b.set_ylabel('error of the partial sum'); b.legend(fontsize=11, loc='upper left'); b.set_title('A divergent series that works')
+    c = ax[2]; c.semilogy([1, 2, 3], [1757553, 14752, 52.2], 'o-', color=BLUE, lw=2, ms=8, label='theory minus experiment'); c.semilogy([5], [1.44], 'o', color=BLUE, ms=8); c.semilogy([3, 5], [52.2, 1.44], color=BLUE, lw=2)
+    c.axhspan(1e-2, .13, color=RED, alpha=.25); c.text(1, .035, 'experimental error 0.13', color=RED, fontsize=11); c.axhline(.72, color=GREEN, ls='--'); c.text(1, .85, 'theory error 0.72 (from alpha)', color=GREEN, fontsize=11)
+    c.set_xticks([1, 2, 3, 4, 5]); c.set_ylim(1e-2, 1e7); c.set_xlim(.7, 5.3); c.set_xlabel(r'order in $\alpha/\pi$'); c.set_ylabel(r'difference ($10^{-12}$)'); c.legend(fontsize=11); c.set_title('Electron magnetic moment')
+    plt.tight_layout()
+    save('H2062-1-perturbation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

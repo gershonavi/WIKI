@@ -7033,3 +7033,7 @@ Status: proposed, not yet edited.
 ## 1678. Minimal coupling
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1679. Perturbation theory
+- The section on historical development dates the prediction and discovery of Neptune (Le Verrier, Galle) to 1848; Galle observed the planet on 23 September 1846.
+- Status: proposed, not yet edited.
