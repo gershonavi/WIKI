@@ -13,6 +13,7 @@ Dimensionless sheath: potential drop `χ ≥ 0`, Mach number `M` of the entering
 
 **No experimental axiom**: the plasma parameters are an example and no measured quantity is predicted.
 Cold collisionless ions and Boltzmann electrons are assumptions of the model.
+* `sheath_integral`: the derivative of M²(√(1+2χ/M²) − 1) + e^{−χ} − 1 is n_i − n_e; `wall_field`, `heat_flux` (worked numbers).
 -/
 
 namespace WikiPhysics.BohmCriterion
@@ -139,6 +140,32 @@ theorem child_thickness (s : ℝ) (hs : 0 < s) (h : s ^ 4 = 4 / 81 * (200 / 3) ^
   constructor
   · exact lt_of_pow_lt_pow_left₀ 4 hs.le (by rw [h]; norm_num)
   · exact lt_of_pow_lt_pow_left₀ 4 (by norm_num) (by rw [h]; norm_num)
+
+theorem sheath_integral (M x : ℝ) (hM : M ≠ 0) (hx : 0 < 1 + 2 * x / M ^ 2) :
+    HasDerivAt (fun s => M ^ 2 * (Real.sqrt (1 + 2 * s / M ^ 2) - 1) + (Real.exp (-s) - 1))
+      (1 / Real.sqrt (1 + 2 * x / M ^ 2) - Real.exp (-x)) x := by
+  have h0 : HasDerivAt (fun s : ℝ => 1 + 2 * s / M ^ 2) (2 / M ^ 2) x := by
+    have h := (((hasDerivAt_id x).const_mul 2).div_const (M ^ 2)).const_add 1
+    simpa using h
+  have h1 := ((h0.sqrt hx.ne').sub_const 1).const_mul (M ^ 2)
+  have h2 : HasDerivAt (fun s : ℝ => Real.exp (-s)) (-Real.exp (-x)) x := by
+    have h := (hasDerivAt_neg x).exp
+    simpa using h
+  have h3 := h1.add (h2.sub_const 1)
+  refine h3.congr_deriv ?_
+  have hs : Real.sqrt (1 + 2 * x / M ^ 2) ≠ 0 := (Real.sqrt_pos.mpr hx).ne'
+  have e : M ^ 2 * (2 / M ^ 2 / (2 * Real.sqrt (1 + 2 * x / M ^ 2))) = 1 / Real.sqrt (1 + 2 * x / M ^ 2) := by
+    first | (field_simp; done) | (field_simp; ring)
+  rw [e]; ring
+theorem wall_field : (3.224 : ℝ) ^ 2 < 1 + 2 * 4.7 ∧ (1 + 2 * 4.7 : ℝ) < 3.226 ^ 2 ∧
+    |(1.57 * (3 / 1.29e-4) : ℝ) - 3.65e4| < 0.02e4 := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+theorem heat_flux : |(7.2 * 6.1e15 * 2690 * (3 * 1.602e-19) : ℝ) - 57| < 1 ∧
+    |(7 * 5e18 * 8.8e4 * (100 * 1.602e-19) / 1e6 : ℝ) - 49| < 1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
