@@ -1898,3 +1898,4 @@ import WikiPhysics.ZeemanEffectBasics
 import WikiPhysics.HydrogenBondMain
 import WikiPhysics.MagnesiumFluoride
 import WikiPhysics.DonorImpurity
+import WikiPhysics.BirchSwinnertonDyerMain
