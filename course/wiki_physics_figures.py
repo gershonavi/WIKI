@@ -74517,6 +74517,23 @@ def _h4042():
     plt.tight_layout()
     save('H4042-1-prime-ideal')
 
+@fig('L9005-1-phosphor')
+def _l9005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; Q = np.linspace(-1.6, 3, 300)
+    a.plot(Q, 0.5 * Q**2, color=BLUE, lw=2.4); a.plot(Q, 3.6 + 0.5 * (Q - 1.2)**2, color=RED, lw=2.4); a.set_ylim(-0.3, 6.2)
+    a.annotate('', (0, 3.6 + 0.72), (0, 0), arrowprops=dict(arrowstyle='->', color='#5b2a9d', lw=2.5)); a.text(-0.1, 2.1, 'absorption', ha='right', color='#5b2a9d')
+    a.annotate('', (1.2, 0.72), (1.2, 3.6), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.5)); a.text(1.3, 2.1, 'emission', color=GREEN)
+    a.annotate('heat', (1.1, 3.68), (0.35, 4.75), arrowprops=dict(arrowstyle='->', color='black')); a.set_xlabel('displacement of the neighbours'); a.set_ylabel('energy'); a.set_title('Why the light is redder')
+    a.set_xticks([]); a.set_yticks([])
+    b = ax[1]; x = np.linspace(400, 760, 500); bl = np.exp(-0.5 * ((x - 455) / 9)**2); y = 0.55 * np.exp(-0.5 * ((1 / x - 1 / 550) / 1.55e-4 * (1 if True else 1))**2)
+    b.fill_between(x, bl, color=BLUE, alpha=0.6, label='blue diode'); b.fill_between(x, y, color='#e0b400', alpha=0.7, label='phosphor'); b.set_xlabel('wavelength (nm)'); b.set_ylabel('intensity (schematic)')
+    b.set_title('White LED'); b.legend()
+    c = ax[2]; T = np.linspace(80, 900, 300); k = 8.617e-5; E = 0.505; G = (1 / 63 - 1 / 94) * np.exp(E / k / 600)
+    c.plot(T, 1 / (1 / 94 + G * np.exp(-E / k / T)), color='#888888', lw=2, label='one barrier, 0.50 eV'); c.plot([80, 200, 400, 600, 860], [94, 94, 86, 63, 9], 'o', color=RED, ms=8, label='measured, YAG with 1% Ce')
+    c.axvspan(390, 430, color=GREEN, alpha=0.2); c.text(300, 12, 'inside a lamp', color=GREEN); c.set_ylim(0, 105); c.set_xlabel('temperature (K)'); c.set_ylabel('lifetime (ns)'); c.set_title('Thermal quenching'); c.legend(loc='lower left', bbox_to_anchor=(0, 0.2))
+    plt.tight_layout()
+    save('L9005-1-phosphor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

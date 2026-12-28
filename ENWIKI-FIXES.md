@@ -8044,3 +8044,7 @@ Status: proposed, not yet edited.
 ## 1924. Prime ideal
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1925. Phosphor
+- No errors found.
+- Status: proposed, not yet edited.
