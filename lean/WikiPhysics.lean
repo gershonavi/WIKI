@@ -1675,3 +1675,4 @@ import WikiPhysics.WeakLocalization
 import WikiPhysics.AbstractAlgebraBasics
 import WikiPhysics.FermiEnergyBasics
 import WikiPhysics.ElectronvoltUnit
+import WikiPhysics.InfraredSpectroscopy
