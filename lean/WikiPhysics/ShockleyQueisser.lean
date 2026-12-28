@@ -15,6 +15,7 @@ Experiment (axioms; confirmed one-sun efficiencies, Solar cell efficiency tables
 
 Worked numbers: `voc` (1.08 V from the ratio 314/1.7e-16), concentration by 100, energy budget. The two currents come
 from a numerical integration of the Planck law that is not checked here.
+* `max_power_point`: (1+v)e^v = e^{v_oc} is the same as v = v_oc − ln(1+v); `fill_factor`, `heating`, `planck_terms`.
 -/
 
 namespace WikiPhysics.ShockleyQueisser
@@ -86,6 +87,21 @@ theorem efficiency : (300 : ℝ) < 0.89 * 314 * 1.08 ∧ (0.89 * 314 * 1.08 : �
 theorem budget : (33 + 25 + 12 + 30 : ℝ) = 100 := by norm_num
 
 theorem carnot_sun : (0.94 : ℝ) < 1 - 300 / 5778 ∧ (1 - 300 / 5778 : ℝ) < (0.95 : ℝ) := by norm_num
+
+theorem max_power_point (v voc : ℝ) (h : 0 < 1 + v) : (1 + v) * exp v = exp voc ↔ v = voc - log (1 + v) := by
+  constructor
+  · intro e
+    have := congrArg log e
+    rw [log_mul h.ne' (exp_pos v).ne', log_exp, log_exp] at this
+    linarith
+  · intro e
+    have k : voc = log (1 + v) + v := by linarith
+    rw [k, exp_add, exp_log h]
+theorem fill_factor : |(38.39 / 42.06 * (38.39 / 39.39) : ℝ) - 0.8896| < 0.001 ∧ |(38.39 * 0.0257 : ℝ) - 0.987| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem heating : |((1.08 - 1.34 - 3 * 0.0257) / 298 * 1000 : ℝ) + 1.13| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+theorem planck_terms : |(2.2 ^ 2 + 2 * 2.2 + 2 : ℝ) - 11.24| < 0.001 ∧ |(2.2 * 1.295 / 6.494 : ℝ) - 0.4387| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
