@@ -72552,6 +72552,24 @@ def _l7019():
     plt.tight_layout()
     save('L7019-1-tisza')
 
+@fig('L7022-1-rubens')
+def _l7022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1865, 'born in Wiesbaden'), (1889, 'doctorate, Berlin'), (1897, 'residual rays, with Nichols'), (1900, 'black-body data for Planck'), (1903, 'metals, with Hagen'), (1905, 'flame tube'), (1906, 'director of the Berlin institute'), (1911, '324 micrometre waves'), (1922, 'dies in Berlin')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y == 1900 else BLUE
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]; T = np.linspace(85, 1800, 300); x = 14388 / 51.2 / T
+    b.plot(T, 1 / (np.exp(x) - 1), color=BLUE, lw=2.8, label='Planck'); b.plot(T, 1 / x, color=GREEN, ls='--', lw=2.2, label='Rayleigh'); b.plot(T, np.exp(-x), color=RED, ls=':', lw=2.8, label='Wien')
+    b.set_xlabel('temperature (K)'); b.set_ylabel('intensity at 51.2 micrometre (relative)'); b.legend(); b.set_title('What Rubens measured')
+    d = ax[2]; k = np.arange(0, 6)
+    d.semilogy(k, 0.9**k, 'o-', color=BLUE, lw=2.2, ms=8, label='51 micrometre, 90% reflected'); d.semilogy(k, 0.04**k, 's-', color=RED, lw=2.2, ms=8, label='other light, 4% reflected'); d.set_xlabel('number of reflections from rock salt'); d.set_ylabel('fraction left'); d.legend(); d.set_title('Residual rays')
+    plt.tight_layout()
+    save('L7022-1-rubens')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
