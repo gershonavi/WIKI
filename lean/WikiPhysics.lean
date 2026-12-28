@@ -1597,3 +1597,4 @@ import WikiPhysics.NewtonOpticks
 import WikiPhysics.SheetResistanceBasics
 import WikiPhysics.CounterexampleGallery
 import WikiPhysics.PhysicalField
+import WikiPhysics.GeometricAlgebra
