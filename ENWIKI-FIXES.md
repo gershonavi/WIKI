@@ -6332,3 +6332,7 @@ Status: proposed, not yet edited.
 ## 1505. Scalar potential
 - Lead section: "In fluid dynamics, irrotational lamellar fields have a scalar potential only in the special case when it is a Laplacian field" is wrong: every irrotational field on a simply connected domain has a scalar potential; being Laplacian (also divergence-free) is only needed for the potential to satisfy Laplace's equation.
 - Status: proposed, not yet edited.
+
+## 1506. Positron
+- No errors found.
+- Status: proposed, not yet edited.

@@ -66141,6 +66141,26 @@ def _h3025():
     plt.tight_layout()
     save('H3025-1-scalar-potential')
 
+@fig('H1027-1-positron')
+def _h1027():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); m = .511; a = ax[0]; p = np.linspace(-2, 2, 300); E = np.sqrt(p * p + m * m)
+    a.fill_between(p, E, 2.6, color=BLUE, alpha=.15); a.fill_between(p, -E, -2.6, color=GREY, alpha=.45); a.plot(p, E, color=BLUE, lw=2.5); a.plot(p, -E, color=GREY, lw=2.5)
+    a.annotate('', (.0, .95), (.0, -.95), arrowprops=dict(arrowstyle='->', color=RED, lw=2.2)); a.plot(0, 1.02, 'o', color=BLUE, ms=11); a.plot(0, -1.02, 'o', color='w', mec=RED, mew=2, ms=11); a.text(.12, 1.0, 'electron', va='center'); a.text(.12, -1.05, 'hole = positron', va='center', color=RED); a.text(.1, 0, 'photon above\n1.022 MeV', color=RED, va='center', fontsize=9)
+    a.text(-1.9, 2.25, 'empty states', color=BLUE); a.text(-1.9, -2.4, 'filled "sea"'); a.set_ylim(-2.6, 2.6); a.set_xlabel('momentum (MeV/c)'); a.set_ylabel('energy (MeV)'); a.set_title("Dirac's picture")
+    b = ax[1]; r1, r2 = 14, 23 / 63 * 14
+    # below plate: circle radius r1, arriving at the plate at (0,0) with a direction tilted from vertical
+    t0 = np.radians(12); th = np.linspace(0, .75, 100); cx, cy = -r1 * np.cos(t0), r1 * np.sin(-t0) * -1 * -1
+    b.plot(-r1 * np.cos(t0) + r1 * np.cos(t0 - th), -r1 * np.sin(t0) + r1 * np.sin(t0 - th), color=BLUE, lw=2.8)
+    d = np.array([-np.sin(t0), np.cos(t0)]) * .6 / np.cos(t0); th = np.linspace(0, 1.35, 100); b.plot([0, d[0]], [0, d[1]], color=BLUE, lw=2.8)
+    b.plot(d[0] - r2 * np.cos(t0) + r2 * np.cos(t0 + th), d[1] - r2 * np.sin(t0) + r2 * np.sin(t0 + th), color=RED, lw=2.8)
+    b.axhspan(0, .6, color=GREY); b.text(4.6, .3, 'lead, 6 mm', va='center', fontsize=9); b.text(1.6, -5.5, 'below: 63 MeV/c\nradius 14 cm', color=BLUE, fontsize=10); b.text(.8, 3.2, 'above: 23 MeV/c\nradius 5 cm', color=RED, fontsize=10); b.text(-8.7, -5.6, 'moves up,\nslows down in lead,\nbends more above:\npositive charge', fontsize=9, va='center')
+    b.set_xlim(-9, 9); b.set_ylim(-9.5, 7); b.set_aspect('equal'); b.set_xlabel('cm'); b.set_ylabel('cm'); b.set_title("Anderson's track (reconstructed sketch)")
+    c_ = ax[2]; t = np.linspace(0, 12, 300); A = .5 ** (t * 60 / 109.8); c_.plot(t, A, color=BLUE, lw=2.6, label='activity of fluorine-18'); c_.plot(t, A ** 1, alpha=0)
+    for h in (1, 1.83, 6): c_.plot(h, .5 ** (h * 60 / 109.8), 'o', color=RED); c_.text(h + .2, .5 ** (h * 60 / 109.8) + .02, f'{.5 ** (h * 60 / 109.8):.2f}')
+    c_.set_ylim(0, 1.05); c_.set_xlabel('hours after production'); c_.set_ylabel('fraction left'); c_.legend(); c_.set_title('Half-life 110 minutes')
+    plt.tight_layout()
+    save('H1027-1-positron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
