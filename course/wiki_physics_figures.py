@@ -68755,6 +68755,34 @@ def _h3048():
     plt.tight_layout()
     save('H3048-1-lorentz')
 
+@fig('H2054-1-poisson')
+def _h2054():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; r = np.linspace(.001, 3, 400)
+    a.plot(r, np.where(r < 1, 1.5 - r ** 2 / 2, 1 / r), color=BLUE, lw=2.4, label='potential'); a.plot(r, np.where(r < 1, r, 1 / r ** 2), color=RED, lw=2, label='field'); a.plot(r[r > .62], 1 / r[r > .62], color='0.5', ls=':', label='point charge')
+    a.axvspan(0, 1, color='0.93'); a.text(.08, .1, 'inside', fontsize=10); a.set_ylim(0, 1.7); a.set_xlim(0, 3); a.set_xlabel('distance from the centre / R'); a.set_ylabel('units of the surface value'); a.legend(fontsize=11); a.set_title('Uniformly charged ball')
+    b = ax[1]; x = np.linspace(-.35, .35, 700); d = .213; q = np.where((x > -d) & (x < 0), 1., 0) - np.where((x > 0) & (x < d), 1., 0)
+    E = np.where(np.abs(x) < d, 1 - np.abs(x) / d, 0); dx = x[1] - x[0]; V = -np.cumsum(E) * dx; V = 1 + V / abs(V[-1])
+    b.fill_between(x, 2.6, 2.6 + .5 * q, color=GREEN, alpha=.5); b.plot(x, 1.25 + .6 * E, color=RED, lw=2.3); b.plot(x, .1 + .7 * V, color=BLUE, lw=2.3)
+    for y, t in [(2.6, 'charge'), (1.25, 'field, peak 3.3 MV/m'), (.1, 'potential, drop 0.7 V')]: b.axhline(y, color='0.8', lw=.8)
+    b.text(.06, 2.85, 'charge', fontsize=11, color=GREEN); b.text(.1, 1.65, 'field\n(peak 3.3 MV/m)', fontsize=11, color=RED); b.text(.08, .55, 'potential\n(drop 0.7 V)', fontsize=11, color=BLUE)
+    b.set_yticks([]); b.set_ylim(-.05, 3.3); b.set_xlabel('position (micrometres)'); b.set_title('Silicon junction: integrate twice')
+    c = ax[2]
+    for n, col in [(2, GREEN), (8, BLUE), (20, RED)]:
+        h = 1 / (n + 1); f = np.zeros((n + 2, n + 2)); k = np.arange(1, n + 1); M = np.zeros((n * n, n * n))
+        for i in range(n):
+            for j in range(n):
+                M[i * n + j, i * n + j] = 4
+                for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if 0 <= i + di < n and 0 <= j + dj < n: M[i * n + j, (i + di) * n + j + dj] = -1
+        s = np.linalg.solve(M, np.full(n * n, h * h)).reshape(n, n); err = []; m = n // 2
+        for it in range(401):
+            err.append(1 - f[m, m] / s[m - 1, m - 1]); g = f.copy(); g[1:-1, 1:-1] = .25 * (f[2:, 1:-1] + f[:-2, 1:-1] + f[1:-1, 2:] + f[1:-1, :-2] + h * h); f = g
+        c.semilogy(np.clip(err, 1e-9, 2), color=col, lw=2.2, label=f'{n} x {n} points')
+    c.set_ylim(1e-4, 1.3); c.set_xlim(0, 400); c.set_xlabel('sweeps'); c.set_ylabel('relative error at the centre'); c.legend(fontsize=11); c.set_title('Relaxation: finer grids converge slowly')
+    plt.tight_layout()
+    save('H2054-1-poisson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
