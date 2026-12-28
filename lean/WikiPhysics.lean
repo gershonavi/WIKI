@@ -1894,3 +1894,4 @@ import WikiPhysics.ConformalBootstrap
 import WikiPhysics.GraphiteMain
 import WikiPhysics.SProcess
 import WikiPhysics.KronigPenneyModel
+import WikiPhysics.ZeemanEffectBasics
