@@ -70640,6 +70640,18 @@ def _h2071():
     plt.tight_layout()
     save('H2071-1-planck-constant')
 
+@fig('H1058-1-laurent-series')
+def _h1058():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.1)); a = ax[0]
+    a.add_patch(Rectangle((-3, -3), 6, 6, fc=ORANGE, alpha=.22)); a.add_patch(Circle((0, 0), 2, fc='white')); a.add_patch(Circle((0, 0), 2, fc=GREEN, alpha=.25, ec=INK)); a.add_patch(Circle((0, 0), 1, fc='white')); a.add_patch(Circle((0, 0), 1, fc=BLUE, alpha=.3, ec=INK))
+    a.plot([1, 2], [0, 0], 'x', color=RED, ms=12, mew=3); a.plot(0, 0, '+', color=INK, ms=9); a.text(0, .35, '$|z|<1$', ha='center'); a.text(0, 1.38, '$1<|z|<2$', ha='center'); a.text(0, 2.4, '$|z|>2$', ha='center'); a.text(1.02, -.42, '1', color=RED); a.text(2.05, -.42, '2', color=RED); a.set_xlim(-3, 3); a.set_ylim(-3, 3); a.set_aspect('equal'); a.set_xlabel('Re $z$'); a.set_ylabel('Im $z$'); a.set_title(r'$f(z)=1/((z-1)(z-2))$')
+    b = ax[1]; n = np.arange(-6, 7); c1 = np.where(n >= 0, 1 - .5 ** (n + 1.), 0); c2 = np.where(n >= 0, -.5 ** (n + 1.), -1.); c3 = np.array([2. ** (-k - 1) - 1 if k < 0 else 0 for k in n])
+    for k, (cc, col) in enumerate(((c1, BLUE), (c2, GREEN), (np.sign(c3) * np.log2(1 + abs(c3)), ORANGE))): y0 = (-2.4, -5, -12.2)[k]; b.bar(n, cc, bottom=y0, color=col, width=.6); b.axhline(y0, color=GREY, lw=.8); b.text(7.2, y0 + .15, ('$|z|<1$', '$1<|z|<2$', '$|z|>2$\n(log scale)')[k], color=col, fontsize=10)
+    b.axvline(-.5, color=INK, ls=':', lw=1); b.set_xlim(-6.7, 10.5); b.set_ylim(-12.8, -.6); b.set_yticks([]); b.set_xticks(n); b.set_xlabel('power $n$'); b.set_title('Coefficients $a_n$ in the three regions'); b.spines['left'].set_visible(False)
+    c_ = ax[2]; X, Y = np.meshgrid(np.linspace(-.6, .6, 700), np.linspace(-.6, .6, 700)); v = X / (X ** 2 + Y ** 2); m = c_.contourf(X, Y, np.clip(v, -6, 6), levels=np.linspace(-6, 6, 25), cmap='RdBu_r'); c_.contour(X, Y, v, levels=[0], colors=INK, linewidths=1); c_.plot(0, 0, 'o', color=INK, ms=5); c_.set_aspect('equal'); plt.colorbar(m, ax=c_, shrink=.8, label=r'$\ln|e^{1/z}|$ (cut at $\pm6$)'); c_.set_xlabel('Re $z$'); c_.set_ylabel('Im $z$'); c_.set_title(r'Essential singularity of $e^{1/z}$')
+    plt.tight_layout()
+    save('H1058-1-laurent-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

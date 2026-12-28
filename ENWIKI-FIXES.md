@@ -7228,3 +7228,7 @@ Status: proposed, not yet edited.
 ## 1725. Planck constant
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1726. Laurent series
+- No errors found.
+- Status: proposed, not yet edited.
