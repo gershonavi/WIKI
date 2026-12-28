@@ -14,6 +14,8 @@ Counting: `arrangements` (binomials for 3 oscillators), `shared_quanta` (462 sta
 `multiplicity_ratio` (`Ω(q+1)(q+1) = Ω(q)(q+N)`), and `mean_quanta` (`1 + N/q = y` gives `q/N = 1/(y−1)`).
 
 Not checked: the thermodynamic limit, the low-temperature comparison with the Debye model, and the figure.
+* `tiny_temperature` (15/10 and 6/3), `sinh_form` with `classical_bound`: C/(3R) = (x/(2 sinh(x/2)))² written with e^{x/2}; `zero_point`; `amplitude` (square of 0.040 Å).
+* `debye_vs_einstein` (12π⁴R/5 = 1944; Debye temperature 2200 K is a rounded value from memory); `copper`: e^{0.8} enters as 2.2255.
 -/
 
 namespace WikiPhysics.EinsteinSolidModel
@@ -124,6 +126,20 @@ theorem mean_quanta (q N y : ℝ) (hq : 0 < q) (hN : 0 < N) (h : 1 + N / q = y) 
 theorem frequency_scale : (27.2 : ℝ) < WikiPhysics.kB * 1310 / WikiPhysics.h / 1e12 ∧
     WikiPhysics.kB * 1310 / WikiPhysics.h / 1e12 < (27.4 : ℝ) := by
   unfold WikiPhysics.kB WikiPhysics.h; constructor <;> norm_num
+
+theorem tiny_temperature : Nat.choose 6 4 = 15 ∧ Nat.choose 5 3 = 10 ∧ Nat.choose 3 1 = 3 ∧ Nat.choose 4 2 = 6 := by decide
+/-- with w = e^{x/2}: x² w²/(w² − 1)² = (x/(w − 1/w))² -/
+theorem sinh_form (x w : ℝ) (hw : w ≠ 0) (h : w ^ 2 - 1 ≠ 0) : x ^ 2 * w ^ 2 / (w ^ 2 - 1) ^ 2 = (x / (w - 1 / w)) ^ 2 := by
+  have e : w - 1 / w = (w ^ 2 - 1) / w := by
+    first | (field_simp; done) | (field_simp; ring)
+  rw [e, div_div_eq_mul_div, div_pow, mul_pow]
+theorem zero_point : |(3 / 2 * 8.314462618 * 1310 / 1000 : ℝ) - 16.3| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem amplitude : (0.0395e-10 : ℝ) ^ 2 < 1.0546e-34 / (1.994e-26 * 1.715e14) * 0.5125 ∧
+    1.0546e-34 / (1.994e-26 * 1.715e14) * 0.5125 < (0.0400e-10 : ℝ) ^ 2 := by constructor <;> norm_num
+
+theorem debye_vs_einstein : |(12 * 3.14159 ^ 4 / 5 * 8.314462618 : ℝ) - 1944| < 1 ∧ |(1944 * (100 / 2200) ^ 3 : ℝ) - 0.18| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem copper : |(24.943 * (0.8 ^ 2 * 2.2255 / (2.2255 - 1) ^ 2) : ℝ) - 23.6| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
