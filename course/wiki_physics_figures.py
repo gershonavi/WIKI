@@ -73425,6 +73425,38 @@ def _h4025():
     plt.tight_layout()
     save('H4025-1-chinese-remainder')
 
+@fig('L6104-1-accelerator-physics')
+def _l6104():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    L = 53.45; f = L / np.sqrt(2); a = ax[0]; nc = 5; rng = np.random.default_rng(1); eps = 5e-10
+    # periodic beta at the focusing lens (centre): beta_max
+    def track(x, xp):
+        S = [0]; X = [x]; s = 0; k = 1 / f; xp = xp - x * k / 2
+        for c in range(nc):
+            x = x + L * xp; s += L; S.append(s); X.append(x); xp = xp + x * k
+            x = x + L * xp; s += L; S.append(s); X.append(x); xp = xp - x * k
+        return np.array(S), np.array(X)
+    bm = 2 * L * (1 + np.sin(np.pi / 4)); bn = 2 * L * (1 - np.sin(np.pi / 4))
+    for ph in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+        S, X = track(np.sqrt(eps * bm) * np.cos(ph), -np.sqrt(eps / bm) * np.sin(ph)); a.plot(S, X * 1e3, color=BLUE, lw=0.9, alpha=0.7)
+    ss = []; en = []
+    for c in range(nc):
+        u = np.linspace(0, L, 40); al = (bm - bn) / 1; g = lambda b: 1 / b
+        # beta in the drift: parabola fixed by its two ends and beta*gamma - alpha^2 = 1
+        A = np.sqrt(bm * bn - L**2) if bm * bn > L**2 else 0
+        ga = (bm + bn - 2 * A) / L**2 if A else (bm + bn) / L**2; aa = (bm + ga * L**2 - bn) / (2 * L); b = bm - 2 * aa * u + ga * u**2
+        ss += list(2 * L * c + u) + list(2 * L * c + L + u); en += list(b) + list(b[::-1])
+    en = np.sqrt(eps * np.array(en)) * 1e3; a.plot(ss, en, color=RED, lw=2.4); a.plot(ss, -en, color=RED, lw=2.4, label='envelope sqrt(eps beta)')
+    for c in range(nc + 1): a.axvline(2 * L * c, color=GREEN, lw=1.2, ls=':')
+    a.set_xlabel('distance along the ring (m)'); a.set_ylabel('displacement (mm)'); a.set_title('LHC cells: 90 degrees per cell'); a.legend(loc='lower right', fontsize=10); a.set_ylim(-0.5, 0.5)
+    a = ax[1]; Q = np.linspace(63.52, 65.48, 2000); y = 180 * 1e-6 / (2 * np.tan(np.pi * Q)) * 1e3; y[np.abs(y) > 3] = np.nan
+    a.plot(Q, y, color=BLUE, lw=2.4); a.axvline(64, color='gray', ls='--'); a.axvline(65, color='gray', ls='--'); a.plot(64.31, 0.0612, 'o', color=RED, ms=9); a.text(64.36, 0.35, 'LHC: Q = 64.31\n0.06 mm', color=RED, fontsize=11)
+    a.set_xlabel('tune Q (oscillations per turn)'); a.set_ylabel('orbit shift (mm)'); a.set_title('One kick of 1 microradian'); a.set_ylim(-2, 2)
+    a = ax[2]; a.errorbar([0], [-0.86], yerr=[0.08], fmt='o', color=RED, ms=10, capsize=8, lw=2.5, label='measured: -0.86 +- 0.08'); a.axhline(-0.9, color=BLUE, lw=2.5, ls='--', label='expected: -0.9'); a.axhline(0, color='gray'); a.text(-0.9, -0.06, 'no effect', color='gray', fontsize=11)
+    a.set_xlim(-1, 1); a.set_ylim(-1.15, 0.08); a.set_xticks([]); a.set_ylabel('energy change (ppm per microgal of tide)'); a.set_title('LEP: tides change the beam energy'); a.legend(loc='center right', fontsize=11)
+    plt.tight_layout()
+    save('L6104-1-accelerator-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

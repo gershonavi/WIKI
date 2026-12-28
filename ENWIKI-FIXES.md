@@ -7830,3 +7830,8 @@ Status: proposed, not yet edited.
 ## 1872. Chinese remainder theorem
 - The introduction dates the Sunzi Suanjing to the 3rd to 5th century CE, while the History section calls it a 5th-century book; the two should agree. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1873. Accelerator physics
+- The text says that sextupoles correct "dispersion relation" effects. Sextupoles are used mainly to correct chromaticity, the dependence of quadrupole focusing on energy; dispersion is a separate quantity.
+- The text defines the measured bunch charge as "the number of particles per bunch"; the charge is that number times the charge of one particle.
+- Status: proposed, not yet edited.
