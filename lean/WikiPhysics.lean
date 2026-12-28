@@ -1654,3 +1654,4 @@ import WikiPhysics.AntiprotonPhysics
 import WikiPhysics.UnitaryMatrixBasics
 import WikiPhysics.LocallyCompactGroups
 import WikiPhysics.Radionuclide
+import WikiPhysics.CanonicalCommutation
