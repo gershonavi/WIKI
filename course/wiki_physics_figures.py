@@ -73533,6 +73533,29 @@ def _h4024():
     plt.tight_layout()
     save('H4024-1-dirichlet-character')
 
+@fig('L6105-1-bevatron')
+def _l6105():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); m = 0.93827; c = 0.299792458
+    a = ax[0]; pt = np.linspace(-0.25, 0.25, 101); T = []
+    for q in pt:
+        Et = np.hypot(m, q); lo, hi = 1., 15.
+        for _ in range(50):
+            x = (lo + hi) / 2; E = x + m; s = m * m + m * m + 2 * (E * Et + np.sqrt(E * E - m * m) * q)
+            lo, hi = (lo, x) if s > 16 * m * m else (x, hi)
+        T.append(lo)
+    a.plot(pt * 1e3, T, color=BLUE, lw=2.5); a.axhline(6.2, color=RED, ls='--', lw=2); a.text(20, 6.32, 'Bevatron: 6.2 GeV', color=RED, fontsize=11)
+    a.plot(0, 6 * m, 'ko', ms=8); a.text(8, 5.68, 'at rest: 5.63', fontsize=11); a.plot(216.6, 4.30, 'o', color=GREEN, ms=9); a.text(205, 4.02, '25 MeV, head-on: 4.3', color=GREEN, fontsize=11, ha='right')
+    a.set_xlabel('momentum of the target nucleon towards the beam (MeV/c)'); a.set_ylabel('threshold energy (GeV)'); a.set_title('Energy needed to make an antiproton'); a.set_ylim(3.7, 8.5)
+    a = ax[1]; M = np.linspace(0, 1.3, 200); t = 12.192 / c * np.hypot(1.19, M) / 1.19; a.plot(M, t, color=BLUE, lw=2.5)
+    for mm, n in ((0.13957, 'pion'), (0.49368, 'kaon'), (m, 'proton mass')):
+        tt = 12.192 / c * np.hypot(1.19, mm) / 1.19; a.plot([mm, mm], [38, tt], color='gray', ls=':'); a.text(mm + 0.015, 38.4, n, fontsize=11, rotation=90, va='bottom')
+    a.errorbar([m], [51], yerr=[1], fmt='o', color=RED, ms=8, capsize=6, lw=2, label='measured 1955: 51 +- 1 ns'); a.set_ylim(38, 62); a.set_xlabel('mass (GeV)'); a.set_ylabel('time over 40 ft (ns)'); a.set_title('Momentum 1.19 GeV/c: time gives mass'); a.legend(fontsize=11, loc='upper left')
+    a = ax[2]; t = np.linspace(0, 5, 400); B = np.where(t < 1.8, 1.55 * t / 1.8, np.where(t < 2.0, 1.55, np.maximum(1.55 * (1 - (t - 2.0) / 1.8), 0)))
+    p = c * B * 15.24; K = np.hypot(p, m) - m; a.plot(t, B, color=BLUE, lw=2.5, label='magnetic field (T)'); u = t < 2.0; a.plot(t[u], K[u], color=RED, lw=2.5, label='proton energy (GeV)')
+    a.set_xlabel('time (s), schematic'); a.set_title('One cycle'); a.legend(fontsize=11); a.set_ylim(0, 7)
+    plt.tight_layout()
+    save('L6105-1-bevatron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
