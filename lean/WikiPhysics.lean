@@ -1618,3 +1618,4 @@ import WikiPhysics.BiologicalNetwork
 import WikiPhysics.JacobiSymbolBasics
 import WikiPhysics.PhysicalConstant
 import WikiPhysics.ChargeCarrier
+import WikiPhysics.DiatomicMolecule
