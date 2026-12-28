@@ -1739,3 +1739,4 @@ import WikiPhysics.BoilingBasics
 import WikiPhysics.MachPrincipleBasics
 import WikiPhysics.PoleComplex
 import WikiPhysics.NuclearMagnetonBasics
+import WikiPhysics.EllipticIntegral
