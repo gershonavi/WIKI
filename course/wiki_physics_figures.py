@@ -71883,6 +71883,24 @@ def _l6004():
     plt.tight_layout()
     save('L6004-1-four-current')
 
+@fig('L6006-1-zavoisky')
+def _l6006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = np.logspace(-1, 5, 100); a = ax[0]
+    a.loglog(B, 2.8e6 * B, color=BLUE, lw=2.5, label='electron spin'); a.loglog(B, 4.258e3 * B, color='gray', lw=2, ls='--', label='proton spin')
+    for b, f, t, d in ((3.57, 1e7, '1944: 10 MHz, 3.6 gauss', 2.2), (47.5, 1.33e8, '133 MHz, 47 gauss', 2.2), (3390, 9.5e9, 'today: 9.5 GHz', 0.0012)):
+        a.plot([b], [f], 'o', color=RED, ms=8); a.text(b * d if d > 1 else b * 0.006, f * (0.45 if d > 1 else 1.3), t, fontsize=10, color=RED)
+    a.set_xlabel('magnetic field (gauss)'); a.set_ylabel('resonance frequency (Hz)'); a.set_title('Resonance condition'); a.legend(fontsize=10, loc='lower right')
+    t = np.linspace(0, 40, 2000); f = 3.6 + 2.4 * np.sin(2 * np.pi * t / 20)
+    ax[1].plot(t, f, color='gray', lw=1.8, label='field (gauss)'); ax[1].axhline(3.6, color='gray', ls=':'); ax[1].plot(t, 2.2 * np.exp(-((f - 3.6) / 0.45) ** 2) - 2.5, color=RED, lw=2.4, label='absorption signal')
+    ax[1].set_xlabel('time (ms)'); ax[1].set_title('Swing the field, watch the screen'); ax[1].legend(fontsize=10, loc='upper right'); ax[1].set_yticks([0, 3.6, 6]); ax[1].set_ylim(-3, 8.5)
+    ev = [(1907, 'born'), (1926, 'Kazan University'), (1933, 'doctorate'), (1941, 'nuclear signals, not published'), (1944, 'electron resonance'), (1947, 'Kurchatov Institute, Moscow'), (1958, 'magneto-acoustic resonance'), (1964, 'full academician'), (1976, 'died')]
+    a = ax[2]; a.plot([0, 0], [1905, 1978], color=BLUE, lw=3)
+    for y, s in ev: a.plot([0], [y], 'o', color=RED if y == 1944 else BLUE, ms=9); a.text(0.12, y + {1941: -1.6, 1947: 1.8}.get(y, 0), '%d  %s' % (y, s), va='center', fontsize=11, color=RED if y == 1944 else 'black')
+    a.set_xlim(-0.2, 3); a.set_ylim(1980, 1903); a.axis('off'); a.set_title('Timeline')
+    plt.tight_layout()
+    save('L6006-1-zavoisky')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
