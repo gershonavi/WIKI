@@ -67248,6 +67248,33 @@ def _l4445():
     plt.tight_layout()
     save('L4445-1-einstein-solid')
 
+@fig('H2045-1-iter')
+def _h2045():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.barh([2], [50], color='0.5', height=.5); a.barh([2], [100], left=[50], color=RED, height=.5); a.barh([1], [100], color=RED, height=.5); a.barh([1], [400], left=[100], color=BLUE, height=.5); a.barh([0], [150], color='0.75', height=.5)
+    a.text(25, 2, '50', ha='center', va='center', color='w', fontsize=11); a.text(100, 2, '100', ha='center', va='center', color='w', fontsize=11); a.text(160, 2, '50 from outside + 100 from helium', va='center', fontsize=10)
+    a.text(50, 1, '100', ha='center', va='center', color='w', fontsize=11); a.text(300, 1, '400 carried by neutrons to the walls', ha='center', va='center', color='w', fontsize=9.5); a.text(160, 0, '150 leaks out of the plasma', va='center', fontsize=10)
+    a.set_yticks([2, 1, 0]); a.set_yticklabels(['heating of\nthe plasma', 'fusion power', 'heat loss']); a.set_xlim(0, 520); a.set_ylim(-.6, 2.7); a.set_xlabel('power (MW)'); a.set_title('Power balance at Q = 10')
+    b = ax[1]; R = np.linspace(2.75, 9, 300); b.plot(R, 5.3 * 6.2 / R, color=BLUE, lw=2.4)
+    b.axvspan(4.2, 8.2, color=RED, alpha=.15); b.text(6.2, 12.6, 'plasma', ha='center', color=RED, fontsize=12); b.axvspan(2.0, 2.78, color='0.75'); b.text(2.39, 4.2, 'magnet coil', rotation=90, ha='center', va='center', fontsize=10)
+    b.plot([6.2, 2.785], [5.3, 11.8], 'o', color='k'); b.text(6.35, 5.5, '5.3 T', fontsize=11); b.text(2.95, 11.8, '11.8 T at the coil', fontsize=11)
+    b.set_xlim(2, 9); b.set_ylim(0, 14); b.set_xlabel('distance from the axis of the ring (m)'); b.set_ylabel('toroidal field (T)'); b.set_title('The field falls as 1/R')
+    c = ax[2]
+    # Bosch-Hale (1992) reactivity fits, cm^3/s
+    def bh(T, BG, mc2, C):
+        th = T / (1 - T * (C[1] + T * (C[3] + T * C[5])) / (1 + T * (C[2] + T * (C[4] + T * C[6])))); xi = (BG ** 2 / (4 * th)) ** (1 / 3)
+        return C[0] * th * np.sqrt(xi / (mc2 * T ** 3)) * np.exp(-3 * xi)
+    T1 = np.linspace(2, 100, 300)
+    dt = bh(T1, 34.3827, 1124656, [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5])
+    dd = bh(T1, 31.3970, 937814, [5.65718e-12, 3.41267e-3, 1.99167e-3, 0, 1.05060e-5, 0, 0]) + bh(T1, 31.3970, 937814, [5.43360e-12, 5.85778e-3, 7.68222e-3, 0, -2.96400e-6, 0, 0])
+    he = bh(T1, 68.7508, 1124572, [5.51036e-10, 6.41918e-3, -2.02896e-3, -1.91080e-5, 1.35776e-4, 0, 0])
+    for y, s, col in [(dt, 'D + T', RED), (dd, 'D + D', BLUE), (he, 'D + He-3', GREEN)]: c.loglog(T1, y, color=col, lw=2.3, label=s)
+    c.axvspan(9, 20, color='0.9', zorder=0); c.text(13.4, 2e-20, 'ITER', ha='center', fontsize=11)
+    c.set_ylim(1e-21, 3e-15); c.set_xlim(2, 100); c.set_xlabel('temperature (keV; 1 keV = 11.6 million K)'); c.set_ylabel('reactivity (cm$^3$/s)'); c.legend(fontsize=11); c.set_title('Why deuterium and tritium')
+    plt.tight_layout()
+    save('H2045-1-iter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
