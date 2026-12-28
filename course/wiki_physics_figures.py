@@ -70723,6 +70723,17 @@ def _h1059():
     plt.tight_layout()
     save('H1059-1-algebraic-closure')
 
+@fig('H1063-1-debye-length')
+def _h1063():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; x = np.linspace(.15, 5, 300); a.plot(x, 1 / x, color=GREY, ls='--', lw=2, label='bare charge, $1/r$'); a.plot(x, np.exp(-x) / x, color=BLUE, lw=2.5, label=r'screened, $e^{-r/\lambda_D}/r$'); a.plot(x, 1 - (1 + x) * np.exp(-x), color=RED, lw=1.8, label='share of the charge hidden inside $r$'); a.set_ylim(0, 3); a.set_xlabel(r'distance $r/\lambda_D$'); a.legend(frameon=False); a.set_title('A cloud hides the charge')
+    b = ax[1]; n = np.logspace(1, 34, 100)
+    for L, t in ((1e4, '10 km'), (10, '10 m'), (1e-2, '1 cm'), (1e-5, r'10 $\mu$m'), (1e-8, '10 nm'), (1e-11, '0.01 nm')): b.loglog(n, n * (L / 69.) ** 2, color=GREY, lw=.8, ls=':'); xx = 2e9 * (69. / L) ** 2 / 20 ; b.text(np.clip(3e8 * (69. / L) ** 2 * .08, 30, 1e33), 3e9 * .1, t, fontsize=8.5, color=GREY, rotation=38, ha='center')
+    for nm, N, T, dx in (('Sun core', 1e32, 1.5e7, -1), ('tokamak', 1e20, 1e8, 1), ('neon lamp', 1e16, 2e4, 1), ('ionosphere', 1e12, 1e3, 1), ('solar wind', 5e6, 1e5, 1), ('galaxy cluster', 1e3, 5e7, 1), ('interstellar gas', 1e5, 1e4, 1)): b.plot(N, T, 'o', color=ORANGE, ms=8); b.text(N * (4 if dx > 0 else .25), T, nm, ha='left' if dx > 0 else 'right', va='center', fontsize=9.5, bbox=dict(fc='white', ec='none', alpha=.75, pad=.5))
+    b.set_xlim(10, 1e34); b.set_ylim(200, 3e9); b.set_xlabel('electrons per m$^3$'); b.set_ylabel('temperature (K)'); b.set_title(r'Plasmas (dotted: constant $\lambda_D$)')
+    c_ = ax[2]; c = np.array([.01, .05, .1, .9, 1.12, 1.48, 2.04, 2.98, 4.06, 4.93]); l = np.array([3, 1.4, .9, .4, .6, .7, 1.1, 1.7, 2.2, 3.2]); d = np.array([.3, .3, .3, .2, .3, .2, .3, .4, .5, .4]); q = np.logspace(-2.3, .85, 100); c_.loglog(q, .304 / np.sqrt(q), color=BLUE, lw=2.3, label=r'Debye: $0.304/\sqrt{c}$ nm'); c_.errorbar(c, l, yerr=d, fmt='o', color=RED, capsize=4, label='measured (Smith et al. 2016)'); c_.set_ylim(.09, 7); c_.set_yticks([.1, .3, 1, 3]); c_.set_yticklabels(['0.1', '0.3', '1', '3']); c_.set_xlabel('NaCl in water (mol per litre)'); c_.set_ylabel('screening length (nm)'); c_.legend(frameon=False, loc='lower left', fontsize=10); c_.set_title('Works when dilute, fails when concentrated')
+    plt.tight_layout()
+    save('H1063-1-debye-length')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
