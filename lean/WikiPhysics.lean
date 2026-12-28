@@ -1806,3 +1806,4 @@ import WikiPhysics.OmegaBaryon
 import WikiPhysics.GammaFunctionBasics
 import WikiPhysics.XRaysMain
 import WikiPhysics.DiffractionLimit
+import WikiPhysics.PolynomialMain
