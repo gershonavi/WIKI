@@ -7428,3 +7428,7 @@ Status: proposed, not yet edited.
 ## 1774. Fiber bundle
 - "History" gives the pages of Whitney, "Sphere spaces" (Proc. Natl. Acad. Sci. 21, 1935) as 464–468 in one citation and 462–468 in another. The PNAS article is 464–468; the two citations should agree.
 - Status: proposed, not yet edited.
+
+## 1775. Kolmogorov–Arnold–Moser theorem
+- References: the Russian title "Малые знаменатели и проблемы устойчивости движения в классической и небесной механике" (Uspekhi Mat. Nauk 18, no. 6) is attached to the English title "Proof of a theorem of A. N. Kolmogorov on the invariance of quasi-periodic motions under small perturbations of the Hamiltonian" (Uspekhi Mat. Nauk 18, no. 5, 13–40). These are two different papers of Arnold from 1963.
+- Status: proposed, not yet edited.

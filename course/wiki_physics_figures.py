@@ -71486,6 +71486,22 @@ def _l8011():
     plt.tight_layout()
     save('L8011-1-fiber-bundle')
 
+@fig('L8008-1-kam')
+def _l8008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.4))
+    cols = plt.cm.turbo(np.linspace(0.05, 0.95, 26))
+    for a, K, n in zip(ax, (0.3, 0.97, 2.0), ('weak kicks, K = 0.3', 'close to the critical value, K = 0.97', 'strong kicks, K = 2.0')):
+        rng = np.random.default_rng(3); p0 = np.linspace(0.05, 6.23, 26)
+        for i in range(26):
+            th = np.array([np.pi if i % 2 else 0.6 + 0.2 * i % 6.28]); p = np.array([p0[i]]); X = np.empty(500); Y = np.empty(500)
+            for k in range(500):
+                p = p + K * np.sin(th); th = th + p; X[k] = th[0] % (2 * np.pi); Y[k] = p[0] % (2 * np.pi)
+            a.plot(X, Y, '.', ms=1.3, color=cols[(i * 7) % 26], rasterized=True)
+        a.set_xlim(0, 2 * np.pi); a.set_ylim(0, 2 * np.pi); a.set_xlabel('angle'); a.set_title(n)
+    ax[0].set_ylabel('momentum')
+    plt.tight_layout()
+    save('L8008-1-kam')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
