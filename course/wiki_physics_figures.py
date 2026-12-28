@@ -70067,6 +70067,29 @@ def _l4467():
     plt.tight_layout()
     save('L4467-1-mermin-wagner')
 
+@fig('L4468-1-su2')
+def _l4468():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 720, 500)
+    a.plot(t, np.cos(np.radians(t / 2)), color=BLUE, lw=2.4, label='amplitude cos(θ/2)'); a.plot(t, np.cos(np.radians(t)), color=RED, lw=1.8, ls='--', label='direction of the spin: cos θ')
+    a.plot([0, 360, 720], [1, -1, 1], 'o', color=BLUE); a.text(360, -1.17, 'one turn: −1', color=BLUE, ha='center'); a.axhline(0, color='k', lw=0.6)
+    a.set_xticks([0, 180, 360, 540, 720]); a.set_xlabel('rotation angle θ (degrees)'); a.set_ylim(-1.25, 1.6); a.legend(fontsize=9, loc='upper center', ncol=1); a.set_title('Spin one half returns after two turns')
+    b = ax[1]
+    b.errorbar([704], [1], xerr=[38], fmt='o', color=GREEN, capsize=6, ms=10, lw=2.5, label='measured: 704° ± 38° (Rauch et al., 1975)')
+    b.plot([360, 360], [0, 1.9], color=RED, lw=2, ls='--'); b.plot([720, 720], [0, 1.9], color=BLUE, lw=2); b.text(352, 0.45, 'SO(3): 360°', color=RED, ha='right'); b.text(712, 0.45, 'SU(2): 720°', color=BLUE, ha='right')
+    b.set_xlim(150, 850); b.set_ylim(0, 2.4); b.set_yticks([]); b.set_xlabel('period of the neutron interference (degrees)'); b.legend(fontsize=9, loc='upper left'); b.set_title('The experiment')
+    c = ax[2]
+    for k in range(5):
+        j = k / 2; m = np.arange(-j, j + 0.1, 1)
+        col = BLUE if k % 2 == 0 else RED
+        c.plot([k] * len(m), m, 'o-', color=col, ms=9, lw=1)
+        c.text(k, 2.45, f'{k + 1}', ha='center', fontsize=12, color=col)
+    c.text(-0.45, 2.85, 'number of states:', fontsize=10)
+    c.set_xticks(range(5)); c.set_xticklabels(['0', '1/2', '1', '3/2', '2']); c.set_xlim(-0.5, 4.5); c.set_ylim(-2.4, 3.2); c.set_xlabel('spin j  (blue: also SO(3), red: only SU(2))'); c.set_ylabel('m'); c.set_title('The representations')
+    plt.tight_layout()
+    save('L4468-1-su2')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
