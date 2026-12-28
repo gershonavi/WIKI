@@ -69959,6 +69959,22 @@ def _h3061():
     plt.tight_layout()
     save('H3061-1-magneton')
 
+@fig('H3062-1-poynting')
+def _h3062():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; th = np.linspace(0, 2 * np.pi, 200)
+    X, Y = np.meshgrid(np.linspace(-1.9, 1.9, 400), np.linspace(-1.9, 1.9, 400)); R = np.hypot(X, Y); S = np.where((R > .5) & (R < 1.8), .25 / R ** 2, np.nan)
+    m = a.pcolormesh(X, Y, S, cmap='YlOrRd', shading='auto', rasterized=True); plt.colorbar(m, ax=a, label='S, relative to its value at the inner conductor', shrink=.8)
+    a.fill(.5 * np.cos(th), .5 * np.sin(th), color=GREY); a.plot(1.8 * np.cos(th), 1.8 * np.sin(th), color=GREY, lw=8)
+    for t in np.arange(0, 2 * np.pi, np.pi / 4): a.annotate('', (1.65 * np.cos(t), 1.65 * np.sin(t)), (.55 * np.cos(t), .55 * np.sin(t)), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.8))
+    a.plot(1.1 * np.cos(th), 1.1 * np.sin(th), color=GREEN, lw=1.8); a.annotate('', (1.1 * np.cos(-.25), 1.1 * np.sin(-.25)), (1.1 * np.cos(-.1), 1.1 * np.sin(-.1)), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.2)); a.text(0, 0, 'current\ninto page', ha='center', va='center', fontsize=9.5); a.text(-1.9, 2.02, 'E (blue), H (green), S into the page', fontsize=10.5); a.set_aspect('equal'); a.axis('off'); a.set_ylim(-2, 2.25); a.set_title('Coaxial cable')
+    b = ax[1]; b.fill_between([0, 10], -1, 1, color='#e8b98a'); b.annotate('', (9.6, 0), (.4, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2)); b.text(5, .18, 'current I and field E', ha='center', fontsize=11)
+    for x in np.arange(1, 10, 1.5):
+        for s in (1, -1): b.annotate('', (x, s * 1.05), (x, s * 2.5), arrowprops=dict(arrowstyle='->', color=RED, lw=2.4))
+    b.text(5, 2.75, 'S enters through the surface: 85 W/m²', ha='center', color=RED, fontsize=11.5); b.text(5, -.65, 'heat: 0.53 W in every metre', ha='center', fontsize=11); b.set_xlim(0, 10); b.set_ylim(-3, 3.2); b.axis('off'); b.set_title('Resistive copper wire, 10 A, radius 1 mm')
+    c = ax[2]; t = np.linspace(0, 2, 500); c.plot(t, np.cos(2 * np.pi * t) ** 2, color=RED, lw=2.4, label='travelling wave'); c.axhline(.5, color=RED, ls='--', lw=1.2); c.text(1.42, .53, 'mean 1/2', color=RED); c.plot(t, np.cos(2 * np.pi * t) * np.sin(2 * np.pi * t), color=BLUE, lw=2.4, label='standing wave'); c.axhline(0, color=BLUE, ls='--', lw=1.2); c.text(1.42, -.12, 'mean 0', color=BLUE); c.set_ylim(-.7, 1.45); c.legend(loc='upper right', fontsize=10.5); c.set_xlabel('time (periods)'); c.set_ylabel('S (peak E × peak H)'); c.set_title('Energy flow of a wave at one point')
+    plt.tight_layout()
+    save('H3062-1-poynting')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
