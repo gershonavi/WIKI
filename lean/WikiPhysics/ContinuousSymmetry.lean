@@ -17,9 +17,12 @@ import Mathlib
 * `goldstone_flat`, `radial_stiff`: V = (x² + y² - 1)² vanishes on the circle, and V(1+e,0) = 4e² + 4e³ + e⁴.
 * `dims`: 6 + 4 = 10 and 3² - 1 = 8.
 
-Experimental axiom: aphelion speed of the Earth, 29.29 km/s, from memory of planetary tables; the bar
+Experimental axiom: aphelion speed of the Earth, 29.29 km/s (NASA Earth Fact Sheet); the bar
 ± 0.03 is ours. The distances 147.1, 152.1 and the speed 30.29 are inputs.
 Not proved: Noether's theorem in general, Goldstone's theorem, the limit (1 + sX/n)^n.
+* `commutator_xy`: [J_x, J_y] = J_z for the 3×3 generators; `shift_square`: the Taylor series of (x + s)²; `orbit_dims`; `crystal_momentum`.
+* `energy_rate`: for L = m v²/2 − V the energy m v²/2 + V has zero derivative when m v' = −V'(x).
+* The aphelion and perihelion data agree with NASA's Earth Fact Sheet (147.095, 152.100; 30.29, 29.29), looked up; the bar stays ours.
 -/
 
 namespace WikiPhysics.ContinuousSymmetry
@@ -124,6 +127,30 @@ theorem goldstone_flat (C S : ℝ) (h : C ^ 2 + S ^ 2 = 1) : V C S = 0 := by
 theorem radial_stiff (e : ℝ) : V (1 + e) 0 = 4 * e ^ 2 + 4 * e ^ 3 + e ^ 4 := by unfold V; ring
 
 theorem dims : 4 * 3 / 2 + 4 = 10 ∧ 3 ^ 2 - 1 = 8 := by constructor <;> norm_num
+
+def Jx : Matrix (Fin 3) (Fin 3) ℤ := !![0, 0, 0; 0, 0, -1; 0, 1, 0]
+def Jy : Matrix (Fin 3) (Fin 3) ℤ := !![0, 0, 1; 0, 0, 0; -1, 0, 0]
+def Jz : Matrix (Fin 3) (Fin 3) ℤ := !![0, -1, 0; 1, 0, 0; 0, 0, 0]
+
+theorem commutator_xy : Jx * Jy - Jy * Jx = Jz := by decide
+
+theorem shift_square (x s : ℝ) : x ^ 2 + s * (2 * x) + s ^ 2 / 2 * 2 = (x + s) ^ 2 := by ring
+
+theorem energy_rate (m t F : ℝ) (v U : ℝ → ℝ) (hv : HasDerivAt v (F / m) t) (hm : m ≠ 0)
+    (hU : HasDerivAt U (-F * v t) t) : HasDerivAt (fun s => m * v s ^ 2 / 2 + U s) 0 t := by
+  have h1 := (((hv.pow 2).const_mul m).div_const 2).add hU
+  have k0 : m * (F / m) = F := by field_simp
+  have key : m * (((2 : ℕ) : ℝ) * v t ^ (2 - 1) * (F / m)) / 2 + (-F * v t) = 0 := by
+    have e : m * (((2 : ℕ) : ℝ) * v t ^ (2 - 1) * (F / m)) / 2 + (-F * v t) = (m * (F / m)) * v t - F * v t := by
+      norm_num; ring
+    rw [e, k0]; ring
+  exact h1.congr_deriv key
+
+theorem orbit_dims : 3 - 1 = 2 ∧ 4 - 1 = 3 := by norm_num
+
+theorem crystal_momentum : |(6.626e-34 / 5e-10 : ℝ) - 1.325e-24| < 0.001e-24 ∧
+    |(6.626e-34 / 5e-10 / 9.109e-31 : ℝ) - 1.455e6| < 0.001e6 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
