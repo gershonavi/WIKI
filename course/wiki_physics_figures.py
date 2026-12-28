@@ -71969,6 +71969,32 @@ def _h4004():
     plt.tight_layout()
     save('H4004-1-finite-field')
 
+@fig('H5005-1-wavelength')
+def _h5005():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; x = np.linspace(0, 2.6, 500)
+    a.plot(x, np.cos(2 * np.pi * x), color=BLUE, lw=2.4, label='now'); a.plot(x, np.cos(2 * np.pi * (x - .25)), color=BLUE, lw=1.3, ls='--', alpha=.7, label='a quarter period later')
+    a.annotate('', (1, 1.18), (2, 1.18), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.8)); a.text(1.5, 1.25, r'$\lambda$', color=RED, ha='center', fontsize=16)
+    a.annotate('', (.5, -1.18), (1.5, -1.18), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.8)); a.text(1.0, -1.42, r'$\lambda$', color=RED, ha='center', fontsize=16)
+    arrow(a, (2.02, .55), (2.42, .55), c=GREEN, lw=2); a.text(2.2, .66, '$v$', color=GREEN, fontsize=13, ha='center')
+    a.set_ylim(-1.6, 1.95); a.set_xlabel('position (in wavelengths)'); a.set_ylabel('displacement'); a.legend(frameon=False, loc='upper left', ncol=2, fontsize=10); a.set_title('One wave, two snapshots')
+    b = ax[1]; n = 1.333; t1 = np.radians(45); t2 = np.arcsin(np.sin(t1) / n); L1 = 1.; L2 = L1 / n
+    b.axhspan(-4, 0, color=BLUE, alpha=.10); b.axhline(0, color=INK, lw=1)
+    s = L1 / np.sin(t1)
+    for i in range(-6, 7):
+        x0 = i * s
+        # wavefronts: perpendicular to rays
+        for sign, t in ((1, t1), (-1, t2)):
+            d = np.array([np.cos(t), np.sin(t)]) * (1 if sign > 0 else -1); q = np.array([x0, 0]) + d * 7; b.plot([x0, q[0]], [0, q[1]], color=BLUE if sign > 0 else GREEN, lw=1.3)
+    arrow(b, (-2.6, 2.6), (0, 0), c=RED, lw=2.4); arrow(b, (0, 0), (3.2 * np.sin(t2), -3.2 * np.cos(t2)), c=RED, lw=2.4); b.plot([0, 0], [-3.4, 3.2], color=GREY, ls=':', lw=1.2)
+    b.text(1.9, 3.0, r'air, $\lambda_0$', fontsize=13, bbox=dict(fc='white', ec='none', pad=2)); b.text(-3.8, -3.1, r'water, $\lambda_0/1.333$', fontsize=13, bbox=dict(fc='white', ec='none', pad=2))
+    b.set_xlim(-4, 4); b.set_ylim(-3.5, 3.5); b.set_aspect('equal'); b.axis('off'); b.set_title('Shorter wavelength bends the ray')
+    q = ax[2]; f = np.logspace(1, 21, 300); q.loglog(f, c / f, color=BLUE, lw=2, label='light: $c/f$'); g = np.logspace(1.3, 9, 50); q.loglog(g, 343 / g, color=GREEN, lw=2, label='sound in air: $343/f$')
+    E = np.logspace(0, 6, 80) * e; lam = h / np.sqrt((E / c) ** 2 + 2 * me * E); q.loglog(E / h, lam, color=RED, lw=2, label='electron: $h/p$')
+    for fr, y, s_ in ((1e8, 3., 'FM radio'), (2.45e9, .122, 'microwave oven'), (5.45e14, 5.5e-7, 'green light'), (440, .78, 'note A')): q.scatter([fr], [y], color=INK, s=26, zorder=4); q.annotate(s_, (fr, y), (6, 5), textcoords='offset points', fontsize=10)
+    q.set_xlabel('frequency (Hz)'); q.set_ylabel('wavelength (m)'); q.set_ylim(1e-13, 1e8); q.legend(frameon=False, loc='upper right', fontsize=10); q.set_title('Three kinds of waves')
+    plt.tight_layout()
+    save('H5005-1-wavelength')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

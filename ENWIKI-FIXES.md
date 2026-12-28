@@ -7528,3 +7528,7 @@ Status: proposed, not yet edited.
 ## 1799. Finite field
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1800. Wavelength
+- In "Wave packets", the article says that the electrons in a CRT display have a de Broglie wavelength of about 10^−13 m. For 20 keV electrons h/p with the relativistic momentum is 8.6×10^−12 m, and at the 10–30 kV used in such tubes it is about 7–12 pm, so the value should be "about 10^−11 m".
+- Status: proposed, not yet edited.
