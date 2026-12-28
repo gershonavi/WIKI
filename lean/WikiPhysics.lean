@@ -1672,3 +1672,4 @@ import WikiPhysics.ChemicalPotentialBasics
 import WikiPhysics.ShockleyQueisser
 import WikiPhysics.ParticleJets
 import WikiPhysics.WeakLocalization
+import WikiPhysics.AbstractAlgebraBasics
