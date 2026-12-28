@@ -70627,6 +70627,19 @@ def _h1057():
     plt.tight_layout()
     save('H1057-1-selection-rules')
 
+@fig('H2071-1-planck-constant')
+def _h2071():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; f = np.linspace(4, 13, 50); a.plot(f, .4128 * f - 2.28 + 0, color=BLUE, lw=2.4, label="Millikan's slope: $4.128\\times10^{-15}$ V s"); a.plot(f, .41357 * f - 2.28, color=RED, lw=1.6, ls='--', label='today: $h/e=4.136\\times10^{-15}$ V s')
+    for lam in (5461, 4339, 4047, 3650, 3125, 2535): q = 2997.92458 / lam * 10; a.axvline(q, color='0.85', lw=1); a.plot(q, .4128 * q - 2.28, 'o', color=BLUE, ms=6)
+    a.axhline(0, color='k', lw=1); a.set_xlim(4, 13); a.set_ylim(-.7, 3.4); a.set_xlabel('frequency ($10^{14}$ Hz); lines used for sodium'); a.set_ylabel('stopping voltage (V)'); a.legend(fontsize=11, loc='upper left'); a.set_title('Light quanta: same slope for every metal')
+    b = ax[1]; x = np.logspace(-2, 1.3, 200); b.semilogx(x, x / np.expm1(x), color=BLUE, lw=2.6, label='quantum: $x/(e^x-1)$'); b.axhline(1, color=RED, ls='--', lw=2, label='classical: 1'); b.plot(1, 1 / np.expm1(1), 'o', color=BLUE); b.text(1.1, .62, '$hf=k_BT$: 0.58', fontsize=11); b.set_ylim(0, 1.25); b.set_xlabel(r'$x=hf/k_BT$'); b.set_ylabel(r'mean energy / $k_BT$'); b.legend(fontsize=11, loc='lower left'); b.set_title('Fast oscillators freeze')
+    c = ax[2]; D = [('NPL balance 1987', -.204, .558, '0.5'), ('NIST balance 2007', -.187, .036, RED), ('NPL balance 2007', .121, .066, BLUE), ('silicon sphere 2011', -.0015, .030, GREEN), ('NIST balance 2014', -.054, .045, BLUE), ('NRC balance 2014', .029, .018, BLUE)]
+    for i, (n, v, u, col) in enumerate(D): c.errorbar(v, 5 - i, xerr=u, fmt='o', color=col, capsize=5, ms=7, lw=2); c.text(.23, 5 - i + (.3 if i == 0 else 0), n, va='center', fontsize=11)
+    c.axvline(0, color='k', lw=1.4); c.text(.01, 5.55, 'fixed in 2019', fontsize=10.5); c.set_xlim(-.4, .52); c.set_ylim(-.6, 6); c.set_yticks([]); c.set_xlabel('difference from the final value (parts per million)'); c.set_title('The road to an exact h')
+    plt.tight_layout()
+    save('H2071-1-planck-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

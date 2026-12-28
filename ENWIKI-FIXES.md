@@ -7224,3 +7224,7 @@ Status: proposed, not yet edited.
 ## 1724. Selection rule
 - "Spin ... can be said to have odd parity" is not a standard statement: angular momentum, spin included, is an axial vector and does not change sign under inversion. The rule meant there (no change of spin in an electric dipole transition) follows from the dipole operator not acting on spin.
 - Status: proposed, not yet edited.
+
+## 1725. Planck constant
+- No errors found.
+- Status: proposed, not yet edited.
