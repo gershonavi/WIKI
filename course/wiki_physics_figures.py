@@ -68869,6 +68869,25 @@ def _l3484():
     plt.tight_layout()
     save('L3484-1-strongcp')
 
+@fig('L3487-1-bgo')
+def _l3487():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(0, 6, 200)
+    for n, m, c in (('BGO', 0.96, RED), ('LSO', 0.87, GREEN), ('NaI(Tl)', 0.34, BLUE)): a.plot(x, 1 - np.exp(-m * x), color=c, lw=2.6, label=n)
+    a.plot([2, 2], [0.853, 0.493], 'ko', ms=7); a.axvline(2, color='0.6', lw=1, ls='--'); a.text(2.12, 0.79, '0.85', fontsize=11); a.text(2.12, 0.43, '0.49', fontsize=11); a.set_ylim(0, 1.05); a.set_xlabel('crystal thickness (cm)'); a.set_ylabel('fraction of 511 keV photons stopped'); a.legend(fontsize=10, loc='lower right'); a.set_title('Dense crystal, short path')
+    b = ax[1]
+    t = np.linspace(0, 1000, 500)
+    for n, L, T, c in (('BGO: 300 ns', 8.5, 300, RED), ('LSO: 40 ns', 27, 40, GREEN), ('NaI(Tl): 230 ns', 38, 230, BLUE)): b.semilogy(t, L / T * np.exp(-t / T), color=c, lw=2.6, label=n)
+    b.set_ylim(1e-4, 2); b.set_xlabel('time (ns)'); b.set_ylabel('photons per keV per ns'); b.legend(fontsize=10); b.set_title('Slow and dim flash')
+    c = ax[2]
+    from math import gamma
+    d = np.linspace(0, 26, 300); u = d / 1.12; B = 0.5; A = 1 + B * 7.88; y = B * (B * u) ** (A - 1) * np.exp(-B * u) / gamma(A)
+    cum = np.cumsum(y) * (u[1] - u[0]); c.plot(d, y / y.max(), color=RED, lw=2.6, label='energy deposited per cm'); c.plot(d, cum, color=BLUE, lw=2.6, label='energy contained'); c.axvline(24, color='0.4', ls='--', lw=1.6); c.text(23.7, 0.25, 'crystal length in L3', rotation=90, ha='right', fontsize=10, color='0.3'); c.axvline(8.8, color=RED, lw=1, ls=':'); c.text(9.0, 1.05, '8.8 cm', fontsize=10, color=RED)
+    c.set_ylim(0, 1.38); c.set_xlabel('depth in BGO (cm)'); c.set_ylabel('relative scale'); c.legend(fontsize=9, loc='upper left'); c.set_title('Shower of a 45 GeV electron')
+    plt.tight_layout()
+    save('L3487-1-bgo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

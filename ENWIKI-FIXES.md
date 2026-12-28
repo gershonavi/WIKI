@@ -6857,3 +6857,7 @@ Status: proposed, not yet edited.
 ## 1635. Strong CP problem
 - The section on solutions says that the Peccei–Quinn symmetry is "spontaneously broken at low energies". The breaking scale f_a is high: above roughly 10^8 GeV by astrophysical limits. What happens at low energies (around the QCD scale) is the explicit breaking by the anomaly that gives the axion its potential. The wording should be corrected.
 - Status: proposed, not yet edited.
+
+## 1636. Bismuth germanate
+- The BGO section gives the radiation hardness as "5.104 Gy". This is a formatting error for 5·10^4 Gy.
+- Status: proposed, not yet edited.
