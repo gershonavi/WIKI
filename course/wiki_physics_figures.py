@@ -69511,6 +69511,21 @@ def _l2350():
     plt.tight_layout()
     save('L2350-1-radiation-protection')
 
+@fig('L2353-1-extremal-black-hole')
+def _l2353():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    q = np.linspace(0, 1, 400); s = np.sqrt(1 - q ** 2)
+    ax[0].plot(q, 1 + s, color=BLUE, lw=2.5, label='outer horizon'); ax[0].plot(q, 1 - s, color=RED, lw=2.5, label='inner horizon'); ax[0].plot([1], [1], 'ko', ms=9); ax[0].text(0.72, 0.98, 'extremal', fontsize=11); ax[0].axvspan(1, 1.2, color='lightgray', alpha=0.5); ax[0].text(1.02, 1.6, 'no\nhorizon', fontsize=11); ax[0].set_xlim(0, 1.2)
+    ax[0].set_xlabel('charge / mass (Q/M)'); ax[0].set_ylabel('radius / M'); ax[0].set_title('Charged black hole'); ax[0].legend(fontsize=10, loc='lower left', bbox_to_anchor=(0, 0.35))
+    T = 4 * 2 * s / (1 + s) ** 2 / 2; ax[1].plot(q, T, color=RED, lw=2.5, label='temperature'); ax[1].plot(q, (1 + s) ** 2 / 4, color=BLUE, lw=2.5, label='entropy'); ax[1].plot([1, 1], [0, 0.25], 'ko', ms=8)
+    ax[1].set_xlabel('charge / mass (Q/M)'); ax[1].set_ylabel('relative to an uncharged hole'); ax[1].set_title('Zero temperature, large entropy'); ax[1].legend(fontsize=10, loc='lower left'); ax[1].set_ylim(-0.03, 1.1)
+    a = np.linspace(0, 1, 2000); z1 = 1 + np.cbrt(1 - a ** 2) * (np.cbrt(1 + a) + np.cbrt(1 - a)); z2 = np.sqrt(3 * a ** 2 + z1 ** 2); r = 3 + z2 - np.sqrt((3 - z1) * (3 + z1 + 2 * z2))
+    eff = 1 - np.sqrt(1 - 2 / (3 * r)); ax[2].plot(a, r, color=BLUE, lw=2.5, label='innermost stable orbit'); ax[2].plot(a, 1 + np.sqrt(1 - a ** 2), color='gray', lw=2, ls='--', label='horizon'); ax[2].axvspan(0.983, 1, color=RED, alpha=0.4, label='Cygnus X-1: spin > 0.983')
+    b = ax[2].twinx(); b.plot(a, 100 * eff, color=GREEN, lw=2); b.set_ylabel('energy released (% of mass)', color=GREEN); b.set_ylim(0, 60)
+    ax[2].set_ylim(0, 7); ax[2].set_xlabel('spin a*'); ax[2].set_ylabel('radius / M'); ax[2].set_title('Rotating black hole'); ax[2].legend(fontsize=9, loc='upper center', bbox_to_anchor=(0.33, 0.55))
+    plt.tight_layout()
+    save('L2353-1-extremal-black-hole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

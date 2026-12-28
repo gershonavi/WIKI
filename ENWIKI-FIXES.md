@@ -6996,3 +6996,7 @@ Status: proposed, not yet edited.
 ## 1669. Radiation protection
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1670. Extremal black hole
+- The article says that extremal black holes are hypothetical objects whose formation is excluded by the third law, and mentions "more recent work" that "claims" an error in Israel's 1986 proof without naming it in the text; the construction of Kehle and Unger (arXiv:2211.15742) should be described there explicitly.
+- Status: proposed, not yet edited.
