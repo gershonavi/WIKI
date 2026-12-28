@@ -73315,6 +73315,26 @@ def _l6101():
     plt.tight_layout()
     save('L6101-1-christoffel')
 
+@fig('L6102-1-narlikar')
+def _l6102():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.1, 0.9, 1.2]})
+    a = ax[0]; t = np.linspace(-120, 60, 900); H = 70 / 977.8
+    q = np.exp(t / 1000) * (1 - 0.8 * np.cos(2 * np.pi * (t + 16) / 50))
+    q0 = 1 - 0.8 * np.cos(2 * np.pi * 16 / 50)
+    a.semilogy(t, np.exp(H * t), color=GREEN, lw=2.4, label='steady state: exp(Ht)'); a.semilogy(t, q / q0, color=BLUE, lw=2.4, label='quasi-steady state')
+    OL = 0.7; t0 = 2 / (3 * H * np.sqrt(OL)) * np.arcsinh(np.sqrt(OL / 0.3)); tb = np.linspace(-t0 + 0.0005, 60, 1500)
+    a.semilogy(tb, (0.3 / OL * np.sinh(1.5 * np.sqrt(OL) * H * (tb + t0))**2)**(1 / 3), color=RED, lw=2.4, label='big bang (with acceleration)')
+    a.plot(0, 1, 'ko'); a.text(3, 0.55, 'now', fontsize=11); a.set_ylim(1e-3, 60); a.set_xlabel('time from now (billion years)'); a.set_ylabel('size of the universe (now = 1)'); a.set_title('Three histories'); a.legend(fontsize=9.5, loc='lower right')
+    a = ax[1]; z = np.linspace(0, 5, 100); a.semilogy(z, (1 + z)**3, color=RED, lw=2.5, label='big bang: (1+z)^3'); a.semilogy(z, 1 + 0 * z, color=GREEN, lw=2.5, label='steady state'); a.set_ylim(0.5, 400)
+    a.set_xlabel('redshift z'); a.set_ylabel('density relative to today'); a.set_title('The test: look far away'); a.legend(fontsize=10)
+    ev = [(1938, 'born in Kolhapur'), (1959, 'Senior Wrangler, Cambridge'), (1963, 'doctorate with Fred Hoyle'), (1964, 'Hoyle-Narlikar gravity'), (1972, 'Tata Institute, Mumbai'), (1988, 'founds IUCAA, Pune'), (1993, 'quasi-steady state'), (2004, 'Padma Vibhushan'), (2025, 'dies in Pune')]
+    a = ax[2]; a.plot([0, 0], [-0.5, 8.5], color='#888888', lw=2)
+    for i, (y, s) in enumerate(ev):
+        a.plot(0, 8 - i, 'o', color=BLUE, ms=9); a.text(-0.06, 8 - i, str(y), ha='right', va='center', fontsize=11); a.text(0.06, 8 - i, s, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1); a.axis('off'); a.set_title('Life')
+    plt.tight_layout()
+    save('L6102-1-narlikar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

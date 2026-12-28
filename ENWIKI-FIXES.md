@@ -7808,3 +7808,9 @@ Status: proposed, not yet edited.
 ## 1867. Elwin Bruno Christoffel
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1868. Jayant Narlikar
+- The text gives his age at death as 87. Born 19 July 1938 and died 20 May 2025, he was 86.
+- The text places his appearance in Carl Sagan's "Cosmos: A Personal Voyage" in the late 1980s; the series was first broadcast in 1980.
+- The accelerating expansion is said to have been discovered in 1997; the discovery papers of the two supernova teams appeared in 1998 and 1999.
+- Status: proposed, not yet edited.
