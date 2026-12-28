@@ -1909,3 +1909,4 @@ import WikiPhysics.BirefringenceMain
 import WikiPhysics.MeromorphicFunctionMain
 import WikiPhysics.OnsagerReciprocal
 import WikiPhysics.NonlinearSchrodinger
+import WikiPhysics.MultiplicativeFunctionMain
