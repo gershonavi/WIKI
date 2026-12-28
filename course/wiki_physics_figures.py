@@ -67364,6 +67364,25 @@ def _l3471():
     plt.tight_layout()
     save('L3471-1-barrier')
 
+@fig('H2044-1-proper-time')
+def _h2044():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    a = ax[0]
+    for d, s, col in [(0, 'stays home: 10 years', BLUE), (3, 'at 0.6 c: 8 years', GREEN), (4, 'at 0.8 c: 6 years', RED)]: a.plot([0, d, 0], [0, 5, 10], color=col, lw=2.6, label=s)
+    a.plot([0, 5, 0], [0, 5, 10], color='0.6', ls='--', lw=1.4, label='light: 0 years'); a.plot([0, 0], [0, 10], 'o', color='k', ms=7)
+    a.set_xlim(-.6, 8.6); a.set_ylim(-.4, 10.6); a.set_xlabel('distance (light years)'); a.set_ylabel('time at home (years)'); a.legend(fontsize=10, loc='center right'); a.set_title('Same two events, different proper times')
+    b = ax[1]; GM = 3.986e14; Re = 6.371e6; c2 = 8.98755e16; h = np.linspace(2e5, 3.7e7, 400); r = Re + h
+    g_ = (GM / Re - GM / r) / c2 * 86400e6; v_ = -GM / r / 2 / c2 * 86400e6
+    b.plot(h / 1e6, g_, color=BLUE, lw=1.6, ls='--', label='gravity'); b.plot(h / 1e6, v_, color=RED, lw=1.6, ls='--', label='speed'); b.plot(h / 1e6, g_ + v_, color='k', lw=2.4, label='together'); b.axhline(0, color='0.6', lw=1)
+    for H, s, dx, dy in [(.42, 'space station', 1.0, -4), (20.19, 'GPS: +38.5', -3, -8), (35.79, 'geostationary', -9, -8)]:
+        R = Re + H * 1e6; y = ((GM / Re - GM / R) - GM / R / 2) / c2 * 86400e6; b.plot(H, y, 'o', color='k'); b.text(H + dx, y + dy, s, fontsize=10)
+    b.set_xlabel('orbit height (1000 km)'); b.set_ylabel('gain per day (microseconds)'); b.legend(fontsize=10, loc='center right'); b.set_title('Clocks in circular orbits')
+    c = ax[2]; x = np.linspace(1, 8, 400); c.plot(x, np.sqrt(1 - 1 / x), color=BLUE, lw=2.4, label='clock at rest'); y = np.linspace(3, 8, 100); c.plot(y, np.sqrt(1 - 1.5 / y), color=RED, lw=2.4, label='clock in a stable circular orbit')
+    c.axvspan(0, 1, color='k'); c.text(.5, .5, 'black hole', color='w', rotation=90, ha='center', va='center', fontsize=11); c.plot(2, np.sqrt(.5), 'o', color=BLUE); c.text(2.12, .66, '0.71', fontsize=10)
+    c.set_xlim(0, 8); c.set_ylim(0, 1.02); c.set_xlabel('distance / Schwarzschild radius'); c.set_ylabel('proper time per unit of far-away time'); c.legend(fontsize=10, loc='lower right'); c.set_title('Clocks near a black hole')
+    plt.tight_layout()
+    save('H2044-1-proper-time')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

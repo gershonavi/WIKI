@@ -6561,3 +6561,7 @@ Status: proposed, not yet edited.
 - The article describes the strong interaction between nucleons as attractive and growing with distance up to about 1 fm and then turning repulsive. The nuclear force is the other way round: repulsive at very short distance (below about 0.5-0.7 fm), attractive at about 1 fm, and negligible beyond 2-3 fm.
 - A large part of the text describes a classroom magnet model and a quark-lattice deuteron model from the author's own recent papers; this gives undue weight to non-mainstream work (tone and sourcing problem, not a numerical error).
 - Status: proposed, not yet edited.
+
+## 1563. Proper time
+- No errors found.
+- Status: proposed, not yet edited.
