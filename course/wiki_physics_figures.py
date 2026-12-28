@@ -67841,6 +67841,25 @@ def _l5447():
     plt.tight_layout()
     save('L5447-1-opticks')
 
+@fig('H2049-1-counterexample')
+def _h2049():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), color='k', lw=1.8)
+    th = np.radians([88, 25, -38, -95, -152, 160]); P = np.c_[np.cos(th), np.sin(th)]
+    for i in range(6):
+        for j in range(i): a.plot(P[[i, j], 0], P[[i, j], 1], color=BLUE, lw=1.4)
+    a.plot(P[:, 0], P[:, 1], 'o', color=RED, ms=8); a.set_aspect('equal'); a.axis('off'); a.set_xlim(-1.35, 1.35); a.set_ylim(-1.35, 1.2)
+    a.text(0, -1.27, 'points 1 2 3 4 5 6   regions 1 2 4 8 16 31', ha='center', fontsize=11); a.set_title('Six points: 31 regions, not 32')
+    b = ax[1]; n = np.arange(0, 60); v = n * n + n + 41
+    ok = np.array([all(x % d for d in range(2, int(x ** .5) + 1)) for x in v])
+    b.plot(n[ok], v[ok], 'o', color=BLUE, ms=5, label='prime'); b.plot(n[~ok], v[~ok], 's', color=RED, ms=7, label='not prime')
+    b.annotate('n = 40: 1681 = 41 x 41', xy=(40, 1681), xytext=(4, 2500), fontsize=11, arrowprops=dict(arrowstyle='->', color='k')); b.set_xlabel('n'); b.set_ylabel('n$^2$ + n + 41'); b.legend(fontsize=11, loc='upper left'); b.set_title('Forty successes, then a failure')
+    c = ax[2]; x = np.linspace(-2, 2, 200); c.plot(x, np.abs(x), color=BLUE, lw=2.6); c.plot(0, 0, 'o', color=RED, ms=9)
+    c.plot([-.9, .9], [.9, -.9], color='0.6', ls='--', lw=1.3); c.plot([-.9, .9], [-.9, .9], color='0.6', ls='--', lw=1.3); c.text(1.0, -.85, 'slope -1', fontsize=10); c.text(-1.75, -.85, 'slope +1', fontsize=10)
+    c.text(0, 1.65, 'continuous, but no single\nslope at the corner', ha='center', fontsize=11); c.set_xlim(-2, 2); c.set_ylim(-1.1, 2.1); c.set_xlabel('x'); c.set_ylabel('|x|'); c.set_title('Continuous does not imply differentiable')
+    plt.tight_layout()
+    save('H2049-1-counterexample')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
