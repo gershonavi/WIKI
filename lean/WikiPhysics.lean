@@ -1684,3 +1684,4 @@ import WikiPhysics.FermiGoldenRuleBasics
 import WikiPhysics.BaBarExperiment
 import WikiPhysics.MinimalCoupling
 import WikiPhysics.AstronomicalPhotometry
+import WikiPhysics.PerturbationTheoryBasics
