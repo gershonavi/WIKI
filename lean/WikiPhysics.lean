@@ -1930,3 +1930,4 @@ import WikiPhysics.ArithmeticFunctionMain
 import WikiPhysics.LiquidMain
 import WikiPhysics.BulkModulusBasics
 import WikiPhysics.Stiffness
+import WikiPhysics.ImpedanceOfFreeSpace
