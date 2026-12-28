@@ -69392,6 +69392,21 @@ def _l4456():
     plt.tight_layout()
     save('L4456-1-deep-inelastic-scattering')
 
+@fig('H1046-1-representation')
+def _h1046():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; an = np.radians([0, 120, 240]); T = np.c_[np.cos(an), np.sin(an)]; a.add_patch(Polygon(T, fc=BLUE, alpha=.18, ec=BLUE, lw=2))
+    for k in range(3): a.plot(*T[k], 'o', color=BLUE, ms=9); a.text(*(1.17 * T[k]), str(k + 1), ha='center', va='center', fontsize=13)
+    a.plot([-1.25, 1.4], [0, 0], color=RED, ls='--', lw=1.6); a.text(-1.3, .1, 'reflection b:\nswaps 2 and 3', color=RED, fontsize=10); t = np.linspace(.15, 1.95, 60); a.plot(.55 * np.cos(t), .55 * np.sin(t), color=GREEN, lw=2.2); a.annotate('', (.55 * np.cos(2.09), .55 * np.sin(2.09)), (.55 * np.cos(1.9), .55 * np.sin(1.9)), arrowprops=dict(arrowstyle='-|>', color=GREEN, lw=2)); a.text(.42, .62, 'rotation a:\n1 to 2 to 3 to 1', color=GREEN, fontsize=10); a.set_aspect('equal'); a.set_xlim(-1.5, 1.6); a.set_ylim(-1.2, 1.3); a.axis('off'); a.set_title('The group S3 acts on a triangle')
+    b = ax[1]; M = [('sum: frequency 0', [1, 1, 1], GREY), ('plane: frequency sqrt(3)', [1, -.5, -.5], BLUE), ('plane: frequency sqrt(3)', [0, .87, -.87], BLUE)]
+    for i, (n, v, col) in enumerate(M): x = np.arange(3) + 4.2 * i; b.bar(x, v, color=col, width=.6); b.text(4.2 * i + 1, 1.25, n, ha='center', fontsize=9.5); [b.text(q, -1.25, str(k + 1), ha='center') for k, q in enumerate(x)]
+    b.axhline(0, color=INK, lw=.8); b.set_ylim(-1.45, 1.55); b.set_xticks([]); b.set_ylabel('displacement of the mass'); b.set_title('Three masses in a ring: 3 = 1 + 2')
+    c_ = ax[2]; D = {'S3 (6)': [1, 1, 2], 'S4 (24)': [1, 1, 2, 3, 3], 'A5 (60)': [1, 3, 3, 4, 5], 'S5 (120)': [1, 1, 4, 4, 5, 5, 6]}
+    for i, (n, d) in enumerate(D.items()):
+        o = sum(x * x for x in d); z = 0
+        for k, x in enumerate(d): c_.bar(i, x * x / o, bottom=z, color=[BLUE, ORANGE, GREEN, RED, '#8250df', GREY, '#bf8700'][k], width=.62, ec='white'); (c_.text(i, z + x * x / o / 2, str(x), ha='center', va='center', color='white', fontsize=10) if x * x / o > .045 else None); z += x * x / o
+    c_.set_xticks(range(4)); c_.set_xticklabels(D); c_.set_ylabel('share of the group order'); c_.set_title('Squares of the dimensions fill the order'); plt.tight_layout()
+    save('H1046-1-representation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6968,3 +6968,7 @@ Status: proposed, not yet edited.
 ## 1662. Deep inelastic scattering
 - The background section calls quarks the only particles affected by the strong interaction; gluons carry colour charge as well and interact strongly with quarks and with each other. (Check the exact wording before editing.)
 - Status: proposed, not yet edited.
+
+## 1663. Group representation
+- No errors found.
+- Status: proposed, not yet edited.
