@@ -72396,6 +72396,23 @@ def _l7015():
     plt.tight_layout()
     save('L7015-1-psi')
 
+@fig('L7016-1-silberstein')
+def _l7016():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1872, 'born in Warsaw'), (1899, 'teaches in Bologna, then Rome'), (1907, 'complex field vector E + icB'), (1912, 'quaternions and relativity'), (1914, 'The Theory of Relativity'), (1920, 'Eastman Kodak, Rochester'), (1930, 'The Size of the Universe'), (1936, 'dispute with Einstein and Rosen'), (1948, 'dies in Rochester')]
+    n = len(ev)
+    for i, (y, t) in enumerate(ev):
+        c = RED if y in (1907, 1936) else BLUE
+        a.plot([0], [n - i], 'o', color=c, ms=9); a.text(-0.08, n - i, str(y), ha='right', va='center'); a.text(0.08, n - i, t, va='center', color=c)
+    a.plot([0, 0], [1, n], color='gray', lw=1, zorder=0); a.set_xlim(-0.5, 1.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]; v = np.linspace(0, 0.9, 200); g = 1 / np.sqrt(1 - v**2)
+    b.plot(v, g, color=BLUE, lw=2.6, label='magnetic field, cB'); b.plot(v, g * v, color=RED, lw=2.6, label='electric field, E'); b.plot(v, np.ones_like(v), color='gray', ls='--', lw=2, label='sqrt((cB)² - E²)'); b.plot([0.6, 0.6], [0.75, 1.25], 'ko'); b.set_xlabel('speed of the observer / c'); b.set_ylabel('field (units of the field at rest)'); b.legend(); b.set_title('One field seen by moving observers')
+    d = ax[2]; x = np.linspace(2, 20, 200); k = 4 / x**2
+    d.loglog(x, (np.exp(k) - 1) / 4, color=RED, lw=2.8, label='force in the strut'); d.loglog(x, 1 / x**2, color=BLUE, ls='--', lw=2.2, label="Newton's attraction"); d.set_xlabel('coordinate distance / mass (G = c = 1)'); d.set_ylabel('force (units c⁴/G)'); d.legend(); d.set_title('What holds two masses apart')
+    plt.tight_layout()
+    save('L7016-1-silberstein')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
