@@ -67514,6 +67514,33 @@ def _l2336():
     plt.tight_layout()
     save('L2336-1-constitutive-equation')
 
+@fig('L3473-1-amplitude')
+def _l3473():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = np.linspace(0, np.pi, 300); z = np.exp(1j * d) * np.sin(d); a.plot(z.real, z.imag, color=BLUE, lw=2.5)
+    for q, n, dx, dy in ((20, '20', 0.04, -0.02), (45, '45', 0.04, 0), (90, '90: resonance', -0.13, 0.05), (135, '135', -0.14, 0)): w = np.exp(1j * np.radians(q)) * np.sin(np.radians(q)); a.plot([0, w.real], [0, w.imag], color=RED, lw=1.5); a.plot(w.real, w.imag, 'o', color=RED); a.text(w.real + dx, w.imag + dy, n, fontsize=9)
+    a.plot(0, 0.5, 'k+', ms=10); a.set_aspect('equal'); a.set_xlim(-0.75, 0.75); a.set_ylim(-0.1, 1.2); a.axhline(0, color='0.7', lw=0.8); a.axvline(0, color='0.7', lw=0.8); a.set_xlabel('Re (k f)'); a.set_ylabel('Im (k f)'); a.set_title('Partial wave: phase shift in degrees')
+    b = ax[1]
+    th = np.linspace(0, np.pi, 300); c = np.cos(th)
+    def sph(l, x):
+        j0, j1 = np.sin(x) / x, np.sin(x) / x ** 2 - np.cos(x) / x; n0, n1 = -np.cos(x) / x, -np.cos(x) / x ** 2 - np.sin(x) / x
+        if l == 0: return j0, n0
+        for i in range(1, l): j0, j1 = j1, (2 * i + 1) / x * j1 - j0; n0, n1 = n1, (2 * i + 1) / x * n1 - n0
+        return j1, n1
+    for kR, col in ((0.1, GREEN), (1.0, BLUE), (3.0, RED)):
+        f = 0; p0, p1 = np.ones_like(c), c
+        for l in range(0, 1 + int(kR * 1.5 + 1)):
+            j, n = sph(l, kR); dl = np.arctan(j / n); P = p0 if l == 0 else p1; f = f + (2 * l + 1) * np.exp(1j * dl) * np.sin(dl) / kR * P
+            if l >= 1: p0, p1 = p1, ((2 * l + 1) * c * p1 - l * p0) / (l + 1)
+        b.semilogy(np.degrees(th), np.abs(f) ** 2, color=col, lw=2.5, label=f'kR = {kR}')
+    b.axhline(0.25, color='0.5', ls='--', lw=1.5, label='classical, 1/4'); b.set_xticks([0, 45, 90, 135, 180]); b.set_xlabel('scattering angle (deg)'); b.set_ylabel('|f|^2 / R^2'); b.legend(fontsize=9); b.set_title('Hard sphere of radius R')
+    e = ax[2]
+    v = [3.70, 2.773, 17.706, 20.48, 20.491]; n = ['as if spins always parallel', 'parallel part (3/4)', 'opposite part (1/4)', 'sum', 'measured']; col = ['0.6', GREEN, BLUE, RED, 'k']
+    e.barh(n[::-1], v[::-1], color=col[::-1]); [e.text(q + 0.3, i, f'{q:.1f}', va='center', fontsize=9) for i, q in enumerate(v[::-1])]; e.set_xlim(0, 24); e.set_xlabel('cross-section (barn)'); e.set_title('Slow neutrons on protons')
+    plt.tight_layout()
+    save('L3473-1-amplitude')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

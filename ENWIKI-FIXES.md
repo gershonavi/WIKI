@@ -6589,3 +6589,7 @@ Status: proposed, not yet edited.
 ## 1569. Constitutive equation
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1570. Scattering amplitude
+- The words "centrally symmetric interaction" link to the article "Point reflection"; the intended meaning is a spherically symmetric (central) potential, so the link should go to "Central force" or "Spherically symmetric".
+- Status: proposed, not yet edited.
