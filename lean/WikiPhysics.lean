@@ -1861,3 +1861,4 @@ import WikiPhysics.PowerDensity
 import WikiPhysics.GeodesicBasics
 import WikiPhysics.TermSymbol
 import WikiPhysics.KaonBasics
+import WikiPhysics.DensityMatrixBasics
