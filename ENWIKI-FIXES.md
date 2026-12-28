@@ -6315,3 +6315,8 @@ Status: proposed, not yet edited.
 ## 1501. Evanescent field
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1502. Abraham Pais
+- The infobox gives the date of death as 2 August 2000, but the obituaries cited in the article contradict it: the Dutch academy memorial by Veltman gives 28 July 2000 and the New York Times obituary is dated 31 July 2000. The date should be 28 July 2000.
+- The text dates "Inward Bound" to 1988; the first edition (Oxford University Press) appeared in 1986 (to be confirmed from the title page before editing).
+- Status: proposed, not yet edited.

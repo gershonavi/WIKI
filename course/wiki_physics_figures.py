@@ -66060,6 +66060,26 @@ def _l2329():
     plt.tight_layout()
     save('L2329-1-evanescent-wave')
 
+@fig('L3456-1-pais')
+def _l3456():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    tS, tL, dm = 0.08954, 51.16, 5.293; t = np.linspace(0, 1.4, 500)
+    c = 2 * np.exp(-t / 2 * (1 / tS + 1 / tL)) * np.cos(dm * t); s = np.exp(-t / tS) + np.exp(-t / tL)
+    a.plot(t, (s + c) / 4, color=BLUE, lw=2.5, label='neutral kaon'); a.plot(t, (s - c) / 4, color=RED, lw=2.5, label='neutral antikaon'); a.axhline(0.25, color='k', ls='--', lw=1); a.text(1.05, 0.27, '1/4 each', fontsize=9)
+    a.set_xlabel('proper time (ns)'); a.set_ylabel('probability'); a.legend(fontsize=9); a.set_title('A beam that starts as pure kaons')
+    b = ax[1]
+    t = np.logspace(-2.3, 2.3, 400); b.semilogx(t, 0.5 * np.exp(-t / tS) + 0.5 * np.exp(-t / tL), color=BLUE, lw=2.5)
+    b.axvline(tS, color=GREEN, ls='--'); b.axvline(tL, color=RED, ls='--'); b.text(tS * 1.1, 0.95, '0.09 ns', color=GREEN, fontsize=9); b.text(tL * 0.92, 0.95, '51 ns', color=RED, fontsize=9, ha='right')
+    b.text(1.6, 0.53, 'only the long-lived half', ha='center', fontsize=9); b.set_ylim(0, 1.05); b.set_xlabel('proper time (ns)'); b.set_ylabel('surviving fraction'); b.set_title('Two lifetimes in one beam')
+    c = ax[2]
+    ev = [(1918, 'born in Amsterdam'), (1941, 'doctorate, five days before the deadline'), (1943, 'goes into hiding'), (1945, 'arrested, then freed'), (1946, 'assistant to Niels Bohr'), (1947, 'Princeton, colleague of Einstein'), (1952, 'associated production'), (1955, 'neutral kaons, with Gell-Mann'), (1963, 'Rockefeller University'), (1982, 'Subtle Is the Lord'), (2000, 'dies in Copenhagen')]
+    c.plot([0, 0], [-0.4, len(ev) - 0.6], color=BLUE, lw=3)
+    for i, (y, n) in enumerate(ev): k = len(ev) - 1 - i; c.plot(0, k, 'o', color=RED, ms=8); c.text(-0.08, k, str(y), ha='right', va='center', fontsize=10); c.text(0.08, k, n, va='center', fontsize=10)
+    c.set_xlim(-0.5, 1.8); c.axis('off'); c.set_title('Life and work')
+    plt.tight_layout()
+    save('L3456-1-pais')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
