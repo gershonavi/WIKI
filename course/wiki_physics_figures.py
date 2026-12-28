@@ -71139,6 +71139,23 @@ def _l8001():
     plt.tight_layout()
     save('L8001-1-lattice-gauge')
 
+@fig('L8005-1-paschen')
+def _l8005():
+    fig_, ax = plt.subplots(2, 1, figsize=(16, 7), gridspec_kw=dict(height_ratios=[1.25, 1]))
+    a = ax[0]; a.axis('off'); a.set_xlim(1861, 1951); a.set_ylim(-1.5, 1.6)
+    for x0, x1, c, t in ((1865, 1884, 'lightgray', 'Schwerin'), (1884, 1891, '#9ec5e8', 'studies'), (1891, 1901, '#f4c28e', 'Hannover'), (1901, 1924, '#a8d5a2', 'Tubingen'), (1924, 1933, '#e8a5a5', 'PTR, Berlin'), (1933, 1947, 'lightgray', 'forced out, 1933')):
+        a.fill_between([x0, x1], -0.13, 0.13, color=c); a.text((x0 + x1) / 2, 0, t, ha='center', va='center', fontsize=10)
+    for y, t, h in ((1889, 'spark law', 0.5), (1895, 'helium series\nwith Runge', 1.05), (1899, 'cavity radiation', -0.6), (1908, 'infrared series\nof hydrogen', 0.6), (1912, 'Paschen-Back\neffect', -0.75), (1916, 'fine structure of He+\nhollow cathode', 1.15), (1924, 'president\nof the PTR', -0.75), (1928, 'Rumford Medal', 0.6), (1947, 'died in\nPotsdam', 0.6)):
+        a.plot([y, y], [0.13 * np.sign(h), h - 0.1 * np.sign(h)], color='gray', lw=1); a.text(y, h, '%d\n%s' % (y, t), ha='center', va='bottom' if h > 0 else 'top', fontsize=11)
+    b = ax[1]; R = 1.0967758e7
+    lam = lambda n: 1e9 / (R * (1 / 9 - 1 / n ** 2))
+    for n in range(4, 40): b.axvline(lam(n), color=RED, lw=2.5 if n < 9 else 0.6)
+    for n in range(4, 8): b.text(lam(n) + 8, 0.8, 'n = %d\n%.0f nm' % (n, lam(n)), fontsize=11)
+    b.axvspan(400, 700, color='#dfe8c8'); b.text(550, 0.5, 'visible light', ha='center', fontsize=12); b.axvline(9e9 / R, color='black', ls='--', lw=1); b.text(9e9 / R - 8, 0.2, 'limit\n821 nm', ha='right', fontsize=11)
+    b.set_xlim(380, 2000); b.set_ylim(0, 1); b.set_yticks([]); b.set_xlabel('wavelength (nm)'); b.set_title('Paschen series: jumps to level 3 of hydrogen')
+    plt.tight_layout()
+    save('L8005-1-paschen')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
