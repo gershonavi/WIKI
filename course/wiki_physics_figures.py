@@ -67383,6 +67383,26 @@ def _h2044():
     plt.tight_layout()
     save('H2044-1-proper-time')
 
+@fig('L3468-1-partition')
+def _l3468():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for l, col, ex in ((1.0, RED, 0.9189189), (0.5, GREEN, None), (0.1, BLUE, 0.9883064)):
+        x = np.linspace(-12, 12, 40001); ex = np.sum(np.exp(-x ** 2 / 2 - l * x ** 4 / 24)) * (x[1] - x[0]) / np.sqrt(2 * np.pi)
+        s = 0; e = []
+        for n in range(16): s += (-l) ** n * factorial(4 * n) / (4 ** n * factorial(2 * n) * factorial(n) * 24 ** n); e.append(abs(s - ex))
+        a.semilogy(range(16), e, 'o-', color=col, lw=2, ms=5, label=f'coupling {l}')
+    a.set_ylim(1e-9, 1e4); a.set_xlabel('order of the series'); a.set_ylabel('|series - exact|'); a.legend(fontsize=9); a.set_title('Converges at first, then diverges')
+    b = ax[1]
+    T = np.linspace(0.02, 3, 300); b.plot(T, 1 / (2 * np.sinh(1 / (2 * T))), color=BLUE, lw=2.5, label='1 / (2 sinh(w/2T))'); b.plot(T, T, 'k--', lw=1.5, label='classical limit, T/w'); b.plot(1, 0.9595, 'o', color=RED, ms=8); b.text(1.08, 0.86, '0.9595', fontsize=9)
+    b.set_xlabel('temperature / w'); b.set_ylabel('partition function Z'); b.legend(fontsize=9); b.set_title('Oscillator from a periodic path integral')
+    c = ax[2]
+    r = np.linspace(0.3, 5, 300); c.plot(r, -1 / r, color='0.5', ls='--', lw=2, label='massless field: -1/r'); c.plot(r, -np.exp(-r / 1.41) / r, color=BLUE, lw=2.5, label='pion mass: range 1.41 fm'); c.plot(r, -np.exp(-r / 0.25) / r, color=RED, lw=2.5, label='heavy field: range 0.25 fm')
+    c.set_ylim(-2.5, 0.2); c.axhline(0, color='k', lw=0.7); c.set_xlabel('distance r (fm)'); c.set_ylabel('energy (units of g^2 / 4 pi, 1/fm)'); c.legend(fontsize=9, loc='lower right'); c.set_title('Force from a Gaussian integral')
+    plt.tight_layout()
+    save('L3468-1-partition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
