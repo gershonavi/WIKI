@@ -71628,6 +71628,34 @@ def _l8020():
     plt.tight_layout()
     save('L8020-1-potential-vorticity')
 
+@fig('H5003-1-coprime')
+def _h5003():
+    from math import gcd
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]; L = 12
+    for x in range(1, L + 1):
+        for y in range(1, L + 1):
+            if gcd(x, y) == 1: a.scatter([x], [y], s=42, color=BLUE, zorder=3)
+            else: a.scatter([x], [y], s=30, facecolors='none', edgecolors=GREY, zorder=3)
+    a.plot([0, 3], [0, 2], color=GREEN, lw=2.2); a.plot([3, 6], [2, 4], color=RED, lw=1.8, ls=':'); a.scatter([0], [0], s=60, color=INK, zorder=4)
+    a.text(3.15, 1.45, '(3,2)', color=GREEN, fontsize=11, bbox=dict(fc='white', ec='none', pad=.6), zorder=5); a.text(6.15, 3.45, '(6,4)', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=.6), zorder=5)
+    a.set_aspect('equal'); a.set_xlim(-.5, L + .7); a.set_ylim(-.5, L + .7); a.set_xlabel('$a$'); a.set_ylabel('$b$'); a.set_title('Points visible from the origin')
+    b = ax[1]; M = 300; G = np.gcd.outer(np.arange(1, M + 1), np.arange(1, M + 1)) == 1
+    N = np.arange(1, M + 1); fr = [G[:n, :n].mean() for n in N]
+    b.plot(N, fr, color=BLUE, lw=1.4); b.axhline(6 / np.pi ** 2, color=RED, ls='--', lw=1.4); b.text(M, 6 / np.pi ** 2 - .022, r'$6/\pi^2=0.6079$', color=RED, ha='right', fontsize=12)
+    b.set_xscale('log'); b.set_ylim(.5, 1.02); b.set_xlabel('$N$'); b.set_ylabel('share of coprime pairs up to $N$'); b.set_title('How common is it?')
+    q = ax[2]; q.axis('off'); q.set_aspect('equal')
+    for cx, k, col in ((0, 7, BLUE), (2.9, 8, RED)):
+        P = [(cx + np.sin(2 * np.pi * i / 12), np.cos(2 * np.pi * i / 12)) for i in range(12)]; i = 0; seen = {0}
+        for _ in range(12 // gcd(k, 12)):
+            j = (i + k) % 12; q.plot([P[i][0], P[j][0]], [P[i][1], P[j][1]], color=col, lw=1.5); seen.add(j); i = j
+        q.add_patch(Circle((cx, 0), 1, fc='none', ec=GREY, lw=.8))
+        for i, p in enumerate(P):
+            q.scatter([p[0]], [p[1]], s=46, color=col if i in seen else 'white', edgecolors=col if i in seen else GREY, zorder=4); q.text(cx + 1.17 * (p[0] - cx), 1.17 * p[1], str(i), ha='center', va='center', fontsize=10)
+        q.text(cx, -1.5, f'steps of {k}: gcd({k},12) = {gcd(k, 12)}', ha='center', fontsize=12, color=col)
+    q.set_xlim(-1.3, 4.2); q.set_ylim(-1.7, 1.5); q.set_title('Steps around a clock')
+    plt.tight_layout()
+    save('H5003-1-coprime')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
