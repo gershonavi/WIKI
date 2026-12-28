@@ -68569,6 +68569,26 @@ def _h3044():
     plt.tight_layout()
     save('H3044-1-stone')
 
+@fig('L3480-1-supergravity')
+def _l3480():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    v = [1, 8, 28, 56, 70, 56, 28, 8, 1]; h = np.arange(9)
+    a.bar(h, v, color=[BLUE if i % 2 == 0 else RED for i in range(9)], alpha=0.85)
+    for i, k in enumerate(v): a.text(i, k + 1.2, str(k), ha='center', fontsize=11)
+    a.bar([0], [0], color=BLUE, label='bosons: 128'); a.bar([0], [0], color=RED, label='fermions: 128'); a.set_xticks(h); a.set_xticklabels(['2', '3/2', '1', '1/2', '0', '-1/2', '-1', '-3/2', '-2']); a.set_ylim(0, 90); a.set_xlabel('helicity'); a.set_ylabel('number of states'); a.legend(fontsize=10, loc='upper right'); a.set_title('N = 8 supergravity: 256 states')
+    b = ax[1]
+    D = [4, 5, 6, 7, 8, 9, 10, 11, 12]; s = [4, 8, 8, 16, 16, 16, 16, 32, 64]
+    b.bar(D, s, color=[BLUE if k <= 32 else '0.6' for k in s], alpha=0.85); b.axhline(32, color=RED, lw=2.2, ls='--'); b.text(3.6, 33.5, 'limit: 32 supercharges', color=RED, fontsize=11)
+    for d, k in zip(D, s): b.text(d, k + 0.8 if k != 32 else k - 3.5, str(k), ha='center', fontsize=11, color='w' if k == 32 else 'k')
+    b.set_xticks(D); b.set_ylim(0, 72); b.set_xlabel('space-time dimension'); b.set_ylabel('smallest spinor (real components)'); b.set_title('Why eleven is the largest')
+    c = ax[2]
+    x = np.linspace(-0.6, 1.5, 400); be = 2 - np.sqrt(3)
+    c.plot(x, np.exp(x ** 2) * ((1 + x * (x + be)) ** 2 - 3 * (x + be) ** 2), color=RED, lw=2.8); c.axhline(0, color='0.5', lw=1); c.plot(np.sqrt(3) - 1, 0, 'ko', ms=8); c.annotate('zero energy,\nbroken supersymmetry', (np.sqrt(3) - 1, 0.0), (0.05, 2.1), fontsize=11, arrowprops=dict(arrowstyle='->'))
+    c.set_ylim(-0.6, 4); c.set_xlabel('field (Planck units)'); c.set_ylabel('V / m^2'); c.set_title('Polonyi model')
+    plt.tight_layout()
+    save('L3480-1-supergravity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

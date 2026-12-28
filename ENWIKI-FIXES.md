@@ -6789,3 +6789,7 @@ Status: proposed, not yet edited.
 ## 1618. Stone's theorem on one-parameter unitary groups
 - (check in the source before editing) The translation example is displayed as d/dx = i(1/i)d/dx without saying which operator is the self-adjoint one; writing T_t = exp(itP) with P = -i d/dx would be clearer.
 - Status: proposed, not yet edited.
+
+## 1619. Supergravity
+- The background section says that Theodor Kaluza and Oskar Klein constructed the five-dimensional theory in 1919. Kaluza sent it to Einstein in 1919 and published it alone in 1921; Klein's quantum version dates from 1926. The sentence should separate the two.
+- Status: proposed, not yet edited.
