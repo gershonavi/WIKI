@@ -10,6 +10,9 @@ import Mathlib
 * `agm_step_one` … : bounds for the first steps from 1 and √(1/2); `legendre_symmetric`: 2EK − K² = π/2 at k² = 1/2 for the decimals of the article, to 1e−4.
 
 Pure mathematics; no experimental axiom (the numbers of WGS84 are a model). **Not checked:** the limit of the substitution, Legendre's relation in general, the addition theorem.
+* `lemniscate_doubling_square`: with X = x⁴, 1 − y⁴ is a square, (1 + X)⁴ − 16X(1 − X)² = (1 − 6X + X²)²; `doubling_example` (square of y);
+* `small_angle`; `gauss_legendre_step`: the first two approximations of π from decimal inputs; `third_kind_denominator`.
+* `legendre_numeric`: the relation for k = 0.8 with five-decimal inputs; `sine_arc`: 1 + cos² = 2(1 − sin²/2).
 -/
 
 namespace WikiPhysics.EllipticIntegral
@@ -61,6 +64,25 @@ theorem legendre_symmetric : |2 * 1.35064 * 1.85407 - (1.85407 : ℝ) ^ 2 - 1.57
 
 theorem series_half : |1.570796 * (1 + 1 / 4 * 0.25 + (3 / 8) ^ 2 * 0.25 ^ 2 + (5 / 16) ^ 2 * 0.25 ^ 3) - (1.6852 : ℝ)| < 1e-4 := by
   rw [abs_lt]; constructor <;> norm_num
+
+theorem lemniscate_doubling_square (X : ℝ) : (1 + X) ^ 4 - 16 * X * (1 - X) ^ 2 = (1 - 6 * X + X ^ 2) ^ 2 := by ring
+theorem doubling_example : (0.9112 : ℝ) ^ 2 < (2 * (1 / 2)) ^ 2 * (1 - (1 / 2) ^ 4) / (1 + (1 / 2) ^ 4) ^ 2 ∧
+    ((2 * (1 / 2)) ^ 2 * (1 - (1 / 2) ^ 4) / (1 + (1 / 2) ^ 4) ^ 2 : ℝ) < 0.9113 ^ 2 := by constructor <;> norm_num
+theorem small_angle : |(1 + 0.5236 ^ 2 / 16 + 11 * 0.5236 ^ 4 / 3072 : ℝ) - 1.0174| < 0.0001 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem gauss_legendre_step : |((0.85355339 + 0.84089642) ^ 2 / (4 * (1 / 4 - (1 - 0.85355339) ^ 2)) : ℝ) - 3.1405793| < 1e-6 := by
+  rw [abs_lt]; constructor <;> norm_num
+/-- with t = tan θ: 1 − n sin²θ = (1 + (1 − n)t²)/(1 + t²) -/
+theorem third_kind_denominator (n t : ℝ) : 1 - n * (t ^ 2 / (1 + t ^ 2)) = (1 + (1 - n) * t ^ 2) / (1 + t ^ 2) := by
+  have h : 1 + t ^ 2 ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem legendre_numeric : |(1.27635 * 1.75075 + 1.41808 * 1.99530 - 1.99530 * 1.75075 : ℝ) - 1.5708| < 0.0001 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem sine_arc (x : ℝ) : 1 + Real.cos x ^ 2 = 2 * (1 - 1 / 2 * Real.sin x ^ 2) := by
+  have h := Real.sin_sq_add_cos_sq x
+  linarith
 
 end
 
