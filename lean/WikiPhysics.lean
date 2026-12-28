@@ -1748,3 +1748,4 @@ import WikiPhysics.UnitaryOperator
 import WikiPhysics.BooleanSatisfiability
 import WikiPhysics.DedekindZeta
 import WikiPhysics.HorizontalGeneTransfer
+import WikiPhysics.AlgebraicTorus
