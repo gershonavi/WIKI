@@ -9,6 +9,8 @@ import WikiPhysics.Basic
   `poisson_excluded`: 647 e^{−μ} < 435, outside. (The fitted r is 0.95; r = 1 is used so that no real power is needed.)
 * `coin`, `sales_ten`, `sales_eight`, `binomial_link`, `mean_one`, `var_one`, `variance_forms`, `data`, `shape`,
   `unbiased`, `rna`: worked numbers and algebra. The gamma mixture integral is not proved.
+* `mode_tie`: P(5) = P(6) for r = 5, p = 0.4. `cluster_mean`: (−r ln p)·(q/(−p ln p)) = rq/p. `cluster_generating`: the compound-Poisson generating function.
+* `genes`: the two variances of the worked expression example. `poisson_limit_values`: P(0) for μ = 2.
 -/
 
 namespace WikiPhysics.NegativeBinomial
@@ -76,6 +78,28 @@ theorem unbiased : (3 - 1 : ℚ) / (10 - 1) = 2 / 9 := by norm_num
 
 theorem rna : (317 : ℝ) ^ 2 < 1000 + 0.1 * 1000 ^ 2 ∧ (1000 + 0.1 * 1000 ^ 2 : ℝ) < 318 ^ 2 := by
   constructor <;> norm_num
+
+theorem mode_tie : (Nat.choose 9 5 : ℚ) * 0.4 ^ 5 * 0.6 ^ 5 = Nat.choose 10 6 * 0.4 ^ 5 * 0.6 ^ 6 := by
+  have h1 : Nat.choose 9 5 = 126 := by decide
+  have h2 : Nat.choose 10 6 = 210 := by decide
+  rw [h1, h2]; norm_num
+
+theorem cluster_mean (r p q l : ℝ) (hp : p ≠ 0) (hl : l ≠ 0) : (-r * l) * (q / (-p * l)) = r * q / p := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem cluster_generating (r p s : ℝ) (hp : 0 < p) (hs : 0 < s) (hl : Real.log p ≠ 0) :
+    Real.exp (-r * Real.log p * (Real.log s / Real.log p - 1)) = Real.exp (r * (Real.log p - Real.log s)) := by
+  congr 1
+  have e : Real.log p * (Real.log s / Real.log p) = Real.log s := by
+    rw [mul_comm, div_mul_cancel₀ _ hl]
+  linear_combination (-r) * e
+
+theorem genes : ((1000 + 1300) / 3 : ℝ) < 27.7 ^ 2 ∧ (300 : ℝ) ^ 2 < (1000 + 100000 + (1300 + 169000)) / 3 ∧
+    ((1000 + 100000 + (1300 + 169000)) / 3 : ℝ) < 301 ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+theorem poisson_limit_values : |(1 / (1 + 2 / 10) ^ 10 : ℝ) - 0.1615| < 0.0001 ∧ |(1 / (1 + 2 / 100) ^ 100 : ℝ) - 0.1380| < 0.0001 := by
+  refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
 
 end
 
