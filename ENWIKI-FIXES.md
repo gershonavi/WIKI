@@ -6372,3 +6372,7 @@ Status: proposed, not yet edited.
 ## 1515. Corona discharge
 - The article attributes the bluish or magenta light of a corona partly to bremsstrahlung. At electron energies of a few eV in air the visible and near-ultraviolet light is line and band emission of excited nitrogen molecules (mainly the second positive system, 300-400 nm); bremsstrahlung is negligible. The statement should be corrected with a source.
 - Status: proposed, not yet edited.
+
+## 1516. Maxwell–Boltzmann distribution
+- No errors found.
+- Status: proposed, not yet edited.

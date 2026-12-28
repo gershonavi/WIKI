@@ -66340,6 +66340,31 @@ def _l3459():
     plt.tight_layout()
     save('L3459-1-corona')
 
+@fig('H2038-1-maxwell-boltzmann')
+def _h2038():
+    from math import erfc
+    kB = 1.380649e-23; m = 28.0134 * 1.66053907e-27
+    f = lambda v, T: 4 * np.pi * (m / (2 * np.pi * kB * T)) ** 1.5 * v ** 2 * np.exp(-m * v ** 2 / (2 * kB * T))
+    v = np.linspace(0, 1800, 500)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for T, col in [(100, BLUE), (300, GREEN), (900, RED)]:
+        a.plot(v, f(v, T) * 1e3, color=col, lw=2.2, label=f'{T} K')
+    a.set_xlabel('speed (m/s)'); a.set_ylabel('fraction per m/s (x 0.001)'); a.legend(fontsize=11, title='nitrogen'); a.set_ylim(0); a.set_xlim(0, 1800); a.set_title('Hotter gas: faster and more spread out')
+    b = ax[1]; vv = np.linspace(0, 1300, 400); y = f(vv, 300) * 1e3
+    b.plot(vv, y, color=GREEN, lw=2.4); b.fill_between(vv, y, where=vv > 844, color=RED, alpha=.35)
+    for x, s, col, h in [(422, 'most probable 422', BLUE, 2.28), (476, 'mean 476', RED, 2.12), (517, 'root mean square 517', '0.3', 1.96)]:
+        b.plot([x, x], [0, f(x, 300) * 1e3], color=col, lw=1.6, ls='--'); b.plot([x, 620], [h, h], color=col, lw=1); b.plot([x, x], [f(x, 300) * 1e3, h], color=col, lw=1); b.text(630, h, s, va='center', color=col, fontsize=10.5)
+    b.text(900, .42, '4.6 % move faster than\ntwice the most\nprobable speed', color=RED, fontsize=10)
+    b.set_xlim(0, 1300); b.set_ylim(0, 2.45); b.set_xlabel('speed (m/s)'); b.set_ylabel('fraction per m/s (x 0.001)'); b.set_title('Nitrogen at 300 K')
+    c = ax[2]; x = np.linspace(0, 5, 200); P = [erfc(t) + 2 * t / np.sqrt(np.pi) * np.exp(-t * t) for t in x]
+    c.semilogy(x, P, color=BLUE, lw=2.2)
+    for t, s in [(2, '4.6 %'), (2.66, 'H atoms escaping\nfrom Earth: 0.27 %'), (4, '1 in 2 million')]:
+        p = erfc(t) + 2 * t / np.sqrt(np.pi) * np.exp(-t * t); c.plot(t, p, 'o', color=RED); c.text(t + .12, p * 1.3, s, fontsize=10)
+    c.set_xlim(0, 5); c.set_ylim(1e-10, 2); c.set_xlabel('speed / most probable speed'); c.set_ylabel('fraction faster than this'); c.set_title('The tail falls off very fast')
+    plt.tight_layout()
+    save('H2038-1-maxwell-boltzmann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
