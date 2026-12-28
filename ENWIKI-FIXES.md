@@ -7047,3 +7047,7 @@ Status: proposed, not yet edited.
 ## 1681. Ernest Marsden
 - The place of birth is inconsistent: the infobox has Rishton, Lancashire, the text Manchester.
 - Status: proposed, not yet edited.
+
+## 1682. Charles Galton Darwin
+- The infobox gives the term as Director of the National Physical Laboratory as "1949–1938"; it should read 1938–1949.
+- Status: proposed, not yet edited.

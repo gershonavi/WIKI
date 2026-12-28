@@ -69749,6 +69749,27 @@ def _l4462():
     c.set_ylim(0, 1.6); c.set_xlabel('scattering angle (degrees)'); c.set_ylabel('count × sin⁴(angle / 2)'); c.legend(fontsize=9); c.set_title('The test: does the product stay constant?')
     save('L4462-1-ernest-marsden')
 
+@fig('L4463-1-charles-galton-darwin')
+def _l4463():
+    fig_ = plt.figure(figsize=(16, 7)); gs = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.38)
+    a = fig_.add_subplot(gs[0, :]); a.axhline(0, color='k', lw=1.5)
+    ev = [(1887, 'born in\nCambridge'), (1910, 'joins\nRutherford'), (1914, 'X-ray theory\nof crystals'), (1922, 'Darwin–Fowler\nmethod'), (1928, 'hydrogen from\nthe Dirac equation'), (1938, 'heads the National\nPhysical Laboratory'), (1949, 'retires'), (1952, 'The Next\nMillion Years'), (1962, 'dies in\nCambridge')]
+    for i, (y, t) in enumerate(ev):
+        s = 1 if i % 2 == 0 else -1
+        a.plot([y, y], [0, 0.45 * s], color=BLUE, lw=1.2); a.plot([y], [0], 'o', color=RED)
+        a.text(y, 0.52 * s, f'{y}\n{t}', ha='center', va='bottom' if s > 0 else 'top', fontsize=9.5)
+    a.set_ylim(-1.7, 1.7); a.set_xlim(1883, 1967); a.axis('off'); a.set_title('Charles Galton Darwin, 1887–1962')
+    b = fig_.add_subplot(gs[1, 0])
+    x = np.linspace(-4, 4, 1000); R = np.where(np.abs(x) <= 1, 1, (np.abs(x) - np.sqrt(np.maximum(x**2 - 1, 0)))**2)
+    b.plot(x, R, color=BLUE, lw=2.4); b.annotate('', (1, 0.5), xytext=(-1, 0.5), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.6)); b.text(0, 0.54, 'Darwin width', color=RED, ha='center')
+    b.set_xlabel('deviation from the Bragg angle (half-widths)'); b.set_ylabel('reflected fraction'); b.set_ylim(0, 1.15); b.set_title('A perfect crystal reflects everything in a narrow range')
+    c = fig_.add_subplot(gs[1, 1])
+    n = np.arange(0, 7); w = (n + 1) * (n + 2) // 2
+    c.bar(n, w, color=[RED if k == 3 else BLUE for k in n])
+    for k, v in zip(n, w): c.text(k, v + 0.5, str(v), ha='center', fontsize=11)
+    c.set_ylim(0, 32); c.set_xlabel('energy quanta shared by three oscillators'); c.set_ylabel('number of ways'); c.set_title('Coefficients of 1/(1 − z)³')
+    save('L4463-1-charles-galton-darwin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
