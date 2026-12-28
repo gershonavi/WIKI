@@ -8024,3 +8024,7 @@ Status: proposed, not yet edited.
 ## 1919. Zeeman effect
 - No errors found (the copy that was read had lost most of its formulas, so only the text and the Lyman-alpha tables were checked).
 - Status: proposed, not yet edited.
+
+## 1920. Johann Wilhelm Hittorf
+- The text says that he was professor of physics and chemistry at Münster "from 1879 until 1889". The Dictionary of Scientific Biography gives professor of chemistry and physics from 1852, of physics only from 1876, and retirement in 1890.
+- Status: proposed, not yet edited.

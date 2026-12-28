@@ -74406,6 +74406,23 @@ def _h5033():
     plt.tight_layout()
     save('H5033-1-zeeman')
 
+@fig('L6123-1-hittorf')
+def _l6123():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.35, 0.95, 1.05]}); a = ax[0]
+    for i, (n, c) in enumerate((('anode part', '#fbe3e3'), ('middle', '#f3f3f3'), ('cathode part', '#dfe9fb'))): a.add_patch(plt.Rectangle((i * 3, 0), 3, 3.2, fc=c, ec='k', lw=1.2)); a.text(i * 3 + 1.5, 3.32, n, ha='center', fontsize=12)
+    a.add_patch(plt.Rectangle((-0.12, 0.3), 0.24, 2.9, color='#888888')); a.add_patch(plt.Rectangle((8.88, 0.3), 0.24, 2.9, color='#888888'))
+    for x in (3, 6): a.annotate('', xy=(x + 0.75, 2.3), xytext=(x - 0.75, 2.3), arrowprops=dict(arrowstyle='->', color=RED, lw=2.6)); a.text(x, 2.45, 'Ag+  0.464', color=RED, ha='center', fontsize=11); a.annotate('', xy=(x - 0.75, 1.3), xytext=(x + 0.75, 1.3), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.6)); a.text(x, 1.45, 'NO3-  0.536', color=BLUE, ha='center', fontsize=11)
+    a.text(1.2, 0.35, 'dissolves: +1.000\nsalt: +0.536', ha='center', fontsize=11); a.text(4.5, 0.45, 'salt: 0', ha='center', fontsize=11); a.text(7.85, 0.35, 'deposits: -1.000\nsalt: -0.536', ha='center', fontsize=11); a.set_xlim(-0.4, 9.4); a.set_ylim(-0.2, 3.8); a.axis('off'); a.set_title('Silver nitrate: count for one unit of charge')
+    a = ax[1]; d = [('HCl', 0.82), ('KCl', 0.49), ('AgNO3', 0.46), ('NaCl', 0.40), ('LiCl', 0.34)]; y = np.arange(5)[::-1]; a.barh(y, [v for _, v in d], color=RED, height=0.6); a.barh(y, [1 - v for _, v in d], left=[v for _, v in d], color=BLUE, height=0.6)
+    for yy, (n, v) in zip(y, d): a.text(v / 2, yy, '%.2f' % v, ha='center', va='center', color='white', fontsize=12); a.text((1 + v) / 2, yy, '%.2f' % (1 - v), ha='center', va='center', color='white', fontsize=12)
+    a.axvline(0.5, color='k', ls='--'); a.set_yticks(y); a.set_yticklabels([n for n, _ in d]); a.set_xlabel('share of the current (red: positive ion)'); a.set_title('Transport numbers'); a.set_xlim(0, 1)
+    ev = [(1824, 'born in Bonn'), (1847, 'Muenster, for life'), (1853, 'first paper on ion migration'), (1869, 'cathode rays cast shadows'), (1874, 'Kohlrausch builds on his numbers'), (1887, 'Arrhenius: free ions'), (1897, 'electron; Pour le merite'), (1903, 'Hughes Medal'), (1914, 'dies in Muenster')]
+    a = ax[2]; a.plot([0, 0], [-0.5, 8.5], color='#888888', lw=2)
+    for i, (yy, s) in enumerate(ev): a.plot(0, 8 - i, 'o', color=BLUE, ms=9); a.text(-0.06, 8 - i, str(yy), ha='right', va='center', fontsize=11); a.text(0.06, 8 - i, s, va='center', fontsize=11)
+    a.set_xlim(-0.35, 1.3); a.axis('off'); a.set_title('Life')
+    plt.tight_layout()
+    save('L6123-1-hittorf')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
