@@ -72209,6 +72209,28 @@ def _l6007():
     plt.tight_layout()
     save('L6007-1-radiation-length')
 
+@fig('L6010-1-wilson')
+def _l6010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    for i, (t, bands) in enumerate((('metal', [(0, 1, 1), (1.6, 2.6, 0.5)]), ('insulator', [(0, 1, 1), (3.2, 4.2, 0)]), ('semiconductor', [(0, 1, 1), (1.7, 2.7, 0)]), ('with donors', [(0, 1, 1), (1.7, 2.7, 0)]))):
+        x = 1.5 * i
+        for lo, hi, f in bands:
+            a.add_patch(plt.Rectangle((x, lo), 1.1, hi - lo, fc='white', ec='black', lw=1.5)); a.add_patch(plt.Rectangle((x, lo), 1.1, (hi - lo) * f, fc=BLUE, alpha=0.8))
+        a.text(x + 0.55, -0.35, t, ha='center', fontsize=10)
+        if i == 2: a.annotate('', xy=(x + 0.55, 1.75), xytext=(x + 0.55, 0.95), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+        if i == 3: a.plot([x + 0.1, x + 1.0], [1.55, 1.55], color=RED, lw=2.5, ls=(0, (2, 1))); a.text(x + 0.55, 1.2, 'donors', color=RED, ha='center', fontsize=10)
+    a.set_xlim(-0.2, 5.9); a.set_ylim(-0.7, 4.5); a.set_xticks([]); a.set_yticks([]); a.set_ylabel('energy'); a.set_title('Full, half-full and empty bands (1931)')
+    T = np.linspace(250, 700, 200); ni = 1e10 * (T / 300) ** 1.5 * np.exp(-1.12 / (2 * 8.617e-5) * (1 / T - 1 / 300)); nd = 5e16; n = nd / 2 + np.sqrt(nd ** 2 / 4 + ni ** 2)
+    ax[1].semilogy(T, ni, color=BLUE, lw=2.5, label='pure silicon'); ax[1].semilogy(T, n, color=RED, lw=2.5, label='one phosphorus atom per million'); ax[1].plot([300], [1e10], 'o', color=BLUE, ms=8); ax[1].plot([300], [5e16], 'o', color=RED, ms=8)
+    ax[1].annotate('', xy=(300, 3e16), xytext=(300, 1.6e10), arrowprops=dict(arrowstyle='<->', color='gray')); ax[1].text(310, 2e13, 'factor 5 million', fontsize=11); ax[1].set_xlabel('temperature (K)'); ax[1].set_ylabel('free electrons per cm3'); ax[1].set_title('What an impurity does'); ax[1].legend(fontsize=10, loc='lower right')
+    ev = [(1906, 'born, Wallasey'), (1926, 'BA, Cambridge'), (1931, 'theory of semiconductors'), (1936, 'The Theory of Metals'), (1942, 'Fellow of the Royal Society'), (1947.5, '(1947: transistor, Bell Labs)'), (1953, 'second edition of the book'), (1963, 'chairman of Glaxo'), (1973, 'retires'), (1995, 'died')]
+    a = ax[2]; a.plot([0, 0], [1904, 1997], color=BLUE, lw=3)
+    for y, s in ev:
+        c = 'gray' if s[0] == '(' else (RED if y == 1931 else 'black'); a.plot([0], [y], 'o', color=c if c != 'black' else BLUE, ms=9); a.text(0.12, y, s if s[0] == '(' else '%d  %s' % (y, s), va='center', fontsize=11, color=c)
+    a.set_xlim(-0.2, 3); a.set_ylim(1999, 1902); a.axis('off'); a.set_title('Timeline')
+    plt.tight_layout()
+    save('L6010-1-wilson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
