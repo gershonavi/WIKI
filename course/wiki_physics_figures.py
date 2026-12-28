@@ -71188,6 +71188,35 @@ def _h5001():
     plt.tight_layout()
     save('H5001-1-algebraic-number-theory')
 
+@fig('H5002-1-number-field')
+def _h5002():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    r = np.roots([1, 0, -1, -1]); t = np.linspace(0, 2 * np.pi, 200)
+    a.plot(np.cos(t), np.sin(t), color=GREY, lw=1, ls=':'); a.axhline(0, color=INK, lw=.8); a.axvline(0, color=INK, lw=.8)
+    for z in r:
+        c_ = BLUE if abs(z.imag) < 1e-9 else RED; a.scatter([z.real], [z.imag], s=80, color=c_, zorder=4)
+    a.text(1.05, .16, r'$\theta=1.3247$', color=BLUE, fontsize=12); a.text(-1.25, .74, r'$-0.662+0.562\,i$', color=RED, fontsize=12); a.text(-1.25, -.86, r'$-0.662-0.562\,i$', color=RED, fontsize=12)
+    a.set_aspect('equal'); a.set_xlim(-1.5, 1.8); a.set_ylim(-1.35, 1.35); a.set_title('Roots of $x^3-x-1$: $r_1=1$, $r_2=1$'); a.set_xlabel('real part'); a.set_ylabel('imaginary part')
+    b = ax[1]; s = 2 ** .5; L = 7.5
+    for i in range(-12, 13):
+        for j in range(-12, 13):
+            x, y = i + j * s, i - j * s
+            if abs(x) <= L and abs(y) <= L:
+                un = abs(i * i - 2 * j * j) == 1; b.scatter([x], [y], s=46 if un else 16, color=RED if un else BLUE, zorder=3)
+    u = np.linspace(.12, L, 300)
+    for sx in (1, -1):
+        for sy in (1, -1): b.plot(sx * u, sy / u, color=RED, lw=.9, alpha=.6)
+    b.add_patch(Polygon([(0, 0), (1, 1), (1 + s, 1 - s), (s, -s)], closed=True, fc=GREEN, alpha=.3, ec=GREEN)); b.annotate('cell area $\\sqrt{8}$', (1.3, -.2), (2.6, -5.2), color=GREEN, fontsize=12, arrowprops=dict(arrowstyle='-', color=GREEN))
+    b.annotate('$1+\\sqrt{2}$', (1 + s, 1 - s), (3.3, 1.5), color=RED, fontsize=12, arrowprops=dict(arrowstyle='-', color=RED))
+    b.set_aspect('equal'); b.set_xlim(-L, L); b.set_ylim(-L, L); b.set_xlabel('$a+b\\sqrt{2}$'); b.set_ylabel('$a-b\\sqrt{2}$'); b.set_title('$\\mathbb{Z}[\\sqrt{2}]$ as a lattice')
+    q = ax[2]; X = np.arange(3); obs = np.array([3201, 4823, 1567]) / 9591 * 100; th = np.array([100 / 3, 50, 100 / 6])
+    q.bar(X, obs, width=.55, color=BLUE)
+    for x, v, w in zip(X, obs, th):
+        q.plot([x - .38, x + .38], [w, w], color=RED, lw=2.4, label='Chebotarev: 1/3, 1/2, 1/6' if x == 0 else None); q.text(x, v + 2.2, f'{v:.1f}%', ha='center')
+    q.set_xticks(X); q.set_xticklabels(['inert\n(norm $p^3$)', 'partly split\n(norms $p,\\ p^2$)', 'fully split\n(norms $p,p,p$)']); q.set_ylim(0, 62); q.set_ylabel('share of primes below 100,000 (%)'); q.legend(frameon=False); q.set_title('Splitting in $\\mathbb{Q}(\\theta)$')
+    plt.tight_layout()
+    save('H5002-1-number-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

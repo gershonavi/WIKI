@@ -7362,3 +7362,7 @@ Status: proposed, not yet edited.
 ## 1758. Algebraic number theory
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1759. Algebraic number field
+- No errors found.
+- Status: proposed, not yet edited.
