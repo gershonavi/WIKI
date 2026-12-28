@@ -16,6 +16,9 @@ Also:
 * `adiabat`: at fixed entropy `V/λ³` is constant.
 
 Not checked: Stirling's approximation, the fit to the mercury data, and the figure.
+* `energy_form`: with kT = 2U/(3N) the inverse square of the wavelength is 4πmU/(3Nh²); `mercury_balance` (tabulated heat of evaporation 59.1 kJ/mol, liquid entropy 75.9 and heat capacity 27.5 are rounded values from memory; the logarithms are inputs).
+* `degenerate_electrons`: V/(Nλ³) for copper is below 1.5e-4.
+* `nitrogen`: translational part 150.4 plus rotational part 41.1 against the tabulated 191.6 (rounded, from memory; the logarithms are inputs).
 -/
 
 namespace WikiPhysics.SackurTetrodeEquation
@@ -114,6 +117,17 @@ theorem argon_entropy : (154.8 : ℝ) < 8.314462618 * (Real.log 1.0056e7 + 5 / 2
   have v1' : Real.log 1.0056 ≤ (0.0056 : ℝ) := by linarith
   rw [e]
   constructor <;> linarith
+
+theorem energy_form (m U N h' : ℝ) (hN : N ≠ 0) (hh : h' ≠ 0) :
+    2 * Real.pi * m * (2 * U / (3 * N)) / h' ^ 2 = 4 * Real.pi * m * U / (3 * N * h' ^ 2) := by
+  field_simp <;> ring
+theorem mercury_balance : |((-1.1517 + 7.952 + 16.114 - 0.013) * 8.314 : ℝ) - 190.4| < 0.1 ∧
+    |(59100 / 629.9 : ℝ) - 93.8| < 0.1 ∧ |((75.9 + 27.5 * 0.748 + 59100 / 629.9) : ℝ) - 190.4| < 0.2 := by
+  refine ⟨?_, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem degenerate_electrons : (1 / (8.5e28 * (4.3e-9) ^ 3) : ℝ) < 1.5e-4 := by norm_num
+
+theorem nitrogen : |((-1.1517 + 1.5 * 3.3327 + 2.5 * 5.6976) * 8.314 : ℝ) - 150.4| < 0.1 ∧ |((3.9468 + 1) * 8.314 : ℝ) - 41.1| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
