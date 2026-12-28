@@ -1725,3 +1725,4 @@ import WikiPhysics.EulerCharacteristicBasics
 import WikiPhysics.EuclideanGroupPlane
 import WikiPhysics.WiedemannFranz
 import WikiPhysics.AmpereUnitBasics
+import WikiPhysics.SelectionRules
