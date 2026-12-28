@@ -67926,6 +67926,27 @@ def _h1034():
     plt.tight_layout()
     save('H1034-1-field')
 
+@fig('H3036-1-scalar')
+def _h3036():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    ar = lambda p, q, col, lw=2, ls='-': a.annotate('', q, p, arrowprops=dict(arrowstyle='->', color=col, lw=lw, ls=ls))
+    ar((0, 0), (6.2, 0), BLUE); ar((0, 0), (0, 5.4), BLUE); e1 = np.array([.8, .6]); e2 = np.array([-.6, .8])
+    ar((0, 0), tuple(6.2 * e1), GREEN); ar((0, 0), tuple(4.4 * e2), GREEN); ar((0, 0), (3, 4), RED, 3.4)
+    F = np.array([3, 4.]); p1 = 4.8 * e1; p2 = 1.4 * e2
+    a.plot([3, 3], [4, 0], ':', color=BLUE); a.plot([3, 0], [4, 4], ':', color=BLUE); a.plot([3, p1[0]], [4, p1[1]], ':', color=GREEN); a.plot([3, p2[0]], [4, p2[1]], ':', color=GREEN)
+    a.text(2.75, -.55, '3', color=BLUE, fontsize=13); a.text(-.45, 3.85, '4', color=BLUE, fontsize=13); a.text(p1[0] + .15, p1[1] - .5, '4.8', color=GREEN, fontsize=13); a.text(p2[0] - .75, p2[1] - .15, '1.4', color=GREEN, fontsize=13)
+    a.text(3.05, 4.2, 'force: length 5 N\nin both systems', color=RED, fontsize=11.5); a.set_xlim(-3.2, 6.6); a.set_ylim(-1, 5.8); a.set_aspect('equal'); a.axis('off'); a.set_title('Components depend on the axes, the length does not')
+    b = ax[1]; X, Y = np.meshgrid(np.linspace(0, 10, 200), np.linspace(0, 6, 120)); T = 20 + 45 * np.exp(-((X - 3) ** 2 + (Y - 2.4) ** 2) / 6) + 18 * np.exp(-((X - 8) ** 2 + (Y - 4.6) ** 2) / 3)
+    m = b.pcolormesh(X, Y, T, cmap='inferno', shading='auto', rasterized=True); b.contour(X, Y, T, levels=[25, 30, 40, 50, 60], colors='white', linewidths=.8)
+    f = lambda x, y: 20 + 45 * np.exp(-((x - 3) ** 2 + (y - 2.4) ** 2) / 6) + 18 * np.exp(-((x - 8) ** 2 + (y - 4.6) ** 2) / 3)
+    for x, y in [(3, 2.4), (5.5, 3.2), (8, 4.6), (8.3, 1)]: b.plot(x, y, 'o', color='white', mec=INK, ms=7); b.text(x + .25, y + .2, f'{f(x, y):.0f}°', color='white', fontsize=12, weight='bold', bbox=dict(fc=INK, ec='none', alpha=.55, pad=1.5))
+    plt.colorbar(m, ax=b, label='temperature (°C)'); b.set_xlabel('x (cm)'); b.set_ylabel('y (cm)'); b.set_title('A scalar field: one number at every point')
+    d = ax[2]; x = np.linspace(-5, 5, 300); d.plot(x, np.sqrt(9 + x ** 2), color='#7b3fa0', lw=2.4, label='interval = 3 s'); d.plot(x, abs(x), '--', color=GREY, lw=1.2, label='light')
+    for x0, t0, n_, dx, dy in [(4, 5, 'at rest: 5 s, 4 light-s', -.2, .35), (1.25, 3.25, '0.6c: 3.25 s, 1.25 light-s', -.2, .75), (0, 3, '0.8c: 3 s, 0', -.3, -.6)]: d.plot(x0, t0, 'o', color=RED, ms=9); d.text(x0 + dx, t0 + dy, n_, fontsize=10.5, ha='right' if x0 else 'center')
+    d.set_xlim(-5, 5); d.set_ylim(0, 6.2); d.set_xlabel("distance between the events (light-seconds)"); d.set_ylabel('time between the events (s)'); d.legend(loc='lower right', fontsize=10); d.set_title('A scalar of relativity: the interval')
+    plt.tight_layout()
+    save('H3036-1-scalar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

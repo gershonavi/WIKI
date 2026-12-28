@@ -6666,3 +6666,7 @@ Status: proposed, not yet edited.
 ## 1588. Field (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1589. Scalar (physics)
+- No errors found.
+- Status: proposed, not yet edited.
