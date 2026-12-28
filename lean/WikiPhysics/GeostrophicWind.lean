@@ -10,6 +10,7 @@ import WikiPhysics.Basic
 
 **No experimental axiom**: the pressure gradients are round illustrative numbers. `sin 45° = √2/2` is used exactly;
 `sin 36° = 0.5878` is a table value.
+* `coriolis_east`: conservation of (Ωr + u)r to first order. `deformation_radius`, `inertial_period` (22.6 h at 32°), `cyclostrophic` (66 m/s), `ageostrophic` (7.8 m/s), `thermal_wind` (39 m/s, ln 4 bounded through ln 2): worked numbers.
 -/
 
 namespace WikiPhysics.GeostrophicWind
@@ -91,6 +92,37 @@ theorem friction_angle (k f V P sa ca : ℝ) (hV : V ≠ 0) (hf : f ≠ 0) (hP :
   exact mul_left_cancel₀ (mul_ne_zero hP hV) this
 
 theorem rossby : (10 : ℝ) / (1e-4 * 1e6) = 0.1 ∧ (80 : ℝ) / (1e-4 * 100) = 8000 := by norm_num
+
+theorem coriolis_east (Om r dr du : ℝ) (hr : r ≠ 0) (h : 2 * Om * r * dr + r * du = 0) : du = -2 * Om * dr := by
+  have : r * du = r * (-2 * Om * dr) := by linarith
+  exact mul_left_cancel₀ hr this
+
+theorem deformation_radius : |(100 / 1.0313e-4 / 1000 : ℝ) - 970| < 1 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem inertial_period : (22.5 : ℝ) < 2 * π / (2 * 7.2921e-5 * 0.52992) / 3600 ∧ 2 * π / (2 * 7.2921e-5 * 0.52992) / 3600 < (22.7 : ℝ) := by
+  have h1 := Real.pi_gt_d4
+  have h2 := Real.pi_lt_d4
+  have e : 2 * π / (2 * 7.2921e-5 * 0.52992) / 3600 = π * (1 / (7.2921e-5 * 0.52992 * 3600)) := by ring
+  rw [e]
+  constructor
+  · refine lt_trans ?_ (mul_lt_mul_of_pos_right h1 (by norm_num)); norm_num
+  · refine lt_trans (mul_lt_mul_of_pos_right h2 (by norm_num)) ?_; norm_num
+
+theorem cyclostrophic : (65.5 : ℝ) ^ 2 < 5e4 * 0.1 / 1.15 ∧ 5e4 * 0.1 / 1.15 < (66 : ℝ) ^ 2 := by constructor <;> norm_num
+
+theorem ageostrophic : |(40 * (20 / 1e6) / 1.0313e-4 : ℝ) - 7.8| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem thermal_wind : (38 : ℝ) < 287 / 1.0313e-4 * 1e-5 * Real.log 4 ∧ 287 / 1.0313e-4 * 1e-5 * Real.log 4 < (39 : ℝ) := by
+  have h1 := Real.log_two_gt_d9
+  have h2 := Real.log_two_lt_d9
+  have e : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+  rw [e]
+  constructor
+  · refine lt_of_lt_of_le (b := 287 / 1.0313e-4 * 1e-5 * (2 * 0.693)) (by norm_num) ?_
+    exact mul_le_mul_of_nonneg_left (by linarith) (by norm_num)
+  · refine lt_of_le_of_lt (b := 287 / 1.0313e-4 * 1e-5 * (2 * 0.6932)) ?_ (by norm_num)
+    exact mul_le_mul_of_nonneg_left (by linarith) (by norm_num)
 
 end
 
