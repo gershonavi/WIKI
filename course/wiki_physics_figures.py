@@ -66277,6 +66277,28 @@ def _h1028():
     plt.tight_layout()
     save('H1028-1-melting')
 
+@fig('H3027-1-rayleigh-jeans')
+def _h3027():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; l = np.linspace(.12, 3.2, 600) * 1e-6; T = 5000.
+    P = 2 * h * c ** 2 / l ** 5 / np.expm1(h * c / (l * kB * T)); W = 2 * h * c ** 2 / l ** 5 * np.exp(-h * c / (l * kB * T)); J = 2 * c * kB * T / l ** 4
+    a.plot(l * 1e6, J / 1e13, color=RED, lw=2.5, label='Rayleigh-Jeans'); a.plot(l * 1e6, P / 1e13, color=BLUE, lw=2.8, label='Planck'); a.plot(l * 1e6, W / 1e13, color=GREEN, lw=1.8, ls='--', label='Wien')
+    a.axvspan(.12, .38, color='#8250df', alpha=.10); a.text(.14, 1.92, 'ultraviolet', fontsize=10)
+    a.set_xlim(.12, 3.2); a.set_ylim(0, 2.1); a.set_xlabel('wavelength (µm)'); a.set_ylabel('radiance (10$^{13}$ W m$^{-3}$ sr$^{-1}$)'); a.set_title('Black body at 5000 K'); a.legend(fontsize=10)
+    b = ax[1]; m = 14
+    n1, n2 = np.meshgrid(np.arange(1, m + 1), np.arange(1, m + 1)); r = np.hypot(n1, n2)
+    b.scatter(n1[r <= 10], n2[r <= 10], s=22, color=BLUE); b.scatter(n1[(r > 10) & (r <= 12)], n2[(r > 10) & (r <= 12)], s=22, color=RED); b.scatter(n1[r > 12], n2[r > 12], s=14, color='#cccccc')
+    t = np.linspace(0, np.pi / 2, 100)
+    for R, c_ in [(10, BLUE), (12, RED)]: b.plot(R * np.cos(t), R * np.sin(t), color=c_, lw=1.8)
+    b.set_aspect('equal'); b.set_xlim(0, 14.5); b.set_ylim(0, 14.5); b.set_xlabel('n$_x$'); b.set_ylabel('n$_y$'); b.set_title('Each dot is a standing wave (slice n$_z$ = const)')
+    d = ax[2]; x = np.logspace(-2, 1.1, 300)
+    d.semilogx(x, 0 * x + 1, color=RED, lw=2.5, label='classical: kT for every mode'); d.semilogx(x, x / np.expm1(x), color=BLUE, lw=2.8, label='Planck')
+    for x0, nm in [(.0002 * 60, '21 cm'), (.528, 'CMB, 30 GHz'), (2.64, 'CMB, 150 GHz'), (4.98, 'Sun, 0.5 µm')]:
+        if x0 > .1: d.plot(x0, x0 / np.expm1(x0), 'o', color=INK); d.text(x0 * (1.1 if x0 > 4 else .86), x0 / np.expm1(x0) + (.03 if x0 > 4 else -.02), nm, fontsize=10, ha='left' if x0 > 4 else 'right', va='bottom' if x0 > 4 else 'top')
+    d.set_xlim(8e-3, 40); d.set_ylim(0, 1.25); d.set_xlabel('h$\\nu$ / kT'); d.set_ylabel('mean energy of a mode / kT'); d.set_title('Where the classical law fails'); d.legend(fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('H3027-1-rayleigh-jeans')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
