@@ -1,0 +1,123 @@
+'''בעיית מרחקי היחידה''' (באנגלית: '''Unit distance problem''') היא שאלה ב[[קומבינטוריקה]] גאומטרית שהציג [[פאול ארדש]] ב-1946: בהינתן <math>n</math> נקודות במישור, כמה זוגות מהן יכולים להיות במרחק 1 בדיוק, לכל היותר? המספר המקסימלי מסומן <math>u(n)</math>.
+
+ארדש הוכיח ש-<math>u(n) \ge n^{1 + c/\log\log n}</math>, ושיער שזה כמעט האמת: '''השערת מרחקי היחידה''' אומרת ש-<math>u(n) \le n^{1 + o(1)}</math>, כלומר שהמעריך של <math>n</math> שואף ל-1.{{הערה|name=erdos|1=<span dir="ltr">P. Erdős, On sets of distances of n points, American Mathematical Monthly 53 (1946), 248–250.</span>|כיווון=שמאל}} החסם העליון הקלאסי הוא <math>O(n^{4/3})</math>.{{הערה|name=sst|1=<span dir="ltr">J. Spencer, E. Szemerédi, W. T. Trotter, Unit distances in the Euclidean plane, in: Graph Theory and Combinatorics, 1984.</span>|כיווון=שמאל}} במאי 2026 '''הופרכה ההשערה''': מודל של חברת OpenAI מצא קבוצות נקודות גדולות כרצוננו עם <math>n^{1 + \varepsilon}</math> זוגות, עבור <math>\varepsilon > 0</math> קבוע, ותשעה מתמטיקאים בדקו את ההוכחה ופישטו אותה.{{הערה|name=remarks|1=<span dir="ltr">N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang, M. Matchett Wood, Remarks on the disproof of the unit distance conjecture, [https://arxiv.org/abs/2605.20695 arXiv:2605.20695], 2026.</span>|כיווון=שמאל}} ההפרכה משתמשת בכלים מ[[תורת המספרים האלגברית]]: [[שדה CM|שדות CM]], [[חבורת מחלקות האידיאלים]] ומגדלים אינסופיים של שדות לפי [[משפט גולוד–שפרביץ']].
+
+[[קובץ:XUD1-1-unit-distances.svg|ממוזער|900px|משמאל: תצורות אופטימליות קטנות (3 נקודות ו-3 זוגות, 5 ו-7, 7 ו-12). באמצע: היטל של חלון בסריג ארבע-ממדי, 73 נקודות ו-228 זוגות במרחק 1. מימין: החסמים הידועים על המעריך לפי שנים.]]
+
+== הגדרה וערכים קטנים ==
+לקבוצה <math>P</math> של נקודות במישור יהי <math>\nu(P)</math> מספר הזוגות הלא-סדורים במרחק 1, ו-<math>u(n) = \max_{|P| = n}\nu(P)</math>. אם מחברים כל שתי נקודות במרחק 1 בצלע, מתקבל "גרף מרחקי יחידה", ו-<math>u(n)</math> הוא מספר הצלעות המקסימלי בגרף כזה.
+
+{| class="wikitable"
+! <math>n</math> !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12 !! 13 !! 14
+|-
+! <math>u(n)</math>
+| 1 || 3 || 5 || 7 || 9 || 12 || 14 || 18 || 20 || 23 || 27 || 30 || 33
+|}
+
+הערכים עד <math>n = 14</math> מיוחסים לעבודה של Schade מ-1993, ומאוחר יותר חושבו ערכים עד <math>n = 21</math>.{{הערה|1=<span dir="ltr">B. Alexeev, D. G. Mixon, H. Parshall, [https://arxiv.org/abs/2412.11914 arXiv:2412.11914]; OEIS A186705.</span>|כיווון=שמאל}}
+
+'''דוגמה: <math>u(4) = 5</math>.''' שני משולשים שווי-צלעות עם צלע משותפת נותנים 5. אילו כל 6 הזוגות היו במרחק 1, הנקודה הרביעית הייתה במרכז המעגל החוסם של משולש שווה-צלעות שצלעו 1, אבל רדיוס המעגל הזה הוא <math>1/\sqrt3</math> ולא 1.
+
+'''דוגמה: <math>u(5) = 7</math>.''' שלושה משולשים ברצועה נותנים 7. עם 8 צלעות חסרים רק שני זוגות מתוך 10. אם הם זרים, <math>ab</math> ו-<math>cd</math>, אז <math>a</math> ו-<math>b</math> מחוברות שתיהן ל-<math>c, d, e</math>; אם הם <math>ab</math> ו-<math>bc</math>, אז <math>d</math> ו-<math>e</math> מחוברות שתיהן ל-<math>a, b, c</math>. בכל מקרה יש לשתי נקודות שלוש שכנות משותפות. אבל השכנות המשותפות נמצאות על שני מעגלי יחידה שונים, וכאלה נחתכים בשתי נקודות לכל היותר.
+
+== החסם התחתון של ארדש ==
+בסריג <math>m\times m</math> עם רווחים של 1 יש רק <math>2m(m - 1) \approx 2n</math> זוגות במרחק 1. הרעיון של ארדש הוא לבחור יחידת מידה אחרת: מרחק <math>\sqrt N</math> שיש לו הרבה הצגות <math>N = a^2 + b^2</math>, ואז לכווץ את הסריג פי <math>\sqrt N</math>.
+
+=== מספר הכיוונים ===
+יהי <math>r_2(N)</math> מספר הזוגות השלמים <math>(a, b)</math> עם <math>a^2 + b^2 = N</math>. כותבים <math>\gamma = a + bi</math>, וסופרים את אברי [[חוג השלמים של גאוס]] עם <math>\gamma\bar\gamma = N</math>. כל ראשוני <math>p \equiv 1 \pmod 4</math> מתפרק שם, <math>p = \pi\bar\pi</math>. אם <math>N = \prod_j p_j^{k_j}</math> הוא מכפלה של ראשוניים כאלה, אז מהפירוק היחיד
+: <math>\gamma = \varepsilon\prod_j \pi_j^{a_j}\bar\pi_j^{k_j - a_j}, \qquad 0 \le a_j \le k_j,\quad \varepsilon \in \{\pm1, \pm i\},</math>
+ולכן
+: <math>r_2(N) = 4\prod_j(k_j + 1).</math>
+
+'''דוגמה.''' <math>25 = 5^2</math>, ולכן <math>r_2(25) = 12</math>: הווקטורים <math>(\pm5, 0), (0, \pm5), (\pm3, \pm4), (\pm4, \pm3)</math>. בסריג <math>10\times10</math> מספר הזוגות במרחק 5 הוא
+: <math>2\cdot10\cdot5 + 4\cdot7\cdot6 = 100 + 168 = 268,</math>
+לעומת <math>2\cdot10\cdot9 = 180</math> במרחק 1. עבור <math>65 = 5\cdot13</math> מקבלים 16 כיוונים, מ-<math>65 = 1 + 64 = 16 + 49</math>.
+
+=== הוכחת החסם ===
+בוחרים את <math>N_s</math>, מכפלת <math>s</math> הראשוניים הראשונים שהם <math>\equiv 1 \pmod 4</math>, ולכן <math>r_2(N_s) = 4\cdot2^s</math>. לוקחים סריג <math>m\times m</math> עם <math>m = \lfloor\sqrt n\rfloor</math>, ואת ה-<math>s</math> הגדול ביותר עם <math>4N_s \le m^2</math>. כל וקטור באורך <math>\sqrt{N_s} \le m/2</math> מתאים לפחות ל-<math>m^2/4</math> נקודות התחלה. לכן מספר הזוגות הוא לפחות
+: <math>\tfrac12\cdot4\cdot2^s\cdot\tfrac{m^2}4 = 2^{s-1}m^2 .</math>
+לפי משפט המספרים הראשוניים בסדרות חשבוניות, <math>s \sim \frac{\log n}{\log\log n}</math>, ולכן <math>2^s = n^{(\log2 + o(1))/\log\log n}</math>. מכאן <math>u(n) \ge n^{1 + c/\log\log n}</math> לכל <math>c < \log 2</math> ו-<math>n</math> גדול.
+
+'''למה הסריג לא נותן יותר.''' בסריג <math>\sqrt n\times\sqrt n</math> מתקיים <math>N \le 2n</math>, והדרגה היא לכל היותר <math>r_2(N) \le 4d(N)</math>, כאשר <math>d</math> היא [[פונקציית מחלקים|מספר המחלקים]]. לכל <math>\varepsilon > 0</math> מתקיים <math>d(N) \le C_\varepsilon N^\varepsilon</math>, ולכן שום יחידת מידה בסריג הזה לא נותנת חזקה גדולה מ-1.
+
+== חסמים עליונים ==
+=== החסם <math>n^{3/2}</math> ===
+לשתי נקודות יש לכל היותר שתי שכנות משותפות. נספור שלשות של נקודה <math>v</math> וזוג שכנות שלה. אם <math>d_v</math> היא הדרגה של <math>v</math> ו-<math>E = \nu(P)</math>, אז
+: <math>\sum_v\binom{d_v}2 \le 2\binom n2, \qquad \sum_v d_v = 2E .</math>
+לפי [[אי-שוויון קושי-שוורץ]] <math>\sum_v d_v^2 \ge \frac{4E^2}n</math>, ומתקבל <math>2E^2 - nE - n^2(n-1) \le 0</math>. לכן
+: <math>u(n) \le \frac n4\left(1 + \sqrt{8n - 7}\right).</math>
+בדיקה: עבור <math>n = 7</math> החסם הוא 14, והערך האמיתי 12.
+
+=== החסם <math>n^{4/3}</math> ===
+המעריך <math>4/3</math> הוכח על ידי ספנסר, סמרדי וטרוטר ב-1984. ההוכחה הקצרה הבאה היא של סקיי.{{הערה|1=<span dir="ltr">L. A. Székely, Crossing numbers and hard Erdős problems in discrete geometry, Combinatorics, Probability and Computing 6 (1997), 353–358.</span>|כיווון=שמאל}}
+
+'''למת החיתוכים.''' בכל ציור במישור של גרף פשוט עם <math>V</math> צמתים ו-<math>E \ge 4V</math> צלעות יש לפחות <math>\frac{E^3}{64V^2}</math> חיתוכים. בגרף מישורי <math>E < 3V</math>, ולכן <math>\mathrm{cr} \ge E - 3V</math>. משאירים כל צומת בהסתברות <math>p</math>. התוחלות של מספרי הצמתים, הצלעות והחיתוכים נכפלות ב-<math>p</math>, <math>p^2</math>, <math>p^4</math>, ולכן <math>\mathrm{cr} \ge \frac E{p^2} - \frac{3V}{p^3}</math>. עם <math>p = 4V/E</math> מקבלים <math>\frac{E^3}{16V^2} - \frac{3E^3}{64V^2} = \frac{E^3}{64V^2}</math>.
+
+'''החסם.''' מציירים מעגל יחידה סביב כל נקודה. כל זוג במרחק 1 נותן שתי ישיבות של נקודה על מעגל, יחד <math>2\nu</math>. משמיטים מעגלים עם פחות מ-3 נקודות (מאבדים לכל היותר <math>2n</math> ישיבות), ומחברים נקודות סמוכות על כל מעגל בקשת. אותו זוג נקודות מחובר לכל היותר משני מעגלים, ולכן נשאר גרף פשוט עם <math>E \ge \nu - n</math> צלעות. כל שני מעגלים נחתכים בשתי נקודות לכל היותר, ולכן <math>\mathrm{cr} < n^2</math>. אם <math>E \ge 4n</math>, אז <math>\frac{E^3}{64n^2} < n^2</math>, כלומר <math>E < 4n^{4/3}</math>. בכל מקרה
+: <math>u(n) \le 5n^{4/3} .</math>
+
+== ההפרכה מ-2026 ==
+=== הרעיון ===
+שתי נקודות <math>\gamma, \gamma_0</math> בסריג של ארדש עם אותה נורמה נותנות מספר <math>u = \gamma/\gamma_0</math> עם <math>|u| = 1</math>. ההפרכה עושה זאת בשדות ממעלה שואפת לאינסוף, בארבעה צעדים.
+
+'''1. שדות CM.''' ב[[שדה CM]] <math>K</math>, למשל <math>L(i)</math> כאשר <math>L</math> ממשי לחלוטין, ההצמדה המרוכבת מתחלפת עם כל שיכון <math>\sigma</math>. לכן <math>|\sigma(u)|^2 = \sigma(u\bar u)</math>, ואם <math>|u| = 1</math> בשיכון אחד אז <math>|u| = 1</math> בכל השיכונים.
+
+'''2. סריג, חלון והיטל.''' אם <math>[K:\mathbb Q] = 2f</math>, אז <math>\mathcal O_K</math> הוא סריג ב-<math>\mathbb C^f</math> עם נפח יסודי <math>2^{-f}\sqrt{|\mathrm{Disc}\,K|}</math>. לוקחים את נקודות הסריג <math>\Lambda = D^{-1}\mathcal O_K</math> (או של הזזה שלו) שכל הקואורדינטות שלהן בגודל <math>R</math> לכל היותר, ומשאירים רק את הקואורדינטה הראשונה. ההיטל חד-חד-ערכי. לכל <math>u \in \Lambda</math> עם <math>u\bar u = 1</math>, הנקודות <math>x</math> ו-<math>x + u</math> במרחק 1 במישור, ואף קואורדינטה לא גדלה ביותר מ-1. ספירה פשוטה נותנת, עם <math>U</math> קבוצת ה-<math>u</math> האלה, <math>\delta = 1/D</math> ו-<math>V</math> הנפח היסודי של <math>\Lambda</math>:
+: <math>2\nu(P) \ge |U|\,\frac{(\pi(R-1)^2)^f}V, \qquad |P| \le \left(\frac{3R}\delta\right)^{2f}.</math>
+
+'''3. הרבה איברים עם <math>|u| = 1</math>.''' יהי <math>p</math> ראשוני שמתפצל לחלוטין, <math>(p) = \prod_{j=1}^f\mathfrak p_j\bar{\mathfrak p}_j</math>. האידיאלים <math>I_a = \prod_j\mathfrak p_j^{a_j}\bar{\mathfrak p}_j^{k - a_j}</math> הם <math>(k+1)^f</math> במספר. לפי [[עקרון שובך היונים]], לפחות <math>(k+1)^f/h_K</math> מהם באותה מחלקה. המנה של שניים כאלה ראשית, <math>(\alpha)</math>, ו-<math>u = \alpha/\bar\alpha</math> נמצא ב-<math>p^{-2k}\mathcal O_K</math>. מאחר ש-<math>h_K \le |\mathrm{Disc}\,K|</math> (עבור מעלה 4 לפחות), אם הדיסקרימיננטה השורשית <math>|\mathrm{Disc}\,K|^{1/2f}</math> היא לכל היותר <math>r</math>, אז <math>|U| \ge \left(\frac{k+1}{r^2}\right)^f</math>.
+
+עם <math>R = 2</math> ו-<math>D = p^{2k}</math>, הכול הוא חזקת <math>f</math>, והמעריך גדול מ-1 בדיוק כש-
+: <math>k + 1 > \frac{18r^3}\pi .</math>
+התוספת למעריך תלויה רק ב-<math>r, p, k</math>. לכן מספיק למצוא שדות עם <math>f \to \infty</math> ועם אותם <math>r</math> ו-<math>p</math>.
+
+'''4. מגדל אינסופי.''' לוקחים את כל ההרחבות הממשיות לחלוטין של <math>\mathbb Q</math> ממעלה שהיא חזקת 2, שמסועפות רק ב-<math>\{3, 5, 7, 11, 13, 17\}</math> ושבהן 101 מתפצל לחלוטין. לחבורת הגלואה של כולן יחד יש 5 יוצרים (כי יש <math>2^5 - 1 = 31</math> שדות ריבועיים כאלה, הנוצרים על ידי שורשי <math>5, 13, 17, 21, 33</math>), ולפי תורת שדות המחלקה די ב-6 יחסים. לפי [[משפט גולוד–שפרביץ']], בחבורת-<math>2</math> סופית עם <math>d \ge 3</math> יוצרים מזעריים ו-<math>\rho</math> יחסים מתקיים <math>\rho > d^2/4</math>. כאן <math>6 < 6.25</math>, ולכן החבורה אינסופית ויש שדות ממעלה גדולה כרצוננו. הדיסקרימיננטה השורשית של <math>L(i)</math> קטנה מ-<math>2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17 = 510510</math>.
+
+=== דוגמה: היטל של סריג ארבע-ממדי ===
+ב-<math>K = \mathbb Q(\zeta_{12})</math> מתקיים <math>f = 2</math>, והדיסקרימיננטה היא 144, ולכן הנפח היסודי <math>\tfrac14\cdot12 = 3</math>. בחלון <math>R = 1</math> יש 13 נקודות (0 ו-12 [[שורש יחידה|שורשי היחידה]]) ו-24 זוגות במרחק 1: 12 מהמרכז, ו-12 זוגות של שורשי יחידה בזווית <math>60^\circ</math>. בחלון <math>R = 2</math> יש 73 נקודות ו-228 זוגות, ובחלון <math>R = 3</math> 277 נקודות ו-1044 זוגות. הראשוני 13 מתפצל לחלוטין, <math>13 = N(2 - \zeta_{12})</math>, ולכן יש <math>12\cdot2\cdot2 = 48</math> איברים עם <math>\gamma\bar\gamma = 13</math>, לעומת 8 בלבד בחוג השלמים של גאוס.
+
+=== דוגמה: מספר מחלקה 3 ===
+ב-<math>\mathbb Q(\sqrt{-23})</math> מספר המחלקה הוא 3, ו-<math>(2) = \mathfrak p\bar{\mathfrak p}</math>. מבין ארבעת האידיאלים עם <math>k = 3</math>, רק <math>\mathfrak p^3</math> ו-<math>\bar{\mathfrak p}^3</math> באותה מחלקה, והם נותנים את
+: <math>u = \frac{-7 + 3\sqrt{-23}}{16}, \qquad |u|^2 = \frac{49 + 207}{256} = 1 .</math>
+
+=== דוגמה: המעריך המתקבל ===
+עם <math>r = 510510</math> ו-<math>p = 101</math>: <math>\frac{18r^3}\pi \approx 7.623\cdot10^{17}</math>. עבור ה-<math>k</math> השלם הקטן ביותר שמתאים, התוספת למעריך היא
+: <math>\varepsilon = \frac{\log\frac{(k+1)\pi}{18r^3}}{\log36 + 4k\log101} \approx \frac{8.78\cdot10^{-19}}{1.407\cdot10^{19}} \approx 6.24\cdot10^{-38}.</math>
+היא זעירה אך קבועה, וזה מספיק להפרכת ההשערה.
+
+=== למה שדות מוכרים לא מספיקים ===
+בשדה קבוע מספר האיברים עם נורמה נתונה הוא <math>n^{o(1)}</math>, כמו אצל ארדש. ב[[שדה ציקלוטומי]] <math>\mathbb Q(\zeta_q)</math>, <math>q</math> ראשוני, הדיסקרימיננטה השורשית היא <math>q^{(q-2)/(q-1)}</math> ושואפת לאינסוף, ולכן התוספת למעריך שואפת לאפס. לפי [[נוסחת המוליך–הדיסקרימיננטה]] כך קורה בכל סדרה של הרחבות אבליות של <math>\mathbb Q</math>.
+
+== שיפורים מאוחרים ==
+* '''מאי 2026:''' ויל סאווין (Will Sawin) פרסם מעריך מפורש, <math>1.014</math>. הוא משתמש במגדל לא מסועף מעל שדה ריבועי, ב-22 ראשוניים קטנים בחזקות שונות, ובחסם על מספר המחלקה היחסי. הוא גם מראה שהשיטה, עם החסם הטריוויאלי על מספר המחלקה היחסי, מוגבלת למעריך <math>1.243</math> בקירוב.{{הערה|name=sawin|1=<span dir="ltr">W. Sawin, An explicit lower bound for the unit distance problem, [https://arxiv.org/abs/2605.20579 arXiv:2605.20579], 2026.</span>|כיווון=שמאל}}
+* '''מאי–דצמבר 2026:''' פורסמו טענות למעריכים גדולים יותר, מ-<math>1.0318</math> עד <math>1.048</math> בקירוב (Brian Yu, דצמבר). לפי הטבלה שמרכזת אותן, חלקן נבדקו ב-[[Lean (שפת תכנות)|Lean]] וחלקן טרם שוחזרו; הן לא עברו שיפוט עמיתים.{{הערה|name=table|1=<span dir="ltr">[https://teorth.github.io/optimizationproblems/constants/84a.html Erdős unit distance exponent], Optimization problems repository, נקרא בדצמבר 2026.</span>|כיווון=שמאל}}
+* '''החסם העליון:''' טיוטה של OpenAI מ-23 בספטמבר 2026 טוענת ל-<math>O(n^{4/3 - \delta})</math> עם <math>\delta > 0</math> שאינו מפורש. דווח על פורמליזציה שלה ב-Lean, אבל נכון לסוף 2026 היא לא עברה שיפוט.{{הערה|name=table}}
+
+המעריך האמיתי אינו ידוע.
+
+== גילוי ובדיקה ==
+ב-20 במאי 2026 הודיעה OpenAI שמודל כללי פנימי שלה, שהורץ על אוסף של בעיות של ארדש, מצא את ההפרכה.{{הערה|1=<span dir="ltr">[https://openai.com/index/model-disproves-discrete-geometry-conjecture/ An OpenAI model has disproved a central conjecture in discrete geometry], OpenAI, 20 May 2026.</span>|כיווון=שמאל}} ההוכחה המקורית השתמשה בהרחבות ממעלה שהיא חזקת 3. תשעה מתמטיקאים בדקו אותה, ופרסמו הוכחה פשוטה יותר עם חזקות 2 ועם הערות אישיות. חלקם הדגישו את חשיבות ההישג; אחרים ציינו שהוא אינו מוסיף כלים גאומטריים חדשים, ששיפור ההוכחה בידי אדם היה משמעותי, ושהטקסט המקורי לא ציטט עבודות קודמות קרובות.{{הערה|name=remarks}}
+
+ב-26 ביוני 2026 הודיע בוריס אלכסייב, עובד OpenAI, על פורמליזציה מלאה ב-Lean, שנכתבה בעזרת מודל של החברה: כ-1.2 מיליון שורות, בלי הנחות מעבר לאקסיומות המתמטיקה, כולל המשפטים הנדרשים מתורת שדות המחלקה. קווין באזרד מאימפריאל קולג' הריץ את הקוד ותיאר אותו.{{הערה|1=<span dir="ltr">K. Buzzard, [https://xenaproject.wordpress.com/2026/07/20/human-mathematicians-are-being-outcounterexampled/ Human mathematicians are being outcounterexampled], Xena Project, 20 July 2026.</span>|כיווון=שמאל}}
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/UnitDistanceLessons.lean UnitDistanceLessons.lean]. מוכחים בו: האלגברה של שני החסמים העליונים; הטענה שבשדה CM ערך מוחלט 1 בשיכון אחד גורר ערך מוחלט 1 בכל שיכון; התנאי על הפרמטר <math>k</math>; הצעד האחרון של משפט גולוד–שפרביץ' עבור 5 יוצרים ו-6 יחסים; והזהויות המספריות של הדוגמאות. הקובץ '''אינו''' מוכיח את ההפרכה עצמה: את ספירת נקודות הסריג, את הטיעון על חבורת המחלקות ואת תורת שדות המחלקה הוא לא מכיל. לפורמליזציה מלאה של ההפרכה ראו את הסעיף על בדיקת ההוכחה.
+
+== ראו גם ==
+* [[חוג השלמים של גאוס]]
+* [[שדה CM]]
+* [[משפט גולוד–שפרביץ']]
+* [[חסם מינקובסקי]]
+* [[משפט ארדש–אנינג]]
+* [[בעיית ארדש–אולם]]
+* בקורס תורת המספרים: [https://gershonavi.github.io/WIKI/course/24-%D7%91%D7%A2%D7%99%D7%99%D7%AA-%D7%9E%D7%A8%D7%97%D7%A7%D7%99-%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94.html שיעור 24: בעיית מרחקי היחידה: הסריג של ארדש והחסמים העליונים]
+* בקורס תורת המספרים: [https://gershonavi.github.io/WIKI/course/24%D7%90-%D7%9E%D7%A9%D7%93%D7%94-%D7%9C%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA-%D7%91%D7%9E%D7%99%D7%A9%D7%95%D7%A8.html שיעור 24א: משדה מספרים לנקודות במישור: שדות CM, סריג, חלון והיטל]
+* בקורס תורת המספרים: [https://gershonavi.github.io/WIKI/course/24%D7%91-%D7%90%D7%99%D7%91%D7%A8%D7%99%D7%9D-%D7%A2%D7%9C-%D7%9E%D7%A2%D7%92%D7%9C-%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94.html שיעור 24ב: הרבה איברים על מעגל היחידה: ראשוניים מתפצלים וחבורת המחלקות]
+* בקורס תורת המספרים: [https://gershonavi.github.io/WIKI/course/24%D7%92-%D7%9E%D7%92%D7%93%D7%9C-%D7%90%D7%99%D7%A0%D7%A1%D7%95%D7%A4%D7%99-%D7%95%D7%94%D7%94%D7%A4%D7%A8%D7%9B%D7%94.html שיעור 24ג: מגדל אינסופי וההפרכה של השערת ארדש]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:השערות מתמטיות]]
+[[קטגוריה:תורת המספרים האלגברית]]

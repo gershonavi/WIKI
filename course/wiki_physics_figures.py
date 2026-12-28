@@ -74232,6 +74232,33 @@ def _h4036():
     plt.tight_layout()
     save('H4036-1-cosmological-constant')
 
+@fig('XUD1-1-unit-distances')
+def _xud1():
+    import itertools, cmath, math
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.0), gridspec_kw={'width_ratios': [1.05, 1, 1.15]}); a = ax[0]; s = math.sqrt(3) / 2
+    hexa = [(0.0, 0.0)] + [(math.cos(k * math.pi / 3), math.sin(k * math.pi / 3)) for k in range(6)]
+    P3 = [((0, 0), (1, 0), (.5, s)), ((0, 0), (1, 0), (2, 0), (.5, s), (1.5, s)), tuple(hexa)]
+    for P, (ox, oy) in zip(P3, ((0, 2.1), (1.9, 2.1), (1.9, 0))):
+        n = 0
+        for p, q in itertools.combinations(P, 2):
+            if abs(math.hypot(p[0] - q[0], p[1] - q[1]) - 1) < 1e-9: n += 1; a.plot([ox + p[0], ox + q[0]], [oy + p[1], oy + q[1]], color=BLUE, lw=2)
+        a.scatter([ox + p[0] for p in P], [oy + p[1] for p in P], s=42, color=INK, zorder=4)
+        lx = ox + (sum(p[0] for p in P) / len(P)) if len(P) < 7 else ox - 1.75
+        a.text(lx, oy - .32 if len(P) < 7 else oy, '%d points, %d pairs' % (len(P), n), ha='center', fontsize=11)
+    a.set_aspect('equal'); a.axis('off'); a.set_xlim(-1.0, 4.1); a.set_ylim(-1.15, 3.2); a.set_title('Small optimal sets')
+    b = ax[1]; z = [cmath.exp(2j * math.pi * k / 12) for k in (1, 5)]; X = {}
+    for c in itertools.product(range(-5, 6), repeat=4):
+        v = [sum(c[i] * w ** i for i in range(4)) for w in z]
+        if abs(v[0]) <= 2 + 1e-9 and abs(v[1]) <= 2 + 1e-9: X[c] = v[0]
+    V = list(X.values()); n = 0
+    for p, q in itertools.combinations(V, 2):
+        if abs(abs(p - q) - 1) < 1e-9: n += 1; b.plot([p.real, q.real], [p.imag, q.imag], color=BLUE, lw=.8, alpha=.6)
+    assert (len(V), n) == (73, 228); b.scatter([p.real for p in V], [p.imag for p in V], s=20, color=INK, zorder=4); b.set_aspect('equal'); b.axis('off'); b.set_title('Window of a 4-dimensional lattice, projected')
+    d = ax[2]; d.plot([1946, 1984, 1984, 2027], [1.5, 1.5, 4 / 3, 4 / 3], color=BLUE, lw=2.6, label='upper bound'); d.plot([1946, 2026.38, 2026.38, 2027], [1, 1, 1.014, 1.014], color=RED, lw=2.6, label='lower bound (Sawin: 1.014)'); d.plot([2026.4, 2027], [1.048, 1.048], color=ORANGE, lw=4, label='preprints, Dec 2026: 1.048')
+    d.set_ylim(.97, 1.56); d.set_xlim(1942, 2030); d.set_xlabel('year'); d.set_ylabel('exponent'); d.legend(frameon=False, loc='center left', bbox_to_anchor=(.02, .38)); d.set_title('Known bounds')
+    plt.tight_layout()
+    save('XUD1-1-unit-distances')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
