@@ -1893,3 +1893,4 @@ import WikiPhysics.MonteCarloMain
 import WikiPhysics.ConformalBootstrap
 import WikiPhysics.GraphiteMain
 import WikiPhysics.SProcess
+import WikiPhysics.KronigPenneyModel
