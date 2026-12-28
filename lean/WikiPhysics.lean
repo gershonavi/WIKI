@@ -1570,3 +1570,4 @@ import WikiPhysics.ITERPhysics
 import WikiPhysics.GeometricalOptics
 import WikiPhysics.RotatingWaveApproximation
 import WikiPhysics.UniversalCoveringGroup
+import WikiPhysics.SterileNeutrino
