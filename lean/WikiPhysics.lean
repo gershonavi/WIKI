@@ -1707,3 +1707,4 @@ import WikiPhysics.BijectionBasics
 import WikiPhysics.PerpendicularBisector
 import WikiPhysics.WickTheorem
 import WikiPhysics.Antiparticle
+import WikiPhysics.CrystalSolid
