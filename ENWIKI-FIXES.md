@@ -6960,3 +6960,7 @@ Status: proposed, not yet edited.
 ## 1660. Galilean transformation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1661. Shockley–Queisser limit
+- The band gap is given in one place as "1.09 V"; an energy gap should be in electronvolts (1.09 eV).
+- Status: proposed, not yet edited.

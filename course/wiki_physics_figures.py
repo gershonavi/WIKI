@@ -69348,6 +69348,26 @@ def _l4455():
     plt.tight_layout()
     save('L4455-1-galilei-group')
 
+@fig('L2354-1-shockley-queisser')
+def _l2354():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k, q = 8.617333e-5, 1.602177e-19; Ts, Tc = 5778.0, 298.15; C = 2 * np.pi / (4.135667696e-15 ** 3 * 2.99792458e8 ** 2)
+    E = np.linspace(0.02, 12, 24000); dE = E[1] - E[0]
+    ns = C * E ** 2 / (np.exp(E / k / Ts) - 1); f = 1000 / (np.sum(E * ns) * dE * q); ns = ns * f; nc = C * E ** 2 / (np.exp(np.minimum(E / k / Tc, 600)) - 1)
+    Js = q * np.cumsum(ns[::-1])[::-1] * dE; J0 = q * np.cumsum(nc[::-1])[::-1] * dE
+    g = np.linspace(0.5, 2.6, 150); y, u = [], []
+    for e in g:
+        i = np.searchsorted(E, e); V = np.linspace(0, k * Tc * np.log(Js[i] / J0[i]), 1500); y.append(np.max(V * (Js[i] - J0[i] * (np.exp(V / k / Tc) - 1))) / 10); u.append(e * Js[i] / 10)
+    ax[0].plot(g, y, color=BLUE, lw=2.5, label='limit, black-body Sun'); ax[0].plot(g, u, color='gray', ls='--', label='only spectrum losses'); ax[0].plot([1.34], [33.16], 'D', color=RED, ms=9, label='limit, real spectrum (1.34 eV)')
+    ax[0].errorbar([1.12, 1.42], [27.3, 29.1], yerr=[0.4, 0.6], fmt='o', color=GREEN, ms=8, capsize=4, label='record cells: Si, GaAs'); ax[0].set_ylim(0, 58); ax[0].set_xlabel('band gap (eV)'); ax[0].set_ylabel('efficiency (%)'); ax[0].set_title('One junction'); ax[0].legend(fontsize=9, loc='upper right')
+    W = E * ns * q; m = E < 4; ax[1].fill_between(E[m], W[m], color='lightgray', label='too weak: passes through, 33%'); a = (E > 1.34) & m; ax[1].fill_between(E[a], W[a], color='orange', alpha=0.8, label='excess: heat, 25%')
+    ax[1].fill_between(E[a], W[a] * 1.34 / E[a], color=RED, alpha=0.6, label='voltage below the gap, 12%'); ax[1].fill_between(E[a], W[a] * 1.34 / E[a] * 0.302 / 0.421, color=BLUE, label='electricity, 30%')
+    ax[1].set_xlabel('photon energy (eV)'); ax[1].set_ylabel('sunlight (W per m2 per eV)'); ax[1].set_title('Where the energy goes (gap 1.34 eV)'); ax[1].legend(fontsize=9.5, loc='upper right'); ax[1].set_ylim(0, 680); ax[1].set_xlim(0, 4)
+    i = np.searchsorted(E, 1.34); V = np.linspace(0, 1.0807, 500); J = Js[i] - J0[i] * (np.exp(V / k / Tc) - 1); j = np.argmax(V * J); ax[2].plot(V, J, color=BLUE, lw=2.5); ax[2].fill_between([0, V[j]], [J[j]] * 2, color=GREEN, alpha=0.25); ax[2].plot([V[j]], [J[j]], 'o', color=GREEN, ms=9); ax[2].text(0.18, 140, 'maximum power\n302 W per m2', fontsize=12); ax[2].axvline(1.34, color='gray', ls=':'); ax[2].text(1.35, 200, 'gap', color='gray')
+    ax[2].set_xlabel('voltage (V)'); ax[2].set_ylabel('current (A per m2)'); ax[2].set_title('Ideal cell'); ax[2].set_ylim(0, 350); ax[2].set_xlim(0, 1.5)
+    plt.tight_layout()
+    save('L2354-1-shockley-queisser')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
