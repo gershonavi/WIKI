@@ -73969,6 +73969,24 @@ def _h4032():
     plt.tight_layout()
     save('H4032-1-group-velocity')
 
+@fig('L6111-1-hydrogen-molecule')
+def _l6111():
+    from scipy.special import expi
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); g = 0.5772156649; Eh = 27.2114
+    R = np.linspace(0.75, 6, 400); S = np.exp(-R) * (1 + R + R * R / 3); Sp = np.exp(R) * (1 - R + R * R / 3)
+    J = np.exp(-2 * R) * (1 / R + 5 / 8 - 3 * R / 4 - R * R / 6)
+    K = S**2 / R - 2 * S * np.exp(-R) * (1 + R) + 0.2 * (-np.exp(-2 * R) * (-25 / 8 + 23 * R / 4 + 3 * R * R + R**3 / 3) + 6 / R * (S**2 * (g + np.log(R)) + Sp**2 * expi(-4 * R) - 2 * S * Sp * expi(-2 * R)))
+    a = ax[0]; r = R * 0.529177
+    a.plot(r, (J + K) / (1 + S**2) * Eh, color=BLUE, lw=2.6, label='Heitler-London, singlet'); a.plot(r, (J - K) / (1 - S**2) * Eh, color=RED, lw=2.2, label='Heitler-London, triplet'); a.plot(r, J * Eh, color='#e08a00', lw=2, ls='--', label='no exchange')
+    b = 1.9426; a.plot(r, 4.748 * ((1 - np.exp(-b * (r - 0.7414)))**2 - 1), color=GREEN, lw=2.4, label='real curve (Morse)'); a.axhline(0, color='gray', lw=0.8); a.set_ylim(-5.3, 5); a.set_xlabel('distance between the nuclei (angstrom)'); a.set_ylabel('energy (eV)'); a.set_title('Two hydrogen atoms'); a.legend(fontsize=10)
+    a = ax[1]; a.errorbar([0], [1], xerr=[11], fmt='o', color=RED, ms=10, capsize=7, lw=2.5); a.errorbar([-14], [0], xerr=[26], fmt='s', color=BLUE, ms=9, capsize=7, lw=2.5); a.set_yticks([0, 1]); a.set_yticklabels(['theory\n(with QED)', 'experiment\n2019']); a.set_ylim(-0.7, 1.7); a.set_xlim(-55, 35); a.set_xlabel('dissociation energy - 35,999.582834 (millionths of 1/cm)'); a.set_title('Agreement to nine digits'); a.axvline(0, color='#cccccc', zorder=0)
+    a = ax[2]; T = np.linspace(8, 300, 300); k = 0.695035; E = lambda j: 59.334 * j * (j + 1) - 0.0457 * (j * (j + 1))**2
+    p = sum((2 * j + 1) * np.exp(-E(j) / k / T) for j in range(0, 14, 2)); o = 3 * sum((2 * j + 1) * np.exp(-E(j) / k / T) for j in range(1, 14, 2)); a.plot(T, 100 * p / (p + o), color=BLUE, lw=2.6); a.axhline(25, color='gray', ls='--'); a.text(150, 27, 'room temperature: 25%', fontsize=11)
+    for t, n in ((20.3, 'liquid hydrogen'), (77, 'liquid nitrogen')): y = np.interp(t, T, 100 * p / (p + o)); a.plot(t, y, 'o', color=RED, ms=9); a.text(t + 7, y, n, fontsize=11, va='center')
+    a.set_xlabel('temperature (K)'); a.set_ylabel('para-hydrogen in equilibrium (%)'); a.set_title('Ortho and para'); a.set_ylim(0, 105)
+    plt.tight_layout()
+    save('L6111-1-hydrogen-molecule')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
