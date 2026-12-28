@@ -16,6 +16,8 @@ import Mathlib
 No experimental axiom: no superpartner has been observed, so there is no measured value to compare with.
 Not proved: the supersymmetry algebra, Nahm's theorem, anomaly cancellation. The counting rules and the
 sizes of the spinors (32 in D = 11, 64 in D = 12) are inputs.
+* `susy_square`: (pσ + wτ)² = p² + w² + στ[p, w] in any ring where σ, τ commute with p, w, anticommute and square to one;
+* `four_dimensions`, `reduction` (44 = 2 + 14 + 28, 84 = 42 + 35 + 7, 28 vectors, 70 scalars); `extremal`, `horizons`.
 -/
 
 namespace WikiPhysics.SupergravityCounting
@@ -111,6 +113,27 @@ theorem gravitino_scale : (2370 : ℝ) < 1e22 / (Real.sqrt 3 * 2.435e18) ∧
   · rw [div_lt_iff₀ p]; linarith
 
 theorem anomaly_dimension : 32 * 31 / 2 = 496 ∧ 2 * 248 = 496 := by constructor <;> norm_num
+
+theorem susy_square {A : Type*} [Ring A] (p w s t : A) (hs : s * s = 1) (ht : t * t = 1) (hst : t * s = -(s * t))
+    (h1 : p * s = s * p) (h2 : w * s = s * w) (h3 : p * t = t * p) (h4 : w * t = t * w) :
+    (p * s + w * t) * (p * s + w * t) = p * p + w * w + s * t * (p * w - w * p) := by
+  have a1 : p * s * (p * s) = p * p := by
+    rw [h1, mul_assoc, ← mul_assoc p s p, h1, mul_assoc s p p, ← mul_assoc s s, hs, one_mul]
+  have a2 : w * t * (w * t) = w * w := by
+    rw [h4, mul_assoc, ← mul_assoc w t w, h4, mul_assoc t w w, ← mul_assoc t t, ht, one_mul]
+  have a3 : p * s * (w * t) = s * t * (p * w) := by
+    rw [h1, h4, mul_assoc, ← mul_assoc p t w, h3, mul_assoc t p w, ← mul_assoc]
+  have a4 : w * t * (p * s) = -(s * t * (w * p)) := by
+    rw [h4, h1, mul_assoc, ← mul_assoc w s p, h2, mul_assoc s w p, ← mul_assoc, hst, neg_mul]
+  rw [add_mul, mul_add, mul_add, a1, a2, a3, a4, mul_sub]
+  abel
+theorem four_dimensions : 4 * (4 - 3) / 2 = 2 ∧ (4 - 3) * (4 / 2) = 2 := by constructor <;> norm_num
+theorem reduction : 2 + 7 * 2 + 7 * 8 / 2 = 44 ∧ Nat.choose 7 2 * 2 + Nat.choose 7 3 + 7 = 84 ∧ 7 + Nat.choose 7 2 = 28 ∧
+    7 * 8 / 2 + Nat.choose 7 3 + 7 = 70 := by decide
+theorem extremal (M r : ℝ) (hr : r ≠ 0) : 1 - 2 * M / r + M ^ 2 / r ^ 2 = (1 - M / r) ^ 2 := by
+  field_simp <;> ring
+theorem horizons (M Q d : ℝ) (h : d ^ 2 = M ^ 2 - Q ^ 2) : (M + d) ^ 2 - 2 * M * (M + d) + Q ^ 2 = 0 := by
+  linear_combination h
 
 end
 
