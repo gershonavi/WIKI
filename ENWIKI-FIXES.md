@@ -8198,3 +8198,8 @@ Status: proposed, not yet edited.
 ## 1960. Geometry
 - "History": the article places Thales in the 7th century BC. His dates are usually given as about 624/623 – about 548/545 BC, and the work attributed to him belongs to the early 6th century BC. A small correction, if the live text still says so.
 - Status: proposed, not yet edited.
+
+## 1961. Pell's equation
+- Section on Brahmagupta, example N = 92: dividing the triple (192, 20, 64) must be explained as "x and y by 8, k by 64" to give (24, 5/2, 1); "dividing by 64" alone is misleading. To be checked against the current wording before editing.
+- Section on factorisation: the relation written with an undefined symbol s should be written with the square root of n, (x + y√n) as a product of powers. To be checked against the current formula before editing.
+- Status: proposed, not yet edited.

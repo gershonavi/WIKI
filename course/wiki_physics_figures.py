@@ -75150,6 +75150,32 @@ def _h4054():
     plt.tight_layout()
     save('H4054-1-geometry')
 
+@fig('H5042-1-pell')
+def _h5042():
+    from math import isqrt
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    t = np.linspace(-1.2, 3.9, 300); a.plot(np.cosh(t), np.sinh(t) / np.sqrt(2), color=BLUE, lw=2.2); a.plot([0, 21], [0, 21 / np.sqrt(2)], color=GREY, ls='--', lw=1.3); g = np.mgrid[0:21, 0:15].reshape(2, -1); a.plot(g[0], g[1], '.', color='#cfd6de', ms=3)
+    for p in ((1, 0), (3, 2), (17, 12)): a.plot(*p, 'o', color=RED, ms=9); a.text(p[0] + .5, p[1] - 1.0, f'{p}', color=RED, fontsize=13)
+    a.text(7.6, 7.2, '$x=\\sqrt{2}\\,y$', color=GREY, fontsize=12, ha='right'); a.set_xlim(0, 21); a.set_ylim(-1.2, 14.5); a.set_xlabel('$x$'); a.set_ylabel('$y$'); a.set_title('$x^2-2y^2=1$')
+    def fund(D):
+        a0 = isqrt(D); m, d, q = 0, 1, a0; per = []
+        while q != 2 * a0: m = d * q - m; d = (D - m * m) // d; q = (a0 + m) // d; per.append(q)
+        n = len(per); L = n if n % 2 == 0 else 2 * n; seq = [a0] + per * 2; h1, h, k1, k = 1, a0, 0, 1
+        for q in seq[1:L]: h1, h = h, q * h + h1; k1, k = k, q * k + k1
+        return h, k
+    b = ax[1]; D = [n for n in range(2, 201) if isqrt(n) ** 2 != n]; dg = [len(str(fund(n)[0])) for n in D]; b.vlines(D, 0, dg, color=BLUE, lw=1.6)
+    for n in (61, 109, 181): b.text(n, dg[D.index(n)] + .35, str(n), ha='center', color=RED, fontsize=12)
+    b.set_ylim(0, 22); b.set_xlabel('$D$'); b.set_ylabel('digits of the smallest $x$'); b.set_title('Smallest solution: wild jumps')
+    q = ax[2]; dig = [2, 1, 1, 1, 4, 1, 1, 1, 4, 1, 1, 1, 4]; h1, h, k1, k = 1, 2, 0, 1; no = [h * h - 7 * k * k]; lab = ['2/1']
+    for d in dig[1:]: h1, h = h, d * h + h1; k1, k = k, d * k + k1; no.append(h * h - 7 * k * k); lab.append(f'{h}/{k}')
+    q.bar(range(len(no)), no, color=[RED if v == 1 else BLUE for v in no], width=.7); q.axhline(0, color=INK, lw=1)
+    for i, v in enumerate(no):
+        if i < 4 or v == 1: q.text(i, v + (.15 if v > 0 else -.15), lab[i], ha='center', va='bottom' if v > 0 else 'top', fontsize=11)
+        q.text(i, -4.6, str(dig[i]), ha='center', color=GREEN, fontsize=13)
+    q.set_ylim(-5.2, 3.2); q.set_xticks([]); q.set_ylabel('$x^2-7y^2$'); q.set_title('$D=7$: convergents of $\\sqrt{7}$\n(green: digits of the continued fraction)')
+    plt.tight_layout()
+    save('H5042-1-pell')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
