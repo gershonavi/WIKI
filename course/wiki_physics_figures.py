@@ -68055,6 +68055,21 @@ def _h1036():
     plt.tight_layout()
     save('H1036-1-thin-film')
 
+@fig('H3037-1-froude')
+def _h3037():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; g_ = 9.81; q = 3.5; y = np.linspace(.3, 4, 600); E = y + q ** 2 / (2 * g_ * y ** 2); yc = (q ** 2 / g_) ** (1 / 3)
+    a.plot(E[y < yc], y[y < yc], color=RED, lw=2.6, label='Fr > 1: shallow and fast'); a.plot(E[y >= yc], y[y >= yc], color=BLUE, lw=2.6, label='Fr < 1: deep and slow'); a.plot(1.5 * yc, yc, 'o', color=INK, ms=9); a.annotate('Fr = 1\nleast energy', (1.5 * yc, yc), (2.75, 1.2), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11)
+    a.plot([0, 4], [0, 4], ':', color=GREY); a.text(.25, .62, 'depth alone', color=GREY, rotation=40, fontsize=9.5)
+    y1, y2 = .5, 2.; e1, e2 = y1 + 49 / 19.62, y2 + 1.75 ** 2 / 19.62; a.plot([e1, e2], [y1, y2], 'o--', color=ORANGE, lw=1.6); a.text(3.05, .62, 'before the jump', color=ORANGE, fontsize=10); a.text(2.35, 1.93, 'after: 0.84 m of energy lost', color=ORANGE, fontsize=10)
+    a.set_xlim(0, 4.2); a.set_ylim(0, 4); a.set_xlabel('energy per unit weight (m)'); a.set_ylabel('depth (m)'); a.legend(loc='upper left', fontsize=10); a.set_title('Channel flow, 3.5 m$^2$/s per metre of width')
+    b = ax[1]; F = np.linspace(1, 8, 300); b.plot(F, (-1 + np.sqrt(1 + 8 * F ** 2)) / 2, color=BLUE, lw=2.6, label='depth ratio'); E1 = 1 + F ** 2 / 2; r = (-1 + np.sqrt(1 + 8 * F ** 2)) / 2; b.set_ylabel('depth after / depth before', color=BLUE)
+    b.plot(3.16, 4, 'o', color=RED, ms=9); b.text(1.3, 5.2, 'dam example:\nFr = 3.16, ratio 4', color=RED, fontsize=10.5); b2 = b.twinx(); b2.plot(F, 100 * (r - 1) ** 3 / (4 * r) / E1, color=GREEN, lw=2.2, ls='--'); b2.set_ylabel('energy lost (%)', color=GREEN); b2.set_ylim(0, 100); b.set_ylim(0, 12); b.set_xlim(1, 8); b.set_xlabel('Froude number before the jump'); b.set_title('Hydraulic jump')
+    d = ax[2]; l = np.linspace(.2, 1.3, 200)
+    d.plot(l, np.sqrt(9.81 * l), color=BLUE, lw=2.6, label='Earth: walking limit'); d.plot(l, np.sqrt(.5 * 9.81 * l), '--', color=BLUE, lw=2, label='Earth: people start to run'); d.plot(l, np.sqrt(1.62 * l), color=ORANGE, lw=2.6, label='Moon: walking limit')
+    d.plot([.5, .9], [1.566, 2.101], 'o', color=RED, ms=9); d.text(.52, 1.35, 'child, 1.6 m/s', color=RED, fontsize=10.5); d.text(.92, 1.88, 'adult, 2.1 m/s', color=RED, fontsize=10.5); d.set_xlabel('leg length (m)'); d.set_ylabel('speed (m/s)'); d.set_ylim(0, 4.6); d.set_xlim(.2, 1.3); d.legend(fontsize=10, loc='upper left'); d.set_title('Walking: an inverted pendulum')
+    plt.tight_layout()
+    save('H3037-1-froude')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
