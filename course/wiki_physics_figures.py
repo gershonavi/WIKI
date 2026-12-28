@@ -67695,6 +67695,44 @@ def _l5450():
     plt.tight_layout()
     save('L5450-1-sterile-neutrino')
 
+@fig('L2337-1-configuration-space')
+def _l2337():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    M, m = 9.0, 1.0; th = np.arctan(np.sqrt(m / M))
+    xb, xs, vb, vs = 3.0, 1.5, -1.0, 0.0; P = [(xb, xs)]; n = 0
+    while True:
+        tc = (xb - xs) / (vs - vb) if vs > vb else np.inf; tw = -xs / vs if vs < 0 else np.inf
+        t = min(tc, tw)
+        if not np.isfinite(t): break
+        xb += vb * t; xs += vs * t; P.append((xb, xs)); n += 1
+        if tc <= tw: vb, vs = ((M - m) * vb + 2 * m * vs) / (M + m), (2 * M * vb - (M - m) * vs) / (M + m); xs = xb
+        else: vs = -vs; xs = 0.0
+    P.append((xb + 1.5 * vb, xs + 1.5 * vs)); P = np.array(P) * np.array([np.sqrt(M), np.sqrt(m)])
+    L = 11; ax[0].plot([0, L], [0, 0], 'k', lw=2.5); ax[0].plot([0, L], [0, L * np.tan(th)], 'k', lw=2.5)
+    ax[0].fill([0, L, L], [0, 0, L * np.tan(th)], color='whitesmoke')
+    ax[0].plot(P[:, 0], P[:, 1], color=BLUE, lw=1.5); ax[0].plot(P[1:-1, 0], P[1:-1, 1], 'o', color=RED, ms=4)
+    ax[0].text(5.2, 0.12, 'small block at the wall', fontsize=10); ax[0].text(3.4, 1.75, 'blocks touch', fontsize=10, rotation=30)
+    ax[0].set_xlim(0, L); ax[0].set_ylim(-0.3, 3.9); ax[0].set_xlabel('sqrt(M) x position of large block'); ax[0].set_ylabel('sqrt(m) x position of small block'); ax[0].set_title(f'Two blocks = one point in a wedge ({n} bounces)')
+    q = np.linspace(-np.pi, np.pi, 400); A, B = np.meshgrid(q, q)
+    ex, ey = np.cos(A), np.sin(A); fx, fy = ex + np.cos(A + B), ey + np.sin(A + B)
+    hit = np.zeros_like(A, bool)
+    for s in np.linspace(0, 1, 25):
+        for px, py in [(s * ex, s * ey), (ex + s * (fx - ex), ey + s * (fy - ey))]: hit |= (px - 1.25) ** 2 + (py - 0.35) ** 2 < 0.3 ** 2
+    ax[1].contourf(np.degrees(A), np.degrees(B), hit, levels=[0.5, 1.5], colors=[RED], alpha=0.55)
+    ax[1].plot([0, 90], [90, -90], 'ko', ms=7); ax[1].text(8, 95, 'elbow down', fontsize=11); ax[1].text(98, -95, 'elbow up', fontsize=11)
+    ax[1].set_xlabel('joint angle 1 (degrees)'); ax[1].set_ylabel('joint angle 2 (degrees)'); ax[1].set_xticks([-180, -90, 0, 90, 180]); ax[1].set_yticks([-180, -90, 0, 90, 180]); ax[1].set_title('Robot arm: red = hits the obstacle')
+    def f(y):
+        a, b, p, r = y; d = a - b; D = 2 - np.cos(d) ** 2
+        return np.array([p, r, (-2 * np.sin(a) + np.cos(d) * np.sin(b) - np.sin(d) * (r * r + np.cos(d) * p * p)) / D, (-2 * np.sin(b) + 2 * np.cos(d) * np.sin(a) + np.sin(d) * (2 * p * p + np.cos(d) * r * r)) / D])
+    y = np.array([2.2, 2.6, 0., 0.]); h = 0.01; Y = []
+    for i in range(3000):
+        k1 = f(y); k2 = f(y + h / 2 * k1); k3 = f(y + h / 2 * k2); k4 = f(y + h * k3); y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); Y.append(y[:2])
+    Y = (np.array(Y) + np.pi) % (2 * np.pi) - np.pi; Y[1:][np.abs(np.diff(Y, axis=0)).max(1) > 3] = np.nan
+    ax[2].plot(np.degrees(Y[:, 0]), np.degrees(Y[:, 1]), color=GREEN, lw=1); ax[2].set_xlim(-180, 180); ax[2].set_ylim(-180, 180)
+    ax[2].set_xticks([-180, -90, 0, 90, 180]); ax[2].set_yticks([-180, -90, 0, 90, 180]); ax[2].set_xlabel('angle of upper rod (degrees)'); ax[2].set_ylabel('angle of lower rod (degrees)'); ax[2].set_title('Double pendulum: a path on a torus')
+    plt.tight_layout()
+    save('L2337-1-configuration-space')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
