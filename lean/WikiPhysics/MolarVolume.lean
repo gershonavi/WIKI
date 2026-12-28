@@ -14,6 +14,7 @@ Experiment (two axioms, CODATA 2018 bars, silicon in vacuum at 22.5 °C):
 
 Other statements: the gas table, copper, glass of water, ethanol–water, vinegar and soda (worked numbers; the densities
 used there are handbook values from memory).
+* `virial_from_vdw`: a/(RT) and B for CO₂ at 0 °C; `diving_cylinder`; `fcc_packing`, `diamond_packing`: 4·(4π/3)(√2/4)³ = π√2/6 and 8·(4π/3)(√3/8)³ = π√3/16; `salt_partial`: partial molar volume of NaCl (polynomial from memory); `cubic_expansion`: linear thermal expansion.
 -/
 
 namespace WikiPhysics.MolarVolume
@@ -78,6 +79,25 @@ theorem mixing : (96.3 : ℝ) < (50 * 0.998 + 50 * 0.789) / 0.927 ∧
 theorem soda : (2.9 : ℝ) < 10 / 84.0 * 24.465 ∧ (10 / 84.0 * 24.465 : ℝ) < (2.95 : ℝ) := by norm_num
 
 theorem carbon_dioxide : (22.25 : ℝ) < 44.01 / 1.977 ∧ (44.01 / 1.977 : ℝ) < (22.27 : ℝ) := by norm_num
+
+theorem virial_from_vdw : |(4.27e-5 - 0.364 / (8.314 * 273.15) : ℝ) - (-1.18e-4)| < 0.01e-4 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem diving_cylinder : |(12e-3 / (8.314 * 293 / 2e7) : ℝ) - 98.5| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+
+/-- `s = √2`: only `s² = 2` is used -/
+theorem fcc_packing (s : ℝ) (h : s ^ 2 = 2) : 4 * (4 * π / 3 * (s / 4) ^ 3) = π * s / 6 := by
+  have : s ^ 3 = 2 * s := by rw [pow_succ, h]
+  rw [div_pow, this]; ring
+
+/-- `s = √3`: only `s² = 3` is used -/
+theorem diamond_packing (s : ℝ) (h : s ^ 2 = 3) : 8 * (4 * π / 3 * (s / 8) ^ 3) = π * s / 16 := by
+  have : s ^ 3 = 3 * s := by rw [pow_succ, h]
+  rw [div_pow, this]; ring
+
+theorem salt_partial : (16.6 + 2.7 * 1 : ℝ) = 19.3 ∧ |((1002.9 + 16.6 + 1.8 - 19.3) / 55.51 : ℝ) - 18.05| < 0.01 ∧ |(58.44 / 2.165 : ℝ) - 27.0| < 0.01 := by
+  refine ⟨by norm_num, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem cubic_expansion (x : ℝ) : (1 + x) ^ 3 - 1 = 3 * x + (3 * x ^ 2 + x ^ 3) := by ring
 
 end
 
