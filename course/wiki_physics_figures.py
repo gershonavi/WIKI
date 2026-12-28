@@ -68589,6 +68589,17 @@ def _l3480():
     plt.tight_layout()
     save('L3480-1-supergravity')
 
+@fig('H1042-1-weber')
+def _h1042():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.7), gridspec_kw={'width_ratios': [1, 1, 1.25]}); a = ax[0]; t = np.linspace(0, .5, 600)
+    for T, col in ((.1, RED), (.25, BLUE)): v = np.where((t > .05) & (t < .05 + T), 1e-2 / T * (1 - np.cos(2 * np.pi * (t - .05) / T)), 0); a.fill_between(t, v * 1000, color=col, alpha=.3); a.plot(t, v * 1000, color=col, lw=2, label=f'coil pulled out in {T} s')
+    a.legend(); a.set_ylim(0, 260); a.set_xlabel('time (s)'); a.set_ylabel('voltage (mV)'); a.set_title('Equal areas: 10 mV s = 10 mWb')
+    b = ax[1]; ph = np.linspace(0, .04, 400); b.plot(ph * 1000, 1.036 * np.sin(2 * np.pi * 50 * ph), color=BLUE, lw=2.3, label='flux (mWb)'); b.plot(ph * 1000, .9 * np.cos(2 * np.pi * 50 * ph) * 1.0, color=RED, lw=2.3, ls='--', label='voltage (scaled)'); b.legend(loc='upper right', fontsize=9); b.set_ylim(-1.3, 1.6); b.set_xlabel('time (ms)'); b.set_title('Transformer, 230 V, 50 Hz, 1000 turns')
+    c_ = ax[2]; D = [('flux quantum h/2e', 2.07e-15), ('1 cm2 in the Earth\'s field', 5e-9), ('small magnet', 1e-5), ('phone charger core', 1e-5 * 1.5), ('mains transformer (example)', 1.04e-3), ('MRI scanner bore', .42), ('Earth, one hemisphere', 7.9e9), ('large sunspot', 6e13), ('pulsar, one hemisphere', 3e16)]
+    del D[3]; c_.barh(range(len(D)), [np.log10(d[1]) + 17 for d in D], left=-17, color=[RED] + [BLUE] * (len(D) - 1), height=.6); c_.set_yticks(range(len(D))); c_.set_yticklabels([d[0] for d in D]); c_.set_xlim(-17, 18); c_.set_xticks([-15, -10, -5, 0, 5, 10, 15]); c_.set_xticklabels(['$10^{%d}$' % k for k in (-15, -10, -5, 0, 5, 10, 15)]); c_.axvline(0, color=INK, lw=1, ls=':'); c_.set_xlabel('magnetic flux (Wb)'); c_.set_title('Magnetic flux in nature and technology')
+    plt.tight_layout()
+    save('H1042-1-weber')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

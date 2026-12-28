@@ -6793,3 +6793,7 @@ Status: proposed, not yet edited.
 ## 1619. Supergravity
 - The background section says that Theodor Kaluza and Oskar Klein constructed the five-dimensional theory in 1919. Kaluza sent it to Einstein in 1919 and published it alone in 1921; Klein's quantum version dates from 1926. The sentence should separate the two.
 - Status: proposed, not yet edited.
+
+## 1620. Weber (unit)
+- History: the sentence on the 1930 naming decision of IEC TC1 is tagged as disputed in the article itself (the naming was left until the definitions were agreed); the names weber and maxwell are dated 1935 further down. To be made consistent after checking the IEC history page.
+- Status: proposed, not yet edited.
