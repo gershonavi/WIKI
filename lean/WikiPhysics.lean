@@ -1704,3 +1704,4 @@ import WikiPhysics.PoyntingVector
 import WikiPhysics.HydrogenLikeAtom
 import WikiPhysics.ExtensiveIntensiveBasics
 import WikiPhysics.BijectionBasics
+import WikiPhysics.PerpendicularBisector
