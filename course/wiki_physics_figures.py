@@ -68239,6 +68239,22 @@ def _h3040():
     plt.tight_layout()
     save('H3040-1-bionetwork')
 
+@fig('H3041-1-constants')
+def _h3041():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    D = [('Rydberg constant', 1.1e-12), ('fine-structure constant', 1.6e-10), ('vacuum permittivity', 1.6e-10), ('electron mass', 3.1e-10), ('gravitational constant', 2.2e-5)]
+    a.barh([d[0] for d in D], [np.log10(d[1]) + 13 for d in D], color=[BLUE] * 4 + [RED]); a.set_xticks([1, 3, 5, 7, 9]); a.set_xticklabels(['$10^{%d}$' % (i - 13) for i in (1, 3, 5, 7, 9)]); a.set_xlim(0, 10)
+    for i, d in enumerate(D): a.text(np.log10(d[1]) + 13.15, i, f'{d[1]:.1e}'.replace('e-0', 'e-'), va='center', fontsize=10)
+    a.set_xlabel('relative uncertainty (CODATA 2022)'); a.set_title('How well do we know them?'); a.set_xlim(0, 10.2)
+    b = ax[1]; Y = [(1849, 315000, 'Fizeau'), (1862, 298000, 'Foucault'), (1879, 299910, 'Michelson'), (1926, 299796, 'Michelson'), (1950, 299792.5, 'Essen'), (1972, 299792.4562, 'Evenson')]; c0 = 299792.458
+    y = [abs(v - c0) / c0 for _, v, _ in Y]; b.semilogy([t for t, _, _ in Y], y, 'o-', color=GREEN, lw=2, ms=8)
+    for (t, v, n_), q in zip(Y, y): b.text(t + (4 if t < 1950 else -4), q * (1.6 if t < 1950 else .55), f'{n_} {t}', fontsize=10, ha='left' if t < 1950 else 'right')
+    b.axvline(1983, color=RED, ls='--'); b.text(1985, 1e-6, '1983: exact\nby definition', color=RED, fontsize=10.5); b.set_xlim(1840, 2030); b.set_ylim(1e-9, 1); b.set_xlabel('year'); b.set_ylabel('relative error of the measured speed of light'); b.set_title('Measured until 1983, then defined')
+    d = ax[2]; B = [('G: Moon laser ranging,\nsupernovae', 1e-10), ('mass ratio p/e:\nmethanol, 7 Gyr', 1.4e-17), (r'$\alpha$: Oklo reactor, 2 Gyr', 5e-17), (r'$\alpha$: atomic clocks (2008)', 1e-17), (r'$\alpha$: atomic clocks (2020s)', 1e-18)]
+    lg = [np.log10(v[1]) for v in B]; d.barh([v[0] for v in B], [q + 20 for q in lg], color=[RED, ORANGE, BLUE, BLUE, BLUE]); d.set_xticks([0, 2, 4, 6, 8, 10]); d.set_xticklabels(['$10^{%d}$' % (i - 20) for i in (0, 2, 4, 6, 8, 10)]); d.invert_yaxis(); d.set_xlabel('largest allowed relative change per year (order of magnitude)'); d.set_title('Are the constants constant?')
+    plt.tight_layout()
+    save('H3041-1-constants')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
