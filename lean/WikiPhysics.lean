@@ -1896,3 +1896,4 @@ import WikiPhysics.SProcess
 import WikiPhysics.KronigPenneyModel
 import WikiPhysics.ZeemanEffectBasics
 import WikiPhysics.HydrogenBondMain
+import WikiPhysics.MagnesiumFluoride
