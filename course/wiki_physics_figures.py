@@ -74548,6 +74548,22 @@ def _l9008():
     plt.tight_layout()
     save('L9008-1-greenberger')
 
+@fig('L9009-1-newcomb')
+def _l9009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1, 0.9, 1.3]}); a = ax[0]; d = np.arange(1, 10); p = np.log10(1 + 1 / d) * 100
+    a.bar(d, p, color=BLUE); a.axhline(100 / 9, color=RED, ls='--', label='if all digits were equal')
+    for x, y in zip(d, p): a.text(x, y + 0.5, f'{y:.1f}', ha='center', fontsize=10)
+    a.set_xticks(d); a.set_xlabel('first digit'); a.set_ylabel('per cent of numbers'); a.set_title("Newcomb's rule, 1881"); a.legend()
+    b = ax[1]; b.errorbar([299860], [1], xerr=[30], fmt='o', color=BLUE, capsize=6, ms=9); b.plot([299910, 299853], [2, 0], 'o', color=GREEN, ms=9)
+    b.axvline(299792.458, color=RED, lw=2, label='today'); b.set_yticks([0, 1, 2]); b.set_yticklabels(['Michelson 1882', 'Newcomb 1882', 'Michelson 1879']); b.set_ylim(-0.7, 2.9); b.set_xlim(299760, 299930)
+    b.set_xticks([299800, 299850, 299900]); b.set_xlabel('speed of light (km/s)'); b.set_title('Rotating mirrors'); b.legend(loc='upper right')
+    ev = [(1835, 'born in Nova Scotia'), (1857, 'computer, Nautical Almanac'), (1861, 'Naval Observatory, Washington'), (1877, 'head of the Almanac Office'), (1881, 'rule of first digits'), (1882, 'speed of light; Mercury, 43 arcsec'), (1896, 'his constants adopted worldwide'), (1909, 'dies in Washington')]
+    c = ax[2]; c.plot([0, 0], [-0.5, 7.5], color='#888888', lw=2)
+    for i, (y, s) in enumerate(ev): c.plot(0, 7 - i, 'o', color=BLUE, ms=9); c.text(-0.06, 7 - i, str(y), ha='right', va='center', fontsize=11); c.text(0.06, 7 - i, s, va='center', fontsize=11)
+    c.set_xlim(-0.35, 1); c.axis('off'); c.set_title('Life')
+    plt.tight_layout()
+    save('L9009-1-newcomb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
