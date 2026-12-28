@@ -73144,6 +73144,19 @@ def _l7021():
     plt.tight_layout()
     save('L7021-1-pseudo-riemannian')
 
+@fig('H4018-1-first-law')
+def _h4018():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for P, col, lab in (([(10, 100), (10, 200), (20, 200)], RED, '$W=2000$ J,  $Q=6500$ J'), ([(10, 100), (20, 200)], ORANGE, '$W=1500$ J,  $Q=6000$ J'), ([(10, 100), (20, 100), (20, 200)], BLUE, '$W=1000$ J,  $Q=5500$ J')):
+        a.plot([p[0] for p in P], [p[1] for p in P], color=col, lw=2.6, label=lab); i = 0 if len(P) == 2 else 1; m = [(P[i][k] + P[i + 1][k]) / 2 for k in (0, 1)]; arrow(a, (m[0] - .12 * (P[i + 1][0] - P[i][0]), m[1] - .12 * (P[i + 1][1] - P[i][1])), m, c=col, lw=2.6, ms=18)
+    a.fill_between([10, 20], 0, 100, color=BLUE, alpha=.1); a.scatter([10, 20], [100, 200], color=INK, s=60, zorder=5); a.text(9.2, 92, '$A$', fontsize=15); a.text(20.4, 203, '$B$', fontsize=15); a.text(15, 45, 'work = area', ha='center', fontsize=11, color=BLUE)
+    a.set_xlim(7, 24); a.set_ylim(0, 300); a.set_xlabel('volume (litre)'); a.set_ylabel('pressure (kPa)'); a.set_title(r'Three paths, one $\Delta U=4500$ J'); a.legend(frameon=False, loc='upper center')
+    b = ax[1]; v = [772.692, 772.814, 775.352, 776.045, 773.930]; n = ['water', 'mercury 1', 'mercury 2', 'iron on iron 1', 'iron on iron 2']; b.scatter(v, range(5), s=90, color=[BLUE, GREEN, GREEN, ORANGE, ORANGE], zorder=4); b.set_yticks(range(5)); b.set_yticklabels(n); b.invert_yaxis(); b.axvline(778, color=RED, lw=2, ls='--'); b.text(777.85, 4.3, "today's value, 778.0", color=RED, rotation=90, ha='right', va='bottom', fontsize=11); b.axvspan(min(v), max(v), color=GREY, alpha=.2); b.set_xlim(771, 779.5); b.set_ylim(4.6, -.6); b.set_xlabel('ft lbf per Btu'); b.set_title('Joule 1850: the price of heat in work')
+    q = ax[2]; V = np.linspace(1, 4, 200); P = 6 * (1 / V); q.plot(V, 1 / V * 4, color=BLUE, lw=2.4, label='constant temperature: $P\\propto 1/V$'); q.plot(V, 4 ** 1.4 / V ** 1.4 * 1., color=RED, lw=2.4, label='no heat exchange: $P\\propto V^{-1.4}$'); q.scatter([4], [1], color=INK, s=60, zorder=5); q.text(3.65, .45, 'start', fontsize=11); q.annotate('gas ends hotter\n($\\times 4^{0.4}=1.74$)', (1.05, 6.6), (1.6, 6.1), fontsize=11, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    q.set_ylim(0, 8.2); q.set_xlabel('volume (relative)'); q.set_ylabel('pressure (relative)'); q.set_title('Compressing air to a quarter'); q.legend(frameon=False, loc='upper right')
+    plt.tight_layout()
+    save('H4018-1-first-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
