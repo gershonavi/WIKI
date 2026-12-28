@@ -67347,6 +67347,23 @@ def _h3033():
     plt.tight_layout()
     save('H3033-1-meissner-effect')
 
+@fig('L3471-1-barrier')
+def _l3471():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    R = 3.38; r = np.linspace(R, 45, 400); a.plot(r, 1440 / r, color=BLUE, lw=2.5); a.plot([0, R, R], [-150, -150, 1440 / R], color=BLUE, lw=2.5); a.axhline(0, color='k', lw=0.7); a.plot([1440 / 40, 45], [40, 40], color=RED, lw=2); a.plot([R, 36], [40, 40], color=RED, lw=2, ls=':'); a.plot([0, R], [40, 40], color=RED, lw=2)
+    a.text(5, 415, 'top: 0.43 MeV', fontsize=9); a.text(38, 52, '40 keV', color=RED, fontsize=9); a.text(16, 12, 'tunnelling', color=RED, fontsize=9); a.text(4.2, -120, 'nuclear attraction\n(schematic depth)', fontsize=8)
+    a.set_ylim(-170, 470); a.set_xlabel('distance (fm)'); a.set_ylabel('energy (keV)'); a.set_title('Deuteron + triton')
+    b = ax[1]
+    E = np.linspace(0.3, 20, 400); k = 1.35; m = np.exp(-E / k); t = np.exp(-np.sqrt(493.1 / E)); p = m * t
+    b.semilogy(E, m, color=GREEN, lw=2, label='fast protons, exp(-E/kT)'); b.semilogy(E, t, color=BLUE, lw=2, label='tunnelling'); b.semilogy(E, p, color=RED, lw=3, label='product'); b.fill_between(E, 1e-14, p, color=RED, alpha=0.15); b.axvline(6.08, color='k', ls='--', lw=1); b.text(6.3, 1e-12, '6.1 keV', fontsize=9); b.set_ylim(1e-13, 5); b.set_xlabel('energy (keV)'); b.set_ylabel('probability factor'); b.legend(fontsize=9, loc='upper right'); b.set_title('Gamow peak in the Sun')
+    c = ax[2]
+    E = np.logspace(0, 3, 300)
+    for n, G, col in (('p + p', 493, BLUE), ('D + T', 1182, GREEN), ('p + B-11', 22600, RED), ('p + N-14', 45200, '0.4')): c.loglog(E, np.exp(-np.sqrt(G / E)), color=col, lw=2.5, label=n)
+    c.set_ylim(1e-30, 3); c.set_xlabel('energy (keV)'); c.set_ylabel('tunnelling factor'); c.legend(fontsize=9, loc='lower right'); c.set_title('Charge matters most')
+    plt.tight_layout()
+    save('L3471-1-barrier')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
