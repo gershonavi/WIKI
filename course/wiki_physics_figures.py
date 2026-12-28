@@ -67763,6 +67763,22 @@ def _h2047():
     plt.tight_layout()
     save('H2047-1-quantum-fourier-transform')
 
+@fig('L3474-1-femtosecond')
+def _l3474():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(0.15, 'electron orbit in hydrogen', RED), (1.67, 'period of green light', GREEN), (7.6, 'vibration of H2', BLUE), (156, 'vibration of I2', BLUE), (200, 'first step of vision', BLUE), (1000, 'electrons heat a crystal', '0.4'), (8000, 'water molecule turns', '0.4'), (1e6, 'one nanosecond', 'k')]
+    for i, (t, n, c) in enumerate(ev): k = len(ev) - i; a.plot([1e-2, t], [k, k], color=c, lw=6, alpha=0.7); a.text(t * 1.5, k, n, va='center', fontsize=9)
+    a.set_xscale('log'); a.set_xlim(1e-2, 1e9); a.set_xticks([1e-2, 1, 1e2, 1e4, 1e6]); a.set_yticks([]); a.set_xlabel('time (fs)'); a.set_title('From electrons to molecules')
+    b = ax[1]
+    t = np.linspace(-20, 20, 2000); g = np.exp(-2 * np.log(2) * t ** 2 / 100); b.plot(t, g * np.cos(2 * np.pi * t / 2.668), color=BLUE, lw=1.8, label='electric field, 800 nm'); b.plot(t, g ** 2, color=RED, lw=2.2, label='intensity'); b.plot([-5, 5], [0.5, 0.5], 'k', lw=1.5); b.text(5.4, 0.5, '10 fs', va='center', fontsize=10); b.set_ylim(-1.1, 1.5); b.set_xlabel('time (fs)'); b.legend(fontsize=9, loc='upper right'); b.set_title('A pulse only a few cycles long')
+    c = ax[2]
+    l = np.linspace(600, 1000, 800)
+    for T, col in ((100, GREEN), (30, BLUE), (10, RED)): d = 0.441 / T * 1e3; nu = 299792.458 / l; c.plot(l, np.exp(-4 * np.log(2) * (nu - 374.74) ** 2 / d ** 2), color=col, lw=2.5, label=f'{T} fs')
+    c.set_ylim(0, 1.15); c.set_xlabel('wavelength (nm)'); c.set_ylabel('spectrum'); c.legend(fontsize=9); c.set_title('Shorter pulse, broader spectrum')
+    plt.tight_layout()
+    save('L3474-1-femtosecond')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -6634,3 +6634,7 @@ Status: proposed, not yet edited.
 ## 1580. Quantum Fourier transform
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1581. Femtosecond
+- The article gives 300 fs for the vibration of the iodine molecule without saying for which state. In the electronic ground state the vibration (about 214.5 cm⁻¹) has a period of 156 fs; about 300 fs applies to the electronically excited B state observed in pump-probe experiments. The state should be named.
+- Status: proposed, not yet edited.
