@@ -6364,3 +6364,7 @@ Status: proposed, not yet edited.
 ## 1513. Rayleigh–Jeans law
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1514. Symmetric space
+- No errors found.
+- Status: proposed, not yet edited.

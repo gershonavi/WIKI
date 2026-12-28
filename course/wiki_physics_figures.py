@@ -66299,6 +66299,30 @@ def _h3027():
     plt.tight_layout()
     save('H3027-1-rayleigh-jeans')
 
+@fig('L3458-1-symmetric')
+def _l3458():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), 'k', lw=1.3); f = 1.15
+    P = lambda th, ph: (np.sin(th) * np.cos(ph), np.cos(th) * np.cos(f) + np.sin(th) * np.sin(ph) * np.sin(f))
+    for ph0, col in ((np.radians(-20), BLUE), (np.radians(-95), RED), (np.radians(35), GREEN)):
+        th = np.linspace(-0.95, 0.95, 80); x, y = P(th, ph0); a.plot(x, y, color=col, lw=2)
+        for s in (-0.7, 0.7): x, y = P(s, ph0); a.plot(x, y, 'o', color=col, ms=8, mfc=col if s > 0 else 'white')
+    x, y = P(0, 0); a.plot(x, y, 'k*', ms=15); a.text(x + 0.07, y + 0.08, 'p', fontsize=13)
+    a.text(0, -0.72, 'full dot -> open dot\nsame distance from p', ha='center', fontsize=9); a.set_aspect('equal'); a.axis('off'); a.set_title('Geodesic reflection on a sphere')
+    b = ax[1]
+    b.plot([-2.6, 5.4], [0, 0], 'k', lw=1.5)
+    for q, n, c in ((0, 'p', 'k'), (1.5, 'q', 'k')): b.plot(q, 0, '*', color=c, ms=15); b.text(q, -0.32, n, ha='center', fontsize=13)
+    pts = ((1.0, BLUE, 't'), (-1.0, '0.5', 'after p: -t'), (4.0, RED, 'after q: t + 2d'))
+    for q, c, n in pts: b.plot(q, 0, 'o', color=c, ms=10); b.text(*{1.0: (1.05, 0.3), -1.0: (-1.75, 0.3), 4.0: (4.2, 0.3)}[q], n, ha='center', color=c, fontsize=10)
+    b.annotate('', xy=(-1, 0.12), xytext=(1, 0.12), arrowprops=dict(arrowstyle='->', color='0.5', lw=2, connectionstyle='arc3,rad=0.8')); b.annotate('', xy=(4, -0.12), xytext=(-1, -0.12), arrowprops=dict(arrowstyle='->', color=RED, lw=2, connectionstyle='arc3,rad=0.35'))
+    b.set_xlim(-2.8, 5.6); b.set_ylim(-1.8, 1.3); b.axis('off'); b.set_title('Two reflections make a translation by 2d')
+    c = ax[2]
+    r = np.linspace(0, 3.14, 200); c.plot(r, 2 * np.pi * np.sin(r), color=BLUE, lw=2.5, label='sphere: 2 pi sin r'); c.plot(r, 2 * np.pi * r, 'k--', lw=2, label='plane: 2 pi r'); c.plot(r, 2 * np.pi * np.sinh(r), color=RED, lw=2.5, label='hyperbolic plane: 2 pi sinh r')
+    c.set_ylim(0, 30); c.set_xlabel('radius r'); c.set_ylabel('circumference'); c.legend(fontsize=9); c.set_title('Curvature +1, 0 and -1')
+    plt.tight_layout()
+    save('L3458-1-symmetric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
