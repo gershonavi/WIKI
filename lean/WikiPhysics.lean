@@ -1587,3 +1587,4 @@ import WikiPhysics.ScatteringAmplitude
 import WikiPhysics.CandelaUnit
 import WikiPhysics.ElectronScatteringBasics
 import WikiPhysics.ConfigurationSpace
+import WikiPhysics.EquationOfStateBasics
