@@ -9,6 +9,9 @@ import WikiPhysics.Basic
 * `moment_within_error_bar`, `mass_within_error_bar`: the central values agree within the antiproton bar, and the true
   values differ by at most the sum of the bars. This is agreement with CPT symmetry, not a proof of equality.
 * `threshold`: 2m² + 2Em = 16m² gives E = 7m. `kinetic`, `speeds`, `flight`, `cyclotron`, `protonium`, `gram`: numbers.
+* `ratio_bar`: axiom, BASE 2022, charge-to-mass ratio 1.000000000003 with the published uncertainty 1.6e-11; `ratio_within_error_bar`: 1 lies inside.
+* `hminus`: mass of H⁻ over the proton mass from two electrons and the binding energies 13.60 + 0.75 eV (polarisation neglected).
+* `cooling`: the cyclotron cooling time 2.58 s/B² of an electron; `threshold_products`: 2mc² per product at threshold.
 -/
 
 namespace WikiPhysics.AntiprotonPhysics
@@ -67,6 +70,23 @@ theorem protonium : (57.6 : ℝ) < 52917.7 / (1836.15 / 2) ∧ 52917.7 / (1836.1
 
 theorem gram : (42.9 : ℝ) < 0.002 * c ^ 2 / 4.184e12 ∧ 0.002 * c ^ 2 / 4.184e12 < (43 : ℝ) := by
   unfold c; constructor <;> norm_num
+
+axiom ratioQM : ℝ
+axiom ratio_bar : |ratioQM - 1.000000000003| ≤ 0.000000000016
+
+theorem ratio_within_error_bar : |(1 : ℝ) - 1.000000000003| ≤ 0.000000000016 := by
+  rw [abs_le]; constructor <;> norm_num
+
+theorem hminus : |(1 + 2 / 1836.15267 - 14.35 / 938.272e6 : ℝ) - 1.0010892187| < 0.0000000003 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem cooling : |(3 * 3.14159265 * 8.8541878e-12 * 9.1093837e-31 ^ 3 * 2.99792458e8 ^ 3 / 1.602176634e-19 ^ 4 : ℝ) - 2.58| < 0.01 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem cooling_times : |(2.58 / 1.945 ^ 2 : ℝ) - 0.68| < 0.01 ∧ |(2.58 / 1.945 ^ 2 * 1836.15 ^ 3 / 3.156e7 : ℝ) - 134| < 1 := by
+  refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
+
+theorem threshold_products (m : ℝ) : (7 * m + m) / 4 = 2 * m := by ring
 
 end
 
