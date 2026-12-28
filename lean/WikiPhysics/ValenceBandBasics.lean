@@ -13,6 +13,8 @@ import Mathlib
 * `exponent`: 1.12/(2·0.02585) between 21.6 and 21.7.
 
 The intrinsic density itself (exponential) was computed numerically and is not checked here.
+* `chain_mass`: ħ²/(2ta²) for t = 1 eV, a = 0.25 nm is about 0.61 electron masses; `hall_voltage`, `hall_formula`: the Hall effect.
+* `resistivity`: 1.4 Ω·cm for 10¹⁶ holes, 3.4·10⁵ Ω·cm for pure silicon; `varshni`: the gap at 300 K.
 -/
 
 namespace WikiPhysics.ValenceBandBasics
@@ -61,6 +63,24 @@ theorem mass_action (n : ℝ) (h : n * 1e16 = 1e10 ^ 2) : n = 1e4 := by
 theorem exponent : (21.6 : ℝ) < 1.12 / (2 * 0.02585) ∧ (1.12 : ℝ) / (2 * 0.02585) < 21.7 := by norm_num
 
 theorem diamond : (226 : ℝ) < 1240 / 5.47 ∧ (1240 : ℝ) / 5.47 < 227 := by norm_num
+
+theorem chain_mass : (0.60 : ℝ) < 1.0545718e-34 ^ 2 / (2 * 1.602177e-19 * 0.25e-9 ^ 2) / 9.10938e-31 ∧
+    (1.0545718e-34 : ℝ) ^ 2 / (2 * 1.602177e-19 * 0.25e-9 ^ 2) / 9.10938e-31 < 0.62 := by constructor <;> norm_num
+
+theorem hall_formula (q v B I p w d : ℝ) (hq : q ≠ 0) (hp : p ≠ 0) (hw : w ≠ 0) (hd : d ≠ 0) (h : I = q * p * v * (w * d)) :
+    v * B * w = I * B / (q * p * d) := by
+  rw [h]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem hall_voltage : (6.2e-4 : ℝ) < 1e-3 * 0.5 / (1.602e-19 * 1e22 * 5e-4) ∧
+    (1e-3 : ℝ) * 0.5 / (1.602e-19 * 1e22 * 5e-4) < 6.3e-4 := by constructor <;> norm_num
+
+theorem resistivity : (1.38 : ℝ) < 1 / (1.602e-19 * 1e16 * 450) ∧ (1 : ℝ) / (1.602e-19 * 1e16 * 450) < 1.39 ∧
+    (3.3e5 : ℝ) < 1 / (1.602e-19 * 1e10 * 1850) ∧ (1 : ℝ) / (1.602e-19 * 1e10 * 1850) < 3.4e5 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem varshni : (1.124 : ℝ) < 1.17 - 4.73e-4 * 300 ^ 2 / (300 + 636) ∧
+    (1.17 : ℝ) - 4.73e-4 * 300 ^ 2 / (300 + 636) < 1.125 := by constructor <;> norm_num
 
 end
 
