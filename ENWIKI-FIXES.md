@@ -6785,3 +6785,7 @@ Status: proposed, not yet edited.
 ## 1617. Cyclotomic polynomial
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1618. Stone's theorem on one-parameter unitary groups
+- (check in the source before editing) The translation example is displayed as d/dx = i(1/i)d/dx without saying which operator is the self-adjoint one; writing T_t = exp(itP) with P = -i d/dx would be clearer.
+- Status: proposed, not yet edited.
