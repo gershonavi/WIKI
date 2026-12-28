@@ -1935,3 +1935,4 @@ import WikiPhysics.AtomicPhysicsMain
 import WikiPhysics.NuclearQuadrupoleResonance
 import WikiPhysics.FreezingPointDepression
 import WikiPhysics.GeometryOverviewMain
+import WikiPhysics.PellEquationMain
