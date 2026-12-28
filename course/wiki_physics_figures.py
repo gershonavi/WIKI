@@ -75192,6 +75192,24 @@ def _l9013():
     plt.tight_layout()
     save('L9013-1-freezing')
 
+@fig('H4055-1-minimal-polynomial')
+def _h4055():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    x = np.linspace(-3.4, 3.4, 500); a.plot(x, x ** 4 - 10 * x ** 2 + 1, color=BLUE, lw=2.2); a.axhline(0, color=INK, lw=1)
+    for s, u in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        r = s * 2 ** .5 + u * 3 ** .5; a.plot([r], [0], 'o', color=RED, ms=8); a.annotate(('+' if s > 0 else '-') + '√2' + ('+' if u > 0 else '-') + '√3', (r, 0), ((r * .72 if abs(r) > 1 else r + .5 * np.sign(r)), 9 if abs(r) > 1 else 4), ha='center', fontsize=11, color=RED)
+    a.set_ylim(-28, 22); a.set_xlim(-3.9, 3.9); a.set_title('x⁴ - 10x² + 1'); a.set_xlabel('x')
+    b = ax[1]; t = np.linspace(0, 2 * np.pi, 200); R = 2 ** (1 / 3); b.plot(R * np.cos(t), R * np.sin(t), color=GREY, ls=':'); b.axhline(0, color=INK, lw=.8); b.axvline(0, color=INK, lw=.8)
+    for k, l in enumerate(('∛2', '∛2 ω', '∛2 ω²')): z = R * np.exp(2j * np.pi * k / 3); b.plot([z.real], [z.imag], 'o', color=RED if k == 0 else BLUE, ms=10); b.text(z.real + (.12 if k == 0 else -.1), z.imag + (.12 if k < 2 else -.25), l, fontsize=13, ha='left' if k == 0 else 'right')
+    b.set_aspect('equal'); b.set_xlim(-1.9, 1.9); b.set_ylim(-1.6, 1.6); b.set_xlabel('real part'); b.set_ylabel('imaginary part'); b.set_title('The conjugates of ∛2: roots of x³ - 2')
+    c = ax[2]
+    for x0, n, col, l in ((0, 5, GREEN, 'c² + c - 1 = 0\ndegree 2: constructible'), (2.7, 7, RED, 'c³ + c² - 2c - 1 = 0\ndegree 3: not constructible')):
+        c.plot(x0 + np.cos(t), np.sin(t), color=GREY, lw=1); k = np.arange(n + 1) * 2 * np.pi / n; c.plot(x0 + np.cos(k), np.sin(k), 'o-', color=col, lw=2.2, ms=5)
+        z = 2 * np.pi / n; c.plot([x0, x0 + 1], [0, 0], color=INK, lw=1); c.plot([x0 + np.cos(z)] * 2, [0, np.sin(z)], color=INK, lw=1, ls='--'); c.plot([x0, x0 + np.cos(z)], [0, 0], color=ORANGE, lw=4); c.text(x0 + np.cos(z) / 2, -.2, 'c/2', ha='center', color=ORANGE, fontsize=12); c.text(x0, -1.6, l, ha='center', color=col, fontsize=11)
+    c.set_aspect('equal'); c.axis('off'); c.set_ylim(-1.75, 1.15); c.set_title('c = 2cos(2π/n) for n = 5 and n = 7')
+    plt.tight_layout()
+    save('H4055-1-minimal-polynomial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

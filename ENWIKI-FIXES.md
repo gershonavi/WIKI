@@ -8208,3 +8208,7 @@ Status: proposed, not yet edited.
 - Uses, dairy testing: the text says that milk with a freezing point depression "of over 0.509 °C" is considered unadulterated; the sentence should make clear that this is the depression (a freezing point of −0.509 °C), and the source is an archived industry document.
 - The text cites "Ge and Wang (2010)", while the reference list gives 2009.
 - Status: proposed, not yet edited.
+
+## 1963. Minimal polynomial (field theory)
+- No factual error found in "Minimal polynomial (field theory)" at the time of writing.
+- Status: proposed, not yet edited.
