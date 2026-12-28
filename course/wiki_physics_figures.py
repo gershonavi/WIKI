@@ -73956,6 +73956,19 @@ def _h5030():
     plt.tight_layout()
     save('H5030-1-torque')
 
+@fig('H4032-1-group-velocity')
+def _h4032():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; k = np.linspace(.35, 1.65, 700); A = np.exp(-(k - 1) ** 2 / (2 * .085 ** 2)); x = np.linspace(-45, 95, 2200)
+    for i, t in enumerate((0, 20 * np.pi / 3, 40 * np.pi / 3)):
+        y = np.real(np.exp(1j * (np.outer(x, k) - np.sqrt(k) * t)) @ A); y /= A.sum(); a.plot(x, y - 2.3 * i, color=INK, lw=1.2)
+        xc, xg = t, t / 2; a.plot([xc], [np.interp(xc, x, y) - 2.3 * i], 'o', color=BLUE, ms=8); a.plot([xg], [1.15 - 2.3 * i], 'v', color=RED, ms=9)
+    a.plot([0, 40 * np.pi / 3], [1, 1 - 4.6], color=BLUE, lw=1, ls=':'); a.plot([0, 20 * np.pi / 3], [1.15, 1.15 - 4.6], color=RED, lw=1, ls=':'); a.set_yticks([]); a.set_xlabel('distance'); a.set_title('Deep-water packet: crest (blue), packet (red)'); a.set_ylim(-6, 2)
+    b = ax[1]; l = np.geomspace(2e-3, 1, 400); q = 2 * np.pi / l; g, s = 9.81, .0728 / 998; w = np.sqrt(g * q + s * q ** 3)
+    b.loglog(l * 100, w / q, color=BLUE, lw=2.3, label='phase velocity'); b.loglog(l * 100, (g + 3 * s * q * q) / (2 * w), color=RED, lw=2.3, label='group velocity'); b.axvline(1.71, color=GREY, ls=':'); b.text(1.85, .75, '1.7 cm', color=GREY); b.set_xlabel('wavelength (cm)'); b.set_ylabel('m/s'); b.set_yticks([.2, .5, 1]); b.set_yticklabels(['0.2', '0.5', '1']); b.minorticks_off(); b.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, .0)); b.set_ylim(.12, 1.4); b.set_title('Waves on water')
+    r = ax[2]; r.errorbar([0], [1.758], yerr=[.02], fmt='o', color=INK, capsize=7, ms=9, lw=2); r.plot([1], [1.767], 's', color=RED, ms=11); r.plot([2], [1.64], 's', color=BLUE, ms=11); r.axhspan(1.738, 1.778, color=GREY, alpha=.2); r.set_xlim(-.6, 2.6); r.set_ylim(1.6, 1.82); r.set_xticks([0, 1, 2]); r.set_xticklabels(['Michelson 1885', 'group index', 'refractive index']); r.set_ylabel('speed in vacuum / speed in liquid'); r.set_title('Carbon disulfide')
+    plt.tight_layout()
+    save('H4032-1-group-velocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

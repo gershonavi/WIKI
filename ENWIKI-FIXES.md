@@ -7937,3 +7937,7 @@ Status: proposed, not yet edited.
 ## 1898. Torque
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1899. Group velocity
+- No errors found.
+- Status: proposed, not yet edited.
