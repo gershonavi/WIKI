@@ -6295,3 +6295,7 @@ Status: proposed, not yet edited.
 ## 1496. Rayleigh–Taylor instability
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1497. Regularization (physics)
+- No errors found.
+- Status: proposed, not yet edited.

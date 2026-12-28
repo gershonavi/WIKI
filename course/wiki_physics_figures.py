@@ -65938,6 +65938,38 @@ def _l4438():
     plt.tight_layout()
     save('L4438-1-rayleigh-taylor')
 
+@fig('L4439-1-regularization')
+def _l4439():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    L = np.logspace(0, 4, 300)
+    I = lambda L, m: np.log(1 + L**2 / m**2) + m**2 / (L**2 + m**2) - 1
+    a.semilogx(L, I(L, 1), color=BLUE, lw=2, label='integral, mass 1')
+    a.semilogx(L, I(L, 2), color=GREEN, lw=2, label='integral, mass 2')
+    a.semilogx(L, I(L, 1) - I(L, 2), color=RED, lw=2, label='difference')
+    a.axhline(np.log(4), color=RED, ls=':'); a.text(300, 2.0, 'ln 4 = 1.386', color=RED, fontsize=9)
+    a.set_xlabel('cutoff'); a.set_ylabel('value (in units of π²)'); a.legend(fontsize=9)
+    a.set_title('Each integral diverges, the difference does not')
+    b = ax[1]
+    e = np.linspace(0.05, 1.6, 60); n = np.arange(1, 2000)
+    s1 = [np.sum(n * np.exp(-x * n)) - 1 / x**2 for x in e]
+    s2 = [np.sum(n * np.exp(-(x * n)**2)) - 1 / (2 * x**2) for x in e]
+    b.plot(e, s1, color=BLUE, lw=2, label='exponential regulator')
+    b.plot(e, s2, color=GREEN, lw=2, label='Gaussian regulator')
+    b.axhline(-1 / 12, color=RED, ls=':'); b.text(1.3, -0.0826, '-1/12', color=RED, fontsize=10)
+    b.set_xlabel('regulator'); b.set_ylabel('1 + 2 + 3 + ... minus divergent part'); b.legend(fontsize=9)
+    b.set_title('Two regulators, one finite answer')
+    c = ax[2]
+    r = np.logspace(-3.3, 1, 100)
+    c.loglog(r, 0.71998 / r, color=BLUE, lw=2, label='field energy outside radius r')
+    c.axhline(0.511, color=RED, ls='--', label='electron rest energy')
+    c.plot([1.409], [0.511], 'o', color=RED); c.text(1.2, 0.8, '1.41 fm', fontsize=9)
+    c.plot([1e-3], [720], 'o', color=BLUE); c.text(1.3e-3, 760, '0.001 fm: 720 MeV', fontsize=9)
+    c.set_xlabel('radius of the charge (fm)'); c.set_ylabel('energy (MeV)'); c.legend(fontsize=9, loc='lower left')
+    c.set_title('The classical point electron')
+    plt.tight_layout()
+    save('L4439-1-regularization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
