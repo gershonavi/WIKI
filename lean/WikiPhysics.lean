@@ -1880,3 +1880,4 @@ import WikiPhysics.TorqueBasics
 import WikiPhysics.LewisNumber
 import WikiPhysics.GroupVelocityMain
 import WikiPhysics.ModularGroupBasics
+import WikiPhysics.GellMannNishijima
