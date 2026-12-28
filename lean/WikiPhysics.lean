@@ -1668,3 +1668,4 @@ import WikiPhysics.DeepInelasticScattering
 import WikiPhysics.TransactionalInterpretation
 import WikiPhysics.PhilosophyOfPhysicsBasics
 import WikiPhysics.LaserPumping
+import WikiPhysics.ChemicalPotentialBasics
