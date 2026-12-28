@@ -8157,3 +8157,8 @@ Status: proposed, not yet edited.
 ## 1951. Fermat number
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1952. Arithmetic function
+- Section on prime-counting functions: the two Chebyshev functions are introduced together as sums of logarithms of the primes not exceeding x. That is right for ϑ(x); ψ(x) sums log p over all prime powers p^k ≤ x (it is the summatory function of Λ). To be checked against the current wording before editing.
+- References: "Ramannujan" is a misspelling of "Ramanujan" in one entry.
+- Status: proposed, not yet edited.

@@ -74989,6 +74989,26 @@ def _h4051():
     plt.tight_layout()
     save('H4051-1-fermat-number')
 
+@fig('H5038-1-arithmetic')
+def _h5038():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); N = 1200; d = np.zeros(N + 1); ph = np.arange(N + 1, dtype=float)
+    for k in range(1, N + 1): d[k::k] += 1
+    for p in range(2, N + 1):
+        if d[p] == 2: ph[p::p] *= 1 - 1 / p
+    n = np.arange(1, N + 1); a = ax[0]; M = 300; a.plot(n[:M], d[1:M + 1], '.', color=BLUE, ms=6); av = np.cumsum(d[1:]) / n; a.plot(n[:M], av[:M], color=RED, lw=2.6); a.text(150, 7.1, 'average up to $n$', color=RED, fontsize=12, bbox=dict(fc='white', ec='none', pad=1, alpha=.85))
+    a.set_xlabel('$n$'); a.set_ylabel('$d(n)$'); a.set_title('Number of divisors: wild values, smooth average')
+    b = ax[1]; even = n % 2 == 0; b.plot(n[~even], (ph[1:] / n)[~even], '.', color=BLUE, ms=4); b.plot(n[even], (ph[1:] / n)[even], '.', color=GREEN, ms=4); b.axhline(6 / np.pi ** 2, color=RED, lw=1.8, ls='--')
+    b.text(1215, .61, 'mean\n$6/\\pi^2$', color=RED, fontsize=11, va='center'); b.text(1215, .9, 'odd', color=BLUE, fontsize=12); b.text(1215, .4, 'even', color=GREEN, fontsize=12); b.set_xlim(0, 1380); b.set_ylim(.15, 1.02); b.set_xlabel('$n$'); b.set_ylabel('$\\varphi(n)/n$'); b.set_title("Euler's function divided by $n$")
+    q = ax[2]; q.axis('off'); q.set_xlim(0, 10); q.set_ylim(0, 8)
+    rows = ((6.3, ('$\\mu$', '$\\varepsilon$'), None), (5.0, ('$\\varepsilon$', '$\\mathbf{1}$', '$d$'), None), (3.7, ('$\\varphi$', '$\\mathrm{id}$', '$\\sigma$'), None), (2.4, ('$\\lambda$', '1 on squares,\n0 elsewhere'), None), (1.1, ('$\\Lambda$', '$\\ln$'), None))
+    for y, items, _ in rows:
+        for i, s in enumerate(items):
+            q.text(1.4 + 3.1 * i, y, s, fontsize=20 if '$' in s else 12, ha='center', va='center')
+            if i: arrow(q, (1.4 + 3.1 * (i - 1) + .6, y), (1.4 + 3.1 * i - (.6 if '$' in s else 1.45), y), c=BLUE, lw=2, ms=16); q.text(1.4 + 3.1 * i - 1.55, y + .25, '$*\\,\\mathbf{1}$', color=BLUE, fontsize=12, ha='center')
+    q.set_title('Sum over divisors ($\\rightarrow$);\nconvolution with $\\mu$ goes back')
+    plt.tight_layout()
+    save('H5038-1-arithmetic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
