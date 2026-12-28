@@ -1911,3 +1911,4 @@ import WikiPhysics.OnsagerReciprocal
 import WikiPhysics.NonlinearSchrodinger
 import WikiPhysics.MultiplicativeFunctionMain
 import WikiPhysics.TranscendentalNumberMain
+import WikiPhysics.Sonochemistry
