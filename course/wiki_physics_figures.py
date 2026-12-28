@@ -69770,6 +69770,21 @@ def _l4463():
     c.set_ylim(0, 32); c.set_xlabel('energy quanta shared by three oscillators'); c.set_ylabel('number of ways'); c.set_title('Coefficients of 1/(1 − z)³')
     save('L4463-1-charles-galton-darwin')
 
+@fig('L2361-1-clathrate-hydrate')
+def _l2361():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    n = np.linspace(5.6, 6.5, 200); ax[0].plot(n, 575 / n, color=BLUE, lw=2.5); ax[0].axhline(100, color='gray', ls=':'); ax[0].plot([5.75], [100], 'D', color='black', ms=9, label='all cages full: 46/8 = 5.75'); ax[0].errorbar([5.99], [575 / 5.99], xerr=[0.07], fmt='o', color=RED, ms=9, capsize=5, label='measured: 5.99 +/- 0.07')
+    ax[0].set_xlabel('water molecules per methane'); ax[0].set_ylabel('cages filled (%)'); ax[0].set_title('Methane hydrate, structure I'); ax[0].legend(fontsize=10); ax[0].set_ylim(87, 105)
+    T = np.linspace(0, 20, 100); P = 2.6 * np.exp(0.105 * T + 0.0004 * T ** 2); depth = P * 100
+    ax[1].plot(T, depth, color=RED, lw=2.5, label='stability limit (approximate)'); ax[1].fill_betweenx(depth, 0, T, color=BLUE, alpha=0.15); d = np.linspace(0, 2000, 300); w = 2.5 + 15.5 * np.exp(-d / 330); ax[1].plot(w, d, color=BLUE, lw=2.5, label='temperature in the sea')
+    dd = np.linspace(2000, 2450, 20); ax[1].plot(2.5 + (dd - 2000) * 0.045, dd, color='brown', lw=2.5, label='below the sea floor'); ax[1].axhline(2000, color='brown', ls='--', lw=1); ax[1].text(5.6, 1950, 'sea floor', fontsize=10, color='brown'); ax[1].text(1.0, 1450, 'hydrate\nstable', fontsize=11, color=BLUE)
+    ax[1].set_ylim(2500, 0); ax[1].set_xlim(0, 20); ax[1].set_xlabel('temperature (C)'); ax[1].set_ylabel('depth (m)'); ax[1].set_title('Where it can exist'); ax[1].legend(fontsize=9, loc='lower right', bbox_to_anchor=(1.0, 0.22))
+    lab = ['sI\n46 water', 'sII\n136 water', 'sH\n34 water']; s = np.array([2, 16, 3]); m = np.array([0, 0, 2]); L = np.array([6, 8, 1])
+    ax[2].bar(lab, s, color=BLUE, label='small cage, 20 water'); ax[2].bar(lab, m, bottom=s, color=GREEN, label='medium cage, 20 water'); ax[2].bar(lab, L, bottom=s + m, color=RED, label='large cage, 24 / 28 / 36 water')
+    ax[2].set_ylabel('cages per unit cell'); ax[2].set_title('Three ways to pack the cages'); ax[2].legend(fontsize=10, loc='upper right'); ax[2].set_ylim(0, 33)
+    plt.tight_layout()
+    save('L2361-1-clathrate-hydrate')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

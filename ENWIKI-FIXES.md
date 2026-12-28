@@ -7051,3 +7051,7 @@ Status: proposed, not yet edited.
 ## 1682. Charles Galton Darwin
 - The infobox gives the term as Director of the National Physical Laboratory as "1949–1938"; it should read 1938–1949.
 - Status: proposed, not yet edited.
+
+## 1683. Clathrate hydrate
+- Type H: the text speaks of "two small ones of different types" while the cages listed for the unit cell are three 5^12 cages, two 4^3 5^6 6^3 cages and one 5^12 6^8 cage; the wording should say two different kinds of small cage, five in number.
+- Status: proposed, not yet edited.
