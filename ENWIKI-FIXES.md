@@ -7847,3 +7847,7 @@ Status: proposed, not yet edited.
 ## 1876. Binomial coefficient
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1877. Dirichlet character
+- No errors found.
+- Status: proposed, not yet edited.

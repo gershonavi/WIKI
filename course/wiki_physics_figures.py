@@ -73517,6 +73517,22 @@ def _h4023():
     plt.tight_layout()
     save('H4023-1-binomial-coefficient')
 
+@fig('H4024-1-dirichlet-character')
+def _h4024():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; C = {1: BLUE, 2: ORANGE, 3: GREEN, 4: RED}; L = {1: 0, 2: 1, 4: 2, 3: 3}
+    for k in range(4):
+        X, Y = (k % 2) * 3.5, -(k // 2) * 3.1; t = np.linspace(0, 2 * np.pi, 100); a.plot(X + np.cos(t), Y + np.sin(t), color=GREY, lw=1); G = {}
+        for n in (1, 2, 3, 4): G.setdefault((k * L[n]) % 4, []).append(n)
+        for e, ns in G.items(): z = 1j ** e; arrow(a, (X, Y), (X + z.real, Y + z.imag), c=C[ns[0]] if len(ns) == 1 else INK, lw=2.4, ms=15); a.text(X + (1.24 if len(ns) < 3 else 1.5) * z.real, Y + 1.2 * z.imag, ','.join(map(str, ns)), ha='center', va='center', fontsize=12, color=C[ns[0]] if len(ns) == 1 else INK)
+        a.text(X - .95, Y + .98, f'$\\chi_{k}$', fontsize=15, ha='center')
+    a.set_xlim(-1.5, 5.2); a.set_ylim(-4.6, 1.4); a.set_aspect('equal'); a.axis('off'); a.set_title('The four characters modulo 5')
+    b = ax[1]; q = 101; sq = {x * x % q for x in range(1, q)}; v = np.array([0] + [1 if n in sq else -1 for n in range(1, q)]); S = np.cumsum(np.concatenate([v, v, [0]])); b.plot(range(len(S)), S, color=BLUE, lw=1.8, drawstyle='steps-post'); B = np.sqrt(q) * np.log(q); b.axhline(B, color=RED, ls='--'); b.axhline(-B, color=RED, ls='--'); b.text(5, B - 5, r'bound $\sqrt{q}\,\ln q$', color=RED, fontsize=12); b.axvline(101, color=GREY, ls=':'); b.text(103, -40, 'one period', fontsize=10); b.set_ylim(-52, 52); b.set_xlabel('$N$'); b.set_ylabel(r'$\sum_{n\leq N}\chi(n)$'); b.set_title('Quadratic character modulo 101')
+    r = ax[2]; c = [19617, 19665, 19621, 19593]; r.bar(['1', '3', '7', '9'], c, color=[BLUE, ORANGE, GREEN, RED], width=.6)
+    for i, x in enumerate(c): r.text(i, x + 300, f'{x:,}', ha='center', fontsize=12)
+    r.set_ylim(0, 23500); r.set_xlabel('last digit'); r.set_ylabel('primes below one million'); r.set_title('Primes share the classes equally')
+    plt.tight_layout()
+    save('H4024-1-dirichlet-character')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
