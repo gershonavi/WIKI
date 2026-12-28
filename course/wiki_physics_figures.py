@@ -70409,6 +70409,27 @@ def _h2069():
     plt.tight_layout()
     save('H2069-1-euler-characteristic')
 
+@fig('L4472-1-indium-antimonide')
+def _l4472():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.linspace(0.1, 1.8, 200); a.plot(E, 1 / (1 + 23.3 / 3 * (2 / E + 1 / (E + 0.5))), color=BLUE, lw=2.2, label='Kane model (typical parameters)')
+    for n, g, m in [('InSb', 0.235, 0.0135), ('InAs', 0.417, 0.026), ('InP', 1.42, 0.080), ('GaAs', 1.52, 0.067)]:
+        a.plot([g], [m], 'o', color=RED, ms=9); a.text(g + 0.04, m - 0.006, n, fontsize=11)
+    a.plot([], [], 'o', color=RED, label='measured'); a.set_ylim(0, 0.1); a.set_xlabel('band gap (eV)'); a.set_ylabel('electron mass / free electron mass'); a.legend(fontsize=9, loc='upper left'); a.set_title('A narrow gap makes electrons light')
+    b = ax[1]
+    T = np.linspace(4, 300, 200); g = 0.24 - 6e-4 * T**2 / (T + 500)
+    b.plot(T, 1.2398 / g, color=BLUE, lw=2.4, label='longest detectable wavelength'); b.axhspan(3, 5, color='gold', alpha=0.35, label='atmospheric window 3–5 µm')
+    for t in (80, 300): v = 1.2398 / (0.24 - 6e-4 * t**2 / (t + 500)); b.plot([t], [v], 'o', color=RED); b.text(t - 8, v + 0.25, f'{v:.1f} µm', ha='right' if t > 200 else 'center')
+    b.set_ylim(2, 9); b.set_xlabel('temperature (K)'); b.set_ylabel('wavelength (µm)'); b.legend(fontsize=9, loc='upper left'); b.set_title('What an InSb detector sees')
+    c = ax[2]
+    c.axhspan(31, 39, color=GREEN, alpha=0.3, label='measured in a quantum well: 35 ± 4')
+    c.bar([0, 1, 2], [2, 35.0, 49.2], 0.5, color=['lightgray', BLUE, 'lightgray'])
+    for x, v in zip([0, 1, 2], ['2', '35.0', '49']): c.text(x, float(v) + 1, v, ha='center')
+    c.set_xticks([0, 1, 2]); c.set_xticklabels(['free\nelectron', 'Kane model, gap\nfrom the mass', 'Kane model,\nbulk crystal']); c.set_ylim(0, 65); c.set_ylabel('magnitude of the g-factor'); c.legend(fontsize=9, loc='upper left'); c.set_title('One gap, two predictions')
+    plt.tight_layout()
+    save('L4472-1-indium-antimonide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
