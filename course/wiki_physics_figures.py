@@ -74564,6 +74564,20 @@ def _l9009():
     plt.tight_layout()
     save('L9009-1-newcomb')
 
+@fig('L6122-1-optical-theorem')
+def _l6122():
+    from scipy.special import jv, yv
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.15, 1, 1]}); a = ax[0]
+    k = 2 * np.pi; R0 = 1.2; x = np.linspace(-5, 14, 420); y = np.linspace(-5, 5, 240); X, Y = np.meshgrid(x, y); r = np.hypot(X, Y); th = np.arctan2(Y, X); psi = np.exp(1j * k * X)
+    for m in range(-14, 15): cm = -(1j**m) * jv(m, k * R0) / (jv(m, k * R0) + 1j * yv(m, k * R0)); psi = psi + cm * (jv(m, k * np.maximum(r, R0)) + 1j * yv(m, k * np.maximum(r, R0))) * np.exp(1j * m * th)
+    I = np.abs(psi)**2; I[r < R0] = np.nan; a.imshow(I, extent=[-5, 14, -5, 5], origin='lower', cmap='Blues_r', vmin=0, vmax=2, aspect='auto'); a.add_patch(plt.Circle((0, 0), R0, color='k')); a.text(6.5, 3.6, 'shadow behind the target', color='white', fontsize=12, ha='center', bbox=dict(fc='#222222', ec='none', alpha=0.6)); a.set_xlabel('distance (wavelengths)'); a.set_ylabel('distance (wavelengths)'); a.set_title('Intensity around a cylinder')
+    a = ax[1]; t = np.linspace(0, 0.2, 100); s0 = 1.01 * 110.6**2 / 19.572; a.semilogy(t[t > 0.012], s0 * np.exp(-20.36 * t[t > 0.012]), color=BLUE, lw=2.8, label='measured region'); a.semilogy(t[t < 0.014], s0 * np.exp(-20.36 * t[t < 0.014]), color=RED, lw=2.4, ls='--', label='extended to zero angle'); a.plot(0, s0, 'o', color=RED, ms=10); a.text(0.008, s0 * 1.08, 'height gives the total: 110.6 mb', color=RED, fontsize=11); a.text(0.012, 60, 'area gives\nelastic: 31.0 mb', color=BLUE, fontsize=11); a.fill_between(t, 1, s0 * np.exp(-20.36 * t), color=BLUE, alpha=0.1); a.set_ylim(8, 1200); a.set_xlabel('momentum transfer squared (GeV$^2$)'); a.set_ylabel('elastic rate (mb per GeV$^2$)'); a.set_title('Protons at 13 TeV'); a.legend(fontsize=11, loc='lower left')
+    a = ax[2]; ka = np.linspace(0.3, 30, 200); Q = []
+    for q in ka: m = np.arange(-int(q) - 14, int(q) + 15); j, yy = jv(m, q), yv(m, q); Q.append(2 / q * np.sum(j**2 / (j**2 + yy**2)))
+    a.plot(ka, Q, color=BLUE, lw=2.6); a.axhline(2, color=RED, ls='--', lw=2); a.axhline(1, color='gray', ls=':', lw=2); a.text(12, 1.76, 'limit: twice the width', color=RED, fontsize=11); a.text(12, 1.05, 'geometric shadow', color='#555555', fontsize=11); a.set_ylim(0, 4.2); a.set_xlabel('size of the target (circumference / wavelength)'); a.set_ylabel('removed from the beam / width'); a.set_title('A large target removes twice its size')
+    plt.tight_layout()
+    save('L6122-1-optical-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -8056,3 +8056,7 @@ Status: proposed, not yet edited.
 ## 1927. Simon Newcomb
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1928. Optical theorem
+- The reference to Jackson, Classical Electrodynamics (3rd ed.), names "Hamilton Printing Company" as the publisher; that is the printer, the publisher is Wiley.
+- Status: proposed, not yet edited.
