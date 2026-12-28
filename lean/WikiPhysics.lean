@@ -1632,3 +1632,4 @@ import WikiPhysics.PhaseTransitionBasics
 import WikiPhysics.BubbleChamber
 import WikiPhysics.TriplePointPhases
 import WikiPhysics.MolarVolume
+import WikiPhysics.OperationalDefinition
