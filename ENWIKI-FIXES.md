@@ -6500,3 +6500,7 @@ Status: proposed, not yet edited.
 ## 1547. Relativistic quantum chemistry
 - The article places the 4d-5s absorption of silver in the violet/blue range and not in the ultraviolet. The interband threshold of silver is at about 3.9 eV (about 320 nm), in the near ultraviolet, which is why silver looks white; to be corrected with a source.
 - Status: proposed, not yet edited.
+
+## 1548. Conformal anomaly
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.

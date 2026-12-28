@@ -67021,6 +67021,28 @@ def _l3466():
     plt.tight_layout()
     save('L3466-1-relativistic')
 
+@fig('L2333-1-conformal-anomaly')
+def _l2333():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    L = np.logspace(0.15, 6, 300)
+    for k, c in [(1.0, BLUE), (10.0, RED)]:
+        m = L > 1.4 * k
+        ax[0].semilogx(L[m], 4 * np.pi / np.log(1 + (L[m] / k) ** 2), color=c, lw=2.5, label=f'bound state of size 1/{k:g}')
+    ax[0].axhline(2, color='gray', ls='--', lw=1.5, label='classical: a constant')
+    ax[0].set_ylim(0, 6); ax[0].set_xlabel('resolution (momentum cutoff)'); ax[0].set_ylabel('coupling g'); ax[0].set_title('A pure number turns into a length'); ax[0].legend(fontsize=10)
+    e = np.linspace(0.02, 2, 200); x = np.exp(-e)
+    ax[1].plot(e, x / (1 - x) ** 2 - 1 / e ** 2, color=BLUE, lw=2.5); ax[1].axhline(-1 / 12, color=RED, ls='--', lw=1.5)
+    ax[1].text(0.9, -1 / 12 + 0.0006, '-1/12', color=RED, fontsize=12)
+    for q in (1.0, 0.5): z = np.exp(-q); ax[1].plot(q, z / (1 - z) ** 2 - 1 / q ** 2, 'ko')
+    ax[1].text(1.05, -0.0807, '-0.0793', fontsize=11); ax[1].text(0.55, -0.0833 + 0.0003, '-0.0823', fontsize=11)
+    ax[1].set_xlabel('cutoff parameter'); ax[1].set_ylabel('sum of n exp(-cutoff n), minus 1/cutoff$^2$'); ax[1].set_title('What is left of the zero-point energy')
+    v = [34, 29, 20, 17]; n = ['gluon motion', 'quark motion', 'trace anomaly', 'quark masses']; cc = [BLUE, GREEN, RED, 'gray']
+    ax[2].barh(range(4), v, color=cc, height=0.6); ax[2].set_yticks(range(4)); ax[2].set_yticklabels(n); ax[2].invert_yaxis()
+    for i, q in enumerate(v): ax[2].text(q + 0.7, i, f'{q}%', va='center', fontsize=12)
+    ax[2].set_xlim(0, 42); ax[2].set_xlabel('share of the proton mass'); ax[2].set_title('Where the proton mass sits')
+    plt.tight_layout()
+    save('L2333-1-conformal-anomaly')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
