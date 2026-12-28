@@ -25,10 +25,24 @@
 :<math>\mathbf v\cdot\boldsymbol\sigma\ \to\ U\,(\mathbf v\cdot\boldsymbol\sigma)\,U^\dagger</math>
 שומרת על הדטרמיננטה, כלומר על האורך. היא אפוא סיבוב. <math>U</math> ו-<math>-U</math> נותנים '''אותו''' סיבוב, כי הסימן מופיע פעמיים. לכן
 :<math>SO(3) = SU(2)/\{1,-1\}.</math>
+=== הנוסחה המפורשת ===
+כלל הכפל של מטריצות פאולי, בצורה אחת: <math>(\mathbf a\cdot\boldsymbol\sigma)(\mathbf b\cdot\boldsymbol\sigma)=\mathbf a\cdot\mathbf b+i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma</math>. נסמן <math>c=\cos\frac\theta2</math>, <math>s=\sin\frac\theta2</math>, ונפתח את <math>(c-is\,\hat{\mathbf n}\cdot\boldsymbol\sigma)(\mathbf v\cdot\boldsymbol\sigma)(c+is\,\hat{\mathbf n}\cdot\boldsymbol\sigma)</math>.
+# האיבר בלי <math>\hat{\mathbf n}</math>: <math>c^2\,\mathbf v</math>.
+# איברים עם <math>\hat{\mathbf n}</math> אחד: <math>-ics\,[\hat{\mathbf n}\cdot\boldsymbol\sigma,\mathbf v\cdot\boldsymbol\sigma]=2cs\,(\hat{\mathbf n}\times\mathbf v)\cdot\boldsymbol\sigma</math>.
+# האיבר עם שניים: <math>s^2(\hat{\mathbf n}\cdot\boldsymbol\sigma)(\mathbf v\cdot\boldsymbol\sigma)(\hat{\mathbf n}\cdot\boldsymbol\sigma)=s^2\left[2(\hat{\mathbf n}\cdot\mathbf v)\hat{\mathbf n}-\mathbf v\right]\cdot\boldsymbol\sigma</math>.
+מחברים, עם <math>c^2-s^2=\cos\theta</math>, <math>2cs=\sin\theta</math>, <math>2s^2=1-\cos\theta</math>:
+:<math>\mathbf v'=\mathbf v\cos\theta+(\hat{\mathbf n}\times\mathbf v)\sin\theta+\hat{\mathbf n}(\hat{\mathbf n}\cdot\mathbf v)(1-\cos\theta).</math>
+זו נוסחת הסיבוב של [[נוסחת הסיבוב של רודריגס|רודריגס]]. מהמכפלות נעלמו חצאי הזוויות, כל אחת מהן הופיעה בזוג, והסיבוב במרחב הוא ב-<math>\theta</math> שלמה. '''בדיקה:''' <math>\hat{\mathbf n}=\hat z</math>, <math>\mathbf v=\hat x</math>, <math>\theta=90^\circ</math>: נשאר <math>\hat z\times\hat x=\hat y</math>.
+
+=== מ-S³ לספירה: העתקת הופף ===
+מצב של ספין חצי הוא זוג <math>(a,b)</math> עם <math>|a|^2+|b|^2=1</math>, אותה נקודה על <math>S^3</math> שמתארת את <math>U</math>. לאיזה כיוון במרחב הוא מצביע? הממוצעים של שלוש מטריצות פאולי הם
+:<math>\langle\sigma_x\rangle=2\operatorname{Re}(\bar ab),\quad\langle\sigma_y\rangle=2\operatorname{Im}(\bar ab),\quad\langle\sigma_z\rangle=|a|^2-|b|^2 .</math>
+סכום הריבועים הוא <math>4|a|^2|b|^2+(|a|^2-|b|^2)^2=(|a|^2+|b|^2)^2=1</math>, וזה תמיד וקטור יחידה. '''דוגמה:''' <math>(a,b)=\frac{(1,i)}{\sqrt2}</math> נותן <math>\bar ab=\frac i2</math>, כלומר <math>(0,1,0)</math>: הספין מצביע לאורך <math>y</math>. כפל של שני הרכיבים באותה פאזה אינו משנה דבר. לכן מעל כל כיוון על [[ספירת בלוך]] יושב '''מעגל''' שלם של נקודות ב-<math>S^3</math>. שלושה ממדים פחות אחד: שניים. סיבוב מלא מזיז לאורך המעגל הזה חצי הקף, אל <math>-1</math>.
+
 === דוגמה: שני סיבובים של 90 מעלות ===
 קודם סביב <math>z</math>, אחר כך סביב <math>x</math>. איזה סיבוב יחיד מתקבל? במטריצות <math>3\times3</math> זה מסורבל. כאן, עם <math>\cos45^\circ = \sin45^\circ = \tfrac1{\sqrt2}</math>:
 :<math>U = \tfrac12(1-i\sigma_x)(1-i\sigma_z) = \tfrac12\left(1-i\sigma_x-i\sigma_z-\sigma_x\sigma_z\right).</math>
-מ-<math>\sigma_x\sigma_z = -i\sigma_y</math> מקבלים <math>U = \tfrac12-\tfrac i2(\sigma_x-\sigma_y+\sigma_z)</math>. קוראים: <math>\cos\tfrac\theta2 = \tfrac12</math>, ולכן '''120 מעלות''', סביב הציר <math>(1,-1,1)</math>, אלכסון של קובייה. בסדר ההפוך הציר הוא <math>(1,1,1)</math>. כך מחשבים סיבובים בגרפיקה ממוחשבת ובלוויינים.
+מ-<math>\sigma_x\sigma_z = -i\sigma_y</math> מקבלים <math>U = \tfrac12-\tfrac i2(\sigma_x-\sigma_y+\sigma_z)</math>. קוראים: <math>\cos\tfrac\theta2 = \tfrac12</math>, ולכן '''120 מעלות''', סביב הציר <math>(1,-1,1)</math>, אלכסון של קובייה. בסדר ההפוך הציר הוא <math>(1,1,1)</math>: אותה זווית, ציר אחר. כך מחשבים סיבובים בגרפיקה ממוחשבת ובלוויינים.
 
 === הוכחה בכוס קפה ===
 החזיקו כוס על כף היד וסובבו אותה 360 מעלות, בלי לשפוך. היד מעוקמת. המשיכו '''עוד''' 360 באותו כיוון, מעל הראש, והיד חזרה למקומה. מסלול של סיבוב אחד ב-<math>SO(3)</math> אינו ניתן לכיווץ, ומסלול של שניים כן. <math>SU(2)</math> זוכרת אם עשינו מספר זוגי או אי-זוגי.
@@ -53,20 +67,40 @@
 
 '''חיבור.''' שני ספינים חצי: <math>2\times2 = 3+1</math>, טריפלט וסינגלט. ובכלל, מ-<math>j_1</math> ו-<math>j_2</math> מקבלים כל <math>j</math> מ-<math>|j_1-j_2|</math> עד <math>j_1+j_2</math>. ראו [[צימוד תנעים זוויתיים]]. '''בדיקה:''' <math>j_1 = 1</math>, <math>j_2 = \tfrac12</math>: <math>3\times2 = 6 = 4+2</math>.
 
+=== המטריצות של כל ספין ===
+המשרעת של צעד בסולם נקבעת מאורך. <math>J_-J_+=\mathbf J^2-J_z^2-J_z</math>, ולכן <math>|J_+|m\rangle|^2=j(j+1)-m(m+1)</math>:
+:<math>J_\pm|j,m\rangle=\sqrt{j(j+1)-m(m\pm1)}\;|j,m\pm1\rangle .</math>
+'''דוגמה: ספין 1.''' מ-<math>m=0</math> ל-1: <math>\sqrt{2-0}=\sqrt2</math>. מ-<math>-1</math> ל-0: <math>\sqrt{2-0}=\sqrt2</math>. מ-1: <math>\sqrt{2-2}=0</math>, והסולם נעצר. מכאן
+:<math>J_x=\frac{J_++J_-}2=\frac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.</math>
+הערכים העצמיים שלה הם <math>1,0,-1</math>, כמו של <math>J_z</math>, כפי שחייב להיות: אין כיוון מועדף.
+
+=== קרקטרים: לזהות הצגה לפי מספר אחד ===
+שני סיבובים באותה זווית סביב צירים שונים הם "אותו דבר" אחרי הטיית הראש. לכן די בעקבה של המטריצה, ה[[קרקטר (מתמטיקה)|קרקטר]]. בציר <math>z</math> המטריצה אלכסונית, והעקבה היא סכום הנדסי:
+:<math>\chi_j(\theta)=\sum_{m=-j}^je^{im\theta}=\frac{\sin\left((2j+1)\frac\theta2\right)}{\sin\frac\theta2}.</math>
+ל-<math>j=\tfrac12</math> זה <math>2\cos\frac\theta2</math>, ול-<math>j=1</math> <math>1+2\cos\theta</math>. '''כך מוכיחים את כלל החיבור:''' קרקטר של מכפלה הוא מכפלת הקרקטרים, ו-<math>\left(2\cos\tfrac\theta2\right)^2=2+2\cos\theta=1+(1+2\cos\theta)=\chi_0+\chi_1</math>. לכן שני ספינים חצי הם בדיוק סינגלט אחד וטריפלט אחד.
+
+'''ממוצע על כל החבורה.''' על <math>S^3</math> איברים בזווית <math>\theta</math> יושבים על כדור ברדיוס <math>\sin\frac\theta2</math>, ולכן משקלם <math>\frac1\pi\sin^2\frac\theta2\,d\theta</math>, עם <math>\theta</math> מ-0 עד <math>2\pi</math>. במשקל הזה הקרקטרים אורתוגונליים. '''בדיקה:''' <math>\frac1\pi\int_0^{2\pi}4\cos^2\tfrac\theta2\sin^2\tfrac\theta2\,d\theta=\frac1\pi\int_0^{2\pi}\sin^2\theta\,d\theta=1</math>. לפי מספר זה בודקים שהצגה אינה מתפרקת.
+
+=== ההצגה והצמודה שלה ===
+<math>\sigma_y\bar U\sigma_y=U</math> לכל <math>U</math>. '''בדיקה:''' ההחלפה ב-<math>\sigma_y</math> מחליפה את איברי האלכסון ומחליפה את האחרים בסימן הפוך, ולכן <math>\begin{pmatrix}\bar a&-b\\\bar b&a\end{pmatrix}\to\begin{pmatrix}a&-\bar b\\b&\bar a\end{pmatrix}</math>. כלומר ההצגה הצמודה היא אותה הצגה בבסיס אחר. ב-<math>SU(3)</math> זה לא נכון, ושם קווארק ואנטי-קווארק הם באמת שני סוגים. ב[[המודל הסטנדרטי|מודל הסטנדרטי]] התכונה הזאת מאפשרת לשדה [[מנגנון היגס|היגס]] '''אחד''' לתת מסה גם לקווארקים מסוג up וגם ל-down.
+
+=== תת-חבורות ===
+האיברים האלכסוניים <math>\operatorname{diag}(e^{i\alpha},e^{-i\alpha})</math> הם עותק של <math>U(1)</math>, הסיבובים סביב <math>z</math>. לכל חבורת סיבובים סופית מתאימה ב-<math>SU(2)</math> חבורה כפולה. לארבעת הסיבובים של מלבן (היחידה ושלושה חצאי סיבוב) מתאימים שמונת הקווטרניונים <math>\pm1,\pm i,\pm j,\pm k</math>. לסיבובי ה[[ארבעון]], הקובייה והעשרימון, 12, 24 ו-60, מתאימות חבורות של 24, 48 ו-120 איברים. הן ממיינות את רמות האנרגיה של אלקטרונים בגביש כשהספין חשוב.
+
 == איפה היא מופיעה בלי סיבובים ==
 === איזוספין ===
 פרוטון ונייטרון שוקלים כמעט אותו דבר, והכוח החזק מתייחס אליהם באופן שווה. [[ורנר הייזנברג|הייזנברג]] הציע ב-1932 לראות בהם שני מצבים של חלקיק אחד, ולסובב ביניהם ב"מרחב" מופשט. זהו [[איזוספין]]. הוא נותן מספרים:
 
-'''דוגמה.''' [[דאוטרון]] הוא בעל איזוספין 0, ופיון 1. בתהליך <math>pp\to d\pi^+</math> המצב ההתחלתי הוא איזוספין 1 בלבד. ב-<math>np\to d\pi^0</math> רק '''חצי''' ממנו הוא 1, והשאר 0. לכן הקצב הראשון גדול פי 2 מהשני. זה נמצא בניסוי.
+'''דוגמה.''' [[דאוטרון]] הוא בעל איזוספין 0, ופיון 1. בתהליך <math>pp\to d\pi^+</math> המצב ההתחלתי הוא איזוספין 1 בלבד. ב-<math>np\to d\pi^0</math> רק '''חצי''' ממנו הוא 1, והשאר 0. מדוע חצי? לפי כלל החיבור של שני ספינים חצי, <math>|np\rangle=\frac1{\sqrt2}\left(|1,0\rangle+|0,0\rangle\right)</math>: משרעת <math>\frac1{\sqrt2}</math> לכל רכיב, והסתברות <math>\frac12</math>. ל-<math>|pp\rangle=|1,1\rangle</math> אין רכיב שני. לכן הקצב הראשון גדול פי 2 מהשני. הניסוי מאשר זאת בקירוב; סטיות קטנות צפויות, כי הסימטריה עצמה אינה מדויקת: מסות הקווארקים ומטעניהם שונים.
 
 === הכוח החלש ===
-כאן <math>SU(2)</math> היא '''[[תורת כיול|סימטריית כיול]]''': אפשר לסובב בין אלקטרון לנייטרינו שלו בכל נקודה בנפרד. שלושת המחוללים נותנים שלושה שדות. אחרי הערבוב עם שדה נוסף הם נעשים <math>W^+</math>, <math>W^-</math> ו-<math>Z</math>. ראו [[האינטראקציה האלקטרו-חלשה]]. החבורה גדולה יותר, [[SU(3)]], מתארת את צבעי הקווארקים, ובתוכה כמה עותקים של <math>SU(2)</math>.
+כאן <math>SU(2)</math> היא '''[[תורת כיול|סימטריית כיול]]''': אפשר לסובב בין אלקטרון לנייטרינו שלו בכל נקודה בנפרד. שלושת המחוללים נותנים שלושה שדות. אחרי הערבוב עם שדה נוסף הם נעשים <math>W^+</math>, <math>W^-</math> ו-<math>Z</math>. ראו [[אינטראקציה אלקטרו-חלשה|האינטראקציה האלקטרו-חלשה]]. החבורה גדולה יותר, [[SU(3)]], מתארת את צבעי הקווארקים, ובתוכה כמה עותקים של <math>SU(2)</math>.
 
 === מחשוב קוונטי ===
-כל שער על קיוביט אחד הוא איבר של <math>SU(2)</math>, עד פאזה. מצב הקיוביט הוא נקודה על [[ספירת בלוך]], והשער מסובב אותה. שער אדמר הוא סיבוב של 180 מעלות סביב הציר שבין <math>x</math> ל-<math>z</math>.
+כל שער על קיוביט אחד הוא איבר של <math>SU(2)</math>, עד פאזה. מצב הקיוביט הוא נקודה על [[ספירת בלוך]], והשער מסובב אותה. שער אדמר הוא סיבוב של 180 מעלות סביב הציר שבין <math>x</math> ל-<math>z</math>. '''בדיקה:''' בנוסחה הכללית עם <math>\theta=180^\circ</math> ו-<math>\hat{\mathbf n}=\frac{(1,0,1)}{\sqrt2}</math> מתקבל <math>U=-\frac i{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}</math>, שער אדמר כפול הפאזה <math>-i</math>. הפעלתו פעמיים היא סיבוב של 360 מעלות: <math>U^2=-1</math>, ועד פאזה, היחידה.
 
 == אימות ==
-החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SU2Group.lean SU2Group.lean]. האקסיומה הניסיונית היא מחזור ההתאבכות של נייטרונים מסתובבים, <math>704^\circ\pm38^\circ</math>, עם השגיאה שפורסמה. מוכח ש-720 מעלות נמצא בתוך הפס וש-360 נמצא מחוץ לו. בנוסף נבדקו הסגירות של צורת המטריצה תחת כפל, הדטרמיננטה והקשר לכדור <math>S^3</math>, הסימן אחרי סיבוב אחד ושניים, יחס החילוף של מטריצות פאולי, הדוגמה של שני סיבובים, והקצה התחתון של הסולם. הסיווג המלא של ההצגות, ההעתקה ל-<math>SO(3)</math> והיחס של האיזוספין לא נבדקו.
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SU2Group.lean SU2Group.lean]. האקסיומה הניסיונית היא מחזור ההתאבכות של נייטרונים מסתובבים, <math>704^\circ\pm38^\circ</math>, עם השגיאה שפורסמה. מוכח ש-720 מעלות נמצא בתוך הפס וש-360 נמצא מחוץ לו. בנוסף נבדקו הסגירות של צורת המטריצה תחת כפל, הדטרמיננטה והקשר לכדור <math>S^3</math>, הסימן אחרי סיבוב אחד ושניים, יחס החילוף של מטריצות פאולי, הדוגמה של שני סיבובים, והקצה התחתון של הסולם. הסיווג המלא של ההצגות, ההעתקה ל-<math>SO(3)</math> והיחס של האיזוספין לא נבדקו. נוסף: שוויון ההצגה לצמודה שלה, מכפלת הקרקטרים של שני ספינים חצי, הנורמה של הקרקטר, מקדמי הסולם של ספין 1 וריבוע שער אדמר. נוסחת הסיבוב הכללית נגזרה בערך ולא נבדקה בקובץ.
 
 == ראו גם ==
 * [[SO(3)]]
