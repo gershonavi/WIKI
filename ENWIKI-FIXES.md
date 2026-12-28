@@ -7989,3 +7989,7 @@ Status: proposed, not yet edited.
 ## 1911. Cosmological constant
 - Dark-energy density: the lead gives about 68 % of the mass-energy of the universe, while the Hubble-constant paragraph uses a density parameter 0.714, attributed next to Planck 2018 data; Planck 2018 (TT,TE,EE+lowE+lensing) gives 0.6847 ± 0.0073. The two numbers need separate sources, or the second should be corrected. Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1912. Monte Carlo method
+- "History": the text says that Ulam invented the modern version of the Markov chain Monte Carlo method in the late 1940s. Markov chain sampling is due to Metropolis, A. and M. Rosenbluth, A. and E. Teller (1953) and Hastings (1970); Ulam's idea was the Monte Carlo method itself. Check the source and the live text before editing.
+- Status: proposed, not yet edited.

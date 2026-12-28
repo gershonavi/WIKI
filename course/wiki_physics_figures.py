@@ -74259,6 +74259,17 @@ def _xud1():
     plt.tight_layout()
     save('XUD1-1-unit-distances')
 
+@fig('H4037-1-monte-carlo')
+def _h4037():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); g = np.random.default_rng(1949); a = ax[0]
+    P = g.random((2000, 2)); s = (P ** 2).sum(1) < 1; a.scatter(P[s, 0], P[s, 1], s=5, color=BLUE, rasterized=True); a.scatter(P[~s, 0], P[~s, 1], s=5, color=ORANGE, rasterized=True); t = np.linspace(0, np.pi / 2, 100); a.plot(np.cos(t), np.sin(t), color=INK, lw=2); a.set_aspect('equal'); a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_title(f'{s.sum()} of 2000 inside: {4*s.mean():.3f}')
+    b = ax[1]; n = np.unique(np.geomspace(10, 1e5, 60).astype(int))
+    for k in range(10): h = ((g.random((10 ** 5, 2)) ** 2).sum(1) < 1).cumsum(); b.loglog(n, abs(4 * h[n - 1] / n - np.pi) + 1e-6, color=GREY, lw=.8, alpha=.8)
+    b.loglog(n, 1.642 / np.sqrt(n), color=RED, lw=2.6, label=r'$1.64/\sqrt{N}$'); b.set_ylim(1e-4, 2); b.set_xlabel('points $N$'); b.set_ylabel(r'error of $\pi$'); b.legend(frameon=False); b.set_title('Ten runs')
+    r = ax[2]; d = np.arange(1, 21); r.semilogy(d, 1e6 ** (-2 / d), 'o-', color=BLUE, label=r'grid, $N^{-2/d}$'); r.semilogy(d, 0 * d + 1e-3, 'o-', color=RED, label=r'random, $N^{-1/2}$'); r.axvline(4, color=GREY, ls=':'); r.set_xlabel('dimensions $d$'); r.set_ylabel('error, up to a constant'); r.legend(frameon=False, loc='lower right'); r.set_xticks([1, 4, 8, 12, 16, 20]); r.set_title('One million points')
+    plt.tight_layout()
+    save('H4037-1-monte-carlo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
