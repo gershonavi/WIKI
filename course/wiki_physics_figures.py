@@ -70243,6 +70243,26 @@ def _l2363():
     plt.tight_layout()
     save('L2363-1-stereopsis')
 
+@fig('H1054-1-dioptre')
+def _h1054():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    for k, (P, col, lab) in enumerate(((2, BLUE, '+2 D: focus at 50 cm'), (5, GREEN, '+5 D: focus at 20 cm'), (-2, RED, '-2 D: spreads from 50 cm'))):
+        y0 = -3 * k; f = 100 / P; t = np.linspace(-1, 1, 60)
+        if P > 0: a.fill_betweenx(y0 + t, -1.1 * P ** .5 * (1 - t ** 2) , 1.1 * P ** .5 * (1 - t ** 2), color=col, alpha=.3)
+        else: a.fill_betweenx(y0 + t, -.6 - 1.4 * t ** 2, .6 + 1.4 * t ** 2, color=col, alpha=.3)
+        for h in (-.8, -.4, .4, .8):
+            a.plot([-30, 0], [y0 + h] * 2, color=col, lw=1.2); a.plot([0, 70], [y0 + h, y0 + h * (1 - 70 / f)] if P != 5 else [y0 + h, y0 + h * (1 - 40 / f)], color=col, lw=1.2) if P != 5 else a.plot([0, 40], [y0 + h, y0 + h * (1 - 40 / f)], color=col, lw=1.2)
+            if P < 0: a.plot([f, 0], [y0, y0 + h], color=col, lw=.8, ls=':')
+        a.plot([-52, 75], [y0, y0], color=GREY, lw=.7); a.text(72, y0 + 1.05 if P > 0 else y0 - 2.6, lab, ha='right', color=col, fontsize=10.5)
+        if P > 0: a.plot(f, y0, 'o', color=INK, ms=6)
+    a.set_yticks([]); a.spines['left'].set_visible(False); a.set_xlabel('distance from the lens (cm)'); a.set_title('Power = 1 / focal length')
+    b = ax[1]
+    for y, lo, hi, col, n in ((3, 0, 6, GREEN, 'normal eye, age 40'), (2, 2, 8, RED, 'short-sighted, no glasses'), (1, 0, 6, BLUE, 'the same eye with -2 D')): b.barh(y, hi - lo, left=lo, height=.42, color=col, alpha=.75); b.text(.1, y + .3, n, fontsize=10.5, color=col)
+    b.set_ylim(.4, 3.8); b.set_xlim(0, 9); b.set_yticks([]); b.set_xticks([0, 1, 2, 4, 6, 8]); b.set_xticklabels(['0\nfar', '1\n1 m', '2\n50 cm', '4\n25 cm', '6\n17 cm', '8\n12 cm']); b.set_xlabel('dioptres = 1 / distance of a sharp object'); b.set_title('Range of clear vision'); b.spines['left'].set_visible(False)
+    c_ = ax[2]; age = np.array([10, 20, 25, 30, 40, 45, 50, 55, 60, 70]); ac = np.array([14, 11, 10, 8.5, 5.5, 4, 2.4, 1.6, 1.1, 1.0]); c_.plot(age, ac, 'o-', color=BLUE, lw=2); c_.axhline(2.5, color=RED, ls='--', lw=1.4); c_.text(69, 2.75, 'needed to read at 40 cm', color=RED, ha='right', fontsize=10.5); c_.set_xlabel('age (years)'); c_.set_ylabel('accommodation (dioptres)'); c_.set_ylim(0, 15); c_.set_title('Why reading glasses become necessary')
+    plt.tight_layout()
+    save('H1054-1-dioptre')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
