@@ -1532,3 +1532,4 @@ import WikiPhysics.SymmetricSpace
 import WikiPhysics.LarmorPrecessionBasics
 import WikiPhysics.CoronaDischarge
 import WikiPhysics.WittAlgebraBasics
+import WikiPhysics.GHZState
