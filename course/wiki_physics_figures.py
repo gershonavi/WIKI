@@ -70112,6 +70112,26 @@ def _l4469():
     plt.tight_layout()
     save('L4469-1-hydrogen-like-atom')
 
+@fig('L2362-1-wick-theorem')
+def _l2362():
+    fig_ = plt.figure(figsize=(14, 8)); gs = fig_.add_gridspec(2, 6, height_ratios=[1, 1.35])
+    P = np.array([[0, 1], [1, 1], [0, 0], [1, 0]])
+    for k, (pr, c) in enumerate((([(0, 1), (2, 3)], BLUE), ([(0, 2), (1, 3)], GREEN), ([(0, 3), (1, 2)], RED))):
+        a = fig_.add_subplot(gs[0, 2 * k:2 * k + 2])
+        for i, j in pr: a.plot(*zip(P[i], P[j]), color=c, lw=4)
+        a.plot(P[:, 0], P[:, 1], 'ko', ms=13)
+        for i, (x, y) in enumerate(P): a.text(x + (-0.17 if x == 0 else 0.1), y - 0.04, str(i + 1), fontsize=15)
+        a.set_xlim(-0.8, 1.8); a.set_ylim(-0.3, 1.35); a.set_aspect('equal'); a.axis('off'); a.set_title(' '.join(f'<{i + 1}{j + 1}>' for i, j in pr), fontsize=14)
+    b = fig_.add_subplot(gs[1, :3]); n = np.arange(1, 8); f = np.cumprod(2 * n - 1); b.semilogy(2 * n, f, 'o-', color=BLUE, ms=8, lw=2)
+    for x, y in zip(2 * n, f): b.annotate(f'{y:,}', (x, y), textcoords='offset points', xytext=(-6, 9), ha='right', fontsize=10)
+    b.set_xlabel('number of fields'); b.set_ylabel('ways to pair them'); b.set_title('1 x 3 x 5 x ...'); b.set_xlim(1, 15); b.set_ylim(0.6, 5e5)
+    c = fig_.add_subplot(gs[1, 3:]); x = np.random.default_rng(1).normal(size=4000000); p = np.array([2, 4, 6, 8]); G = np.linspace(0.4, 1.6, 100)
+    for k, col, m in ((4, BLUE, 3), (6, GREEN, 15), (8, RED, 105)):
+        c.semilogy(G, m * G ** (k // 2), color=col, lw=2.5, label=f'<x^{k}> = {m} G^{k // 2}'); g = np.array([0.5, 0.75, 1.0, 1.25, 1.5]); c.semilogy(g, np.mean(x ** k) * g ** (k // 2), 'o', color=col, ms=8)
+    c.set_xlabel('variance G'); c.set_ylabel('average'); c.set_title('Gaussian numbers: simulation (dots) and theorem (lines)'); c.legend(fontsize=11)
+    plt.tight_layout()
+    save('L2362-1-wick-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

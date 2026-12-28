@@ -7126,3 +7126,7 @@ Status: proposed, not yet edited.
 ## 1700. Hydrogen-like atom
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1701. Wick's theorem
+- "There are any other possible definitions of normal ordering" should read "There are many other possible definitions".
+- Status: proposed, not yet edited.
