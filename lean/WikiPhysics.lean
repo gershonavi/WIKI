@@ -1740,3 +1740,4 @@ import WikiPhysics.MachPrincipleBasics
 import WikiPhysics.PoleComplex
 import WikiPhysics.NuclearMagnetonBasics
 import WikiPhysics.EllipticIntegral
+import WikiPhysics.UnitCircleBasics
