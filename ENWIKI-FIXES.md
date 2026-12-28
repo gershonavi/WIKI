@@ -7195,3 +7195,7 @@ Status: proposed, not yet edited.
 ## 1717. Unit vector
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1718. Shallow water equations
+- No errors found.
+- Status: proposed, not yet edited.

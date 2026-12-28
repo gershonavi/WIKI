@@ -70448,6 +70448,28 @@ def _h1053():
     plt.tight_layout()
     save('H1053-1-unit-vector')
 
+@fig('L4475-1-shallow-water')
+def _l4475():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    h0 = 10; c0 = np.sqrt(9.81 * h0); x = np.linspace(-120, 220, 1000)
+    for t, col in [(0.01, 'gray'), (3, GREEN), (6, BLUE), (10, RED)]:
+        s = x / t; h = np.where(s < -c0, h0, np.where(s > 2 * c0, 0, (2 * c0 - s)**2 / (9 * 9.81)))
+        a.plot(x, h, color=col, lw=2, label='before' if t < 1 else f'{t} s')
+    a.plot([0], [h0 * 4 / 9], 'o', color='k', zorder=5); a.text(6, 4.7, '4/9 of the depth,\nat all times', fontsize=9.5)
+    a.set_xlabel('distance from the dam (m)'); a.set_ylabel('water depth (m)'); a.legend(fontsize=9); a.set_title('A dam of 10 m breaks (no friction)')
+    b = ax[1]
+    F = np.linspace(1, 6, 200); r = (np.sqrt(1 + 8 * F**2) - 1) / 2
+    b.plot(F, r, color=BLUE, lw=2.4, label='depth after / depth before'); b.plot(F, (r - 1)**3 / (4 * r) / (1 + F**2 / 2), color=RED, lw=2, label='fraction of energy lost')
+    b.plot([3], [(np.sqrt(73) - 1) / 2], 'o', color='k'); b.text(3.1, 3.4, 'Fr = 3: 3.77 times deeper', fontsize=10)
+    b.set_xlabel('Froude number of the incoming flow'); b.legend(fontsize=9, loc='upper left'); b.set_ylim(0, 9); b.set_title('Hydraulic jump')
+    c = ax[2]
+    c.axhspan(1.0, 1.5, color=GREEN, alpha=0.35, label='observed range, distant tsunamis')
+    c.bar([0, 1], [0.0, 0.436], 0.5, color=[RED, BLUE]); c.text(0, 0.03, '0', ha='center'); c.text(1, 0.46, '0.44', ha='center')
+    c.set_xticks([0, 1]); c.set_xticklabels(['plain shallow\nwater equations', 'with compressible\nsea water']); c.set_xlim(-0.6, 1.6); c.set_ylim(0, 2); c.set_ylabel('delay (per cent of travel time)'); c.legend(fontsize=9); c.set_title('Tsunamis arrive late')
+    plt.tight_layout()
+    save('L4475-1-shallow-water')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
