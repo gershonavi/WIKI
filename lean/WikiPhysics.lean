@@ -1543,3 +1543,4 @@ import WikiPhysics.GalliumNitridePhysics
 import WikiPhysics.HomogeneousSpace
 import WikiPhysics.RicciFlow
 import WikiPhysics.Magnetostriction
+import WikiPhysics.LondonEquations
