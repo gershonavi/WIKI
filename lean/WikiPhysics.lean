@@ -1845,3 +1845,4 @@ import WikiPhysics.YoungsModulusMain
 import WikiPhysics.ClassFieldTheoryBasics
 import WikiPhysics.ActionPhysicsMain
 import WikiPhysics.GalliumArsenideBasics
+import WikiPhysics.BlackBodyMain
