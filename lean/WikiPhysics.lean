@@ -1918,3 +1918,4 @@ import WikiPhysics.GroupOrderMain
 import WikiPhysics.WorkPhysicsBasics
 import WikiPhysics.SpecialUnitaryGroup
 import WikiPhysics.SpinHallEffect
+import WikiPhysics.CorrelationFunctionPhysics
