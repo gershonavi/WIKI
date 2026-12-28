@@ -14,6 +14,8 @@ Algebra, in an arbitrary ring with the four generator relations: `pseudoscalar_s
 Numbers: `velocity_sum` (15/17), `field_invariant`.
 
 Not checked: Maxwell's equations and the Dirac equation in this form, the decomposition of `ψ`.
+* `product_example`: (5γ₀+3γ₁)(2γ₀+γ₁) = 7 − γ₀γ₁. `wigner`: two perpendicular boosts of v = 0.6: C² = 9/8, S² = 1/8, ratio 1/9, cosh A = 25/16. `full_turn`: the rotor of 360° is −1.
+* `field_boost`: R² σ₂ with σ₁σ₂ = Iσ₃, checked as cosh² − sinh² = 1; `electron_field`: 1.28 ns and 0.128 m in 10⁶ V/m.
 -/
 
 namespace WikiPhysics.SpacetimeAlgebra
@@ -115,6 +117,39 @@ theorem velocity_sum : ((4 - 1 / 4) / (4 + 1 / 4) : ℝ) = 15 / 17 ∧ ((0.6 + 0
   constructor <;> norm_num
 
 theorem field_invariant : (1.25 : ℝ) ^ 2 - 0.75 ^ 2 = 1 := by norm_num
+
+section
+variable {K : Type*} [Ring K]
+theorem product_example (g0 g1 : K) (h0 : g0 * g0 = 1) (h1 : g1 * g1 = -1) (h : g1 * g0 = -(g0 * g1)) :
+    (5 * g0 + 3 * g1) * (2 * g0 + g1) = 7 - g0 * g1 := by
+  have e : (5 * g0 + 3 * g1) * (2 * g0 + g1) = 10 * (g0 * g0) + 3 * (g1 * g1) + 5 * (g0 * g1) + 6 * (g1 * g0) := by
+    noncomm_ring
+  have a : (5 : K) * (g0 * g1) - 6 * (g0 * g1) = -(g0 * g1) := by
+    rw [← sub_mul, show (5 : K) - 6 = -1 by norm_num, neg_mul, one_mul]
+  have b : (10 : K) + -3 = 7 := by norm_num
+  rw [e, h0, h1, h, mul_one, mul_neg, mul_neg, mul_one]
+  calc (10 : K) + -3 + 5 * (g0 * g1) + -(6 * (g0 * g1)) = 10 + -3 + (5 * (g0 * g1) - 6 * (g0 * g1)) := by
+        rw [sub_eq_add_neg, add_assoc]
+    _ = 7 - g0 * g1 := by rw [a, b, sub_eq_add_neg]
+end
+
+/-- C² = (cosh α + 1)/2 and S² = (cosh α − 1)/2 with cosh α = 5/4 -/
+theorem wigner : ((5 / 4 + 1) / 2 : ℝ) = 9 / 8 ∧ ((5 / 4 - 1) / 2 : ℝ) = 1 / 8 ∧ ((1 / 8) / (9 / 8) : ℝ) = 1 / 9 ∧
+    (2 * ((9 / 8) ^ 2 + (1 / 8) ^ 2) - 1 : ℝ) = (5 / 4) ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem full_turn : Real.cos (2 * Real.pi / 2) = -1 ∧ Real.sin (2 * Real.pi / 2) = 0 := by
+  have e : 2 * Real.pi / 2 = Real.pi := by ring
+  rw [e]
+  exact ⟨Real.cos_pi, Real.sin_pi⟩
+
+theorem field_boost (E a : ℝ) : (E * Real.cosh a) ^ 2 - (E * Real.sinh a) ^ 2 = E ^ 2 := by
+  have h := Real.cosh_sq a
+  linear_combination E ^ 2 * h
+
+theorem electron_field : |(0.75 * 9.1094e-31 * 2.998e8 / (1.60218e-19 * 1e6) * 1e9 : ℝ) - 1.28| < 0.005 ∧
+    |(0.511 * (1.25 - 1) : ℝ) - 0.128| < 0.001 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
