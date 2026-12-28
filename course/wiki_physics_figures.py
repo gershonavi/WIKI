@@ -71047,6 +71047,19 @@ def _h3064():
     plt.tight_layout()
     save('H3064-1-germanium')
 
+@fig('H1075-1-bremsstrahlung')
+def _h1075():
+    f_ = plt.figure(figsize=(16, 4.9)); a = f_.add_subplot(131); t = np.linspace(-3, 3, 200); y = .9 - .42 * (np.sqrt(.25 + (t - .3) ** 2) + (t - .3)) + .42 * .035
+    a.plot(t, y, color=BLUE, lw=2.4); arrow(a, (-3.2, .9), (-1.6, .9), c=BLUE); a.add_patch(Circle((.3, 0), .28, fc=RED, ec=INK)); a.text(.3, 0, '$+Ze$', ha='center', va='center', color='white', fontsize=10); u = np.linspace(0, 2.6, 300); d = np.array([1, .02]); a.plot(.45 + u, .78 + .09 * np.sin(18 * u) + .3 * u, color=ORANGE, lw=1.8); a.text(2.3, 1.72, 'photon', color=ORANGE); a.text(-3, 1.08, 'fast electron', color=BLUE); a.plot([.3, .3], [.3, .88], color=GREY, ls=':'); a.text(.38, .5, '$b$', color=GREY); a.text(1.2, -1.15, 'slower, bent\ntowards the nucleus', color=BLUE, ha='right'); a.set_xlim(-3.4, 3.4); a.set_ylim(-1.7, 2.5); a.set_aspect('equal'); a.axis('off'); a.set_title('Deflection near a nucleus')
+    b = f_.add_subplot(132); l = np.linspace(5, 160, 800)
+    for V, col in ((30, GREEN), (60, BLUE), (100, RED)): l0 = 1239.84 / V; I = np.where(l > l0, 74 * (1 / l0 - 1 / l) / l ** 2, 0); b.plot(l, I / 1e-3 * 1, color=col, lw=2.2, label='%d kV, starts at %.1f pm' % (V, l0))
+    b.set_xlabel('wavelength (pm)'); b.set_ylabel('intensity per wavelength (scaled)'); b.legend(frameon=False); b.set_title('X-ray tube: continuous part'); b.set_ylim(0, None)
+    c_ = f_.add_subplot(133, projection='polar'); th = np.linspace(0, 2 * np.pi, 720)
+    for be, col in ((.05, GREEN), (.5, BLUE), (.9, RED)): p = np.sin(th) ** 2 / (1 - be * np.cos(th)) ** 5; c_.plot(th, p / p.max(), color=col, lw=2.2, label=r'$v=%g\,c$' % be)
+    c_.set_rticks([]); c_.set_xticks(np.radians([0, 90, 180]));  c_.legend(frameon=False, loc='lower left', bbox_to_anchor=(-.2, -.1)); c_.set_title('Direction (motion to the right)')
+    plt.tight_layout()
+    save('H1075-1-bremsstrahlung')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

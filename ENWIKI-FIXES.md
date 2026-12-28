@@ -7333,3 +7333,7 @@ Status: proposed, not yet edited.
 - History table: Mendeleev's prediction for the atomic mass of ekasilicon is given as 72.64, while the text of the same article says 70, later 72, and "Mendeleev's predicted elements" gives 72. The value 72.64 looks like an old modern atomic weight in the wrong column; it should be 72.
 - Same table: 72.63 appears as Winkler's 1887 result, but it is the present standard atomic weight; Winkler's own determination from GeCl4 gave 72.32 ± 0.045 (Winkler 1886, see germanium.atomistry.com/atomic_weight_history.html).
 - Status: proposed, not yet edited.
+
+## 1752. Bremsstrahlung
+- No errors found.
+- Status: proposed, not yet edited.
