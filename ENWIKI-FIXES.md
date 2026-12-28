@@ -7998,3 +7998,7 @@ Status: proposed, not yet edited.
 - The text dates a theorem of Sullivan to 1977 while the reference given is from 1979.
 - The same theorem is spelled both "Rokhlin" and "Rochlin".
 - Status: proposed, not yet edited.
+
+## 1914. Graphite
+- Occupational safety: the OSHA limit of 15 million particles per cubic foot is given with "(1.5 mg/m³)" as if it were a conversion; a particle count cannot be converted to this mass concentration without the particle size, so the source of the second number should be checked.
+- Status: proposed, not yet edited.

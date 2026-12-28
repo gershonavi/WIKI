@@ -74290,6 +74290,27 @@ def _l6115():
     plt.tight_layout()
     save('L6115-1-atiyah-singer-index')
 
+@fig('H4038-1-graphite')
+def _h4038():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1.1, .85, 1]}); a = ax[0]
+    s = 1.421; A1, A2 = np.array([2.461, 0]), np.array([1.2305, 2.1313])
+    for off, c, m, z in ((np.array([0, s]), ORANGE, 5, 1), (np.zeros(2), INK, 8, 2)):
+        P = [i * A1 + j * A2 + off + b for i in range(-5, 6) for j in range(-3, 4) for b in (np.zeros(2), np.array([0, s]))]; P = [p for p in P if abs(p[0]) < 5.2 and abs(p[1]) < 4.6]
+        for i, p in enumerate(P):
+            for q in P[i + 1:]:
+                if np.hypot(*(p - q)) < 1.5: a.plot([p[0], q[0]], [p[1], q[1]], color=c, lw=2 if z == 2 else 1.4, zorder=z)
+        P = np.array(P); a.plot(P[:, 0], P[:, 1], 'o', color=c, ms=m, zorder=z + .5)
+    a.set_aspect('equal'); a.axis('off'); a.set_title('Two layers, shifted (A black, B orange)')
+    b = ax[1]; b.axhspan(2.09, 2.23, color=GREY, alpha=.35); b.text(-.33, 2.15, 'natural graphite', fontsize=12); b.plot([0], [2.267], 'D', color=RED, ms=12); b.text(-.33, 2.285, 'perfect crystal: 2.267', color=RED, fontsize=12); b.set_xlim(-.4, .6); b.set_ylim(2, 2.35); b.set_xticks([]); b.set_ylabel(r'density (g/cm$^3$)'); b.set_title('Density from the unit cell')
+    r = ax[2]; g = np.random.default_rng(3); al = (11 / 13) ** 2
+    for k in range(6):
+        E = [2e6]
+        while E[-1] > .0253: E.append(E[-1] * g.uniform(al, 1))
+        r.semilogy(E, color=GREY, lw=.9)
+    n = np.arange(0, 116); r.semilogy(n, 2e6 * np.exp(-.15777 * n), color=RED, lw=2.6); r.axhline(.0253, color=BLUE, ls='--'); r.text(3, .035, 'thermal, 0.025 eV', color=BLUE, fontsize=11); r.text(60, 2e4, 'mean: 115 collisions', color=RED, fontsize=11); r.set_xlabel('collisions with carbon'); r.set_ylabel('neutron energy (eV)'); r.set_title('Slowing down in graphite')
+    plt.tight_layout()
+    save('H4038-1-graphite')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
