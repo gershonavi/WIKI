@@ -6757,3 +6757,7 @@ Status: proposed, not yet edited.
 ## 1610. Aspheric lens
 - The history section says that Ibn Sahl found that "a combination of spherical and parabolic surfaces" focuses light with minimal aberration. The lens described in his treatise (Rashed, Isis 81, 1990) is bounded by a hyperbolic surface, which is the exact shape for a collimated beam leaving glass; the parabola appears there for burning mirrors. The sentence should be checked against that source.
 - Status: proposed, not yet edited.
+
+## 1611. Otto Schott
+- No errors found.
+- Status: proposed, not yet edited.

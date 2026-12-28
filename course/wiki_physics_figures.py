@@ -68387,6 +68387,24 @@ def _l3479():
     plt.tight_layout()
     save('L3479-1-aspheric')
 
+@fig('L3481-1-schott')
+def _l3481():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.25, 1, 1]})
+    a = ax[0]
+    ev = [(1851, 'born in Witten'), (1875, 'doctorate in Jena'), (1879, 'lithium glass sent to Abbe'), (1884, 'glass laboratory in Jena'), (1886, 'catalogue of 44 optical glasses'), (1893, 'borosilicate glass'), (1919, 'shares given to the foundation'), (1935, 'dies in Jena')]
+    for i, (y, t) in enumerate(ev):
+        k = len(ev) - i; a.plot([0], [k], 'o', color=BLUE, ms=11); a.text(-0.35, k, str(y), ha='right', va='center', fontsize=11); a.text(0.35, k, t, va='center', fontsize=11)
+    a.plot([0, 0], [1, len(ev)], color='0.6', lw=2, zorder=0); a.set_xlim(-2, 7); a.set_ylim(0.3, 8.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]
+    b.plot([64, 60, 50, 42, 36, 30], [1.51, 1.52, 1.55, 1.58, 1.62, 1.70], 'o-', color='0.6', lw=5, alpha=0.6, ms=8, label='old crown and flint glasses')
+    b.plot([57, 56, 55], [1.573, 1.61, 1.62], 's', color=RED, ms=10, label='barium crown'); b.plot([64.2, 66], [1.517, 1.50], '^', color=BLUE, ms=10, label='borosilicate crown')
+    b.set_xlim(72, 25); b.set_ylim(1.46, 1.76); b.set_xlabel('Abbe number V (less colour spread to the left)'); b.set_ylabel('refractive index n'); b.legend(fontsize=9, loc='upper left'); b.set_title('Breaking the old line')
+    c = ax[2]
+    T = np.linspace(0, 200, 50); c.axhspan(30, 80, color='0.85'); c.text(5, 83, 'typical breaking range', fontsize=10, color='0.3')
+    c.plot(T, 72e3 * 9e-6 * T / 0.78, color=RED, lw=2.8, label='window glass'); c.plot(T, 63e3 * 3.3e-6 * T / 0.8, color=BLUE, lw=2.8, label='borosilicate'); c.set_xlim(0, 200); c.set_ylim(0, 175); c.set_xlabel('temperature difference (K)'); c.set_ylabel('stress (MPa)'); c.legend(fontsize=10); c.set_title('Heat shock')
+    plt.tight_layout()
+    save('L3481-1-schott')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
