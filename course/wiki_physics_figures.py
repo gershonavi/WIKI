@@ -68623,6 +68623,22 @@ def _h1043():
     plt.tight_layout()
     save('H1043-1-bubble-chamber')
 
+@fig('H3045-1-triple-point')
+def _h3045():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; Tt, pt = 273.16, 611.657; P = lambda T, L: pt * np.exp(L / 461.52 * (1 / Tt - 1 / T))
+    s = np.linspace(258, Tt, 100); v = np.linspace(Tt, 288, 100); a.plot(s - 273.15, P(s, 2.834e6), color=BLUE, lw=2.8); a.plot(v - 273.15, P(v, 2.501e6), color=RED, lw=2.8); a.plot(s - 273.15, P(s, 2.501e6), '--', color=RED, lw=1.5); a.plot([.01, .01], [pt, 1800], color=GREEN, lw=2.8)
+    a.plot(.01, pt, 'o', color=INK, ms=10); a.annotate('triple point\n0.01 °C, 612 Pa', (.01, pt), (3, 330), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11); a.text(-9, 1100, 'ice', fontsize=15); a.text(4, 1350, 'water', fontsize=15); a.text(9.5, 620, 'vapour', fontsize=15); a.text(-14.6, 330, 'supercooled\nwater', color=RED, fontsize=10)
+    a.set_xlim(-15, 15); a.set_ylim(0, 1800); a.set_xlabel('temperature (°C)'); a.set_ylabel('pressure (Pa)'); a.set_title('Water: three lines, one point')
+    b = ax[1]; x = np.linspace(4.7e-3, 5.55e-3, 100); l_ = 19.49 - 3063 * x; o = 23.03 - 3754 * x; xc = 3.54 / 691
+    b.plot(1e3 * x[x < xc], l_[x < xc], color=RED, lw=2.8, label='over liquid'); b.plot(1e3 * x[x > xc], l_[x > xc], '--', color=RED, lw=1.3); b.plot(1e3 * x[x > xc], o[x > xc], color=BLUE, lw=2.8, label='over solid'); b.plot(1e3 * x[x < xc], o[x < xc], '--', color=BLUE, lw=1.3); b.plot(1e3 * xc, 19.49 - 3063 * xc, 'o', color=INK, ms=10); b.annotate('195.2 K, 5.9 kPa\n(measured 195.4 K, 6.06 kPa)', (1e3 * xc, 19.49 - 3063 * xc), (4.72, 2.75), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11)
+    b.set_xlabel('1000 / T  (1/K)'); b.set_ylabel('ln (pressure in mmHg)'); b.legend(fontsize=10.5); b.set_title('Ammonia: the crossing of two straight lines')
+    d = ax[2]; M = [('H$_2$', 13.8, 7.04), ('Ne', 24.56, 43.3), ('O$_2$', 54.36, .146), ('N$_2$', 63.18, 12.6), ('Ar', 83.81, 68.9), ('CH$_4$', 90.68, 11.7), ('Xe', 161.3, 81.5), ('NH$_3$', 195.4, 6.06), ('CO$_2$', 216.55, 517), ('Hg', 234.3, 1.65e-7), ('H$_2$O', 273.16, .611657), ('UF$_6$', 337.2, 151.7), ('I$_2$', 386.65, 12.07), ('C$_2$H$_2$', 192.4, 120)]
+    d.axhline(101.325, color=GREY, ls='--'); d.text(8, 160, '1 atmosphere', color=GREY, fontsize=10)
+    for n_, T, p in M: d.semilogy(T, p, 'o', color=RED if p > 101 else BLUE, ms=8); d.text(T + 7, p * (.5 if n_ in ('NH$_3$', 'Ar', 'H$_2$', 'C$_2$H$_2$') else 1.15), n_, fontsize=11)
+    d.set_ylim(3e-8, 5e3); d.set_xlim(0, 430); d.set_xlabel('temperature (K)'); d.set_ylabel('pressure (kPa)'); d.set_title('Triple points of common substances')
+    plt.tight_layout()
+    save('H3045-1-triple-point')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

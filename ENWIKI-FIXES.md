@@ -6801,3 +6801,7 @@ Status: proposed, not yet edited.
 ## 1621. Bubble chamber
 - Function and use: the text says that the radii of the helical tracks are determined by the charge-to-mass ratios and velocities of the particles. For relativistic particles r = p/(qB), so the radius is set by the momentum and the charge; the charge-to-mass form holds only at low speed. To be checked against the current wording before editing.
 - Status: proposed, not yet edited.
+
+## 1622. Triple point
+- No errors found.
+- Status: proposed, not yet edited.
