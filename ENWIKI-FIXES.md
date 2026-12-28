@@ -7617,3 +7617,7 @@ Status: proposed, not yet edited.
 ## 1821. Ludwik Silberstein
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1822. Rudolf Kohlrausch
+- The article dates the measurement with Weber to 1855 and gives its publication as 1857 only; the first joint paper, "Ueber die Elektricitätsmenge, welche bei galvanischen Strömen durch den Querschnitt der Kette fliesst", appeared in Annalen der Physik 99 in 1856, and the date should be added.
+- Status: proposed, not yet edited.

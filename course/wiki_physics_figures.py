@@ -72413,6 +72413,23 @@ def _l7016():
     plt.tight_layout()
     save('L7016-1-silberstein')
 
+@fig('L6014-1-kohlrausch')
+def _l6014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    def box(x, y, s, c): a.text(x, y, s, ha='center', va='center', fontsize=11, bbox=dict(boxstyle='round,pad=0.5', fc='white', ec=c, lw=2))
+    box(5, 8.6, 'charged Leyden jar', 'black'); box(2.3, 5.4, 'large ball:\nrepulsion in a\ntorsion balance', BLUE); box(7.7, 5.4, 'discharge through a coil:\nkick of a\nmagnetic needle', RED); box(2.3, 2.4, 'charge in\nelectrostatic units', BLUE); box(7.7, 2.4, 'charge in\nmagnetic units', RED); box(5, 0.3, 'ratio = a speed: 310,700 km/s', GREEN)
+    for p, q in (((4, 8), (2.6, 6.8)), ((6, 8), (7.4, 6.8)), ((2.3, 4.2), (2.3, 3.2)), ((7.7, 4.2), (7.7, 3.2)), ((2.8, 1.6), (4.2, 0.9)), ((7.2, 1.6), (5.8, 0.9))): a.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='->', lw=1.8))
+    a.set_xlim(-0.5, 10.5); a.set_ylim(-0.6, 9.4); a.axis('off'); a.set_title('One charge, measured twice')
+    nm = ['Fizeau 1849\n(light, toothed wheel)', 'Weber and Kohlrausch\n1856 (charges)', 'Foucault 1862\n(light, mirror)', 'today']; v = [313, 310.7, 298, 299.792]
+    ax[1].barh(nm, v, color=['goldenrod', RED, 'goldenrod', GREEN], height=0.55); ax[1].set_xlim(280, 322); ax[1].invert_yaxis()
+    for i, s in enumerate(('313,000', '310,700', '298,000', '299,792')): ax[1].text(v[i] + 0.5, i, s, va='center', fontsize=11)
+    ax[1].set_xlabel('speed (thousand km/s; axis starts at 280)'); ax[1].set_title('Light and electricity agree')
+    t = np.logspace(-3, 2, 300); ax[2].semilogx(t, np.exp(-t), color='gray', ls='--', lw=2.2, label='ordinary exponential'); ax[2].semilogx(t, np.exp(-np.sqrt(t)), color=RED, lw=2.6, label='stretched, exponent 0.5')
+    for x in (0.01, 9): ax[2].plot([x], [np.exp(-np.sqrt(x))], 'o', color=RED, ms=8)
+    ax[2].text(0.0012, 0.78, '10% lost at 0.01', fontsize=10, color=RED); ax[2].text(10, 0.09, '5% left at 9', fontsize=10, color=RED); ax[2].set_xlabel('time / characteristic time'); ax[2].set_ylabel('charge left'); ax[2].set_title('Kohlrausch relaxation (1854)'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L6014-1-kohlrausch')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
