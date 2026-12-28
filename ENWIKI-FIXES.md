@@ -7698,3 +7698,7 @@ Status: proposed, not yet edited.
 ## 1840. Galois group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1841. Planck's law
+- No errors found.
+- Status: proposed, not yet edited.

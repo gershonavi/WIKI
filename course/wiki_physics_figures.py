@@ -72779,6 +72779,25 @@ def _h4012():
     plt.tight_layout()
     save('H4012-1-galois-group')
 
+@fig('H5013-1-planck-law')
+def _h5013():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    B = lambda l, T: 2 * h * c ** 2 / l ** 5 / np.expm1(np.minimum(h * c / (l * kB * T), 600))
+    l = np.linspace(.12, 3, 600) * 1e-6
+    for i, wl in enumerate(np.linspace(400, 700, 60)): a.axvspan(wl / 1e3, (wl + 5.1) / 1e3, color=plt.cm.nipy_spectral(.12 + .78 * i / 60), alpha=.22, lw=0)
+    for T, col in ((5772, BLUE), (4500, ORANGE), (3500, RED)):
+        y = B(l, T) / 1e13; a.plot(l * 1e6, y, color=col, lw=2.2, label=f'{T} K'); m = 2897.77 / T; a.scatter([m], [B(m * 1e-6, T) / 1e13], color=col, zorder=4)
+    lm = np.linspace(.45, 1.1, 60); a.plot(lm, B(lm * 1e-6, 2897.77 / lm) / 1e13, color=INK, ls=':', lw=1.4); a.text(1.02, 1.35, 'peak: $\\lambda T=2898\\ \\mu$m K', fontsize=11)
+    a.set_xlim(.12, 3); a.set_ylim(0, 2.8); a.set_xlabel(r'wavelength ($\mu$m)'); a.set_ylabel(r'$B_\lambda$ ($10^{13}$ W m$^{-3}$ sr$^{-1}$)'); a.legend(frameon=False); a.set_title('Hotter: brighter and bluer')
+    b = ax[1]; x = np.linspace(.01, 12, 500); p = x ** 3 / np.expm1(x); b.plot(x, p, color=BLUE, lw=2.6, label='Planck: $x^3/(e^x-1)$'); b.plot(x, x ** 2, color=RED, lw=1.7, ls='--', label='Rayleigh–Jeans: $x^2$'); b.plot(x, x ** 3 * np.exp(-x), color=GREEN, lw=1.7, ls='--', label='Wien: $x^3e^{-x}$')
+    b.axvline(2.8214, color=GREY, ls=':', lw=1); b.text(2.95, .12, '2.821', fontsize=11); b.set_ylim(0, 2.1); b.set_xlim(0, 12); b.set_xlabel(r'$x=h\nu/k_BT$'); b.set_ylabel('brightness (relative)'); b.legend(frameon=False, loc='upper right'); b.set_title('One universal curve and its two limits')
+    q = ax[2]; nu = np.logspace(9, 16.3, 700)
+    for T, n, col in ((5772, 'Sun', BLUE), (2800, 'light bulb', ORANGE), (310, 'human body', GREEN), (2.725, 'cosmic background', RED)):
+        y = 2 * h * nu ** 3 / c ** 2 / np.expm1(np.minimum(h * nu / (kB * T), 600)); y[h * nu / (kB * T) > 25] = np.nan; q.loglog(nu, y, color=col, lw=2, label=f'{n}, {T} K')
+    q.axvspan(4.3e14, 7.5e14, color=ORANGE, alpha=.18); q.text(5.7e14, 3e-19, 'visible', rotation=90, ha='center', fontsize=11); q.set_ylim(1e-19, 1e-5); q.set_xlabel('frequency (Hz)'); q.set_ylabel(r'$B_\nu$ (W m$^{-2}$ Hz$^{-1}$ sr$^{-1}$)'); q.legend(frameon=False, loc='upper left', fontsize=10); q.set_title('Same shape, shifted')
+    plt.tight_layout()
+    save('H5013-1-planck-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
