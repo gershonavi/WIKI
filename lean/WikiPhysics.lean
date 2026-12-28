@@ -1865,3 +1865,4 @@ import WikiPhysics.DensityMatrixBasics
 import WikiPhysics.ObservationalAstronomy
 import WikiPhysics.DiophantineApproximationMain
 import WikiPhysics.ThermalConductivityMain
+import WikiPhysics.ProperAcceleration
