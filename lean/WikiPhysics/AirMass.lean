@@ -16,6 +16,8 @@ Checked:
 
 Not checked: the empirical formula itself (a non-integer power), refraction, the approximation `h ≈ s²/2R` and the Gaussian
 integral, the ratios of brightness at sunset.
+* `first_correction_75`, `first_correction_85`: sec z − sec z tan² z/(2r). `refraction_ratio`: (n₀−1)R/H = 0.21 and `refracted_horizon`: √(πR'/2H) is 38.7 for 0.21 and 37.8 for 0.17, on either side of 37.92.
+* `hour_angle`, `kasten_young_80`, `dispersion`: worked numbers; the powers 16.07995^(−1.6364) and the refractive indices are decimal inputs. Mauna Kea extinction (0.358, 0.198, 0.119 mag) is from the Keck table.
 -/
 
 namespace WikiPhysics.AirMass
@@ -88,6 +90,31 @@ theorem langley (m0 k : ℝ) (h1 : m0 + k * 1 = 5.20) (h2 : m0 + k * 2 = 5.40) :
 
 /-- `cos 48.19° = 2/3` -/
 theorem am15 : 1 / (2 / 3 : ℝ) = 1.5 := by norm_num
+
+theorem first_correction_75 : |(3.8637 - 3.8637 * 13.928 / (2 * 755.3) : ℝ) - 3.828| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem first_correction_85 : |(11.474 - 11.474 * 130.65 / (2 * 755.3) : ℝ) - 10.48| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem refraction_ratio : |(2.77e-4 * 6371 / 8.435 : ℝ) - 0.21| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem refracted_horizon : ((38.6 : ℝ) < Real.sqrt (Real.pi * (r0 / 0.79) / 2) ∧ Real.sqrt (Real.pi * (r0 / 0.79) / 2) < (38.8 : ℝ)) ∧
+    ((37.7 : ℝ) < Real.sqrt (Real.pi * (r0 / 0.83) / 2) ∧ Real.sqrt (Real.pi * (r0 / 0.83) / 2) < (37.9 : ℝ)) := by
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  unfold r0
+  constructor
+  · apply sqrt_between _ _ _ (by norm_num) (by norm_num)
+    · norm_num; linarith
+    · norm_num; linarith
+  · apply sqrt_between _ _ _ (by norm_num) (by norm_num)
+    · norm_num; linarith
+    · norm_num; linarith
+
+theorem hour_angle : |((0.5 - 0.5299 ^ 2) / 0.8480 ^ 2 : ℝ) - 0.305| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem kasten_young_80 : |(1 / (0.17365 + 0.50572 * 0.01062) : ℝ) - 5.59| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem dispersion : |((2.8275e-4 - 2.7579e-4) * 1.73205 * 206265 : ℝ) - 2.5| < 0.03 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
