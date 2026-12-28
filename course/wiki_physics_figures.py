@@ -75057,6 +75057,23 @@ def _h4053():
     plt.tight_layout()
     save('H4053-1-atomic-physics')
 
+@fig('L6127-1-stiffness')
+def _l6127():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1, 1, 1.25]})
+    a = ax[0]; x = np.linspace(0, 1, 200)
+    a.plot(x, x, color=BLUE, lw=2.5); a.plot(x, 0.35 * x + 1.1 * x**3, color=RED, lw=2.5); a.plot(x, 1.5 * x - 0.9 * x**2, color=GREEN, lw=2.5)
+    a.text(0.62, 0.70, 'linear: k constant', color=BLUE, rotation=38, fontsize=10.5, ha='center'); a.text(0.70, 0.40, 'stiffening\n(rope, skin)', color=RED, fontsize=11); a.text(0.12, 0.45, 'softening', color=GREEN, fontsize=11)
+    a.set_xlabel('displacement'); a.set_ylabel('force'); a.set_xticks([]); a.set_yticks([]); a.set_title('Stiffness is the slope'); a.set_xlim(0, 1.05); a.set_ylim(0, 1.5)
+    a = ax[1]; q = np.linspace(2, 40, 200); a.plot(q, q, color=BLUE, lw=2.5); a.axhline(1, color=RED, lw=2); a.text(24, 2.2, 'solid rod, same weight', color=RED, ha='center', fontsize=11)
+    a.plot([20], [20], 'o', color=BLUE, ms=9); a.annotate('R/t = 20: 20 times stiffer', (20, 20), (4, 32), fontsize=11, arrowprops=dict(arrowstyle='->'))
+    a.set_xlabel('tube radius / wall thickness'); a.set_ylabel('bending stiffness, relative to the rod'); a.set_title('Why tubes: same metal, same weight'); a.set_ylim(0, 42); a.set_xlim(0, 41)
+    a = ax[2]; d = [('AFM lever (contact)', 0.2, GREEN), ('steel ruler, flat', 56, BLUE), ('pen spring', 100, GREEN), ('H-Cl bond', 516, RED), ('steel ruler, on edge', 5e4, BLUE), ('steel wire, 1 mm x 2 m', 7.85e4, BLUE), ('steel rod, 2 cm x 0.1 m', 6.3e8, BLUE)]
+    for i, (n, v, c) in enumerate(d):
+        a.barh(i, np.log10(v) + 2, left=-2, color=c, height=0.55); a.text(np.log10(v) + 0.15, i, n, va='center', fontsize=10.5)
+    a.set_xlim(-2, 13); a.set_xticks(range(-2, 11, 2)); a.set_xticklabels(['0.01', '1', '100', '1e4', '1e6', '1e8', '1e10']); a.set_yticks([]); a.set_xlabel('stiffness (N/m)'); a.set_title('From a lever to a rod')
+    plt.tight_layout()
+    save('L6127-1-stiffness')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

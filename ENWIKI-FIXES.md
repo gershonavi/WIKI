@@ -8176,3 +8176,7 @@ Status: proposed, not yet edited.
 - "History": Dalton's atomic theory is placed in the 18th century; his table of atomic weights and "A New System of Chemical Philosophy" date from 1803–1808, so it should be the early 19th century. Check against the live text before editing.
 - References: the publisher in the Szász entry is spelled "John Willey"; it should be "John Wiley".
 - Status: proposed, not yet edited.
+
+## 1956. Stiffness
+- The caption of a figure defines "stiffness" as stress divided by strain; that ratio is the elastic modulus (a material property), while stiffness, as the article itself defines it, is force divided by displacement.
+- Status: proposed, not yet edited.
