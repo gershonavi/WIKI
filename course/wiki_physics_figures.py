@@ -71265,6 +71265,27 @@ def _h3070():
     plt.tight_layout()
     save('H3070-1-impulse')
 
+@fig('L8002-1-levi-civita')
+def _l8002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); a.set_xlim(-0.3, 3.4); a.set_ylim(-0.4, 3.1); a.axis('off')
+    for R in (1, 2, 3):
+        t = np.linspace(0, np.pi / 2, 60); a.plot(R * np.cos(t), R * np.sin(t), color='lightgray', lw=1)
+    for p in (0.15, 0.75, 1.35):
+        c, s = np.cos(p), np.sin(p); a.plot([0, 3 * c], [0, 3 * s], color='lightgray', lw=1); x, y = 2 * c, 2 * s
+        k = dict(length_includes_head=True, head_width=0.09)
+        a.arrow(x, y, 0.8 * c * c, 0.8 * c * s, color=GREEN, lw=1.5, **k); a.arrow(x, y, 0.8 * s * s, -0.8 * s * c, color=RED, lw=1.5, **k); a.arrow(x, y, 0.8, 0, color=BLUE, lw=2.5, **k)
+    a.text(2.25, 2.75, 'constant vector', color=BLUE, fontsize=11); a.text(2.25, 2.5, 'radial part', color=GREEN, fontsize=11); a.text(2.25, 2.25, 'angular part', color=RED, fontsize=11); a.set_title('Components change, the vector does not')
+    a = ax[1]; a.set_aspect('equal'); t = np.linspace(0.001, np.pi - 0.001, 200)
+    for c0, R, col in ((0, 1, BLUE), (-0.6, 1.6, GREEN), (1.0, 0.6, GREEN)): a.plot(c0 + R * np.cos(t), R * np.sin(t), color=col, lw=2.5)
+    a.plot([-1.5, -1.5], [0, 2], color=GREEN, lw=2.5); s = np.arange(-3, 4); a.plot(np.tanh(s), 1 / np.cosh(s), 'o', color=RED, ms=7); a.axhline(0, color='black', lw=2)
+    a.text(-1.35, 1.85, 'red dots: equal steps of length 1', fontsize=10, color=RED); a.set_xlim(-2.4, 1.9); a.set_ylim(-0.05, 2.1); a.set_xlabel('x'); a.set_ylabel('y'); a.set_title('Straight lines of the hyperbolic half plane')
+    a = ax[2]; a.errorbar([6601.8], [1], xerr=[18.3], fmt='o', color=RED, capsize=6, ms=9, lw=2); a.plot([6604], [0.55], 's', color=BLUE, ms=9); a.plot([6606.1], [0.25], 'D', color=GREEN, ms=9)
+    a.text(6601.8, 1.1, 'Gravity Probe B, 2011: 6601.8 +- 18.3', ha='center', fontsize=11, color=RED); a.text(6604, 0.63, 'formula for a round Earth: 6604', ha='center', fontsize=11, color=BLUE); a.text(6606.1, 0.33, 'full prediction: 6606.1', ha='center', fontsize=11, color=GREEN)
+    a.set_xlim(6575, 6630); a.set_ylim(0, 1.35); a.set_yticks([]); a.set_xlabel('drift of the gyroscope axis (mas per year)'); a.set_title('Parallel transport measured in orbit')
+    plt.tight_layout()
+    save('L8002-1-levi-civita')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

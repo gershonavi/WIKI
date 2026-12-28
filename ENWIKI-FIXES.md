@@ -7378,3 +7378,7 @@ Status: proposed, not yet edited.
 ## 1762. Impulse (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1763. Levi-Civita connection
+- No errors found.
+- Status: proposed, not yet edited.
