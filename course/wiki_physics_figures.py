@@ -70811,6 +70811,20 @@ def _h2076():
     plt.tight_layout()
     save('H2076-1-nuclear-magneton')
 
+@fig('H1064-1-pole-complex')
+def _h1064():
+    from scipy.special import gamma
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; X, Y = np.meshgrid(np.linspace(-1, 2, 600), np.linspace(-1.5, 1.5, 600)); Z = X + 1j * Y; W = Z ** 2 / (Z - 1 + 1e-12)
+    m = a.pcolormesh(X, Y, np.angle(W), cmap='hsv', shading='auto', rasterized=True, alpha=.85); a.contour(X, Y, np.log2(abs(W) + 1e-12), levels=np.arange(-6, 7), colors='white', linewidths=.7); a.plot(0, 0, 'o', mfc='white', mec=INK, ms=10, mew=2); a.plot(1, 0, 'x', color=INK, ms=11, mew=3); a.set_aspect('equal'); a.set_xlabel('Re $z$'); a.set_ylabel('Im $z$'); a.set_title('Phase of $z^2/(z-1)$'); plt.colorbar(m, ax=a, shrink=.8, ticks=[-np.pi, 0, np.pi]).ax.set_yticklabels([r'$-\pi$', '0', r'$\pi$'])
+    b = ax[1]
+    for k in range(-4, 1): x = np.linspace(k - 1 + 1e-3, k - 1e-3, 400) if k <= 0 else None; b.plot(x, gamma(x), color=BLUE, lw=2); b.axvline(k, color=RED, ls=':', lw=1)
+    x = np.linspace(1e-3, 4, 400); b.plot(x, gamma(x), color=BLUE, lw=2); b.axhline(0, color=INK, lw=.8); b.set_ylim(-6, 6); b.set_xlim(-4.6, 4); b.set_xlabel('$x$'); b.set_title(r'$\Gamma(x)$: simple poles at $0,-1,-2,\ldots$')
+    c_ = ax[2]; w = np.linspace(6, 14, 600)
+    for g, col in ((.3, RED), (.6, ORANGE), (1.5, BLUE)): c_.plot(w, 100 / abs((1j * w) ** 2 + 2 * g * 1j * w + 100), color=col, lw=2.2, label=r'$\gamma=%g$, poles at $-%g\pm%.2fi$' % (g, g, np.sqrt(100 - g * g)))
+    c_.set_xlabel(r'driving frequency $\omega$'); c_.set_ylabel('amplification'); c_.set_ylim(0, 24); c_.legend(frameon=False, loc='upper right', fontsize=9.5); c_.set_title(r'Resonance = passing near a pole ($\omega_0=10$)')
+    plt.tight_layout()
+    save('H1064-1-pole-complex')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
