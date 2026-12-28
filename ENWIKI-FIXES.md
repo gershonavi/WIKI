@@ -7881,3 +7881,7 @@ Status: proposed, not yet edited.
 ## 1884. Observational astronomy
 - The planned Thirty Meter Telescope and the 100 m OWL concept are described with a status "as of 2006"; OWL was later cancelled in favour of the 39 m Extremely Large Telescope.
 - Status: proposed, not yet edited.
+
+## 1885. Density matrix
+- No errors found.
+- Status: proposed, not yet edited.

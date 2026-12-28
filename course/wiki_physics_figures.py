@@ -73670,6 +73670,25 @@ def _l6108():
     plt.tight_layout()
     save('L6108-1-observational-astronomy')
 
+@fig('H5025-1-density-matrix')
+def _h5025():
+    f_ = plt.figure(figsize=(16, 5)); a = f_.add_subplot(1, 3, 1)
+    a.add_patch(Circle((0, 0), 1, fc='#eef4fb', ec=INK, lw=1.4)); a.axhline(0, color=GREY, lw=.7); a.axvline(0, color=GREY, lw=.7)
+    for p, t, c_, dx, dy in (((0, 1), '$|0\\rangle$', BLUE, .06, .06), ((0, -1), '$|1\\rangle$', BLUE, .06, -.14), ((1, 0), '$|+\\rangle$', BLUE, .06, .04), ((-1, 0), '$|-\\rangle$', BLUE, -.3, .04), ((0, 0), 'maximally mixed', RED, -.36, -.16), ((.5, .5), 'half $|0\\rangle$, half $|+\\rangle$', GREEN, -1.02, -.16)):
+        a.scatter([p[0]], [p[1]], color=c_, s=60, zorder=4); a.text(p[0] + dx, p[1] + dy, t, color=c_, fontsize=12, zorder=5)
+    a.plot([0, 1], [1, 0], color=GREEN, ls='--', lw=1.4); a.set_aspect('equal'); a.set_xlim(-1.35, 1.4); a.set_ylim(-1.25, 1.25); a.axis('off'); a.set_title('A slice of the Bloch ball')
+    g = f_.add_gridspec(2, 9, left=.40, right=.655, top=.80, bottom=.14, wspace=.9, hspace=.75)
+    M = [('superposition $|+\\rangle$', [[.5, .5], [.5, .5]]), ('coin toss', [[.5, 0], [0, .5]]), ('$|0\\rangle$', [[1, 0], [0, 0]]), ('partly mixed', [[.75, .25], [.25, .25]])]
+    for i, (t, m) in enumerate(M):
+        b = f_.add_subplot(g[i // 2, (0, 5)[i % 2]:(4, 9)[i % 2]]); m = np.array(m); b.imshow(m, cmap='Blues', vmin=0, vmax=1.15); b.set_xticks([]); b.set_yticks([]); b.set_title(t, fontsize=11.5)
+        for r in range(2):
+            for s in range(2): b.text(s, r, f'{m[r, s]:g}', ha='center', va='center', fontsize=13, color='white' if m[r, s] > .7 else INK)
+    f_.text(.527, .895, 'Four density matrices', ha='center', fontsize=13)
+    q = f_.add_subplot(1, 3, 3); t = np.linspace(0, 5, 300); T1, T2 = 1.5, .8
+    p1 = .5 * np.exp(-t / T1); coh = .5 * np.exp(-t / T2); pur = p1 ** 2 + (1 - p1) ** 2 + 2 * coh ** 2
+    q.plot(t, p1, color=BLUE, lw=2.3, label='population $\\rho_{11}$'); q.plot(t, coh, color=RED, lw=2.3, label='coherence $|\\rho_{01}|$'); q.plot(t, pur, color=GREEN, lw=2.3, label='purity Tr $\\rho^2$'); q.set_ylim(0, 1.05); q.set_xlabel('time'); q.legend(frameon=False, loc='center right', bbox_to_anchor=(1, .62)); q.set_title('A superposition losing its coherence')
+    save('H5025-1-density-matrix')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
