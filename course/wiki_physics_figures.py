@@ -68405,6 +68405,25 @@ def _l3481():
     plt.tight_layout()
     save('L3481-1-schott')
 
+@fig('L3482-1-foundation')
+def _l3482():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5), gridspec_kw={'width_ratios': [1.6, 1]})
+    a = ax[0]
+    ev = [(1889, 'founded\nby Abbe'), (1896, 'statute'), (1900, 'eight-hour\nday'), (1919, 'all Schott\nshares'), (1948, 'Jena works\nseized'), (1971, 'London\nagreement'), (1992, 'state treaty,\none foundation'), (2004, 'two stock\ncompanies'), (2015, 'science\nfoundation\nof the year')]
+    a.axhline(0, color=BLUE, lw=5, zorder=1); a.plot([1949, 1991], [0, 0], color=RED, lw=9, zorder=2); a.text(1970, -0.22, 'two rival foundations', color=RED, ha='center', va='top', fontsize=11)
+    H = [1.0, -0.8, 1.9, 1.0, 1.0, 1.0, 1.9, 0.9, -0.9]
+    for (y, t), h in zip(ev, H): a.plot([y, y], [0, h], color='0.6', lw=1.3, zorder=0); a.plot(y, 0, 'o', color='k', ms=7, zorder=3); a.text(y, h, f'{y}\n{t}', ha='center', va='bottom' if h > 0 else 'top', fontsize=10, bbox=dict(fc='white', ec='none', pad=1))
+    a.set_xlim(1880, 2025); a.set_ylim(-2, 3.0); a.set_yticks([]); a.spines['left'].set_visible(False); a.set_title('The foundation through time')
+    b = ax[1]
+    def box(x, y, t, c): b.text(x, y, t, ha='center', va='center', fontsize=12, color='w', bbox=dict(boxstyle='round,pad=0.6', fc=c, ec='none'))
+    for p, q in (((0.5, 0.82), (0.22, 0.52)), ((0.5, 0.82), (0.78, 0.52))): b.annotate('', q, p, arrowprops=dict(arrowstyle='-|>', lw=2.2, color='0.4', shrinkA=18, shrinkB=20))
+    for p in ((0.22, 0.48), (0.78, 0.48)): b.annotate('', (0.5, 0.17), p, arrowprops=dict(arrowstyle='-|>', lw=2.2, color=GREEN, shrinkA=20, shrinkB=22))
+    box(0.5, 0.85, 'Carl Zeiss Foundation', BLUE); box(0.22, 0.5, 'Carl Zeiss AG', '0.35'); box(0.78, 0.5, 'Schott AG', '0.35'); box(0.5, 0.13, 'research and teaching', GREEN)
+    b.text(0.18, 0.7, 'owns 100%', fontsize=11, ha='center'); b.text(0.82, 0.7, 'owns 100%', fontsize=11, ha='center'); b.text(0.5, 0.34, 'dividends,\nvia the foundation', fontsize=11, ha='center', va='center', color=GREEN)
+    b.set_xlim(0, 1); b.set_ylim(0, 1); b.axis('off'); b.set_title('Ownership since 2004')
+    plt.tight_layout()
+    save('L3482-1-foundation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

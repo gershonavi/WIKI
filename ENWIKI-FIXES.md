@@ -6761,3 +6761,7 @@ Status: proposed, not yet edited.
 ## 1611. Otto Schott
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1612. Carl Zeiss Foundation
+- No errors found.
+- Status: proposed, not yet edited.
