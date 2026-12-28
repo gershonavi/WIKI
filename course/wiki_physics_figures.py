@@ -69425,6 +69425,28 @@ def _l2355():
     plt.tight_layout()
     save('L2355-1-weak-localization')
 
+@fig('H2059-1-abstract-algebra')
+def _h2059():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal'); P = [(0, 1, 2), (1, 2, 0), (2, 0, 1), (0, 2, 1), (2, 1, 0), (1, 0, 2)]; N = ['$e$', '$r$', '$r^2$', '$s_1$', '$s_2$', '$s_3$']; C = ['#9ec5f4', '#5598e7', '#1c5cab', '#f7c9c9', '#ec8a8a', '#c43c3c']
+    for i, p in enumerate(P):
+        for j, q in enumerate(P):
+            k = P.index(tuple(p[q[t]] for t in range(3))); a.add_patch(plt.Rectangle((j, 5 - i), 1, 1, fc=C[k], ec='white', lw=2)); a.text(j + .5, 5.5 - i, N[k], ha='center', va='center', fontsize=15, color='white' if k in (2, 5) else 'k')
+        a.text(-.45, 5.5 - i, N[i], ha='center', va='center', fontsize=14); a.text(i + .5, 6.4, N[i], ha='center', va='center', fontsize=14)
+    a.set_xlim(-.9, 6.1); a.set_ylim(-.1, 6.9); a.axis('off'); a.set_title('Six symmetries of a triangle')
+    b = ax[1]; b.axis('off'); b.set_xlim(0, 10); b.set_ylim(0, 10)
+    B = [(2.6, 9, 'semigroup'), (2.6, 6.8, 'monoid'), (2.6, 4.6, 'group'), (2.6, 2.4, 'abelian group'), (7.6, 4.6, 'ring'), (7.6, 2.4, 'field'), (5.1, .5, 'vector space')]
+    for x, y, t in B: b.text(x, y, t, ha='center', va='center', fontsize=12.5, bbox=dict(boxstyle='round,pad=.4', fc='#e8f0fb', ec=BLUE))
+    for (x1, y1), (x2, y2), t, dx in [((2.6, 8.5), (2.6, 7.3), 'neutral element', .2), ((2.6, 6.3), (2.6, 5.1), 'inverses', .2), ((2.6, 4.1), (2.6, 2.9), 'ab = ba', .2), ((4.4, 2.7), (6.8, 4.3), 'multiplication', None), ((7.6, 4.1), (7.6, 2.9), 'division', .2), ((3.1, 1.9), (4.4, 1.0), '', 0), ((7.1, 1.9), (5.9, 1.0), '', 0)]:
+        b.annotate('', (x2, y2), (x1, y1), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8))
+        if dx is None: b.text(5.5, 4.0, t, ha='center', fontsize=10.5, color=RED)
+        else: b.text(x1 + dx, (y1 + y2) / 2, t, va='center', fontsize=10.5, color=RED)
+    b.set_title('Each arrow adds a rule')
+    c = ax[2]; g = [1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1, 14, 1, 5, 1, 5, 2, 2, 1, 15, 2, 2, 5, 4, 1, 4, 1, 51]; pr = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+    c.bar(range(1, 33), g, color=[RED if n in pr else BLUE for n in range(1, 33)]); c.bar([0], [0], color=RED, label='prime order: exactly one'); c.set_yscale('log'); c.set_ylim(.7, 80); c.set_yticks([1, 2, 5, 14, 51]); c.set_yticklabels(['1', '2', '5', '14', '51']); c.minorticks_off(); c.set_xlim(.3, 32.7); c.set_xlabel('number of elements'); c.set_ylabel('number of different groups'); c.legend(fontsize=11, loc='upper left'); c.set_title('How many groups are there?')
+    plt.tight_layout()
+    save('H2059-1-abstract-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
