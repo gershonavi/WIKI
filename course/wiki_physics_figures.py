@@ -72856,6 +72856,30 @@ def _h4013():
     plt.tight_layout()
     save('H4013-1-reynolds-number')
 
+@fig('H5014-1-vector-space')
+def _h5014():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for i in range(-3, 8):
+        p = np.array([(i + 2 * t, i + t) for t in (-5, 6)]); a.plot(p[:, 0], p[:, 1], color=RED, lw=.7, alpha=.45)
+    for j in range(-3, 5):
+        p = np.array([(t + 2 * j, t + j) for t in (-6, 8)]); a.plot(p[:, 0], p[:, 1], color=RED, lw=.7, alpha=.45)
+    a.set_xticks(range(-1, 6)); a.set_yticks(range(-1, 5)); a.grid(color=GREY, lw=.6, alpha=.6)
+    arrow(a, (0, 0), (4, 3), c=BLUE, lw=2.8, ms=20); a.text(3.1, 3.05, '$(4,3)=2b_1+b_2$', color=BLUE, fontsize=13, ha='right', bbox=dict(fc='white', ec='none', pad=1))
+    arrow(a, (0, 0), (1, 1), c=RED, lw=2.4, ms=16); arrow(a, (0, 0), (2, 1), c=RED, lw=2.4, ms=16); arrow(a, (1, 1), (2, 2), c=RED, lw=1.4, ms=12, ls='--'); arrow(a, (2, 2), (4, 3), c=RED, lw=1.4, ms=12, ls='--')
+    a.text(.45, 1.12, '$b_1$', color=RED, fontsize=14, bbox=dict(fc='white', ec='none', pad=.5)); a.text(1.75, .5, '$b_2$', color=RED, fontsize=14, bbox=dict(fc='white', ec='none', pad=.5)); a.set_xlim(-1, 5); a.set_ylim(-1, 4); a.set_aspect('equal'); a.set_title('One vector, two bases')
+    b = ax[1]; s5 = 5 ** .5; ph, ps = (1 + s5) / 2, (1 - s5) / 2; n = np.arange(0, 8); F = (ph ** n - ps ** n) / s5
+    b.bar(n - .27, ph ** n / s5, width=.27, color=GREEN, label=r'$\varphi^n/\sqrt{5}$'); b.bar(n, -ps ** n / s5, width=.27, color=ORANGE, label=r'$-\psi^n/\sqrt{5}$'); b.bar(n + .27, F, width=.27, color=BLUE, label='sum = Fibonacci')
+    for k, v in zip(n, F): b.text(k + .27, v + .2, f'{round(v)}', ha='center', color=BLUE, fontsize=11)
+    b.axhline(0, color=INK, lw=.8); b.set_xticks(n); b.set_xlabel('$n$'); b.legend(frameon=False, loc='upper left', fontsize=12); b.set_ylim(-.9, 14.8); b.set_title('A basis of geometric sequences')
+    q = ax[2]
+    for k in range(-3, 4): x = np.array([-4, 4]); q.plot(x, k + 0 * x - x * .5, color=RED if k == 0 else GREY, lw=2.4 if k == 0 else 1, zorder=1)
+    q.text(-3.2, 2.0, 'kernel', color=RED, fontsize=12); q.plot([5.4, 5.4], [-3.2, 3.2], color=BLUE, lw=2.4); q.text(5.65, 3.0, 'image', color=BLUE, fontsize=12)
+    for k in range(-3, 4): q.scatter([5.4], [k], color=RED if k == 0 else GREY, s=45, zorder=4)
+    for k in (2, -2): q.annotate('', (5.25, k), (3.2, k - 1.6), arrowprops=dict(arrowstyle='->', color=GREY, connectionstyle='arc3,rad=-.15'))
+    q.text(4.55, .2, '0', color=RED, fontsize=13); q.set_xlim(-4, 7); q.set_ylim(-3.6, 3.6); q.set_aspect('equal'); q.axis('off'); q.set_title('dim(kernel) + dim(image) = 1 + 1 = 2')
+    plt.tight_layout()
+    save('H5014-1-vector-space')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
