@@ -74819,6 +74819,20 @@ def _h5037():
     plt.tight_layout()
     save('H5037-1-work')
 
+@fig('L6124-1-sonochemistry')
+def _l6124():
+    from scipy.integrate import solve_ivp
+    R0, rho, p0, s, mu, f, pa, k = 5e-6, 998., 101325., 0.072, 1e-3, 26500., 1.25 * 101325., 1.4; w = 2 * np.pi * f; pg0 = p0 + 2 * s / R0; h = R0 / 8.5; cl = 1480.
+    def F(t, y):
+        R, V = y; pg = pg0 * ((R0**3 - h**3) / (R**3 - h**3))**k; dpg = -3 * k * pg * R * R * V / (R**3 - h**3); P = p0 - pa * np.sin(w * t)
+        return [V, ((pg + R / cl * dpg - P - 4 * mu * V / R - 2 * s / R) / rho - 1.5 * V * V) / R]
+    r = solve_ivp(F, [0, 1.0 / f], [R0, 0], method='LSODA', rtol=1e-8, atol=1e-13, max_step=2e-8)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; a.plot(r.t * 1e6, r.y[0] * 1e6, color=BLUE, lw=2.4); a.set_xlabel('time (microseconds)'); a.set_ylabel('bubble radius (micrometres)', color=BLUE); b = a.twinx(); b.plot(r.t * 1e6, -pa * np.sin(w * r.t) / 101325, color='#bbbbbb', lw=1.6, ls='--'); b.set_ylabel('sound pressure (atm)', color='#888888'); i = np.argmax(r.y[0]); a.annotate('collapse', xy=(r.t[np.argmin(r.y[0])] * 1e6, 3), xytext=(27, 25), arrowprops=dict(arrowstyle='->', color=RED, lw=2), color=RED, fontsize=12); a.set_title('One cycle of sound (Rayleigh-Plesset)')
+    a = ax[1]; x = np.linspace(1, 6, 200); a.plot(x, 300 * x**2, color=RED, lw=2.6, label='argon'); a.plot(x, 300 * x**1.2, color=BLUE, lw=2.6, label='air'); a.axhspan(4550, 5850, color='#e08a00', alpha=0.2); a.text(1.1, 5050, 'measured', color='#b36b00', fontsize=11); a.plot(4, 4800, 'o', color=RED, ms=9); a.set_ylim(0, 8000); a.set_xlabel('starting radius / final radius'); a.set_ylabel('temperature (K)'); a.set_title('Compression without heat loss'); a.legend(fontsize=11, loc='upper left', bbox_to_anchor=(0, 0.6))
+    a = ax[2]; a.errorbar([0, 1], [5200, 5100], yerr=[650, 200], fmt='o', color=RED, ms=10, capsize=9, lw=2.5); a.axhline(5772, color='#e08a00', ls='--', lw=2); a.text(-0.42, 5830, 'surface of the Sun: 5,772 K', color='#b36b00', fontsize=11); a.axhline(300, color=BLUE, ls='--', lw=2); a.text(-0.42, 420, 'the liquid around: 300 K', color=BLUE, fontsize=11); a.set_xticks([0, 1]); a.set_xticklabels(['two reactions\n(1986)', 'spectrum of light\n(1991)']); a.set_xlim(-0.5, 1.5); a.set_ylim(0, 6800); a.set_ylabel('temperature (K)'); a.set_title('Two independent thermometers')
+    plt.tight_layout()
+    save('L6124-1-sonochemistry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
