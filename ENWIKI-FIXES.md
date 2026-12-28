@@ -7150,3 +7150,8 @@ Status: proposed, not yet edited.
 ## 1706. Internal energy
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1707. Stereopsis
+- Wheatstone's demonstration is dated to 1838 in one place and to "the end of the 19th century" in another; 1838 is correct.
+- The reference to Ogle 1953 gives the page range "906 – 513", which cannot be right.
+- Status: proposed, not yet edited.

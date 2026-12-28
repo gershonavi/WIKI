@@ -70223,6 +70223,26 @@ def _h2067():
     plt.tight_layout()
     save('H2067-1-internal-energy')
 
+@fig('L2363-1-stereopsis')
+def _l2363():
+    fig_ = plt.figure(figsize=(16, 4.9)); gs = fig_.add_gridspec(1, 4, width_ratios=[1.15, 1.35, 0.8, 0.8]); a = fig_.add_subplot(gs[0])
+    L, Rr, Fp, Pp = np.array([-1, 0]), np.array([1, 0]), np.array([0, 5.2]), np.array([0, 3.2]); t = np.linspace(0, 2 * np.pi, 100)
+    for e in (L, Rr):
+        a.plot(e[0] + 0.5 * np.cos(t), e[1] + 0.5 * np.sin(t), color='gray', lw=2)
+        for q, c in ((Fp, BLUE), (Pp, RED)):
+            d = (q - e) / np.hypot(*(q - e)); z = e - 0.5 * d; a.plot([z[0], q[0]], [z[1], q[1]], color=c, lw=1.6); a.plot(*z, 'o', color=c, ms=6)
+    a.plot(*Fp, 'o', color=BLUE, ms=10); a.text(0.4, 5.2, 'F (fixated)', color=BLUE, fontsize=11); a.plot(*Pp, 'o', color=RED, ms=10); a.text(0.5, 3.15, 'P (nearer)', color=RED, fontsize=11)
+    k = (5.2 ** 2 - 1) / (2 * 5.2); r = 5.2 - k; u = np.linspace(-0.2, np.pi + 0.2, 100); a.plot(r * np.cos(u), k + r * np.sin(u), color='gray', ls=':'); a.text(-2.75, 4.6, 'horopter', color='gray', fontsize=10)
+    a.set_aspect('equal'); a.axis('off'); a.set_title('Two eyes, two directions')
+    b = fig_.add_subplot(gs[1]); d = np.logspace(-0.6, 3, 300); dl = 10 / 206265; I = 0.065; far = np.where(I / d > dl, dl * d ** 2 / (I - dl * d), np.nan); b.loglog(d, far * 1000, color=BLUE, lw=2.5)
+    b.plot([0.4, 1, 10, 100], [0.12, 0.75, 75, 8060], 'o', color=RED, ms=8)
+    for x, y, s in ((0.4, 0.12, '0.12 mm'), (10, 75, '7.5 cm'), (100, 8060, '8 m')): b.annotate(s, (x, y), textcoords='offset points', xytext=(9, -10), fontsize=10)
+    b.axvline(I / dl, color='gray', ls=':'); b.text(380, 0.08, '1.3 km', fontsize=10, color='gray'); b.set_xlabel('viewing distance (m)'); b.set_ylabel('smallest visible depth step (mm)'); b.set_title('Threshold of 10 arcseconds')
+    rng = np.random.default_rng(3); n = 60; A = rng.integers(0, 2, (n, n)); B = A.copy(); s = 3; B[18:42, 18 - s:42 - s] = A[18:42, 18:42]; B[18:42, 42 - s:42] = rng.integers(0, 2, (24, s))
+    for i, (M, ti) in enumerate(((A, 'left eye'), (B, 'right eye'))): c = fig_.add_subplot(gs[2 + i]); c.imshow(M, cmap='gray', interpolation='nearest'); c.set_xticks([]); c.set_yticks([]); c.set_title(ti)
+    plt.tight_layout()
+    save('L2363-1-stereopsis')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
