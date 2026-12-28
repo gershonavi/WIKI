@@ -65893,6 +65893,51 @@ def _l5438():
     plt.tight_layout()
     save('L5438-1-optical-lattice')
 
+@fig('L4438-1-rayleigh-taylor')
+def _l4438():
+    # small pseudo-spectral Boussinesq run (doubly periodic; the lower, stable interface is not shown)
+    nx, nz = 96, 256
+    x = np.arange(nx) / nx; z = np.arange(nz) / nz * (nz / nx); Lz = nz / nx
+    X, Z = np.meshgrid(x, z)
+    kx = 2 * np.pi * np.fft.fftfreq(nx, 1 / nx); kz = 2 * np.pi * np.fft.fftfreq(nz, Lz / nz)
+    KX, KZ = np.meshgrid(kx, kz); K2 = KX**2 + KZ**2; K2i = np.where(K2 > 0, 1 / np.maximum(K2, 1e-9), 0)
+    mask = (abs(KX) < abs(kx).max() * 2 / 3) & (abs(KZ) < abs(kz).max() * 2 / 3)
+    zi = Lz * 0.66; eta = 0.03 * np.cos(2 * np.pi * X)
+    th = 0.5 * (np.tanh((Z - zi - eta) / 0.02) - np.tanh((Z - 0.08) / 0.02) - np.tanh((Z - Lz - 0.08) / 0.02)) - 0.5
+    T = np.fft.fft2(th); W = np.zeros_like(T); nu = 6e-4; dt = 0.004
+    def rhs(W, T):
+        psi = W * K2i
+        u = np.fft.ifft2(1j * KZ * psi).real; w = np.fft.ifft2(-1j * KX * psi).real
+        def adv(F): return np.fft.fft2(u * np.fft.ifft2(1j * KX * F).real + w * np.fft.ifft2(1j * KZ * F).real) * mask
+        return -adv(W) - 1j * KX * T - nu * K2 * W, -adv(T) - nu * K2 * T
+    snaps = []; times = [0.7, 1.9, 2.8]
+    for n in range(int(times[-1] / dt) + 3):
+        if any(abs(n * dt - s) < dt / 2 for s in times): snaps.append(np.fft.ifft2(T).real)
+        a1, b1 = rhs(W, T); a2, b2 = rhs(W + dt / 2 * a1, T + dt / 2 * b1)
+        W = W + dt * a2; T = T + dt * b2
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; sel = (z > Lz * 0.36) & (z < Lz * 0.96)
+    big = np.concatenate([np.concatenate([s[sel], np.full((sel.sum(), 6), np.nan)], axis=1) for s in snaps], axis=1)
+    a.imshow(big, origin='lower', cmap='RdBu', aspect='equal'); a.axis('off')
+    a.set_title('Dark blue (heavy) sinks into red (light): early to late')
+    b = ax[1]
+    lam = np.linspace(8, 120, 600) / 1000; k = 2 * np.pi / lam; A = 998.8 / 1001.2
+    s2 = 9.81 * k * A - 0.0728 * k**3 / 1001.2
+    b.plot(lam * 1e3, np.sqrt(9.81 * k * A), color='gray', ls='--', label='gravity only')
+    b.plot(lam * 1e3, np.sqrt(np.maximum(s2, 0)), color=BLUE, lw=2, label='with surface tension')
+    b.axvline(17.13, color=RED, ls=':'); b.text(18, 3, '17 mm:\nstable below', fontsize=9, color=RED)
+    b.plot([29.66], [37.2], 'o', color=RED); b.text(31, 39.5, 'fastest: 30 mm, 37 per second', fontsize=9)
+    b.set_ylim(0, 80); b.set_xlabel('wavelength (mm)'); b.set_ylabel('growth rate (1/s)'); b.legend(fontsize=9)
+    b.set_title('Water above air')
+    c = ax[2]
+    s = np.linspace(0, 10, 50)
+    for m, d, col, l in [(0.057, 0.008, RED, 'experiments: 0.057 ± 0.008'), (0.025, 0.003, BLUE, 'simulations: 0.025 ± 0.003')]:
+        c.fill_between(s, (m - d) * s, (m + d) * s, color=col, alpha=0.3); c.plot(s, m * s, color=col, lw=2, label=l)
+    c.set_xlabel('A g t² (m)'); c.set_ylabel('bubble depth h (m)'); c.legend(fontsize=9, loc='upper left')
+    c.set_title('Turbulent mixing layer (2004 comparison)')
+    plt.tight_layout()
+    save('L4438-1-rayleigh-taylor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
