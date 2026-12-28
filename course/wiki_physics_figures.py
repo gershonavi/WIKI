@@ -68146,6 +68146,23 @@ def _l3478():
     plt.tight_layout()
     save('L3478-1-cabibbo')
 
+@fig('H1035-1-vector')
+def _h1035():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    def arc(t0, t1, col, r=1, lw=13): t = np.radians(np.linspace(t0, t1, 100)); a.plot(r * np.sin(t), r * np.cos(t), color=col, lw=lw, solid_capstyle='butt')
+    arc(0, 360, '#d0d7de', lw=6)
+    for t0, t1, col, l, tx, ty in ((-25, 45, BLUE, 'lacZ-alpha', .95, 1.02), (125, 170, GREEN, 'origin (ori)', 1.18, -1.05), (205, 295, RED, 'ampicillin\nresistance', -1.62, -.62)): arc(t0, t1, col); a.text(tx, ty, l, color=col, ha='center', fontsize=11)
+    arc(8, 18, INK, lw=17); a.annotate('cloning site', (.23, 1.05), (.05, 1.42), arrowprops=dict(arrowstyle='->'), fontsize=11, ha='center'); a.text(0, 0, 'pUC19\n2686 bp', ha='center', va='center', fontsize=13); a.set_xlim(-2.2, 1.9); a.set_ylim(-1.35, 1.6); a.set_aspect('equal'); a.axis('off'); a.set_title('Parts of a cloning plasmid (schematic)')
+    b = ax[1]; s = np.logspace(3.3, 6.1, 100); G = 3.1e9
+    for P, col in ((.95, BLUE), (.99, RED)): b.loglog(s / 1e3, np.log(1 - P) / np.log(1 - s / G), color=col, lw=2.3, label=f'probability {P}')
+    for x, n in ((5, 'plasmid'), (15, 'phage'), (40, 'cosmid'), (150, 'BAC'), (500, 'YAC')): y = np.log(.01) / np.log(1 - x * 1e3 / G); b.plot(x, y, 'o', color=RED); b.text(x * 1.15, y * 1.12, n, fontsize=10)
+    b.set_xlabel('insert size (thousand base pairs)'); b.set_ylabel('clones needed'); b.legend(); b.set_title('Library that contains a given human gene')
+    c_ = ax[2]; g = np.arange(0, 61)
+    for n, col in ((3, RED), (5, ORANGE), (8, GREEN), (12, BLUE)): c_.plot(g, (1 - 2. ** (1 - n) / 2) ** g, color=col, lw=2.4, label=f'{n} copies at division')
+    c_.set_ylim(0, 1.03); c_.set_xlabel('generations without antibiotic'); c_.set_ylabel('fraction of cells with the plasmid'); c_.legend(fontsize=9, loc=(.56, .42)); c_.set_title('Loss by random partition')
+    plt.tight_layout()
+    save('H1035-1-vector')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
