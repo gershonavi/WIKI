@@ -17,12 +17,14 @@ Numbers:
   `cos 23.4393° = 0.91748` is an input.
 
 Experiment (one axiom):
-* `prec` with `prec_bar`: general precession, 50.29 arcseconds per year (from memory). The measurement is far more precise; the bar
+* `prec` with `prec_bar`: general precession, 50.29 arcseconds per year (5028.796 per century, looked up). The measurement is far more precise; the bar
   `±0.2` is **ours**, wide enough to cover the planetary contribution (about 0.1) that the lunisolar formula omits.
 * `lunisolar_within_error_bar`: Sun plus Moon give 50.3–50.5, inside;
 * `ptolemy_outside_error_bar`: 36 is excluded; `sun_alone_outside_error_bar`: so is the Sun alone.
 
 Not checked here: MacCullagh's formula, the orbit average, positions of the pole stars, nutation.
+* `maccullagh`: summing the quadrupole term gives GM(C − A)(3cos²θ − 1)/(2r³); `angular_momentum_share`; `mars_rate` (rounded inputs, from memory); `catalogue_shift`.
+* The value 50.288 arcseconds per year (5028.796 per century, Capitaine et al. 2003, as quoted in the English article) was looked up.
 -/
 
 namespace WikiPhysics.AxialPrecession
@@ -112,6 +114,15 @@ theorem sun_alone_outside_error_bar : rate kSun < prec := by
   have h : (50.29 - 0.2 : ℝ) ≤ prec := prec_bar.1
   have h2 := sun_rate.2
   linarith
+
+theorem maccullagh (k A C s c : ℝ) (h : s ^ 2 + c ^ 2 = 1) :
+    -(k / 2) * (2 * A + C - 3 * (A * s ^ 2 + C * c ^ 2)) = k * (C - A) / 2 * (3 * c ^ 2 - 1) := by
+  linear_combination (3 * k * A / 2) * h
+theorem angular_momentum_share : |(5.7e21 * 3.156e7 : ℝ) - 1.8e29| < 0.01e29 ∧ |(5.86e33 / 1.8e29 : ℝ) - 32600| < 100 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem mars_rate : |(15.95 * (1.64 * 0.986 * 1.026) / 3.54 : ℝ) - 7.5| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+theorem catalogue_shift : |(50.29 * 0.39778 : ℝ) - 20.0| < 0.01 ∧ |(20.0 * 25 / 60 : ℝ) - 8.3| < 0.05 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
