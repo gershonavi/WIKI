@@ -8,6 +8,7 @@ import WikiPhysics.Basic
 * `no_work`: (v × B)·v = 0. `circle_x`, `circle_y`: v = v₀(cos ωt, −sin ωt) solves m v' = q v × B with ω = qB/m.
 * `drift`: u = (E_y, −E_x)/B (B along z) gives E + u × B = 0. `relativity`: γ − 1/γ = γβ².
 * `proton`, `electron_radius`, `spectrometer`, `motor`, `wires`, `wing`, `pressure`: worked numbers.
+* `mirror_invariant`: one gyration in a slowly changing field changes K⊥ by K⊥ ΔB/B. `cyclotron_energy`: 27 MeV for 1.5 T and 0.5 m.
 -/
 
 namespace WikiPhysics.LorentzForce
@@ -77,6 +78,25 @@ theorem wing : (60 * 250 * 50e-6 : ℝ) = 0.75 := by norm_num
 
 theorem pressure : (3.9 : ℝ) < 1 / (2 * (4 * 3.1416e-7)) / 101325 ∧
     1 / (2 * (4 * 3.1416e-7)) / 101325 < (4 : ℝ) := by constructor <;> norm_num
+
+theorem mirror_invariant (q m v B dB : ℝ) (hq : q ≠ 0) (hm : m ≠ 0) (hB : B ≠ 0) :
+    q * Real.pi * (m * v / (q * B)) ^ 2 * (q * B / (2 * Real.pi * m)) * dB = 1 / 2 * m * v ^ 2 / B * dB := by
+  have hp := Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem cyclotron_energy : |((1.602177e-19 * 1.5 * 0.5) ^ 2 / (2 * 1.67262e-27) / 1.602177e-13 : ℝ) - 26.9| < 0.1 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem loss_cone (s : ℝ) (hs : 0 < s) (h : s ^ 2 = 1 - 1 / 50) : |(1 - s) - 0.01| < 0.0002 := by
+  have h1 : (0.98985 : ℝ) < s := by
+    by_contra hc
+    push_neg at hc
+    nlinarith
+  have h2 : s < (0.99005 : ℝ) := by
+    by_contra hc
+    push_neg at hc
+    nlinarith
+  rw [abs_lt]; constructor <;> linarith
 
 end
 
