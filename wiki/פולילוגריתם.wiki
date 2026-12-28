@@ -19,6 +19,12 @@
 * <math>\operatorname{Li}_{-2}(z)=\frac{z(1+z)}{(1-z)^3}</math>.
 לכל סדר שלם לא חיובי מתקבלת [[פונקציה רציונלית]]. '''דוגמה:''' <math>\sum_{k\ge1}\frac{k^2}{2^k}=\operatorname{Li}_{-2}(\tfrac12)=\frac{\frac12\cdot\frac32}{1/8}=6</math>.
 
+'''איך ממשיכים את הרשימה.''' מפעילים שוב את הכלל. נגזרת של <math>\frac{z+z^2}{(1-z)^3}</math> כפול <math>z</math> היא
+:<math>\operatorname{Li}_{-3}(z)=z\cdot\frac{(1+2z)(1-z)+3(z+z^2)}{(1-z)^4}=\frac{z(1+4z+z^2)}{(1-z)^4}.</math>
+המקדמים במונה, <math>1</math>; <math>1,1</math>; <math>1,4,1</math>; <math>1,11,11,1</math>, הם '''מספרי אוילר''' ("אויליריים"): הם סופרים תמורות לפי מספר העליות שבהן, וסכום השורה הוא [[עצרת]]. '''דוגמה:''' <math>\sum_{k\ge1}\frac{k^3}{2^k}=\frac{\frac12\left(1+2+\frac14\right)}{1/16}=26</math>. בדיקה בסכום חלקי: <math>\frac12+\frac84+\frac{27}8+\frac{64}{16}+\frac{125}{32}+\cdots=0.5+2+3.375+4+3.906+\cdots</math>, ואחרי שלושים איברים מתקבל 26 עד ארבע ספרות.
+
+הטורים האלה מופיעים בכל פעם שמחשבים ממוצעים של [[התפלגות גאומטרית]]: אם מטילים מטבע עד ש"עץ" יוצא, מספר ההטלות <math>k</math> מתקבל בהסתברות <math>2^{-k}</math>, הממוצע הוא <math>\operatorname{Li}_{-1}(\frac12)=2</math>, ממוצע הריבוע הוא 6, והשונות <math>6-2^2=2</math>.
+
 לסדרים 2 (הדילוגריתם) ומעלה אין ביטוי אלמנטרי.
 
 == הדילוגריתם ==
@@ -40,6 +46,17 @@
 ב-<math>z=0.9</math> הטור הישיר איטי: האיבר ה-<math>k</math> הוא <math>0.9^k/k^2</math>, ולשש ספרות צריך כ-70 איברים. לפי השיקוף מחשבים את <math>\operatorname{Li}_2(0.1)=0.1+0.0025+0.000111+\cdots=0.102618</math> עם חמישה איברים, ו
 :<math>\operatorname{Li}_2(0.9)=1.644934-\ln0.9\,\ln0.1-0.102618=1.644934-0.242602-0.102618=1.29971 .</math>
 
+=== זהות לנדן ===
+לערכים שליליים יש קיצור אחר. ל-<math>0\le x<1</math>:
+:<math>\operatorname{Li}_2(x)+\operatorname{Li}_2\left(\frac{-x}{1-x}\right)=-\tfrac12\ln^2(1-x).</math>
+'''הוכחה.''' נסמן <math>y=\frac{-x}{1-x}</math>.
+# מתקיים <math>1-y=\frac1{1-x}</math>, ולכן <math>\ln(1-y)=-\ln(1-x)</math>.
+# גם <math>\frac{dy}y=\frac{dx}x+\frac{dx}{1-x}</math>, לפי הנגזרת של <math>\ln|y|=\ln x-\ln(1-x)</math>.
+# נגזרת האיבר השני היא <math>-\ln(1-y)\frac1y\frac{dy}{dx}=\ln(1-x)\left(\frac1x+\frac1{1-x}\right)</math>.
+# נגזרת הראשון היא <math>-\frac{\ln(1-x)}x</math>. בסכום נשאר <math>\frac{\ln(1-x)}{1-x}</math>, וזו בדיוק הנגזרת של <math>-\frac12\ln^2(1-x)</math>.
+# ב-<math>x=0</math> שני האגפים אפס. <math>\blacksquare</math>
+'''הצבה <math>x=\frac12</math>:''' אז <math>y=-1</math>, והזהות נותנת <math>\operatorname{Li}_2(-1)=-\frac{\ln^22}2-\operatorname{Li}_2(\tfrac12)=-\frac{\pi^2}{12}=-0.822467</math>. '''הצבה <math>x=\frac14</math>:''' <math>y=-\frac13</math>, ומתקבל <math>\operatorname{Li}_2(-\tfrac13)=-0.267653-\frac12(0.287682)^2=-0.309033</math>, ערך שאפשר לבדוק בטור <math>-\frac13+\frac1{36}-\frac1{243}+\cdots</math>.
+
 === ערכים ידועים ===
 רק במספר קטן של נקודות יש לדילוגריתם ביטוי סגור:
 {| class="wikitable"
@@ -60,6 +77,8 @@
 === זהות חמשת האיברים ===
 כמו שהלוגריתם מקיים <math>\ln xy=\ln x+\ln y</math>, הדילוגריתם מקיים זהות יסודית אחת, שגילו ספנס, אבל ואחרים. בגרסה של רוג'רס, <math>L(x)=\operatorname{Li}_2(x)+\frac12\ln x\ln(1-x)</math>:
 :<math>L(x)+L(y)=L(xy)+L\left(\frac{x(1-y)}{1-xy}\right)+L\left(\frac{y(1-x)}{1-xy}\right).</math>
+'''דוגמה מספרית:''' <math>x=y=\frac12</math>. אז <math>xy=\frac14</math>, ושני הארגומנטים הנותרים שווים ל-<math>\frac{1/4}{3/4}=\frac13</math>. אגף שמאל: <math>2L(\tfrac12)=\frac{\pi^2}6=1.644934</math>. אגף ימין: <math>L(\tfrac14)+2L(\tfrac13)=0.467059+2\times0.588938=1.644934</math>. חמשת הביטויים אינם מספרים מוכרים, ובכל זאת הסכום מסתדר.
+
 כל הזהויות האחרות, גם של אוילר, הן מקרים שלה.
 
 '''נפח היפרבולי.''' פונקציית בלוך–ויגנר <math>D(z)=\operatorname{Im}\operatorname{Li}_2(z)+\arg(1-z)\ln|z|</math> נותנת את הנפח של ארבעון אידאלי (שקודקודיו באינסוף) ב[[גאומטריה היפרבולית|מרחב היפרבולי]]. הנפח המרבי מתקבל ב-<math>z=e^{i\pi/3}</math> והוא 1.01494.
@@ -69,6 +88,10 @@
 :<math>\operatorname{Li}_s(z)+\operatorname{Li}_s(-z)=2^{1-s}\operatorname{Li}_s(z^2).</math>
 '''הסבר:''' בסכום האיברים האי-זוגיים מתבטלים והזוגיים מוכפלים: <math>2\sum_m\frac{z^{2m}}{(2m)^s}=2^{1-s}\sum_m\frac{(z^2)^m}{m^s}</math>. ב-<math>z=1</math> זה נותן <math>\operatorname{Li}_s(-1)=(2^{1-s}-1)\zeta(s)=-\eta(s)</math>, [[פונקציית אטא של דיריכלה]]. ל-<math>s=2</math>: <math>-\frac12\cdot\frac{\pi^2}6=-\frac{\pi^2}{12}</math>.
 
+'''הכללה.''' אותו רעיון עובד עם כל שורשי היחידה מסדר <math>p</math>. הסכום <math>\sum_{m=0}^{p-1}e^{2\pi imk/p}</math> שווה ל-<math>p</math> כש-<math>k</math> מתחלק ב-<math>p</math> ול-0 אחרת, ולכן
+:<math>\sum_{m=0}^{p-1}\operatorname{Li}_s\left(ze^{2\pi im/p}\right)=p^{1-s}\operatorname{Li}_s(z^p).</math>
+על [[מעגל היחידה]] עצמו, <math>z=e^{i\theta}</math>, החלק הממשי והמדומה הם [[טור פורייה|טורי פורייה]]: <math>\sum\frac{\cos k\theta}{k^s}</math> ו-<math>\sum\frac{\sin k\theta}{k^s}</math>. ל-<math>s=2</math> החלק הממשי הוא פולינום פשוט, <math>\frac{\pi^2}6-\frac{\theta(2\pi-\theta)}4</math>, והמדומה הוא [[פונקציית קלאוזן]].
+
 === המשכה והתנהגות בחתך ===
 הטור מתכנס רק ב-<math>|z|<1</math>, אבל ל-<math>\operatorname{Re}s>0</math> האינטגרל
 :<math>\operatorname{Li}_s(z)=\frac z{\Gamma(s)}\int_0^\infty\frac{t^{s-1}}{e^t-z}\,dt</math>
@@ -77,7 +100,16 @@
 על הקרן הפונקציה קופצת. ל-<math>x>1</math> ההפרש בין שני צדי החתך הוא <math>\frac{2\pi i(\ln x)^{s-1}}{\Gamma(s)}</math>. ל-<math>s=1</math> זה <math>2\pi i</math>, הקפיצה המוכרת של הלוגריתם. הקפה של <math>z=1</math> מוסיפה אפוא ל-<math>\operatorname{Li}_2</math> כפולה של <math>2\pi i\ln z</math>, שהיא עצמה רב-ערכית סביב 0. ההקפות סביב שתי הנקודות אינן מתחלפות, והן יוצרות את [[חבורת הייזנברג]].
 
 === ארגומנט גדול ===
-'''היפוך:''' <math>\operatorname{Li}_2(-x)+\operatorname{Li}_2(-1/x)=-\frac{\pi^2}6-\frac12\ln^2x</math> ל-<math>x>0</math>. ל-<math>x</math> גדול האיבר השני זניח, ולכן <math>\operatorname{Li}_2(-x)\approx-\frac12\ln^2x-\frac{\pi^2}6</math>. באופן כללי <math>-\operatorname{Li}_s(-e^\mu)\approx\frac{\mu^s}{\Gamma(s+1)}</math>: בפיזיקה זה הגבול של [[אנרגיית פרמי|גז פרמי]] קר.
+'''היפוך:''' <math>\operatorname{Li}_2(-x)+\operatorname{Li}_2(-1/x)=-\frac{\pi^2}6-\frac12\ln^2x</math> ל-<math>x>0</math>. '''הוכחה:''' הנגזרת של האיבר הראשון היא <math>-\frac{\ln(1+x)}x</math>, ושל השני <math>+\frac{\ln(1+1/x)}x=\frac{\ln(1+x)-\ln x}x</math>. הסכום הוא <math>-\frac{\ln x}x</math>, הנגזרת של <math>-\frac12\ln^2x</math>. את הקבוע קובעים ב-<math>x=1</math>: <math>2\operatorname{Li}_2(-1)=-\frac{\pi^2}6</math>.
+
+ל-<math>x</math> גדול האיבר השני זניח, ולכן <math>\operatorname{Li}_2(-x)\approx-\frac12\ln^2x-\frac{\pi^2}6</math>. '''דוגמה:''' <math>x=10</math>. הקירוב נותן <math>-2.650949-1.644934=-4.2959</math>, והתיקון המדויק <math>-\operatorname{Li}_2(-0.1)=+0.0976</math> מביא ל-<math>-4.1983</math>. הטור עצמו מתבדר שם לגמרי.
+
+באופן כללי <math>-\operatorname{Li}_s(-e^\mu)\approx\frac{\mu^s}{\Gamma(s+1)}</math>. בפיזיקה זה הגבול של [[אנרגיית פרמי|גז פרמי]] קר: האינטגרנד <math>\frac{t^{s-1}}{e^{t-\mu}+1}</math> הוא כמעט <math>t^{s-1}</math> עד <math>t=\mu</math> וכמעט אפס אחר כך, ולכן האינטגרל הוא <math>\frac{\mu^s}s</math>, ומחלקים ב-<math>\Gamma(s)</math>.
+
+=== ליד הנקודה 1 ===
+בפיזיקה של עיבוי צריך את ההתנהגות כש-<math>z=e^{-\alpha}</math> ו-<math>\alpha</math> קטן. לסדר לא שלם מתקיים
+:<math>\operatorname{Li}_s(e^{-\alpha})=\Gamma(1-s)\,\alpha^{s-1}+\sum_{k=0}^\infty\frac{\zeta(s-k)}{k!}(-\alpha)^k .</math>
+האיבר הראשון אינו אנליטי, והוא מקור המעבר החד. '''דוגמה:''' <math>s=\frac32</math>, <math>\alpha=0.01</math>. <math>\Gamma(-\tfrac12)=-2\sqrt\pi=-3.5449</math>, ולכן <math>\operatorname{Li}_{3/2}\approx2.6124-3.5449\times0.1+1.4604\times0.01=2.2725</math>. סכימה ישירה של אלפי איברים נותנת 2.2725. השיפוע אינסופי ב-<math>z=1</math>: ירידה של אחוז אחד ב-<math>z</math> מורידה את הערך ב-13%.
 
 == בפיזיקה: גזים קוונטיים ==
 מספר החלקיקים ליחידת נפח בגז אידאלי עם פוטנציאל כימי <math>\mu</math> הוא האינטגרל של [[סטטיסטיקת בוז–איינשטיין|התפלגות בוז–איינשטיין]] על צפיפות המצבים, <math>\propto\int\frac{\sqrt\varepsilon\,d\varepsilon}{e^{(\varepsilon-\mu)/k_BT}-1}</math>. נציב <math>t=\varepsilon/k_BT</math> ו-<math>z=e^{\mu/k_BT}</math>, ומתקבל בדיוק האינטגרל שלמעלה עם <math>s=\frac32</math>:
@@ -86,9 +118,15 @@
 
 '''[[עיבוי בוז–איינשטיין]].''' <math>\operatorname{Li}_{3/2}(z)</math> עולה עד <math>z=1</math>, ושם ערכה סופי: <math>\zeta(\tfrac32)=2.612</math>. לכן אי אפשר להכניס למצבים המעוררים יותר מ-<math>2.612/\lambda^3</math> חלקיקים ליחידת נפח, והשאר מתעבים. בשני ממדים <math>s=1</math>, הלוגריתם מתבדר ב-<math>z=1</math>, ואין עיבוי. כל ההבדל בין המקרים הוא בסדר של הפולילוגריתם.
 
+'''דוגמה: באיזו טמפרטורה?''' נחלץ את <math>T</math> מ-<math>n\lambda^3=2.612</math>:
+:<math>T_c=\frac{h^2}{2\pi mk_B}\left(\frac n{2.612}\right)^{2/3}.</math>
+לגז של אטומי [[רובידיום]]-87, <math>m=1.443\times10^{-25}</math> ק"ג, בצפיפות <math>n=10^{20}</math> למטר מעוקב, פי 250 אלף דליל מהאוויר, מתקבל <math>T_c=4.0\times10^{-7}</math> קלווין: 0.4 מיקרו-קלווין. בטמפרטורה הזו <math>\lambda</math> הוא 0.3 מיקרומטר, גדול מעט מהמרחק הממוצע בין האטומים, 0.22. זה סדר הגודל שבו פעלו הניסויים שהשיגו את העיבוי ב-1995. במלכודת הרמונית צפיפות המצבים גדלה כ-<math>\varepsilon^2</math> ולא כשורש, והסדר עולה מ-<math>\frac32</math> ל-3.
+
 '''לחץ בנקודת העיבוי:''' <math>\frac p{nk_BT}=\frac{\zeta(5/2)}{\zeta(3/2)}=\frac{1.3415}{2.6124}=0.514</math>: חצי מהלחץ של גז קלאסי.
 
 '''קרינת גוף שחור:''' האינטגרל <math>\int_0^\infty\frac{t^3}{e^t-1}dt=\Gamma(4)\operatorname{Li}_4(1)=6\cdot\frac{\pi^4}{90}=\frac{\pi^4}{15}</math> נותן את הקבוע ב[[חוק סטפן-בולצמן]].
+
+'''דיאגרמות פיינמן.''' בתיקונים הקוונטיים מסדר ראשון מופיעים אינטגרלים כמו <math>\int_0^1\frac{\ln(1-xz)}x\,dx</math>, כאשר <math>z</math> הוא יחס של אנרגיות ומסות. ההצבה <math>t=xz</math> הופכת אותו ל-<math>\int_0^z\frac{\ln(1-t)}t\,dt=-\operatorname{Li}_2(z)</math>. כל לולאה נוספת מוסיפה אינטגרציה <math>\frac{dt}t</math> או <math>\frac{dt}{1-t}</math>, ומעלה את הסדר. לכן בתוצאות של [[אלקטרודינמיקה קוונטית]] מופיעים <math>\zeta(3)</math> ו-<math>\operatorname{Li}_4(\tfrac12)</math>. נקודת החיתוך <math>z=1</math> היא סף האנרגיה שבו נוצרים חלקיקים אמיתיים, והקפיצה על החתך פרופורציונלית לקצב היצירה שלהם.
 
 == בתורת המספרים ==
 מאחר שערכי זטא הם ערכים של פולילוגריתם ב-1, חקר ערכים אחרים שלו קשור לשאלות עמוקות. קשרים לינאריים בין פולילוגריתמים בחזקות של מספר אחד נקראים "סולמות" (לואין). ב-1995 נמצאה כך נוסחת ביילי–בורויין–פלאף, שהיא צירוף של טורים מסוג פולילוגריתם עם <math>z=\frac1{16}</math>:
@@ -99,7 +137,7 @@
 [[גוטפריד וילהלם לייבניץ|לייבניץ]] כתב את הטור של הדילוגריתם במכתב מ-1696. ג'ון לנדן (1760) ו[[לאונרד אוילר|אוילר]] (1768) מצאו את הזהויות הראשונות. ויליאם ספנס פרסם ב-1809 מחקר שיטתי, [[נילס הנריק אבל|אבל]] השאיר כתב יד מ-1826 עם זהות חמשת האיברים, וקרל יוהאן היל טבע ב-1828 את השם. דון זגייר כתב שהדילוגריתם הוא אולי הפונקציה היחידה במתמטיקה עם חוש הומור.
 
 == אימות ==
-החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PolylogarithmValues.lean PolylogarithmValues.lean]. בקובץ מוכחים: שהביטוי הסגור <math>\frac{\pi^2}{12}-\frac{\ln^22}2</math> נמצא בין הסכום החלקי העשירי של הטור ב-<math>z=\frac12</math> לבין אותו סכום ועוד חסם השארית; הנגזרת של <math>-\ln(1-z)</math>; <math>\operatorname{Li}_{-2}(\frac12)=6</math> מתוך הביטוי הסגור; ההתאמה בין שני ערכי יחס הזהב לנוסחת השיקוף; הערך ב-<math>-1</math>; שני האיברים הראשונים של נוסחת ביילי–בורויין–פלאף; <math>\pi^4/15</math>; והיחס 0.5135 בנקודת העיבוי (ערכי זטא הוצבו כמספרים). הזהויות הכלליות מוכחות או מצוטטות בערך, ואינן מאומתות בקובץ. אין אקסיומה ניסיונית.
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PolylogarithmValues.lean PolylogarithmValues.lean]. בקובץ מוכחים: שהביטוי הסגור <math>\frac{\pi^2}{12}-\frac{\ln^22}2</math> נמצא בין הסכום החלקי העשירי של הטור ב-<math>z=\frac12</math> לבין אותו סכום ועוד חסם השארית; הנגזרת של <math>-\ln(1-z)</math>; <math>\operatorname{Li}_{-2}(\frac12)=6</math> מתוך הביטוי הסגור; ההתאמה בין שני ערכי יחס הזהב לנוסחת השיקוף; הערך ב-<math>-1</math>; שני האיברים הראשונים של נוסחת ביילי–בורויין–פלאף; <math>\pi^4/15</math>; והיחס 0.5135 בנקודת העיבוי (ערכי זטא הוצבו כמספרים). הזהויות הכלליות מוכחות או מצוטטות בערך, ואינן מאומתות בקובץ. אין אקסיומה ניסיונית. בתוספת נבדקו: הנגזרת שמובילה מסדר <math>-2</math> לסדר <math>-3</math> והערך 26; זהות לנדן בנקודה <math>\frac12</math>; שוויון הנגזרות בנוסחת ההיפוך; והחשבון של הפיתוח ליד 1.
 
 == ראו גם ==
 * [[פונקציית זטא של רימן]]
