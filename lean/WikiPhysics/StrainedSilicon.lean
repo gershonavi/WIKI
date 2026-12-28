@@ -12,11 +12,14 @@ import Mathlib
 * `mass_alone_excluded`: the measured mobility gain is larger; `scattering_factor`: the missing factor.
 * `uniaxial`: 1 GPa along ⟨110⟩ is a strain of 0.59 % to 0.60 %.
 
-Experimental axioms (from memory).
+Experimental axioms (the values 0.9163 and 0.1905 were looked up; their bars are from memory).
 * Cyclotron masses m_l = 0.9163 ± 0.0004 and m_t = 0.1905 ± 0.0001 (published).
-* Mobility gain 1.7 (the encyclopedic "70 %"); the bar ± 0.1 is ours.
+* Mobility gain 1.7 (the encyclopedic "70 %"; Rim et al. 2000 report 75 % on 20 % Ge); the bar ± 0.1 is ours.
 Inputs: the lattice formula, C₁₁ = 166, C₁₂ = 64 GPa, Ξ_u = 9.16 eV, kT = 0.02585 eV.
 Not proved: the critical-thickness formula and the deformation-potential model.
+* `biaxial_stress`: 1.36 to 1.38 GPa; `matthews_blakeslee`: equal forces give the thickness formula.
+* `mass_table`: relative mobility 5.25 f + 3.17 (1 − f) over 3.863 for f = 0.839, 0.983, 0.9985.
+* `piezo_holes`, `piezo_electrons`: Smith's coefficients (from memory) at 0.5 GPa; `saturation`; `scattering_time`.
 -/
 
 namespace WikiPhysics.StrainedSilicon
@@ -97,6 +100,50 @@ theorem scattering_factor : (1.17 : ℝ) < mu / gain ∧ mu / gain < (1.33 : ℝ
   · rw [div_lt_iff₀ p]; linarith [b.2]
 
 theorem uniaxial : (0.0059 : ℝ) < 1 / 169 ∧ (1 : ℝ) / 169 < 0.0060 := by constructor <;> norm_num
+
+theorem biaxial_stress (ep : ℝ) : (166 + 64) * ep + 64 * (-(2 * 64 / 166) * ep) = (166 + 64 - 2 * 64 ^ 2 / 166) * ep := by ring
+
+theorem biaxial_stress_value : (1.36 : ℝ) < (166 + 64 - 2 * 64 ^ 2 / 166) * ePar ∧
+    (166 + 64 - 2 * 64 ^ 2 / 166) * ePar < (1.38 : ℝ) := by
+  unfold ePar aAlloy; constructor <;> norm_num
+
+/-- G(1+ν)/(1−ν)·ε·b·h = G b²/(4π(1−ν))·K, with K the logarithmic factor, gives h -/
+theorem matthews_blakeslee (G n e b h K : ℝ) (hG : G ≠ 0) (hn : 1 - n ≠ 0) (hn2 : 1 + n ≠ 0) (he : e ≠ 0) (hb : b ≠ 0)
+    (H : G * (1 + n) / (1 - n) * e * b * h = G * b ^ 2 / (4 * Real.pi * (1 - n)) * K) :
+    h = b / (4 * Real.pi * (1 + n) * e) * K := by
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  have c : G * b / (1 - n) ≠ 0 := div_ne_zero (mul_ne_zero hG hb) hn
+  have h1 : (G * b / (1 - n)) * ((1 + n) * e * h) = (G * b / (1 - n)) * (b / (4 * Real.pi) * K) := by
+    have a1 : (G * b / (1 - n)) * ((1 + n) * e * h) = G * (1 + n) / (1 - n) * e * b * h := by ring
+    have a2 : (G * b / (1 - n)) * (b / (4 * Real.pi) * K) = G * b ^ 2 / (4 * Real.pi * (1 - n)) * K := by
+      first | (field_simp; done) | (field_simp; ring)
+    rw [a1, a2, H]
+  have h2 := mul_left_cancel₀ c h1
+  have h3 : (1 + n) * e ≠ 0 := mul_ne_zero hn2 he
+  have h4 : h = b / (4 * Real.pi) * K / ((1 + n) * e) := by
+    rw [eq_div_iff h3]; linarith
+  rw [h4]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem mass_table : |((0.839 * 5.25 + 0.161 * 3.17) / 3.863 : ℝ) - 1.27| < 0.005 ∧
+    |((0.983 * 5.25 + 0.017 * 3.17) / 3.863 : ℝ) - 1.35| < 0.005 ∧
+    |((0.9985 * 5.25 + 0.0015 * 3.17) / 3.863 : ℝ) - 1.36| < 0.005 := by
+  refine ⟨?_, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem piezo_holes : ((6.6 - 1.1 + 138.1) / 2 : ℝ) = 71.8 ∧ |(1 / (1 - 71.8e-11 * 5e8) : ℝ) - 1.56| < 0.01 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+
+theorem piezo_electrons : ((-102.2 + 53.4 - 13.6) / 2 : ℝ) = -31.2 ∧ |(1 / (1 - 31.2e-11 * 5e8) : ℝ) - 1.18| < 0.01 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+
+theorem saturation : (0.14 * (1 / 50e-9) : ℝ) = 2.8e6 := by norm_num
+
+theorem scattering_time : |(0.14 * 0.259 * 9.109e-31 / 1.602e-19 : ℝ) - 2.06e-13| < 1e-15 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
