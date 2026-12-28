@@ -1756,3 +1756,4 @@ import WikiPhysics.GermaniumElement
 import WikiPhysics.Bremsstrahlung
 import WikiPhysics.SeismologyBasics
 import WikiPhysics.LucasNumbers
+import WikiPhysics.AlgebraicNumberTheoryBasics
