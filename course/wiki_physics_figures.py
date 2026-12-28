@@ -66080,6 +66080,25 @@ def _l3456():
     plt.tight_layout()
     save('L3456-1-pais')
 
+@fig('L3457-1-bargmann')
+def _l3457():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    g = np.linspace(0, 70, 2000); a.plot(g, np.floor(np.sqrt(g) / np.pi + 0.5), color=BLUE, lw=2.5, label='exact number of s states'); a.plot(g, g / 2, color=RED, lw=2, label='Bargmann bound, g/2')
+    a.axvspan(0, 2, color=GREEN, alpha=0.3); a.text(2.6, 0.25, 'g < 2: none', color=GREEN, fontsize=9); a.set_ylim(0, 8); a.set_xlabel('well strength g = 2 m V0 R^2 / hbar^2'); a.set_ylabel('bound states with l = 0'); a.legend(fontsize=9, loc='upper right'); a.set_title('Counting without solving')
+    b = ax[1]
+    G = np.logspace(0, 4, 200)
+    for an, col, n in ((0.00116592, BLUE, 'muon and electron: a = 0.00116'), (1.7928, RED, 'proton: a = 1.79')): b.loglog(G, an * G * 360, color=col, lw=2.5, label=n)
+    b.plot(29.3, 0.00116592 * 29.3 * 360, 'o', color='k'); b.text(36, 7, 'muon g-2 ring: 12.3 deg', fontsize=9); b.axhline(360, color='0.5', ls='--', lw=1); b.text(1.2, 230, 'one full turn', fontsize=8)
+    b.set_xlabel('Lorentz factor'); b.set_ylabel('spin advance per orbit (deg)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Spin precession (BMT equation)')
+    c = ax[2]
+    ev = [(1908, 'born in Berlin'), (1933, 'leaves Germany'), (1937, 'doctorate in Zurich; Princeton'), (1941, 'five dimensions, with Einstein'), (1947, 'Lorentz group representations'), (1948, 'Bargmann-Wigner equations'), (1952, 'bound on bound states'), (1954, 'theorem on phases'), (1959, 'BMT equation'), (1961, 'holomorphic representation'), (1978, 'Wigner Medal'), (1989, 'dies in Princeton')]
+    c.plot([0, 0], [-0.4, len(ev) - 0.6], color=BLUE, lw=3)
+    for i, (y, n) in enumerate(ev): k = len(ev) - 1 - i; c.plot(0, k, 'o', color=RED, ms=8); c.text(-0.08, k, str(y), ha='right', va='center', fontsize=10); c.text(0.08, k, n, va='center', fontsize=10)
+    c.set_xlim(-0.5, 1.6); c.axis('off'); c.set_title('Life and work')
+    plt.tight_layout()
+    save('L3457-1-bargmann')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

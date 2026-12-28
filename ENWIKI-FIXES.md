@@ -6320,3 +6320,7 @@ Status: proposed, not yet edited.
 - The infobox gives the date of death as 2 August 2000, but the obituaries cited in the article contradict it: the Dutch academy memorial by Veltman gives 28 July 2000 and the New York Times obituary is dated 31 July 2000. The date should be 28 July 2000.
 - The text dates "Inward Bound" to 1988; the first edition (Oxford University Press) appeared in 1986 (to be confirmed from the title page before editing).
 - Status: proposed, not yet edited.
+
+## 1503. Valentine Bargmann
+- No errors found.
+- Status: proposed, not yet edited.
