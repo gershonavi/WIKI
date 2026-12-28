@@ -8088,3 +8088,7 @@ Status: proposed, not yet edited.
 ## 1935. No-communication theorem
 - No errors recorded; the formulas of the article could not be read in the retrieved copy.
 - Status: proposed, not yet edited.
+
+## 1936. Multiplicative function
+- "Specially multiplicative functions": the text dates Ramanujan's inverse form of the Busche–Ramanujan identity to 1915, while the reference list gives a paper of 1916 (Messenger of Mathematics 45). The year should be made consistent. Check against the live text before editing.
+- Status: proposed, not yet edited.

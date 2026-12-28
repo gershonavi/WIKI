@@ -74703,6 +74703,24 @@ def _l9007():
     plt.tight_layout()
     save('L9007-1-no-communication')
 
+@fig('H4044-1-multiplicative')
+def _h4044():
+    from math import gcd
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; D = lambda n: sum(n % k == 0 for k in range(1, n + 1))
+    for i in range(1, 13):
+        for j in range(1, 13):
+            c = gcd(i, j) == 1; a.add_patch(Rectangle((i - .5, j - .5), 1, 1, fc='#cfe2ff' if c else '#f1f1f1', ec='w')); a.text(i, j, D(i * j), ha='center', va='center', fontsize=10, color=INK if c else '#8a8a8a')
+    a.set_xlim(.5, 12.5); a.set_ylim(.5, 12.5); a.set_aspect('equal'); a.set_xticks(range(1, 13)); a.set_yticks(range(1, 13)); a.set_xlabel('$a$'); a.set_ylabel('$b$'); a.set_title('$d(ab)$; blue: $a,b$ coprime')
+    n = np.arange(0, 2001); p = n.copy()
+    for q in range(2, 2001):
+        if p[q] == q: p[q::q] -= p[q::q] // q
+    b = ax[1]; b.plot(n[1:1001], p[1:1001] / n[1:1001], '.', ms=3, color=BLUE)
+    for y, s in ((1, '1'), (.5, '1/2'), (1 / 3, '1/3'), (2 / 3, '2/3'), (4 / 15, '4/15')): b.text(1012, y - .012, s, fontsize=10, color=RED)
+    b.set_xlabel('$n$'); b.set_ylabel(r'$\varphi(n)/n$'); b.set_title("Euler's function"); b.set_ylim(.15, 1.05)
+    r = ax[2]; S = np.cumsum(p[1:]) / n[1:] ** 2.; r.plot(n[5:], S[4:], color=BLUE, lw=1.2); r.axhline(3 / np.pi ** 2, color=RED, ls='--'); r.text(900, .3075, r'$3/\pi^2=0.3040$', color=RED, fontsize=12); r.set_ylim(.29, .35); r.set_xlabel('$N$'); r.set_ylabel(r'$N^{-2}\sum_{n\leq N}\varphi(n)$'); r.set_title('The average is smooth')
+    plt.tight_layout()
+    save('H4044-1-multiplicative')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

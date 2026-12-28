@@ -1,0 +1,141 @@
+'''פונקציה כפלית''' (באנגלית: '''Multiplicative function''') היא פונקציה <math>f</math> על המספרים הטבעיים שמקיימת <math>f(1)=1</math> ו-
+:<math>f(mn)=f(m)\,f(n)\qquad\text{if}\ \gcd(m,n)=1.</math>
+הדוגמה הפשוטה היא מספר המחלקים. ל-8 ארבעה מחלקים, ל-9 שלושה, ולכן ל-72 יש <math>4\cdot3=12</math>. אין צורך למנות אותם.
+
+כלל כזה הופך בעיה על מספרים גדולים לבעיות על [[מספר ראשוני|חזקות של ראשוניים]]. <math>360=8\cdot9\cdot5</math>, ולכן די לדעת את <math>f(8),f(9),f(5)</math>. לכן כמעט כל הפונקציות החשובות של [[תורת המספרים]], מספר המחלקים וסכומם, [[פונקציית אוילר]], [[פונקציית מביוס]], מספר הפתרונות של משוואה מודולרית, הן כפליות, ולכל אחת מהן מתאימה מכפלה על הראשוניים, כמו זו של [[פונקציית זטא של רימן]].
+
+אם השוויון נכון גם כשאין זרות, הפונקציה '''[[פונקציה כפלית לחלוטין|כפלית לחלוטין]]'''. מספר המחלקים אינו כזה: <math>d(4)=3</math>, ולא <math>d(2)^2=4</math>.
+
+[[קובץ:H4044-1-multiplicative.svg|ממוזער|900px|משמאל: מספר המחלקים של ab בטבלה; המשבצות הכחולות הן זוגות זרים, שבהם הוא המכפלה. במרכז: פונקציית אוילר חלקי n; הקווים באים מהראשוניים הקטנים. מימין: סכום פונקציית אוילר עד N חלקי N בריבוע מתקרב ל-3 חלקי פאי בריבוע.]]
+
+== די בחזקות של ראשוניים ==
+מ[[המשפט היסודי של האריתמטיקה]], <math>n=p_1^{a_1}\cdots p_k^{a_k}</math>. חזקות של ראשוניים שונים זרות, ולכן
+:<math>f(n)=f(p_1^{a_1})\cdots f(p_k^{a_k}).</math>
+גם להפך: אפשר לבחור את הערכים על חזקות הראשוניים בחופשיות, וזה מגדיר פונקציה כפלית. כדי לקבל כפלית לחלוטין בוחרים רק את <math>f(p)</math>.
+
+{| class="wikitable" style="text-align:center"
+! פונקציה !! סימון !! ערך על <math>p^a</math> !! ב-<math>360=2^3\cdot3^2\cdot5</math>
+|-
+| מספר המחלקים || <math>d(n)</math> || <math>a+1</math> || <math>4\cdot3\cdot2=24</math>
+|-
+| סכום המחלקים || <math>\sigma(n)</math> || <math>\dfrac{p^{a+1}-1}{p-1}</math> || <math>15\cdot13\cdot6=1170</math>
+|-
+| [[פונקציית אוילר]] || <math>\varphi(n)</math> || <math>p^{a-1}(p-1)</math> || <math>4\cdot6\cdot4=96</math>
+|-
+| [[פונקציית מביוס]] || <math>\mu(n)</math> || <math>-1</math> אם <math>a=1</math>, 0 אם <math>a\ge2</math> || 0
+|-
+| [[פונקציית ליוביל]] || <math>\lambda(n)</math> || <math>(-1)^a</math> || <math>(-1)^6=1</math>
+|-
+| חזקה || <math>n^s</math> || <math>p^{as}</math> || <math>360^s</math>
+|-
+| רדיקל || <math>\mathrm{rad}(n)</math> || <math>p</math> || 30
+|}
+'''הסבר לשורות.''' המחלקים של <math>p^a</math> הם <math>1,p,\dots,p^a</math>, <math>a+1</math> מהם, וסכומם [[טור הנדסי]]. <math>\varphi(p^a)</math> סופרת את המספרים עד <math>p^a</math> שאינם מתחלקים ב-<math>p</math>: <math>p^a-p^{a-1}</math>.
+
+=== למה הן כפליות ===
+'''מחלקים.''' אם <math>m,n</math> זרים, כל מחלק של <math>mn</math> הוא <math>d_1d_2</math> עם <math>d_1\mid m</math>, <math>d_2\mid n</math>, בדרך אחת. לכן מספרם הוא מכפלת המספרים, וסכומם הוא מכפלת הסכומים: פותחים את הסוגריים ב-<math>\left(\sum d_1\right)\left(\sum d_2\right)</math>.
+
+'''שאריות.''' לפי [[משפט השאריות הסיני]], לבחור שארית מודולו <math>mn</math> זה לבחור שארית מודולו <math>m</math> ושארית מודולו <math>n</math>. לכן כל '''ספירה''' של שאריות שמקיימות תנאי מתחלק כזה היא כפלית. כך <math>\varphi</math>, וכך מספר הפתרונות של כל משוואה פולינומית מודולו <math>n</math>. '''דוגמה:''' <math>x^2\equiv1\pmod{360}</math>. מודולו 8 ארבעה פתרונות (1, 3, 5, 7), מודולו 9 שניים, מודולו 5 שניים. בסך הכול 16.
+
+'''דוגמה שימושית, כמה [[שארית ריבועית|ריבועים]] יש מודולו <math>n</math>.''' גם זו ספירה של שאריות, ולכן כפלית. מודולו 8 הריבועים הם 0, 1, 4; מודולו 9 הם 0, 1, 4, 7; מודולו 5 הם 0, 1, 4. לכן מודולו 360 יש <math>3\cdot4\cdot3=36</math> ריבועים, עשירית מהשאריות. מחשב שרוצה לדעת אם מספר בן מאה ספרות הוא ריבוע בודק קודם את שאריתו מודולו 360, ופוסל תשעים אחוז מהמספרים בלי להוציא שורש. עם עוד כמה מודולים זרים האחוזים מוכפלים שוב, ורק מעט מגיעים לחישוב המלא.
+
+'''ומי לא.''' מספר הראשוניים עד <math>n</math>, או מספר הגורמים הראשוניים <math>\omega(n)</math>, שהוא [[פונקציה אדיטיבית (תורת המספרים)|אדיטיבי]]: <math>\omega(mn)=\omega(m)+\omega(n)</math>. אבל <math>2^{\omega(n)}</math> כפלית.
+
+== קונבולוציה: ייצור פונקציות חדשות ==
+[[קונבולוציית דיריכלה]] של <math>f</math> ו-<math>g</math> היא <math>(f*g)(n)=\sum_{ab=n}f(a)\,g(b)</math>.
+
+'''משפט.''' קונבולוציה של כפליות היא כפלית.
+# <math>m,n</math> זרים. כל פירוק <math>ab=mn</math> מתפצל ביחידות: <math>a=a_1a_2</math>, <math>b=b_1b_2</math> עם <math>a_1b_1=m</math>, <math>a_2b_2=n</math>.
+# <math>a_1</math> זר ל-<math>a_2</math>, ו-<math>b_1</math> ל-<math>b_2</math>. לכן <math>f(a)g(b)=f(a_1)g(b_1)\cdot f(a_2)g(b_2)</math>.
+# מסכמים על כל הבחירות, והסכום הכפול הוא מכפלה <math>(f*g)(m)\cdot(f*g)(n)</math>.
+נסמן <math>\mathbf1</math> את הפונקציה הקבועה 1 ו-<math>\mathrm{id}(n)=n</math>. אז <math>d=\mathbf1*\mathbf1</math> ו-<math>\sigma=\mathrm{id}*\mathbf1</math>, וכפליותן מיידית.
+
+=== מביוס וההיפוך ===
+'''<math>\mu*\mathbf1=\varepsilon</math>''', כאשר <math>\varepsilon(n)</math> היא 1 ב-<math>n=1</math> ו-0 אחרת. שני הצדדים כפליים, ולכן בודקים ב-<math>p^a</math> בלבד: <math>\mu(1)+\mu(p)+0+\cdots=1-1=0</math>. זו דוגמה טיפוסית: זהות בין כפליות מוכיחים בשורה אחת.
+
+מכאן '''[[נוסחת ההיפוך של מביוס|היפוך]]:''' אם <math>g=f*\mathbf1</math>, כלומר <math>g(n)=\sum_{d\mid n}f(d)</math>, אז <math>f=g*\mu</math>. '''דוגמה:''' <math>\sum_{d\mid n}\varphi(d)=n</math> (ב-<math>p^a</math>: <math>1+(p-1)+(p^2-p)+\cdots=p^a</math>). לכן <math>\varphi=\mathrm{id}*\mu</math>:
+:<math>\varphi(n)=\sum_{d\mid n}\mu(d)\frac nd=n\prod_{p\mid n}\left(1-\frac1p\right).</math>
+ל-12: <math>12-6-4+2=4</math>, ואלה 1, 5, 7, 11. לכל כפלית יש הופכי כפלי לקונבולוציה, ולכן הכפליות הן [[חבורה אבלית|חבורה חילופית]].
+
+=== למצוא את ההופכי ===
+ההופכי של <math>f</math> הוא פונקציה <math>g</math> עם <math>f*g=\varepsilon</math>. מספיק למצוא אותו על חזקות של ראשוני אחד, ושם המשוואות נפתרות זו אחר זו: <math>g(p)=-f(p)</math>, ואחר כך <math>g(p^2)=-f(p)g(p)-f(p^2)</math>, וכן הלאה. '''דוגמה, ההופכי של <math>d</math>:''' <math>d(p)=2</math>, <math>d(p^2)=3</math>, <math>d(p^3)=4</math>.
+* <math>g(p)=-2</math>.
+* <math>g(p^2)=-2\cdot(-2)-3=1</math>.
+* <math>g(p^3)=-2\cdot1-3\cdot(-2)-4=0</math>, וכך גם הלאה.
+קיבלנו 1, <math>-2</math>, 1, מקדמי <math>(1-x)^2</math>. זה לא מקרי: <math>d=\mathbf1*\mathbf1</math>, ולכן ההופכי הוא <math>\mu*\mu</math>. נוח לאסוף את הערכים על חזקות <math>p</math> ל'''[[טור בל]]''' <math>\sum f(p^a)x^a</math>. קונבולוציה היא כפל של טורי בל: ל-<math>\mathbf1</math> הטור <math>\tfrac1{1-x}</math>, ל-<math>\mu</math> <math>1-x</math>, ול-<math>d</math> <math>\tfrac1{(1-x)^2}</math>.
+
+=== דוגמה חדשה: סכום של מחלקים משותפים ===
+<math>P(n)=\sum_{k=1}^n\gcd(k,n)</math>. איך מחשבים את <math>P(360)</math> בלי 360 חישובים?
+# כמה <math>k</math> נותנים <math>\gcd(k,n)=d</math>? <math>k=dj</math> עם <math>j\le\tfrac nd</math> זר ל-<math>\tfrac nd</math>, ולכן <math>\varphi\left(\tfrac nd\right)</math>.
+# לכן <math>P(n)=\sum_{d\mid n}d\,\varphi\left(\tfrac nd\right)</math>, כלומר <math>P=\mathrm{id}*\varphi</math>. היא כפלית.
+# על חזקה: <math>P(p^a)=\sum_{i=0}^{a-1}p^i\cdot p^{a-i-1}(p-1)+p^a=a\,p^{a-1}(p-1)+p^a</math>.
+<math>P(8)=3\cdot4+8=20</math>, <math>P(9)=2\cdot3\cdot2+9=21</math>, <math>P(5)=4+5=9</math>. לכן <math>P(360)=20\cdot21\cdot9=3780</math>. ראו [[הפונקציה האריתמטית של פילאי]].
+
+== הקשר למכפלות אוילר ==
+ל-<math>f</math> כפלית מתאים [[טור דיריכלה]]
+:<math>\sum_{n\ge1}\frac{f(n)}{n^s}=\prod_p\left(1+\frac{f(p)}{p^s}+\frac{f(p^2)}{p^{2s}}+\cdots\right).</math>
+פותחים את הסוגריים, וכל <math>n</math> מתקבל פעם אחת עם המקדם הנכון. '''כפליות והיות הטור מכפלה הן אותו דבר.''' קונבולוציה נעשית כפל: מ-<math>\mathbf1\leftrightarrow\zeta(s)</math> ו-<math>\mathrm{id}\leftrightarrow\zeta(s-1)</math> קוראים מיד
+{| class="wikitable" style="text-align:center"
+! <math>d</math> !! <math>\sigma</math> !! <math>\mu</math> !! <math>\varphi</math> !! <math>\lambda</math> !! <math>\mu^2</math>
+|-
+| <math>\zeta(s)^2</math> || <math>\zeta(s)\zeta(s-1)</math> || <math>\dfrac1{\zeta(s)}</math> || <math>\dfrac{\zeta(s-1)}{\zeta(s)}</math> || <math>\dfrac{\zeta(2s)}{\zeta(s)}</math> || <math>\dfrac{\zeta(s)}{\zeta(2s)}</math>
+|}
+'''בדיקה, השורה של <math>\lambda</math>:''' בכל ראשוני <math>1-u+u^2-\cdots=\tfrac1{1+u}=\tfrac{1-u}{1-u^2}</math> עם <math>u=p^{-s}</math>. ראו [https://github.com/gershonavi/WIKI/blob/main/course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md שיעור 6] ו[https://github.com/gershonavi/WIKI/blob/main/course/11-%D7%98%D7%95%D7%A8%D7%99-%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94-%D7%95%D7%96%D7%98%D7%90.md שיעור 11] בקורס.
+
+== ממוצעים ==
+הערכים קופצים: <math>d(97)=2</math>, <math>d(96)=12</math>. הממוצע חלק.
+
+'''פונקציית אוילר.'''
+# <math>\sum_{n\le N}\varphi(n)=\sum_{n\le N}\sum_{ab=n}\mu(a)\,b=\sum_{a\le N}\mu(a)\sum_{b\le N/a}b</math>.
+# הסכום הפנימי הוא בערך <math>\tfrac12\left(\tfrac Na\right)^2</math>.
+# לכן <math>\approx\dfrac{N^2}2\sum_a\dfrac{\mu(a)}{a^2}=\dfrac{N^2}{2\zeta(2)}=\dfrac3{\pi^2}N^2</math>.
+'''דוגמה:''' הסכום עד 100 הוא 3044, והנוסחה נותנת 3040. זו גם ההסתברות <math>\tfrac6{\pi^2}=61\%</math> ששני מספרים מקריים זרים. באותה דרך <math>d(n)</math> הוא בממוצע <math>\ln n+0.154</math>: הסכום עד 100 הוא 482, והנוסחה נותנת 476.
+
+הסכום של <math>\mu(n)</math> עד <math>N</math> קטן בהרבה מ-<math>N</math>, וזה שקול ל[[משפט המספרים הראשוניים]]. ש"הוא אינו עולה בהרבה על <math>\sqrt N</math>" שקול ל[[השערת רימן]].
+
+=== כמה גדולה יכולה להיות פונקציה כפלית ===
+הערכים הקיצוניים מתקבלים כשכל גורם במכפלה קיצוני. <math>\tfrac{\varphi(n)}n=\prod\left(1-\tfrac1p\right)</math> קטן ביותר כש-<math>n</math> הוא מכפלת הראשוניים הראשונים. '''דוגמה:''' <math>2\cdot3\cdot5\cdot7\cdot11=2310</math> נותן 0.208, ואין מספר קטן ממנו עם ערך נמוך כזה.
+
+מספר המחלקים גדל לאט מכל חזקה: '''לכל <math>\varepsilon>0</math>, <math>\tfrac{d(n)}{n^\varepsilon}</math> חסומה.''' היא כפלית, והגורמים שלה <math>\tfrac{a+1}{p^{a\varepsilon}}</math>. אם <math>p\ge2^{1/\varepsilon}</math>, המכנה לפחות <math>2^a\ge a+1</math> והגורם אינו עולה על 1. נשארים רק ראשוניים קטנים, במספר סופי, ולכל אחד הגורם חסום כי מעריך גובר על <math>a</math>. '''דוגמה:''' השיא מתחת למיליון הוא 240 מחלקים, ל-<math>720720=2^4\cdot3^2\cdot5\cdot7\cdot11\cdot13</math>.
+
+=== מבט הסתברותי ===
+נגריל מספר גדול <math>n</math>. "מתחלק ב-2" ו"מתחלק ב-3" הם מאורעות כמעט בלתי תלויים, וכך לכל הראשוניים. פונקציה כפלית היא אז מכפלה של גדלים בלתי תלויים, אחד לכל ראשוני, והממוצע של מכפלה כזאת הוא מכפלת הממוצעים. '''דוגמה,''' <math>\tfrac{\varphi(n)}n</math>: הגורם של <math>p</math> הוא <math>1-\tfrac1p</math> בהסתברות <math>\tfrac1p</math> ו-1 אחרת. הממוצע שלו <math>1-\tfrac1{p^2}</math>, והמכפלה <math>\prod\left(1-\tfrac1{p^2}\right)=\tfrac6{\pi^2}=0.608</math>, מתאים לחישוב הקודם. הדימוי הזה הוא נקודת המוצא של [[תורת המספרים ההסתברותית]].
+
+== שתי דוגמאות עמוקות יותר ==
+=== סכום שני ריבועים ===
+<math>r_2(n)</math>, מספר הדרכים לכתוב <math>n=x^2+y^2</math> בשלמים, אינה כפלית: <math>r_2(1)=4</math>. אבל <math>\tfrac14r_2(n)</math> כן. היא שווה ל-<math>\chi*\mathbf1</math>, כאשר <math>\chi(n)</math> היא 1, 0, <math>-1</math>, 0 לפי השארית 1, 2, 3, 0 מודולו 4 ([[קרקטר דיריכלה]]). על חזקות ראשוניים: <math>a+1</math> אם <math>p\equiv1</math>; 1 או 0 לפי זוגיות <math>a</math> אם <math>p\equiv3</math>; ו-1 ל-<math>p=2</math>. הסיבה היא [[המשפט היסודי של האריתמטיקה|הפירוק היחיד]] ב-<math>\mathbb Z[i]</math>: <math>x^2+y^2=(x+yi)(x-yi)</math>, והצגה של <math>n</math> היא איבר בעל נורמה <math>n</math>. מעל <math>p\equiv1</math> יש שני ראשוניים <math>\pi,\bar\pi</math>, ובוחרים כמה מ-<math>a</math> הגורמים הם <math>\pi</math>: <math>a+1</math> אפשרויות. הגורם 4 הוא ארבע היחידות <math>\pm1,\pm i</math>. '''דוגמה:''' <math>65=5\cdot13</math>, <math>4\cdot2\cdot2=16</math>: <math>(\pm1,\pm8),(\pm4,\pm7)</math> והיפוכיהם.
+
+=== טאו של רמנוג'אן ===
+<math>q\prod(1-q^n)^{24}=\sum\tau(n)q^n=q-24q^2+252q^3-1472q^4+4830q^5-6048q^6-\cdots</math>. [[סריניוואסה רמנוג'אן|רמנוג'אן]] הבחין ב-1916 ש-<math>\tau(6)=-6048=(-24)\cdot252=\tau(2)\tau(3)</math>, ושעל חזקות <math>\tau(p^2)=\tau(p)^2-p^{11}</math>: <math>576-2048=-1472</math>. הוכיח זאת [[לואיס מורדל|מורדל]] שנה אחר כך, ו[[אריך הקה|הקה]] הסביר למה: [[תבנית מודולרית|תבניות מודולריות]] מסוימות הן וקטורים עצמיים של אופרטורים, אחד לכל ראשוני. כך כפליות נעשתה הגשר בין תבניות מודולריות, [[עקום אליפטי|עקומים אליפטיים]] ופונקציות L.
+
+== מספרים משוכללים ==
+מספר [[מספר משוכלל|משוכלל]] שווה לסכום מחלקיו הקטנים ממנו, כלומר <math>\sigma(n)=2n</math>. '''משפט אוקלידס–אוילר:''' המשוכללים הזוגיים הם בדיוק <math>2^{k-1}(2^k-1)</math> עם <math>2^k-1</math> ראשוני.
+# נכתוב <math>n=2^{k-1}m</math>, <math>m</math> אי-זוגי, <math>k\ge2</math>. מהכפליות <math>\sigma(n)=(2^k-1)\sigma(m)=2^km</math>.
+# <math>2^k-1</math> זר ל-<math>2^k</math>, ולכן מחלק את <math>m</math>: <math>m=(2^k-1)c</math> ו-<math>\sigma(m)=2^kc=m+c</math>.
+# <math>m</math> ו-<math>c</math> שניהם מחלקים של <math>m</math>, וסכומם כבר <math>\sigma(m)</math>. לכן אין עוד מחלקים. מכאן <math>c=1</math> ו-<math>m=2^k-1</math> ראשוני.
+'''דוגמה:''' 6, 28, 496, 8128. האם יש משוכלל אי-זוגי לא ידוע.
+
+== היסטוריה ==
+אוקלידס ידע את הכיוון הראשון במשפט האחרון. [[לאונרד אוילר|אוילר]] חישב את <math>\sigma</math> ו-<math>\varphi</math> דרך כפליות במאה ה-18, [[אוגוסט פרדיננד מביוס|מביוס]] מצא את ההיפוך ב-1832, ו[[פטר גוסטב לז'ן דיריכלה|דיריכלה]] את הקשר לטורים. [[פאול ארדש|ארדש]] הוכיח ב-1946 שפונקציה כפלית עולה היא בהכרח חזקה <math>n^\alpha</math>.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/MultiplicativeFunctionMain.lean MultiplicativeFunctionMain.lean]. מנוסחים שם, ומוכחים בעזרת ספריית Mathlib: קונבולוציה של כפליות היא כפלית, פונקציה כפלית נקבעת בחזקות הראשוניים, הכפליות של <math>\varphi</math>, של מספר המחלקים ושל סכומם, ו-<math>\sum_{d\mid n}\varphi(d)=n</math>. נבדקו בחישוב: הערכים ב-360, 16 השורשים של 1 מודולו 360, הסכומים 3044 ו-482 עד 100, הסכום 3780 של המחלקים המשותפים, 16 ההצגות של 65 כסכום ריבועים, היחסים בין ערכי <math>\tau</math>, והמספרים המשוכללים 6, 28 ו-496. זו מתמטיקה טהורה, ולכן אין אקסיומה ניסיונית. לא מוכחים בקובץ: מכפלת אוילר לפונקציה כללית, הממוצעים האסימפטוטיים, הכפליות של <math>\tau</math> באופן כללי, ומשפט ארדש.
+
+== ראו גם ==
+* [[פונקציה כפלית לחלוטין]]
+* [[פונקציית אוילר]]
+* [[פונקציית מביוס]]
+* [[פונקציה אדיטיבית (תורת המספרים)]]
+* [[טור דיריכלה]]
+* [[טור בל]]
+* בקורס: [https://github.com/gershonavi/WIKI/blob/main/course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md שיעור 6: פונקציות אריתמטיות], [https://github.com/gershonavi/WIKI/blob/main/course/09-%D7%A1%D7%93%D7%A8%D7%99%D7%9D-%D7%A9%D7%9C-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA.md שיעור 9: הסדר של פונקציות אריתמטיות]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* T. M. Apostol, ''Introduction to Analytic Number Theory'', Springer, 1976
+* G. H. Hardy, E. M. Wright, ''An Introduction to the Theory of Numbers'', 6th ed., Oxford University Press, 2008
+* P. J. McCarthy, ''Introduction to Arithmetical Functions'', Springer, 1986
+</div>
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:תורת המספרים]]
