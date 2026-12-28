@@ -1760,3 +1760,4 @@ import WikiPhysics.AlgebraicNumberTheoryBasics
 import WikiPhysics.LatticeGaugeTheory
 import WikiPhysics.WavefrontBasics
 import WikiPhysics.AlgebraicNumberFieldBasics
+import WikiPhysics.LeviCivitaConnection
