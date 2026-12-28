@@ -72055,6 +72055,24 @@ def _l7005():
     plt.tight_layout()
     save('L7005-1-loschmidt')
 
+@fig('L6005-1-thermal-wavelength')
+def _l6005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h, k = 6.62607e-34, 1.380649e-23; T = np.logspace(-8, 4, 200)
+    for m, n, c in ((9.109e-31, 'electron', RED), (3.347e-27, 'H2 molecule', GREEN), (6.646e-27, 'helium-4', 'darkorange'), (1.443e-25, 'rubidium-87', BLUE)):
+        ax[0].loglog(T, h / np.sqrt(2 * np.pi * m * k * T), color=c, lw=2.2, label=n)
+    ax[0].plot([1.7e-7], [4.54e-7], 'o', color=BLUE, ms=8); ax[0].text(2e-8, 1e-9, 'Rb at 170 nK:\n450 nm', color=BLUE, fontsize=10)
+    ax[0].axvline(298, color='gray', ls=':'); ax[0].text(330, 3e-6, '298 K', color='gray', fontsize=10); ax[0].set_xlabel('temperature (K)'); ax[0].set_ylabel('thermal wavelength (m)'); ax[0].set_title('Lighter and colder is longer'); ax[0].legend(fontsize=10, loc='upper right', bbox_to_anchor=(0.86, 1.0))
+    s = np.linspace(-1.6, 1.6, 300); ax[1].plot(s, np.exp(-np.pi * s ** 2), color=BLUE, lw=2.8); ax[1].fill_between(s, np.exp(-np.pi * s ** 2), color=BLUE, alpha=0.15)
+    for x, t in ((0.5, '46%'), (1.0, '4%')): ax[1].plot([x], [np.exp(-np.pi * x ** 2)], 'o', color=RED, ms=8); ax[1].text(x + 0.07, np.exp(-np.pi * x ** 2) + 0.03, t, fontsize=11)
+    ax[1].set_xlabel('distance / thermal wavelength'); ax[1].set_ylabel('correlation'); ax[1].set_title('How spread out one particle is')
+    nm = ['room air', 'electrons in\nthe Sun core', 'BEC threshold', 'liquid helium\n2.17 K', 'electrons in\ncopper']; v = [1.7e-7, 0.4, 2.612, 4.5, 6770]
+    ax[2].barh(nm, v, color=['gray', 'gold', GREEN, BLUE, RED], left=1e-8); ax[2].set_xscale('log'); ax[2].axvline(1, color='black', ls='--'); ax[2].set_xlim(1e-8, 1e6)
+    for i, t in enumerate(('1.7e-7', '0.4', '2.6', '4.5', '6800')): ax[2].text(v[i] * (4 if i == 1 else 1.6), i, t, va='center', fontsize=11)
+    ax[2].set_xlabel('particles per cubic wavelength'); ax[2].set_title('Classical (left), quantum (right)')
+    plt.tight_layout()
+    save('L6005-1-thermal-wavelength')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
