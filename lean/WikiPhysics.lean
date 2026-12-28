@@ -1915,3 +1915,4 @@ import WikiPhysics.Sonochemistry
 import WikiPhysics.VoltageMain
 import WikiPhysics.BinetEquation
 import WikiPhysics.GroupOrderMain
+import WikiPhysics.WorkPhysicsBasics
