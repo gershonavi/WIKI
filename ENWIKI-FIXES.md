@@ -6777,3 +6777,7 @@ Status: proposed, not yet edited.
 ## 1615. Soliton
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1616. Jacobi symbol
+- No errors found.
+- Status: proposed, not yet edited.

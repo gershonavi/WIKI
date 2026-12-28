@@ -68488,6 +68488,40 @@ def _h2051():
     plt.tight_layout()
     save('H2051-1-soliton')
 
+@fig('H2052-1-jacobi-symbol')
+def _h2052():
+    from math import gcd
+    def J(a, n):
+        a %= n; s = 1
+        while a:
+            while a % 2 == 0:
+                a //= 2
+                if n % 8 in (3, 5): s = -s
+            a, n = n, a
+            if a % 4 == 3 and n % 4 == 3: s = -s
+            a %= n
+        return s if n == 1 else 0
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; N = list(range(3, 32, 2))
+    for i, n in enumerate(N):
+        for k in range(1, 31):
+            v = J(k, n)
+            a.add_patch(plt.Rectangle((k - .5, i - .5), 1, 1, fc={1: BLUE, -1: RED, 0: 'white'}[v], ec='0.8', lw=.5))
+    a.set_xlim(.5, 30.5); a.set_ylim(len(N) - .5, -.5); a.set_yticks(range(len(N))); a.set_yticklabels(N, fontsize=9); a.set_xlabel('numerator a'); a.set_ylabel('denominator n'); a.set_title('The symbol (a/n)')
+    b = ax[1]; b.axis('off'); b.set_xlim(-1.75, 1.75); b.set_ylim(-1.45, 1.45); b.set_aspect('equal'); sq = {x * x % 15 for x in range(15) if gcd(x, 15) == 1}
+    for k in range(15):
+        t = np.pi / 2 - 2 * np.pi * k / 15; v = J(k, 15); x, y = 1.05 * np.cos(t), 1.05 * np.sin(t)
+        b.add_patch(plt.Circle((x, y), .15, fc={1: BLUE, -1: RED, 0: '0.9'}[v], ec='k' if k in sq else 'none', lw=3)); b.text(x, y, str(k), ha='center', va='center', color='0.5' if v == 0 else 'white', fontsize=11)
+    b.text(0, .12, 'blue: symbol +1\nred: symbol -1\ngrey: common factor', ha='center', va='center', fontsize=10); b.text(0, -.42, 'black ring: a real square', ha='center', fontsize=10); b.set_title('Modulo 15: +1 does not mean square')
+    c = ax[2]; X, Y = [], []
+    for n in range(9, 2000, 2):
+        if all(n % p for p in range(3, int(n ** .5) + 1, 2)): continue
+        u = [k for k in range(1, n) if gcd(k, n) == 1]; l = sum(pow(k, (n - 1) // 2, n) == J(k, n) % n for k in u); X.append(n); Y.append(l / len(u))
+    c.plot(X, Y, '.', color=BLUE, ms=4); c.axhline(.5, color=RED, ls='--'); c.plot([1729], [.5], 'o', color=RED); c.text(1700, .52, '1729', ha='right', fontsize=10); c.set_ylim(0, .6); c.set_xlim(0, 2000)
+    c.set_xlabel('odd composite n'); c.set_ylabel('fraction of lying bases'); c.set_title('Solovay-Strassen test: never above one half')
+    plt.tight_layout()
+    save('H2052-1-jacobi-symbol')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
