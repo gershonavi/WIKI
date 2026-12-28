@@ -7800,3 +7800,7 @@ Status: proposed, not yet edited.
 ## 1865. Black body
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1866. Arithmetic progression
+- No errors found.
+- Status: proposed, not yet edited.

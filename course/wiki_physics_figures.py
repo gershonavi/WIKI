@@ -73268,6 +73268,31 @@ def _h4022():
     plt.tight_layout()
     save('H4022-1-black-body')
 
+@fig('H5018-1-arithmetic')
+def _h5018():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    v = [2, 5, 8, 11, 14]
+    for i, t in enumerate(v):
+        for j in range(16): a.add_patch(Rectangle((i, j), .94, .94, fc=BLUE if j < t else '#f3b8bd', ec='white'))
+        a.text(i + .47, -1.1, str(t), ha='center', color=BLUE, fontsize=13); a.text(i + .47, 16.5, str(16 - t), ha='center', color=RED, fontsize=13)
+    a.text(5.25, 8, '16 in\nevery\ncolumn', fontsize=12, va='center'); a.set_xlim(-.2, 7); a.set_ylim(-2, 18); a.axis('off'); a.set_title('2+5+8+11+14 twice: a 5 by 16 rectangle')
+    b = ax[1]; y = [0, 1, 4, 9, 16]
+    b.plot([0, 0], [0, 16.8], color=GREY, lw=1)
+    for i, t in enumerate(y): b.scatter([0], [t], s=160, color=ORANGE, zorder=4); b.text(-.32, t, f't = {i}', ha='right', va='center', fontsize=11)
+    for i in range(4): b.annotate('', (.3, y[i] + .1), (.3, y[i + 1] - .1), arrowprops=dict(arrowstyle='<|-|>', color=BLUE, lw=1.6)); b.text(.42, (y[i] + y[i + 1]) / 2, str(2 * i + 1), color=BLUE, fontsize=14, va='center')
+    b.text(.95, 12.5, 'gaps 1, 3, 5, 7:\nan arithmetic\nprogression', color=BLUE, fontsize=12); b.text(.95, 4, 'positions 0, 1, 4, 9, 16:\nits partial sums', color=ORANGE, fontsize=12)
+    b.invert_yaxis(); b.set_xlim(-1.2, 3); b.axis('off'); b.set_title('A falling ball at equal time steps')
+    q = ax[2]; n = 56
+    for r, (s, d, c_) in enumerate(((3, 7, BLUE), (2, 5, RED))):
+        for t in range(0, n): q.scatter([t], [1 - r], s=60 if t % d == s else 8, color=c_ if t % d == s else GREY, zorder=3)
+        q.text(-1, 1 - r + .17, f'{s} mod {d}', color=c_, fontsize=13)
+    for t in range(n):
+        ok = t % 7 == 3 and t % 5 == 2; q.scatter([t], [-1], s=90 if ok else 8, color=GREEN if ok else GREY, zorder=3)
+        if ok: q.plot([t, t], [-1, 1], color=GREEN, lw=1, ls=':')
+    [q.text(t, -1.35, str(t), color=GREEN, ha='center', fontsize=13) for t in (17, 52)]; q.text(-1, -.83, '17 mod 35', color=GREEN, fontsize=13); q.set_ylim(-1.7, 1.6); q.set_yticks([]); q.set_xlabel('integers'); q.spines['left'].set_visible(False); q.set_title('The common terms again form a progression')
+    plt.tight_layout()
+    save('H5018-1-arithmetic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
