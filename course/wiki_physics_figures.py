@@ -73849,6 +73849,27 @@ def _h5027():
     plt.tight_layout()
     save('H5027-1-power-series')
 
+@fig('H5028-1-bernoulli')
+def _h5028():
+    from math import comb, factorial
+    from fractions import Fraction as F
+    B = [F(1)]
+    for m in range(1, 61): B.append(-sum(comb(m + 1, k) * B[k] for k in range(m)) / (m + 1))
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; n = 6; x = np.linspace(0, n, 200)
+    a.bar(np.arange(1, n + 1) - .5, np.arange(1, n + 1) ** 2, width=1, color=BLUE, alpha=.28, ec=BLUE); a.plot(x, x ** 2, color=RED, lw=2.4)
+    for i in range(1, n + 1): a.plot([i - 1, i], [(i - 1) ** 2, i * i], color=GREEN, lw=1.6)
+    a.text(.2, 31, 'area under the curve: $n^3/3=72$', color=RED, fontsize=12); a.text(.2, 27.5, 'half the last step: $n^2/2=18$', color=GREEN, fontsize=12); a.text(.2, 24, 'the rest: $B_2\\,n=n/6=1$', color=ORANGE, fontsize=12); a.text(.2, 20.5, 'blue staircase: 91', color=BLUE, fontsize=12); a.set_xlabel('$n$'); a.set_title('$1+4+9+16+25+36=72+18+1$')
+    b = ax[1]; k = np.arange(2, 61, 2); v = np.array([abs(float(B[i])) for i in k]); sg = np.array([B[i] > 0 for i in k]); b.semilogy(k, v, color=GREY, lw=.8); b.scatter(k[sg], v[sg], color=BLUE, s=34, zorder=3, label='$B_n>0$'); b.scatter(k[~sg], v[~sg], color=RED, s=34, zorder=3, label='$B_n<0$')
+    b.semilogy(k, [2 * factorial(int(i)) / (2 * np.pi) ** int(i) for i in k], color=INK, ls=':', lw=1.4, label='$2\\,n!/(2\\pi)^n$'); b.set_xlabel('$n$'); b.set_ylabel('$|B_n|$'); b.legend(frameon=False); b.set_title('Small at first, then enormous')
+    q = ax[2]; g = 0.57721566490153286; M = np.arange(0, 13)
+    for N, c_ in ((1, RED), (2, ORANGE), (3, BLUE), (5, GREEN)):
+        s = sum(1 / i for i in range(1, N + 1)) - np.log(N) - 1 / (2 * N); e_ = [abs(s - g)]
+        for m in range(1, 13): s += float(B[2 * m]) / (2 * m * N ** (2 * m)); e_.append(abs(s - g))
+        q.semilogy(M, np.maximum(e_, 1e-16), 'o-', ms=4, color=c_, label=f'$N={N}$')
+    q.set_xlabel('number of Bernoulli corrections'); q.set_ylabel('error in $\\gamma$'); q.set_ylim(1e-16, 1e6); q.legend(frameon=False, loc='upper left'); q.set_title("Euler's constant from $N$ terms: improve, then stop")
+    plt.tight_layout()
+    save('H5028-1-bernoulli')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

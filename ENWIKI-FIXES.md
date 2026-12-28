@@ -7917,3 +7917,7 @@ Status: proposed, not yet edited.
 ## 1893. Power series
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1894. Bernoulli number
+- No errors found.
+- Status: proposed, not yet edited.
