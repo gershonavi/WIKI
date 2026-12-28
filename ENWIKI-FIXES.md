@@ -7386,3 +7386,7 @@ Status: proposed, not yet edited.
 ## 1764. SI derived unit
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1765. Faraday effect
+- No errors found.
+- Status: proposed, not yet edited.

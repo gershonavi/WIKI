@@ -71306,6 +71306,26 @@ def _l8003():
     plt.tight_layout()
     save('L8003-1-derived-units')
 
+@fig('H3071-1-faraday')
+def _h3071():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw=dict(width_ratios=[1, 1.45, 1])); a = ax[0]; t = np.linspace(0, 2 * np.pi, 200); b0 = np.radians(30)
+    a.plot(np.cos(t), np.sin(t), color=GREY, lw=1.2)
+    u = np.radians(50); p1 = (np.cos(u + b0), np.sin(u + b0)); p2 = (np.cos(-u + b0), np.sin(-u + b0)); s = (p1[0] + p2[0], p1[1] + p2[1])
+    a.plot([-2, 2], [0, 0], '--', color=INK, lw=1.3); a.plot([-2 * np.cos(b0), 2 * np.cos(b0)], [-2 * np.sin(b0), 2 * np.sin(b0)], color=RED, lw=2.4)
+    for p, c in [(p1, BLUE), (p2, GREEN)]: a.annotate('', p, (0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2.4)); a.plot([p[0], s[0]], [p[1], s[1]], ':', color=c)
+    a.plot(*s, 'o', color=RED, ms=9); a.text(-1.95, .1, 'before', fontsize=11); a.text(1.25, 1.12, 'after: turned\nby half the\nphase difference', color=RED, fontsize=10.5); a.text(p1[0] - .1, p1[1] + .1, 'left circular', color=BLUE, ha='right', fontsize=11); a.text(p2[0] + .05, p2[1] - .28, 'right circular', color=GREEN, fontsize=11); a.set_xlim(-2.1, 2.5); a.set_ylim(-1.7, 1.9); a.set_aspect('equal'); a.axis('off'); a.set_title('Two circles make a line')
+    b = ax[1]; b.set_xlim(0, 12); b.set_ylim(-3.6, 3.4); b.axis('off'); b.set_title('Optical isolator')
+    for y0, col, n, seq in [(1.4, BLUE, 'forward', [(1, 90), (4, 90), (8, 45), (11, 45)]), (-1.6, RED, 'backward', [(11, 45), (8, 45), (4, 0), (1, None)])]:
+        b.annotate('', (11.8, y0) if n == 'forward' else (2.9, y0), (.2, y0) if n == 'forward' else (11.8, y0), arrowprops=dict(arrowstyle='->', color=col, lw=2)); b.text(.3 if n == 'forward' else 11.7, y0 + (.95 if n == 'forward' else -1.15), n, color=col, ha='left' if n == 'forward' else 'right', fontsize=12)
+        for x, an in seq:
+            if an is None: b.plot(1, y0, 'x', color=RED, ms=16, mew=3); continue
+            q = np.radians(an); b.plot([x - .75 * np.cos(q), x + .75 * np.cos(q)], [y0 - .75 * np.sin(q), y0 + .75 * np.sin(q)], color=col, lw=4)
+    b.fill_between([5, 7], -2.4, 2.2, color=GREEN, alpha=.18); b.text(6, -.1, 'rotator\n45°', ha='center', va='center', fontsize=12); b.text(2.5, -3.3, 'polarizer 90°', ha='center', fontsize=11); b.text(9.6, -3.3, 'polarizer 45°', ha='center', fontsize=11)
+    for x in (2.5, 9.6): b.plot([x, x], [-2.7, 2.4], color=GREY, lw=3)
+    c = ax[2]; l2 = np.linspace(0, 6, 50); c.plot(l2, 64.33 * l2, color=RED, lw=2.4); c.plot(4.05, 260.4, 'o', color=BLUE, ms=9); c.text(3.9, 285, '149 MHz: 260 rad,\n41 full turns', ha='right', fontsize=11); c.set_xlabel('wavelength squared (m²)'); c.set_ylabel('size of the rotation (rad)'); c.set_title('Pulsar B0329+54: slope 64.33 rad/m²')
+    plt.tight_layout()
+    save('H3071-1-faraday')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
