@@ -72820,6 +72820,24 @@ def _h5012():
     plt.tight_layout()
     save('H5012-1-fermat-little')
 
+@fig('L6018-1-free-electrons')
+def _l6018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    X, Y = np.meshgrid(np.arange(-6, 7), np.arange(-6, 7)); r = np.hypot(X, Y); m = r <= 4.3
+    a.plot(X[~m], Y[~m], 'o', mfc='white', mec='gray', ms=6); a.plot(X[m], Y[m], 'o', color=BLUE, ms=7)
+    t = np.linspace(0, 2 * np.pi, 200); a.plot(4.5 * np.cos(t), 4.5 * np.sin(t), color=BLUE, lw=2); a.plot(4.5 * np.cos(t) + 1, 4.5 * np.sin(t), color=RED, lw=2, ls='--')
+    a.annotate('', xy=(5.5, -5.4), xytext=(3.0, -5.4), arrowprops=dict(arrowstyle='->', color=RED, lw=2.5)); a.text(-5.9, -5.7, 'shift in a field', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=1))
+    a.set_aspect('equal'); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('kx'); a.set_ylabel('ky'); a.set_title('Allowed states: a filled sphere')
+    E = np.linspace(0, 1.5, 500); g = np.sqrt(E); f = 1 / (np.exp((E - 1) / 0.03) + 1)
+    ax[1].plot(E, g, color='gray', lw=2, label='states'); ax[1].fill_between(E, g * f, color=BLUE, alpha=0.45, label='occupied (warm)'); ax[1].axvline(1, color='black', ls=':'); ax[1].axvspan(0.93, 1.07, color=RED, alpha=0.2); ax[1].text(1.09, 0.3, 'only this strip\ntakes up heat', color=RED, fontsize=11)
+    ax[1].set_xlabel('energy / Fermi energy'); ax[1].set_ylabel('density of states'); ax[1].set_title('Density of states'); ax[1].legend(fontsize=10, loc='upper left')
+    nm = ['Fermi sphere\nradius (Na)', 'plasma\nenergy (Na)', 'heat cap.\n(Na)', 'heat cap.\n(Cu)', 'stiffness\n(Na)', 'stiffness\n(Cu)']; v = [1.0, 205 / 210, 1.38 / 1.09, 0.695 / 0.505, 6.8 / 9.2, 137 / 64]
+    ax[2].bar(nm, v, color=[GREEN, GREEN, BLUE, BLUE, BLUE, RED], width=0.6); ax[2].axhline(1, color='black', ls='--')
+    for i, x in enumerate(v): ax[2].text(i, x + 0.03, '%.2f' % x, ha='center', fontsize=11)
+    ax[2].tick_params(axis='x', labelsize=8); ax[2].set_ylim(0, 2.4); ax[2].set_ylabel('experiment / model'); ax[2].set_title('How good is it')
+    plt.tight_layout()
+    save('L6018-1-free-electrons')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
