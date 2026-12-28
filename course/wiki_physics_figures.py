@@ -72430,6 +72430,28 @@ def _l6014():
     plt.tight_layout()
     save('L6014-1-kohlrausch')
 
+@fig('H5009-1-diophantine')
+def _h5009():
+    from fractions import Fraction as F
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.1)); a = ax[0]
+    X, Y = np.meshgrid(np.arange(-5, 20), np.arange(-9, 28)); a.scatter(X, Y, s=3, color=GREY)
+    x = np.array([-5, 19]); a.plot(x, (100 - 7 * x) / 5, color=BLUE, lw=2)
+    for t in range(-61, -56):
+        p = (300 + 5 * t, -400 - 7 * t); pos = p[0] >= 0 and p[1] >= 0; a.scatter(*p, s=70, color=RED if pos else 'white', edgecolors=RED, zorder=4)
+        a.text(p[0] + .7, p[1] + .6, f'({p[0]}, {p[1]})', color=RED, fontsize=11, bbox=dict(fc='white', ec='none', pad=1), zorder=5)
+    a.axhline(0, color=INK, lw=1); a.axvline(0, color=INK, lw=1); a.set_xlim(-5.6, 19.5); a.set_ylim(-9.5, 28.5); a.set_xlabel('$x$'); a.set_ylabel('$y$'); a.set_title('$7x+5y=100$')
+    b = ax[1]; t = np.linspace(0, 2 * np.pi, 300); b.plot(np.cos(t), np.sin(t), color=INK, lw=1.6); b.axhline(0, color=GREY, lw=.7); b.axvline(0, color=GREY, lw=.7); b.scatter([-1], [0], color=INK, s=50, zorder=4)
+    for m, n, col in ((2, 1, BLUE), (3, 2, GREEN), (5, 2, RED), (4, 1, ORANGE)):
+        s = F(n, m); px = (1 - s * s) / (1 + s * s); py = 2 * s / (1 + s * s); b.plot([-1, float(px)], [0, float(py)], color=col, lw=1.5); b.scatter([float(px)], [float(py)], color=col, s=48, zorder=4)
+        b.text(float(px) + .05, float(py) + .03, f'({px}, {py})', color=col, fontsize=12)
+    b.text(-1.05, -.16, '$(-1,0)$', fontsize=12); b.set_aspect('equal'); b.set_xlim(-1.25, 1.75); b.set_ylim(-1.1, 1.25); b.axis('off'); b.set_title('Slopes 1/2, 2/3, 2/5, 1/4: every Pythagorean triple')
+    q = ax[2]; x = np.linspace(-17 ** (1 / 3), 9, 600); y = np.sqrt(np.maximum(x ** 3 + 17, 0)); q.plot(x, y, color=BLUE, lw=2); q.plot(x, -y, color=BLUE, lw=2)
+    for px, py in ((-2, 3), (-1, 4), (2, 5), (4, 9), (8, 23)): q.scatter([px, px], [py, -py], color=RED, s=36, zorder=4)
+    l = np.array([-3.6, 6]); q.plot(l, l + 5, color=GREEN, lw=1.5, ls='--'); q.text(4.3, 7.0, '(4, 9)', fontsize=11, color=RED); q.text(-3.6, 5.6, '(-1, 4)', fontsize=11, color=RED); q.text(-1.6, .9, '(-2, 3)', fontsize=11, color=RED); q.text(5.6, 21.6, '(8, 23)', fontsize=11, color=RED); q.text(5.2, 11.6, '$y=x+5$', color=GREEN, fontsize=12)
+    q.set_xlim(-4, 9); q.set_ylim(-14, 26); q.axhline(0, color=GREY, lw=.7); q.set_xlabel('$x$'); q.set_ylabel('$y$'); q.set_title('$y^2=x^3+17$')
+    plt.tight_layout()
+    save('H5009-1-diophantine')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
