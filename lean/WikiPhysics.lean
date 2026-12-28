@@ -1683,3 +1683,4 @@ import WikiPhysics.PropellerBasics
 import WikiPhysics.FermiGoldenRuleBasics
 import WikiPhysics.BaBarExperiment
 import WikiPhysics.MinimalCoupling
+import WikiPhysics.AstronomicalPhotometry
