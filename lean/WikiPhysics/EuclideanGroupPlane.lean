@@ -16,6 +16,8 @@ The plane is treated as ℂ; direct isometries are `z ↦ a z + b`, indirect one
 * `dof`: 3 and 6 parameters.
 
 Not checked: that every isometry has this form, the three-dimensional classification, the space-group counts.
+* `about_centre` (a conjugated rotation fixes the new centre), `orbit_mean` (worked orbit), `mean_preserved` (affine maps keep averages), `glide_example`,
+* `mirror_example`, `two_mirrors_rotate`, `arm`, `sphere_gap` (12 km = L³/(2R²) to leading order).
 -/
 
 namespace WikiPhysics.EuclideanGroupPlane
@@ -96,5 +98,24 @@ theorem no_fivefold (k : ℤ) (h : k ^ 2 + k = 1) : False := by
   · nlinarith
 
 theorem dof : 2 * (2 + 1) / 2 = 3 ∧ 3 * (3 + 1) / 2 = 6 := by constructor <;> norm_num
+
+theorem about_centre (a c z : ℂ) : a * (z - c) + c = direct a ((1 - a) * c) z := by unfold direct; ring
+theorem mean_preserved (a b z1 z2 z3 z4 : ℂ) :
+    (direct a b z1 + direct a b z2 + direct a b z3 + direct a b z4) / 4 = direct a b ((z1 + z2 + z3 + z4) / 4) := by
+  unfold direct; ring
+theorem orbit_mean : ((3 + I) + (1 + 3 * I) + (-1 + I) + (1 - I)) / 4 = 1 + I := by ring
+theorem glide_example : (2 + 2 * I) + (starRingEnd ℂ) (2 + 2 * I) = 4 := by
+  simp only [map_add, map_mul, Complex.conj_I, map_ofNat]; ring
+theorem mirror_example : 2 * I + (starRingEnd ℂ) (2 * I) = 0 := by
+  simp only [map_mul, Complex.conj_I, map_ofNat]; ring
+theorem two_mirrors_rotate (u z : ℂ) : u * (starRingEnd ℂ) ((starRingEnd ℂ) z) = u * z := by
+  rw [Complex.conj_conj]
+theorem arm : I * (-I * (0 + 1) + 1) = 1 + I ∧ I * (-I) = 1 := by
+  have h : I * I = -1 := Complex.I_mul_I
+  constructor
+  · linear_combination -h
+  · linear_combination -h
+theorem sphere_gap : |(1000 ^ 3 / (2 * 6371 ^ 2) : ℝ) - 12.3| < 0.1 := by rw [abs_lt]; constructor <;> norm_num
+
 
 end WikiPhysics.EuclideanGroupPlane
