@@ -8135,3 +8135,9 @@ Status: proposed, not yet edited.
 ## 1946. Differential equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1947. Quasar
+- Lead and section on properties: observed redshifts are said to range up to 10.1, while the most distant quasar named is J1504+6252 at z = 8.13 (8.129 ± 0.005, arXiv:2611.31385). The object at z = 10.1 is an X-ray selected active nucleus in a faint galaxy, not a luminous quasar; the text should say so or use one definition. To be checked against the current text before editing.
+- Accretion efficiency: the lower limit is 5.7% in one place and 6% in another (1 − √(8/9) = 5.72%).
+- 3C 273: the average apparent magnitude is 12.9 in one place and 12.8 in another.
+- Status: proposed, not yet edited.

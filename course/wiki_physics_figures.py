@@ -74920,6 +74920,25 @@ def _h4049():
     plt.tight_layout()
     save('H4049-1-differential-equation')
 
+@fig('H5039-1-quasar')
+def _h5039():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    L = [('Mg II', 2798, 3239), ('H$\\varepsilon$', 3970, 4595), ('H$\\delta$', 4102, 4753), ('H$\\gamma$', 4340, 5032), ('H$\\beta$', 4861, 5632), ('[O III]', 5007, 5792)]
+    for i, (n, l, o) in enumerate(L):
+        a.plot([l, l], [2, 2.8], color=BLUE, lw=2.4); a.plot([o, o], [0, .8], color=RED, lw=2.4); a.plot([l, o], [2, .8], color=GREY, lw=.9, ls='--')
+        dx = {3970: -75, 4102: 75, 4861: -75, 5007: 85}.get(l, 0); a.text(l + dx, 2.88, n, ha='center', color=BLUE, fontsize=11)
+    a.set_ylim(-.15, 3.3); a.set_yticks([.4, 2.4]); a.set_yticklabels(['3C 273', 'laboratory'], fontsize=12); a.set_xlabel('wavelength (Å)'); a.set_title('Six lines, one factor: 1.158')
+    b = ax[1]; n = ['burning petrol', 'fusion of hydrogen', 'black hole, no spin', 'black hole, fast spin', 'black hole, limit']; v = [5e-8, .7, 5.72, 32, 42.3]
+    b.barh(range(5), v, color=[GREY, GREEN, BLUE, BLUE, BLUE], height=.62); b.set_xscale('log'); b.set_xlim(1e-8, 3e4); b.set_yticks(range(5)); b.set_yticklabels(n, fontsize=11); b.invert_yaxis()
+    for i, s in enumerate(['0.00000005%', '0.7%', '5.7%', '32%', '42%']): b.text(v[i] * 1.5, i, s, va='center', fontsize=12)
+    b.set_xticks([1e-6, 1e-3, 1, 100]); b.set_xlabel('part of $mc^2$ released (%)'); b.set_title('Energy from one kilogram')
+    q = ax[2]; t = np.linspace(100, 1000, 100)
+    for m0, col, s in ((100, BLUE, 'seed of 100 suns'), (1e5, GREEN, 'seed of 100,000 suns')): q.semilogy(t, m0 * np.exp((t - 100) / 50), color=col, lw=2.4, label=s)
+    q.errorbar([630], [10 ** 8.56], yerr=[[10 ** 8.56 - 10 ** 8.13], [10 ** 8.99 - 10 ** 8.56]], fmt='o', color=RED, ms=9, capsize=5); q.text(655, 5e7, 'J1504+6252', color=RED, fontsize=12)
+    q.set_ylim(50, 1e11); q.set_xlim(80, 1000); q.legend(frameon=False, loc='lower right'); q.set_xlabel('age of the universe (million years)'); q.set_ylabel('mass of the black hole (suns)'); q.set_title('Growth at the Eddington limit,\nstarting 100 million years after the Big Bang')
+    plt.tight_layout()
+    save('H5039-1-quasar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
