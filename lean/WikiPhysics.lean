@@ -1727,3 +1727,4 @@ import WikiPhysics.WiedemannFranz
 import WikiPhysics.AmpereUnitBasics
 import WikiPhysics.SelectionRules
 import WikiPhysics.LaurentSeries
+import WikiPhysics.PlanckConstantBasics
