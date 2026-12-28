@@ -67043,6 +67043,34 @@ def _l2333():
     plt.tight_layout()
     save('L2333-1-conformal-anomaly')
 
+@fig('H2040-1-transition-metals')
+def _h2040():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    a = ax[0]; g = np.arange(3, 13)
+    r4 = [1541, 1668, 1910, 1907, 1246, 1538, 1495, 1455, 1085, 420]; r5 = [1522, 1855, 2477, 2623, 2157, 2334, 1964, 1555, 962, 321]; r6 = [1663, 2233, 3017, 3422, 3186, 3033, 2446, 1768, 1064, -39]
+    for r, s, col in [(r4, 'row 4 (Sc to Zn)', BLUE), (r5, 'row 5 (Y to Cd)', GREEN), (r6, 'row 6 (Lu to Hg)', RED)]: a.plot(g, r, 'o-', color=col, lw=1.8, ms=5, label=s)
+    a.text(6.15, 3440, 'W', fontsize=11); a.text(12.15, -80, 'Hg', fontsize=11); a.text(6.8, 1050, 'Mn', fontsize=11)
+    a.set_xticks(g); a.set_xlim(2.6, 12.8); a.set_ylim(-300, 3800); a.set_xlabel('group'); a.set_ylabel('melting point (deg C)'); a.legend(fontsize=9.5, loc='lower left'); a.set_title('Strongest bonding near the middle')
+    b = ax[1]
+    def lev(x0, y, n, col='k'):
+        for i in range(n): b.plot([x0 + i * .5, x0 + i * .5 + .36], [y, y], color=col, lw=2.4)
+    def el(x, y, up): b.annotate('', xy=(x, y + (.17 if up else -.17)), xytext=(x, y - (.17 if up else -.17)), arrowprops=dict(arrowstyle='-|>', color=RED, lw=1.6))
+    for x0, D, s, occ_t, occ_e in [(0, 1.0, 'small splitting\n(water): high spin', [2, 1, 1], [1, 1]), (2.6, 2.3, 'large splitting\n(cyanide): low spin', [2, 2, 2], [0, 0])]:
+        yt, ye = 1.6 - .4 * D, 1.6 + .6 * D; lev(x0, yt, 3); lev(x0 + .25, ye, 2)
+        for i, o in enumerate(occ_t):
+            if o >= 1: el(x0 + i * .5 + .12, yt + .2, True)
+            if o == 2: el(x0 + i * .5 + .25, yt + .2, False)
+        for i, o in enumerate(occ_e):
+            if o: el(x0 + .25 + i * .5 + .18, ye + .2, True)
+        b.annotate('', xy=(x0 + 1.55, ye), xytext=(x0 + 1.55, yt), arrowprops=dict(arrowstyle='<->', color=BLUE, lw=1.6)); b.text(x0 + 1.62, (ye + yt) / 2, 'splitting', color=BLUE, fontsize=9.5, va='center')
+        b.text(x0 + .68, -.15, s, ha='center', fontsize=10.5)
+    b.set_xlim(-.2, 5); b.set_ylim(-.4, 3.6); b.axis('off'); b.set_title('Six d electrons between six neighbours')
+    c = ax[2]; n = np.linspace(0, 5.4, 100); c.plot(n, np.sqrt(n * (n + 2)), color=BLUE, lw=2.2, label='sqrt(n(n+2))')
+    for k, v, s in [(1, 1.75, 'Ti3+'), (2, 2.8, 'V3+'), (3, 3.8, 'Cr3+'), (4, 4.8, 'Cr2+'), (5, 5.9, 'Mn2+')]: c.plot(k, v, 'o', color=RED); c.text(k + .1, v - .35, s, fontsize=10.5)
+    c.plot([], [], 'o', color=RED, label='measured (rounded)'); c.set_xlim(0, 5.8); c.set_ylim(0, 6.6); c.set_xlabel('number of unpaired electrons n'); c.set_ylabel('magnetic moment (Bohr magnetons)'); c.legend(fontsize=10); c.set_title('Counting electrons with a magnet')
+    plt.tight_layout()
+    save('H2040-1-transition-metals')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

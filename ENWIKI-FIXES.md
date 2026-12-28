@@ -6504,3 +6504,7 @@ Status: proposed, not yet edited.
 ## 1548. Conformal anomaly
 - No errors found (only the text was read; the formulas were not visible in the extract).
 - Status: proposed, not yet edited.
+
+## 1549. Transition metal
+- No errors found.
+- Status: proposed, not yet edited.
