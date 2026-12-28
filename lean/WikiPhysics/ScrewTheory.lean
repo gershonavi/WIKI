@@ -11,6 +11,10 @@ Vectors are triples of reals with the cross and dot products written out.
 
 **No experimental axiom**: this is geometry; the numbers are chosen for the examples.
 Finite screw displacements (Chasles' theorem, matrix exponentials) are not formalised.
+* `cylindroid`: pitch and height of the sum of two screws on perpendicular intersecting axes; `cylindroid_example`.
+* `planar_arm`: tip velocities, determinant and torques of the two-link arm; `finite_screw`, `axis_recovered`, `plane_det` (Chasles in the plane).
+* `shifted_axis`: change of origin of a pure rotation; `dual_angle`: the moment of the second line and the dual product.
+* `jack_friction`: tan(λ + φ) from the addition formula with tan λ = 0.0796 and μ = 0.15.
 -/
 
 namespace WikiPhysics.ScrewTheory
@@ -96,6 +100,39 @@ theorem joints : 1 + 5 = 6 ∧ 2 + 4 = 6 ∧ 3 + 3 = 6 := by norm_num
 theorem dual_product (a b c d e : ℝ) (he : e ^ 2 = 0) :
     (a + e * b) * (c + e * d) = a * c + e * (a * d + b * c) := by
   linear_combination (b * d) * he
+
+theorem cylindroid (c s h1 h2 : ℝ) :
+    dot ⟨c, s, 0⟩ ⟨h1 * c, h2 * s, 0⟩ = h1 * c ^ 2 + h2 * s ^ 2 ∧
+      cross ⟨c, s, 0⟩ ⟨h1 * c, h2 * s, 0⟩ = ⟨0, 0, (h2 - h1) * s * c⟩ := by
+  constructor
+  · unfold dot; ring
+  · simp only [cross, V.mk.injEq]
+    refine ⟨by ring, by ring, by ring⟩
+
+theorem cylindroid_example : (2 * (1 / 2) + 0 * (1 / 2) : ℝ) = 1 ∧ ((0 - 2) * (1 / 2) : ℝ) = -1 := by norm_num
+
+theorem planar_arm : cross ⟨0, 0, 1⟩ ⟨1, 1, 0⟩ = ⟨-1, 1, 0⟩ ∧ cross ⟨0, 0, 1⟩ ⟨0, 1, 0⟩ = ⟨-1, 0, 0⟩ ∧
+    ((-1) * 0 - (-1) * 1 : ℝ) = 1 ∧ dot ⟨0, -10, 0⟩ ⟨-1, 1, 0⟩ = -10 ∧ dot ⟨0, -10, 0⟩ ⟨-1, 0, 0⟩ = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [cross, dot]
+
+/-- quarter turn (x, y) ↦ (−y, x) about (3, 0): image of the origin -/
+theorem finite_screw : (3 - 0 : ℝ) = 3 ∧ (0 - 3 : ℝ) = -3 := by norm_num
+
+theorem axis_recovered (x y : ℝ) (h1 : x + y = 3) (h2 : -x + y = -3) : x = 3 ∧ y = 0 := by
+  constructor <;> linarith
+
+/-- determinant of 1 − R in the plane -/
+theorem plane_det (C S : ℝ) (h : C ^ 2 + S ^ 2 = 1) : (1 - C) * (1 - C) - S * (-S) = 2 - 2 * C := by
+  linear_combination h
+
+theorem shifted_axis : cross ⟨2, 0, 0⟩ ⟨0, 0, 1⟩ = ⟨0, -2, 0⟩ ∧ cross ⟨0, 0, 1⟩ ⟨0, -2, 0⟩ = ⟨2, 0, 0⟩ := by
+  constructor <;> norm_num [cross]
+
+theorem dual_angle : cross ⟨0, 0, 2⟩ ⟨0, 1, 0⟩ = ⟨-2, 0, 0⟩ ∧ dot ⟨1, 0, 0⟩ ⟨-2, 0, 0⟩ = -2 := by
+  constructor <;> norm_num [cross, dot]
+
+theorem jack_friction : |(9810 * 0.01 * ((0.0796 + 0.15) / (1 - 0.0796 * 0.15)) : ℝ) - 22.8| < 0.1 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
