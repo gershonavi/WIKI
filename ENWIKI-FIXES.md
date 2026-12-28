@@ -7175,3 +7175,7 @@ Status: proposed, not yet edited.
 ## 1712. Inverse Compton scattering
 - (Section "Inverse Compton scattering" of the article "Compton scattering".) The text ties the coronal power-law component to "relativistic reflection"; reflection is the reprocessing of coronal X-rays by the disc, while the power law itself comes from Comptonisation in the corona. (Check the exact wording before editing.)
 - Status: proposed, not yet edited.
+
+## 1713. Juan Martín Maldacena
+- The "Awards" list in the body has no dated entries, while the references give years for several prizes (MacArthur 1999, Bouchet 2004, Heineman 2007, Lorentz Medal 2018, Einstein Medal 2018). (Check the current version before editing.)
+- Status: proposed, not yet edited.

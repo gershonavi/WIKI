@@ -70345,6 +70345,29 @@ def _l4476():
     plt.tight_layout()
     save('L4476-1-inverse-compton')
 
+@fig('L4477-1-juan-maldacena')
+def _l4477():
+    fig_ = plt.figure(figsize=(16, 7)); gs = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.38)
+    a = fig_.add_subplot(gs[0, :]); a.axhline(0, color='k', lw=1.5)
+    ev = [(1968, 'born in\nBuenos Aires'), (1991, 'degree at\nBalseiro'), (1996, 'PhD,\nPrinceton'), (1997.9, 'AdS/CFT'), (2001, 'Institute for\nAdvanced Study'), (2007, 'Heineman\nPrize'), (2012, 'Fundamental\nPhysics Prize'), (2013, 'ER = EPR'), (2018, 'Lorentz and\nEinstein medals')]
+    for i, (y, t) in enumerate(ev):
+        s = 1 if i % 2 == 0 else -1
+        a.plot([y, y], [0, 0.45 * s], color=BLUE, lw=1.2); a.plot([y], [0], 'o', color=RED)
+        a.text(y, 0.52 * s, f'{int(y)}\n{t}', ha='center', va='bottom' if s > 0 else 'top', fontsize=9.5)
+    a.set_ylim(-1.7, 1.7); a.set_xlim(1965, 2021); a.axis('off'); a.set_title('Juan Maldacena, born 1968')
+    b = fig_.add_subplot(gs[1, 0])
+    l = np.logspace(-3, 5, 200); b.semilogx(l, l / (1 + l), color=RED, lw=2.4, label='gauge theory calculation'); b.semilogx(l, 1 / (1 + l**0.5), color=BLUE, lw=2.4, label='gravity calculation')
+    b.set_yticks([0, 1]); b.set_yticklabels(['easy', 'hard']); b.set_ylim(-0.05, 1.3); b.set_xlabel('coupling strength λ of the gauge theory'); b.legend(fontsize=9, loc='upper center', ncol=2); b.set_title('Two descriptions, complementary difficulty (sketch)')
+    c = fig_.add_subplot(gs[1, 1])
+    for d, col in [(1.0, GREEN), (2.0, BLUE), (3.0, RED)]:
+        # static string z(x): dz/dx = sqrt(z0^4 - z^4)/z^2
+        z = np.linspace(0, 1, 4000)[:-1]; dx = z**2 / np.sqrt(1 - z**4); x = np.concatenate([[0], np.cumsum((dx[1:] + dx[:-1]) / 2 * (z[1] - z[0]))]); x = x / x[-1]; z0 = d / 1.198
+        X = np.r_[-d / 2 + x * d / 2, (d / 2 - x * d / 2)[::-1]]; Z = np.r_[z, z[::-1]] * z0
+        c.plot(X, Z, color=col, lw=2.2); c.plot([-d / 2, d / 2], [0, 0], 'o', color=col)
+    c.axhline(0, color='k', lw=1); c.text(0, -0.06, 'boundary: our space', ha='center', va='bottom', fontsize=9.5); c.set_ylim(3, -0.3); c.set_xlim(-1.8, 1.8)
+    c.set_xlabel('distance between the quarks'); c.set_ylabel('depth in the extra dimension'); c.set_title('A string hanging between two quarks')
+    save('L4477-1-juan-maldacena')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
