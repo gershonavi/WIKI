@@ -70324,6 +70324,27 @@ def _l4473():
     plt.tight_layout()
     save('L4473-1-underwater-acoustics')
 
+@fig('L4476-1-inverse-compton')
+def _l4476():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.logspace(1, 7, 300); m = 0.510999
+    for e, col, t in [(1.55e-6, RED, 'red laser, 1.55 eV'), (0.117e-6, BLUE, 'CO₂ laser, 0.117 eV'), (6.3e-10, GREEN, 'cosmic background, 0.6 meV')]:
+        a.loglog(E, E**2 / (E + m**2 / (4 * e)), color=col, lw=2.2, label=t)
+    a.loglog(E, E, color='gray', ls=':', lw=1.2); a.text(30, 400, 'all the energy', fontsize=9, color='gray')
+    a.plot([1548], [4.29], 'o', color='k'); a.set_ylim(1e-6, 1e7); a.set_xlabel('electron energy (MeV)'); a.set_ylabel('highest photon energy (MeV)'); a.legend(fontsize=9, loc='lower right'); a.set_title('A slow photon gains 4γ²')
+    b = ax[1]
+    y = np.linspace(0, 1, 300); b.plot(y, 1.5 * (1 - 2 * y + 2 * y**2), color=BLUE, lw=2.4, label='head-on laser beam')
+    x = np.linspace(1e-4, 1, 300); f = 2 * x * np.log(x) + x + 1 - 2 * x**2; f /= np.sum(f) * (x[1] - x[0]); b.plot(x, f, color=RED, lw=2, ls='--', label='photons from all directions')
+    b.axvline(1 / 3, color='gray', ls=':'); b.text(0.345, 2.35, 'mean for all directions: 4/3 γ²ε', fontsize=9, color='gray')
+    b.set_ylim(0, 2.9); b.set_xlabel('photon energy / 4γ²ε'); b.set_ylabel('number of photons (normalised)'); b.legend(fontsize=9, loc='upper right'); b.set_title('Energies after the collision')
+    c = ax[2]
+    c.errorbar([0], [1.2], yerr=[14.7], fmt='o', color=GREEN, capsize=7, ms=9, lw=2.4, label='measured: 1.2 ± 14.7 keV'); c.plot([1], [-4290], 's', color=RED, ms=11, label='if recoil were ignored: −4,300 keV'); c.axhline(0, color=BLUE, lw=1.4)
+    c.set_yscale('symlog', linthresh=30); c.set_ylim(-20000, 200); c.set_yticks([-10000, -1000, -100, -20, 0, 20, 100]); c.set_yticklabels(['−10,000', '−1,000', '−100', '−20', '0', '20', '100'])
+    c.set_xlim(-0.6, 1.6); c.set_xticks([0, 1]); c.set_xticklabels(['full formula', '4γ²ε only']); c.set_ylabel('J/ψ mass: obtained − known (keV)'); c.legend(fontsize=9, loc='lower left'); c.set_title('Weighing a beam with a laser')
+    plt.tight_layout()
+    save('L4476-1-inverse-compton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

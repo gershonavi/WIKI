@@ -7171,3 +7171,7 @@ Status: proposed, not yet edited.
 ## 1711. Underwater acoustics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1712. Inverse Compton scattering
+- (Section "Inverse Compton scattering" of the article "Compton scattering".) The text ties the coronal power-law component to "relativistic reflection"; reflection is the reprocessing of coronal X-rays by the disc, while the power law itself comes from Comptonisation in the corona. (Check the exact wording before editing.)
+- Status: proposed, not yet edited.
