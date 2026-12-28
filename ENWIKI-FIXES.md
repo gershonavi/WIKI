@@ -8122,3 +8122,7 @@ Status: proposed, not yet edited.
 ## 1943. Event (relativity)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1944. Spin Hall effect
+- (The article was opened only through search results; no corrections recorded.)
+- Status: proposed, not yet edited.

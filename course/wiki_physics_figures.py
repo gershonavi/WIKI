@@ -74865,6 +74865,22 @@ def _l6126():
     plt.tight_layout()
     save('L6126-1-event')
 
+@fig('L9011-1-spin-hall')
+def _l9011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]; rng = np.random.default_rng(5)
+    a.add_patch(plt.Rectangle((-3, -1), 6, 2, color='#e8e8e8', ec='#777777')); x = rng.uniform(-2.8, 2.8, 70); y = rng.uniform(-0.7, 0.7, 70); up = rng.random(70) < 1 / (1 + np.exp(-2.2 * x))
+    for X, Y, U in zip(x, y, up): a.annotate('', (X, Y + (0.17 if U else -0.17)), (X, Y - (0.17 if U else -0.17)), arrowprops=dict(arrowstyle='->', color=RED if U else BLUE, lw=1.8))
+    a.annotate('', (-2.6, -1.45), (-0.6, -1.45), arrowprops=dict(arrowstyle='->', color=BLUE, lw=3)); a.annotate('', (2.6, -1.45), (0.6, -1.45), arrowprops=dict(arrowstyle='->', color=RED, lw=3)); a.text(0, -1.5, 'spin', ha='center')
+    a.text(0, 1.25, 'charge current into the page; no voltage between the sides', ha='center', fontsize=10); a.set_xlim(-3.4, 3.4); a.set_ylim(-1.9, 1.7); a.axis('off'); a.set_title('Cross-section of a heavy-metal strip')
+    b = ax[1]
+    for w, c in ((2, GREEN), (6, BLUE), (16, RED)):
+        z = np.linspace(-w / 2, w / 2, 300); b.plot(z, np.sinh(z) / np.cosh(w / 2), color=c, lw=2.4, label=f'width {w} diffusion lengths')
+    b.axhline(0, color='#888888', lw=0.8); b.set_xlabel('position across the strip (diffusion lengths)'); b.set_ylabel('spin accumulation (relative)'); b.set_title('Accumulation at the edges'); b.legend(loc='upper left')
+    d = ax[2]; v = [0.068, 0.15, 0.12, 0.12]; e = [0.005, 0.03, 0.03, 0.04]; d.errorbar(range(4), v, yerr=e, fmt='none', ecolor='black', capsize=6); d.plot([0], [0.068], 'o', color=BLUE, ms=10); d.plot([1, 2, 3], v[1:], 's', color=RED, ms=10)
+    d.set_xticks(range(4)); d.set_xticklabels(['Pt\nresonance', 'Ta\nresonance', 'Ta\nswitching', 'Ta\n3-terminal']); d.set_xlim(-0.5, 3.5); d.set_ylim(0, 0.2); d.set_ylabel('size of the spin Hall angle'); d.set_title('Measured')
+    plt.tight_layout()
+    save('L9011-1-spin-hall')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
