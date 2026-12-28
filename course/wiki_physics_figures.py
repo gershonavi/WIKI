@@ -66323,6 +66323,23 @@ def _l3458():
     plt.tight_layout()
     save('L3458-1-symmetric')
 
+@fig('L3459-1-corona')
+def _l3459():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.linspace(1.5, 12, 300); E = 352 / (r * np.log(800 / 1.5)); a.plot(r, E, color=BLUE, lw=2.5); a.axhline(30, color=RED, ls='--'); a.fill_between(r, E, 0, where=E > 30, color=RED, alpha=0.3); a.axvspan(0, 1.5, color='0.6')
+    a.text(0.75, 8, 'wire', rotation=90, ha='center'); a.text(2.2, 33, 'ionised layer', color=RED, fontsize=10); a.text(7, 31, 'breakdown field, 30 kV/cm', color=RED, fontsize=9); a.text(7, 14, 'ions only drift', fontsize=10)
+    a.set_xlim(0, 12); a.set_ylim(0, 42); a.set_xlabel('distance from the axis (cm)'); a.set_ylabel('field (kV/cm)'); a.set_title('Strong field only near the wire')
+    b = ax[1]
+    r = np.logspace(-2, 1, 200); Ec = 30 * (1 + 0.301 / np.sqrt(r)); b.loglog(r, Ec * r * np.log(800 / r), color=BLUE, lw=2.5, label='onset voltage (kV, peak)'); b.loglog(r, Ec, color=GREEN, lw=2, label='surface field (kV/cm)'); b.axhline(30, color=RED, ls='--', lw=1)
+    b.plot(1.5, 352, 'o', color='k'); b.text(0.75, 440, '352 kV', fontsize=9, ha='center'); b.set_xlabel('wire radius (cm)'); b.legend(fontsize=9); b.set_title("Peek's law, 8 m to the other electrode")
+    c = ax[2]
+    d = np.linspace(0, 1.6, 300)
+    for E, col in ((60, GREEN), (80, BLUE), (100, RED)): al = 11400 * np.exp(-365 * 760 / (E * 1e3)); y = al * d / 10 / np.log(10); c.plot(d, np.where(y <= 8.6, y, np.nan), color=col, lw=2.5, label=f'{E} kV/cm')
+    c.axhline(8, color='k', ls='--', lw=1); c.text(0.75, 8.1, 'streamer forms', fontsize=9); c.set_ylim(0, 9); c.set_xlabel('distance (mm)'); c.set_ylabel('log10 (electrons per starting electron)'); c.legend(fontsize=9, loc='center right'); c.set_title('Electron avalanche')
+    plt.tight_layout()
+    save('L3459-1-corona')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
