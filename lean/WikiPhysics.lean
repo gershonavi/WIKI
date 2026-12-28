@@ -1846,3 +1846,4 @@ import WikiPhysics.ClassFieldTheoryBasics
 import WikiPhysics.ActionPhysicsMain
 import WikiPhysics.GalliumArsenideBasics
 import WikiPhysics.BlackBodyMain
+import WikiPhysics.ArithmeticProgressionBasics
