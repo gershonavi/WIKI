@@ -6552,3 +6552,7 @@ Status: proposed, not yet edited.
 ## 1560. Covering group
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1561. Meissner effect
+- No errors found.
+- Status: proposed, not yet edited.

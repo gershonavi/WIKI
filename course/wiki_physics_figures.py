@@ -67325,6 +67325,28 @@ def _l3470():
     plt.tight_layout()
     save('L3470-1-cover')
 
+@fig('H3033-1-meissner-effect')
+def _h3033():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for cx, sup in [(-2.6, False), (2.6, True)]:
+        x = np.linspace(-2.45, 2.45, 200); y = np.linspace(-2.4, 2.4, 200); X, Y = np.meshgrid(x, y); r2 = X ** 2 + Y ** 2
+        for x0 in np.linspace(-2.2, 2.2, 13):
+            if not sup: a.plot([cx + x0] * 2, [-2.4, 2.4], color=BLUE, lw=1.4)
+        if sup:
+            psi = np.where(r2 > 1, X * (1 - 1 / r2), np.nan); a.contour(X + cx, Y, psi, levels=np.linspace(-2.2, 2.2, 13), colors=[BLUE], linewidths=1.4, linestyles='solid')
+        a.add_patch(Circle((cx, 0), 1, fc='#ffd9b3' if not sup else '#cfe3ff', ec=INK, lw=2, alpha=.75 if not sup else 1, zorder=3))
+        a.text(cx, 0, 'normal\nT > T$_c$' if not sup else 'super-\nconducting\nT < T$_c$', ha='center', va='center', fontsize=11, zorder=4)
+    a.set_xlim(-5.1, 5.1); a.set_ylim(-2.5, 2.5); a.set_aspect('equal'); a.axis('off'); a.set_title('Same applied field, before and after cooling')
+    b = ax[1]; T = np.linspace(0, 3.72, 200); b.plot(T, 30.5 * (1 - (T / 3.72) ** 2), color=INK, lw=2.6); b.fill_between(T, 0, 30.5 * (1 - (T / 3.72) ** 2), color=BLUE, alpha=.15)
+    b.annotate('', (1.6, 8), (4.2, 8), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.6, mutation_scale=17)); b.plot(3.195, 8, 'o', color=RED, ms=9); b.text(3.25, 9.3, 'field expelled\nat 3.2 K', color=RED, fontsize=10.5)
+    b.text(.8, 13.5, 'superconducting', fontsize=12, color=BLUE); b.text(2.9, 24, 'normal', fontsize=12); b.set_xlim(0, 4.5); b.set_ylim(0, 33); b.set_xlabel('temperature (K)'); b.set_ylabel('magnetic field (mT)'); b.set_title('Tin: the 1933 experiment at 8 mT')
+    d = ax[2]; x = np.linspace(0, 400, 300); d.axvspan(-120, 0, color='#eeeeee'); d.plot([-120, 0], [1, 1], color=BLUE, lw=2.6)
+    for l, c_, n_ in [(50, BLUE, 'penetration depth 50 nm'), (150, GREEN, 'penetration depth 150 nm')]: d.plot(x, np.exp(-x / l), color=c_, lw=2.6, label=n_)
+    d.plot(50, np.exp(-1), 'o', color=INK); d.text(60, .39, '1/e', fontsize=11); d.text(-112, .08, 'outside', fontsize=11); d.set_xlim(-120, 400); d.set_ylim(0, 1.12); d.set_xlabel('depth below the surface (nm)'); d.set_ylabel('B / B at the surface'); d.set_title('The field dies out in a thin skin'); d.legend(fontsize=10)
+    plt.tight_layout()
+    save('H3033-1-meissner-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
