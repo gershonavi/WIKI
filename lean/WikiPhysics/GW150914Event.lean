@@ -11,6 +11,7 @@ Theory: three solar masses times `c²` lies inside the energy bar; the light tra
 exceeds the measured delay. The chirp equation is derived from Kepler's law, the orbital energy and the quadrupole
 formula (given); the time to merger at 35 Hz, the separation at 75 Hz, and the area theorem are checked numerically.
 The masses are used at their central values, so the energy check is a consistency check of the published set.
+* `mass_grouping`: (m₁m₂)^3/M is the fifth power of the chirp mass, the cube of m₁m₂/M^{1/3}. `strain_100Hz`: h = 1.76e-21 with (GM/c³)^{5/3} and (πf)^{2/3} bounded through their cubes. `graviton_wavelength`, `graviton_delay`: worked numbers for the published bound 1.2e-22 eV.
 -/
 
 namespace WikiPhysics.GW150914Event
@@ -83,6 +84,38 @@ theorem chance : (16 : ℝ) / 365 / 203000 < 2.2e-7 := by norm_num
 theorem area_theorem : (35 : ℝ) ^ 2 + 30 ^ 2 < 62 ^ 2 * (1 + √(1 - 0.68 ^ 2)) / 2 := by
   have h : (0.7 : ℝ) < √(1 - 0.68 ^ 2) := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   nlinarith
+
+/-- with `a = 𝓜`, `b = m₁m₂`, `k³ = M`: `a⁵ = b³/M` means `a⁵ = (b/k)³` -/
+theorem mass_grouping (a b k : ℝ) (hk : k ≠ 0) (h : a ^ 5 = b ^ 3 / k ^ 3) : a ^ 5 = (b / k) ^ 3 := by rw [h, div_pow]
+
+/-- `x³ = (GM/c³)⁵`, `y³ = (πf)²` at 100 Hz, distance 440 Mpc in metres -/
+theorem strain_100Hz (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h1 : x ^ 3 = (1.517e-4) ^ 5) (h2 : y ^ 3 = 314.16 ^ 2) :
+    (4.31e-7 : ℝ) < x ∧ x < 4.32e-7 ∧ (46 : ℝ) < y ∧ y < 46.5 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · by_contra hc
+    push_neg at hc
+    have : x ^ 3 ≤ (4.31e-7 : ℝ) ^ 3 := pow_le_pow_left₀ hx.le hc 3
+    rw [h1] at this; norm_num at this
+  · by_contra hc
+    push_neg at hc
+    have : (4.32e-7 : ℝ) ^ 3 ≤ x ^ 3 := pow_le_pow_left₀ (by norm_num) hc 3
+    rw [h1] at this; norm_num at this
+  · by_contra hc
+    push_neg at hc
+    have : y ^ 3 ≤ (46 : ℝ) ^ 3 := pow_le_pow_left₀ hy.le hc 3
+    rw [h2] at this; norm_num at this
+  · by_contra hc
+    push_neg at hc
+    have : (46.5 : ℝ) ^ 3 ≤ y ^ 3 := pow_le_pow_left₀ (by norm_num) hc 3
+    rw [h2] at this; norm_num at this
+
+theorem strain_value : |(4 * 2.998e8 / (440 * 3.0857e22) * 4.315e-7 * 46.2 / 1e-21 : ℝ) - 1.76| < 0.01 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem graviton_wavelength : |(1.23984e-6 / 1.2e-22 / 1e16 : ℝ) - 1.033| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem graviton_delay : |(440 * 3.0857e22 * 2.998e8 / (2 * (1.0332e16) ^ 2) * (1 / 35 ^ 2 - 1 / 250 ^ 2) : ℝ) - 0.015| < 0.001 := by
+  rw [abs_lt]; constructor <;> norm_num
 
 end
 
