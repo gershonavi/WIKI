@@ -1892,3 +1892,4 @@ import WikiPhysics.AtiyahSingerIndex
 import WikiPhysics.MonteCarloMain
 import WikiPhysics.ConformalBootstrap
 import WikiPhysics.GraphiteMain
+import WikiPhysics.SProcess
