@@ -65877,6 +65877,22 @@ def _l5437():
     plt.tight_layout()
     save('L5437-1-chip-fab')
 
+@fig('L5438-1-optical-lattice')
+def _l5438():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; x = np.linspace(-1.5, 1.5, 600); a.plot(x, 10*np.sin(np.pi*x)**2, color=INK, lw=2.4)
+    N = 12; L = np.arange(-N, N+1); H = np.diag((2.0*L)**2+5.0)+np.diag([-2.5]*(2*N), 1)+np.diag([-2.5]*(2*N), -1); e = np.linalg.eigvalsh(H)
+    H1 = np.diag((2.0*L+1)**2+5.0)+np.diag([-2.5]*(2*N), 1)+np.diag([-2.5]*(2*N), -1); e1 = np.linalg.eigvalsh(H1)
+    for i, c_, n in [(0, BLUE, 'lowest band'), (1, RED, 'second band')]: lo, hi = sorted((e[i], e1[i])); a.axhspan(lo-0.05, hi+0.05, color=c_, alpha=0.45); a.text(-1.46, hi+0.25, n, color=c_, fontsize=10)
+    for k in (-1, 0, 1): a.plot(k, 0.45, 'o', color=BLUE, ms=11)
+    a.set_ylim(-0.2, 11); a.set_xlabel('position (half wavelengths of the laser)'); a.set_ylabel('energy (recoil energies)'); a.set_title('Crystal of light, depth 10')
+    s = np.linspace(3, 25, 200); J = 4/np.sqrt(np.pi)*s**.75*np.exp(-2*np.sqrt(s)); U = np.sqrt(8/np.pi)*0.0390855*s**.75
+    a = ax[1]; a.semilogy(s, J*3162.5, color=BLUE, lw=2.4, label='tunnelling J'); a.semilogy(s, U*3162.5, color=RED, lw=2.4, label='repulsion U'); a.set_xlabel('lattice depth (recoil energies)'); a.set_ylabel('energy / h (Hz)'); a.legend(fontsize=10); a.set_title('Rubidium, 852 nm')
+    a = ax[2]; a.semilogy(s, U/J, color=INK, lw=2.4); a.axhline(35, color=GREEN, ls='--', lw=1.6); a.axvspan(12, 14, color=ORANGE, alpha=0.3); a.plot(12.76, 35, 'o', color=GREEN, ms=9); a.text(3.6, 40, 'theory: U/J = 35', color=GREEN, fontsize=10); a.text(14.3, 1.6, 'measured onset\n13 +/- 1', color=ORANGE, fontsize=10); a.text(11.6, 2, 'superfluid', fontsize=11, ha='right'); a.text(24.6, 55, 'Mott insulator', fontsize=11, ha='right')
+    a.set_ylim(1, 1000); a.set_xlabel('lattice depth (recoil energies)'); a.set_ylabel('U / J'); a.set_title('Where the atoms stop')
+    plt.tight_layout()
+    save('L5438-1-optical-lattice')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
