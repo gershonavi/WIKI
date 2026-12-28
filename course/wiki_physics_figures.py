@@ -73941,6 +73941,21 @@ def _h4031():
     plt.tight_layout()
     save('H4031-1-rayleigh-scattering')
 
+@fig('H5030-1-torque')
+def _h5030():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; P = np.array([4., 1.2]); u = P / np.hypot(*P); phi = np.radians(120); F = np.array([np.cos(phi), np.sin(phi)]) * 2.1
+    a.plot([0, P[0]], [0, P[1]], color=GREY, lw=11, solid_capstyle='round', alpha=.6); a.add_patch(Circle((0, 0), .3, fc=INK)); arrow(a, (0, 0), tuple(P), c=BLUE, lw=2.2); arrow(a, tuple(P), tuple(P + F), c=RED, lw=2.8)
+    d = F / np.hypot(*F); foot = P - d * (P @ d); a.plot([P[0] + 1.2 * d[0] * -1, foot[0] - .8 * d[0]], [P[1] - 1.2 * d[1], foot[1] - .8 * d[1]], color=RED, lw=1, ls=':'); ext = np.array([P - 3.2 * d, P]); a.plot(ext[:, 0], ext[:, 1], color=RED, lw=1, ls=':'); a.plot([0, foot[0]], [0, foot[1]], color=GREEN, lw=2.6, ls='--')
+    a.text(2.2, .12, '$\\mathbf{r}$', color=BLUE, fontsize=17); a.text(*(P + F * .6 + [.15, .1]), '$\\mathbf{F}$', color=RED, fontsize=17); a.text(-.45, 1.95, 'lever arm $r\\,\\sin\\theta$', color=GREEN, fontsize=13); a.add_patch(Arc(P, 1.3, 1.3, theta1=np.degrees(np.arctan2(u[1], u[0])), theta2=120, color=ORANGE, lw=2)); a.plot([P[0], P[0] + u[0]], [P[1], P[1] + u[1]], color=GREY, lw=1, ls=':'); a.text(P[0] + .55, P[1] + .62, '$\\theta$', color=ORANGE, fontsize=16)
+    a.set_aspect('equal'); a.set_xlim(-.7, 6); a.set_ylim(-2, 3.6); a.axis('off'); a.set_title('$\\tau=rF\\sin\\theta$')
+    b = ax[1]; x = np.linspace(0, 6, 100); W, w = 700, 300; RB = (W * x + w * 3) / 4; RA = W + w - RB; b.plot(x, RA, color=BLUE, lw=2.4, label='left support (at 0 m)'); b.plot(x, RB, color=RED, lw=2.4, label='right support (at 4 m)'); b.axhline(0, color=INK, lw=.9); xs = (W + w) * 4 / W - w * 3 / W; b.axvspan(xs, 6, color=RED, alpha=.12); b.axvline(xs, color=GREY, ls=':'); b.annotate('plank tips', (xs, 0), (xs - 1.1, -300), fontsize=11.5, color=RED)
+    b.set_xlabel('position of the person (m)'); b.set_ylabel('support force (N)'); b.set_title('A 700 N person on a 6 m, 300 N plank'); b.legend(frameon=False, loc='upper left', fontsize=10.5); b.set_ylim(-420, 1500)
+    q = ax[2]; n = np.linspace(0, 12, 400); t = np.minimum(300, 100e3 / np.maximum(n * 1000 * 2 * np.pi / 60, 1e-6)); m_ = np.where((n > .8) & (n < 6.5), 180 * (1 - .035 * (n - 3.8) ** 2), np.nan)
+    q.plot(n, t, color=BLUE, lw=2.4, label='electric motor: torque'); q.plot(n, m_, color=ORANGE, lw=2.4, label='petrol engine: torque'); q.plot(n, t * n * 1000 * 2 * np.pi / 60 / 1000, color=BLUE, lw=1.6, ls='--', label='electric: power (kW)'); q.plot(n, m_ * n * 1000 * 2 * np.pi / 60 / 1000, color=ORANGE, lw=1.6, ls='--', label='petrol: power (kW)')
+    q.set_xlabel('speed (1000 turns per minute)'); q.set_ylabel('torque (N m) or power (kW)'); q.legend(frameon=False, fontsize=10); q.set_ylim(0, 420); q.set_title('Typical motors (schematic): $P=\\tau\\omega$')
+    plt.tight_layout()
+    save('H5030-1-torque')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
