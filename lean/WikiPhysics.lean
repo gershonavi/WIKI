@@ -1850,3 +1850,4 @@ import WikiPhysics.ArithmeticProgressionBasics
 import WikiPhysics.FeynmanDiagramMain
 import WikiPhysics.LorentzTransformationBasics
 import WikiPhysics.ChineseRemainderMain
+import WikiPhysics.AcceleratorPhysics
