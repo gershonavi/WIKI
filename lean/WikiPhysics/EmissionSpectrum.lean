@@ -14,6 +14,9 @@ fine structure). `h_alpha_within_error_bar`: Balmer's formula falls in the bar.
 `infinite_mass_outside`: with R∞ instead of R_H the prediction, 656.11 nm, does not.
 
 **Not checked:** intensities, natural widths, table entries for other elements.
+
+Also: `bohr_radius`, `bohr_energy` (algebra of the Bohr model), `ritz_sum`, `rotational_lines`, `lorentz_half` (half maximum of a natural line).
+The Einstein coefficient, the CO bond length and the line-ratio thermometer were computed by script, not here.
 -/
 
 namespace WikiPhysics.EmissionSpectrum
@@ -72,6 +75,24 @@ theorem sodium_doublet : |1239.842 / 588.995 - 1239.842 / 589.592 - (0.00213 : �
 
 theorem quasar_redshift : |656.5 * 1.158 - (760.2 : ℝ)| < 0.1 := by
   rw [abs_lt]; constructor <;> norm_num
+
+/-- Bohr model: m v² r = k and m v r = n ħ give m k r = (n ħ)² -/
+theorem bohr_radius (m k r v n hb : ℝ) (h1 : m * v ^ 2 * r = k) (h2 : m * v * r = n * hb) : m * k * r = (n * hb) ^ 2 := by
+  rw [← h2, ← h1]; ring
+
+theorem bohr_energy (m k r v : ℝ) (h1 : m * v ^ 2 = k / r) : m * v ^ 2 / 2 - k / r = -(k / r) / 2 := by
+  rw [h1]; ring
+
+theorem ritz_sum (R : ℝ) : R * (1 - 1 / 9) = R * (1 / 4 - 1 / 9) + R * (1 - 1 / 4) := by ring
+
+theorem rotational_lines (B J : ℝ) : B * ((J + 1) * (J + 2) - J * (J + 1)) = 2 * B * (J + 1) := by ring
+
+theorem lorentz_half (t : ℝ) (ht : t ≠ 0) : 1 / ((1 / (2 * t)) ^ 2 + 1 / (4 * t ^ 2)) = 1 / (1 / (4 * t ^ 2)) / 2 := by
+  have e : (1 / (2 * t)) ^ 2 = 1 / (4 * t ^ 2) := by first | ring1 | (field_simp; done) | (field_simp; ring1)
+  have h : (1 / (4 * t ^ 2) : ℝ) ≠ 0 := by positivity
+  rw [e]
+  generalize 1 / (4 * t ^ 2) = x at h
+  first | (field_simp; done) | (field_simp; ring1) | (field_simp; norm_num)
 
 end
 
