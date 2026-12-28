@@ -8080,3 +8080,7 @@ Status: proposed, not yet edited.
 ## 1933. Nonlinear Schrödinger equation
 - The sentence "the NLSE never describes the time evolution of a quantum state" is tagged as unsourced; the mean-field (Gross-Pitaevskii) equation of a Bose condensate has exactly this form for the one-particle state, so "never" is too strong.
 - Status: proposed, not yet edited.
+
+## 1934. Onsager reciprocal relations
+- No errors found.
+- Status: proposed, not yet edited.

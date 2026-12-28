@@ -74667,6 +74667,26 @@ def _l6121():
     plt.tight_layout()
     save('L6121-1-nls')
 
+@fig('L9006-1-onsager')
+def _l9006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    d = [('Fe-Hg', 1.004), ('Fe-Hg, 183 C', 1.011), ('Cu-constantan, 15 C', 0.989), ('Cu-constantan, 30 C', 1.03), ('Fe-Ni', 1.06), ('Fe-Al', 0.956), ('Cd-Ni', 0.978), ('Cd-Pb', 1.00), ('Zn-Ni', 1.00), ('Zn-Sn', 1.04), ('Zn-Bi', 1.01), ('Bi-Pb', 1.02)]
+    a.plot([v for _, v in d], range(len(d)), 'o', color=BLUE, ms=8); a.axvline(1, color=RED, lw=2); a.set_yticks(range(len(d))); a.set_yticklabels([n for n, _ in d]); a.set_xlim(0.9, 1.1)
+    a.set_xlabel('Peltier / (T x Seebeck)'); a.set_title('Thermocouples')
+    b = ax[1]; e = [('LiCl-KCl', 3.73 - 3.80, 0.17), ('LiCl-NaCl', 3.50 - 3.71, 0.20), ('NaCl-KCl (.25,.25)', -0.12, 0.12), ('NaCl-KCl (.5,.25)', -0.03, 0.08), ('NaCl-KCl (.25,.5)', -0.05, 0.07), ('NaCl-KCl (.5,.5)', -0.04, 0.05), ('NaCl-KCl (1.5,1.5)', -0.04, 0.06), ('raffinose-KCl, first', 0.39, 0.21), ('raffinose-KCl, repeat', 0.0, 0.21), ('raffinose-urea', 0.09, 0.10)]
+    for i, (n, v, s) in enumerate(e): b.errorbar(v, i, xerr=s, fmt='o', color=RED if i == 7 else BLUE, capsize=4, ms=7)
+    b.axvline(0, color='black', lw=1.5); b.set_yticks(range(len(e))); b.set_yticklabels([n for n, _, _ in e]); b.set_xlabel('difference of the two sides (probable error)'); b.set_title('Diffusion of two solutes')
+    from scipy.linalg import expm
+    c = ax[2]; t = np.linspace(0, 16, 120); D1 = np.diag([200., 100., 100.]); D2 = np.diag([100.] * 3)
+    M1 = np.array([[30., -20, -10], [-20, 30, -10], [-10, -10, 20]]); M2 = 20. * np.array([[1, 0, -1], [-1, 1, 0], [0, -1, 1]])
+    def cor(M, D, i, j):
+        n = np.diag(D); P = D - np.outer(n, n) / n.sum(); return np.array([(expm(-M @ np.linalg.inv(D) * s) @ P)[j, i] for s in t])
+    c.plot(t, cor(M1, D1, 0, 1), color=BLUE, lw=4, alpha=0.5, label='detailed balance, A then B'); c.plot(t, cor(M1, D1, 1, 0), color=BLUE, lw=1.5, ls='--', label='detailed balance, B then A')
+    c.plot(t, cor(M2, D2, 0, 1), color=RED, lw=2.4, label='one-way cycle, A then B'); c.plot(t, cor(M2, D2, 1, 0), color=GREEN, lw=2.4, label='one-way cycle, B then A')
+    c.axhline(0, color='#888888', lw=0.8); c.set_xlabel('delay (s)'); c.set_ylabel('correlation of fluctuations'); c.set_title('Running the film backwards'); c.legend(fontsize=9)
+    plt.tight_layout()
+    save('L9006-1-onsager')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
