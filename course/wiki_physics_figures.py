@@ -66825,6 +66825,26 @@ def _l3467():
     plt.tight_layout()
     save('L3467-1-engraving')
 
+@fig('L3464-1-blockade')
+def _l3464():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    n = np.linspace(-0.6, 3.6, 500); cols = [BLUE, GREEN, RED, '0.4']
+    for N in range(4): y = (N - n) ** 2; a.plot(n, y, color=cols[N], lw=1.6, alpha=0.6, label=f'N = {N}')
+    a.plot(n, np.min([(N - n) ** 2 for N in range(4)], axis=0), color='k', lw=3); a.plot([0.5, 1.5, 2.5], [0.25] * 3, 'o', color=RED, ms=9)
+    a.set_ylim(0, 1.15); a.set_xlabel('gate voltage x Cg / e'); a.set_ylabel('energy / charging energy'); a.legend(fontsize=9, loc='upper right'); a.set_title('Parabolas of the island')
+    b = ax[1]
+    for t, c in ((0.02, BLUE), (0.08, GREEN), (0.3, RED)):
+        g = np.zeros_like(n)
+        d = 2 * ((n % 1) - 0.5) / t; d = np.where(np.abs(d) < 1e-9, 1e-9, d); g = d / np.sinh(np.clip(d, -600, 600)); b.plot(n, g, color=c, lw=2.2, label=f'kT = {t} x charging energy')
+    b.set_ylim(0, 1.35); b.set_xlabel('gate voltage x Cg / e'); b.set_ylabel('conductance / peak'); b.legend(fontsize=9, loc='upper center'); b.set_title('One peak per electron')
+    c = ax[2]
+    for N in range(-1, 5): x = [N - 0.5, N, N + 0.5, N, N - 0.5]; y = [0, 1, 0, -1, 0]; c.fill(x, y, color='0.75', ec='k')
+    for N in range(4): c.text(N, 0, f'N={N}', ha='center', va='center')
+    c.text(0.5, 1.15, 'current flows', ha='center', color=BLUE); c.text(2.5, -1.2, 'current flows', ha='center', color=BLUE); c.set_xlim(-0.6, 3.6); c.set_ylim(-1.5, 1.5); c.set_xlabel('gate voltage x Cg / e'); c.set_ylabel('bias voltage x C / e'); c.set_title('Coulomb diamonds')
+    plt.tight_layout()
+    save('L3464-1-blockade')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
