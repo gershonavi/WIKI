@@ -75102,6 +75102,29 @@ def _l9014():
     plt.tight_layout()
     save('L9014-1-impedance')
 
+@fig('L6129-1-nqr')
+def _l6129():
+    from matplotlib.patches import Ellipse
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9), gridspec_kw={'width_ratios': [1, 1.15, 1]})
+    a = ax[0]
+    for x0, ang, t, c in ((0, 90, 'lower energy', GREEN), (4.2, 0, 'higher energy', RED)):
+        a.add_patch(Ellipse((x0, 0), 1.9, 1.05, angle=ang, color=c, alpha=0.35)); a.text(x0, 0, 'nucleus\n+', ha='center', va='center', fontsize=10)
+        for y in (-1.9, 1.9): a.plot(x0, y, 'o', color=BLUE, ms=17); a.text(x0, y, '-', color='white', ha='center', va='center', fontsize=15)
+        a.text(x0, -2.9, t, ha='center', color=c, fontsize=11.5)
+    a.set_xlim(-1.8, 6); a.set_ylim(-3.3, 2.6); a.set_aspect('equal'); a.axis('off'); a.set_title('A long nucleus between two charges')
+    a = ax[1]
+    for i, (n, lv) in enumerate((('spin 3/2', [(3, '3/2'), (-3, '1/2')]), ('spin 1', [(1, '1'), (-2, '0')]), ('spin 5/2', [(10, '5/2'), (-2, '3/2'), (-8, '1/2')]))):
+        sc = {0: 1 / 12, 1: 1 / 4, 2: 1 / 40}[i]
+        for v, m in lv: a.plot([i * 1.5, i * 1.5 + 0.8], [v * sc] * 2, color=BLUE, lw=3); a.text(i * 1.5 + 0.85, v * sc, m, va='center', fontsize=10.5)
+        for (v1, _), (v2, _) in zip(lv[:-1], lv[1:]):
+            a.annotate('', (i * 1.5 + 0.4, v1 * sc), (i * 1.5 + 0.4, v2 * sc), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8)); a.text(i * 1.5 + 0.35, (v1 + v2) / 2 * sc, '%.2f C' % ((v1 - v2) * sc), ha='right', va='center', color=RED, fontsize=10.5)
+        a.text(i * 1.5 + 0.4, 0.42, n, ha='center', fontsize=11.5)
+    a.set_ylim(-0.6, 0.5); a.set_xlim(-0.3, 4.3); a.set_xticks([]); a.set_ylabel('energy (units of C)'); a.set_title('Levels in an axial field gradient')
+    a = ax[2]; T = np.linspace(90, 300, 100); a.plot(T, 34.8437 - 5.2424e-4 * T - 4.6970e-6 * T**2, color=BLUE, lw=2)
+    a.plot([100, 200, 225, 250, 273, 293], [34.7452, 34.5511, 34.4880, 34.4190, 34.3505, 34.2869], 'o', color=RED, ms=7); a.set_xlabel('temperature (K)'); a.set_ylabel('35Cl frequency (MHz)'); a.set_title('A crystal as a thermometer'); a.text(110, 34.33, 'slope at 293 K:\n-3.3 kHz per degree', fontsize=11)
+    plt.tight_layout()
+    save('L6129-1-nqr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

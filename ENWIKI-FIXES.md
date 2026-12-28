@@ -8189,3 +8189,7 @@ Status: proposed, not yet edited.
 ## 1958. Impedance of free space
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1959. Nuclear quadrupole resonance
+- No errors found.
+- Status: proposed, not yet edited.
