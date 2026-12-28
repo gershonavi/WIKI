@@ -74805,6 +74805,20 @@ def _l9010():
     plt.tight_layout()
     save('L9010-1-binet')
 
+@fig('H5037-1-work')
+def _h5037():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; x = np.linspace(0, 10, 50)
+    a.fill_between(x, 0, 2 * x, color=BLUE, alpha=.13)
+    for i, F in enumerate((2, 6, 10, 14, 18)): a.add_patch(Rectangle((2 * i, 0), 2, F, fc='none', ec=GREY, lw=1.2)); a.text(2 * i + 1, F + .4, f'{F} N', ha='center', fontsize=11, color=INK)
+    a.plot(x, 2 * x, color=BLUE, lw=2.6); a.text(5.6, 3, 'area = 1 J', color=BLUE, fontsize=15, ha='center', bbox=dict(fc='white', ec='none', alpha=.8, pad=2)); a.set_xlabel('stretch (cm)'); a.set_ylabel('force (N)'); a.set_title('Stretching a spring, $k=200$ N/m'); a.set_ylim(0, 21.5)
+    b = ax[1]; X, Y = np.meshgrid(np.linspace(-.1, 1.2, 8), np.linspace(-.1, 1.2, 8)); b.quiver(X, Y, -Y, X, color=GREY, scale=14, width=.005)
+    arrow(b, (0, 0), (1, 0), c=BLUE, lw=3, ms=20); arrow(b, (1, 0), (1, 1), c=BLUE, lw=3, ms=20); arrow(b, (0, 0), (0, 1), c=RED, lw=3, ms=20); arrow(b, (0, 1), (1, 1), c=RED, lw=3, ms=20)
+    b.text(.5, .1, 'work $+1$', color=BLUE, fontsize=14, ha='center', bbox=dict(fc='white', ec='none', pad=1.5)); b.text(.5, .87, 'work $-1$', color=RED, fontsize=14, ha='center', bbox=dict(fc='white', ec='none', pad=1.5)); b.set_aspect('equal'); b.set_xlim(-.25, 1.35); b.set_ylim(-.25, 1.35); b.set_xlabel('$x$'); b.set_ylabel('$y$'); b.set_title('The field $(-y,\\ x)$: the path matters')
+    q = ax[2]; v = [772.692, 772.814, 775.352, 776.045, 773.930]; q.plot(range(1, 6), v, 'o', color=BLUE, ms=10); q.axhline(778.0, color=RED, lw=1.8, ls='--'); q.text(.7, 778.25, 'value today: 778.0', color=RED, fontsize=12)
+    q.set_xticks(range(1, 6)); q.set_xticklabels(['water', 'mercury', 'mercury', 'cast iron', 'cast iron'], fontsize=11); q.set_ylim(770, 780); q.set_ylabel('foot-pounds for 1 lb of water and 1 °F'); q.set_title("Joule's five series, 1850"); q.set_xlim(.5, 5.5)
+    plt.tight_layout()
+    save('H5037-1-work')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

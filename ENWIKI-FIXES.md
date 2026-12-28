@@ -8108,3 +8108,8 @@ Status: proposed, not yet edited.
 ## 1940. Binet equation
 - No errors recorded; the formulas of the article could not be read in the retrieved copy.
 - Status: proposed, not yet edited.
+
+## 1941. Work (physics)
+- "Mechanical equivalent of heat" (read as a source): Joule's 1845 result is given as "778.24 foot-pound-force ... or 4.1550 J/cal". The two numbers do not match: 778.24 ft·lbf per lb·°F is 4.187 J/cal, while 4.155 J/cal corresponds to about 772 ft·lbf. To be checked against Joule's paper before editing.
+- Work (physics): the text says that the term "work" was not used until 1826 and later that it was introduced in the late 1820s; one consistent date should be given.
+- Status: proposed, not yet edited.
