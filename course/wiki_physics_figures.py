@@ -66762,6 +66762,36 @@ def _l4444():
     plt.tight_layout()
     save('L4444-1-landauer')
 
+@fig('H2036-1-larmor-precession')
+def _h2036():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.plot(.62 * np.cos(t), 1.0 + .17 * np.sin(t), color='0.55', lw=1.4, ls='--')
+    a.annotate('', xy=(0, 1.5), xytext=(0, -.1), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.4)); a.text(.05, 1.45, 'field B', color=BLUE, fontsize=12)
+    for ph, al in [(-.6, 1), (.5, .45), (2.6, .25)]:
+        a.annotate('', xy=(.62 * np.cos(ph), 1 + .17 * np.sin(ph)), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.4, alpha=al))
+    a.text(.6, .78, 'magnetic moment', color=RED, fontsize=11)
+    a.annotate('', xy=(-.25, .845), xytext=(.2, .838), arrowprops=dict(arrowstyle='-|>', color='k', lw=1.3, connectionstyle='arc3,rad=-0.12'))
+    a.text(-1.05, .25, 'tip moves on a circle:\nthe angle and the\nlength never change', fontsize=10)
+    a.set_xlim(-1.05, 1.35); a.set_ylim(-.15, 1.65); a.axis('off'); a.set_title('The moment sweeps out a cone')
+    b = ax[1]
+    B = np.logspace(-5, 1.5, 50)
+    for g, s, col in [(28025e6, 'electron', RED), (135.5e6, 'muon', GREEN), (42.577e6, 'proton', BLUE)]:
+        b.loglog(B, g * B, color=col, lw=2.2, label=s)
+    for x, s in [(5e-5, "Earth's field"), (1.5, 'hospital MRI')]:
+        b.axvline(x, color='0.6', ls=':', lw=1.2); b.text(x * 1.15, 2e8 if x < 1 else 2e2, s, rotation=90, fontsize=9, va='bottom', color='0.35')
+    b.plot([5e-5, 1.5], [42.577e6 * 5e-5, 42.577e6 * 1.5], 'o', color=BLUE)
+    b.set_ylim(1e2, 3e12); b.set_xlabel('magnetic field (T)'); b.set_ylabel('precession frequency (Hz)'); b.legend(fontsize=10, loc='upper left'); b.set_title('Frequency is proportional to the field')
+    c = ax[2]
+    w1 = 2.675e8 * 1e-5; tt = np.linspace(0, 2.4e-3, 400)
+    for d, s, col in [(0, 'on resonance', BLUE), (1, 'off by the pulse strength', RED), (3, 'off by 3 times', '0.5')]:
+        W = w1 * np.sqrt(1 + d * d); c.plot(tt * 1e3, 1 - 2 / (1 + d * d) * np.sin(W * tt / 2) ** 2, color=col, lw=2, label=s)
+    c.axvline(np.pi / 2 / w1 * 1e3, color='k', ls=':', lw=1.2); c.text(np.pi / 2 / w1 * 1e3 - .03, -.93, '90 degree pulse\n0.59 ms', fontsize=9, ha='right')
+    c.set_ylim(-1.1, 1.75); c.set_xlabel('pulse duration (ms)'); c.set_ylabel('component along the field'); c.legend(fontsize=9, loc='upper right'); c.set_title('A weak rotating field (10 microtesla) flips the spin')
+    plt.tight_layout()
+    save('H2036-1-larmor-precession')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
