@@ -75074,6 +75074,20 @@ def _l6127():
     plt.tight_layout()
     save('L6127-1-stiffness')
 
+@fig('L6128-1-pines')
+def _l6128():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 5), gridspec_kw={'width_ratios': [1.7, 1]})
+    a = ax[0]; ev = [(1924, 'born, Kansas City'), (1950, 'Ph.D. with Bohm: plasmons'), (1955, 'Bardeen-Pines attraction'), (1956, 'predicts the "demon"'), (1958, 'pairing in nuclei'), (1959, 'professor, Illinois'), (1969, 'superfluid neutron stars'), (1973, 'editor, Reviews of Modern Physics'), (1984, 'Santa Fe Institute'), (2018, 'dies, Urbana'), (2023, 'the demon is observed')]
+    a.plot([1920, 2026], [0, 0], color='k', lw=2); h = [1, 1, -1, 2.0, -2.0, 3.0, -3.0, 2.0, -1, 1, -2]
+    for (y, t), k in zip(ev, h):
+        c = RED if 'demon' in t else BLUE
+        a.plot([y, y], [0, k], color=c, lw=1.2); a.plot([y], [0], 'o', color=c, ms=7); a.text(y + (0.6 if y < 2015 else -0.6), k, '%d  %s' % (y, t), ha='left' if y < 2015 else 'right', va='center', fontsize=10.5, color=c)
+    a.set_ylim(-3.8, 3.8); a.set_xlim(1920, 2028); a.set_yticks([]); a.set_title('David Pines, 1924 - 2018'); a.spines['left'].set_visible(False)
+    a = ax[1]; q = np.linspace(0, 1, 100); a.plot(q, np.sqrt(1 + 0.5 * q**2), color=BLUE, lw=2.5); a.plot(q, 0.45 * q, color=RED, lw=2.5)
+    a.text(0.5, 1.14, 'plasmon: all electrons together', color=BLUE, ha='center', fontsize=11); a.text(0.62, 0.17, 'demon: two kinds,\nopposite motion', color=RED, fontsize=11); a.set_ylim(0, 1.4); a.set_xlim(0, 1); a.set_xticks([]); a.set_yticks([0, 1]); a.set_yticklabels(['0', 'plasma\nenergy']); a.set_xlabel('wave number (long waves on the left)'); a.set_title('Two kinds of electron waves (schematic)')
+    plt.tight_layout()
+    save('L6128-1-pines')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

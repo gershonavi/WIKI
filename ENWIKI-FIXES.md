@@ -8180,3 +8180,8 @@ Status: proposed, not yet edited.
 ## 1956. Stiffness
 - The caption of a figure defines "stiffness" as stress divided by strain; that ratio is the elastic modulus (a material property), while stiffness, as the article itself defines it, is force divided by displacement.
 - Status: proposed, not yet edited.
+
+## 1957. David Pines
+- The text dates the Ph.D. to 1950, while the infobox gives 1951 for the thesis; one of the two should be corrected or explained.
+- The directorship of the Center for Advanced Study is given as 1967-70 in one place and 1968-70 in another.
+- Status: proposed, not yet edited.
