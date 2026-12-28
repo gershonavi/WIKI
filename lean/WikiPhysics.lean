@@ -1744,3 +1744,4 @@ import WikiPhysics.UnitCircleBasics
 import WikiPhysics.Wavenumber
 import WikiPhysics.JosephsonEffectBasics
 import WikiPhysics.EulerTotientBasics
+import WikiPhysics.UnitaryOperator
