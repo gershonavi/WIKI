@@ -7822,3 +7822,7 @@ Status: proposed, not yet edited.
 ## 1870. Lorentz transformation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1871. Feynman diagram
+- No errors found.
+- Status: proposed, not yet edited.

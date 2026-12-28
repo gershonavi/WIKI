@@ -73380,6 +73380,29 @@ def _h5019():
     plt.tight_layout()
     save('H5019-1-lorentz')
 
+@fig('H4019-1-feynman-diagram')
+def _h4019():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    def wave(p, q, n=7, amp=.09, c=ORANGE):
+        p, q = np.array(p, float), np.array(q, float); s = np.linspace(0, 1, 300); d = q - p; L = np.linalg.norm(d); e = np.array([-d[1], d[0]]) / L; P = p + np.outer(s, d) + np.outer(amp * np.sin(2 * np.pi * n * s), e); a.plot(P[:, 0], P[:, 1], color=c, lw=2)
+    def ferm(p, q, c=BLUE):
+        a.plot([p[0], q[0]], [p[1], q[1]], color=c, lw=2.4); m = (np.array(p) * .45 + np.array(q) * .55); arrow(a, tuple(m - .02 * (np.array(q) - np.array(p))), tuple(m), c=c, lw=2.4, ms=17)
+    ferm((0, 0), (.6, 1.5)); ferm((.6, 1.5), (0, 3)); ferm((2.4, 0), (1.8, 1.5)); ferm((1.8, 1.5), (2.4, 3)); wave((.6, 1.5), (1.8, 1.5), 4)
+    for p in ((.6, 1.5), (1.8, 1.5)): a.scatter(*p, color=INK, s=55, zorder=5)
+    a.text(0, -.3, '$e^-$', ha='center', fontsize=13); a.text(2.4, -.3, '$e^-$', ha='center', fontsize=13); a.text(1.2, 1.75, r'$\gamma$', ha='center', fontsize=14, color=ORANGE); a.text(1.2, 3.35, 'scattering', ha='center', fontsize=12)
+    ferm((3.6, 0), (4.05, .75)); ferm((4.05, .75), (4.5, 1.5)); ferm((4.5, 1.5), (4.95, .75)); ferm((4.95, .75), (5.4, 0)); wave((4.5, 1.5), (4.5, 2.75), 4, c=GREEN); th = np.linspace(np.pi, 2 * np.pi, 300); R = .45 + .055 * np.sin(12 * (th - np.pi)); a.plot(4.5 + R * np.cos(th), .75 + R * np.sin(th) * .95, color=ORANGE, lw=2)
+    for p in ((4.05, .75), (4.95, .75), (4.5, 1.5)): a.scatter(*p, color=INK, s=55, zorder=5)
+    a.text(4.5, 2.95, 'magnet', ha='center', fontsize=11, color=GREEN); a.text(4.5, 3.35, r'one loop: $\alpha/2\pi$', ha='center', fontsize=12); a.annotate('', (-.45, 2.9), (-.45, .1), arrowprops=dict(arrowstyle='-|>', color=GREY)); a.text(-.62, 1.5, 'time', rotation=90, va='center', color=GREY); a.set_xlim(-.85, 5.7); a.set_ylim(-.5, 3.7); a.axis('off'); a.set_title('Lines and vertices')
+    b = ax[1]; from math import factorial
+    df = [1, 3, 105, 10395, 2027025, 654729075, 316234143225, 213458046676875, 191898783962510625]; n = np.arange(9)
+    for g, ex, col in ((.1, .98830640, GREEN), (.5, .95192637, BLUE), (1., .91891891, RED)): s = np.cumsum([(-g / 24) ** k / factorial(k) * df[k] for k in n]); b.semilogy(n, abs(s - ex), 'o-', color=col, lw=2, label=f'$g={g:g}$')
+    b.set_xlabel('order in $g$ (number of vertices)'); b.set_ylabel('distance from the exact integral'); b.set_title('Toy model: the series helps, then fails'); b.legend(frameon=False, loc='center right'); b.set_ylim(1e-7, 100)
+    q = ax[2]; ap = 1 / 137.035999177 / np.pi; C = [.5, -.328478965579, 1.181241456587, -1.912245764926]; ex = .00115965218059; s = np.cumsum([c * ap ** (k + 1) for k, c in enumerate(C)]); q.semilogy([0, 1, 2, 3, 4], np.abs(np.concatenate([[0], s]) - ex), 'o-', color=BLUE, lw=2.2, ms=8); q.axhline(5e-5, color=GREEN, ls='--', lw=1.6); q.text(4.1, 6.5e-5, 'error of 1948', color=GREEN, ha='right', fontsize=11); q.axhline(1.3e-13, color=RED, ls='--', lw=1.6); q.text(.1, 2e-13, 'error of 2023', color=RED, fontsize=11)
+    for k, d in enumerate((1, 7, 72, 891)): q.text(k + 1.08, abs(s[k] - ex) * 1.7, f'{d} diagram' + ('s' if d > 1 else ''), fontsize=10)
+    q.set_xticks(range(5)); q.set_xlabel('loops'); q.set_ylabel('distance from the measured $a_e$'); q.set_ylim(5e-14, 1e-2); q.set_xlim(-.2, 5); q.set_title("The electron's magnet")
+    plt.tight_layout()
+    save('H4019-1-feynman-diagram')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
