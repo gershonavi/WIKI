@@ -1945,3 +1945,4 @@ import WikiPhysics.BraggPeak
 import WikiPhysics.SpontaneousEmissionMain
 import WikiPhysics.FormFactor
 import WikiPhysics.ElementaryParticleBasics
+import WikiPhysics.WignerDMatrix
