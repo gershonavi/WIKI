@@ -1645,3 +1645,4 @@ import WikiPhysics.StrongCPProblem
 import WikiPhysics.ParticleHorizon
 import WikiPhysics.BismuthGermanate
 import WikiPhysics.EinsteinRelationBasics
+import WikiPhysics.StrainedSilicon
