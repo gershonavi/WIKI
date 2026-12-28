@@ -13,7 +13,9 @@ backscattering and the known mass, `1.2 ± 14.7` (VEPP-4M, quoted in arXiv:1404.
 Derivations: `invariant_relation`, `edge_exact` (head-on), `edge_formula`, `limits`, `power_ratio`.
 Numbers: the table of examples, 4.29 MeV, cooling time in the cosmic background.
 
-Not checked: the factor 4/3 (angular average), `E − P ≈ m²/2E`, power-law spectra, the figure.
+Not checked: the angular averages themselves (their use in the factor 4/3 is), `E − P ≈ m²/2E`, power-law spectra, the figure.
+* `half_at_inverse_gamma`: the angular formula gives half at θ = 1/γ; `collimator`: 1/(1+0.04). `average_power`: γ²(1+β²/3) − 1 = (4/3)γ²β² when γ²(1−β²) = 1.
+* `cooling_solution`: 1/γ = 1/γ₀ + bt solves dγ/dt = −bγ²; `age_limit`: γ_max after 10⁸ years. `equal_field`, `coma`, `corona`, `half_energy`: worked numbers (optical depth 0.005 of the Coma cluster is a rounded value from memory).
 -/
 
 namespace WikiPhysics.InverseCompton
@@ -105,6 +107,43 @@ theorem examples : (59000 : ℝ) < 4 * (50 / 0.510999) ^ 2 * 1.55 ∧ 4 * (50 / 
 theorem cooling : (2.3e8 : ℝ) < 1e4 * 8.187e-14 / (4 / 3 * 6.652e-29 * 2.998e8 * 1e4 ^ 2 * 4.17e-14) / 3.156e7 ∧
     1e4 * 8.187e-14 / (4 / 3 * 6.652e-29 * 2.998e8 * 1e4 ^ 2 * 4.17e-14) / 3.156e7 < (2.4e8 : ℝ) := by
   constructor <;> norm_num
+
+theorem half_at_inverse_gamma (g e : ℝ) (hg : g ≠ 0) : 4 * g ^ 2 * e / (1 + g ^ 2 * (1 / g) ^ 2) = 4 * g ^ 2 * e / 2 := by
+  have h : g ^ 2 * (1 / g) ^ 2 = 1 := by field_simp
+  rw [h]; norm_num
+
+theorem collimator : (0.96 : ℝ) < 1 / (1 + 0.2 ^ 2) ∧ (1 : ℝ) / (1 + 0.2 ^ 2) < 0.97 := by constructor <;> norm_num
+
+theorem average_power (g b : ℝ) (h : g ^ 2 * (1 - b ^ 2) = 1) : g ^ 2 * (1 + b ^ 2 / 3) - 1 = 4 / 3 * g ^ 2 * b ^ 2 := by
+  linear_combination h
+
+theorem cooling_solution (g0 b t : ℝ) (h : 1 / g0 + b * t ≠ 0) :
+    HasDerivAt (fun s => (1 / g0 + b * s)⁻¹) (-b * ((1 / g0 + b * t)⁻¹) ^ 2) t := by
+  have h1 : HasDerivAt (fun s => 1 / g0 + b * s) b t := by
+    simpa using ((hasDerivAt_id t).const_mul b).const_add (1 / g0)
+  convert h1.inv h using 1
+  rw [inv_pow]
+  exact (div_eq_mul_inv _ _).symm
+
+theorem age_limit : (2.3e4 : ℝ) < 1 / (4 * 6.652e-29 * 4.17e-14 / (3 * 9.109e-31 * 2.998e8) * 3.156e15) ∧
+    1 / (4 * 6.652e-29 * 4.17e-14 / (3 * 9.109e-31 * 2.998e8) * 3.156e15) < (2.4e4 : ℝ) := by
+  constructor <;> norm_num
+
+theorem equal_field : (3.2e-10 : ℝ) ^ 2 < 2 * 1.2566e-6 * 4.17e-14 ∧ 2 * 1.2566e-6 * 4.17e-14 < (3.3e-10 : ℝ) ^ 2 := by
+  constructor <;> norm_num
+
+theorem coma : |(2 * 2.7255e3 * (0.005 * (8.2 / 511)) : ℝ) - 0.44| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem corona : |(1 + 4 * 100 / 511 : ℝ) - 1.78| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+/-- at E = m²/(4ε) the edge is half the beam energy -/
+theorem half_energy (E : ℝ) (hE : 0 < E) : edge E E = E / 2 := by
+  unfold edge
+  have h : E ≠ 0 := hE.ne'
+  field_simp
+  try norm_num
+
+theorem recoil_scale : |(0.511e6 ^ 2 / (4 * 1.55) / 1e9 : ℝ) - 42| < 0.2 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
