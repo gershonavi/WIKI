@@ -74219,6 +74219,19 @@ def _l6116():
     plt.tight_layout()
     save('L6116-1-eddington-experiment')
 
+@fig('H4036-1-cosmological-constant')
+def _h4036():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.15, 1, .85]}); T = 14.516; Om, OL = .3153, .6847
+    a = ax[0]; t = np.linspace(.01, 26, 600); y = (Om / OL) ** (1 / 3) * np.sinh(1.5 * OL ** .5 * t / T) ** (2 / 3); t0 = 13.80
+    a.plot(t - t0, y, color=RED, lw=2.4, label=r'matter and $\Lambda$'); tm = np.linspace(.01, 22, 500); a.plot(tm - 2 / 3 * T, (1.5 * tm / T) ** (2 / 3), color=BLUE, lw=2.2, label='matter only')
+    a.plot([0], [1], 'o', color=INK, ms=8); a.text(.4, .86, 'today', fontsize=11); a.plot([7.70 - 13.80], [.613], 's', color=RED, ms=7); a.annotate('acceleration starts', (-6.1, .613), (-13.6, 1.15), arrowprops=dict(arrowstyle='-', color=RED), color=RED, fontsize=11); a.set_ylim(0, 2.3); a.set_xlim(-14.5, 12); a.legend(frameon=False, loc='upper left'); a.set_xlabel('time from today (billion years)'); a.set_ylabel('size of the universe'); a.set_title('Expansion history')
+    b = ax[1]; z = np.linspace(.001, 1.6, 400)
+    def D(om, ol): e = 1 / np.sqrt(om * (1 + z) ** 3 + ol); return np.concatenate([[z[0]], z[0] + np.cumsum((e[1:] + e[:-1]) / 2 * np.diff(z))])
+    d0 = D(1, 0); b.plot(z, 5 * np.log10(D(Om, OL) / d0), color=RED, lw=2.4, label=r'$\Omega_\Lambda=0.685$'); b.plot(z, 0 * z, color=BLUE, lw=2.2, label='matter only'); b.plot([.5], [.387], 'o', color=INK); b.text(.56, .33, '0.39 mag at $z=0.5$', fontsize=11); b.set_xlabel('redshift $z$'); b.set_ylabel('fainter by (magnitudes)'); b.legend(frameon=False, loc='lower right'); b.set_title('Supernovae'); b.set_ylim(-.1, 1)
+    r = ax[2]; r.axhspan(13.05, 14.55, color=GREEN, alpha=.25); r.bar([0, 1], [9.68, 13.80], color=[BLUE, RED], width=.55); r.text(0, 9.9, '9.7', ha='center', fontsize=12); r.text(1, 12.6, '13.8', ha='center', fontsize=12, color='w'); r.text(-.3, 14.75, 'cluster M92: 13.80 ± 0.75', color=GREEN, fontsize=11); r.set_xticks([0, 1]); r.set_xticklabels(['matter only', r'with $\Lambda$']); r.set_ylim(0, 16.5); r.set_ylabel('age (billion years)'); r.set_title('Age of the universe')
+    plt.tight_layout()
+    save('H4036-1-cosmological-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

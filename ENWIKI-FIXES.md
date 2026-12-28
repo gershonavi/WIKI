@@ -7985,3 +7985,7 @@ Status: proposed, not yet edited.
 ## 1910. Eddington experiment
 - The Newtonian deflection at the limb is given as 0.83 arcsec, which is the number in Einstein's 1911 paper; with modern constants 2GM/(Rc²) is 0.875 arcsec, half of 1.75.
 - Status: proposed, not yet edited.
+
+## 1911. Cosmological constant
+- Dark-energy density: the lead gives about 68 % of the mass-energy of the universe, while the Hubble-constant paragraph uses a density parameter 0.714, attributed next to Planck 2018 data; Planck 2018 (TT,TE,EE+lowE+lensing) gives 0.6847 ± 0.0073. The two numbers need separate sources, or the second should be corrected. Check against the live text before editing.
+- Status: proposed, not yet edited.
