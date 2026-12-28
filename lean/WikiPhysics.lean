@@ -1624,3 +1624,4 @@ import WikiPhysics.FractureToughness
 import WikiPhysics.SolitonBasics
 import WikiPhysics.EmissivitySurface
 import WikiPhysics.QuarkBasics
+import WikiPhysics.CyclotomicPolynomial
