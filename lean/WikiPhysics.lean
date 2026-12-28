@@ -1947,3 +1947,4 @@ import WikiPhysics.FormFactor
 import WikiPhysics.ElementaryParticleBasics
 import WikiPhysics.WignerDMatrix
 import WikiPhysics.LeastCommonMultipleMain
+import WikiPhysics.KilogramUnit
