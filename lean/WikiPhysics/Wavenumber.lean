@@ -10,6 +10,8 @@ import WikiPhysics.Basic
 * `raman`, `sodium`: arithmetic of the examples.
 
 No experimental axiom: conversions rest on exact constants, and the spectral lines are illustrations typed in as numbers.
+* `short_pulse`, `compact_disc`, `capillary_minimum` (at k² = ρg/σ both terms of v² are equal), `minimum_is_minimum`: v² ≥ 2√(gσ/ρ), in squared form.
+* `tunnelling`: k'' for a barrier of 4.5 eV, by squares.
 -/
 
 namespace WikiPhysics.Wavenumber
@@ -51,6 +53,21 @@ theorem evanescent : 1 - 1.5 ^ 2 * (Real.sqrt 2 / 2) ^ 2 = -(1 / 8) := by
 theorem raman : |1e7 / (1e7 / 532 - 1332) - (572.57 : ℝ)| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
 
 theorem sodium : |1e7 / 589.158 - 1e7 / 589.756 - (17.21 : ℝ)| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem short_pulse : |(1 / (30e-15 * (WikiPhysics.c * 100)) : ℝ) - 1112| < 1 := by unfold WikiPhysics.c; rw [abs_lt]; constructor <;> norm_num
+
+theorem compact_disc : |(6250 / 18797 : ℝ) - 0.3325| < 0.0001 ∧ |(1e7 / 650 : ℝ) - 15385| < 1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+/-- with `x = g/k` and `y = σk/ρ`, `x y = gσ/ρ` does not depend on `k`, and `(x+y)² ≥ 4xy` -/
+theorem minimum_is_minimum (x y : ℝ) : 4 * (x * y) ≤ (x + y) ^ 2 := by nlinarith [sq_nonneg (x - y)]
+
+theorem capillary_minimum : (366 : ℝ) ^ 2 < 998 * 9.81 / 0.0728 ∧ 998 * 9.81 / 0.0728 < (367 : ℝ) ^ 2 ∧
+    (0.23 : ℝ) ^ 4 < 4 * 9.81 * 0.0728 / 998 ∧ 4 * 9.81 * 0.0728 / 998 < (0.232 : ℝ) ^ 4 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+theorem tunnelling : (1.08e10 : ℝ) ^ 2 < 2 * 9.1094e-31 * 4.5 * 1.602177e-19 / (1.054572e-34) ^ 2 ∧
+    2 * 9.1094e-31 * 4.5 * 1.602177e-19 / (1.054572e-34) ^ 2 < (1.09e10 : ℝ) ^ 2 := by constructor <;> norm_num
 
 end
 
