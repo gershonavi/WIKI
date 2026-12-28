@@ -7268,3 +7268,7 @@ Status: proposed, not yet edited.
 ## 1735. Mach's principle
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1736. Nuclear magneton
+- No errors found.
+- Status: proposed, not yet edited.

@@ -70794,6 +70794,23 @@ def _h2075():
     plt.tight_layout()
     save('H2075-1-mach-principle')
 
+@fig('H2076-1-nuclear-magneton')
+def _h2076():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; L = [('proton', 2.793, 1), ('neutron', -1.913, 0), ('deuteron', .857, None), ('helium-3', -2.128, None), ('lithium-7', 3.256, None), ('carbon-12', 0, None), ('carbon-13', .702, None), ('oxygen-17', -1.894, None)]
+    for i, (n, v, p) in enumerate(L):
+        a.barh(7 - i, v, color=BLUE if v >= 0 else RED, height=.55); a.text(-2.5, 7 - i, n, ha='right', va='center', fontsize=11)
+        if p is not None: a.plot([p, p], [7 - i - .42, 7 - i + .42], color='k', lw=3)
+    a.plot([], [], color='k', lw=3, label='if it were a point particle'); a.axvline(0, color='k', lw=1); a.set_xlim(-4.7, 3.8); a.set_yticks([]); a.set_xlabel(r'magnetic moment ($\mu_N$)'); a.legend(fontsize=10.5, loc='center right', bbox_to_anchor=(1.02, .33)); a.set_title('Nuclei as magnets')
+    b = ax[1]; b.errorbar(1.93, 2, xerr=.02, fmt='o', color=RED, capsize=7, ms=9, lw=2.3); b.text(1.93, 2.17, 'Alvarez and Bloch 1940: 1.93 +- 0.02', ha='center', fontsize=11, color=RED); b.plot(1.91304, 1.2, 'o', color='k', ms=8); b.text(1.91304, 1.33, 'today: 1.91304', ha='center', fontsize=11); b.plot(2.79285 * 2 / 3, .4, 'D', color=BLUE, ms=9); b.text(1.862, .53, 'quarks: (2/3) x proton = 1.862', ha='center', fontsize=11, color=BLUE)
+    b.axvline(1.91304, color='0.6', ls=':'); b.set_xlim(1.81, 1.99); b.set_ylim(0, 2.6); b.set_yticks([]); b.set_xlabel(r'size of the neutron moment ($\mu_N$)'); b.set_title('A neutral particle that is a magnet')
+    c = ax[2]; B = np.linspace(0, 12, 50)
+    for n, f, col in [('proton', 42.577, BLUE), ('fluorine-19', 40.08, GREEN), ('phosphorus-31', 17.235, RED), ('carbon-13', 10.708, '0.4')]: c.plot(B, f * B, color=col, lw=2.3, label=f'{n}: {f:.1f} MHz/T')
+    for q, t in [(1.5, 'MRI 1.5 T'), (11.74, '500 MHz lab')]: c.plot(q, 42.577 * q, 'o', color='k', ms=7); c.text(q - .15 if q > 5 else q - .2, 42.577 * q + 14, t, ha='right' if q > 5 else 'left', fontsize=10.5)
+    c.set_xlim(0, 12.2); c.set_ylim(0, 560); c.set_xlabel('magnetic field (T)'); c.set_ylabel('resonance frequency (MHz)'); c.legend(fontsize=10.5, loc='upper left', bbox_to_anchor=(0, .9)); c.set_title('Each nucleus has its own radio station')
+    plt.tight_layout()
+    save('H2076-1-nuclear-magneton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
