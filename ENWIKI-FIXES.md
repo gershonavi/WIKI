@@ -6721,3 +6721,7 @@ Status: proposed, not yet edited.
 ## 1601. Pulsar
 - The Crab pulsar is said to match Baade and Zwicky's 1933 prediction; the talk was given in December 1933 and the papers appeared in 1934. To be made consistent with the 1934 citation used elsewhere in the article.
 - Status: proposed, not yet edited.
+
+## 1602. Biological network
+- No errors found.
+- Status: proposed, not yet edited.

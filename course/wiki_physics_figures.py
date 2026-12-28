@@ -68204,6 +68204,41 @@ def _h1038():
     plt.tight_layout()
     save('H1038-1-pulsar')
 
+@fig('H3040-1-bionetwork')
+def _h3040():
+    from math import lgamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    P = dict(A=(0, 1.2), B=(0, -1.2), C=(1.5, 0), D=(3.3, 0), E=(4.8, 1.2), F=(4.8, -1.2)); bt = dict(A=0, B=0, C=6, D=7, E=0, F=0); k = dict(A=2, B=2, C=3, D=3, E=1, F=1)
+    for u, v in ['AB', 'AC', 'BC', 'CD', 'DE', 'DF']: a.plot([P[u][0], P[v][0]], [P[u][1], P[v][1]], color=GREY, lw=3, zorder=1)
+    for s, (x, y) in P.items(): a.scatter(x, y, s=500 + 230 * bt[s], color=BLUE if s in 'ABC' else ORANGE, zorder=2); a.text(x, y, s, color='white', ha='center', va='center', fontsize=15, weight='bold', zorder=3)
+    for s, (x, y) in P.items(): a.text(x, y + (.62 if y > 0 else -.72 if y < 0 else .8), f'degree {k[s]}, betw. {bt[s]}', ha='center', fontsize=10)
+    a.set_xlim(-1, 5.8); a.set_ylim(-2.3, 2.3); a.axis('off'); a.set_title('Two modules joined by one edge')
+    b = ax[1]; kk = np.arange(2, 101); pm = np.array([np.exp(j * np.log(4) - 4 - lgamma(j + 1)) for j in range(160)]); tail = np.array([pm[j:].sum() for j in kk])
+    b.loglog(kk, (2 / kk) ** 2, color=RED, lw=2.6, label='rich get richer: $(m/k)^2$'); b.loglog(kk, tail, color=BLUE, lw=2.6, label='random network (Poisson)'); b.plot([20, 20], [.01, tail[18]], 'o--', color=INK, ms=7, lw=1); b.text(22, .012, '1 in 100', fontsize=10.5); b.text(18.5, tail[18] * .7, '1 in 100 million', fontsize=10.5, ha='right', va='top')
+    b.set_ylim(1e-10, 2); b.set_xlim(2, 100); b.set_xlabel('k'); b.set_ylabel('chance of at least k neighbours'); b.legend(fontsize=10, loc='upper right'); b.set_title('Hubs: same mean degree of 4')
+    rng = np.random.default_rng(3); N = 1500; nb = [set() for _ in range(N)]; st = [0, 1, 1, 2, 2, 0]
+    for u, v in [(0, 1), (1, 2), (2, 0)]: nb[u].add(v); nb[v].add(u)
+    for i in range(3, N):
+        T = set()
+        while len(T) < 2: T.add(st[rng.integers(len(st))])
+        for t in T: nb[i].add(t); nb[t].add(i); st += [i, t]
+    def big(alive):
+        seen = set(); best = 0
+        for s in alive:
+            if s in seen: continue
+            q = [s]; seen.add(s); n_ = 0
+            while q:
+                u = q.pop(); n_ += 1
+                for w in nb[u]:
+                    if w in alive and w not in seen: seen.add(w); q.append(w)
+            best = max(best, n_)
+        return best
+    f = np.linspace(0, .5, 21); o1 = rng.permutation(N); o2 = sorted(range(N), key=lambda i: -len(nb[i])); d = ax[2]
+    for o, l_, col in [(o1, 'random failures', BLUE), (o2, 'attack on the hubs first', RED)]: d.plot(100 * f, [100 * big(set(o[int(x * N):])) / N for x in f], 'o-', color=col, lw=2, ms=5, label=l_)
+    d.set_xlabel('nodes removed (%)'); d.set_ylabel('largest connected part (% of network)'); d.legend(fontsize=10.5); d.set_ylim(0, 103); d.set_title('Robust to accidents, fragile to attack (simulated, N = 1,500)')
+    plt.tight_layout()
+    save('H3040-1-bionetwork')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
