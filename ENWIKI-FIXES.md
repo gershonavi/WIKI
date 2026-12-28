@@ -7949,3 +7949,7 @@ Status: proposed, not yet edited.
 ## 1901. Gell-Mann–Nishijima formula
 - The words "modern version" of the formula are linked to the article on the Gell-Mann–Okubo mass formula, which is a different relation.
 - Status: proposed, not yet edited.
+
+## 1902. Modular group
+- No errors found.
+- Status: proposed, not yet edited.

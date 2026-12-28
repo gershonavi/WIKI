@@ -74018,6 +74018,47 @@ def _l6114():
     plt.tight_layout()
     save('L6114-1-gell-mann-nishijima')
 
+@fig('H5031-1-modular-group')
+def _h5031():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    left = np.concatenate([-.5 + 1j * np.linspace(40, 3 ** .5 / 2, 160) ** 1, np.exp(1j * np.linspace(2 * np.pi / 3, np.pi / 3, 60)), .5 + 1j * np.linspace(3 ** .5 / 2, 40, 160)])
+    left = np.concatenate([-.5 + 1j * np.geomspace(60, 3 ** .5 / 2, 200), np.exp(1j * np.linspace(2 * np.pi / 3, np.pi / 3, 60)), .5 + 1j * np.geomspace(3 ** .5 / 2, 60, 200)])
+    seen = set()
+    for c in range(0, 9):
+        for d in range(-24, 25):
+            if np.gcd(c, d) != 1 or (c == 0 and d != 1): continue
+            if c == 0: a0, b0 = 1, 0
+            else:
+                a0 = next(x for x in range(c) if (x * d - 1) % c == 0) if c > 1 else 0; b0 = (a0 * d - 1) // c
+            for n in range(-3, 4):
+                A, B = a0 + n * c, b0 + n * d
+                w = (A * left + B) / (c * left + d)
+                if w.real.max() < -1.6 or w.real.min() > 1.6: continue
+                main = c == 0 and n == 0; hl = (c == 1 and d == 0 and n == 0)
+                if main: a.fill(np.append(w.real, [.5, -.5]), np.append(w.imag, [60, 60]), color=BLUE, alpha=.35)
+                if hl: a.fill(w.real, w.imag, color=ORANGE, alpha=.45)
+                a.plot(w.real, w.imag, color=INK, lw=.55)
+    a.set_xlim(-1.5, 1.5); a.set_ylim(0, 2.1); a.set_aspect('equal'); a.text(0, 1.45, '$D$', fontsize=17, ha='center', color=BLUE); a.text(0, .72, '$SD$', fontsize=14, ha='center', color='#8a3c00'); a.scatter([0, .5, -.5], [1, 3 ** .5 / 2, 3 ** .5 / 2], color=RED, s=26, zorder=5); a.text(.05, 1.05, '$i$', color=RED, fontsize=13); a.set_xlabel('real part'); a.set_ylabel('imaginary part'); a.set_title('Every tile is a copy of $D$')
+    b = ax[1]; z = .4 + .05j; pts = [z]; lab = []
+    while True:
+        n = round(z.real)
+        if n: z -= n; pts.append(z); lab.append(f'$T^{{{-n}}}$')
+        if abs(z) < 1 - 1e-12: z = -1 / z; pts.append(z); lab.append('$S$')
+        elif abs(z.real) <= .5: break
+    t = np.linspace(-.5, .5, 100); b.fill_between(t, np.sqrt(1 - t ** 2), 6, color=BLUE, alpha=.18); th = np.linspace(0, np.pi, 200); b.plot(np.cos(th), np.sin(th), color=GREY, lw=1)
+    X = [p.real for p in pts]; Y = [p.imag for p in pts]; b.plot(X, Y, color=GREY, lw=1, ls=':'); b.scatter(X, Y, color=RED, s=40, zorder=5)
+    for i, p in enumerate(pts): b.text(p.real + .06, p.imag + (.05 if i % 2 == 0 else -.13), str(i), color=RED, fontsize=12)
+    b.set_xlim(-2.7, 1.8); b.set_ylim(0, 2.3); b.set_xlabel('real part'); b.set_title('Reducing $0.4+0.05i$: ' + ', '.join(lab)); print(pts, lab)
+    q = ax[2]
+    for i in range(-1, 6):
+        for j in range(-1, 5): q.scatter([i + .3 * j], [j], color=INK, s=14)
+    q.add_patch(Polygon([(0, 0), (1, 0), (1.3, 1), (.3, 1)], closed=True, fc=BLUE, alpha=.35)); q.add_patch(Polygon([(1, 1), (3.3, 2), (4.6, 3), (2.3, 2)], closed=True, fc=RED, alpha=.3)) if 0 else None
+    v1, v2 = np.array([2.3, 1]), np.array([1.3, 1]); o = np.array([1.6, 2]) * 0 + np.array([1.3, 1]); q.add_patch(Polygon([o, o + v1, o + v1 + v2, o + v2], closed=True, fc=RED, alpha=.3))
+    for s, e_, c_ in (((0, 0), (1, 0), BLUE), ((0, 0), (.3, 1), BLUE), (tuple(o), tuple(o + v1), RED), (tuple(o), tuple(o + v2), RED)): arrow(q, s, e_, c=c_, lw=2)
+    q.text(.5, -.32, '$\\omega_1$', color=BLUE, fontsize=14); q.text(-.35, .55, '$\\omega_2$', color=BLUE, fontsize=14); q.text(2.9, 1.25, '$2\\omega_1+\\omega_2$', color=RED, fontsize=13); q.text(.75, 1.75, '$\\omega_1+\\omega_2$', color=RED, fontsize=13); q.set_xlim(-.6, 5.4); q.set_ylim(-.6, 3.5); q.set_aspect('equal'); q.axis('off'); q.set_title('One lattice, two bases, equal areas')
+    plt.tight_layout()
+    save('H5031-1-modular-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
