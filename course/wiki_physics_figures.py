@@ -73905,6 +73905,23 @@ def _l6110():
     plt.tight_layout()
     save('L6110-1-conjugate-momentum')
 
+@fig('H5029-1-cooper-pair')
+def _h5029():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    a.add_patch(Circle((0, 0), 1.28, fc='#fbe3c9', ec='none')); a.add_patch(Circle((0, 0), 1, fc='#dbe9fb', ec=BLUE, lw=1.6)); a.text(-.24, -.72, 'filled states', ha='center', color=BLUE, fontsize=12)
+    for t, c_, l in ((35, RED, 1), (115, GREEN, 2)):
+        u = np.array([np.cos(np.radians(t)), np.sin(np.radians(t))]) * 1.14
+        for s in (1, -1): arrow(a, (0, 0), tuple(s * u), c=c_, lw=2); a.scatter(*(s * u), color=c_, s=60, zorder=5)
+        a.text(*(u * 1.26), '$\\mathbf{k}\\uparrow$' if l == 1 else "$\\mathbf{k}'\\uparrow$", color=c_, fontsize=14, ha='center', va='center'); a.text(*(-u * 1.26), '$-\\mathbf{k}\\downarrow$' if l == 1 else "$-\\mathbf{k}'\\downarrow$", color=c_, fontsize=14, ha='center', va='center')
+    a.annotate('', (-.52, 1.10), (.86, .82), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.4, connectionstyle='arc3,rad=.35')); a.text(.42, 1.36, 'phonon', fontsize=11); a.text(1.02, -1.1, 'attraction acts\nonly in this shell', color=ORANGE, fontsize=11)
+    a.set_aspect('equal'); a.set_xlim(-1.6, 1.95); a.set_ylim(-1.55, 1.6); a.axis('off'); a.set_title('Two electrons above a full Fermi sea')
+    b = ax[1]; x = np.linspace(.08, .6, 300); b.semilogy(x, 2 * np.exp(-2 / x), color=RED, lw=2.4, label="Cooper's two electrons: $2e^{-2/\\lambda}$"); b.semilogy(x, 2 * np.exp(-1 / x), color=BLUE, lw=2.4, label='all electrons (BCS): $2e^{-1/\\lambda}$')
+    b.set_xlabel('coupling strength $\\lambda=N V$'); b.set_ylabel('energy / phonon energy'); b.legend(frameon=False, loc='lower right'); b.set_ylim(1e-11, 2); b.set_title('Never zero, but never a power series')
+    q = ax[2]; E = np.linspace(-4, 4, 4001); D = np.where(np.abs(E) > 1, np.abs(E) / np.sqrt(np.maximum(E ** 2 - 1, 1e-9)), 0); q.plot(E, np.minimum(D, 6), color=BLUE, lw=2); q.axhline(1, color=GREY, ls='--', lw=1.2); q.fill_between(E, 0, np.minimum(D, 6), where=E < -1, color=BLUE, alpha=.25)
+    q.annotate('', (-1, 2.2), (1, 2.2), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.8)); q.text(0, 2.36, '$2\\Delta$', color=RED, ha='center', fontsize=15); q.text(2.3, .72, 'normal metal', color=GREY, fontsize=11); q.set_ylim(0, 5); q.set_xlabel('energy from the Fermi level / $\\Delta$'); q.set_ylabel('density of states'); q.set_title('Breaking a pair costs at least $2\\Delta$')
+    plt.tight_layout()
+    save('H5029-1-cooper-pair')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

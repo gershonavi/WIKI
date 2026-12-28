@@ -7925,3 +7925,7 @@ Status: proposed, not yet edited.
 ## 1895. Torus
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1896. Cooper pair
+- No errors found.
+- Status: proposed, not yet edited.
