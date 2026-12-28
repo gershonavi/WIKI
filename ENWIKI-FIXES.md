@@ -7000,3 +7000,7 @@ Status: proposed, not yet edited.
 ## 1670. Extremal black hole
 - The article says that extremal black holes are hypothetical objects whose formation is excluded by the third law, and mentions "more recent work" that "claims" an error in Israel's 1986 proof without naming it in the text; the construction of Kehle and Unger (arXiv:2211.15742) should be described there explicitly.
 - Status: proposed, not yet edited.
+
+## 1671. John Scott Russell
+- The article converts six feet to 1.85 m (draught on Lake Constance); six feet is 1.83 m.
+- Status: proposed, not yet edited.

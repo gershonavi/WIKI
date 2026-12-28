@@ -69526,6 +69526,18 @@ def _l2353():
     plt.tight_layout()
     save('L2353-1-extremal-black-hole')
 
+@fig('L2359-1-scott-russell')
+def _l2359():
+    fig_ = plt.figure(figsize=(15, 7.6)); gs = fig_.add_gridspec(2, 2, height_ratios=[1.25, 1]); a = fig_.add_subplot(gs[0, :]); a.axhline(0, color='gray', lw=2)
+    ev = [(1808, 'born', 'gray', 1), (1834, 'sees the\nsolitary wave', RED, 1), (1845, 'Report\non Waves', RED, -1), (1849, 'Fellow of the\nRoyal Society', 'gray', 1), (1858, 'Great Eastern\nlaunched', BLUE, -1), (1864, 'book on naval\narchitecture', BLUE, 1), (1871, 'Boussinesq:\ntheory', GREEN, -1), (1882, 'dies', 'gray', 1), (1895, 'Korteweg-\nde Vries', GREEN, -1), (1965, 'Zabusky and Kruskal:\n"soliton"', GREEN, 1), (1995, 'wave recreated\non the canal', GREEN, -1)]
+    for x, s, c, h in ev: a.plot([x, x], [0, h], color=c, lw=1.5); a.plot([x], [0], 'o', color=c, ms=9); a.text(x, h * 1.12, f'{s}\n({x})', ha='center', va='bottom' if h > 0 else 'top', fontsize=10, color=c)
+    a.set_ylim(-2.3, 2.3); a.set_yticks([]); a.set_xlim(1800, 2005); a.set_title('Life and afterlife of the wave')
+    b = fig_.add_subplot(gs[1, 0]); h, A = 1.05, 0.4; x = np.linspace(-9, 9, 500); k = np.sqrt(3 * A / (4 * h ** 2 * (h + A))); y = A / np.cosh(k * x) ** 2
+    b.fill_between(x, 0, h + y, color=BLUE, alpha=0.45); b.plot(x, h + y, color=BLUE, lw=2.5); b.annotate('', (4.5, 1.62), (-4.5, 1.62), arrowprops=dict(arrowstyle='<->')); b.text(0, 1.66, 'about 9 m', ha='center', fontsize=11); b.set_ylim(0, 1.95); b.set_xlabel('distance (m)'); b.set_ylabel('height above the bottom (m)'); b.set_title('Wave 0.4 m high on water 1.05 m deep')
+    c = fig_.add_subplot(gs[1, 1]); d = np.linspace(0.3, 2.5, 200); c.fill_between(d, np.sqrt(9.81 * (d + 0.30)), np.sqrt(9.81 * (d + 0.45)), color=BLUE, alpha=0.4, label='sqrt(g(h+a)), wave 0.30-0.45 m high'); c.axhspan(3.58, 4.02, color=RED, alpha=0.3, label='reported: 8-9 miles per hour'); c.set_xlabel('water depth (m)'); c.set_ylabel('speed (m/s)'); c.set_title('Speed of the solitary wave'); c.legend(fontsize=10, loc='lower right')
+    plt.tight_layout()
+    save('L2359-1-scott-russell')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
