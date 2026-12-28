@@ -73168,6 +73168,53 @@ def _h4020():
     plt.tight_layout()
     save('H4020-1-youngs-modulus')
 
+@fig('H5016-1-class-field')
+def _h5016():
+    from matplotlib.lines import Line2D
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5.2)); a = ax[0]
+    N = 20000; s = np.ones(N, bool); s[:2] = False
+    for i in range(2, 142):
+        if s[i]: s[i * i::i] = False
+    P = [int(p) for p in np.nonzero(s)[0] if p > 3]
+    def roots(c, p):
+        x = np.arange(p, dtype=np.int64); y = ((((x + c[0]) % p) * x + c[1]) % p * x + c[2]) % p
+        return int((y == 0).sum())
+    PP = [p for p in P if p < 8000]
+    for c, m, col, dx, lab in (((1, -2, -1), 7, BLUE, -.2, '$x^3+x^2-2x-1$, $p$ mod 7'), ((0, 0, -2), 9, RED, .2, '$x^3-2$, $p$ mod 9')):
+        cl = [r for r in range(1, m) if np.gcd(r, m) == 1]
+        for r in cl:
+            q = [p for p in PP if p % m == r]; v = sum(roots(c, p) == 3 for p in q) / len(q)
+            a.bar(r + dx, max(v, .008), width=.38, color=col, label=lab if r == 1 else None)
+    a.set_xlabel('residue class of $p$'); a.set_ylabel('share of primes with 3 roots'); a.set_ylim(0, 1.25); a.legend(frameon=False, loc='upper center', ncol=1); a.set_title('Abelian: all or nothing. Not abelian: mixed')
+    b = ax[1]; R = 9
+    isP = set(P) | {2, 3}
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            n = x * x + y * y
+            if n == 0: continue
+            prime = n in isP or (x * y == 0 and max(abs(x), abs(y)) in isP and max(abs(x), abs(y)) % 4 == 3)
+            col = GREY if n % 3 == 0 else (BLUE if x * y % 3 == 0 else RED)
+            b.scatter([x], [y], s=70 if prime else 14, color=col, alpha=1 if prime else .45, zorder=3)
+    b.set_aspect('equal'); b.set_xlabel('$a$'); b.set_ylabel('$b$'); b.set_title('$a+bi$ modulo 3, up to units: two classes')
+    b.legend(handles=[Line2D([], [], marker='o', ls='', color=BLUE, label='trivial class'), Line2D([], [], marker='o', ls='', color=RED, label='other class'), Line2D([], [], marker='o', ls='', color=GREY, label='divisible by 3')], frameon=False, loc='upper center', bbox_to_anchor=(.5, -.13), ncol=3, fontsize=10)
+    q = ax[2]
+    def mul(u, v): return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0] - u[1] * v[1])
+    U = [(1, 0), (0, 1), (-1, -1), (-1, 0), (0, -1), (1, 1)]; red = lambda u: (u[0] % 6, u[1] % 6)
+    nrm = lambda u: u[0] ** 2 - u[0] * u[1] + u[1] ** 2
+    H0 = {red(u) for u in U}; g = (3, 1) if red((3, 1)) not in H0 else (2, 1); H1 = {red(mul(g, u)) for u in U}
+    for i in range(-14, 15):
+        for j in range(-14, 15):
+            n = nrm((i, j)); X, Y = i - j / 2, j * 3 ** .5 / 2
+            if n == 0 or X * X + Y * Y > 72: continue
+            t = red((i, j)); cp = n % 2 and n % 3
+            col = GREY if not cp else (BLUE if t in H0 else (RED if t in H1 else GREEN))
+            q.scatter([X], [Y], s=(66 if n in isP else 14), color=col, alpha=1 if n in isP else .45, zorder=3)
+    q.annotate('31', (2, 27 ** .5), (3.0, 7.6), color=BLUE, fontsize=13, arrowprops=dict(arrowstyle='-', color=BLUE))
+    q.annotate('43', (4, 27 ** .5), (6.4, 7.2), color=BLUE, fontsize=13, arrowprops=dict(arrowstyle='-', color=BLUE))
+    q.set_aspect('equal'); q.set_xlim(-9, 9); q.set_ylim(-9, 9); q.set_xlabel('real part'); q.set_ylabel('imaginary part'); q.set_title('$\\mathbb{Z}[\\omega]$ modulo 6, up to units: three classes')
+    plt.tight_layout()
+    save('H5016-1-class-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

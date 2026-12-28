@@ -7784,3 +7784,7 @@ Status: proposed, not yet edited.
 ## 1861. Young's modulus
 - In the infobox "Derivations from other quantities" the formula is given as G = σ/ε. It should be E = σ/ε (G is the shear modulus). Check against the live text before editing.
 - Status: proposed, not yet edited.
+
+## 1862. Class field theory
+- No errors found.
+- Status: proposed, not yet edited.
