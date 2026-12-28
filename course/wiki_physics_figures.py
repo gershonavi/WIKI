@@ -72630,6 +72630,24 @@ def _l6008():
     plt.tight_layout()
     save('L6008-1-spin-echo')
 
+@fig('L6015-1-stueckelberg')
+def _l6015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    a.plot([0.5, 1.6], [0, 6], color=BLUE, lw=3); a.plot([1.6, 2.8], [6, 3], color=RED, lw=3); a.plot([2.8, 4.2], [3, 9], color=BLUE, lw=3)
+    for p, q, c in (((0.5, 0), (1.09, 3.2), BLUE), ((1.6, 6), (2.2, 4.5), RED), ((2.8, 3), (3.55, 6.2), BLUE)): a.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='-|>', color=c, lw=3))
+    for y, n in ((1.4, '1 particle'), (4.6, '3 particles'), (7.8, '1 particle')): a.axhline(y, color='gray', ls=':', lw=1.3); a.text(4.5, y + 0.15, n, fontsize=11, color='gray')
+    a.text(0.0, 3.3, 'electron', color=BLUE, fontsize=11); a.text(2.25, 5.0, 'positron', color=RED, fontsize=11); a.text(3.75, 6.2, 'electron', color=BLUE, fontsize=11); a.text(0.7, 6.25, 'annihilation', fontsize=10); a.text(2.35, 2.45, 'pair creation', fontsize=10)
+    a.set_xlim(-0.2, 6); a.set_ylim(0, 9); a.set_xticks([]); a.set_yticks([]); a.set_xlabel('space'); a.set_ylabel('time'); a.set_title('One world line, turning in time (1941)')
+    Q = np.logspace(np.log10(0.511), 5.2, 200); ax[1].semilogx(Q, 137.036 - 2 / (3 * np.pi) * np.log(Q / 0.511), color=BLUE, lw=2.6, label='electrons only'); ax[1].plot([91200], [128], 'o', color=RED, ms=10, label='measured at 91.2 GeV'); ax[1].plot([91200], [134.5], 'o', color=BLUE, ms=8)
+    ax[1].plot([0.511], [137.036], 'o', color='black', ms=8); ax[1].text(1, 137.2, '137.0', fontsize=11); ax[1].text(6e3, 134.0, '134.5', color=BLUE, fontsize=11); ax[1].text(1.2e4, 127.8, '128', color=RED, fontsize=11)
+    ax[1].set_ylim(126, 139); ax[1].set_xlabel('energy scale (MeV)'); ax[1].set_ylabel('1 / fine-structure constant'); ax[1].set_title('Renormalization group (1953)'); ax[1].legend(fontsize=10, loc='lower left')
+    ev = [(1905, 'born, Basel'), (1927, 'doctorate; Princeton'), (1935, 'chair in Geneva; vector bosons'), (1938, 'massive gauge field'), (1941, 'positron backward in time'), (1953, 'renormalization group'), (1976, 'Max Planck Medal'), (1984, 'died, Geneva')]
+    b = ax[2]; b.plot([0, 0], [1903, 1986], color=BLUE, lw=3)
+    for y, s in ev: b.plot([0], [y], 'o', color=RED if y == 1953 else BLUE, ms=9); b.text(0.12, y + {1935: -1.2, 1941: 1.0}.get(y, 0), '%d  %s' % (y, s), va='center', fontsize=11, color=RED if y == 1953 else 'black')
+    b.set_xlim(-0.2, 3); b.set_ylim(1988, 1901); b.axis('off'); b.set_title('Timeline')
+    plt.tight_layout()
+    save('L6015-1-stueckelberg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

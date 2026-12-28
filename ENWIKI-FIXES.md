@@ -7664,3 +7664,7 @@ Status: proposed, not yet edited.
 - The fast spin echo section speaks of the "echo time (TR) interval"; TR is the repetition time, and the echo time is TE, as the introduction of the same article defines it.
 - The reference to Tanner and Stejskal, J. Chem. Phys. 49, 1768, is dated 2003; the volume is from 1968.
 - Status: proposed, not yet edited.
+
+## 1833. Ernst Stueckelberg
+- No errors found.
+- Status: proposed, not yet edited.
