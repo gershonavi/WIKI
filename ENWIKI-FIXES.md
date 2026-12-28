@@ -6912,3 +6912,7 @@ Status: proposed, not yet edited.
 ## 1648. Homogeneity (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1649. Square metre
+- No errors found.
+- Status: proposed, not yet edited.

@@ -69106,6 +69106,28 @@ def _h2056():
     plt.tight_layout()
     save('H2056-1-homogeneity')
 
+@fig('H2057-1-square-metre')
+def _h2057():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_aspect('equal')
+    for i in range(11): a.plot([0, 100], [i * 10] * 2, color=BLUE, lw=.9); a.plot([i * 10] * 2, [0, 100], color=BLUE, lw=.9)
+    for i in range(11): a.plot([0, 10], [i] * 2, color=RED, lw=.5); a.plot([i] * 2, [0, 10], color=RED, lw=.5)
+    a.add_patch(plt.Rectangle((0, 0), 1, 1, color='k')); a.add_patch(plt.Rectangle((0, 0), 10, 10, color=RED, alpha=.2))
+    a.annotate('1 cm$^2$', (.8, .8), (24, 23), arrowprops=dict(arrowstyle='->'), fontsize=11, bbox=dict(fc='white', ec='none')); a.annotate('1 dm$^2$ = 100 cm$^2$', (10, 8), (34, 8), arrowprops=dict(arrowstyle='->', color=RED), fontsize=11, color=RED, bbox=dict(fc='white', ec='none'), va='center')
+    a.set_xlim(-1, 101); a.set_ylim(-1, 101); a.set_xlabel('centimetres'); a.set_title('1 m$^2$ = 100 dm$^2$ = 10,000 cm$^2$')
+    b = ax[1]; b.set_aspect('equal'); x, y, w, h = 0., 0., 118.9, 84.1; cols = [BLUE, GREEN, RED, '0.5', BLUE, GREEN]
+    for k in range(1, 7):
+        if w > h: r = (x, y, w / 2, h); x += w / 2; w /= 2
+        else: r = (x, y, w, h / 2); y += h / 2; h /= 2
+        b.add_patch(plt.Rectangle(r[:2], r[2], r[3], fc=cols[k - 1], alpha=.3, ec='k', lw=1)); b.text(r[0] + r[2] / 2, r[1] + r[3] / 2, f'A{k}', ha='center', va='center', fontsize=max(7, 24 - 3.2 * k))
+    b.add_patch(plt.Rectangle((0, 0), 118.9, 84.1, fc='none', ec='k', lw=2)); b.set_xlim(-2, 121); b.set_ylim(-2, 90); b.set_xlabel('118.9 cm'); b.set_ylabel('84.1 cm'); b.set_title('A0 paper is one square metre')
+    c = ax[2]; L = [('uranium nucleus (cross-section)', 2e-28), ('transistor', 1e-15), ('end of a hair', 4e-9), ('fingernail', 1e-4), ('human skin', 1.8), ('lungs', 70), ('football pitch', 7140), ('Israel', 2.1e10), ("Earth's surface", 5.1e14)]
+    for i, (n, v) in enumerate(L):
+        e = np.log10(v); c.plot(e, i, 'o', color=RED if v < 1 else BLUE, ms=8); c.text(e + .9 if e < 0 else e - .9, i, n, va='center', ha='left' if e < 0 else 'right', fontsize=10.5)
+    c.axvline(0, color=GREEN, ls=':'); c.text(.3, -.55, '1 m$^2$', color=GREEN, fontsize=11); c.set_xlim(-30, 17); c.set_ylim(-.8, 8.7); c.set_yticks([]); c.set_xlabel(r'$\log_{10}$ of the area in m$^2$'); c.set_title('43 powers of ten')
+    plt.tight_layout()
+    save('H2057-1-square-metre')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
