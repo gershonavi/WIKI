@@ -70184,6 +70184,28 @@ def _h2068():
     plt.tight_layout()
     save('H2068-1-characteristic-polynomial')
 
+@fig('H2065-1-antiferromagnet')
+def _h2065():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; T = np.linspace(.01, 3, 600); n = T >= 1; a.plot(T[T > 1.02], 1 / (T[T > 1.02] - 1), color=RED, lw=2.2, label='ferromagnet'); a.plot(T, 1 / T, color='0.5', lw=1.8, ls='--', label='independent moments'); a.plot(T[n], 1 / (T[n] + 1), color=BLUE, lw=2.6, label='antiferromagnet')
+    lo = T[~n]; m = np.ones_like(lo)
+    for _ in range(400): m = np.tanh(m / lo)
+    par = (1 - m ** 2) / (lo + 1 - m ** 2); a.plot(lo, .5 + 0 * lo, color=BLUE, lw=2.2); a.plot(lo, par, color=BLUE, lw=2.2); a.plot(lo, 1 / 3 + par / 3, color=BLUE, lw=1.6, ls=':')
+    a.text(.06, .54, 'field across', fontsize=10, color=BLUE); a.text(.56, .06, 'field along', fontsize=10, color=BLUE); a.text(.05, .36, 'powder: 2/3', fontsize=10, color=BLUE); a.set_ylim(0, 1.6); a.set_xlim(0, 3); a.set_xlabel('temperature / $T_N$'); a.set_ylabel(r'susceptibility $\chi$ (units of $C/T_N$)'); a.legend(fontsize=11); a.set_title('A small, finite peak')
+    b = ax[1]; b.axis('off'); b.set_aspect('equal')
+    for i in range(5):
+        for j in range(5):
+            s = 1 if (i + j) % 2 == 0 else -1; b.annotate('', (i, j + .34 * s), (i, j - .34 * s), arrowprops=dict(arrowstyle='-|>', color=BLUE if s > 0 else RED, lw=2.4, mutation_scale=16))
+    b.add_patch(plt.Rectangle((-.5, -.5), 1, 1, fc='none', ec='k', lw=1.5)); b.text(0, -.85, 'atoms', ha='center', fontsize=10); b.add_patch(plt.Rectangle((1.5, -.5), 2, 2, fc='none', ec=GREEN, lw=2)); b.text(2.5, -.85, 'magnetic cell', ha='center', fontsize=10, color=GREEN)
+    P = np.array([[6, .8], [8.6, .8], [7.3, 3.05]]); b.add_patch(plt.Polygon(P, fc='none', ec='0.6', lw=2))
+    for (x, y), s in zip(P[:2], (1, -1)): b.annotate('', (x, y + .45 * s), (x, y - .45 * s), arrowprops=dict(arrowstyle='-|>', color=BLUE if s > 0 else RED, lw=3, mutation_scale=20))
+    b.text(7.3, 3.05, '?', ha='center', va='center', fontsize=30, color='k', bbox=dict(boxstyle='circle', fc='white', ec='none')); b.text(7.3, -.1, 'frustration: 6 of 8 states\nare equally good', ha='center', va='center', fontsize=10.5); b.set_xlim(-.8, 9.4); b.set_ylim(-1.1, 4.6); b.set_title('Chessboard and triangle')
+    c = ax[2]; c.errorbar([119], [2], xerr=[10.5], fmt='o', color='0.45', capsize=6, ms=8, lw=2); c.errorbar([85.9], [1], xerr=[7.6], fmt='o', color=BLUE, capsize=6, ms=8, lw=2); c.plot([82.6], [0], 'o', color=RED, ms=9); c.axvline(82.6, color=RED, ls=':', lw=1.3)
+    for y, t, col in [(2, 'mean field: 119', '0.45'), (1, 'simulation with fluctuations: 86', BLUE), (0, 'measured: 82.6', RED)]: c.text(84.5 if y == 0 else 95.5 if y == 1 else 70, y + .0 if y < 2 else y + .22, t, fontsize=11.5, color=col)
+    c.set_xlim(68, 135); c.set_ylim(-.6, 2.8); c.set_yticks([]); c.set_xlabel('Neel temperature of RbMnF$_3$ (K)'); c.set_title(r'From $J/k_B=3.4\pm0.3$ K (neutrons, 1966)')
+    plt.tight_layout()
+    save('H2065-1-antiferromagnet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

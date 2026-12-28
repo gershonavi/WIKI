@@ -7142,3 +7142,7 @@ Status: proposed, not yet edited.
 ## 1704. Characteristic polynomial
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1705. Antiferromagnetism
+- No errors found.
+- Status: proposed, not yet edited.
