@@ -66464,6 +66464,39 @@ def _h1030():
     plt.tight_layout()
     save('H1030-1-sequence-logo')
 
+@fig('H2039-1-gallium-nitride')
+def _h2039():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    def rgb(l):
+        if l < 380 or l > 750: return (.8, .8, .8)
+        r = g = b = 0.
+        if l < 440: r, b = (440 - l) / 60 * .7, 1
+        elif l < 490: g, b = (l - 440) / 50, 1
+        elif l < 510: g, b = 1, (510 - l) / 20
+        elif l < 580: r, g = (l - 510) / 70, 1
+        elif l < 645: r, g = 1, (645 - l) / 65
+        else: r = 1
+        return (r, g, b)
+    x = np.linspace(0, 1, 401); E = .7 * x + 3.4 * (1 - x) - 1.43 * x * (1 - x)
+    for i in range(400): a.fill_between(x[i:i + 2], 0, E[i:i + 2], color=rgb(1239.84 / E[i]), alpha=.75, lw=0)
+    a.plot(x, E, color='k', lw=2)
+    for xx, s in [(0, 'GaN 365 nm'), (.166, '450 nm'), (.3, '541 nm')]:
+        e = .7 * xx + 3.4 * (1 - xx) - 1.43 * xx * (1 - xx); a.plot(xx, e, 'o', color='k'); a.text(xx + .03, e + .06, s, fontsize=10)
+    a.set_xlim(0, 1); a.set_ylim(0, 3.8); a.set_xlabel('indium fraction x'); a.set_ylabel('band gap (eV)'); a.set_title('Tuning the colour of InGaN')
+    b = ax[1]; V = np.logspace(1.7, 3.6, 60)
+    for s, ep, mu, Ec, col in [('silicon', 11.7, 1400, .3e6, '0.4'), ('silicon carbide', 9.7, 900, 2.5e6, GREEN), ('gallium nitride', 9.0, 1500, 3.3e6, BLUE)]:
+        R = lambda v: 4 * v ** 2 / (ep * 8.854e-14 * mu * Ec ** 3) * 1e3
+        b.loglog(V, R(V), color=col, lw=2.2, label=s); b.plot(650, R(650), 'o', color=col)
+    b.axvline(650, color='0.6', ls=':', lw=1.2); b.text(700, 1.5e-4, '650 V', fontsize=10)
+    b.set_xlabel('voltage to block (V)'); b.set_ylabel('minimum on-resistance (milliohm cm$^2$)'); b.legend(fontsize=10); b.set_title('Ideal switch: resistance against voltage')
+    c = ax[2]; N = np.logspace(16, 20.3, 80); A = 5e18 * np.exp(-.17 / .02585); p = (-A + np.sqrt(A * A + 4 * A * N)) / 2
+    c.loglog(N, p, color=RED, lw=2.2, label='holes actually released'); c.loglog(N, N, color='0.6', ls='--', lw=1.4, label='if every atom gave a hole')
+    c.plot(1e19, 2.6e17, 'o', color='k'); c.text(9e18, 1.0e17, '2.6 %', fontsize=11)
+    c.set_xlabel('magnesium atoms per cm$^3$'); c.set_ylabel('holes per cm$^3$'); c.legend(fontsize=10, loc='upper left'); c.set_title('Why p-type GaN is hard')
+    plt.tight_layout()
+    save('H2039-1-gallium-nitride')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

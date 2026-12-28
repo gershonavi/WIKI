@@ -6392,3 +6392,7 @@ Status: proposed, not yet edited.
 ## 1520. Sequence logo
 - No errors found (formulas were not visible in the copy that was read).
 - Status: proposed, not yet edited.
+
+## 1521. Gallium nitride
+- No errors found.
+- Status: proposed, not yet edited.
