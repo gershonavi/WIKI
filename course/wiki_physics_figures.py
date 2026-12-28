@@ -70663,6 +70663,28 @@ def _h1060():
     plt.tight_layout()
     save('H1060-1-vieta-formulas')
 
+@fig('L4474-1-spacetime-algebra')
+def _l4474():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-2.4, 2.4, 200); a.plot(x, np.sqrt(1 + x**2), color='gray', lw=1); a.plot([-2.4, 2.4], [-2.4, 2.4], color='gold', lw=1.5); a.plot([2.4, -2.4], [-2.4, 2.4], color='gold', lw=1.5)
+    al = np.log(2); ar = dict(arrowstyle='-|>', lw=2.2)
+    def v(p, q, col): a.annotate('', q, xytext=p, arrowprops=dict(color=col, **ar))
+    v((0, 0), (0, 1), BLUE); v((0, 0), (1, 0), BLUE); v((0, 0), (np.sinh(al), np.cosh(al)), RED); v((0, 0), (np.cosh(al), np.sinh(al)), RED)
+    a.text(-0.12, 1.12, 'γ₀', color=BLUE, fontsize=13, ha='right'); a.text(1.0, -0.28, 'γ₁', color=BLUE, fontsize=13); a.text(0.8, 1.35, "γ₀'", color=RED, fontsize=13, ha='left'); a.text(1.32, 0.62, "γ₁'", color=RED, fontsize=13)
+    a.text(1.75, 2.0, 'light', color='goldenrod'); a.set_xlim(-1.2, 2.4); a.set_ylim(-0.6, 2.3); a.set_aspect('equal'); a.set_xlabel('space'); a.set_ylabel('time'); a.set_title('A boost with speed 0.6 is a rotor')
+    b = ax[1]
+    g = [1, 4, 6, 4, 1]; b.bar(range(5), g, color=[BLUE if i % 2 == 0 else 'lightgray' for i in range(5)])
+    for i, (n, t) in enumerate(zip(g, ['number', 'vectors', 'planes:\nE and B', 'volumes', 'I'])): b.text(i, n + 0.12, f'{n}\n{t}', ha='center', va='bottom', fontsize=10)
+    b.set_ylim(0, 8.6); b.set_xlabel('grade  (blue: the 8 even parts, one Dirac spinor)'); b.set_ylabel('number of elements'); b.set_title('Sixteen building blocks')
+    c = ax[2]
+    c.errorbar([1.5], [1], xerr=[2.3], fmt='o', color=GREEN, capsize=6, ms=10, lw=2.4, label='Li⁺ ions at 0.338 c (2014): 1.5 ± 2.3')
+    c.axvline(0, color=BLUE, lw=2, label='prediction: 0'); c.set_xlim(-6, 6); c.set_ylim(0, 2.2); c.set_yticks([])
+    c.annotate('without time dilation:\nabout 60,000,000 away', (-6, 0.45), xytext=(-3.2, 0.45), color=RED, va='center', arrowprops=dict(arrowstyle='->', color=RED))
+    c.set_xlabel('deviation of √(ν₊ν₋) / ν₀ from 1  (parts in 10⁹)'); c.legend(fontsize=9, loc='upper right'); c.set_title('Doppler shift: the product is fixed')
+    plt.tight_layout()
+    save('L4474-1-spacetime-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -7236,3 +7236,7 @@ Status: proposed, not yet edited.
 ## 1727. Vieta's formulas
 - The claim about the influence of mathematicians of the Islamic world on sixteenth-century algebra is supported by Ypma (1995), a paper on the history of the Newton-Raphson method; a source on the relation between roots and coefficients is needed.
 - Status: proposed, not yet edited.
+
+## 1728. Spacetime algebra
+- No errors found.
+- Status: proposed, not yet edited.
