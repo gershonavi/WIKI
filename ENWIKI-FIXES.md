@@ -7593,3 +7593,7 @@ Status: proposed, not yet edited.
 ## 1815. Hendrik Casimir
 - The Dutch autobiography "Het toeval van de werkelijkheid" is dated 1992 in the list of publications and 1983 in a footnote; the edition should be stated consistently.
 - Status: proposed, not yet edited.
+
+## 1816. Polynomial
+- No errors found.
+- Status: proposed, not yet edited.

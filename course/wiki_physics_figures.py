@@ -72298,6 +72298,24 @@ def _l6012():
     plt.tight_layout()
     save('L6012-1-casimir')
 
+@fig('H4007-1-polynomial')
+def _h4007():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; x = np.linspace(-2.6, 2.6, 500)
+    for r, c, col in (([.5], 1, GREY), ([-1.4, 1.4], .8, GREEN), ([-2, 0, 1.7], .7, BLUE), ([-2.2, -.9, .8, 2.1], .55, RED)):
+        y = c * np.prod([x - k for k in r], axis=0); a.plot(x, y, color=col, lw=2.1, label=f'degree {len(r)}'); a.scatter(r, [0] * len(r), color=col, s=34, zorder=5)
+    a.axhline(0, color=INK, lw=.9); a.set_ylim(-4, 5); a.set_xlabel('$x$'); a.set_title('At most $n$ real roots'); a.legend(frameon=False, loc='upper center', ncol=2)
+    b = ax[1]; x = np.linspace(-.4, 2.5, 300); L = [(x - 1) * (x - 2) / 2, 3 * x * (2 - x), x * (x - 1)]
+    for l, col, s in zip(L, (GREEN, ORANGE, '#8250df'), (r'$1\cdot L_0$', r'$3\cdot L_1$', r'$2\cdot L_2$')): b.plot(x, l, color=col, lw=1.4, ls='--', label=s)
+    b.plot(x, sum(L), color=BLUE, lw=2.6, label='sum'); b.scatter([0, 1, 2], [1, 3, 2], color=RED, s=70, zorder=6); b.axhline(0, color=INK, lw=.9)
+    for p, dx, dy in (((0, 1), .1, -.35), ((1, 3), -.12, .25), ((2, 2), .1, .15)): b.text(p[0] + dx, p[1] + dy, f'({p[0]}, {p[1]})', color=RED, fontsize=11)
+    b.set_ylim(-1.5, 4.2); b.set_xlabel('$x$'); b.set_title('One parabola through three points'); b.legend(frameon=False, loc='lower center', ncol=2, fontsize=10)
+    q = ax[2]; x = np.linspace(-1, 1, 800); g = lambda t: 1 / (1 + 25 * t ** 2); n = 10; q.plot(x, g(x), color=INK, lw=3, alpha=.35, label=r'$1/(1+25x^2)$')
+    for P, col, s in ((np.linspace(-1, 1, n + 1), RED, 'equally spaced points'), (np.cos((2 * np.arange(n + 1) + 1) * np.pi / (2 * n + 2)), BLUE, 'Chebyshev points')):
+        y = sum(g(P[i]) * np.prod([(x - P[j]) / (P[i] - P[j]) for j in range(n + 1) if j != i], axis=0) for i in range(n + 1)); q.plot(x, y, color=col, lw=1.9, label=s); q.scatter(P, g(P), color=col, s=24, zorder=5)
+    q.set_ylim(-.5, 2.1); q.set_xlabel('$x$'); q.set_title('Degree 10 through 11 points'); q.legend(frameon=False, loc='upper center')
+    plt.tight_layout()
+    save('H4007-1-polynomial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
