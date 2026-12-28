@@ -7067,3 +7067,7 @@ Status: proposed, not yet edited.
 ## 1686. Joule
 - "Practical examples": the Landauer limit is given as about 2.75 zJ per bit at room temperature. kT ln 2 equals 2.75 zJ at 287 K (14 °C); at 20–27 °C it is 2.81–2.87 zJ. Minor; "about 2.8 zJ" would fit room temperature.
 - Status: proposed, not yet edited.
+
+## 1687. Tangent
+- No errors found.
+- Status: proposed, not yet edited.

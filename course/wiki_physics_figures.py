@@ -69834,6 +69834,26 @@ def _h3060():
     plt.tight_layout()
     save('H3060-1-joule')
 
+@fig('H3059-1-tangent')
+def _h3059():
+    fig_ = plt.figure(figsize=(16, 4.9)); gs = fig_.add_gridspec(2, 4, width_ratios=[2, 2, 1, 1])
+    a = fig_.add_subplot(gs[:, 0]); x = np.linspace(-.6, 2.4, 300); a.plot(x, x ** 2, color=INK, lw=2.4)
+    for h, c in [(1, '#c9d7f0'), (.5, '#8fb3ee'), (.2, BLUE)]:
+        m = 2 + h; a.plot(x, 1 + m * (x - 1), color=c, lw=1.7, label=f'secant, h = {h}: slope {m:g}'); a.plot(1 + h, (1 + h) ** 2, 'o', color=c, ms=7)
+    a.plot(x, 2 * x - 1, color=RED, lw=2.4, label='tangent: slope 2'); a.plot(1, 1, 'o', color=RED, ms=9, zorder=5)
+    a.set_ylim(-1.6, 5.4); a.legend(fontsize=9.5, loc='upper left'); a.set_xlabel('x'); a.set_ylabel('y'); a.set_title(r'Secants of $y=x^2$ approach the tangent')
+    b = fig_.add_subplot(gs[:, 1]); x = np.linspace(-2.4, 1.9, 300); b.plot(x, x ** 3, color=INK, lw=2.4, label=r'$y=x^3$'); b.plot(x, 3 * x - 2, color=RED, lw=2.2, label=r'tangent at $x=1$: $y=3x-2$'); b.plot(x, 0 * x, color=GREEN, lw=2, label='tangent at 0 crosses the curve')
+    b.plot([1, 0], [1, 0], 'o', color=RED, ms=8); b.plot(-2, -8, 's', color=BLUE, ms=8); b.text(-1.85, -8.7, 'meets again at (-2, -8)', color=BLUE, fontsize=10.5); b.legend(fontsize=9.5, loc='upper left'); b.set_ylim(-12, 11); b.set_xlabel('x'); b.set_ylabel('y'); b.set_title('A tangent may cross and meet again')
+    t = np.linspace(-1, 1, 401)
+    def sm(i, j, ti):
+        q = fig_.add_subplot(gs[i, j]); q.set_title(ti, fontsize=10.5); q.set_xticks([]); q.set_yticks([]); q.axhline(0, color=GREY, lw=.5); q.axvline(0, color=GREY, lw=.5); return q
+    q = sm(0, 2, 'corner: |x|'); q.plot(t, abs(t), color=INK, lw=2.2); q.plot([0, -.6], [0, -.6], '--', color=RED); q.plot([0, .6], [0, -.6], '--', color=RED); q.set_ylim(-.7, 1.1)
+    q = sm(0, 3, r'cusp: $x^{2/3}$'); q.plot(t, np.cbrt(t) ** 2, color=INK, lw=2.2); q.plot([0, 0], [-.4, 1], '--', color=RED); q.set_ylim(-.5, 1.1)
+    q = sm(1, 2, r'vertical: $x^{1/3}$'); q.plot(np.cbrt(t) ** 9, np.cbrt(t) ** 3, color=INK, lw=2.2); q.plot([0, 0], [-1, 1], '--', color=RED)
+    q = sm(1, 3, 'two tangents: folium'); s = np.tan(np.linspace(-.62, np.pi / 2 + .62, 600)); X = 3 * s / (1 + s ** 3); Y = 3 * s ** 2 / (1 + s ** 3); q.plot(X, Y, color=INK, lw=2.2); q.plot([-1, 1.2], [0, 0], '--', color=RED); q.plot([0, 0], [-1, 1.2], '--', color=RED); q.set_xlim(-1.6, 2); q.set_ylim(-1.6, 2)
+    plt.tight_layout()
+    save('H3059-1-tangent')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
