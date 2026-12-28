@@ -67886,6 +67886,29 @@ def _l4450():
     plt.tight_layout()
     save('L4450-1-sheet-resistance')
 
+@fig('L2339-1-geometric-algebra')
+def _l2339():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def arr(a, v, c, s, o=(0, 0), d=(0.08, 0.08)):
+        a.annotate('', (o[0] + v[0], o[1] + v[1]), o, arrowprops=dict(arrowstyle='-|>', color=c, lw=2.5, mutation_scale=18)); a.text(o[0] + v[0] + d[0], o[1] + v[1] + d[1], s, color=c, fontsize=13)
+    a, b = np.array([3, 1.]), np.array([1, 2.])
+    ax[0].add_patch(plt.Polygon([(0, 0), a, a + b, b], color=GREEN, alpha=0.25)); arr(ax[0], a, BLUE, 'a = (3, 1)'); arr(ax[0], b, RED, 'b = (1, 2)', d=(-0.9, 0.12))
+    ax[0].text(1.75, 1.4, 'area 5', fontsize=13, color=GREEN); ax[0].text(-0.3, 3.75, 'a b = 5 + 5 e12', fontsize=14); ax[0].text(-0.3, 3.35, 'b a = 5 - 5 e12', fontsize=14)
+    ax[0].set_xlim(-0.6, 5); ax[0].set_ylim(-0.4, 4.2); ax[0].set_aspect('equal'); ax[0].set_title('One product: overlap and area'); ax[0].set_xlabel('e1'); ax[0].set_ylabel('e2')
+    t1, t2 = np.radians(40), np.radians(75); v = 2.2 * np.array([np.cos(np.radians(15)), np.sin(np.radians(15))])
+    R = lambda w, t: np.array([np.cos(2 * t) * w[0] + np.sin(2 * t) * w[1], np.sin(2 * t) * w[0] - np.cos(2 * t) * w[1]])
+    v1 = R(v, t1); v2 = R(v1, t2)
+    for t, s in [(t1, 'mirror 1'), (t2, 'mirror 2')]: ax[1].plot([-0.3 * np.cos(t), 3 * np.cos(t)], [-0.3 * np.sin(t), 3 * np.sin(t)], 'k--', lw=1.5); ax[1].text(3.05 * np.cos(t), 3.05 * np.sin(t), s, fontsize=10)
+    arr(ax[1], v, BLUE, 'v'); arr(ax[1], v1, 'gray', 'after 1'); arr(ax[1], v2, RED, 'after 2', d=(-0.75, 0.1))
+    q = np.linspace(np.radians(15), np.radians(85), 50); ax[1].plot(0.8 * np.cos(q), 0.8 * np.sin(q), color=GREEN, lw=2.5); ax[1].text(0.68, 0.7, '70', color=GREEN, fontsize=13)
+    ax[1].set_xlim(-0.8, 3.4); ax[1].set_ylim(-0.4, 3.4); ax[1].set_aspect('equal'); ax[1].set_title('Mirrors 35 degrees apart: rotation by 70')
+    d = np.linspace(0, 720, 400)
+    ax[2].plot(d, np.cos(np.radians(d)), color='gray', lw=2, label='component of a vector'); ax[2].plot(d, np.cos(np.radians(d) / 2), color=BLUE, lw=2.5, label='scalar part of the rotor')
+    ax[2].axvspan(704 - 38, 704 + 38, color=RED, alpha=0.25, label='neutron period, 1975: 704 +- 38'); ax[2].plot([360, 720], [-1, 1], 'ko')
+    ax[2].set_xlim(0, 760); ax[2].set_ylim(-1.15, 1.75); ax[2].set_xticks(range(0, 721, 90)); ax[2].set_xlabel('angle of rotation (degrees)'); ax[2].set_ylabel('value'); ax[2].set_title('A rotor needs two full turns'); ax[2].legend(fontsize=10, loc='upper center')
+    plt.tight_layout()
+    save('L2339-1-geometric-algebra')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
