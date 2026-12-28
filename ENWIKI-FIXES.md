@@ -6420,3 +6420,7 @@ Status: proposed, not yet edited.
 ## 1527. Homogeneous space
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1528. Rydberg atom
+- No errors found.
+- Status: proposed, not yet edited.

@@ -66623,6 +66623,37 @@ def _l5441():
     plt.tight_layout()
     save('L5441-1-homogeneous')
 
+@fig('L4443-1-rydberg-atom')
+def _l4443():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    n = np.arange(1, 121)
+    a.loglog(n, 0.0529 * n**2, color=BLUE, lw=2, label='radius (nm)  ~ n²')
+    a.loglog(n, 13.6e3 / n**2, color=RED, lw=2, label='binding energy (meV)  ~ 1/n²')
+    a.loglog(n, 6.58e6 / n**3, color=GREEN, lw=2, label='frequency to next level (GHz)  ~ 1/n³')
+    a.axvline(50, color='k', ls=':', lw=1); a.text(44, 3e6, 'n = 50', ha='right', fontsize=9)
+    for v, col, t in [(132, BLUE, '132 nm'), (5.44, RED, '5.4 meV'), (51.1, GREEN, '51 GHz')]:
+        a.plot(50, v, 'o', color=col); a.text(58, v, t, color=col, fontsize=9, va='center', bbox=dict(fc='white', ec='none', pad=1.5))
+    a.set_xlim(1, 200); a.set_xlabel('principal quantum number n'); a.legend(fontsize=9, loc='lower left'); a.set_title('Scaling with n')
+    b = ax[1]
+    F = 1 / (16 * 50**4)
+    x = np.linspace(-14000, 14000, 2001) / 1.0
+    U = -1 / np.maximum(np.abs(x), 30) - F * x
+    b.plot(x * 0.0529, np.clip(U, -8e-4, 1) * 27211, color=BLUE, lw=2, label='nucleus + field of 51 V/cm')
+    b.axhline(-27211 / (2 * 2500), color=RED, ls='--', label='electron energy, n = 50')
+    b.plot([10000 * 0.0529], [-2 * np.sqrt(F) * 27211], 'o', color='k'); b.text(420, -4.7, 'saddle', fontsize=10)
+    b.set_ylim(-20, 6); b.set_xlabel('position along the field (nm)'); b.set_ylabel('energy (meV)'); b.legend(fontsize=9, loc='lower left')
+    b.set_title('A weak field tears the electron away')
+    c = ax[2]
+    r = np.linspace(5, 20, 300)
+    c.semilogy(r, 8.6e5 / r**6, color=BLUE, lw=2, label='shift of the pair, n = 70 (MHz)')
+    c.axhline(1, color=RED, ls='--', label='laser linewidth, 1 MHz')
+    c.axvspan(5, 9.75, color=RED, alpha=0.12); c.text(5.4, 0.06, 'blockade:\nonly one atom\ncan be excited', fontsize=10)
+    c.text(12, 2.2, 'both atoms\ncan be excited', fontsize=10)
+    c.set_xlabel('distance between atoms (µm)'); c.set_ylabel('MHz'); c.set_xlim(5, 20); c.legend(fontsize=9); c.set_title('Rydberg blockade in rubidium')
+    plt.tight_layout()
+    save('L4443-1-rydberg-atom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
