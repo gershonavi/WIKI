@@ -72112,6 +72112,28 @@ def _h5007():
     plt.tight_layout()
     save('H5007-1-fine-structure')
 
+@fig('H4005-1-root-of-unity')
+def _h4005():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; t = np.linspace(0, 2 * np.pi, 300); a.plot(np.cos(t), np.sin(t), color=GREY, lw=1.2)
+    from math import gcd
+    C = {1: INK, 2: GREY, 3: GREEN, 4: ORANGE, 6: '#8250df', 12: BLUE}; seen = set()
+    for k in range(12):
+        d = 12 // gcd(k, 12) if k else 1; z = np.exp(2j * np.pi * k / 12); a.plot([0, z.real], [0, z.imag], color=C[d], lw=1, alpha=.5)
+        a.scatter([z.real], [z.imag], s=90, color=C[d], zorder=4, label=None if d in seen else f'order {d}'); seen.add(d); a.text(1.17 * z.real, 1.17 * z.imag, f'$\\omega^{{{k}}}$', ha='center', va='center', fontsize=12)
+    h, l = a.get_legend_handles_labels(); o = sorted(range(6), key=lambda i: int(l[i].split()[1])); a.legend([h[i] for i in o], [l[i] for i in o], frameon=False, loc='center left', bbox_to_anchor=(1.0, .5), fontsize=10)
+    a.set_xlim(-1.35, 1.35); a.set_ylim(-1.35, 1.35); a.set_aspect('equal'); a.axis('off'); a.set_title('The twelve roots of $z^{12}=1$')
+    b = ax[1]; p = 0
+    for k in range(5):
+        z = np.exp(2j * np.pi * k / 5); arrow(b, (p.real if k else 0, p.imag if k else 0), ((p + z).real, (p + z).imag), c=[BLUE, RED, GREEN, ORANGE, '#8250df'][k], lw=2.6, ms=18); m = p + z / 2; n = -1j * z; b.text((m + .17 * n).real, (m + .17 * n).imag, '1' if k == 0 else f'$\\omega^{k}$' if k > 1 else r'$\omega$', ha='center', va='center', fontsize=13); p = p + z
+    b.scatter([0], [0], s=60, color=INK, zorder=5); b.text(.5, .75, 'sum = 0', ha='center', fontsize=13); b.set_xlim(-.7, 1.7); b.set_ylim(-.35, 1.8); b.set_aspect('equal'); b.axis('off'); b.set_title(r'$1+\omega+\omega^2+\omega^3+\omega^4=0$')
+    q = ax[2]; x = np.linspace(-3.4, 3.4, 200); q.plot(x, 2 * np.cos(2 * np.pi * x / 6), color=GREY, lw=1.2, ls='--')
+    for k in range(-2, 4):
+        e = 2 * np.cos(2 * np.pi * k / 6); q.plot([k - .32, k + .32], [e, e], color=BLUE if e > 0 else RED, lw=4, solid_capstyle='butt')
+        if e > 0: q.annotate('', (k - .08, e + .17), (k - .08, e - .17), arrowprops=dict(arrowstyle='-|>', color=INK)); q.annotate('', (k + .08, e - .17), (k + .08, e + .17), arrowprops=dict(arrowstyle='-|>', color=INK))
+    q.set_xlabel('$k$  (wave $z=\\omega^k$)'); q.set_ylabel(r'$(E_k-\alpha)/\beta$'); q.set_yticks([-2, -1, 0, 1, 2]); q.invert_yaxis(); q.text(0, 1.55, 'filled', ha='center', color=BLUE, fontsize=11); q.text(0, -1.2, 'empty', ha='center', color=RED, fontsize=11); q.set_title('Six-atom ring (benzene)')
+    plt.tight_layout()
+    save('H4005-1-root-of-unity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
