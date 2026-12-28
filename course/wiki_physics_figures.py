@@ -71502,6 +71502,23 @@ def _l8008():
     plt.tight_layout()
     save('L8008-1-kam')
 
+@fig('L8012-1-functional-derivative')
+def _l8012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 10, 500); f = lambda x: 1.5 + 0.8 * np.sin(0.8 * x) + 0.05 * x; b = 0.9 * np.exp(-((x - 6.5) / 0.35) ** 2)
+    a = ax[0]; a.plot(x, f(x), color=BLUE, lw=2.5, label='rho(x)'); a.fill_between(x, f(x), f(x) + b, color=RED, alpha=0.45, label='small bump at x'); a.set_ylim(0, 3.6); a.axvline(6.5, color='gray', ls=':', lw=1)
+    a.text(0.4, 0.25, 'change of F = (derivative at x) times (red area)', fontsize=11, color=RED); a.set_xlabel('x'); a.set_title('Sensitivity to one place'); a.legend(fontsize=11, loc='upper right')
+    a = ax[1]; n = 41; r = np.zeros(n); r[20] = 4.0; r[8:12] = 1.2; i = np.arange(n); E = []
+    for k in range(121):
+        if k in (0, 2, 10, 40, 120): a.plot(i, r, color=plt.cm.viridis(min(k, 60) / 70), lw=2.2, label='%d steps, F = %.2f' % (k, 0.5 * np.sum(np.diff(r) ** 2)))
+        r[1:-1] = r[1:-1] + 0.25 * (r[2:] - 2 * r[1:-1] + r[:-2])
+    a.set_xlabel('grid point'); a.set_title('Downhill in stretching energy = heat equation'); a.legend(fontsize=10)
+    a = ax[2]; v = [0.2891, 0.5, 0.5]; a.bar(range(3), v, color=[RED, GREEN, 'gray']); a.set_xticks(range(3)); a.set_xticklabels(['Thomas-Fermi\n1927', 'von Weizsacker\n1935', 'exact']); a.set_ylim(0, 0.6)
+    for i, q in enumerate(v): a.text(i, q + 0.012, '%.3f' % q, ha='center', fontsize=12)
+    a.set_ylabel('kinetic energy (hartree)'); a.set_title('Hydrogen from its density')
+    plt.tight_layout()
+    save('L8012-1-functional-derivative')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

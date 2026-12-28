@@ -7432,3 +7432,7 @@ Status: proposed, not yet edited.
 ## 1775. Kolmogorov–Arnold–Moser theorem
 - References: the Russian title "Малые знаменатели и проблемы устойчивости движения в классической и небесной механике" (Uspekhi Mat. Nauk 18, no. 6) is attached to the English title "Proof of a theorem of A. N. Kolmogorov on the invariance of quasi-periodic motions under small perturbations of the Hamiltonian" (Uspekhi Mat. Nauk 18, no. 5, 13–40). These are two different papers of Arnold from 1963.
 - Status: proposed, not yet edited.
+
+## 1776. Functional derivative
+- No errors found.
+- Status: proposed, not yet edited.
