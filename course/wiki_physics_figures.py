@@ -70206,6 +70206,23 @@ def _h2065():
     plt.tight_layout()
     save('H2065-1-antiferromagnet')
 
+@fig('H2067-1-internal-energy')
+def _h2067():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.fill_between([1, 2], 1, 2, color=BLUE, alpha=.18); a.fill_between([1, 2], 0, 1, color='0.85')
+    ar = dict(arrowstyle='-|>', lw=2.6, mutation_scale=18)
+    a.annotate('', (1, 2), (1, 1), arrowprops=dict(color=BLUE, **ar)); a.annotate('', (2, 2), (1, 2), arrowprops=dict(color=BLUE, **ar)); a.annotate('', (2, 1), (1, 1), arrowprops=dict(color=RED, **ar)); a.annotate('', (2, 2), (2, 1), arrowprops=dict(color=RED, **ar)); a.plot([1, 2], [1, 2], 'ko', ms=8)
+    a.text(1.5, 2.1, 'path A: W = 2, Q = 6.5', ha='center', fontsize=11.5, color=BLUE); a.text(1.5, .82, 'path B: W = 1, Q = 5.5', ha='center', fontsize=11.5, color=RED); a.text(1.5, 1.45, r'$\Delta U=Q-W=4.5$' + '\nfor both', ha='center', fontsize=13)
+    v = np.linspace(.6, 2.6, 100); [a.plot(v, c / v, color='0.6', lw=1, ls=':') for c in (1, 4)]; a.set_xlim(.6, 2.5); a.set_ylim(0, 2.6); a.set_xlabel('volume / $V_0$'); a.set_ylabel('pressure / $p_0$'); a.set_title(r'Two roads (in units of $p_0V_0$)')
+    b = ax[1]; T = np.linspace(0, 400, 200); R = 8.314e-3; b.plot(T, 1.5 * R * T, color=BLUE, lw=2.4, label='argon gas'); b.plot(T[T > 80], 2.5 * R * T[T > 80], color=GREEN, lw=2.4, label='nitrogen gas')
+    t1 = np.linspace(200, 273.15, 50); t2 = np.linspace(273.15, 373, 50); u0 = 8.; b.plot(t1, u0 + .0378 * (t1 - 273.15), color=RED, lw=2.4); b.plot([273.15] * 2, [u0, u0 + 6.01], color=RED, lw=2.4, ls=':'); b.plot(t2, u0 + 6.01 + .0754 * (t2 - 273.15), color=RED, lw=2.4, label='ice, then water (shifted)'); b.text(266, 10.6, 'melting', ha='right', fontsize=11, color=RED)
+    b.set_xlim(0, 400); b.set_ylim(0, 23); b.set_xlabel('temperature (K)'); b.set_ylabel('U of one mole (kJ), arbitrary zero'); b.legend(fontsize=11, loc='upper left'); b.set_title('Slope = heat capacity')
+    c = ax[2]; L = ['water', 'mercury 1', 'mercury 2', 'iron 1', 'iron 2']; val = [772.692, 774.083, 775.352, 776.045, 773.930]; c.barh(range(5), [100 * (x / 778.169 - 1) for x in val], color=BLUE, height=.55)
+    for i, (n, x) in enumerate(zip(L, val)): c.text(100 * (x / 778.169 - 1) - .015, i, f'{n}: {x:.1f}', ha='right', va='center', fontsize=11)
+    c.axvline(0, color=RED, lw=2); c.text(-.01, 4.62, 'today: 778.2', ha='right', fontsize=11, color=RED); c.set_xlim(-1.15, .05); c.set_ylim(-.6, 5); c.set_yticks([]); c.set_xlabel('difference from the modern value (%)'); c.set_title("Joule 1850: foot-pounds per unit of heat")
+    plt.tight_layout()
+    save('H2067-1-internal-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

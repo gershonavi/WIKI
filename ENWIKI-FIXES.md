@@ -7146,3 +7146,7 @@ Status: proposed, not yet edited.
 ## 1705. Antiferromagnetism
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1706. Internal energy
+- No errors found.
+- Status: proposed, not yet edited.
