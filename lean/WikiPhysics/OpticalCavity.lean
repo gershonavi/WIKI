@@ -10,6 +10,8 @@ import WikiPhysics.Basic
 
 No experimental axiom: the quantities are design formulas, and the numbers are examples.
 **Not checked:** that |tr| ≤ 2 is equivalent to bounded ray powers, the Gaussian beam solution of the paraxial equation, the laser threshold.
+
+Also: `unstable_trace`, `gouy_cos_sq` (cos² of the Gouy phase equals g₂ for a flat-curved cavity), `symmetric_test`.
 -/
 
 namespace WikiPhysics.OpticalCavity
@@ -89,6 +91,29 @@ theorem linewidth_agreement (cc L R : ℝ) (hL : L ≠ 0) (hR : 0 < R) :
   first | (field_simp; done) | (field_simp; ring)
 
 theorem waist_ratio : 1 + 0.3 ^ 2 / (0.3 * (0.45 - 0.3)) = (3 : ℝ) := by norm_num
+
+/-- the unstable example: L = 0.5, R = 0.45, flat second mirror -/
+theorem unstable_trace : 4 * (1 : ℚ) * (1 - 0.5 / 0.45) - 2 = -(22 / 9) := by norm_num
+
+/-- cos² of the Gouy phase of a flat-curved cavity equals g₂: 1/(1 + L²/z₀²) with z₀² = L(R − L) -/
+theorem gouy_cos_sq (L R : ℝ) (hL : L ≠ 0) (hR : R ≠ 0) (h : R - L ≠ 0) :
+    1 / (1 + L ^ 2 / (L * (R - L))) = 1 - L / R := by
+  have e : 1 + L ^ 2 / (L * (R - L)) = R / (R - L) := by
+    first | (field_simp; done) | (field_simp; ring1)
+  rw [e, one_div_div]
+  first | (field_simp; done) | (field_simp; ring1)
+
+/-- symmetric cavity: |1 − L/R| ≤ 1 ⇔ L ≤ 2R (the geometric test) -/
+theorem symmetric_test (L R : ℝ) (hL : 0 < L) (hR : 0 < R) : |1 - L / R| ≤ 1 ↔ L ≤ 2 * R := by
+  have h0 : 0 < L / R := div_pos hL hR
+  rw [abs_le]
+  constructor
+  · intro h
+    have : L / R ≤ 2 := by linarith [h.1]
+    exact (div_le_iff₀ hR).mp this
+  · intro h
+    have : L / R ≤ 2 := (div_le_iff₀ hR).mpr h
+    constructor <;> linarith
 
 end
 
