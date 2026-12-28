@@ -1745,3 +1745,4 @@ import WikiPhysics.Wavenumber
 import WikiPhysics.JosephsonEffectBasics
 import WikiPhysics.EulerTotientBasics
 import WikiPhysics.UnitaryOperator
+import WikiPhysics.BooleanSatisfiability
