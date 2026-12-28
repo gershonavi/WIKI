@@ -1,0 +1,120 @@
+'''משפט בלוך''' (באנגלית: '''Bloch's theorem''') מתאר כל גל בתוך מבנה שחוזר על עצמו. הוא אומר שהגל הוא '''גל רגיל, מאופנן בתבנית שחוזרת בכל תא''':
+:<math>\psi_{\mathbf k}(\mathbf r)=e^{i\mathbf k\cdot\mathbf r}\,u_{\mathbf k}(\mathbf r),\qquad u_{\mathbf k}(\mathbf r+\mathbf R)=u_{\mathbf k}(\mathbf r),</math>
+לכל הזזה <math>\mathbf R</math> שמעבירה את המבנה לעצמו.
+
+[[פליקס בלוך]] הוכיח אותו ב-1928 כדי לפתור חידה: בנחושת קרה אלקטרון עובר מאות אלפי אטומים בלי להתנגש. איך הוא חומק מהם? התשובה היא שאטומים מסודרים אינם מכשול. גל שמתאים את עצמו לתבנית מתקדם דרכה בלי פיזור, ורק '''סטיות''' מהסדר, רעידות ופגמים, עוצרות אותו. המשפט הוא היסוד של [[תורת הפסים]], ומכאן של כל האלקטרוניקה, ונכון גם לאור ב[[גביש פוטוני]], לקול, ולאטומים קרים במלכודת של לייזרים.
+
+[[קובץ:H4048-1-bloch-theorem.svg|ממוזער|900px|משמאל: פונקציית בלוך: המעטפת היא גל ארוך, והתבנית בתוך כל תא זהה. במרכז: מודל קרוניג–פני; אנרגיות מותרות רק היכן שהעקומה בין 1- ל-1. מימין: תאוצת הכובד שמתקבלת מתנודות בלוך של אטומי סטרונציום, מול הערך המקומי בפירנצה.]]
+
+== דוגמה ביד: טבעת של ארבעה אטומים ==
+ארבעה אטומים זהים בטבעת. אלקטרון על אטום <math>j</math> מתואר במספר <math>c_j</math>, והוא יכול לדלג לשכנים: <math>Ec_j=-t(c_{j-1}+c_{j+1})</math>.
+# המערכת אינה משתנה אם מסובבים אותה בתא. לכן מחפשים פתרונות שהסיבוב רק כופל אותם במספר: <math>c_{j+1}=\lambda c_j</math>.
+# אחרי ארבעה צעדים חוזרים: <math>\lambda^4=1</math>. לכן <math>\lambda=1,i,-1,-i</math>, כלומר <math>\lambda=e^{ika}</math> עם <math>ka=0,\tfrac\pi2,\pi,-\tfrac\pi2</math>.
+# מציבים: <math>E=-t\left(\lambda+\tfrac1\lambda\right)=-2t\cos ka</math>, ומתקבל <math>-2t,\,0,\,2t,\,0</math>.
+{| class="wikitable" style="text-align:center"
+! <math>ka</math> !! <math>c_1,c_2,c_3,c_4</math> !! <math>E</math>
+|-
+| 0 || <math>1,1,1,1</math> || <math>-2t</math>
+|-
+| <math>\pi/2</math> || <math>1,i,-1,-i</math> || 0
+|-
+| <math>\pi</math> || <math>1,-1,1,-1</math> || <math>+2t</math>
+|-
+| <math>-\pi/2</math> || <math>1,-i,-1,i</math> || 0
+|}
+לא פתרנו מטריצה של 4 על 4. הסימטריה פתרה אותה. ארבעה אטומים, ארבעה ערכי <math>k</math>. במיליון אטומים אותו חישוב נותן מיליון ערכים. זה כל המשפט, ומה שנשאר הוא להוכיח שזה תמיד כך.
+
+== ההוכחה ==
+=== דרך ההזזות ===
+נסמן <math>T_{\mathbf R}</math> את הפעולה שמזיזה פונקציה: <math>(T_{\mathbf R}\psi)(\mathbf r)=\psi(\mathbf r+\mathbf R)</math>. ל[[המילטוניאן]] <math>H=-\tfrac{\hbar^2}{2m}\nabla^2+V(\mathbf r)</math> עם <math>V(\mathbf r+\mathbf R)=V(\mathbf r)</math>:
+# '''<math>T_{\mathbf R}</math> ו-<math>H</math> מתחלפים.''' <math>T(H\psi)(\mathbf r)=-\tfrac{\hbar^2}{2m}\nabla^2\psi(\mathbf r+\mathbf R)+V(\mathbf r+\mathbf R)\psi(\mathbf r+\mathbf R)</math>. הנגזרת אינה תלויה במקום, ו-<math>V</math> מחזורי, ולכן זה <math>H(T\psi)(\mathbf r)</math>.
+# '''ההזזות מתחלפות זו עם זו,''' ו-<math>T_{\mathbf R}T_{\mathbf R'}=T_{\mathbf R+\mathbf R'}</math>.
+# אופרטורים שמתחלפים אפשר ללכסן יחד. לכן יש בסיס של פתרונות שבו כל <math>\psi</math> היא מצב אנרגיה '''וגם''' <math>T_{\mathbf R}\psi=\lambda(\mathbf R)\psi</math>.
+# מצעד 2, <math>\lambda(\mathbf R+\mathbf R')=\lambda(\mathbf R)\lambda(\mathbf R')</math>. ההזזה אינה משנה את סך ההסתברות, ולכן <math>|\lambda|=1</math>. שני התנאים יחד נותנים <math>\lambda(\mathbf R)=e^{i\mathbf k\cdot\mathbf R}</math> עם וקטור ממשי <math>\mathbf k</math>.
+# נגדיר <math>u(\mathbf r)=e^{-i\mathbf k\cdot\mathbf r}\psi(\mathbf r)</math>. אז <math>u(\mathbf r+\mathbf R)=e^{-i\mathbf k\cdot\mathbf r}e^{-i\mathbf k\cdot\mathbf R}\cdot e^{i\mathbf k\cdot\mathbf R}\psi(\mathbf r)=u(\mathbf r)</math>. מחזורית, כנדרש.
+שימו לב מה '''לא''' הונח: דבר על צורת <math>V</math>, על חוזקו או על ממדו.
+
+=== דרך גלים ===
+מבט שני, שמשמש בחישובים. פוטנציאל מחזורי בנוי רק מגלים שמחזורם מתאים ל[[סריג הופכי]], <math>V=\sum_{\mathbf G}V_{\mathbf G}e^{i\mathbf G\cdot\mathbf r}</math>. כשהוא כופל את <math>e^{i\mathbf k\cdot\mathbf r}</math> הוא יוצר רק <math>e^{i(\mathbf k+\mathbf G)\cdot\mathbf r}</math>. לכן אפשר לחפש פתרון
+:<math>\psi_{\mathbf k}=\sum_{\mathbf G}c_{\mathbf G}\,e^{i(\mathbf k+\mathbf G)\cdot\mathbf r},\qquad\frac{\hbar^2|\mathbf k+\mathbf G|^2}{2m}c_{\mathbf G}+\sum_{\mathbf G'}V_{\mathbf G-\mathbf G'}c_{\mathbf G'}=E\,c_{\mathbf G}.</math>
+מוציאים <math>e^{i\mathbf k\cdot\mathbf r}</math> מחוץ לסכום, והשאר מחזורי. בעיה בגביש אינסופי התפרקה לבעיה קטנה נפרדת לכל <math>\mathbf k</math>. '''כך מחשבים היום כל חומר:''' תא אחד, במקום <math>10^{23}</math> אטומים.
+
+== מה אומר <math>k</math> ==
+* '''הוא מוגדר רק עד כדי <math>\mathbf G</math>.''' <math>e^{i\mathbf G\cdot\mathbf R}=1</math>, ולכן <math>\mathbf k</math> ו-<math>\mathbf k+\mathbf G</math> נותנים אותה הזזה. די ב-<math>\mathbf k</math> מתא אחד, [[אזור ברילואן]]. '''דוגמה:''' בשרשרת, <math>ka=1.2\pi</math> ו-<math>ka=-0.8\pi</math> הם אותו מצב.
+* '''כמה ערכים.''' בגביש סופי של <math>N</math> תאים שסוגרים אותו לטבעת, <math>e^{ikNa}=1</math>, ולכן <math>k=\tfrac{2\pi n}{Na}</math>: בדיוק <math>N</math> ערכים. עם שני כיווני [[ספין (פיזיקה)|ספין]], '''כל פס מכיל <math>2N</math> מקומות'''. לכן חומר עם מספר אי-זוגי של אלקטרונים בתא, כמו נתרן, אינו יכול למלא פסים שלמים, והוא מתכת.
+* '''לא תנע.''' <math>\psi_{\mathbf k}</math> היא סכום של תנעים <math>\hbar(\mathbf k+\mathbf G)</math>. <math>\hbar\mathbf k</math> נקרא [[תנע גבישי]], והוא נשמר רק עד כדי <math>\hbar\mathbf G</math>.
+* '''מהירות.''' <math>\mathbf v=\tfrac1\hbar\nabla_{\mathbf k}E</math>, [[מהירות חבורה]]. היא קבועה בזמן. '''אלקטרון בגביש מושלם אינו מואט לעולם,''' והתנגדות באה רק מפגמים ומרעידות.
+
+=== פס מלא אינו מוליך ===
+הזרם בפס הוא סכום המהירויות של כל האלקטרונים שבו. בממד אחד, כשכל ערכי <math>k</math> תפוסים,
+:<math>\sum_kv(k)\ \propto\ \int_{-\pi/a}^{\pi/a}\frac{dE}{dk}\,dk=E\!\left(\tfrac\pi a\right)-E\!\left(-\tfrac\pi a\right)=0,</math>
+כי שני הקצוות הם אותו מצב. גם שדה חשמלי אינו עוזר: הוא מזיז את כל ה-<math>k</math> יחד, מי שיוצא מצד אחד של האזור נכנס מהשני, והפס נשאר מלא. לכן חומר שכל פסיו מלאים או ריקים הוא מבודד, אף שיש בו <math>10^{23}</math> אלקטרונים "חופשיים". '''משפט בלוך לבדו מסביר את ההבדל בין נחושת ליהלום''', הבדל של יותר מ-20 סדרי גודל בהתנגדות.
+
+== שני ממדים: רשת ריבועית ==
+אטומים על רשת ריבועית, עם דילוג <math>t</math> לארבעה שכנים. מציבים <math>c_{m,n}=e^{i(k_xma+k_yna)}</math>. כל שכן נותן גורם אחד, <math>e^{\pm ik_xa}</math> או <math>e^{\pm ik_ya}</math>, ולכן
+:<math>E(\mathbf k)=-2t(\cos k_xa+\cos k_ya).</math>
+הפס נמתח מ-<math>-4t</math> במרכז האזור עד <math>+4t</math> בפינה. '''דוגמה, אלקטרון אחד לאטום.''' חצי מהמקומות תפוסים, ומסימטריה הגבול הוא <math>E=0</math>: <math>\cos k_xa=-\cos k_ya</math>, כלומר <math>k_x\pm k_y=\pm\tfrac\pi a</math>. אלה ארבעה ישרים שיוצרים ריבוע נטוי. "[[משטח פרמי]]" ריבועי, במקום המעגל של אלקטרונים חופשיים. המהירות ניצבת לצלעותיו, ולכן אלקטרונים נעים כמעט רק באלכסונים. ליד תחתית הפס, לעומת זאת, <math>\cos x\approx1-\tfrac{x^2}2</math> נותן <math>E\approx-4t+ta^2k^2</math>: פרבולה, כמו חלקיק חופשי בעל [[מסה אפקטיבית (פיזיקת מצב מוצק)|מסה אפקטיבית]] <math>m^*=\tfrac{\hbar^2}{2ta^2}</math>. עם <math>t=1</math> אלקטרון-וולט ו-<math>a=3</math> אנגסטרום היא 0.42 ממסת האלקטרון.
+
+== דוגמה: למה נפתחים פערים ==
+=== מודל קרוניג–פני ===
+בשרשרת עם מרווח <math>a</math> יש בכל <math>x=na</math> מחיצה דקה, <math>V=\tfrac{\hbar^2P}{ma}\,\delta(x-na)</math>. בין המחיצות האלקטרון חופשי, עם <math>E=\tfrac{\hbar^2q^2}{2m}</math>.
+# בתא הראשון <math>\psi=A\cos qx+B\sin qx</math>. לפי בלוך בתא הבא <math>\psi(x+a)=e^{ika}\psi(x)</math>.
+# רציפות ב-<math>x=a</math>: <math>A\cos qa+B\sin qa=e^{ika}A</math>.
+# הנגזרת קופצת במחיצה ב-<math>\tfrac{2P}a\psi</math>: <math>e^{ika}qB-q(-A\sin qa+B\cos qa)=\tfrac{2P}a\,e^{ika}A</math>.
+# מהמשוואה הראשונה <math>B=A\,\tfrac{e^{ika}-\cos qa}{\sin qa}</math>. מציבים בשנייה, כופלים ב-<math>\tfrac{\sin qa}{qA}e^{-ika}</math>, ומשתמשים ב-<math>\cos^2+\sin^2=1</math>:
+:<math>\cos ka=\cos qa+P\,\frac{\sin qa}{qa}.</math>
+אגף שמאל תמיד בין <math>-1</math> ל-1. אגף ימין לא. '''אנרגיות שבהן אגף ימין גדול מ-1 אסורות.'''
+
+'''מספרים,''' <math>P=\tfrac{3\pi}2</math>, <math>a=3</math> אנגסטרום. יחידת האנרגיה <math>\tfrac{\hbar^2\pi^2}{2ma^2}=4.18</math> אלקטרון-וולט. הפס הראשון מ-0.51 עד 1.00 יחידות, כלומר 2.14 עד 4.18. אז פער עד 2.25 יחידות, 9.4 אלקטרון-וולט, והפס השני עד 16.7. כאשר <math>P=0</math> אין פערים. כאשר <math>P\to\infty</math> נשאר רק <math>\sin qa=0</math>, רמות של תיבה סגורה.
+
+=== למה דווקא בקצה ===
+ליד <math>k=\tfrac\pi a</math> הגלים <math>k</math> ו-<math>k-\tfrac{2\pi}a</math> כמעט באותה אנרגיה, <math>\varepsilon</math>, והפוטנציאל מערבב אותם:
+:<math>\begin{pmatrix}\varepsilon&V_G\\V_G&\varepsilon\end{pmatrix}\quad\Rightarrow\quad E=\varepsilon\pm|V_G|.</math>
+שני הפתרונות הם גלים עומדים, <math>\cos\tfrac{\pi x}a</math> ו-<math>\sin\tfrac{\pi x}a</math>. אחד שוהה על האטומים, השני ביניהם, ומכאן הפרש של <math>2|V_G|</math>. התנאי <math>k=\tfrac\pi a</math> הוא [[חוק בראג]].
+
+== מגלים חזרה לאטומים ==
+פונקציות בלוך פרושות על כל הגביש. מחברים את כולן בפס אחד,
+:<math>w_{\mathbf R}(\mathbf r)=\frac1{\sqrt N}\sum_{\mathbf k}e^{-i\mathbf k\cdot\mathbf R}\,\psi_{\mathbf k}(\mathbf r),</math>
+ומקבלים '''[[פונקציית ואנייה|פונקציות ואנייה]]''', אחת לכל תא, מרוכזות סביבו. הן ניצבות זו לזו: <math>\langle w_{\mathbf R}|w_{\mathbf R'}\rangle=\tfrac1N\sum_{\mathbf k}e^{i\mathbf k\cdot(\mathbf R-\mathbf R')}</math>, סכום של [[שורש יחידה|שורשי יחידה]], שהוא 0 אלא אם <math>\mathbf R=\mathbf R'</math>. '''דוגמה, הטבעת של ארבעה:''' סכום ארבע השורות בטבלה, חלקי 4, הוא <math>(1,0,0,0)</math>, אטום בודד. שני התיאורים שקולים, כמו [[התמרת פורייה|צליל ותווים]]: גלים נוחים להולכה, ואטומים נוחים לקשרים כימיים.
+
+== ניסוי: לשקול אטום בגלים ==
+מפעילים כוח קבוע <math>F</math>. אז <math>\hbar\tfrac{dk}{dt}=F</math>. כש-<math>k</math> גדל ב-<math>\tfrac{2\pi}a</math> חוזרים לאותו מצב, ולכן החלקיק '''מתנדנד''' במקום להאיץ, בתדירות
+:<math>\nu_B=\frac{Fa}h.</math>
+אלה [[תנודות בלוך]]. בנחושת עם שדה של 1 וולט למטר המחזור הוא <math>\tfrac h{ea}=11</math> מיקרו-שניות, פי מאות מיליונים מהזמן בין התנגשויות, ולכן אין רואים אותן.
+
+בגביש נקי יותר כן. ב-2006 כלאה קבוצה בפירנצה אטומי [[סטרונציום]]-88 בגל עומד של לייזר 532 ננומטר, אנכי. המחזור <math>a=266</math> ננומטר, והכוח <math>mg</math>. נמדדו כ-4,000 תנודות ותדירות <math>574.568\pm0.003</math> הרץ. עם <math>m=87.906</math> יחידות מסה, <math>1.4597\cdot10^{-25}</math> ק"ג:
+:<math>g=\frac{h\,\nu_B}{ma}=\frac{6.62607\cdot10^{-34}\cdot574.568}{1.4597\cdot10^{-25}\cdot266\cdot10^{-9}}=9.805\ \mathrm{m/s^2}.</math>
+זו תאוצת הכובד. (החישוב מוגבל כאן על ידי אורך הגל המעוגל, אלפית בערך. החוקרים דיווחו 9.80012.) אטום שנע במבנה מחזורי ציית למשפט בלוך אלפי פעמים ברצף.
+
+== גבולות והכללות ==
+* '''פגמים.''' אטום זר, גבול או רעידה שוברים את המחזוריות, ואז <math>k</math> אינו נשמר. באי-סדר חזק הגלים נכלאים ([[לוקליזציית אנדרסון]]).
+* '''פני שטח.''' ליד גבול מותר <math>k</math> מרוכב, וגל שדועך פנימה: כך נוצרים [[מצבי שטח]] בתוך הפער.
+* '''אינטראקציות.''' ההוכחה היא לאלקטרון אחד בפוטנציאל נתון. כשהדחייה בין אלקטרונים חזקה, חומר שהמשפט חוזה לו מתכת עשוי להיות [[מבודד מוט]].
+* '''שדה מגנטי''' מוסיף מופע להזזות, והן מפסיקות להתחלף. רק כשהשטף דרך תא הוא שבר רציונלי של <math>\tfrac he</math> חוזרים למשפט, עם תא גדול יותר ([[הפרפר של הופשטטר]]).
+* '''זמן במקום מרחב.''' משוואה שמקדמיה מחזוריים בזמן, כמו נדנדה שדוחפים בקצב, נפתרת באותו אופן: [[תורת פלוקה]] (1883), שקדמה לבלוך ב-45 שנה.
+* '''גלים מכל סוג.''' קול, אור ורעידות. "פער" לאור פירושו מראה מושלמת: כך נצבעות כנפי פרפר, וכך פועל סיב אופטי מחורר.
+
+== היסטוריה ==
+המתמטיקה הייתה ידועה מ[[ג'ורג' ויליאם היל|היל]] (1877), שחקר את תנועת הירח, מגסטון פלוקה ומאלכסנדר ליאפונוב. בלוך, תלמיד דוקטורט בן 23 של [[ורנר הייזנברג|הייזנברג]] בלייפציג, גילה אותה מחדש לשלושה ממדים. הוא סיפר שניסה להבין איך אלקטרון "חומק" בין היונים, ובחישוב ישיר ראה לשמחתו שהגל נבדל מגל חופשי רק באפנון מחזורי.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/BlochTheoremMain.lean BlochTheoremMain.lean]. אקסיומה ניסיונית אחת עם השגיאה שפורסמה: תדירות בלוך של אטומי סטרונציום-88, <math>574.568\pm0.003</math> הרץ. לאורך הגל המעוגל של הלייזר, 532 ננומטר, הוספנו פס עיגול של חצי ננומטר, והוא שלנו. מוכח ש-<math>g=\tfrac{h\nu_B}{ma}</math> נמצא בתחום <math>9.805\pm0.011</math>, שמכיל את תאוצת הכובד המקומית בפירנצה (9.8049, מהזיכרון). מוכחים גם: שהפונקציה <math>u</math> מחזורית, פתרון הטבעת, משוואת קרוניג–פני מתוך תנאי ההתאמה, והערכים <math>\varepsilon\pm V</math>. לא מוכחים בקובץ: הליכסון המשותף בגביש אינסופי, <math>|\lambda|=1</math>, ומשוואת התנועה <math>\hbar\dot k=F</math>.
+
+== ראו גם ==
+* [[תורת הפסים]]
+* [[תנע גבישי]]
+* [[אזור ברילואן]]
+* [[מודל קרוניג–פני]]
+* [[תנודות בלוך]]
+* [[גביש פוטוני]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* N. W. Ashcroft, N. D. Mermin, ''Solid State Physics'', Saunders, 1976
+* C. Kittel, ''Introduction to Solid State Physics'', 8th ed., Wiley, 2005
+* F. Bloch, ''Über die Quantenmechanik der Elektronen in Kristallgittern'', Zeitschrift für Physik '''52''' (1929), pp. 555–600
+* G. Ferrari, N. Poli, F. Sorrentino, G. M. Tino, ''Long-lived Bloch oscillations with bosonic Sr atoms and application to gravity measurement at the micrometer scale'', Physical Review Letters '''97''' (2006), 060402, [https://ar5iv.labs.arxiv.org/html/physics/0605018 arXiv:physics/0605018]
+</div>
+
+[[קטגוריה:פיזיקת מצב מוצק]]
+[[קטגוריה:מכניקת הקוונטים]]

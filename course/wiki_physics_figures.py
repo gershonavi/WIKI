@@ -74951,6 +74951,15 @@ def _h4047():
     plt.tight_layout()
     save('H4047-1-logarithm')
 
+@fig('H4048-1-bloch-theorem')
+def _h4048():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.15, 1.1, .8]}); a = ax[0]; x = np.linspace(0, 12, 2400); u = .35 + .65 * np.exp(-((x + .5) % 1 - .5) ** 2 / .02) * 1; k = 2 * np.pi / 12
+    a.plot(x, np.cos(k * x) * u, color=BLUE, lw=1.8); a.plot(x, np.cos(k * x), color=RED, ls='--', lw=1.6); a.plot(np.arange(13), 0 * np.arange(13) - 1.35, 'o', color=INK, ms=8); a.text(6, 1.08, r'$e^{ikx}$ (dashed) times a pattern that repeats', ha='center', fontsize=11); a.set_ylim(-1.55, 1.3); a.set_xlabel('position (cells)'); a.set_yticks([]); a.set_title('A Bloch wave')
+    b = ax[1]; q = np.linspace(.02, 4 * np.pi, 3000); f = np.cos(q) + 1.5 * np.pi * np.sin(q) / q; b.plot(q / np.pi, f, color=INK, lw=1.8); b.axhline(1, color=GREY, lw=1); b.axhline(-1, color=GREY, lw=1); ok = abs(f) <= 1; b.fill_between(q / np.pi, -2.2, 6, where=ok, color=GREEN, alpha=.22, lw=0); b.set_ylim(-2.2, 6); b.set_xlim(0, 4); b.set_xlabel(r'$qa/\pi$'); b.set_ylabel(r'$\cos qa+P\,\sin(qa)/qa$'); b.set_title('Kronig-Penney: allowed bands in green')
+    r = ax[2]; r.errorbar([0], [9.8051], yerr=[.0092], fmt='o', color=BLUE, capsize=8, ms=9, lw=2); r.axhline(9.8049, color=RED, ls='--'); r.text(.12, 9.8061, 'local gravity, Florence', color=RED, fontsize=11); r.text(.12, 9.798, 'from Bloch oscillations\n(bar: rounded wavelength)', color=BLUE, fontsize=11); r.set_xlim(-.4, 1.4); r.set_ylim(9.78, 9.83); r.set_xticks([]); r.set_ylabel(r'$g$ (m/s$^2$)'); r.set_title('Strontium atoms in laser light'); r.ticklabel_format(useOffset=False)
+    plt.tight_layout()
+    save('H4048-1-bloch-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

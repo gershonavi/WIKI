@@ -8145,3 +8145,7 @@ Status: proposed, not yet edited.
 ## 1948. Logarithm
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1949. Bloch's theorem
+- (The page could not be opened; article written from textbooks and from the search extracts.) No corrections recorded.
+- Status: proposed, not yet edited.
