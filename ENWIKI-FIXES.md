@@ -7826,3 +7826,7 @@ Status: proposed, not yet edited.
 ## 1871. Feynman diagram
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1872. Chinese remainder theorem
+- The introduction dates the Sunzi Suanjing to the 3rd to 5th century CE, while the History section calls it a 5th-century book; the two should agree. Check against the live text before editing.
+- Status: proposed, not yet edited.

@@ -73403,6 +73403,28 @@ def _h4019():
     plt.tight_layout()
     save('H4019-1-feynman-diagram')
 
+@fig('H4025-1-chinese-remainder')
+def _h4025():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]
+    for x in range(35): a.add_patch(Rectangle((x % 7, 4 - x % 5), .94, .94, fc='#ffd8b8' if x < 9 else '#eef4fd', ec='white')); a.text(x % 7 + .47, 4.47 - x % 5, str(x), ha='center', va='center', fontsize=13)
+    for x in range(4): arrow(a, (x + .68, 4.24 - x), (x + 1.24, 3.7 - x), c=ORANGE, lw=1.6, ms=11)
+    for k in range(7): a.text(k + .47, 5.15, str(k), ha='center', color=BLUE, fontsize=12)
+    for k in range(5): a.text(-.25, 4.47 - k, str(k), va='center', color=RED, fontsize=12)
+    a.text(3.5, 5.6, 'remainder mod 7', ha='center', color=BLUE, fontsize=11); a.text(-.75, 2.5, 'remainder mod 5', va='center', rotation=90, color=RED, fontsize=11); a.set_xlim(-1.1, 7.1); a.set_ylim(-.2, 6); a.set_aspect('equal'); a.axis('off'); a.set_title('5 and 7 coprime: every cell once')
+    b = ax[1]
+    for r in range(4):
+        for c in range(6):
+            v = [x for x in range(24) if x % 4 == r and x % 6 == c]; b.add_patch(Rectangle((c, 3 - r), .94, .94, fc='#cdeccf' if v else '#ffd0d3', ec='white')); b.text(c + .47, 3.47 - r, ', '.join(map(str, v)) if v else 'none', ha='center', va='center', fontsize=11.5 if v else 9.5, color=INK if v else RED)
+    for k in range(6): b.text(k + .47, 4.15, str(k), ha='center', color=BLUE, fontsize=12)
+    for k in range(4): b.text(-.25, 3.47 - k, str(k), va='center', color=RED, fontsize=12)
+    b.text(3, 4.6, 'remainder mod 6', ha='center', color=BLUE, fontsize=11); b.text(-.75, 2, 'remainder mod 4', va='center', rotation=90, color=RED, fontsize=11); b.set_xlim(-1.1, 6.1); b.set_ylim(-.6, 5.2); b.set_aspect('equal'); b.axis('off'); b.set_title('4 and 6 share the factor 2')
+    q = ax[2]; q.axis('off'); q.set_xlim(0, 10); q.set_ylim(0, 10); bx = lambda x, y, s, c, fs=12: q.text(x, y, s, ha='center', va='center', fontsize=fs, bbox=dict(boxstyle='round,pad=.4', fc=c, ec=GREY), zorder=3)
+    bx(5, 9.2, r'$1234\times 567$', '#eef4fd', 14)
+    for x, m, u, v, w in ((1.7, 97, 70, 82, 17), (5, 101, 22, 62, 51), (8.3, 103, 101, 52, 102)): arrow(q, (5, 8.7), (x, 7.2), c=GREY, lw=1.4); bx(x, 6.5, f'mod {m}\n${u}\\times {v}$', '#ffd8b8'); arrow(q, (x, 5.6), (x, 4.6), c=GREY, lw=1.4); bx(x, 4.1, str(w), '#cdeccf', 13); arrow(q, (x, 3.6), (5, 2.2), c=GREY, lw=1.4)
+    bx(5, 1.6, '699678', '#eef4fd', 14); q.text(5, .5, 'only number below 1,009,091 with these remainders', ha='center', fontsize=10); q.set_title('Three small products replace a big one')
+    plt.tight_layout()
+    save('H4025-1-chinese-remainder')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
