@@ -6428,3 +6428,7 @@ Status: proposed, not yet edited.
 ## 1529. John N. Bahcall
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1530. Magnetostriction
+- No errors found.
+- Status: proposed, not yet edited.

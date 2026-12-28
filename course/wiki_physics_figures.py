@@ -66666,6 +66666,24 @@ def _l5448():
     plt.tight_layout()
     save('L5448-1-bahcall')
 
+@fig('L3462-1-magnetostriction')
+def _l3462():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 180, 300); f = 1.5 * (np.cos(np.radians(t)) ** 2 - 1 / 3)
+    a.plot(t, f, color=BLUE, lw=2.5, label='positive: longer along M'); a.plot(t, -f, color=RED, lw=2.5, label='negative (nickel): shorter along M'); a.axhline(0, color='k', lw=0.8); a.axvline(54.7, color='0.6', ls=':'); a.text(56, 0.93, '54.7', fontsize=9)
+    a.set_xticks([0, 45, 90, 135, 180]); a.set_ylim(-1.2, 1.6); a.set_xlabel('angle from the magnetisation (deg)'); a.set_ylabel('strain / |saturation value|'); a.legend(fontsize=9, loc='upper center'); a.set_title('Strain depends on direction')
+    b = ax[1]
+    t = np.linspace(0, 40, 500); b.plot(t, np.cos(2 * np.pi * 50 * t / 1e3), color=BLUE, lw=2, label='magnetisation, 50 Hz'); b.plot(t, np.cos(2 * np.pi * 50 * t / 1e3) ** 2, color=RED, lw=2.5, label='strain, 100 Hz')
+    b.axhline(0, color='k', lw=0.8); b.set_ylim(-1.2, 1.7); b.set_xlabel('time (ms)'); b.legend(fontsize=9, loc='upper center', ncol=2); b.set_title('Why a transformer hums at twice the mains')
+    c = ax[2]
+    n = ['iron', 'nickel', 'cobalt', 'cobalt ferrite', 'Galfenol', 'Terfenol-D']; v = [5, 34, 60, 200, 300, 2000]; col = [RED, RED, RED, RED, BLUE, BLUE]
+    c.barh(n[::-1], v[::-1], color=col[::-1]); c.set_xscale('log'); c.set_xlim(1, 9000)
+    for i, q in enumerate(v[::-1]): c.text(q * 1.12, i, ('-' if col[::-1][i] == RED else '+') + str(q), va='center', fontsize=9)
+    c.set_xlabel('size of saturation strain (parts per million)'); c.set_title('Red: shortens, blue: lengthens')
+    plt.tight_layout()
+    save('L3462-1-magnetostriction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
