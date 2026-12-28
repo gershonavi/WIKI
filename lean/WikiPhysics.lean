@@ -1787,3 +1787,4 @@ import WikiPhysics.FieldEffectTransistor
 import WikiPhysics.RiemannZetaMain
 import WikiPhysics.CosmicMicrowaveBackground
 import WikiPhysics.NaturalNumberMain
+import WikiPhysics.ModularArithmeticMain
