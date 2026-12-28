@@ -1862,3 +1862,4 @@ import WikiPhysics.GeodesicBasics
 import WikiPhysics.TermSymbol
 import WikiPhysics.KaonBasics
 import WikiPhysics.DensityMatrixBasics
+import WikiPhysics.ObservationalAstronomy
