@@ -68424,6 +68424,24 @@ def _l3482():
     plt.tight_layout()
     save('L3482-1-foundation')
 
+@fig('H3042-1-quark')
+def _h3042():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    Q = [('up', 2.16, BLUE), ('down', 4.70, ORANGE), ('strange', 93.5, ORANGE), ('charm', 1273, BLUE), ('bottom', 4183, ORANGE), ('top', 172570, BLUE)]
+    a.bar([q[0] for q in Q], [q[1] for q in Q], color=[q[2] for q in Q], width=.65); a.set_yscale('log'); a.set_ylim(1, 2e6)
+    for i, q in enumerate(Q): a.text(i, q[1] * 1.25, ['2.2 MeV', '4.7 MeV', '94 MeV', '1.27 GeV', '4.18 GeV', '173 GeV'][i], ha='center', fontsize=10)
+    a.axhline(938.3, color=GREY, ls='--'); a.text(-.45, 1080, 'proton 938 MeV', color=GREY, fontsize=10); a.bar([0], [0], color=BLUE, label='charge +2/3'); a.bar([0], [0], color=ORANGE, label='charge -1/3'); a.legend(loc='upper left', fontsize=10); a.set_ylabel('mass (MeV)'); a.set_title('Six quarks, five orders of magnitude')
+    b = ax[1]
+    for n, col, l_ in [(3, RED, 'three colours'), (1, GREY, 'no colour')]: b.plot([1.6, 3.8, 3.8, 10.5, 10.5, 40], [n * 2 / 3, n * 2 / 3, n * 10 / 9, n * 10 / 9, n * 11 / 9, n * 11 / 9], color=col, lw=2.4, label=l_)
+    for k_, (x0, x1, v) in enumerate([(2, 3.6, 2.2), (5, 9, 3.6), (12, 38, 3.9)]): b.fill_between([x0, x1], v - .1, v + .1, color=INK, alpha=.55, lw=0, label='typical measured level (rounded)' if k_ == 0 else None)
+    b.set_xscale('log'); b.set_xticks([2, 5, 10, 20, 40]); b.set_xticklabels([2, 5, 10, 20, 40]); b.minorticks_off(); b.text(4., .55, 'charm opens', fontsize=10); b.text(11, .8, 'bottom opens', fontsize=10); b.set_ylim(0, 5.6); b.legend(fontsize=10, loc='upper left'); b.set_xlabel('collision energy (GeV)'); b.set_ylabel('R = hadrons / muon pairs'); b.set_title('Counting quarks and colours')
+    d = ax[2]; q = np.logspace(np.log10(2), 3.3, 300); inv = lambda q, M, aM, nf: 1 / (1 / aM + (33 - 2 * nf) / (12 * np.pi) * np.log(q ** 2 / M ** 2)); a5 = inv(4.18, 91.19, .118, 5)
+    y = np.where(q > 4.18, inv(q, 91.19, .118, 5), inv(q, 4.18, a5, 4)); d.semilogx(q, y, color=BLUE, lw=2.6)
+    for x0, n_, dx, dy in [(10, '10 GeV: 0.17', 1.15, .008), (91.19, 'Z boson: 0.118', 1.15, .008), (1000, '1 TeV: 0.088', .9, .013)]: v = inv(x0, 91.19, .118, 5); d.plot(x0, v, 'o', color=RED, ms=9); d.text(x0 * dx, v + dy, n_, fontsize=10.5, ha='left' if x0 < 500 else 'center')
+    d.annotate('confinement', (2.1, .245), (4, .285), arrowprops=dict(arrowstyle='->', color=INK), fontsize=11); d.set_ylim(.05, .32); d.set_xlabel('energy (GeV)   →   shorter distance'); d.set_ylabel(r'strength of the strong force $\alpha_s$'); d.set_title('Asymptotic freedom (one-loop formula)')
+    plt.tight_layout()
+    save('H3042-1-quark')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
