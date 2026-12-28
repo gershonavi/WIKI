@@ -6508,3 +6508,7 @@ Status: proposed, not yet edited.
 ## 1549. Transition metal
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1550. Diffeomorphism
+- No errors found (formulas were not visible in the copy that was read).
+- Status: proposed, not yet edited.

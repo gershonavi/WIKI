@@ -67071,6 +67071,20 @@ def _h2040():
     plt.tight_layout()
     save('H2040-1-transition-metals')
 
+@fig('H1032-1-diffeomorphism')
+def _h1032():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; x = np.linspace(-1.3, 1.3, 400)
+    a.plot(x, x ** 3, color=RED, lw=2.5, label='x^3'); a.plot(x ** 3, x, color=RED, lw=2, ls='--', label='its inverse: vertical at 0'); a.plot(x, x + x ** 3, color=BLUE, lw=2.5, label='x + x^3'); a.plot(x + x ** 3, x, color=BLUE, lw=2, ls='--', label='its inverse: smooth'); a.plot(0, 0, 'o', color='k'); a.set_xlim(-1.6, 1.6); a.set_ylim(-1.6, 1.6); a.set_aspect('equal'); a.legend(fontsize=8.5, loc='upper left'); a.set_xlabel('input'); a.set_ylabel('output'); a.set_title('Smooth and invertible is not enough')
+    b = ax[1]; g = np.linspace(-3, 3, 13); s = np.linspace(-3, 3, 200)
+    F = lambda X, Y: (X + .6 * np.sin(Y), Y + .6 * np.sin(X))
+    for v in g:
+        b.plot(*F(0 * s + v, s), color=BLUE, lw=1.3); b.plot(*F(s, 0 * s + v), color=RED, lw=1.3)
+    b.set_aspect('equal'); b.set_title('A grid after (x + 0.6 sin y, y + 0.6 sin x)'); b.set_xticks([]); b.set_yticks([])
+    c_ = ax[2]; q = np.array([[.1, .1], [.45, .1], [.45, .45], [.1, .45]]); u, v = np.meshgrid(np.linspace(.1, .45, 260), np.linspace(.1, .45, 260)); X, Y = (2 * u + v) % 1, (u + v) % 1
+    c_.plot(X.ravel(), Y.ravel(), ',', color=RED, alpha=.5, rasterized=True); c_.add_patch(plt.Polygon(q, color=BLUE, alpha=.55)); c_.add_patch(plt.Rectangle((0, 0), 1, 1, fill=False, lw=1.5)); c_.text(.275, .275, 'before', ha='center', va='center', color='w', fontweight='bold'); c_.text(.72, .60, 'after', color=RED, ha='center', fontweight='bold', bbox=dict(fc='w', ec='none', alpha=.8)); c_.set_xlim(-.02, 1.02); c_.set_ylim(-.02, 1.02); c_.set_aspect('equal'); c_.set_title('Cat map on the torus: area is preserved')
+    plt.tight_layout()
+    save('H1032-1-diffeomorphism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
