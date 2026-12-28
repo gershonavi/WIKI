@@ -15,6 +15,7 @@ import Mathlib
 * `forster`, `brus`: the remaining numbers.
 
 The Cu₂O parameters (92 meV, 0.23, 1.11 nm) and the CdSe parameters are literature values quoted from memory.
+* `bohr_radius_rule`: k/r² = μv²/r and μvr = nħ give μ·k·r = (nħ)²; `ionising_field`, `diffusion_length`: the added worked examples.
 -/
 
 namespace WikiPhysics.ExcitonBasics
@@ -95,6 +96,20 @@ theorem brus :
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact brus_aux _ _ _ _ _ 0.0419 0.0420 0.0808 0.0809 q1 q2 (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem bohr_radius_rule (k μ v r L : ℝ) (hr : r ≠ 0) (h1 : k / r ^ 2 = μ * v ^ 2 / r) (h2 : μ * v * r = L) :
+    μ * k * r = L ^ 2 := by
+  have h3 : k = μ * v ^ 2 * r := by
+    have h4 : k / r ^ 2 * r ^ 2 = μ * v ^ 2 / r * r ^ 2 := by rw [h1]
+    have h5 : k / r ^ 2 * r ^ 2 = k := div_mul_cancel₀ k (pow_ne_zero 2 hr)
+    have h6 : μ * v ^ 2 / r * r ^ 2 = μ * v ^ 2 * r := by
+      first | (field_simp; done) | (field_simp; ring)
+    rw [h5, h6] at h4; exact h4
+  rw [h3, ← h2]; ring
+
+theorem ionising_field : (3.0e5 : ℝ) < 4.17e-3 / 13.5e-9 ∧ (4.17e-3 : ℝ) / 13.5e-9 < 3.1e5 := by constructor <;> norm_num
+
+theorem diffusion_length : (1e-3 : ℝ) * 1e-9 = (1e-6) ^ 2 := by norm_num
 
 end
 
