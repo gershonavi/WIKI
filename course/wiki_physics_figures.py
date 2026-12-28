@@ -69128,6 +69128,28 @@ def _h2057():
     plt.tight_layout()
     save('H2057-1-square-metre')
 
+@fig('L2347-1-london-depth')
+def _l2347():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 400, 300)
+    for l, e, c, n in ((126.1, 4.2, BLUE, 'current along a: 126 nm'), (105.5, 4.0, RED, 'current along b: 106 nm')):
+        ax[0].fill_between(x, np.exp(-x / (l - e)), np.exp(-x / (l + e)), color=c, alpha=0.2); ax[0].plot(x, np.exp(-x / l), color=c, lw=2.5, label=n); ax[0].plot([l], [np.exp(-1)], 'o', color=c, ms=8)
+    ax[0].axhline(np.exp(-1), color='gray', ls=':'); ax[0].text(300, 0.39, '1/e = 37%', fontsize=10, color='gray'); ax[0].set_xlabel('depth (nm)'); ax[0].set_ylabel('field / surface field'); ax[0].set_title('YBCO crystal'); ax[0].legend(fontsize=10)
+    t = np.linspace(0.001, 1, 200); u = np.linspace(-14, 14, 1401)
+    def rho(t, d0, nodal):
+        ph = np.linspace(0, np.pi / 2, 91) if nodal else np.array([0.0])
+        g = d0 * np.tanh(1.74 * np.sqrt(max(1 / t - 1, 0))) * (np.abs(np.cos(2 * ph)) if nodal else 1)
+        E = np.linspace(0, 40 * t, 4000)[:, None]
+        q = np.sqrt(E ** 2 + g ** 2); f = 1 / (4 * t * np.cosh(np.minimum(q / (2 * t), 300)) ** 2)
+        return 1 - 2 * np.mean(np.sum(f, axis=0) * (E[1, 0] - E[0, 0]))
+    ax[1].plot(t, [rho(s, 1.764, False) for s in t], color=BLUE, lw=2.5, label='full gap (BCS)'); ax[1].plot(t, [rho(s, 2.14, True) for s in t], color=RED, lw=2.5, label='gap with nodes (d-wave)'); ax[1].plot(t, 1 - t ** 4, color='gray', ls='--', lw=2, label='1 - (T/Tc)^4')
+    ax[1].set_xlabel('T / Tc'); ax[1].set_ylabel('superfluid density, (lambda0/lambda)^2'); ax[1].set_title('Temperature shows the gap'); ax[1].legend(fontsize=10, loc='lower left'); ax[1].set_ylim(0, 1.05)
+    d = np.logspace(0, 2, 200)
+    ax[2].loglog(d, 2 * 90 ** 2 / d / 1000, color=BLUE, lw=2.5); ax[2].axhline(0.09, color='gray', ls='--'); ax[2].text(1.2, 0.1, 'bulk depth 90 nm', color='gray', fontsize=10); ax[2].plot([5], [3.24], 'o', color=RED, ms=8); ax[2].text(5.6, 3.6, '5 nm film: 3.2 micrometre', color=RED, fontsize=10)
+    ax[2].set_xlabel('film thickness (nm)'); ax[2].set_ylabel('Pearl length (micrometre)'); ax[2].set_title('Thin films screen badly')
+    plt.tight_layout()
+    save('L2347-1-london-depth')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

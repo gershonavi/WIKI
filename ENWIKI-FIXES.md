@@ -6916,3 +6916,7 @@ Status: proposed, not yet edited.
 ## 1649. Square metre
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1650. London penetration depth
+- The text says that the muon spin depolarization rate σ(T) "is proportional to λ²(T)". In the vortex state the second moment of the field distribution scales as Φ₀²/λ⁴, so the Gaussian rate is proportional to 1/λ²(T), i.e. to the superfluid density.
+- Status: proposed, not yet edited.
