@@ -66585,6 +66585,24 @@ def _l2331():
     plt.tight_layout()
     save('L2331-1-ghz-state')
 
+@fig('L3461-1-ricci')
+def _l3461():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for n, c in ((2, GREEN), (3, BLUE), (4, RED)): T = 4 / (2 * (n - 1)); t = np.linspace(0, T, 500); a.plot(t, np.sqrt(np.clip(4 - 2 * (n - 1) * t, 0, None)), color=c, lw=2.5, label=f'sphere, n = {n}')
+    t = np.linspace(0, 2.2, 100); a.plot(t, np.sqrt(4 + 4 * t), 'k--', lw=2, label='hyperbolic, n = 3'); a.plot(0.75, 1, 'o', color='k'); a.text(0.8, 1.02, 'r = 1 at t = 0.75', fontsize=9)
+    a.set_ylim(0, 4.4); a.set_xlabel('time t'); a.set_ylabel('radius r'); a.legend(fontsize=9, loc='upper left'); a.set_title('Round spaces under the flow')
+    b = ax[1]
+    x = np.linspace(-np.pi, np.pi, 400)
+    for t, c in ((0, RED), (0.1, '#e08a2e'), (0.4, GREEN), (1.5, BLUE)): b.plot(x, 0.6 * np.exp(-t) * np.cos(x) + 0.35 * np.exp(-25 * t) * np.cos(5 * x) + 0.25 * np.exp(-9 * t) * np.cos(3 * x), color=c, lw=2.2, label=f't = {t}')
+    b.set_xlabel('position'); b.set_ylabel('u (logarithm of the scale)'); b.legend(fontsize=9); b.set_title('Bumps fade; small ones first')
+    c = ax[2]
+    t = np.linspace(0, 1, 100)
+    for chi, col, n in ((2, BLUE, 'sphere'), (0, 'k', 'torus'), (-2, GREEN, 'two handles'), (-4, RED, 'three handles')): c.plot(t, 8 * np.pi - 4 * np.pi * chi * t, color=col, lw=2.5, label=f'{n}, chi = {chi}')
+    c.set_ylim(0, 80); c.set_xlabel('time t'); c.set_ylabel('area'); c.legend(fontsize=9); c.set_title('Area of any closed surface')
+    plt.tight_layout()
+    save('L3461-1-ricci')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

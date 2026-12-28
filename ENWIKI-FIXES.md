@@ -6412,3 +6412,7 @@ Status: proposed, not yet edited.
 ## 1525. Greenberger–Horne–Zeilinger state
 - The history section credits the first laboratory observation of GHZ correlations to Pan et al., ''Nature'' 403, 515 (2000). The same group had already reported three-photon GHZ entanglement a year earlier: D. Bouwmeester, J.-W. Pan, M. Daniell, H. Weinfurter, A. Zeilinger, "Observation of three-photon Greenberger–Horne–Zeilinger entanglement", ''Phys. Rev. Lett.'' 82, 1345 (1999), arXiv:quant-ph/9810035. The 2000 paper is the first ''test of nonlocality'' with that state. Suggested: "first observed in 1999, and used for a test of local realism in 2000".
 - Status: proposed, not yet edited.
+
+## 1526. Ricci flow
+- No errors found.
+- Status: proposed, not yet edited.
