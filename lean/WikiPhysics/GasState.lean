@@ -7,6 +7,8 @@ import WikiPhysics.Basic
   `sound_within_error_bar`: √(γRT/M) lies inside.
 * `kinetic_energy`: pV = N m v²/3 and pV = N k T give m v²/2 = 3kT/2.
 * `number_density`, `nitrogen_speed`, `pressure_check`, `molar_volume`, `free_path`, `pump`, `vdw`, `tyre`: worked numbers.
+* `virial_exact`: Z − 1 of van der Waals without approximation. `boyle`: the two corrections cancel at T = a/(Rb). `co2_second`: the CO₂ example.
+* `lennard_jones_min`: the well depth is ε, reached at (σ/r)⁶ = 1/2. `half_box`: 16 arrangements; ln 2 bounds give the entropy 5.76 J/K.
 -/
 
 namespace WikiPhysics.GasState
@@ -60,6 +62,34 @@ theorem sound_within_error_bar : 330.9 ≤ cTheory ∧ cTheory ≤ 331.9 ∧ |cT
     unfold cTheory; rw [Real.sqrt_le_left (by norm_num)]; unfold R kB NA; norm_num
   refine ⟨a, b, ?_⟩
   rw [abs_le]; constructor <;> linarith
+
+theorem virial_exact (V a b RT : ℝ) (hV : V ≠ 0) (hb : V - b ≠ 0) (hR : RT ≠ 0) :
+    (RT / (V - b) - a / V ^ 2) * V / RT - 1 = b / (V - b) - a / (RT * V) := by
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem boyle (a b R : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hR : R ≠ 0) : b - a / (R * (a / (R * b))) = 0 := by
+  have e : R * (a / (R * b)) = a / b := by first | (field_simp; done) | (field_simp; ring)
+  rw [e, div_div_eq_mul_div, mul_div_cancel_left₀ _ ha, sub_self]
+
+theorem co2_second : |(4.27e-5 - 0.364 / (8.314 * 300) : ℝ) - (-1.03e-4)| < 0.01e-4 ∧ |(0.364 / (8.314 * 4.27e-5) : ℝ) - 1025| < 1 := by
+  refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
+
+theorem lennard_jones_min (ep y : ℝ) (he : 0 < ep) : -ep ≤ 4 * ep * (y ^ 2 - y) ∧ 4 * ep * ((1 / 2 : ℝ) ^ 2 - 1 / 2) = -ep := by
+  constructor
+  · nlinarith [mul_nonneg he.le (sq_nonneg (y - 1 / 2))]
+  · ring
+
+theorem half_box : Nat.choose 4 0 = 1 ∧ Nat.choose 4 1 = 4 ∧ Nat.choose 4 2 = 6 ∧ 2 ^ 4 = 16 := by decide
+
+theorem free_expansion : |8.314 * Real.log 2 - 5.76| < 0.01 := by
+  have h1 := Real.log_two_gt_d9
+  have h2 := Real.log_two_lt_d9
+  rw [abs_lt]; constructor <;> linarith
+
+theorem reynolds : |(1 * 0.005 / 1.5e-5 : ℝ) - 333| < 1 ∧ (3 * 0.3 / 1.5e-5 : ℝ) = 60000 := by
+  constructor
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
 
 end
 
