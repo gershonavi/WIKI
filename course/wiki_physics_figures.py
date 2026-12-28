@@ -69575,6 +69575,20 @@ def _h2061():
     plt.tight_layout()
     save('H2061-1-golden-rule')
 
+@fig('L2357-1-babar')
+def _l2357():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(-8, 8, 600); g = np.exp(-np.abs(t) / 1.52) / 4 / 1.52
+    ax[0].plot(t, g * (1 + 0.687 * np.sin(0.51 * t)), color=RED, lw=2.5, label='starts as anti-B'); ax[0].plot(t, g * (1 - 0.687 * np.sin(0.51 * t)), color=BLUE, lw=2.5, label='starts as B')
+    ax[0].set_xlabel('time difference (ps)'); ax[0].set_ylabel('decay rate (1/ps)'); ax[0].set_title('B to J/psi K_S, perfect detector'); ax[0].legend(fontsize=10)
+    e = [1999.81, 2000.82, 2001.09, 2002.49, 2002.94, 2003.48, 2003.71, 2004.58, 2005.29, 2006.63, 2007.07, 2007.67, 2007.95, 2008.27]; l = [22.93, 68.19, 34.72, 109.60, 146.61, 86.06, 45.60]; x, y, s = [], [], 0
+    for i in range(7): x += [e[2 * i], e[2 * i + 1]]; y += [s, s + l[i]]; s += l[i]
+    ax[1].plot(x, y, color=BLUE, lw=2.5); ax[1].fill_between(x, y, color=BLUE, alpha=0.15); ax[1].text(2000, 440, 'total 514 per fb', fontsize=12); ax[1].set_xlabel('year'); ax[1].set_ylabel('integrated luminosity (1/fb)'); ax[1].set_title('Seven runs')
+    ax[2].axvspan(0.249, 0.255, color=GREEN, alpha=0.6, label='Standard Model, 0.252 +/- 0.003'); ax[2].errorbar([0.332], [1], xerr=[0.042], fmt='none', ecolor=RED, elinewidth=1.5, capsize=6); ax[2].errorbar([0.332], [1], xerr=[0.030], fmt='o', color=RED, ms=9, elinewidth=4, label='BaBar 2012 (thick: quadrature sum)')
+    ax[2].set_ylim(0.5, 1.9); ax[2].set_yticks([]); ax[2].set_xlim(0.22, 0.4); ax[2].set_xlabel('R(D*): tau decays / light-lepton decays'); ax[2].set_title('An open hint'); ax[2].legend(fontsize=10, loc='upper right')
+    plt.tight_layout()
+    save('L2357-1-babar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
