@@ -1779,3 +1779,4 @@ import WikiPhysics.KAMTheorem
 import WikiPhysics.FunctionalDerivative
 import WikiPhysics.GellMannMatrices
 import WikiPhysics.FeshbachResonance
+import WikiPhysics.HubbardModel
