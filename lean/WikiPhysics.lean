@@ -1746,3 +1746,4 @@ import WikiPhysics.JosephsonEffectBasics
 import WikiPhysics.EulerTotientBasics
 import WikiPhysics.UnitaryOperator
 import WikiPhysics.BooleanSatisfiability
+import WikiPhysics.DedekindZeta
