@@ -3,7 +3,7 @@ import WikiPhysics.Basic
 /-!
 # Color temperature (טמפרטורת צבע)
 
-**Experimental axiom:** the solar irradiance at 1 au, `1361 ± 1 W/m²` (a standard value quoted from memory; the
+**Experimental axiom:** the solar irradiance at 1 au, `1361 ± 1 W/m²` (a standard value; the
 bar is **ours**, somewhat wider than published uncertainties).
 * `solar_effective_within_error_bar`: a black body of 5772 K with the solar radius gives an irradiance in the bar;
 * `solar_colour_outside_error_bar`: the colour temperature 5900 K, used as if it were an effective
@@ -20,6 +20,8 @@ Exact checks:
   3.5136 gives 2800 K to 0.1 %.
 
 Not checked: colour matching functions, the Planckian locus and the figure.
+* The irradiance 1361 was looked up: SORCE/TIM gives 1360.8 ± 0.5 W/m² (Kopp and Lean 2011). `solar_published_bar`: the same black body lies inside the published bar as well.
+* `ratio_sensitivity`: dT/T = −(T/C) dQ/Q; `d65_uv`: (u, v) of D65 and its distance from the 6504 K black body (locus point from numerical integration, decimal input). `just_noticeable`: 5.5 mired in kelvin.
 -/
 
 namespace WikiPhysics.ColorTemperature
@@ -75,6 +77,35 @@ theorem two_colour : (9837 : ℝ) < 1.438777e7 * (1 / 450 - 1 / 650) ∧
     (2797 : ℝ) < 1.438777e7 * (1 / 450 - 1 / 650) / 3.5136 ∧
     1.438777e7 * (1 / 450 - 1 / 650) / 3.5136 < (2803 : ℝ) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
+
+axiom irrTIM : ℝ
+axiom irrTIM_measured : (pm 1360.8 0.5).mem irrTIM
+
+theorem solar_published_bar : (pm 1360.8 0.5).mem (irr 5772) := by
+  constructor
+  · show (1360.8 : ℝ) - 0.5 ≤ irr 5772
+    unfold irr; norm_num
+  · show irr 5772 ≤ (1360.8 : ℝ) + 0.5
+    unfold irr; norm_num
+
+theorem ratio_sensitivity (C T : ℝ) (hT : T ≠ 0) : HasDerivAt (fun s => C * s⁻¹) (-(C / T ^ 2)) T := by
+  have h := (hasDerivAt_inv hT).const_mul C
+  convert h using 1
+  rw [mul_neg, div_eq_mul_inv]
+
+theorem sensitivity_values : |(2800 ^ 2 / 9838 * 0.01 : ℝ) - 8| < 0.1 ∧ |(6500 ^ 2 / 9838 * 0.01 : ℝ) - 43| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+
+theorem d65_uv : |(4 * 0.3127 / (-2 * 0.3127 + 12 * 0.3290 + 3) : ℝ) - 0.1978| < 0.0001 ∧ |(6 * 0.3290 / (-2 * 0.3127 + 12 * 0.3290 + 3) : ℝ) - 0.3122| < 0.0001 ∧
+    (0.0031 : ℝ) ^ 2 < (0.2004 - 0.1978) ^ 2 + (0.3122 - 0.3104) ^ 2 ∧ (0.2004 - 0.1978) ^ 2 + (0.3122 - 0.3104) ^ 2 < (0.0033 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [abs_lt]; constructor <;> norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+  · norm_num
+  · norm_num
+
+theorem just_noticeable : |(5.5 * 2700 ^ 2 / 1e6 : ℝ) - 40| < 0.2 ∧ |(5.5 * 6500 ^ 2 / 1e6 : ℝ) - 232| < 1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
