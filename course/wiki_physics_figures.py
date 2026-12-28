@@ -69150,6 +69150,26 @@ def _l2347():
     plt.tight_layout()
     save('L2347-1-london-depth')
 
+@fig('L3488-1-strained')
+def _l3488():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for i in range(6): a.plot([0.1 + i * 0.27, 0.32 + i * 0.27], [0, 0], color='0.4', lw=5)
+    for i in range(4): a.plot([2.6 + i * 0.27, 2.82 + i * 0.27], [41, 41], color=BLUE, lw=5)
+    for i in range(2): a.plot([2.87 + i * 0.27, 3.09 + i * 0.27], [-82, -82], color=RED, lw=5)
+    a.plot([1.75, 2.55], [0, 41], 'k:', lw=1.2); a.plot([1.75, 2.8], [0, -82], 'k:', lw=1.2); a.annotate('', (3.9, 41), (3.9, -82), arrowprops=dict(arrowstyle='<->', lw=1.8)); a.text(4.0, -20, '123 meV', va='center', fontsize=12)
+    a.text(0.88, 12, 'six equal valleys', ha='center', fontsize=11); a.text(3.1, 52, 'four in-plane valleys', ha='center', fontsize=11, color=BLUE); a.text(3.1, -105, 'two valleys along z', ha='center', fontsize=11, color=RED)
+    a.set_xlim(0, 5); a.set_ylim(-125, 80); a.set_xticks([0.88, 3.1]); a.set_xticklabels(['relaxed', 'strained'], fontsize=11); a.set_ylabel('energy (meV)'); a.set_title('Strain splits the valleys')
+    b = ax[1]
+    x = np.linspace(0, 0.35, 200); e = (0.200 * x + 0.027 * x ** 2) / 5.431; dE = 9.16 * e * (1 + 128 / 166); f = 1 / (1 + 2 * np.exp(-dE / 0.02585))
+    b.plot(100 * x, 100 * f, color=RED, lw=2.8); b.plot(20, 100 * f[np.argmin(abs(x - 0.2))], 'ko', ms=8); b.text(20.8, 92.5, '98%', fontsize=12); b.axhline(100 / 3, color='0.6', ls='--', lw=1.3); b.text(12, 35, 'one third: no strain', fontsize=10, color='0.3'); b.set_ylim(25, 104); b.set_xlabel('germanium in the substrate (%)'); b.set_ylabel('electrons in the two lower valleys (%)'); b.set_title('Room-temperature population')
+    c = ax[2]
+    c.bar([0, 1, 2], [1, 1.359, 1.7], color=['0.6', BLUE, RED], alpha=0.85); c.errorbar([2], [1.7], yerr=[0.1], color='k', capsize=6, lw=1.8)
+    for i, t in enumerate(('1.00', '1.36', '1.7')): c.text(i, (1, 1.359, 1.83)[i] + 0.03, t, ha='center', fontsize=12)
+    c.set_xticks([0, 1, 2]); c.set_xticklabels(['relaxed', 'lighter mass\nonly', 'measured\n(typical)']); c.set_ylim(0, 2.1); c.set_ylabel('electron mobility (relative)'); c.set_title('Two sources of speed')
+    plt.tight_layout()
+    save('L3488-1-strained')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
