@@ -7215,3 +7215,8 @@ Status: proposed, not yet edited.
 ## 1722. Photon sphere
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1723. Neutron flux
+- "Natural neutron flux" gives 10^5 to 10^11 cm^-2 s^-1 for the s-process in AGB stars. With capture cross sections of about 0.1 barn, even 10^11 would mean one capture per about three million years; the quoted range corresponds to neutron densities in cm^-3, and the flux n·v at keV energies is larger by a factor of about 10^8. (Check a source before editing.)
+- The sentence saying that the 2015 thunderstorm result was considered invalid "by the original investigators" cites a comment by other authors (Gurevich and Ptitsyn).
+- Status: proposed, not yet edited.

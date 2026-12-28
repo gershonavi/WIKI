@@ -70591,6 +70591,24 @@ def _l4465():
     plt.tight_layout()
     save('L4465-1-photon-sphere')
 
+@fig('L4471-1-neutron-flux')
+def _l4471():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    d = [('sea level', 1e-2, 'gray'), ('e_LiBANS source', 1.8e6, GREEN), ('reactor vessel (fast)', 6.4e10, BLUE), ('power reactor (thermal)', 3.5e13, BLUE), ('strong research reactor', 1e15, BLUE), ('s-process in a red giant', 2e16, RED), ('r-process', 1e32, RED)]
+    for i, (t, v, col) in enumerate(d): a.barh(i, np.log10(v) + 4, left=-4, color=col, height=0.6); a.text(np.log10(v) + 0.5 if v < 1e20 else np.log10(v) - 0.5, i, t, va='center', ha='left' if v < 1e20 else 'right', fontsize=9.5, color='k' if v < 1e20 else 'white')
+    a.set_yticks([]); a.set_xlim(-4, 34); a.set_xlabel('log₁₀ of the flux (cm⁻² s⁻¹)'); a.set_title('From background to exploding stars')
+    b = ax[1]
+    t = np.linspace(0, 14, 200); b.plot(t, 1 - 0.5**(t / 2.6941), color=BLUE, lw=2.4); b.axhline(1, color=RED, ls='--', lw=1.4)
+    b.text(0.3, 1.03, 'saturation: production = decay', color=RED, fontsize=10); b.plot([2.6941], [0.5], 'o', color='k'); b.text(3.0, 0.46, 'one half-life: half')
+    b.set_ylim(0, 1.15); b.set_xlabel('days in the neutron field'); b.set_ylabel('activity of gold-198 / saturation'); b.set_title('Measuring with a gold foil')
+    c = ax[2]
+    x = np.linspace(-0.5, 0.5, 200); c.plot(x, np.cos(np.pi * x), color=BLUE, lw=2.4, label='bare slab'); c.axhline(2 / np.pi, color='gray', ls=':', label='its average: 0.64 of the peak')
+    f = np.where(np.abs(x) < 0.36, 1, np.cos(np.pi * (np.abs(x) - 0.36) / 0.28)); c.plot(x, 0.8 * f, color=GREEN, lw=2, ls='--', label='flattened core (sketch)')
+    c.set_ylim(0, 1.35); c.set_xlabel('position / thickness'); c.set_ylabel('flux (relative)'); c.legend(fontsize=9, loc='upper right'); c.set_title('Flux shape in a reactor')
+    plt.tight_layout()
+    save('L4471-1-neutron-flux')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
