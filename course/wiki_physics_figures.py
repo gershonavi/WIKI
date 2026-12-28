@@ -68070,6 +68070,22 @@ def _h3037():
     plt.tight_layout()
     save('H3037-1-froude')
 
+@fig('H3038-1-hydrocarbon')
+def _h3038():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    n = np.arange(1, 13); T = [-161.5, -88.6, -42.1, -.5, 36.1, 68.7, 98.4, 125.7, 150.8, 174.1, 195.9, 216.3]
+    a.plot(n, T, 'o-', color=BLUE, lw=2, ms=7); a.axhline(20, color=GREY, ls='--'); a.text(12.3, 27, 'room temperature', color=GREY, ha='right', fontsize=10)
+    for i, s, dx, dy in [(1, 'methane', .3, -6), (3, 'propane', .3, -12), (4, 'butane', .3, -16), (8, 'octane', .3, -16), (12, 'dodecane', -.2, 12)]: a.text(i + dx, T[i - 1] + dy, s, fontsize=10.5, ha='left' if i < 12 else 'right')
+    a.plot([5, 5], [27.8, 9.5], 's', color=ORANGE, ms=6); a.text(5.25, 1, 'branched pentanes', color=ORANGE, fontsize=10); a.set_xlabel('number of carbon atoms'); a.set_ylabel('boiling point (°C)'); a.set_title('Longer chain, higher boiling point')
+    b = ax[1]; I = [1, 1, 1, 2, 3, 5, 9, 18, 35, 75, 159, 355, 802, 1858, 4347, 10359, 24894, 60523, 148284, 366319]; b.semilogy(range(1, 21), I, 'o-', color=GREEN, lw=1.8)
+    for i in (5, 8, 10, 20): b.text(i + .4 if i < 20 else i - .5, I[i - 1] * (.55 if i < 20 else 1.05), f'{I[i - 1]:,}', fontsize=10.5, ha='left' if i < 20 else 'right')
+    b.set_xticks([1, 5, 10, 15, 20]); b.set_xlabel('number of carbon atoms'); b.set_ylabel('number of structural isomers'); b.set_title('One formula, many molecules')
+    d = ax[2]; nm = ['methane\nH:C = 4', 'octane\nH:C = 2.25', 'carbon\n(coal, roughly)']; v = [54.9, 69.4, 111.7]; d.bar(nm, v, color=[BLUE, ORANGE, INK], width=.6)
+    for i, x in enumerate(v): d.text(i, x + 2, f'{x:.0f}', ha='center', fontsize=12)
+    d.set_ylabel('CO$_2$ released (g per MJ of heat)'); d.set_ylim(0, 128); d.set_title('More hydrogen, less carbon dioxide')
+    plt.tight_layout()
+    save('H3038-1-hydrocarbon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
