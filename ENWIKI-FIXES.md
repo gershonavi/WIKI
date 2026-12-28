@@ -7122,3 +7122,7 @@ Status: proposed, not yet edited.
 ## 1699. Mermin–Wagner theorem
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1700. Hydrogen-like atom
+- No errors found.
+- Status: proposed, not yet edited.

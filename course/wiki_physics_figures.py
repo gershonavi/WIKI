@@ -70090,6 +70090,28 @@ def _l4468():
     plt.tight_layout()
     save('L4468-1-su2')
 
+@fig('L4469-1-hydrogen-like-atom')
+def _l4469():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for i, (Z, col, t) in enumerate([(1, BLUE, 'H'), (2, GREEN, 'He⁺'), (3, RED, 'Li²⁺')]):
+        for n in range(1, 7):
+            e = -13.606 * Z**2 / n**2; a.plot([i - 0.35, i + 0.35], [e, e], color=col, lw=2)
+            if n == 1: a.text(i, e - 6, f'{-e:.1f} eV', ha='center', color=col)
+        a.text(i, 6, t, ha='center', fontsize=13, color=col)
+    a.axhline(0, color='gray', lw=0.8, ls=':'); a.set_xticks([]); a.set_ylim(-135, 18); a.set_ylabel('energy (eV)'); a.set_title('The same ladder, stretched by Z²')
+    b = ax[1]
+    v = [438889.09 - 438908.88, 438912.47 - 438908.88]
+    b.bar([0, 1], v, 0.5, color=[RED, BLUE]); b.axhline(0, color=GREEN, lw=2.4, label='measured: 438,908.88 cm⁻¹')
+    b.text(0, v[0] - 1.6, f'{v[0]:.1f}', ha='center'); b.text(1, v[1] + 0.6, f'+{v[1]:.1f}  (Lamb shift)', ha='center')
+    b.set_xticks([0, 1]); b.set_xticklabels(['Bohr and\nSchrödinger', 'Dirac']); b.set_ylim(-25, 11); b.set_xlim(-0.6, 1.7); b.set_ylabel('theory − experiment (cm⁻¹)'); b.legend(fontsize=9, loc='upper left'); b.set_title('Ionisation energy of He⁺')
+    c = ax[2]
+    n = np.array([1.59, 1.63, 1.77, 1.81, 1.87]); nm = ['Li 2s', 'Na 3s', 'K 4s', 'Rb 5s', 'Cs 6s']; N = np.array([2, 3, 4, 5, 6]); m = [5.392, 5.139, 4.341, 4.177, 3.894]
+    x = np.arange(5); c.bar(x - 0.2, 13.606 / N**2, 0.38, color='lightgray', label='hydrogen with the same n'); c.bar(x + 0.2, 13.606 / n**2, 0.38, color=BLUE, label='with the quantum defect'); c.plot(x + 0.2, m, 'o', color=RED, label='measured')
+    c.set_xticks(x); c.set_xticklabels(nm); c.set_ylabel('binding energy (eV)'); c.set_ylim(0, 7.4); c.legend(fontsize=9); c.set_title('Alkali metals: almost hydrogen')
+    plt.tight_layout()
+    save('L4469-1-hydrogen-like-atom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
