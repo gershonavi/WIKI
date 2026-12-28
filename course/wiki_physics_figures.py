@@ -69589,6 +69589,28 @@ def _l2357():
     plt.tight_layout()
     save('L2357-1-babar')
 
+@fig('L4459-1-phosphorescence')
+def _l4459():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    E = np.linspace(0.05, 1.3, 300)
+    for T, col in [(250, BLUE), (300, GREEN), (350, RED)]: a.semilogy(E, np.exp(E / (8.617e-5 * T)) / 1e9, color=col, lw=2.2, label=f'{T} K')
+    a.axvspan(0.6, 0.7, color='gold', alpha=0.35)
+    for y, t in [(1, '1 second'), (3600, '1 hour'), (3.15e7, '1 year')]: a.axhline(y, color='gray', lw=0.7, ls=':'); a.text(0.06, y * 1.6, t, fontsize=9, color='gray')
+    a.set_ylim(1e-9, 1e13); a.set_xlabel('trap depth (eV)'); a.set_ylabel('mean waiting time (s), 10⁹ attempts/s'); a.legend(fontsize=9, loc='lower right'); a.set_title('Too shallow, just right, too deep')
+    b = ax[1]
+    t = np.logspace(0, 4, 300)
+    b.loglog(t, np.exp(-(t - 1) / (540 / np.log(10))), color=BLUE, lw=2.2, label='one trap depth: exponential')
+    b.loglog(t, 60 / t / 60, color=RED, lw=2.2, label='many trap depths: 1/t')
+    b.set_ylim(1e-6, 2); b.set_xlabel('time after switching off (s)'); b.set_ylabel('brightness (relative)'); b.legend(fontsize=9, loc='lower left'); b.set_title('Why the glow has a long tail')
+    c = ax[2]
+    c.bar([0, 1], [0.25, 0.75], 0.5, color=[BLUE, 'lightgray'])
+    c.errorbar([0.33], [0.22], yerr=[0.03], fmt='o', color=GREEN, capsize=5, ms=8, label='measured: 22 ± 3 % (Baldo et al., 1999)')
+    c.text(0, 0.1, '1 state', ha='center', color='white', fontsize=11); c.text(1, 0.35, '3 states', ha='center', fontsize=11)
+    c.set_xticks([0, 1]); c.set_xticklabels(['singlet\n(fluorescence)', 'triplet\n(phosphorescence)']); c.set_xlim(-0.5, 1.5); c.set_ylim(0, 1); c.set_ylabel('share of electron–hole pairs'); c.legend(fontsize=9, loc='upper left'); c.set_title('Spin counting in an organic LED')
+    plt.tight_layout()
+    save('L4459-1-phosphorescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

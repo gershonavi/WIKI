@@ -7016,3 +7016,7 @@ Status: proposed, not yet edited.
 ## 1674. BaBar experiment
 - The table of runs adds up to 513.71 fb⁻¹, while the total row gives 513.70 (rounding).
 - Status: proposed, not yet edited.
+
+## 1675. Phosphorescence
+- No errors found.
+- Status: proposed, not yet edited.
