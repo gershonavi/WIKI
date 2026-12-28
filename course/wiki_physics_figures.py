@@ -69558,6 +69558,23 @@ def _h2060():
     plt.tight_layout()
     save('H2060-1-propeller')
 
+@fig('H2061-1-golden-rule')
+def _h2061():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; w = np.linspace(-8, 8, 1201) + 1e-9
+    for t, c in [(1, GREEN), (2, BLUE), (3, RED)]: a.plot(w, 4 * np.sin(w * t / 2) ** 2 / w ** 2, color=c, lw=2.3, label=f't = {t}: height {t * t}, area {t} x 2$\\pi$')
+    a.set_xlim(-8, 8); a.set_ylim(0, 14); a.set_xlabel(r'energy mismatch $\omega$'); a.set_ylabel(r'probability / $|V|^2$'); a.legend(fontsize=10.5, loc='upper center'); a.set_title('Taller and narrower: area grows like t')
+    b = ax[1]; V, d, N = .02, .01, 200; E = np.concatenate([[0.], d * np.arange(-N, N + 1)]); H = np.diag(E); H[0, 1:] = V; H[1:, 0] = V; e, U = np.linalg.eigh(H); p = U[0] ** 2
+    for lo, hi in [(0, 700)]:
+        t = np.concatenate([np.linspace(0, 25, 300), np.linspace(25, 700, 2600)]); P = np.abs(np.exp(-1j * np.outer(t, e)) @ p) ** 2
+    b.plot(t, P, color=BLUE, lw=1.8, label='exact, 401 levels'); s = np.linspace(0, 30, 100); b.plot(s, np.exp(-.2513 * s), color=RED, ls='--', lw=2, label='golden rule')
+    b.set_xlim(0, 700); b.set_ylim(0, 1.02); b.set_xlabel('time'); b.set_ylabel('still in the first state'); b.legend(fontsize=10.5, loc='upper center'); b.set_title('Decay, and revival of a finite ladder'); b.text(620, .62, r'$2\pi/\delta$', fontsize=12, ha='right')
+    q = b.inset_axes([.2, .2, .5, .48]); q.semilogy(t[t < 20], P[t < 20], color=BLUE, lw=2); q.semilogy(s[s < 20], np.exp(-.2513 * s[s < 20]), color=RED, ls='--', lw=2); q.set_title('early times (log scale)', fontsize=9); q.tick_params(labelsize=8); q.set_xlim(0, 20)
+    c = ax[2]; x = np.linspace(-.02, .1, 1200); f = np.maximum(x, 0); c.plot(x * 1e3, np.sqrt(f / .04), color=BLUE, lw=2.5, label='bulk crystal'); c.plot(x * 1e3, np.where(x > 0, .75, 0), color=GREEN, lw=2.3, label='thin layer'); c.plot(x * 1e3, np.where(x > 0, .3 / np.sqrt(np.maximum(x, 1e-9) / .01), 0), color=RED, lw=2.3, label='wire')
+    c.plot([10, 40], [.5, 1], 'o', color=BLUE); c.set_ylim(0, 1.9); c.set_xlim(-20, 100); c.set_xlabel('photon energy above the gap (meV)'); c.set_ylabel('absorption (arbitrary units)'); c.legend(fontsize=11); c.set_title('Absorption draws the density of states')
+    plt.tight_layout()
+    save('H2061-1-golden-rule')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

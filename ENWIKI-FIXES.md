@@ -7008,3 +7008,7 @@ Status: proposed, not yet edited.
 ## 1672. Propeller
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1673. Fermi's golden rule
+- No errors found.
+- Status: proposed, not yet edited.
