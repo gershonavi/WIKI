@@ -8068,3 +8068,7 @@ Status: proposed, not yet edited.
 ## 1930. Wave vector
 - No errors found (the copy that was read had lost most of its formulas, so only the text was checked).
 - Status: proposed, not yet edited.
+
+## 1931. Meromorphic function
+- No errors found.
+- Status: proposed, not yet edited.

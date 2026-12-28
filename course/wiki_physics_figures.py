@@ -74615,6 +74615,22 @@ def _h5034():
     plt.tight_layout()
     save('H5034-1-wavevector')
 
+@fig('H4041-1-meromorphic')
+def _h4041():
+    from scipy.special import gamma
+    f_ = plt.figure(figsize=(16, 5)); a = f_.add_subplot(1, 3, 1, projection='3d')
+    x, y = np.meshgrid(np.linspace(-4.4, 4, 170), np.linspace(-2, 2, 90)); z = np.minimum(abs(gamma(x + 1j * y + 1e-9)), 6); a.plot_surface(x, y, z, cmap='viridis', rcount=90, ccount=170, lw=0, rasterized=True); a.view_init(32, -72); a.set_zlim(0, 6); a.set_xlabel('Re $z$'); a.set_ylabel('Im $z$'); a.set_title(r'$|\Gamma(z)|$'); a.set_box_aspect((2, 1, .8), zoom=1.1)
+    b = f_.add_subplot(1, 3, 2); X, Y = np.meshgrid(np.linspace(-2, 2, 500), np.linspace(-2, 2, 500)); Z = X + 1j * Y + 1e-9; w = (Z ** 2 - 1) / (Z ** 2 + 1)
+    im = b.imshow(np.angle(w), extent=(-2, 2, -2, 2), origin='lower', cmap='hsv'); b.plot([-1, 1], [0, 0], 'o', color='w', mec=INK, ms=11); b.plot([0, 0], [-1, 1], 'X', color=INK, mec='w', ms=12); b.text(1.12, .1, 'zero', fontsize=12); b.text(.13, 1.1, 'pole', fontsize=12); b.set_title(r'Phase of $(z^2-1)/(z^2+1)$'); b.set_xlabel('Re $z$'); b.set_ylabel('Im $z$')
+    r = f_.add_subplot(1, 3, 3); t = np.linspace(-1.98, 1.98, 1601); t = t[np.min(abs(t[:, None] - np.arange(-2, 3)), axis=1) > .02]; br = np.floor(t)
+    for N, c, l in ((0, GREY, '1 term'), (2, ORANGE, '2 pairs'), (30, BLUE, '30 pairs')):
+        s = 1 / t + sum(2 * t / (t * t - n * n) for n in range(1, N + 1))
+        for i, k in enumerate(np.unique(br)): r.plot(t[br == k], s[br == k], color=c, lw=1.6, label=l if i == 0 else None)
+    for i, k in enumerate(np.unique(br)): r.plot(t[br == k], np.pi / np.tan(np.pi * t[br == k]), color=RED, ls=':', lw=2.2, label=r'$\pi\cot\pi z$' if i == 0 else None)
+    r.set_ylim(-9, 9); r.legend(frameon=False, loc='lower left', fontsize=10); r.set_xlabel('real $z$'); r.set_title('Built from its poles')
+    plt.tight_layout()
+    save('H4041-1-meromorphic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
