@@ -72476,6 +72476,28 @@ def _h5010():
     plt.tight_layout()
     save('H5010-1-graphene')
 
+@fig('H4009-1-square-number')
+def _h4009():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; C = [RED, ORANGE, '#d4a72c', GREEN, BLUE, '#8250df']
+    for i in range(6):
+        for j in range(6): a.scatter([i], [j], s=330, color=C[max(i, j)])
+    for k in range(6): a.text(k, k, str(2 * k + 1), ha='center', va='center', color='white', fontsize=11, fontweight='bold')
+    a.set_xlim(-.7, 5.7); a.set_ylim(-.7, 5.7); a.set_aspect('equal'); a.axis('off'); a.set_title('$1+3+5+7+9+11=6^2$')
+    b = ax[1]
+    for i in range(6):
+        for j in range(6): b.scatter([i + (.35 if i + j > 5 else 0)], [5 - j + (0 if i + j > 5 else .0)], s=300, color=ORANGE if i + j > 5 else BLUE)
+    b.set_xlim(-.7, 6); b.set_ylim(-.7, 5.7); b.set_aspect('equal'); b.axis('off'); b.set_title('$36=21+15$: two triangular numbers')
+    q = ax[2]; N = 1000; n = np.arange(1, N + 1); S = np.zeros(N + 1); S[[k * k for k in range(1, 32)]] = 1; T = np.zeros(N + 1)
+    for i in range(32):
+        for j in range(32):
+            if 0 < i * i + j * j <= N: T[i * i + j * j] = 1
+    P = np.ones(N + 1); P[:2] = 0
+    for k in range(2, 32): P[2 * k::k] = 0
+    for A, col, s in ((T, GREEN, 'sums of two squares'), (P, GREY, 'primes'), (S, BLUE, 'squares')): q.plot(n, np.cumsum(A)[1:], color=col, lw=2.2, drawstyle='steps-post', label=s)
+    q.set_xlabel('$N$'); q.set_ylabel('how many up to $N$'); q.set_title('Squares become rare'); q.legend(frameon=False)
+    plt.tight_layout()
+    save('H4009-1-square-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

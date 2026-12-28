@@ -7629,3 +7629,7 @@ Status: proposed, not yet edited.
 ## 1824. Graphene
 - The live article could not be opened from here; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1825. Square number
+- No errors found.
+- Status: proposed, not yet edited.
