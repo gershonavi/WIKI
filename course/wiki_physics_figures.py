@@ -72279,6 +72279,25 @@ def _l6011():
     plt.tight_layout()
     save('L6011-1-loschmidt')
 
+@fig('L6012-1-casimir')
+def _l6012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = np.logspace(-8.3, -5.5, 100); P = np.pi ** 2 / 240 * 3.1615e-26 / a ** 4
+    ax[0].loglog(a * 1e9, P, color=BLUE, lw=2.6); ax[0].axhline(101325, color='gray', ls=':'); ax[0].text(100, 1.5e5, 'atmospheric pressure', color='gray', fontsize=10)
+    for x, s in ((1000, '1 micrometre:\n1.3 mPa'), (100, '100 nm: 13 Pa')): ax[0].plot([x], [np.pi ** 2 / 240 * 3.1615e-26 / (x * 1e-9) ** 4], 'o', color=RED, ms=8); ax[0].text(x * 1.2, np.pi ** 2 / 240 * 3.1615e-26 / (x * 1e-9) ** 4 * 1.3, s, color=RED, fontsize=10)
+    ax[0].axvspan(500, 1100, color=GREEN, alpha=0.15); ax[0].text(330, 3e-5, 'measured 2002\n(0.5-1.1 um)', color=GREEN, fontsize=10, ha='right')
+    ax[0].set_xlabel('distance between the plates (nm)'); ax[0].set_ylabel('attractive pressure (Pa)'); ax[0].set_title('Casimir effect: 1 / distance^4')
+    t = np.linspace(0, 1, 200); ax[1].plot(t, 1 - t ** 4, color=BLUE, lw=2.6, label='superconducting part'); ax[1].plot(t, t ** 4, color=RED, lw=2.6, label='normal part')
+    for x in (0.5, 0.9): ax[1].plot([x], [1 - x ** 4], 'o', color=BLUE, ms=8); ax[1].text(x + 0.02, 1 - x ** 4 + 0.03, '%.0f%%' % (100 * (1 - x ** 4)), fontsize=11)
+    ax[1].set_xlabel('T / Tc'); ax[1].set_ylabel('share of the electrons'); ax[1].set_title('Two-fluid model (Gorter, Casimir 1934)'); ax[1].legend(fontsize=10, loc='center left'); ax[1].set_ylim(0, 1.1)
+    ev = [(1909, 'born, The Hague'), (1931, 'doctorate; Casimir operator'), (1934.3, 'two-fluid model'), (1938, 'professor in Leiden'), (1942, 'Philips'), (1948, 'Casimir effect'), (1956, 'Philips board'), (1972, 'retires; European Physical Society'), (1983, 'Haphazard Reality'), (2000, 'died')]
+    b = ax[2]; b.plot([0, 0], [1907, 2002], color=BLUE, lw=3)
+    for y, s in ev:
+        c = RED if y == 1948 else 'black'; b.plot([0], [y], 'o', color=RED if y == 1948 else BLUE, ms=9); b.text(0.12, y + {1931: -1.6, 1938: 0.4}.get(y, 0), '%d  %s' % (int(y), s), va='center', fontsize=11, color=c)
+    b.set_xlim(-0.2, 3); b.set_ylim(2004, 1905); b.axis('off'); b.set_title('Timeline')
+    plt.tight_layout()
+    save('L6012-1-casimir')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

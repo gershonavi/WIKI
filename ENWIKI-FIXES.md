@@ -7589,3 +7589,7 @@ Status: proposed, not yet edited.
 - The article says that Loschmidt's 1865 value for the diameter of an air molecule was about twice the true size. He obtained 0.97 nm, while the modern value is about 0.3 nm, so it was about three times too large (Physics Today feature "Joseph Loschmidt, Physicist and Chemist").
 - The article gives a professorship in 1868; the same feature and the Loschmidt Laboratories biography give a university post in 1866 and a full professorship in 1872. The dates should be checked.
 - Status: proposed, not yet edited.
+
+## 1815. Hendrik Casimir
+- The Dutch autobiography "Het toeval van de werkelijkheid" is dated 1992 in the list of publications and 1983 in a footnote; the edition should be stated consistently.
+- Status: proposed, not yet edited.
