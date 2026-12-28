@@ -1821,3 +1821,4 @@ import WikiPhysics.HeatTransferCoefficient
 import WikiPhysics.HilbertSpaceBasics
 import WikiPhysics.GaloisGroupMain
 import WikiPhysics.LieGroupMain
+import WikiPhysics.PlanckRadiationLaw
