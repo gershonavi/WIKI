@@ -6932,3 +6932,7 @@ Status: proposed, not yet edited.
 ## 1653. A Treatise on Electricity and Magnetism
 - The text dates George Chrystal's review of the second edition to 1881, but the reference given for it (Nature) is dated January 1882.
 - Status: proposed, not yet edited.
+
+## 1654. Gas
+- No errors found.
+- Status: proposed, not yet edited.

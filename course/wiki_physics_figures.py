@@ -69225,6 +69225,18 @@ def _l2349():
     plt.tight_layout()
     save('L2349-1-orthogonal-group')
 
+@fig('H3054-1-gas')
+def _h3054():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; v = np.linspace(0, 2200, 500); m = .02801 / 6.02214076e23; k_ = 1.380649e-23
+    for T, col in [(100, BLUE), (300, GREEN), (1000, RED)]: f = 4 * np.pi * (m / (2 * np.pi * k_ * T)) ** 1.5 * v ** 2 * np.exp(-m * v ** 2 / (2 * k_ * T)); a.plot(v, 1e3 * f, color=col, lw=2.6, label=f'{T} K'); r = (3 * k_ * T / m) ** .5; a.axvline(r, color=col, ls=':', lw=1.2)
+    a.text(530, 3.2, 'rms speed\n517 m/s at 300 K', color=GREEN, fontsize=10.5); a.set_xlim(0, 2200); a.set_ylim(0, None); a.set_xlabel('speed (m/s)'); a.set_ylabel('share of molecules per m/s (×10$^{-3}$)'); a.legend(fontsize=11); a.set_title('Nitrogen molecules')
+    b = ax[1]; V = np.linspace(.12, 2.2, 400); p = 8.314 * 300 / (V * 1e-3) / 1e6; w = (8.314 * 300 / (V * 1e-3 - 4.27e-5) - .364 / (V * 1e-3) ** 2) / 1e6; b.plot(V, p, '--', color=GREY, lw=2, label='ideal gas'); b.plot(V[V > .27], w[V > .27], color=BLUE, lw=2.6, label='van der Waals, CO$_2$'); b.plot([.5, .5], [4.99, 4.], 'o', color=RED, ms=9); b.text(.56, 4.75, '5.0 and 4.0 MPa', color=RED, fontsize=11); b.set_ylim(0, 12); b.set_xlim(.1, 2.2); b.set_xlabel('volume of one mole (litres)'); b.set_ylabel('pressure (MPa)'); b.legend(fontsize=11); b.set_title('Squeezing a real gas, 300 K')
+    d = ax[2]; d.bar(['ice', 'water', 'steam\n(100 °C)'], [917, 1000, .598], color=[BLUE, GREEN, ORANGE], width=.6); d.set_yscale('log'); d.set_ylim(.1, 8000)
+    for i, s in enumerate(['917', '1,000', '0.6']): d.text(i, [917, 1000, .598][i] * 1.25, s, ha='center', fontsize=12)
+    d.set_ylabel('density (kg/m$^3$)'); d.set_title('The same molecules, spread over 1,600 times the volume', fontsize=11.5)
+    plt.tight_layout()
+    save('H3054-1-gas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
