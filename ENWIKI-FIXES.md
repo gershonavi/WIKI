@@ -7568,3 +7568,7 @@ Status: proposed, not yet edited.
 ## 1809. Gamma function
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1810. Omega baryon
+- No errors found in the parts read.
+- Status: proposed, not yet edited.

@@ -72172,6 +72172,24 @@ def _h5008():
     plt.tight_layout()
     save('H5008-1-gamma')
 
+@fig('L7007-1-omega')
+def _l7007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; m = [1232, 1384.58, 1533.4]
+    p = np.polyfit(range(3), m, 1); x = np.linspace(-0.2, 3.2, 10)
+    a.plot(x, np.polyval(p, x), color='gray', ls='--', lw=1.8, label='line through the first three')
+    a.plot(range(3), m, 'o', color=BLUE, ms=11, label='known in 1962'); a.plot([3], [1672.45], '*', color=RED, ms=18, label=r'$\Omega^-$')
+    for i, n in enumerate((r'$\Delta$', r'$\Sigma^*$', r'$\Xi^*$')): a.text(i + 0.1, m[i] - 32, n)
+    a.set_xticks(range(4)); a.set_xlabel('number of strange quarks'); a.set_ylabel('mass (MeV)'); a.legend(loc='upper left'); a.set_title('Spin-3/2 baryons')
+    b = ax[1]
+    for i, (n, v, e, c) in enumerate((('equal-spacing\nprediction', 1684, 0, 'gray'), ('one event,\n1964', 1686, 12, BLUE), ('today', 1672.45, 0.29, RED))): b.errorbar(i, v, e, fmt='o', color=c, ms=10, capsize=7, lw=2)
+    b.set_xticks(range(3)); b.set_xticklabels(['equal-spacing\nprediction', 'one event,\n1964', 'today']); b.set_xlim(-0.5, 2.5); b.set_ylim(1665, 1705); b.set_ylabel('mass (MeV)'); b.set_title('Predicted and measured')
+    d = ax[2]; y = [67.7, 24.3, 8.55]; e = [0.7, 0.7, 0.33]
+    d.bar(range(3), y, 0.55, yerr=e, capsize=5, color=[BLUE, GREEN, GREEN]); d.plot([0.7, 1.3], [21.9, 21.9], 'k--', lw=1.5); d.plot([1.7, 2.3], [10.95, 10.95], 'k--', lw=1.5, label='2 : 1 rule for the two pion channels')
+    d.set_xticks(range(3)); d.set_xticklabels([r'$\Lambda K^-$', r'$\Xi^0\pi^-$', r'$\Xi^-\pi^0$']); d.set_ylabel('share of decays (%)'); d.legend(); d.set_title('Weak decays')
+    plt.tight_layout()
+    save('L7007-1-omega')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
