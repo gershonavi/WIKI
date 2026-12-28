@@ -6548,3 +6548,7 @@ Status: proposed, not yet edited.
 ## 1559. Geometrical optics
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1560. Covering group
+- No errors found.
+- Status: proposed, not yet edited.

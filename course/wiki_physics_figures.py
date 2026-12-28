@@ -67309,6 +67309,22 @@ def _h3030():
     plt.tight_layout()
     save('H3030-1-geometrical-optics')
 
+@fig('L3470-1-cover')
+def _l3470():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='3d')
+    t = np.linspace(0, 6 * np.pi, 600); a.plot(np.cos(t), np.sin(t), t / (2 * np.pi) + 1, color=BLUE, lw=2.5); s = np.linspace(0, 2 * np.pi, 200); a.plot(np.cos(s), np.sin(s), 0 * s, color='k', lw=2.5)
+    for k in range(3): a.plot([np.cos(0.6)], [np.sin(0.6)], [k + 1 + 0.6 / (2 * np.pi)], 'o', color=RED, ms=8)
+    a.plot([np.cos(0.6)], [np.sin(0.6)], [0], 'o', color=RED, ms=8); a.plot([np.cos(0.6)] * 2, [np.sin(0.6)] * 2, [0, 3.1], ls=':', color=RED); a.set_axis_off(); a.set_title('The line covers the circle')
+    b = fig_.add_subplot(1, 3, 2)
+    x = np.linspace(0, 720, 400); b.plot(x, np.cos(np.radians(x)), color='0.5', ls='--', lw=2, label='SO(3): x component of a turned vector'); b.plot(x, np.cos(np.radians(x / 2)), color=BLUE, lw=2.5, label='SU(2): half the trace of U')
+    b.plot([0, 360, 720], [1, -1, 1], 'o', color=RED, ms=8); b.text(372, -0.98, 'U = -1', color=RED, fontsize=10, va='top'); b.text(700, 1.06, 'U = +1', color=RED, fontsize=10, ha='right'); b.set_xticks([0, 180, 360, 540, 720]); b.set_ylim(-1.2, 1.75); b.set_xlabel('angle turned (deg)'); b.legend(fontsize=9, loc='upper center'); b.set_title('Two turns to come home')
+    c = fig_.add_subplot(1, 3, 3)
+    x = np.linspace(-200, 1500, 500); c.plot(x, (1 + np.cos(np.radians(x / 2))) / 2, color=BLUE, lw=2.5, label='spin 1/2: period 720'); c.plot(x, (1 + np.cos(np.radians(x))) / 2, color='0.6', ls='--', lw=1.8, label='if the period were 360')
+    c.errorbar(704, 1.06, xerr=38, fmt='o', color=RED, capsize=5); c.text(704, 1.1, 'measured period 704 +/- 38', color=RED, ha='center', fontsize=9); c.set_ylim(-0.03, 1.38); c.set_xticks([0, 360, 720, 1080, 1440]); c.set_xlabel('spin rotation in one arm (deg)'); c.set_ylabel('neutron intensity'); c.legend(fontsize=9, loc='upper right', ncol=2); c.set_title('Neutron interferometer')
+    plt.tight_layout()
+    save('L3470-1-cover')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
