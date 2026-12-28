@@ -1558,3 +1558,4 @@ import WikiPhysics.ConformalAnomaly
 import WikiPhysics.IntegerFactorizationArticle
 import WikiPhysics.Gravimeter
 import WikiPhysics.RelativisticQuantumChemistry
+import WikiPhysics.KramersTheorem
