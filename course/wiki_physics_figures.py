@@ -66941,6 +66941,22 @@ def _h2041():
     plt.tight_layout()
     save('H2041-1-dark-energy')
 
+@fig('L3465-1-gravimeter')
+def _l3465():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 0.2, 200); d = 0.5 * 9.8 * t ** 2; a.plot(t, d * 100, color=BLUE, lw=2.5); a.set_xlabel('time (s)'); a.set_ylabel('distance fallen (cm)', color=BLUE)
+    a.plot([0.05, 0.1, 0.15], [0.5 * 9.8 * q ** 2 * 100 for q in (0.05, 0.1, 0.15)], 'o', color='k'); a.text(0.01, 14.5, 'three points give g:\nx3 - 2 x2 + x1 = g tau^2', fontsize=9)
+    b2 = a.twinx(); b2.plot(t, 2 * d / 633e-9 / 1e3, color=RED, lw=0); b2.set_ylim(np.array(a.get_ylim()) / 100 * 2 / 633e-9 / 1e3); b2.set_ylabel('laser fringes counted (thousands)', color=RED); a.set_title('Absolute gravimeter: free fall')
+    b = ax[1]
+    h = np.linspace(0, 1000, 50); b.plot(h, -0.3083 * h, color=BLUE, lw=2.5, label='in free air: -0.308 mGal/m'); b.plot(h, (-0.3083 + 0.112) * h, color=GREEN, lw=2.5, label='on a rock plateau: -0.196 mGal/m'); b.set_xlabel('height (m)'); b.set_ylabel('change of g (mGal)'); b.legend(fontsize=9); b.set_title('Gravity and height')
+    c = ax[2]
+    x = np.linspace(-25, 25, 500)
+    for z, col in ((5, RED), (8, GREEN), (12, BLUE)): A = 6.674e-11 * 4 / 3 * np.pi * 8 * 2670; y = -A * z / (x ** 2 + z ** 2) ** 1.5 * 1e8; c.plot(x, y, color=col, lw=2.5, label=f'depth {z} m'); w = 0.7664 * z; c.plot([-w, w], [-A / z ** 2 * 1e8 / 2] * 2, 'o--', color=col, ms=5, lw=1)
+    c.set_xlabel('position along the surface (m)'); c.set_ylabel('change of g (microgal)'); c.legend(fontsize=9, loc='lower right'); c.set_title('A buried cavity of radius 2 m')
+    plt.tight_layout()
+    save('L3465-1-gravimeter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
