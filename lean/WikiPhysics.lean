@@ -1772,3 +1772,4 @@ import WikiPhysics.RingCharacteristic
 import WikiPhysics.CzochralskiMethod
 import WikiPhysics.DresselhausEffect
 import WikiPhysics.VaporPressureGeneral
+import WikiPhysics.OscillatorStrength
