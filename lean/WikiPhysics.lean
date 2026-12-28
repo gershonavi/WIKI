@@ -1599,3 +1599,4 @@ import WikiPhysics.CounterexampleGallery
 import WikiPhysics.PhysicalField
 import WikiPhysics.GeometricAlgebra
 import WikiPhysics.GaussLawGravity
+import WikiPhysics.ConductionBand
