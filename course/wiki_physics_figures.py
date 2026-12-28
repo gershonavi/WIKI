@@ -71561,6 +71561,18 @@ def _l8018():
     plt.tight_layout()
     save('L8018-1-oliver-lodge')
 
+@fig('L8021-1-landauer')
+def _l8021():
+    fig_ = plt.figure(figsize=(16, 7.8)); g = fig_.add_gridspec(2, 2, height_ratios=[1, 1.35]); a = fig_.add_subplot(g[0, :]); a.axis('off'); a.set_xlim(1925, 2015); a.set_ylim(-1.3, 1.4)
+    for x0, x1, c, t in ((1927, 1938, 'lightgray', 'Stuttgart'), (1938, 1950, '#9ec5e8', 'New York, Harvard'), (1950, 1952, 'lightgray', ''), (1952, 1999, '#a8d5a2', 'IBM Research')):
+        a.fill_between([x0, x1], -0.13, 0.13, color=c); a.text((x0 + x1) / 2, 0, t, ha='center', va='center', fontsize=11)
+    for y, t, h in ((1938, 'emigration', 0.45), (1950, 'doctorate', -0.45), (1957, 'resistance =\nscattering', 0.45), (1961, 'erasing costs heat', -0.45), (1969, 'IBM Fellow', 0.45), (1988, 'conductance steps\nobserved', 0.45), (1995, 'Buckley Prize', -0.45), (1999, 'died', 0.45), (2012, 'erasure heat\nmeasured', -0.45)):
+        a.plot([y, y], [0.13 * np.sign(h), h - 0.06 * np.sign(h)], color='gray', lw=1); a.text(y, h, '%d\n%s' % (y, t), ha='center', va='bottom' if h > 0 else 'top', fontsize=11)
+    b = fig_.add_subplot(g[1, 0]); n = ['erasing one bit\n(limit, 300 K)', 'one visible\nphoton', 'switching one\ntransistor (about)']; v = [2.87e-21, 3.6e-19, 1e-17]; b.barh([2, 1, 0], v, color=[GREEN, 'gray', RED], height=0.55); b.set_xscale('log'); b.set_xlim(5e-22, 1e-15); b.set_yticks([2, 1, 0]); b.set_yticklabels(n, fontsize=11); b.set_xlabel('energy (J)'); b.set_title('The price of a bit')
+    d = fig_.add_subplot(g[1, 1]); x = np.linspace(0, 5.4, 600); d.plot(x, sum(1 / (1 + np.exp(-(x - k) / 0.05)) for k in range(1, 6)), color=BLUE, lw=2.5); d.set_xlabel('width of the channel (half wavelengths of the electron)'); d.set_ylabel('conductance in units of 2e^2/h'); d.set_title('Each open channel adds one step'); d.grid(axis='y', alpha=0.4)
+    plt.tight_layout()
+    save('L8021-1-landauer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

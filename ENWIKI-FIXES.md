@@ -7448,3 +7448,7 @@ Status: proposed, not yet edited.
 ## 1779. Oliver Lodge
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1780. Rolf Landauer
+- No errors found.
+- Status: proposed, not yet edited.
