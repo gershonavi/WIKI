@@ -1524,3 +1524,4 @@ import WikiPhysics.NetForceArticle
 import WikiPhysics.GaugeGroupBasics
 import WikiPhysics.Photovoltaics
 import WikiPhysics.Melting
+import WikiPhysics.VectorFieldBasics
