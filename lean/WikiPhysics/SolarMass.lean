@@ -11,6 +11,10 @@ import WikiPhysics.Basic
 * The planet's mass cancels; Newton's ratio of Sun to Earth and its cubic sensitivity to the solar parallax.
 * Geometric units, radiative mass loss, recession of the Earth, main-sequence lifetime.
 The mass-loss total 9 × 10⁻¹⁴ per year includes a solar-wind estimate from the literature.
+* Second axiom: total mass of Sirius A+B, `3.081 ± 0.034` solar masses (Bond et al. 2017, looked up); `sirius_within_error_bar` from the published
+*   axis, parallax and period (the published mass uses the same data, so this checks the arithmetic of Kepler's law, not an independent theory).
+* `density_formula`, `density_number`, `surface_gravity`, `escape_speed`, `barycentre`, `galactic_centre`, `sirius_split`.
+* `light_bending`: `4GM/(c²R)` in arcseconds.
 -/
 
 namespace WikiPhysics.SolarMass
@@ -88,6 +92,33 @@ theorem recession (M a M' a' : ℝ) (hM : M ≠ 0) (ha : a ≠ 0) (h : M' * a + 
 theorem recession_number : |(9e-14 : ℝ) * 1.496e11 * 100 - 1.35| < 0.01 := by rw [abs_lt]; constructor <;> norm_num
 theorem lifetime : |(0.1 : ℝ) * 0.007 * 1.98841e30 * c ^ 2 / 3.828e26 / 31557600 - 1.036e10| < 0.001e10 := by
   unfold c; rw [abs_lt]; constructor <;> norm_num
+
+theorem density_formula (G M R a T : ℝ) (hG : G ≠ 0) (hR : R ≠ 0) (hT : T ≠ 0) (h : G * M = 4 * π ^ 2 * a ^ 3 / T ^ 2) :
+    M / (4 / 3 * π * R ^ 3) = 3 * π / (G * T ^ 2) * (a / R) ^ 3 := by
+  have hp : π ≠ 0 := Real.pi_ne_zero
+  have hM : M = 4 * π ^ 2 * a ^ 3 / T ^ 2 / G := by rw [← h]; field_simp
+  rw [hM]; field_simp <;> ring
+theorem density_number : |(3 * 3.14159 / (6.6743e-11 * (3.155815e7) ^ 2) * 215.03 ^ 3 : ℝ) - 1410| < 2 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem surface_gravity : |GMsun / (6.957e8) ^ 2 - 274.2| < 0.1 := by unfold GMsun; rw [abs_lt]; constructor <;> norm_num
+theorem escape_speed : (617e3 : ℝ) ^ 2 < 2 * GMsun / 6.957e8 ∧ 2 * GMsun / 6.957e8 < (618e3 : ℝ) ^ 2 := by
+  unfold GMsun; constructor <;> norm_num
+/-- the centre of mass of Sun and Jupiter lies outside the photosphere -/
+theorem barycentre : (6.957e8 : ℝ) < 5.2044 * 1.495979e11 / 1048.35 := by norm_num
+
+axiom sirius : ℝ
+axiom sirius_bar : (pm 3.081 0.034).mem sirius
+theorem sirius_within_error_bar : (pm 3.081 0.034).mem ((7.4957 / 0.3789) ^ 3 / 50.1284 ^ 2) := by
+  constructor
+  · show (3.081 : ℝ) - 0.034 ≤ _
+    norm_num
+  · show _ ≤ (3.081 : ℝ) + 0.034
+    norm_num
+theorem sirius_split : |(2.4761 / 7.4957 * 3.081 : ℝ) - 1.018| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+theorem galactic_centre : |((0.12507 * 8179) ^ 3 / 16.05 ^ 2 : ℝ) - 4.155e6| < 0.005e6 := by
+  rw [abs_lt]; constructor <;> norm_num
+
+theorem light_bending : |(4 * 1476.6 / 6.957e8 * 206264.8 : ℝ) - 1.751| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
 
 end
 
