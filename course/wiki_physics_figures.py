@@ -71231,6 +71231,26 @@ def _h3069():
     plt.tight_layout()
     save('H3069-1-geoid')
 
+@fig('H3067-1-proof-theory')
+def _h3067():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9)); a = ax[0]
+    T = lambda x, y, s, c=INK, f=14: a.text(x, y, s, ha='center', va='center', fontsize=f, color=c)
+    T(2.2, 4.4, '[A and B]', BLUE); T(7, 4.4, '[A and B]', BLUE); a.plot([1, 3.4], [3.95] * 2, color=INK); a.plot([5.8, 8.2], [3.95] * 2, color=INK); T(2.2, 3.5, 'B'); T(7, 3.5, 'A'); a.plot([1.6, 7.6], [3.05] * 2, color=INK); T(4.6, 2.6, 'B and A'); a.plot([1.6, 7.6], [2.15] * 2, color=INK); T(4.6, 1.7, '(A and B) implies (B and A)', RED)
+    for y, s in [(3.95, 'eliminate'), (3.05, 'introduce "and"'), (2.15, 'discharge the assumption')]: a.text(8.45 if y > 3.5 else 7.85, y, s, va='center', fontsize=10.5, color=GREEN)
+    a.text(4.6, 5.05, 'assumptions at the leaves', ha='center', color=BLUE, fontsize=11); a.set_xlim(0, 11.8); a.set_ylim(1, 5.4); a.axis('off'); a.set_title('Natural deduction')
+    b = ax[1]; n = np.arange(1, 21); b.semilogy(n, 2. ** n, 'o-', color=RED, label='without lemmas: $2^n$ steps'); b.semilogy(n, 2 * n, 's-', color=BLUE, label='with n lemmas: $2n$ steps'); b.plot([10, 10], [20, 1024], ':', color=INK); b.text(10.4, 130, '20 against 1024', fontsize=11); b.set_xlabel('number of lemmas n'); b.set_ylabel('length of the proof'); b.legend(fontsize=11); b.set_title('What cut elimination costs')
+    def up(m, q):
+        r, e = 0, 0
+        while m: r += (m % q) * (q + 1) ** up(e, q); m //= q; e += 1
+        return r
+    def seq(m, k):
+        S = [m]; q = 2
+        while len(S) < k and m > 0: m = up(m, q) - 1; q += 1; S.append(m)
+        return S
+    c = ax[2]; s4 = seq(4, 60); s3 = seq(3, 60); c.plot(range(2, 2 + len(s4)), s4, 'o-', color=RED, ms=4, label='start 4: 4, 26, 41, 60, 83, ...'); c.plot(range(2, 2 + len(s3)), s3, 's-', color=BLUE, ms=6, label='start 3: 3, 3, 3, 2, 1, 0'); c.set_yscale('symlog', linthresh=10); c.set_ylim(-.5, 1e5); c.set_xlabel('base'); c.set_ylabel('value'); c.legend(fontsize=11, loc='upper left'); c.set_title('Goodstein sequences')
+    plt.tight_layout()
+    save('H3067-1-proof-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
