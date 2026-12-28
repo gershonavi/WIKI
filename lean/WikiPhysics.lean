@@ -1572,3 +1572,4 @@ import WikiPhysics.RotatingWaveApproximation
 import WikiPhysics.UniversalCoveringGroup
 import WikiPhysics.SterileNeutrino
 import WikiPhysics.MeissnerEffect
+import WikiPhysics.CoulombBarrier
