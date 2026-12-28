@@ -71025,6 +71025,15 @@ def _h1073():
     plt.tight_layout()
     save('H1073-1-atp')
 
+@fig('H1074-1-ohm-law')
+def _h1074():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]; V = np.linspace(-1, 1, 400)
+    a.plot(V, V / 1., color=BLUE, lw=2.3, label='resistor R'); a.plot(V, V / 2., color=GREEN, lw=2.3, label='resistor 2R'); a.plot(V, 1.05 * np.sign(V) * abs(V) ** .55, color=ORANGE, lw=2, label='filament lamp (sketch)'); a.plot(V, np.minimum(1e-9 * (np.exp(np.clip(V, -1, .56) / .0259) - 1), 3), color=RED, lw=2, label='diode'); a.set_ylim(-1.2, 1.2); a.axhline(0, color=INK, lw=.8); a.axvline(0, color=INK, lw=.8); a.set_xlabel('voltage'); a.set_ylabel('current'); a.legend(frameon=False, loc='upper left', fontsize=9.5); a.set_title("Ohm's law means a straight line")
+    b = ax[1]; rng = np.random.default_rng(12); N = 90; th = rng.uniform(0, 2 * np.pi, N); l = rng.exponential(1, N); x = np.r_[0, np.cumsum(l * np.cos(th) + .3 * l)]; y = np.r_[0, np.cumsum(l * np.sin(th))]; b.plot(x, y, color=BLUE, lw=1); b.plot(x[0], y[0], 'o', color=GREEN, ms=9); b.plot(x[-1], y[-1], 'o', color=RED, ms=9); arrow(b, (x[0], y.min() - 2), (x[-1], y.min() - 2), c=RED, lw=2.4, ms=18); b.text((x[0] + x[-1]) / 2, y.min() - 3.6, 'drift', ha='center', color=RED); b.set_aspect('equal'); b.axis('off'); b.set_ylim(y.min() - 5, y.max() + 1); b.set_title('Many collisions and a small drift')
+    c_ = ax[2]; t = np.linspace(0, 40, 400); w = 2 * np.pi / 20; c_.plot(t, np.cos(w * t), color=INK, lw=2.3, label='voltage'); c_.plot(t, .75 * np.cos(w * t), color=GREEN, lw=2, ls='--', label='current in a resistor'); c_.plot(t, -.75 * np.sin(w * t), color=ORANGE, lw=2, label='current in a capacitor'); c_.set_ylim(-1.2, 1.75); c_.set_xlabel('time (ms), 50 Hz'); c_.legend(frameon=False, loc='upper center', ncol=2, fontsize=9.5); c_.set_title('A capacitor: current leads by a quarter period')
+    plt.tight_layout()
+    save('H1074-1-ohm-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

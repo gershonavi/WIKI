@@ -7324,3 +7324,7 @@ Status: proposed, not yet edited.
 ## 1749. Adenosine triphosphate
 - The daily use of ATP is given as 100 to 150 mol/L and the content of the body as about 0.1 mol/L. These are amounts and not concentrations, so the unit should be mol.
 - Status: proposed, not yet edited.
+
+## 1750. Ohm's law
+- The sentence on the Peltier and Seebeck effects contains a doubled phrase ("is again is again linear").
+- Status: proposed, not yet edited.
