@@ -6890,3 +6890,8 @@ Status: proposed, not yet edited.
 - The table of notable radionuclides lists the decay mode of krypton-81 as β⁺. Its decay energy (about 0.28 MeV) is below the 1.022 MeV threshold for positron emission, so it decays by electron capture only.
 - The same table lists fluorine-18 as "Cosmogenic", while the text presents it as synthetic; the F-18 in use is made in cyclotrons.
 - Status: proposed, not yet edited.
+
+## 1644. Landauer formula
+- The History section dates Büttiker's multi-terminal generalisation by the 1990 saddle-point paper (Phys. Rev. B 41, 7906); the multi-terminal formula was published in "Four-Terminal Phase-Coherent Conductance", Phys. Rev. Lett. 57, 1761 (1986).
+- "The scattering matrix of a two-terminal system is always symmetric, even with a magnetic field": in a magnetic field S(B) = S^T(−B), so S itself need not be symmetric; what stays equal is the total transmission, T12 = T21, by current conservation.
+- Status: proposed, not yet edited.

@@ -69009,6 +69009,32 @@ def _l2345():
     plt.tight_layout()
     save('L2345-1-radionuclide')
 
+@fig('L4453-1-landauer-formula')
+def _l4453():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    L = np.linspace(0, 6, 100)
+    a.plot(L, 12.906 * (1 + L), color=BLUE, lw=2.2, label='Landauer: contacts + scatterers')
+    a.plot(L, 12.906 * L, color=RED, lw=1.6, ls='--', label="Ohm's law alone")
+    a.axhline(12.906, color='gray', lw=0.8, ls=':'); a.plot([0], [12.906], 'o', color=BLUE)
+    a.annotate('12.9 kΩ remains', (0, 12.9), xytext=(1.1, 5), fontsize=10, arrowprops=dict(arrowstyle='->', color='gray'))
+    a.set_xlabel('length / mean free path'); a.set_ylabel('resistance of one channel (kΩ)'); a.set_ylim(0, 95); a.legend(fontsize=9, loc='upper left'); a.set_title('From quantum contact to Ohm')
+    b = ax[1]
+    mu = np.linspace(0, 5, 500); E = np.linspace(-3, 9, 4000); dE = E[1] - E[0]
+    T = sum(1 / (1 + np.exp(-2 * np.pi * (E - (n + 0.5)) / 0.25)) for n in range(9))
+    for kT, col, t in [(0.01, BLUE, 'cold'), (0.12, GREEN, 'warmer'), (0.35, RED, 'hot')]:
+        G = [np.sum(T / (4 * kT * np.cosh(np.clip((E - m) / (2 * kT), -300, 300))**2)) * dE for m in mu]
+        b.plot(mu, G, color=col, lw=2, label=t)
+    b.set_xlabel('Fermi energy (units of the channel spacing)'); b.set_ylabel('conductance (units of 2e²/h)'); b.legend(fontsize=9); b.grid(alpha=0.3); b.set_title('Channels open one by one (model)')
+    c = ax[2]
+    x = np.array([0, 1]); th = [25.8128 / 4, 25.8128 / 3]
+    c.bar(x - 0.18, th, 0.34, color=BLUE, label='Landauer–Büttiker')
+    c.bar(x + 0.18, [6.5, 8.6], 0.34, color=GREEN, yerr=0.2, capsize=5, label='measured (Roth et al., 2009)')
+    for xi, t in zip(x, ['h/4e²', 'h/3e²']): c.text(xi - 0.18, 0.4, t, ha='center', color='white', fontsize=11)
+    c.set_xticks(x); c.set_xticklabels(['4 contacts\ncurrent 1-4, voltage 2-3', '6 contacts\ncurrent 1-3, voltage 4-5']); c.set_ylim(0, 12); c.set_ylabel('non-local resistance (kΩ)'); c.legend(fontsize=9); c.set_title('Edges of a topological insulator')
+    plt.tight_layout()
+    save('L4453-1-landauer-formula')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
