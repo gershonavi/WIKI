@@ -1895,3 +1895,4 @@ import WikiPhysics.GraphiteMain
 import WikiPhysics.SProcess
 import WikiPhysics.KronigPenneyModel
 import WikiPhysics.ZeemanEffectBasics
+import WikiPhysics.HydrogenBondMain
