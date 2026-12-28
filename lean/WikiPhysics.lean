@@ -1851,3 +1851,4 @@ import WikiPhysics.FeynmanDiagramMain
 import WikiPhysics.LorentzTransformationBasics
 import WikiPhysics.ChineseRemainderMain
 import WikiPhysics.AcceleratorPhysics
+import WikiPhysics.LocalFieldBasics
