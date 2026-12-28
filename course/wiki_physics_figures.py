@@ -68836,6 +68836,23 @@ def _l2346():
     plt.tight_layout()
     save('L2346-1-particle-horizon')
 
+@fig('H2055-1-einstein-relation')
+def _h2055():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); rng = np.random.default_rng(3)
+    a = ax[0]; z = rng.exponential(16.03, 420); x = rng.uniform(0, 1, 420); a.plot(x, z, 'o', color=BLUE, ms=3.2, alpha=.7)
+    zz = np.linspace(0, 80, 100); a.plot(np.exp(-zz / 16.03), zz, color=RED, lw=2.4, label=r'density $\propto e^{-z/16\,\mu m}$')
+    a.annotate('', (1.12, 8), (1.12, 34), arrowprops=dict(arrowstyle='->', color='k', lw=2)); a.text(1.15, 24, 'weight', fontsize=11); a.annotate('', (1.38, 34), (1.38, 8), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a.text(1.41, 12, 'diffusion', fontsize=11, color=GREEN)
+    a.set_xlim(0, 1.75); a.set_ylim(0, 80); a.set_xticks([0, .5, 1]); a.set_xlabel('position / relative density'); a.set_ylabel('height (micrometres)'); a.legend(fontsize=11); a.set_title('Two currents in balance')
+    b = ax[1]; T = np.linspace(200, 400, 50); b.plot(T, 8.617333e-5 * T * 1e3, color=BLUE, lw=2.4, label='$k_BT/e$'); b.errorbar(303, 26.8, yerr=1.3, xerr=1, fmt='o', color=RED, capsize=5, ms=8, lw=2, label='germanium, 1952')
+    b.set_xlim(200, 400); b.set_ylim(15, 36); b.set_xlabel('temperature (K)'); b.set_ylabel(r'$D/\mu$ (millivolt)'); b.legend(fontsize=11); b.set_title('Measured: electrons and holes')
+    c = ax[2]; h = np.linspace(-5, 15, 80); t = np.linspace(0, 12, 6000); dt = t[1] - t[0]
+    F = lambda hh, w: np.sum(w(t) / (1 + np.exp(np.clip(t ** 2 - hh, -700, 700)))) * dt
+    r = [2 * F(q, lambda s: 2 * s ** 2) / F(q, lambda s: 2 * np.ones_like(s)) for q in h]
+    c.plot(h, r, color=BLUE, lw=2.4, label='exact (free electrons)'); c.plot(h[h > 0], 2 / 3 * h[h > 0], color=RED, ls='--', lw=1.8, label=r'metal: $\frac{2}{3}E_F$'); c.axhline(1, color=GREEN, ls=':', lw=2, label='dilute gas: 1')
+    c.set_xlim(-5, 15); c.set_ylim(0, 10.5); c.set_xlabel('Fermi level above band edge ($k_BT$)'); c.set_ylabel(r'$D/\mu$  in units of $k_BT/e$'); c.legend(fontsize=11); c.set_title('Crowded electrons diffuse faster')
+    plt.tight_layout()
+    save('H2055-1-einstein-relation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
