@@ -6476,3 +6476,7 @@ Status: proposed, not yet edited.
 ## 1541. Reducing sugar
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1542. Integer factorization
+- No errors found.
+- Status: proposed, not yet edited.

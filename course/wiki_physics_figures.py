@@ -66897,6 +66897,28 @@ def _h1031():
     plt.tight_layout()
     save('H1031-1-reducing-sugar')
 
+@fig('H3031-1-integer-factorization')
+def _h3031():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; P = {2: (0, -1.7), 5: (0, -.75), 26: (.85, .55), 95: (-.85, .55)}
+    for u, v, r_ in [(2, 5, 0), (5, 26, .25), (26, 95, .25), (95, 5, .25)]:
+        a.annotate('', P[v], P[u], arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.2, mutation_scale=18, shrinkA=20, shrinkB=20, connectionstyle=f'arc3,rad={r_}'))
+    for k_, (x, y) in P.items(): a.add_patch(Circle((x, y), .24, fc='#e8f0fe', ec=INK, lw=1.6)); a.text(x, y, str(k_), ha='center', va='center', fontsize=13)
+    a.text(1.15, -1.55, 'mod 8051:\n2, 5, 26, 677,\n7474, 2839, 871, ...\n\n871 - 677 = 2 x 97', fontsize=10.5, ha='center', va='center'); a.set_xlim(-1.6, 2.2); a.set_ylim(-2.2, 1.4); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Pollard rho: x -> x$^2$ + 1, seen modulo 97')
+    b = ax[1]; n = np.linspace(100, 2100, 300); ln = n * np.log(2)
+    g = np.exp((64 / 9) ** (1 / 3) * ln ** (1 / 3) * np.log(ln) ** (2 / 3)); s = np.exp(np.sqrt(ln * np.log(ln)))
+    b.plot(n, np.minimum(n / 2, 400), color=RED, lw=2.4, label='trial division, n$^{1/2}$'); b.plot(n, np.log2(s), color=GREEN, lw=2.4, label='quadratic sieve'); b.plot(n, np.log2(g), color=BLUE, lw=2.8, label='number field sieve'); b.plot(n, 3 * np.log2(n), color=INK, lw=2, ls='--', label='Shor (quantum), b$^3$')
+    for q in (829, 2048): b.axvline(q, color=GREY, ls=':', lw=1.3)
+    b.text(835, 5, 'RSA-250', fontsize=9.5); b.text(1790, 5, 'RSA-2048', fontsize=9.5)
+    b.set_ylim(0, 260); b.set_xlim(100, 2100); b.set_xlabel('size of n (bits)'); b.set_ylabel('log$_2$(steps), leading term only'); b.set_title('How the work grows'); b.legend(fontsize=9.5, loc='upper left')
+    d = ax[2]; R = [(1994.3, 426), (1996.3, 430), (1999.1, 463), (1999.6, 512), (2003.9, 576), (2005.4, 663), (2009.95, 768), (2019.9, 795), (2020.15, 829), (2026.67, 862), (2026.72, 896)]
+    R = np.array(R); d.step(R[:, 0], R[:, 1], where='post', color=BLUE, lw=1.8); d.plot(R[:, 0], R[:, 1], 'o', color=BLUE, ms=7)
+    for i, t_, dx, dy in [(0, 'RSA-129', .4, -22), (3, 'RSA-155', .5, -22), (6, 'RSA-768', -5.6, 6), (8, 'RSA-250', .4, -24), (10, 'RSA-896', -6.2, 2)]: d.text(R[i, 0] + dx, R[i, 1] + dy, t_, fontsize=10)
+    d.set_xlim(1992, 2029); d.set_ylim(380, 940); d.set_xlabel('year'); d.set_ylabel('largest RSA number factored (bits)'); d.set_title('Public records')
+    plt.tight_layout()
+    save('H3031-1-integer-factorization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
