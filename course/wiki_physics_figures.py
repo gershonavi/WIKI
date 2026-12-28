@@ -71347,6 +71347,25 @@ def _l8004():
     plt.tight_layout()
     save('L8004-1-potassium-40')
 
+@fig('H3072-1-characteristic')
+def _h3072():
+    from math import comb
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5)); a = ax[0]; P = [(np.sin(2 * np.pi * k / 7), np.cos(2 * np.pi * k / 7)) for k in range(8)]; q = np.linspace(0, 7, 200); a.plot(np.cos(q), np.sin(q), color=GREY, lw=1)
+    for k in range(7): a.annotate('', P[k + 1], P[k], arrowprops=dict(arrowstyle='->', color=BLUE, lw=2, connectionstyle='arc3,rad=.12', shrinkA=17, shrinkB=17)); a.plot(*P[k], 'o', color=RED if k == 0 else 'white', mec=INK, ms=27, zorder=3); a.text(*P[k], str(k), ha='center', va='center', fontsize=13, color='white' if k == 0 else INK, zorder=4)
+    a.text(0, 0, 'add 1, seven times:\nback to 0', ha='center', va='center', fontsize=12); a.set_aspect('equal'); a.axis('off'); a.set_xlim(-1.35, 1.35); a.set_ylim(-1.3, 1.3); a.set_title('Characteristic 7')
+    b = ax[1]; C = ['#eef2f8', '#b9cdf0', '#7ea6ea', BLUE, '#153e86']
+    for n in range(26):
+        for k in range(n + 1): v = comb(n, k) % 5; b.plot(k - n / 2, -n, 's', color=C[v], ms=6.6, mec='none')
+    for n in (5, 25): b.text(-n / 2 - 1, -n, f'row {n}', ha='right', va='center', fontsize=10.5, color=RED)
+    b.set_xlim(-17.5, 14); b.set_ylim(-26.5, 1.5); b.axis('off'); b.set_title("Pascal's triangle modulo 5 (pale = 0)")
+    c = ax[2]; E = ['1', 'w', 'w+1']; M = [['1', 'w', 'w+1'], ['w', 'w+1', '1'], ['w+1', '1', 'w']]; col = {'1': '#f7d4d6', 'w': '#cfe0fb', 'w+1': '#cdeed6'}
+    for i in range(3):
+        c.text(i + 1.5, 3.4, E[i], ha='center', va='center', fontsize=15, weight='bold'); c.text(.5, 2.5 - i, E[i], ha='center', va='center', fontsize=15, weight='bold')
+        for j in range(3): c.add_patch(plt.Rectangle((j + 1, 2 - i), 1, 1, fc=col[M[i][j]], ec=INK)); c.text(j + 1.5, 2.5 - i, M[i][j], ha='center', va='center', fontsize=15)
+    c.text(.5, 3.4, '×', ha='center', va='center', fontsize=17); c.text(2.2, -.45, 'w² = w + 1,  and x + x = 0 for every x', ha='center', fontsize=12); c.set_xlim(-.1, 4.3); c.set_ylim(-.8, 3.9); c.set_aspect('equal'); c.axis('off'); c.set_title('The field with four elements')
+    plt.tight_layout()
+    save('H3072-1-characteristic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
