@@ -68125,6 +68125,27 @@ def _l3476():
     plt.tight_layout()
     save('L3476-1-metric')
 
+@fig('L3478-1-cabibbo')
+def _l3478():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.35, 1, 0.9]})
+    a = ax[0]
+    ev = [(1935, 'born in Rome'), (1958, 'graduates under Touschek'), (1960, 'first theorist at Frascati'), (1963, 'the Cabibbo angle'), (1983, 'president of INFN'), (1993, 'Pontifical Academy of Sciences'), (2008, 'Nobel to Kobayashi and Maskawa'), (2010, 'dies in Rome')]
+    for i, (y, t) in enumerate(ev):
+        k = len(ev) - i; c = RED if y == 1963 else BLUE
+        a.plot([0], [k], 'o', color=c, ms=11); a.text(-0.35, k, str(y), ha='right', va='center', fontsize=11); a.text(0.35, k, t, va='center', fontsize=11, color=c if y == 1963 else 'k')
+    a.plot([0, 0], [1, len(ev)], color='0.6', lw=2, zorder=0); a.set_xlim(-2, 7); a.set_ylim(0.3, 8.7); a.axis('off'); a.set_title('Life')
+    b = ax[1]
+    th = np.radians(13.04); u = np.linspace(0, np.pi / 2, 100); b.plot(np.cos(u), np.sin(u), color='0.75', lw=1.5)
+    b.annotate('', (np.cos(th), np.sin(th)), (0, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=3)); b.plot([0, np.cos(th)], [0, 0], color=BLUE, lw=5, alpha=0.8); b.plot([np.cos(th)] * 2, [0, np.sin(th)], color=GREEN, lw=5, alpha=0.8)
+    v = np.linspace(0, th, 30); b.plot(0.45 * np.cos(v), 0.45 * np.sin(v), 'k', lw=1.5); b.text(0.02, 0.17, '13.04 degrees', fontsize=11); b.text(0.33, -0.08, 'cos = 0.974', color=BLUE, fontsize=11); b.text(1.0, 0.08, 'sin = 0.226', color=GREEN, fontsize=11); b.text(0.72, 0.27, "d'", color=RED, fontsize=14)
+    b.set_xlim(-0.05, 1.4); b.set_ylim(-0.15, 1.1); b.set_aspect('equal'); b.set_xlabel('d quark'); b.set_ylabel('s quark'); b.set_title('One mixed quark')
+    c = ax[2]
+    c.bar([0, 1, 2], [1, 0.949, 0.0509], color=['0.6', BLUE, GREEN], alpha=0.85)
+    for i, t in enumerate(('1', '0.949', '0.051')): c.text(i, (1, 0.949, 0.0509)[i] + 0.02, t, ha='center', fontsize=12)
+    c.set_xticks([0, 1, 2]); c.set_xticklabels(['muon\ndecay', 'd to u', 's to u']); c.set_ylim(0, 1.15); c.set_ylabel('strength of the weak force (squared)'); c.set_title('The strength is shared')
+    plt.tight_layout()
+    save('L3478-1-cabibbo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

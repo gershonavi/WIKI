@@ -6704,3 +6704,8 @@ Status: proposed, not yet edited.
 ## 1597. Metric tensor (general relativity)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1598. Nicola Cabibbo
+- The section on honours says the Franklin Institute awarded him its medal "after his death in 2011". He died on 16 August 2010, as the article itself says elsewhere; 2011 is the year of the medal. The wording should be along the lines of "In 2011, after his death, ...".
+- "Silician origin" in the section on early life is a misspelling of "Sicilian".
+- Status: proposed, not yet edited.
