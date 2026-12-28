@@ -72190,6 +72190,25 @@ def _l7007():
     plt.tight_layout()
     save('L7007-1-omega')
 
+@fig('L6007-1-radiation-length')
+def _l6007():
+    from math import gamma as G
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    nm = ['tungsten', 'lead', 'lead tungstate', 'iron', 'aluminium', 'water']; v = [0.35, 0.56, 0.89, 1.76, 8.9, 36.1]
+    ax[0].barh(nm, v, color=BLUE); ax[0].set_xscale('log'); ax[0].set_xlim(0.1, 150)
+    for i, x in enumerate(v): ax[0].text(x * 1.1, i, '%g cm' % x, va='center', fontsize=11)
+    ax[0].set_xlabel('radiation length (cm)'); ax[0].set_title('One number per material')
+    t = np.linspace(0, 6, 200); ax[1].plot(t, np.exp(-t), color=BLUE, lw=2.6, label='electron: mean energy left'); ax[1].plot(t, np.exp(-7 * t / 9), color=RED, lw=2.6, label='photon: chance not yet converted')
+    ax[1].plot([1], [np.exp(-1)], 'o', color=BLUE, ms=8); ax[1].text(0.35, 0.27, '37%', color=BLUE, fontsize=11); ax[1].plot([5], [np.exp(-35 / 9)], 'o', color=RED, ms=8); ax[1].text(4.9, 0.06, '2%', color=RED, fontsize=11)
+    ax[1].set_xlabel('depth (radiation lengths)'); ax[1].set_ylabel('fraction'); ax[1].set_title('Losing energy, converting'); ax[1].legend(fontsize=10)
+    t = np.linspace(0.01, 30, 400)
+    for E, c in ((1e3, GREEN), (1e4, BLUE), (1e5, RED)):
+        b = 0.5; tm = np.log(E / 7.33) - 0.5; a = b * tm + 1; y = b * (b * t) ** (a - 1) * np.exp(-b * t) / G(a)
+        ax[2].plot(t, y, color=c, lw=2.6, label='%d GeV' % (E / 1e3)); ax[2].plot([tm], [b * (b * tm) ** (a - 1) * np.exp(-b * tm) / G(a)], 'o', color=c, ms=8)
+    ax[2].set_xlabel('depth in lead (radiation lengths)'); ax[2].set_ylabel('share of the energy per radiation length'); ax[2].set_title('Electromagnetic shower'); ax[2].legend(fontsize=10)
+    plt.tight_layout()
+    save('L6007-1-radiation-length')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

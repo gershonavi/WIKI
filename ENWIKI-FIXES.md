@@ -7572,3 +7572,7 @@ Status: proposed, not yet edited.
 ## 1810. Omega baryon
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1811. Radiation length
+- Reference 1 (M. Gupta, "Calculation of radiation length in materials", a CERN technical note) carries the arXiv number, bibcode and DOI of the 2004 Review of Particle Physics, which is reference 2. The identifiers should be removed from reference 1 or replaced by its own.
+- Status: proposed, not yet edited.
