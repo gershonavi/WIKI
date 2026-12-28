@@ -7885,3 +7885,7 @@ Status: proposed, not yet edited.
 ## 1885. Density matrix
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1886. Diophantine approximation
+- No errors found.
+- Status: proposed, not yet edited.

@@ -73689,6 +73689,28 @@ def _h5025():
     q.plot(t, p1, color=BLUE, lw=2.3, label='population $\\rho_{11}$'); q.plot(t, coh, color=RED, lw=2.3, label='coherence $|\\rho_{01}|$'); q.plot(t, pur, color=GREEN, lw=2.3, label='purity Tr $\\rho^2$'); q.set_ylim(0, 1.05); q.set_xlabel('time'); q.legend(frameon=False, loc='center right', bbox_to_anchor=(1, .62)); q.set_title('A superposition losing its coherence')
     save('H5025-1-density-matrix')
 
+@fig('H4026-1-diophantine-approximation')
+def _h4026():
+    f_, ax = plt.subplots(1, 3, figsize=(16, 4.8)); a = ax[0]
+    q = np.arange(1, 131)
+    for v, c, l in ((np.pi, BLUE, r'$\pi$'), ((1 + 5 ** .5) / 2, ORANGE, r'golden ratio')):
+        y = q ** 2 * abs(v - np.round(q * v) / q); a.plot(q, y, '.', color=c, ms=5, label=l)
+        if c == BLUE:
+            a.annotate('22/7', (7, y[6]), (10, .012), color=BLUE, arrowprops=dict(arrowstyle='-', color=BLUE)); a.annotate('355/113', (113, y[112]), (70, .0045), color=BLUE, arrowprops=dict(arrowstyle='-', color=BLUE))
+    a.axhline(5 ** -.5, color=RED, ls='--', lw=1.2); a.text(28, .30, r'$1/\sqrt{5}$', color=RED, fontsize=12)
+    a.set_yscale('log'); a.set_ylim(2e-3, 100); a.set_xlabel('denominator $q$'); a.set_ylabel(r'$q^2\,|\alpha-p/q|$'); a.legend(frameon=False, loc='upper left', ncol=2); a.set_title('Score of the nearest fraction')
+    b = ax[1]; b.plot([0, 1], [0, 0], color=INK, lw=2)
+    b.axvspan(0, .2, ymin=.3, ymax=.62, color=RED, alpha=.15)
+    for k in range(6): b.plot([k / 5] * 2, [-.12, .12], color=GREY, lw=1.4); b.text(k / 5, -.3, f'{k/5:.1f}', ha='center')
+    for k in range(6):
+        x = (k * 2 ** .5) % 1; c = RED if k in (0, 5) else BLUE; b.plot(x, 0, 'o', color=c, ms=10); b.text(x, .2 if k != 5 else .38, f'$k={k}$', ha='center', color=c)
+    b.set_ylim(-1, 1.3); b.set_xlim(-.06, 1.06); b.axis('off'); b.text(.5, .85, r'fractional parts of $k\sqrt{2}$', ha='center', fontsize=13); b.text(.5, -.7, r'$5\sqrt{2}-7=0.071<\frac{1}{5}$', ha='center', fontsize=13); b.set_title('Dirichlet: six points, five boxes')
+    r = ax[2]; d = np.arange(2, 21)
+    for y, c, l in ((d, GREY, 'Liouville 1844'), (d / 2 + 1, GREEN, 'Thue 1909'), (2 * np.sqrt(d), ORANGE, 'Siegel 1921'), (np.sqrt(2 * d), BLUE, 'Dyson 1947'), (0 * d + 2, RED, 'Roth 1955')): r.plot(d, y, 'o-', ms=4, color=c, label=l)
+    r.set_ylim(0, 14); r.set_xlabel('degree $d$'); r.set_ylabel('exponent'); r.legend(frameon=False, loc='upper left'); r.set_title('Exponent for algebraic numbers')
+    plt.tight_layout()
+    save('H4026-1-diophantine-approximation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
