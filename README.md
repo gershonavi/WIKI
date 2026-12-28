@@ -423,7 +423,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 
 ## ערכי ויקיפדיה בעברית
 
-**3573 ערכים**, מסודרים לפי נושא. כל ערך מופיע כאן פעם אחת, תחת הקטגוריה הראשית שלו; בדף הקטגוריות הוא יכול להופיע בכמה קטגוריות. כל ערך קיים פעמיים בקוד המקור: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/`.
+**3587 ערכים**, מסודרים לפי נושא. כל ערך מופיע כאן פעם אחת, תחת הקטגוריה הראשית שלו; בדף הקטגוריות הוא יכול להופיע בכמה קטגוריות. כל ערך קיים פעמיים בקוד המקור: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/`.
 
 אינדקסים נוספים: [קטגוריות וערכים לפי האלף-בית](CATEGORIES.md) · [ערכי המדעים](TERMS.md)
 
@@ -1316,6 +1316,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [טנזור מטרי](pages/%D7%98%D7%A0%D7%96%D7%95%D7%A8%20%D7%9E%D7%98%D7%A8%D7%99.md) – Metric tensor
 * [יריעה לורנצית](pages/%D7%99%D7%A8%D7%99%D7%A2%D7%94%20%D7%9C%D7%95%D7%A8%D7%A0%D7%A6%D7%99%D7%AA.md) – Pseudo-Riemannian manifold
 * [יריעה פסאודו-רימנית](pages/%D7%99%D7%A8%D7%99%D7%A2%D7%94%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%99%D7%9E%D7%A0%D7%99%D7%AA.md) – Pseudo-Riemannian manifold
+* [משפט האינדקס של אטיה–זינגר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%99%D7%A0%D7%93%D7%A7%D7%A1%20%D7%A9%D7%9C%20%D7%90%D7%98%D7%99%D7%94%E2%80%93%D7%96%D7%99%D7%A0%D7%92%D7%A8.md) – Atiyah–Singer index theorem
 * [נגזרת קווריאנטית](pages/%D7%A0%D7%92%D7%96%D7%A8%D7%AA%20%D7%A7%D7%95%D7%95%D7%A8%D7%99%D7%90%D7%A0%D7%98%D7%99%D7%AA.md) – Covariant derivative
 * [קשר (גאומטריה דיפרנציאלית)](pages/%D7%A7%D7%A9%D7%A8%20%28%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%94%20%D7%93%D7%99%D7%A4%D7%A8%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%AA%29.md) – Connection (mathematics)
 
@@ -3331,6 +3332,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [ניסויים בפיזיקה](categories/%D7%A0%D7%99%D7%A1%D7%95%D7%99%D7%99%D7%9D%20%D7%91%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94.md)
 
 * [הניסויים של בלונדל](pages/%D7%94%D7%A0%D7%99%D7%A1%D7%95%D7%99%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%91%D7%9C%D7%95%D7%A0%D7%93%D7%9C.md) – Blondel's experiments
+* [ניסוי אדינגטון](pages/%D7%A0%D7%99%D7%A1%D7%95%D7%99%20%D7%90%D7%93%D7%99%D7%A0%D7%92%D7%98%D7%95%D7%9F.md) – Eddington experiment
 * [ניסוי אספה](pages/%D7%A0%D7%99%D7%A1%D7%95%D7%99%20%D7%90%D7%A1%D7%A4%D7%94.md) – Aspect's experiment
 * [ניסוי הומסטייק](pages/%D7%A0%D7%99%D7%A1%D7%95%D7%99%20%D7%94%D7%95%D7%9E%D7%A1%D7%98%D7%99%D7%99%D7%A7.md) – Homestake experiment
 * [ניסוי וו](pages/%D7%A0%D7%99%D7%A1%D7%95%D7%99%20%D7%95%D7%95.md) – Wu experiment
@@ -3953,6 +3955,10 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [מספרים מאורסים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%9E%D7%90%D7%95%D7%A8%D7%A1%D7%99%D7%9D.md) – Betrothed numbers
 * [שלשה ידידותית](pages/%D7%A9%D7%9C%D7%A9%D7%94%20%D7%99%D7%93%D7%99%D7%93%D7%95%D7%AA%D7%99%D7%AA.md) – Amicable triple
 
+### [פחמן](categories/%D7%A4%D7%97%D7%9E%D7%9F.md)
+
+* [גרפיט](pages/%D7%92%D7%A8%D7%A4%D7%99%D7%98.md) – Graphite
+
 ### [פיזור](categories/%D7%A4%D7%99%D7%96%D7%95%D7%A8.md)
 
 * [טור בורן](pages/%D7%98%D7%95%D7%A8%20%D7%91%D7%95%D7%A8%D7%9F.md) – Born series
@@ -3989,6 +3995,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אנדרו סטרומינגר](pages/%D7%90%D7%A0%D7%93%D7%A8%D7%95%20%D7%A1%D7%98%D7%A8%D7%95%D7%9E%D7%99%D7%A0%D7%92%D7%A8.md) – Andrew Strominger
 * [ג'וזיה וילארד גיבס](pages/%D7%92%27%D7%95%D7%96%D7%99%D7%94%20%D7%95%D7%99%D7%9C%D7%90%D7%A8%D7%93%20%D7%92%D7%99%D7%91%D7%A1.md) – Josiah Willard Gibbs
 * [ג'ון דוסון (פיזיקאי)](pages/%D7%92%27%D7%95%D7%9F%20%D7%93%D7%95%D7%A1%D7%95%D7%9F%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%90%D7%99%29.md) – John M. Dawson
+* [ג'ון סלייטר](pages/%D7%92%27%D7%95%D7%9F%20%D7%A1%D7%9C%D7%99%D7%99%D7%98%D7%A8.md) – John C. Slater
 * [ג'ורג' צווייג](pages/%D7%92%27%D7%95%D7%A8%D7%92%27%20%D7%A6%D7%95%D7%95%D7%99%D7%99%D7%92.md) – George Zweig
 * [ג'יימס ביורקן](pages/%D7%92%27%D7%99%D7%99%D7%9E%D7%A1%20%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%9F.md) – James Bjorken
 * [גרגורי בריט](pages/%D7%92%D7%A8%D7%92%D7%95%D7%A8%D7%99%20%D7%91%D7%A8%D7%99%D7%98.md) – Gregory Breit
@@ -4020,6 +4027,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אלן הריס וילסון](pages/%D7%90%D7%9C%D7%9F%20%D7%94%D7%A8%D7%99%D7%A1%20%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md) – Alan Herries Wilson
 * [ארתור אקרט](pages/%D7%90%D7%A8%D7%AA%D7%95%D7%A8%20%D7%90%D7%A7%D7%A8%D7%98.md) – Artur Ekert
 * [ג'יימס ג'ינס](pages/%D7%92%27%D7%99%D7%99%D7%9E%D7%A1%20%D7%92%27%D7%99%D7%A0%D7%A1.md) – James Jeans
+* [דאגלס הרטרי](pages/%D7%93%D7%90%D7%92%D7%9C%D7%A1%20%D7%94%D7%A8%D7%98%D7%A8%D7%99.md) – Douglas Hartree
 * [ויליאם תומסון, הברון קלווין הראשון](pages/%D7%95%D7%99%D7%9C%D7%99%D7%90%D7%9D%20%D7%AA%D7%95%D7%9E%D7%A1%D7%95%D7%9F%2C%20%D7%94%D7%91%D7%A8%D7%95%D7%9F%20%D7%A7%D7%9C%D7%95%D7%95%D7%99%D7%9F%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F.md) – William Thomson, 1st Baron Kelvin
 * [סידני צ'פמן](pages/%D7%A1%D7%99%D7%93%D7%A0%D7%99%20%D7%A6%27%D7%A4%D7%9E%D7%9F.md) – Sydney Chapman (mathematician)
 * [צ'ארלס גלטון דרווין](pages/%D7%A6%27%D7%90%D7%A8%D7%9C%D7%A1%20%D7%92%D7%9C%D7%98%D7%95%D7%9F%20%D7%93%D7%A8%D7%95%D7%95%D7%99%D7%9F.md) – Charles Galton Darwin
@@ -4055,6 +4063,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אברהם פאיס](pages/%D7%90%D7%91%D7%A8%D7%94%D7%9D%20%D7%A4%D7%90%D7%99%D7%A1.md) – Abraham Pais
 * [אדריאן פוקר](pages/%D7%90%D7%93%D7%A8%D7%99%D7%90%D7%9F%20%D7%A4%D7%95%D7%A7%D7%A8.md) – Adriaan Fokker
 * [ג'ורג' אולנבק](pages/%D7%92%27%D7%95%D7%A8%D7%92%27%20%D7%90%D7%95%D7%9C%D7%A0%D7%91%D7%A7.md) – George Uhlenbeck
+* [דירק קוסטר](pages/%D7%93%D7%99%D7%A8%D7%A7%20%D7%A7%D7%95%D7%A1%D7%98%D7%A8.md) – Dirk Coster
 * [הוגו טטרודה](pages/%D7%94%D7%95%D7%92%D7%95%20%D7%98%D7%98%D7%A8%D7%95%D7%93%D7%94.md) – Hugo Tetrode
 * [הנדריק קזימיר](pages/%D7%94%D7%A0%D7%93%D7%A8%D7%99%D7%A7%20%D7%A7%D7%96%D7%99%D7%9E%D7%99%D7%A8.md) – Hendrik Casimir
 * [סימון סטווין](pages/%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A1%D7%98%D7%95%D7%95%D7%99%D7%9F.md) – Simon Stevin
@@ -4666,6 +4675,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אלכסון שבור](pages/%D7%90%D7%9C%D7%9B%D7%A1%D7%95%D7%9F%20%D7%A9%D7%91%D7%95%D7%A8.md) – Broken diagonal
 * [בעיית אין שלוש על ישר](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%90%D7%99%D7%9F%20%D7%A9%D7%9C%D7%95%D7%A9%20%D7%A2%D7%9C%20%D7%99%D7%A9%D7%A8.md) – No-three-in-line problem
 * [בעיית הצב המשושה](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%94%D7%A6%D7%91%20%D7%94%D7%9E%D7%A9%D7%95%D7%A9%D7%94.md) – Hexagonal tortoise problem
+* [בעיית מרחקי היחידה](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9E%D7%A8%D7%97%D7%A7%D7%99%20%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94.md) – ערך מקורי
 * [המחלק הבודד](pages/%D7%94%D7%9E%D7%97%D7%9C%D7%A7%20%D7%94%D7%91%D7%95%D7%93%D7%93.md) – Lone divider
 * [השערת טואידה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%98%D7%95%D7%90%D7%99%D7%93%D7%94.md) – Toida's conjecture
 * [השערת סינגמסטר](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A1%D7%99%D7%A0%D7%92%D7%9E%D7%A1%D7%98%D7%A8.md) – Singmaster's conjecture
@@ -4702,6 +4712,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [מנגנון אפלק-דיין](pages/%D7%9E%D7%A0%D7%92%D7%A0%D7%95%D7%9F%20%D7%90%D7%A4%D7%9C%D7%A7-%D7%93%D7%99%D7%99%D7%9F.md) – Affleck–Dine mechanism
 * [משוואות פרידמן](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA%20%D7%A4%D7%A8%D7%99%D7%93%D7%9E%D7%9F.md) – Friedmann equations
 * [ציר הזמן של התאוריות הקוסמולוגיות](pages/%D7%A6%D7%99%D7%A8%20%D7%94%D7%96%D7%9E%D7%9F%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%90%D7%95%D7%A8%D7%99%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%95%D7%AA.md) – Timeline of cosmological theories
+* [קבוע קוסמולוגי](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%9C%D7%95%D7%92%D7%99.md) – Cosmological constant
 * [קוסמולוגיה פיזיקלית](pages/%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94%20%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%9C%D7%99%D7%AA.md) – Physical cosmology
 * [קוסמולוגיה תצפיתית](pages/%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94%20%D7%AA%D7%A6%D7%A4%D7%99%D7%AA%D7%99%D7%AA.md) – Observational cosmology
 * [קוסמוס](pages/%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%A1.md) – Cosmos
@@ -4799,6 +4810,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אמיסיביות](pages/%D7%90%D7%9E%D7%99%D7%A1%D7%99%D7%91%D7%99%D7%95%D7%AA.md) – Emissivity
 * [גוף אפור](pages/%D7%92%D7%95%D7%A3%20%D7%90%D7%A4%D7%95%D7%A8.md) – ru:Серое тело (ערך מקורי)
 * [גוף שחור](pages/%D7%92%D7%95%D7%A3%20%D7%A9%D7%97%D7%95%D7%A8.md) – Black body
+* [חוק סטפן-בולצמן](pages/%D7%97%D7%95%D7%A7%20%D7%A1%D7%98%D7%A4%D7%9F-%D7%91%D7%95%D7%9C%D7%A6%D7%9E%D7%9F.md) – Stefan–Boltzmann law
 * [חוק פלאנק](pages/%D7%97%D7%95%D7%A7%20%D7%A4%D7%9C%D7%90%D7%A0%D7%A7.md) – Planck's law
 * [קבוע וין](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%95%D7%99%D7%9F.md) – ru:Постоянная Вина (ערך מקורי)
 * [קירוב וין](pages/%D7%A7%D7%99%D7%A8%D7%95%D7%91%20%D7%95%D7%99%D7%9F.md) – Wien approximation
@@ -4922,6 +4934,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [שיטות מונטה קרלו](categories/%D7%A9%D7%99%D7%98%D7%95%D7%AA%20%D7%9E%D7%95%D7%A0%D7%98%D7%94%20%D7%A7%D7%A8%D7%9C%D7%95.md)
 
 * [מונטה קרלו קוונטי](pages/%D7%9E%D7%95%D7%A0%D7%98%D7%94%20%D7%A7%D7%A8%D7%9C%D7%95%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99.md) – Quantum Monte Carlo
+* [שיטת מונטה קרלו](pages/%D7%A9%D7%99%D7%98%D7%AA%20%D7%9E%D7%95%D7%A0%D7%98%D7%94%20%D7%A7%D7%A8%D7%9C%D7%95.md) – Monte Carlo method
 
 ### [שיטות נומריות](categories/%D7%A9%D7%99%D7%98%D7%95%D7%AA%20%D7%A0%D7%95%D7%9E%D7%A8%D7%99%D7%95%D7%AA.md)
 
@@ -4987,6 +5000,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [אלגברת הקה](pages/%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%AA%20%D7%94%D7%A7%D7%94.md) – Hecke algebra
 * [גורם אוטומורפי](pages/%D7%92%D7%95%D7%A8%D7%9D%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99.md) – Automorphic factor
 * [הבעיות של טניאמה](pages/%D7%94%D7%91%D7%A2%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%98%D7%A0%D7%99%D7%90%D7%9E%D7%94.md) – Taniyama's problems
+* [החבורה המודולרית](pages/%D7%94%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%94%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA.md) – Modular group
 * [החבורה הפרמודולרית](pages/%D7%94%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%94%D7%A4%D7%A8%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA.md) – Paramodular group
 * [הפונקציות המודולריות של ובר](pages/%D7%94%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%94%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%95%D7%91%D7%A8.md) – Weber modular function
 * [הקונגרואנציה של קרונקר](pages/%D7%94%D7%A7%D7%95%D7%A0%D7%92%D7%A8%D7%95%D7%90%D7%A0%D7%A6%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%95%D7%A0%D7%A7%D7%A8.md) – Kronecker's congruence
@@ -5141,6 +5155,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 
 ### [תורת גלואה](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%92%D7%9C%D7%95%D7%90%D7%94.md)
 
+* [הרחבת גלואה](pages/%D7%94%D7%A8%D7%97%D7%91%D7%AA%20%D7%92%D7%9C%D7%95%D7%90%D7%94.md) – Galois extension
 * [חבורת גרותנדיק–טייכמילר](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%92%D7%A8%D7%95%D7%AA%D7%A0%D7%93%D7%99%D7%A7%E2%80%93%D7%98%D7%99%D7%99%D7%9B%D7%9E%D7%99%D7%9C%D7%A8.md) – Grothendieck–Teichmüller group
 * [משפט היהלום של הרן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%99%D7%94%D7%9C%D7%95%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%A8%D7%9F.md) – Haran's diamond theorem
 * [עקומי הטרינום של אלקיס](pages/%D7%A2%D7%A7%D7%95%D7%9E%D7%99%20%D7%94%D7%98%D7%A8%D7%99%D7%A0%D7%95%D7%9D%20%D7%A9%D7%9C%20%D7%90%D7%9C%D7%A7%D7%99%D7%A1.md) – Elkies trinomial curves
@@ -5282,6 +5297,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [בעיית הזוגיות (תורת הנפה)](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%94%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A0%D7%A4%D7%94%29.md) – Parity problem
 * [גובה נרון–טייט](pages/%D7%92%D7%95%D7%91%D7%94%20%D7%A0%D7%A8%D7%95%D7%9F%E2%80%93%D7%98%D7%99%D7%99%D7%98.md) – Néron–Tate height
 * [הלמה היסודית של תורת הנפה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%94%D7%99%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A0%D7%A4%D7%94.md) – Fundamental lemma of sieve theory
+* [המשפט היסודי של האריתמטיקה](pages/%D7%94%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%99%D7%A1%D7%95%D7%93%D7%99%20%D7%A9%D7%9C%20%D7%94%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94.md) – Fundamental theorem of arithmetic
 * [הנפה הגדולה יותר](pages/%D7%94%D7%A0%D7%A4%D7%94%20%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94%20%D7%99%D7%95%D7%AA%D7%A8.md) – Larger sieve
 * [השערת n](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20n.md) – N conjecture
 * [השערת הנפח של ארהרט](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%A0%D7%A4%D7%97%20%D7%A9%D7%9C%20%D7%90%D7%A8%D7%94%D7%A8%D7%98.md) – Ehrhart's volume conjecture
@@ -5451,6 +5467,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 * [קרקטר ציקלוטומי](pages/%D7%A7%D7%A8%D7%A7%D7%98%D7%A8%20%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%98%D7%95%D7%9E%D7%99.md) – Cyclotomic character
 * [רציונל גאוסי](pages/%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%20%D7%92%D7%90%D7%95%D7%A1%D7%99.md) – Gaussian rational
 * [שדה CM](pages/%D7%A9%D7%93%D7%94%20CM.md) – CM-field
+* [שדה גלובלי](pages/%D7%A9%D7%93%D7%94%20%D7%92%D7%9C%D7%95%D7%91%D7%9C%D7%99.md) – Global field
 * [שדה דו-ריבועי](pages/%D7%A9%D7%93%D7%94%20%D7%93%D7%95-%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99.md) – Biquadratic field
 * [שדה כמו-סופי](pages/%D7%A9%D7%93%D7%94%20%D7%9B%D7%9E%D7%95-%D7%A1%D7%95%D7%A4%D7%99.md) – Quasi-finite field
 * [שדה כמעט סגור אלגברית](pages/%D7%A9%D7%93%D7%94%20%D7%9B%D7%9E%D7%A2%D7%98%20%D7%A1%D7%92%D7%95%D7%A8%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md) – Quasi-algebraically closed field
