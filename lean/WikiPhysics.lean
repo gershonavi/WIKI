@@ -1690,3 +1690,4 @@ import WikiPhysics.ClathrateHydrate
 import WikiPhysics.IdealGasFull
 import WikiPhysics.TangentLine
 import WikiPhysics.AirMass
+import WikiPhysics.SynchrotronBasics
