@@ -67947,6 +67947,29 @@ def _h3036():
     plt.tight_layout()
     save('H3036-1-scalar')
 
+@fig('L2340-1-gauss-law-gravity')
+def _l2340():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0.001, 3, 500)
+    ax[0].plot(r, np.where(r < 1, r, 1 / r ** 2), color=BLUE, lw=2.5, label='uniform ball: 1/r$^2$ outside')
+    ax[0].plot(r, np.where(r < 1, r, 1 / r), color=RED, lw=2.5, label='long cylinder: 1/r outside')
+    ax[0].plot(r, np.minimum(r, 1), color=GREEN, lw=2.5, label='wide slab: constant outside')
+    ax[0].axvline(1, color='gray', ls=':'); ax[0].text(1.03, 0.04, 'surface', fontsize=10)
+    ax[0].set_xlabel('distance from centre / half-size'); ax[0].set_ylabel('g / g at the surface'); ax[0].set_ylim(0, 1.5); ax[0].set_title('Same law, three shapes'); ax[0].legend(fontsize=10)
+    G = 6.6743e-11; R = 6.371e6
+    d = np.linspace(-3, 3, 200); y = np.where(d < 0, d * 0.30828, d * (0.30828 - 0.22394)); yf = d * 0.30828
+    ax[1].plot(d, yf, color='gray', ls='--', lw=1.5, label='if no rock lay above'); ax[1].plot(d, y, color=BLUE, lw=2.5, label='with crust of 2,670 kg/m$^3$')
+    ax[1].axvline(0, color='k', lw=0.8); ax[1].text(-2.9, 0.1, 'above ground', fontsize=11); ax[1].text(1.1, -0.55, 'in a mine', fontsize=11)
+    ax[1].annotate('', (2.5, 2.5 * 0.0843), (2.5, 2.5 * 0.30828), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.8)); ax[1].text(1.3, -0.1, 'arrow: weighs the rock', color=RED, fontsize=11)
+    ax[1].set_xlabel('depth (km)'); ax[1].set_ylabel('change of g (cm/s$^2$)'); ax[1].set_title('Weighing the crust with a gravimeter'); ax[1].legend(fontsize=10, loc='upper left')
+    kpc = np.linspace(0.3, 25, 300); Mv = 6e10 * (1 - np.exp(-kpc / 3) * (1 + kpc / 3)); c = 4.30e-6
+    ax[2].plot(kpc, np.sqrt(c * Mv / kpc), color='gray', ls='--', lw=2, label='from the visible matter only'); ax[2].axhline(220, color=BLUE, lw=2.5, label='flat rotation, as observed')
+    Mh = 220 ** 2 * kpc / c; ax2 = ax[2].twinx(); ax2.plot(kpc, Mh / 1e11, color=RED, lw=2); ax2.set_ylabel('enclosed mass (10$^{11}$ suns)', color=RED); ax2.set_ylim(0, 4)
+    ax[2].plot(8, 220, 'ko'); ax[2].text(8.4, 228, 'Sun', fontsize=11)
+    ax[2].set_ylim(0, 330); ax[2].set_xlabel('distance from the centre (kpc)'); ax[2].set_ylabel('orbital speed (km/s)'); ax[2].set_title('Flat speed means growing mass'); ax[2].legend(fontsize=10, loc='upper left')
+    plt.tight_layout()
+    save('L2340-1-gauss-law-gravity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

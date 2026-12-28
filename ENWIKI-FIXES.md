@@ -6670,3 +6670,7 @@ Status: proposed, not yet edited.
 ## 1589. Scalar (physics)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1590. Gauss's law for gravity
+- No errors found (only the text was read; the formulas were not visible in the extract).
+- Status: proposed, not yet edited.
