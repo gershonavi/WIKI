@@ -66873,6 +66873,19 @@ def _h1029():
     plt.tight_layout()
     save('H1029-1-autoclave')
 
+@fig('L5444-1-qmc')
+def _l5444():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; al = np.linspace(0.5, 1.5, 200); a.plot(al, al**2/2-al, color=BLUE, lw=2.4, label='mean energy'); rng = np.random.default_rng(5)
+    for x in np.arange(0.6, 1.45, 0.1): r = rng.gamma(3, 1/(2*x), 400); e = -x*x/2+(x-1)/r; a.errorbar(x, e.mean(), yerr=e.std()/20, fmt='o', color=INK, ms=5, capsize=3, label='400 random samples' if x < 0.65 else None)
+    a.plot(al, abs(al-1)*al-0.5, color=RED, lw=1.8, ls='--', label='spread of local energy, shifted by -0.5'); a.set_ylim(-0.52, -0.2); a.set_xlabel('trial parameter alpha'); a.set_ylabel('energy (hartree)'); a.legend(fontsize=9, loc='upper center'); a.set_title('Hydrogen atom: variational')
+    a = ax[1]; v = np.array([1.0, 0]); P = [v/v.sum()]
+    for _ in range(8): v = v+0.5*v[::-1]; P.append(v/v.sum())
+    P = np.array(P); a.plot(P[:, 0], 'o-', color=BLUE, lw=1.8, ms=7, label='site 1'); a.plot(P[:, 1], 's-', color=RED, lw=1.8, ms=7, label='site 2'); a.axhline(0.5, color=GREY, ls='--', lw=1); a.set_xlabel('imaginary-time steps'); a.set_ylabel('share of the walkers'); a.legend(fontsize=10); a.set_title('Only the ground state survives')
+    a = ax[2]; N = np.linspace(0, 40, 100); a.semilogy(N, 1e4*np.exp(2*N*0.25), color=RED, lw=2.4, label='with a sign problem'); a.axhline(1e4, color=BLUE, lw=2.4, label='without'); a.plot([20, 40], [1e4*np.exp(10), 1e4*np.exp(20)], 'o', color=INK); a.text(19, 6e8, '2e8', ha='right', fontsize=10); a.text(39, 8e12, '5e12', ha='right', fontsize=10); a.set_ylim(1e3, 1e15); a.set_xlabel('system size (arbitrary example)'); a.set_ylabel('samples needed for 1%'); a.legend(fontsize=10, loc='upper left'); a.set_title('The cost of minus signs')
+    plt.tight_layout()
+    save('L5444-1-qmc')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
