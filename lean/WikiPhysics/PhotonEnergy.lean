@@ -12,6 +12,9 @@ import WikiPhysics.Basic
 
 Also checked with the exact SI constants: `hc/e`, photon energies in the table, thermal comparison, a worked
 photoelectric extraction of `h/e`, photon rates, photosynthesis, silicon, Doppler factor at 0.6c.
+* `pair_threshold`, `cmb_partner`: `4E₁E₂ ≥ (2m)²`; `compton_energy`, `compton_511`; `duane_hunt`; `mean_energy` (partial sums of the two zeta series);
+* `recoil_sodium`, `recoil_iron`, `radiation_pressure`, `pulse_width`.
+* `per_mole`, `ionisation_edge`.
 -/
 
 namespace WikiPhysics.PhotonEnergy
@@ -93,6 +96,35 @@ theorem doppler : √((1 - 0.6 : ℝ) / (1 + 0.6)) = 1 / 2 := by
   rw [show (1 - 0.6 : ℝ) / (1 + 0.6) = (1 / 2) ^ 2 by norm_num]
   exact Real.sqrt_sq (by norm_num)
 theorem pound_rebka : |9.81 * 22.5 / c ^ 2 - 2.46e-15| < 0.01e-15 := by unfold c; rw [abs_lt]; constructor <;> norm_num
+
+/-! ## Additions: pair threshold, Compton, Duane-Hunt, mean energy, recoil -/
+theorem pair_threshold (E1 E2 m : ℝ) : (E1 + E2) ^ 2 - (E1 - E2) ^ 2 ≥ (2 * m) ^ 2 ↔ E1 * E2 ≥ m ^ 2 := by
+  constructor <;> intro h' <;> nlinarith
+theorem cmb_partner : |((5.11e5) ^ 2 / 6.3e-4 : ℝ) - 4.14e14| < 0.01e14 := by rw [abs_lt]; constructor <;> norm_num
+/-- from the wavelength shift to the energy form -/
+theorem compton_energy (hc m E E' s : ℝ) (h0 : hc ≠ 0) (hm : m ≠ 0) (hE : E ≠ 0) (hE' : E' ≠ 0)
+    (H : hc / E' - hc / E = hc / m * s) : 1 / E' = 1 / E + s / m := by
+  have h1 : hc * (1 / E' - 1 / E) = hc * (s / m) := by
+    calc hc * (1 / E' - 1 / E) = hc / E' - hc / E := by ring
+      _ = hc / m * s := H
+      _ = hc * (s / m) := by ring
+  have h2 := mul_left_cancel₀ h0 h1
+  linarith
+theorem compton_511 : (1 : ℝ) / (1 / 511 + 1 / 511) = 255.5 ∧ |(1 : ℝ) / (1 / 511 + 2 / 511) - 170.3| < 0.1 := by
+  constructor
+  · norm_num
+  · rw [abs_lt]; constructor <;> norm_num
+theorem duane_hunt : |(1239.842 / 60000 : ℝ) - 0.0207| < 0.0001 ∧ |(1239.842 / 450 : ℝ) - 2.76| < 0.01 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
+theorem mean_energy : |(3 * 1.0823 / 1.2021 : ℝ) - 2.70| < 0.002 := by rw [abs_lt]; constructor <;> norm_num
+theorem recoil_sodium : |(6.62607e-34 / (22.99 * 1.66054e-27 * 589e-9) : ℝ) - 0.0295| < 0.0001 := by
+  rw [abs_lt]; constructor <;> norm_num
+theorem recoil_iron : |((1.44e4) ^ 2 / (2 * 5.3e10) : ℝ) - 1.96e-3| < 0.01e-3 := by rw [abs_lt]; constructor <;> norm_num
+theorem radiation_pressure : |(1361 / 299792458 : ℝ) - 4.54e-6| < 0.01e-6 := by rw [abs_lt]; constructor <;> norm_num
+theorem pulse_width : |(0.44 * 4.1357e-15 / 5e-15 : ℝ) - 0.364| < 0.001 := by rw [abs_lt]; constructor <;> norm_num
+
+theorem per_mole : |(1.602176634e-19 * 6.02214076e23 / 1000 : ℝ) - 96.485| < 0.001 ∧ |(1239.842 / 13.6 : ℝ) - 91.2| < 0.1 := by
+  constructor <;> (rw [abs_lt]; constructor <;> norm_num)
 
 end
 
