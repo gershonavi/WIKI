@@ -76,7 +76,7 @@
 === ההוכחה ===
 אין דבר כזה "מספר שלם אקראי" בהתפלגות אחידה, ולכן סופרים זוגות עד <math>N</math> ולוקחים גבול.
 # נסמן ב-<math>C(M)</math> את מספר הזוגות הזרים עם שני רכיבים עד <math>M</math>. כל זוג <math>(a,b)</math> עם מחלק משותף גדול ביותר <math>d</math> הוא <math>d</math> כפול זוג זר, ולכן <math>N^2=\sum_dC(N/d)</math>.
-# [[נוסחת ההיפוך של מביוס]] הופכת את הקשר: <math>C(N)=\sum_{d\le N}\mu(d)\left\lfloor\dfrac Nd\right\rfloor^2</math>. כאן [[פונקציית מביוס|<math>\mu(d)</math>]] היא 0 אם <math>d</math> מתחלק בריבוע של ראשוני, ואחרת 1 או <math>-1</math> לפי זוגיות מספר הגורמים. זהו פשוט "הוסף והחסר" על ראשוניים.
+# [[נוסחת ההיפוך של מביוס]] הופכת את הקשר: <math>C(N)=\sum_{d\le N}\mu(d)\left\lfloor\dfrac Nd\right\rfloor^2</math>. כאן <math>\mu(d)</math>, [[פונקציית מביוס]], היא 0 אם <math>d</math> מתחלק בריבוע של ראשוני, ואחרת 1 או <math>-1</math> לפי זוגיות מספר הגורמים. זהו פשוט "הוסף והחסר" על ראשוניים.
 # '''דוגמה, <math>N=10</math>:''' <math>100-25-9-4+1-1+1=63</math>, מ-<math>d=1,2,3,5,6,7,10</math>. ואכן יש 63 זוגות זרים מתוך 100.
 # מחליפים <math>\lfloor N/d\rfloor^2</math> ב-<math>N^2/d^2</math>. השגיאה בכל איבר לכל היותר <math>2N/d</math>, ויחד לכל היותר <math>2N(1+\ln N)</math>. גם הזנב <math>\sum_{d>N}N^2/d^2</math> קטן מ-<math>2N</math>.
 # מחלקים ב-<math>N^2</math>: <math>\dfrac{C(N)}{N^2}\to\sum\dfrac{\mu(d)}{d^2}=\dfrac1{\zeta(2)}</math>.
