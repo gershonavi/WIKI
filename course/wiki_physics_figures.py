@@ -72379,6 +72379,23 @@ def _l7010():
     plt.tight_layout()
     save('L7010-1-flashlamp')
 
+@fig('L7015-1-psi')
+def _l7015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    def box(x, y, t, c): a.text(x, y, t, ha='center', va='center', fontsize=10, bbox=dict(boxstyle='round,pad=0.45', fc='white', ec=c, lw=2))
+    box(0, 2, 'proton ring\n590 MeV, 1.3 MW', RED); box(0, 0.7, 'carbon targets', 'gray'); box(0, -0.6, 'lead target', 'gray'); box(2.4, 0.7, 'pions, muons', BLUE); box(2.4, -0.3, 'neutrons: SINQ', BLUE); box(2.4, -1.2, 'ultracold neutrons', BLUE)
+    for p, q in (((0, 1.62), (0, 0.95)), ((0, 0.45), (0, -0.35)), ((0.75, 0.7), (1.6, 0.7)), ((0.6, -0.6), (1.45, -0.35)), ((0.6, -0.7), (1.35, -1.15))): a.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='->', lw=1.8))
+    a.set_xlim(-1.2, 3.6); a.set_ylim(-1.8, 2.6); a.axis('off'); a.set_title('One proton beam, several others')
+    b = ax[1]
+    b.errorbar([0], [0.8768], [0.0069], fmt='o', color=BLUE, ms=9, capsize=7, lw=2); b.errorbar([1], [0.84184], [0.00067], fmt='o', color=RED, ms=9, capsize=7, lw=2)
+    b.set_xticks([0, 1]); b.set_xticklabels(['accepted before\n(electrons)', 'PSI, 2010\n(muons)']); b.set_xlim(-0.6, 1.6); b.set_ylim(0.825, 0.895); b.set_ylabel('proton charge radius (fm)'); b.set_title('The proton is smaller')
+    d = ax[2]; E = np.linspace(20, 260, 200); d.plot(E, 0.0022 * E**1.77, color=BLUE, lw=2.8)
+    for e, t in ((70, 'eye'), (250, 'whole body')): d.plot([e], [0.0022 * e**1.77], 'o', color=RED, ms=9); d.text(e - 6, 0.0022 * e**1.77 + 1.2, t, ha='right')
+    d.set_xlabel('proton energy (MeV)'); d.set_ylabel('range in water (cm)'); d.set_title('Choosing the depth')
+    plt.tight_layout()
+    save('L7015-1-psi')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

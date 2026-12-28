@@ -7609,3 +7609,7 @@ Status: proposed, not yet edited.
 ## 1819. Flashtube
 - No errors found in the parts read.
 - Status: proposed, not yet edited.
+
+## 1820. Paul Scherrer Institute
+- No errors found in the parts read.
+- Status: proposed, not yet edited.
