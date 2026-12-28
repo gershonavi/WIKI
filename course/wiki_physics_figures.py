@@ -65862,6 +65862,21 @@ def _l3449():
     plt.tight_layout()
     save('L3449-1-so4')
 
+@fig('L5437-1-chip-fab')
+def _l5437():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; n = ['193 nm light,\nwater immersion', 'EUV 13.5 nm,\nNA 0.33', 'EUV 13.5 nm,\nNA 0.55']; v = [40.0, 16.4, 8.1]; f = [193/1.35/4, 13.5/.33/4, 13.5/.55/4]
+    a.bar(range(3), v, color=[GREY, BLUE, RED], width=0.55); a.plot(range(3), f, 'D', color=ORANGE, ms=8, label='physical limit, k1 = 0.25')
+    for i, s in enumerate(['40', '16', '8']): a.text(i, v[i]+0.9, s, ha='center', fontsize=12)
+    a.set_xticks(range(3)); a.set_xticklabels(n); a.set_ylim(0, 47); a.set_ylabel('narrowest printed line (nm)'); a.legend(fontsize=9); a.set_title('One exposure')
+    a = ax[1]; t = np.logspace(-1.5, 1.5, 200); d = (-.165+np.sqrt(.165**2+4*.0117*(t+.37)))/2; w = (-.226+np.sqrt(.226**2+4*.287*t))/2
+    a.loglog(t, w*1000, color=BLUE, lw=2.4, label='steam'); a.loglog(t, d*1000, color=RED, lw=2.4, label='dry oxygen'); a.plot([1, 1], [434.5, 68.6], 'o', color=INK); a.text(1.15, 330, '435 nm', fontsize=10); a.text(1.15, 52, '69 nm', fontsize=10)
+    a.set_xlabel('time (hours)'); a.set_ylabel('oxide thickness (nm)'); a.legend(fontsize=10, loc='upper left'); a.set_title('Growing silicon dioxide at 1000 C')
+    a = ax[2]; A = np.linspace(0.02, 3, 300); a.plot(A*100, 100*np.exp(-1.245*A), color=GREY, lw=2, ls='--', label='Poisson'); a.plot(A*100, 100*((1-np.exp(-1.269*A))/(1.269*A))**2, color=BLUE, lw=2.4, label='Murphy'); a.plot([17.92, 100], [80, 32], 'o', color=RED, ms=8, label='reported, 5 nm process, 2019')
+    a.set_xlabel('chip area (square mm)'); a.set_ylabel('working chips (%)'); a.set_ylim(0, 103); a.legend(fontsize=10); a.set_title('Large chips fail more often')
+    plt.tight_layout()
+    save('L5437-1-chip-fab')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

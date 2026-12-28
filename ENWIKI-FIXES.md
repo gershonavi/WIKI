@@ -6283,3 +6283,7 @@ Status: proposed, not yet edited.
 ## 1493. Rotations in 4-dimensional Euclidean space
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1494. Semiconductor device fabrication
+- The introduction year of 200 mm wafers is given as 1992 in one place and 1990 in another; one of the two should be corrected or the difference (first use against volume production) explained.
+- Status: proposed, not yet edited.
